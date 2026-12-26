@@ -120,7 +120,7 @@ format:
 
 ::: {.step v="1"}
 
-[But this covers only Nextflow itself. Your own tools still have to be there. For them we use [Conda](https://docs.conda.io/) or [Docker](https://docs.docker.com/get-started/).]{lang=en} [ولی این فقط برای خود نکست فلو است. ابزارهای خودت هنوز باید آنجا باشند. برای اون‌ها از [کوندا (Conda)](https://docs.conda.io/) یا [داکر (Docker)](https://docs.docker.com/get-started/) استفاده می‌کنیم.]{lang=fa}
+[But this covers only Nextflow itself. Your own tools still have to be there. For them we use [Conda](https://docs.conda.io/) or [Docker](https://docs.docker.com/get-started/).]{lang=en} [ولی این فقط برای خود نکست فلو است. ابزارهای خودت هنوز باید آنجا باشند. برای اون‌ها از [کاندا (Conda)](https://docs.conda.io/) یا [داکر (Docker)](https://docs.docker.com/get-started/) استفاده می‌کنیم.]{lang=fa}
 
 :::
 
@@ -172,13 +172,13 @@ format:
 
 ## [Learn these four beside it.]{lang=en} [این چهار تا رو هم کنارش یاد بگیر.]{lang=fa} {#four-friends}
 
-[**Conda** first. Two projects often need two versions of the same tool. On one shared shelf, they fight.]{lang=en} [اول **کوندا**. دو پروژه خیلی وقت‌ها دو نسخه متفاوت از یک ابزار می‌خواهند. در یک قفسه مشترک، دعوایشان می‌شه.]{lang=fa}
+[**Conda** first. Two projects often need two versions of the same tool. On one shared shelf, they fight.]{lang=en} [اول **کاندا**. دو پروژه خیلی وقت‌ها دو نسخه متفاوت از یک ابزار می‌خواهند. در یک قفسه مشترک، دعوایشان می‌شه.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Conda gives each project its own room. One line makes a room, one line goes in.]{lang=en} [کوندا به هر پروژه یک اتاق جدا می‌ده. با یک خط اتاق می‌سازی و با یک خط وارد می‌شوی.]{lang=fa}
+[Conda gives each project its own room. One line makes a room, one line goes in.]{lang=en} [کاندا به هر پروژه یک اتاق جدا می‌ده. با یک خط اتاق می‌سازی و با یک خط وارد می‌شوی.]{lang=fa}
 
 :::
 

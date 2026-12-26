@@ -65,7 +65,7 @@ page-layout: custom
 - [[One step failed. Do I start again?]{lang=en} [یک قدم خراب شد. باید از اول شروع کنم؟]{lang=fa}](nextflow-run.qmd#resume)
 - [[How do I build my own pipeline?]{lang=en} [چطور گردش کار خودم رو بسازم؟]{lang=fa}](nextflow-build.qmd)
 - [[Can an AI agent write my pipeline?]{lang=en} [هوش مصنوعی می‌تونه گردش کارم رو بنویسد؟]{lang=fa}](nextflow-intro.qmd#a-way-to-work)
-- [[What are Conda, Docker and Git for?]{lang=en} [کوندا (Conda) و داکر (Docker) و گیت (Git) به چه درد می‌خورند؟]{lang=fa}](nextflow-intro.qmd#four-friends)
+- [[What are Conda, Docker and Git for?]{lang=en} [کاندا (Conda) و داکر (Docker) و گیت (Git) به چه درد می‌خورند؟]{lang=fa}](nextflow-intro.qmd#four-friends)
 
 ## [About tissues and cells]{lang=en} [درباره بافت و سلول]{lang=fa}
 

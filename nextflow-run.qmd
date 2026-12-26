@@ -122,7 +122,7 @@ format:
 
 ## [A machine without Docker.]{lang=en} [کامپیوتری بدون Docker.]{lang=fa} {#another-machine}
 
-[A second settings file changes only what is different there. This one switches to Conda and gives each task more memory. Pass it with `-c`.]{lang=en} [یک فایل تنظیمات دوم فقط چیزهایی رو عوض می‌کنه که آنجا فرق دارند. این یکی به کوندا (Conda) می‌رود و به هر کار حافظه بیشتری می‌ده. با `-c` معرفی‌اش کن.]{lang=fa}
+[A second settings file changes only what is different there. This one switches to Conda and gives each task more memory. Pass it with `-c`.]{lang=en} [یک فایل تنظیمات دوم فقط چیزهایی رو عوض می‌کنه که آنجا فرق دارند. این یکی به کاندا (Conda) می‌رود و به هر کار حافظه بیشتری می‌ده. با `-c` معرفی‌اش کن.]{lang=fa}
 
 :::
 
@@ -228,7 +228,7 @@ format:
 
 ## [Now on your own computer]{lang=en} [حالا روی کامپیوتر خودت]{lang=fa} {#your-computer}
 
-[You need Bash and [Java 17](https://dev.java/) or newer, on macOS or Linux. On Windows, use WSL. For the last step you also need Docker or [Conda](https://docs.conda.io/). Then type:]{lang=en} [به بش (Bash) و [جاوای ۱۷](https://dev.java/) یا جدیدتر روی مک‌او‌اس (macOS) یا لینوکس (Linux) نیاز داری. در ویندوز از زیرسیستم لینوکس ویندوز (WSL) استفاده کن. برای قدم آخر داکر یا [کوندا](https://docs.conda.io/) هم لازم است. بعد بنویس:]{lang=fa}
+[You need Bash and [Java 17](https://dev.java/) or newer, on macOS or Linux. On Windows, use WSL. For the last step you also need Docker or [Conda](https://docs.conda.io/). Then type:]{lang=en} [به بش (Bash) و [جاوای ۱۷](https://dev.java/) یا جدیدتر روی مک‌او‌اس (macOS) یا لینوکس (Linux) نیاز داری. در ویندوز از زیرسیستم لینوکس ویندوز (WSL) استفاده کن. برای قدم آخر داکر یا [کاندا](https://docs.conda.io/) هم لازم است. بعد بنویس:]{lang=fa}
 
 ```bash
 curl -s https://get.nextflow.io | bash
