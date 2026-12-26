@@ -1,5 +1,6 @@
-// Preview since Nextflow 26.10; the words may change. It needs a model and its key:
-//   export OPENAI_API_KEY=...        and in nextflow.config:  agent.runner = 'langchain4j'
+// Preview since Nextflow 26.10, so the words may change. It needs a model and the key
+// for it. The Agents page of the Nextflow documentation says how to set those up.
+// The model name below is the one the official syntax reference uses in its example.
 nextflow.enable.types = true
 
 record Verdict {

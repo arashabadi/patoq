@@ -200,6 +200,11 @@ div.sourceCode, pre, code { background: var(--soft) !important; color: var(--tex
 
 /* Mirza, his line, and the ground that always shows how much is left. See assets/mirza.js */
 body { padding-bottom: var(--ground); } html { scroll-padding-bottom: calc(var(--ground) + 1rem); } html:has(#home) { --lane: 0rem; }
+.advice { border-top: 1px solid var(--line); font: 1rem/1.65 var(--font); margin: .2rem .6rem .6rem; max-width: 40rem; padding: .7rem .2rem 0; } /* what to do about where you stand */
+.advice p { margin: 0; } .advice b { color: var(--text); } .advice a { font-weight: 600; }
+html[lang='fa'] .advice { direction: rtl; line-height: 1.95; }
+@media (max-width: 899px) { .advice { font-size: .95rem; padding-top: .55rem; } }
+
 .guide { align-items: center; color: var(--text); display: flex; font: 600 1.08rem/1.5 var(--font); justify-content: center; min-height: 4.4rem; padding: .3rem 1rem; text-align: center; text-wrap: balance; } .guide span { max-width: 34rem; } html[lang='fa'] .guide { direction: rtl; line-height: 1.8; }
 .ground { background: var(--bg); bottom: 0; font: 500 .92rem/1.3 var(--font); height: var(--ground); inset-inline: 0; position: fixed; z-index: 980; }
 /* The strip above the line belongs to Mirza. Text and pictures end before it */

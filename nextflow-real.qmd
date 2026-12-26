@@ -76,7 +76,7 @@ format:
 
 1. [Read the first error, not the last. The others are often just its echo.]{lang=en} [اولین خطا رو بخون، نه آخری رو. بقیه خیلی وقت‌ها فقط پژواک همونن.]{lang=fa}
 2. [Go to the `work` folder in the message. `.command.sh` is what really ran. `.command.err` is what the tool complained about.]{lang=en} [برو به پوشه `work` که توی پیام نوشته. `.command.sh` همون چیزیه که واقعا اجرا شده. `.command.err` غر زدن‌های ابزاره.]{lang=fa}
-3. [Look at `.exitcode`. 127: the tool is missing. 137: the task was killed, often for using too much memory.]{lang=en} [`.exitcode` رو ببین. ۱۲۷ یعنی ابزار پیدا نشده. ۱۳۷ یعنی کار رو وسط راه بستن، خیلی وقت‌ها چون حافظه زیادی خواسته.]{lang=fa}
+3. [Look at `.exitcode`. 0 is fine. 127: the tool is not there. 137: the system stopped the task with a kill signal, and on a cluster that is usually the memory limit.]{lang=en} [`.exitcode` رو ببین. ۰ یعنی همه‌چیز خوب بوده. ۱۲۷ یعنی ابزار پیدا نشده. ۱۳۷ یعنی سیستم کار رو با سیگنال kill بسته، که روی کلاستر معمولا یعنی از سقف حافظه رد شده]{lang=fa}
 4. [Something odd in a channel? Put `.view()` after it and see what is really inside.]{lang=en} [یه کانال عجیبه؟ آخرش `.view()` بذار و ببین واقعا چی توشه.]{lang=fa}
 5. [Try the plan without the work: `-preview` checks the wiring, `-stub-run` makes quick fake files.]{lang=en} [نقشه رو بدون خود کار امتحان کن: `-preview` سیم‌کشی رو می‌بینه و `-stub-run` فایل‌های الکی و سریع می‌سازه.]{lang=fa}
 6. [Fix one thing. Run again with `-resume`.]{lang=en} [فقط یه چیز رو درست کن و دوباره با `-resume` اجرا کن.]{lang=fa}

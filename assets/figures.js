@@ -34,7 +34,32 @@
   F.triangle = { name: ['Your place between biology, mathematics and computing', 'جای تو بین زیست‌شناسی، ریاضی و محاسبات'], grab(s, a, b) { s.pos = [clamp(a, 104, 536), clamp(b, 74, 372)]; }, draw(s) {
     const q = s.pos || [320 + 150 * Math.cos(6.283 * s.v - 1.57), 262 + 92 * Math.sin(6.283 * s.v - 1.57)], d = COR.map((k) => 1 / (Math.hypot(q[0] - k[0], q[1] - k[1]) + 26)), sum = d[0] + d[1] + d[2], w = d.map((z) => z / sum), low = w.indexOf(Math.min(...w)), names = [s.t('Biology', 'زیست‌شناسی'), s.t('Mathematics', 'ریاضی'), s.t('Computing', 'محاسبات')], col = [T, G, B], even = Math.max(...w) - Math.min(...w) < .1;
     const say = even ? s.t('A good mix. Follow a question you like.', 'ترکیب خوبیه. دنبال سوالی برو که دوست داری.') : s.t(`Start with a little ${['biology', 'mathematics', 'computing'][low]}.`, `با یه‌کم ${names[low]} شروع کن.`);
-    return p(poly(COR) + 'Z', P) + COR.map((k, i) => l(k[0], k[1], q[0], q[1], col[i], 2 + 12 * w[i]) + c(k[0], k[1], 16 + 30 * w[i], col[i])).join('') + x(320, 28, names[0]) + x(104, 432, names[1]) + x(536, 432, names[2]) + c(q[0], q[1], 20, O, 'class="knob"') + c(q[0] - 6, q[1] - 2, 3.4, '#fff') + c(q[0] + 6, q[1] - 2, 3.4, '#fff') + x(320, 466, say, 24, W, 'middle', 'font-weight="600"'); } };
+    return p(poly(COR) + 'Z', P) + COR.map((k, i) => l(k[0], k[1], q[0], q[1], col[i], 2 + 12 * w[i]) + c(k[0], k[1], 16 + 30 * w[i], col[i])).join('') + x(320, 28, names[0]) + x(104, 432, names[1]) + x(536, 432, names[2]) + c(q[0], q[1], 20, O, 'class="knob"') + c(q[0] - 6, q[1] - 2, 3.4, '#fff') + c(q[0] + 6, q[1] - 2, 3.4, '#fff') + x(320, 466, say, 24, W, 'middle', 'font-weight="600"'); },
+    // What to do about it: the first lesson to read, and the one after it
+    advice(s) {
+      const q = s.pos || [320 + 150 * Math.cos(6.283 * s.v - 1.57), 262 + 92 * Math.sin(6.283 * s.v - 1.57)];
+      const d = COR.map((k) => 1 / (Math.hypot(q[0] - k[0], q[1] - k[1]) + 26)), sum = d[0] + d[1] + d[2], w = d.map((z) => z / sum);
+      const order = [0, 1, 2].sort((m, n) => w[m] - w[n]), even = Math.max(...w) - Math.min(...w) < .06;
+      const PLAN = [
+        { en: ['Biology', 'biology_fundamentals.html#gene-expression', 'One seal, many copies', 'omics-data.html#transcriptomics', 'A palace that counted everything'],
+          fa: ['زیست‌شناسی', 'biology_fundamentals.html#gene-expression', 'یه مهر، کلی نسخه', 'omics-data.html#transcriptomics', 'کاخی که همه‌چیز رو می‌شمرد'] },
+        { en: ['Mathematics', 'mathematics_fundamentals.html#uncertainty', 'Weigh it again', 'mathematics_fundamentals.html#signal-and-noise', 'A real difference, or luck?'],
+          fa: ['ریاضی', 'mathematics_fundamentals.html#uncertainty', 'دوباره وزنش کن', 'mathematics_fundamentals.html#signal-and-noise', 'تفاوت واقعی یا شانس؟'] },
+        { en: ['Computing', 'computer_science_fundamentals.html#algorithm', 'A wall that tells you how to build it', 'terminal.html#where-am-i', 'Where am I?'],
+          fa: ['محاسبات', 'computer_science_fundamentals.html#algorithm', 'دیواری که می‌گه چطور بسازنش', 'terminal.html#where-am-i', 'من کجام؟'] },
+      ];
+      const pc = (i) => s.n(Math.round(w[i] * 100));
+      const share = (k) => `${s.t('Biology', 'زیست‌شناسی')} ${pc(0)}٪ · ${s.t('Mathematics', 'ریاضی')} ${pc(1)}٪ · ${s.t('Computing', 'محاسبات')} ${pc(2)}٪`.replace(/٪/g, k);
+      const say = (k) => { const g = PLAN[order[0]][k], h = PLAN[order[1]][k], weak = k === 'en' ? 'Your weakest corner' : 'ضعیف‌ترین گوشه‌ات';
+        if (even) return k === 'en'
+          ? `<b>Your three sides are even (${share('%')}).</b> Then start with the work itself: read <a href="omics-data.html#transcriptomics">A palace that counted everything</a>, and after it choose a field from the <a href="atlas.html">atlas</a>.`
+          : `<b>سه ضلعت تقریبا برابرن (${share('٪')}).</b> پس از خود کار شروع کن: <a href="omics-data.html#transcriptomics">کاخی که همه‌چیز رو می‌شمرد</a> رو بخون و بعدش از <a href="atlas.html">نقشه</a> یه حوزه انتخاب کن.`;
+        return k === 'en'
+          ? `<b>${weak}: ${g[0]} (${share('%')}).</b> Start here: <a href="${g[1]}">${g[2]}</a>, about ten minutes. After it, read <a href="${g[3]}">${g[4]}</a>. Your next weakest side is ${h[0]}: keep it for the week after.`
+          : `<b>${weak}: ${g[0]} (${share('٪')}).</b> از اینجا شروع کن: <a href="${g[1]}">${g[2]}</a>، حدود ده دقیقه. بعدش <a href="${g[3]}">${g[4]}</a> رو بخون. ضعیف بعدیت ${h[0]}ه؛ بذارش برای هفته بعد.`;
+      };
+      return `<p lang="en">${say('en')}</p><p lang="fa">${say('fa')}</p>`;
+    } };
 
   /* ---------- Biology ---------- */
   const rosette = (a, b, R, col) => Array.from({ length: 12 }, (_, i) => `<ellipse cx="${a}" cy="${b - R * .66}" rx="${R * .15}" ry="${R * .33}" fill="${col}" transform="rotate(${i * 30} ${a} ${b})"/>`).join('') + c(a, b, R * .2, col), cypress = (a, b, h, w, col) => p(`M${a} ${b - h}C${a + w} ${b - h * .6} ${a + w} ${b - h * .16} ${a + w * .3} ${b - 8}V${b}H${a - w * .3}V${b - 8}C${a - w} ${b - h * .16} ${a - w} ${b - h * .6} ${a} ${b - h}Z`, col);

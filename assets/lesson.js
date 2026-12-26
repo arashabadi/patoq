@@ -52,7 +52,8 @@
     const fig = FIG[box.dataset.fig]; if (!fig) continue;
     const pic = document.createElement('div'), steps = [...box.querySelectorAll('.step')]; pic.className = 'scene-pic';
     pic.innerHTML = '<svg viewBox="0 0 640 480" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100"></svg>'; box.prepend(pic); const guide = window.mirzaGuide(tip(box.dataset.fig, 0)); pic.append(guide.row);
-    const svg = pic.firstChild, s = Object.assign(window.figureState(+(steps[0]?.dataset.v ?? .3), 0), { box, svg, fig, steps, guide, vel: 0, goal: null, dirty: true, seen: false, held: false });
+    let advice = null; if (fig.advice) { advice = document.createElement('div'); advice.className = 'advice'; advice.setAttribute('aria-live', 'polite'); pic.append(advice); } // what to do about where you stand
+    const svg = pic.firstChild, s = Object.assign(window.figureState(+(steps[0]?.dataset.v ?? .3), 0), { box, svg, fig, steps, guide, advice, vel: 0, goal: null, dirty: true, seen: false, held: false });
     scenes.push(s);
     const point = (e) => { const r = svg.getBoundingClientRect(), z = Math.min(r.width / 640, r.height / 480); return [(e.clientX - r.left - (r.width - 640 * z) / 2) / z, (e.clientY - r.top - (r.height - 480 * z) / 2) / z]; };
     const move = (e) => { const [x, y] = point(e); s.goal = null; s.vel = 0; box.classList.add('touched'); if (fig.grab && y < 415) fig.grab(s, x, y); else s.v = clamp((x - 70) / 500); wake(s); };
@@ -63,6 +64,7 @@
   function draw(s) {
     s.svg.innerHTML = s.fig.draw(s); s.dirty = false;
     s.svg.setAttribute('aria-label', s.fig.name[fa() ? 1 : 0]); s.svg.setAttribute('aria-valuenow', Math.round(s.v * 100));
+    if (s.advice) { const html = s.fig.advice(s); if (html !== s.advised) { s.advice.innerHTML = html; s.advised = html; } }
   }
   function loop(now) {
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false;
