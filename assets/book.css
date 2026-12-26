@@ -260,3 +260,8 @@ html.hunting { overflow: hidden; } .mz.playing { pointer-events: none; z-index: 
 /* Mirza's running headband. It shows while you scroll fast */
 .band { fill: var(--water); opacity: 0; stroke: var(--water); stroke-width: 0; transition: opacity 160ms; } .band path { fill: none; stroke-width: 2.2; transform-box: fill-box; transform-origin: 100% 20%; } .running .band { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) { .running .band path { animation: flutter 220ms ease-in-out infinite alternate; } } @keyframes flutter { from { transform: scaleY(.55) rotate(-9deg); } to { transform: scaleY(1.25) rotate(11deg); } }
+
+/* The history of the book, drawn like git log --graph */
+.gitlog { font-family: ui-monospace, Menlo, 'Vazirmatn', monospace; max-width: 60rem; } .gitlog .entry { border-inline-start: 2px solid var(--water); margin-inline-start: .45rem; padding-block: 0 2.2rem; padding-inline-start: 1.7rem; position: relative; } .gitlog .entry:last-child { border-color: transparent; padding-bottom: 0; }
+.gitlog .entry::before { background: var(--mirza); border-radius: 50%; content: ''; height: .85rem; inset-inline-start: calc(-.425rem - 1px); position: absolute; top: .45rem; width: .85rem; } .gitlog .entry:last-child::before { background: var(--gold); }
+#living-book .gitlog :is(p, li) { font-family: inherit; font-size: 1.02rem; line-height: 1.75; margin: 0; max-width: 66ch; } #living-book[lang='fa'] .gitlog :is(p, li) { line-height: 2; } #living-book .gitlog p:first-child { color: var(--gold); } .gitlog .head { color: var(--water); direction: ltr; unicode-bidi: isolate; } #living-book .gitlog p:nth-child(2) { color: var(--muted); margin-bottom: .8rem; } #living-book .gitlog ul { margin: 0; padding-inline-start: 1.1rem; }

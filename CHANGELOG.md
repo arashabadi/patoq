@@ -1,6 +1,10 @@
 # What changed
 
-The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html).
+The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
+
+## 1.2.2, 26 December 2026
+
+- The book shows its own history, at the end of the contributors page. The version at the foot of each page leads there.
 
 ## 1.2.1, 26 December 2026
 

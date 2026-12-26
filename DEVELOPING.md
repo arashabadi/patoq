@@ -29,7 +29,7 @@ quarto render             # write everything into docs/
 
 `quarto render` also runs `scripts/downloads.ts`, which writes `docs/downloads/` (Markdown and PDF for each lesson and for the whole book, in both languages), `docs/find-*.json` for the search box and `docs/llms.txt`. This takes about half a minute.
 
-The version of the book is one line in `assets/book-head.html`. The pages, the downloads and `llms.txt` read it from there, and `CHANGELOG.md` says what changed.
+The version of the book is one line in `assets/book-head.html`. The pages, the downloads and `llms.txt` read it from there, and `CHANGELOG.md` says what changed. The end of `contributors.qmd` shows the same history to readers, in both languages.
 
 ## Make the rooms for the code
 

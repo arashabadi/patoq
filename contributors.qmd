@@ -216,6 +216,51 @@ node scripts/check-brief.cjs
 
 :::::
 
+::::: {.plain}
+
+## [History]{lang=en} [تاریخچه]{lang=fa} {#history}
+
+:::: {.gitlog}
+
+::: {.entry}
+
+[**version 1.2.2**]{lang=en} [**نسخه ۱.۲.۲**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 26 December 2026]{lang=en} [تاریخ: ۵ دی ۱۴۰۵]{lang=fa}
+
+- [The book has a history, and it is here.]{lang=en} [کتاب تاریخچه‌دار شد؛ همین‌جا.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.2.1**]{lang=en} [**نسخه ۱.۲.۱**]{lang=fa}
+
+[Date: 26 December 2026]{lang=en} [تاریخ: ۵ دی ۱۴۰۵]{lang=fa}
+
+- [Every lesson has a notebook that opens in Google Colab.]{lang=en} [هر درس یه نوت‌بوک داره که توی گوگل کولب باز می‌شه.]{lang=fa}
+- [Above its title, each lesson shows its part of the book.]{lang=en} [بالای عنوان هر درس معلومه مال کدوم بخش کتابه.]{lang=fa}
+- [The link can choose the language: `/fa` or `/en`.]{lang=en} [لینک می‌تونه زبان رو تعیین کنه: `/fa` یا `/en`.]{lang=fa}
+- [The guide for contributors has clear groups, a pattern for code and a map of the repository.]{lang=en} [راهنمای مشارکت مرتب شد، با الگوی کد و نقشه مخزن.]{lang=fa}
+- [Pages open faster, and Mirza wears a headband when you scroll fast.]{lang=en} [صفحه‌ها سریع‌تر باز می‌شن و میرزا موقع اسکرول سریع هدبند می‌زنه.]{lang=fa}
+- [Repaired: code that broke when you copied it, dead links, and titles that touched the pictures.]{lang=en} [درست شد: کدهایی که موقع کپی خراب می‌شدن، لینک‌های مرده و عنوان‌هایی که روی تصویر می‌افتادن.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.2.0**]{lang=en} [**نسخه ۱.۲.۰**]{lang=fa} [(origin)]{.head}
+
+[Date: 26 December 2026]{lang=en} [تاریخ: ۵ دی ۱۴۰۵]{lang=fa}
+
+[PATOQ came out: a free and interactive book in English and Persian, with Mirza, the moustached agent of Arash, as your guide.]{lang=en} [کتاب رایگان پاتوق، با طراحی تعاملی و راهنمایی میرزا (ایجنت سیبیلو آرش) منتشر شد (به دو زبان فارسی و انگلیسی).]{lang=fa}
+
+:::
+
+::::
+
+:::::
+
 :::::::
 
 ```{=html}
