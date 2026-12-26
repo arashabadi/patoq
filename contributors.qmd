@@ -11,49 +11,29 @@ page-layout: custom
 
 # [The people behind PATOQ]{lang=en} [آدم‌های پشت پاتوق]{lang=fa}
 
-[The thing beside each name is one lesson they worked on.]{lang=en} [کنار هر اسم، نشونه یکی از درس‌هایی رو می‌بینی که اون آدم توی ساختنش سهم داشته.]{lang=fa}
-
 :::::
 
 :::::: {.plain .people}
 
 ::::: {#arashabadi .person}
 
-[]{.portrait symbol="relief"}
+## [Arash]{lang=en} [آرش]{lang=fa}
 
-## [Arash Bagherabadi]{lang=en} [آرش باقرآبادی]{lang=fa}
-
-[Arash started PATOQ and keeps it going. A PhD student at the University of Alabama at Birmingham, who studies how immune cells organize in the lung, with single-cell and spatial methods.]{lang=en} [آرش پاتوق رو شروع کرد و اون رو پیش می‌بره. دانشجوی دکترا در دانشگاه آلاباما در بیرمنگام است و با روش‌های تک‌سلولی و فضایی بررسی می‌کنه سلول‌های ایمنی چطور در ریه کنار هم سازمان پیدا می‌کنن.]{lang=fa}
-
-[In this book: most of the chapters, and the lessons on tissue, optimal transport and Nextflow.]{lang=en} [در این کتاب: بیشتر فصل‌ها و درس‌های بافت، انتقال بهینه و نکست فلو.]{lang=fa}
-
-[[Website]{lang=en} [وب‌سایت]{lang=fa}](https://arashabadi.github.io/) [GitHub](https://github.com/arashabadi) [[See the lesson]{lang=en} [دیدن درس]{lang=fa}](spatial-python.qmd)
+[[Website ↗]{lang=en} [وب‌سایت ↗]{lang=fa}](https://arashabadi.github.io/)
 
 :::::
 
 ::::: {#h-asadkhanipour .person}
 
-[]{.portrait symbol="bricks"}
+## [Hossein]{lang=en} [حسین]{lang=fa}
 
-## [Hossein Asadkhanipour]{lang=en} [حسین اسدخانی‌پور]{lang=fa}
-
-[Hossein got into programming by automating a genomics workflow. He’s now a full-stack developer who works on backends with [Java](https://dev.java/) and [Spring](https://spring.io/).]{lang=en} [حسین برای خودکار کردن مراحل تحلیل داده‌های ژنومی سراغ برنامه‌نویسی رفت. حالا توسعه‌دهنده فول‌استک (Full-stack) هست و برای بخش سرور از [جاوا (Java)](https://dev.java/) و [اسپرینگ (Spring)](https://spring.io/) استفاده می‌کنه.]{lang=fa}
-
-[In this book: the first computing chapter, and early parts of the biology and mathematics chapters.]{lang=en} [در این کتاب: اولین نسخه فصل محاسبات و بخش‌های آغازین فصل‌های زیست‌شناسی و ریاضی.]{lang=fa}
-
-[[Website]{lang=en} [سایت حسین]{lang=fa}](https://h-asadkhanipour.github.io/) [GitHub](https://github.com/h-asadkhanipour) [[See the lesson]{lang=en} [دیدن درس]{lang=fa}](computer_science_fundamentals.qmd)
+[[Website ↗]{lang=en} [وب‌سایت ↗]{lang=fa}](https://h-asadkhanipour.github.io/)
 
 :::::
 
 ::::: {#hamid .person}
 
-[]{.portrait symbol="charter"}
-
 ## [Hamid]{lang=en} [حمید]{lang=fa}
-
-[In this book: the six-part course inside the lesson on optimal transport.]{lang=en} [در این کتاب: دوره شش‌بخشی داخل درس انتقال بهینه.]{lang=fa}
-
-[[See the lesson]{lang=en} [دیدن درس]{lang=fa}](optimal-transport.qmd)
 
 :::::
 
@@ -79,12 +59,12 @@ page-layout: custom
 
 ## [The next name can be yours]{lang=en} [اسم بعدی می‌تونه اسم تو باشد]{lang=fa} {#join}
 
-[[Suggest a change](suggest.qmd), even one word. No code needed. If you know Git, [send the change yourself](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md); when it is accepted, your GitHub name appears here by itself.]{lang=en} [[یک پیشنهاد یا اصلاح بفرست](suggest.qmd)، حتی یک کلمه. کد لازم نیست. اگه گیت (Git) بلدی، [تغییر رو خودت بفرست](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md)؛ وقتی پذیرفته شود، اسم گیت‌هابت خودش اینجا اضافه می‌شه.]{lang=fa}
+[[Suggest a change](suggest.qmd) or [see all contributors on GitHub](https://github.com/arashabadi/patoq/graphs/contributors).]{lang=en} [[یه پیشنهاد بفرست](suggest.qmd) یا [همه مشارکت‌کننده‌ها رو توی گیت‌هاب ببین](https://github.com/arashabadi/patoq/graphs/contributors).]{lang=fa}
 
 :::::
 
 :::::::
 
 ```{=html}
-<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/people.js" defer></script>
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
 ```

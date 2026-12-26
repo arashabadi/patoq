@@ -6,9 +6,9 @@ book:
   title: "PATOQ"
   favicon: images/icon.svg
   author:
-    - name: Arash B. Abadi
+    - name: Arash
       url: https://arashabadi.github.io/
-    - name: Hossein Asadkhanipour
+    - name: Hossein
       url: https://h-asadkhanipour.github.io/
   date: last-modified
   repo-url: https://github.com/arashabadi/patoq
@@ -63,7 +63,7 @@ format:
     css: [styles.css, assets/book.css]
     include-in-header: [assets/book-head.html]
     include-after-body: assets/book-end.html
-    resources: [assets/book.js, assets/trail.js, assets/figures.js, assets/tips.js, assets/lesson.js, assets/people.js, assets/suggest.js, assets/nf-figures.js, images/icon.svg, images/icon-180.png, images/icon-192.png, images/icon-512.png, site.webmanifest, assets/fonts.css, assets/fonts/**]
+    resources: [assets/book.js, assets/trail.js, assets/figures.js, assets/tips.js, assets/lesson.js, assets/suggest.js, assets/nf-figures.js, images/icon.svg, images/icon-180.png, images/icon-192.png, images/icon-512.png, site.webmanifest, assets/fonts.css, assets/fonts/**]
     highlight-style: arrow
     number-sections: false
     code-fold: true

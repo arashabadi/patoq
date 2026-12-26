@@ -161,9 +161,11 @@ div.sourceCode, pre, code { background: var(--soft) !important; color: var(--tex
 #living-book .peek p { color: #dfb25c; font: inherit; } .peek dl, .peek dd { margin: 0; } .peek dt { color: #9d988e; font-family: ui-monospace, Menlo, 'Vazirmatn', monospace; font-weight: 400; margin-top: .5rem; } .peek dd { overflow-x: auto; white-space: pre-wrap; } .peek .art { line-height: 1.2; white-space: pre; } #living-book .peek button { background: none; border: 0; color: #f1ede4; float: right; font-size: 1.6rem; line-height: 1; min-height: 2.75rem; min-width: 2.75rem; margin: -.5rem -.8rem 0 0; }
 #living-book.lesson .part { border-top: 3.4px solid var(--text); margin-top: 3rem; padding-bottom: 0; } #living-book.lesson .part .by a { color: var(--muted); font-size: 1rem; }
 
-/* The people of the book, each beside a lesson they worked on */
-.person { align-items: end; border-bottom: 3.4px solid var(--text); column-gap: clamp(2rem, 6vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr) 17rem; padding: 3.5rem 0 0; scroll-margin-top: var(--head); } .person > * { grid-column: 1; } .person p:first-child { grid-column: 2; grid-row: 1 / span 9; margin: 0 !important; } .person p:last-child { padding-bottom: 1.6rem; } .portrait svg { display: block; height: 13rem; margin: auto; max-width: 100%; overflow: visible; }
-#living-book .person h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); letter-spacing: -.04em; margin-bottom: 1rem; } #living-book[lang='fa'] .person h2 { letter-spacing: 0; } .person p:last-child a { color: var(--text); font-weight: 600; margin-inline-end: 1.4rem; text-decoration-color: var(--mirza); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+/* First names and personal sites */
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem; }
+.person { scroll-margin-top: var(--head); }
+#living-book .person h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); margin-bottom: .5rem; }
+.person a { color: var(--text); font-weight: 600; text-decoration-color: var(--mirza); text-decoration-thickness: 2px; text-underline-offset: .3em; }
 
 /* The note to the makers */
 .tell { display: grid; font-size: 1.12rem; gap: 1.7rem; max-width: 46rem; } .tell fieldset { border: 0; display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; } .tell legend, .tell > label { font-size: 1.12rem; font-weight: 600; } .tell legend { float: none; margin-bottom: .6rem; width: auto; } .tell > label { display: grid; gap: .6rem; }
@@ -188,7 +190,6 @@ div.sourceCode, pre, code { background: var(--soft) !important; color: var(--tex
   #living-book .guide p { font-size: 1rem; line-height: 1.4; min-height: 3.4rem; padding-top: .35rem; } #living-book[lang='fa'] .guide p { line-height: 1.65; }
   .screen { font-size: .94rem; margin-top: .3rem; } .term input { font-size: 16px; } .code .row, .term .lines { padding-inline: .8rem; } .term label { padding-inline-start: .8rem; } .peek { inset: .4rem 0 auto; width: auto; }
   #living-book .words li { grid-template-columns: 1fr; }
-  .person { grid-template-columns: 1fr; } .person p:first-child { grid-column: 1; grid-row: auto; order: 9; } .portrait svg { height: 9rem; margin: 0; }
 }
 @media (max-height: 520px) and (max-width: 899px) { .scene-pic, .bench-view { height: auto; position: relative; top: 0; min-height: 16rem; } }
 

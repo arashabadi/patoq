@@ -75,7 +75,10 @@ format:
 <details id="updates"><summary><span lang="en">How do weekly updates work?</span><span lang="fa">چطور به‌روزرسانی هفتگی رو مدیریت می‌کنیم؟</span></summary><p lang="en">Separate new items from duplicates. Select a few consequential items for deeper checking; retain the rest in a queue. Each selected claim needs a source, actual reading coverage and limitations. Prepare a proposed chapter change and its translation, then review before release. This workflow is currently run manually; no scheduled job is active.</p><p lang="fa">هر هفته ورودی‌های تازه از تکراری‌ها جدا می‌شن. چند مورد مهم برای بررسی دقیق انتخاب می‌شن؛ بقیه در صف می‌مونن. هر ادعای منتخب باید منبع، میزان بررسی و محدودیت روشن داشته باشد. سپس تغییر پیشنهادی فصل و ترجمه متن آماده می‌شه. انتشار پس از بازبینی انجام می‌شه. این مسیر فعلا دستی اجرا می‌شه؛ کار زمان‌بندی‌شده‌ای فعال نیست.</p></details>
 </section>
 <section class="part" id="makers"><div class="run" data-say="0"></div><h2 lang="en">The people behind PATOQ</h2><h2 lang="fa">آدم‌های پشت پاتوق</h2>
-<ul class="makers" dir="ltr"><li id="arashabadi"><a href="contributors.html#arashabadi"><b><span lang="en">Arash Bagherabadi</span><span lang="fa">آرش باقرآبادی</span></b><small><span lang="fa">ایمنی‌شناسی و زیست‌شناسی فضایی</span><span lang="en">Immunology and spatial biology</span></small></a></li><li id="h-asadkhanipour"><a href="contributors.html#h-asadkhanipour"><b><span lang="en">Hossein Asadkhanipour</span><span lang="fa">حسین اسدخانی‌پور</span></b><small><span lang="fa">توسعه نرم‌افزار و بیوانفورماتیک</span><span lang="en">Software and bioinformatics</span></small></a></li></ul>
+<ul class="makers">
+  <li id="arashabadi"><a href="https://arashabadi.github.io/"><b><span lang="en">Arash</span><span lang="fa">آرش</span></b><small><span lang="fa">وب‌سایت</span><span lang="en">Website</span> ↗</small></a></li>
+  <li id="h-asadkhanipour"><a href="https://h-asadkhanipour.github.io/"><b><span lang="en">Hossein</span><span lang="fa">حسین</span></b><small><span lang="fa">وب‌سایت</span><span lang="en">Website</span> ↗</small></a></li>
+</ul>
 <p class="everyone" lang="en">And everyone on social media who asked, answered and gave us ideas, from many places, all this time. And Claude and Codex, two AI assistants who helped build it. Thank you.</p><p class="everyone" lang="fa">و همه کسانی که در این مدت، از جاهای مختلف و در شبکه‌های اجتماعی پرسیدند، جواب دادند و ایده دادند. و کلاد (Claude) و کدکس (Codex)، دو دستیار هوش مصنوعی که در ساختنش کمک کردند. ممنونیم.</p>
 <p class="join" lang="en"><a href="contributors.html">Meet the contributors.</a> <a href="suggest.html">Suggest a change.</a></p><p class="join" lang="fa"><a href="contributors.html">با مشارکت‌کننده‌ها آشنا شو.</a> <a href="suggest.html">پیشنهاد یا اصلاحی داری؟</a></p>
 </section>
@@ -85,5 +88,5 @@ format:
 <footer><a href="contributors.html"><span lang="en">Contributors</span><span lang="fa">مشارکت‌کننده‌ها</span></a></footer>
 </div>
 <noscript><p><a href="prerequisites.html">Where to begin</a>, <a href="learning-map.html">Questions</a>, <a href="additional-resources.html">Library</a></p></noscript>
-</div><script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/nf-figures.js" defer></script><script src="assets/home.js" defer></script><script src="assets/people.js" defer></script>
+</div><script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/nf-figures.js" defer></script><script src="assets/home.js" defer></script>
 ```
