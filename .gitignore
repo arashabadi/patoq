@@ -15,3 +15,6 @@
 # Local work: conda rooms, downloaded data and the output of the lessons' code.
 # Nothing here is pushed. Make it again with: envs/*.yml and scripts/check-code.sh
 /.dev/
+
+# Stray files a run leaves behind
+.nf-test.log
