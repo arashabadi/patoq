@@ -7,10 +7,11 @@
   const digits = (x) => fa() ? String(x).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]).replace(/(?<=[۰-۹])\.(?=[۰-۹])/g, '٫') : String(x);
   window.figureState = (v, st = 9) => ({ v, st, k: st, x: null, t: (en, f) => fa() ? f : en, n: digits });
 
-  // The place under a picture where Mirza stands. He says what the picture asks for.
+  // The line under a picture: what to try, or what just happened. It stays in one place
   window.mirzaGuide = (say) => {
-    const row = document.createElement('div'); row.className = 'guide'; row.say = say || null;
-    return { row, tell(pair) { row.say = pair || null; dispatchEvent(new Event('mirza:say')); } };
+    const row = document.createElement('div'); row.className = 'guide'; row.setAttribute('aria-live', 'polite');
+    const tell = (pair) => { row.replaceChildren(...(pair || []).slice(0, 2).map((text, i) => { const e = document.createElement('span'); e.lang = i ? 'fa' : 'en'; e.textContent = i && window.keepLatin ? window.keepLatin(text) : text; return e; })); };
+    tell(say); return { row, tell };
   };
   // One question for a figure, or one for each step
   const tip = (name, i) => { const q = window.TIPS?.[name]; return !q ? null : typeof q[0] === 'string' ? q : q[Math.min(i, q.length - 1)]; };
