@@ -1,41 +1,217 @@
 ---
-title: "PATOQ — A living atlas"
+title: "Words | واژه‌ها"
 toc: false
 number-sections: false
 page-layout: custom
-format:
-  html:
-    css: [styles.css, assets/atlas.css]
-    resources: [assets/atlas.js]
 ---
 
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [Words, in plain language]{lang=en} [واژه‌ها، به زبان ساده]{lang=fa}
+
+[One sentence for each word. Press a word to see it in a picture.]{lang=en} [برای هر واژه یک جمله. روی واژه بزن تا آن را در یک تصویر ببینی.]{lang=fa}
+
+:::: {.findable .words}
+
+## [Living things]{lang=en} [موجودات زنده]{lang=fa}
+
+- [**[DNA]{lang=en} [DNA]{lang=fa}**](prerequisites.qmd#pattern-in-dna)
+
+  [The long text inside a cell, written with four letters.]{lang=en} [متن بلندی درون سلول که با چهار حرف نوشته شده است.]{lang=fa}
+
+- [**[Gene]{lang=en} [ژن]{lang=fa}**](biology_fundamentals.qmd)
+
+  [A part of DNA that the cell can copy and use.]{lang=en} [بخشی از DNA که سلول می‌تواند از آن نسخه بردارد و استفاده کند. (Gene)]{lang=fa}
+
+- [**[RNA]{lang=en} [RNA]{lang=fa}**](biology_fundamentals.qmd#gene-expression)
+
+  [A working copy of a gene. It does not last long.]{lang=en} [نسخهٔ کاری یک ژن. عمر کوتاهی دارد.]{lang=fa}
+
+- [**[Protein]{lang=en} [پروتئین]{lang=fa}**](biology_fundamentals.qmd#from-letters-to-protein)
+
+  [A folded chain that does most of the work in a cell.]{lang=en} [زنجیری تاخورده که بیشترِ کار سلول را انجام می‌دهد. (Protein)]{lang=fa}
+
+- [**[Amino acid]{lang=en} [آمینواسید]{lang=fa}**](biology_fundamentals.qmd#from-letters-to-protein)
+
+  [One block in the chain of a protein.]{lang=en} [یک قطعه از زنجیر پروتئین. (Amino acid)]{lang=fa}
+
+- [**[Genome]{lang=en} [ژنوم]{lang=fa}**](omics-data.qmd#genomics)
+
+  [All the DNA of a living thing.]{lang=en} [تمام DNA یک موجود زنده. (Genome)]{lang=fa}
+
+- [**[Mutation, variant]{lang=en} [جهش، واریانت]{lang=fa}**](omics-data.qmd#genomics)
+
+  [A place where one DNA differs from another. Most are harmless.]{lang=en} [جایی که DNA یکی با دیگری فرق دارد. بیشترشان بی‌ضررند. (Mutation, variant)]{lang=fa}
+
+- [**[Gene expression]{lang=en} [بیان ژن]{lang=fa}**](biology_fundamentals.qmd#one-genome-many-cells)
+
+  [How much a gene is being copied right now.]{lang=en} [اینکه الان از یک ژن چقدر نسخه برداشته می‌شود. (Gene expression)]{lang=fa}
+
+- [**[Chromatin]{lang=en} [کروماتین]{lang=fa}**](omics-data.qmd#epigenomics)
+
+  [DNA wound around protein spools.]{lang=en} [DNA که دور قرقره‌های پروتئینی پیچیده است. (Chromatin)]{lang=fa}
+
+- [**[Cell type]{lang=en} [نوع سلول]{lang=fa}**](biology_fundamentals.qmd#one-genome-many-cells)
+
+  [A group of cells with a similar job, like nerve or muscle.]{lang=en} [گروهی از سلول‌ها با کاری شبیه هم، مثل عصب یا ماهیچه. (Cell type)]{lang=fa}
+
+
+## [Measuring]{lang=en} [اندازه‌گیری]{lang=fa}
+
+- [**[Omics]{lang=en} [اومیکس]{lang=fa}**](omics-data.qmd)
+
+  [Measuring all molecules of one kind together, not one at a time.]{lang=en} [اندازه‌گیری همهٔ مولکول‌های یک نوع با هم، نه یکی‌یکی. (Omics)]{lang=fa}
+
+- [**[Sequencing]{lang=en} [توالی‌یابی]{lang=fa}**](omics-data.qmd#genomics)
+
+  [Reading the letters of DNA or RNA with a machine.]{lang=en} [خواندن حرف‌های DNA یا RNA با دستگاه. (Sequencing)]{lang=fa}
+
+- [**[Read]{lang=en} [خوانش]{lang=fa}**](omics-data.qmd#genomics)
+
+  [One short piece of text from the sequencing machine.]{lang=en} [یک تکه متن کوتاه که دستگاه توالی‌یاب می‌دهد. (Read)]{lang=fa}
+
+- [**[Coverage]{lang=en} [پوشش]{lang=fa}**](omics-data.qmd#genomics)
+
+  [How many reads lie over the same place.]{lang=en} [چند خوانش روی یک نقطه افتاده است. (Coverage)]{lang=fa}
+
+- [**[Count matrix]{lang=en} [ماتریس شمارش]{lang=fa}**](omics-data.qmd#transcriptomics)
+
+  [A table: cells in rows, genes in columns, counts inside.]{lang=en} [یک جدول: سلول‌ها در سطر، ژن‌ها در ستون، شمارش‌ها داخلش. (Count matrix)]{lang=fa}
+
+- [**[Normalization]{lang=en} [نرمال‌سازی]{lang=fa}**](omics-data.qmd#transcriptomics)
+
+  [Making numbers comparable when some samples were read more deeply.]{lang=en} [قابل مقایسه کردن عددها وقتی بعضی نمونه‌ها عمیق‌تر خوانده شده‌اند. (Normalization)]{lang=fa}
+
+- [**[Mass spectrometry]{lang=en} [طیف‌سنجی جرمی]{lang=fa}**](omics-data.qmd#proteomics)
+
+  [Finding out what a molecule is by weighing its pieces.]{lang=en} [شناختن مولکول با وزن کردن تکه‌هایش. (Mass spectrometry)]{lang=fa}
+
+- [**[Segmentation]{lang=en} [سگمنتیشن]{lang=fa}**](spatial-python.qmd#spatial-foundation-labs)
+
+  [Drawing the border of each cell in a picture.]{lang=en} [کشیدن مرز هر سلول روی تصویر. (Segmentation)]{lang=fa}
+
+- [**[Registration]{lang=en} [ثبت، هم‌ترازی تصویر]{lang=fa}**](spatial-python.qmd#line-up-two-slices)
+
+  [Laying two pictures exactly over each other.]{lang=en} [گذاشتن دو تصویر دقیقاً روی هم. (Registration)]{lang=fa}
+
+
+## [Numbers]{lang=en} [عددها]{lang=fa}
+
+- [**[Average, mean]{lang=en} [میانگین]{lang=fa}**](mathematics_fundamentals.qmd)
+
+  [The middle of many answers.]{lang=en} [وسطِ جواب‌های زیاد. (Average, mean)]{lang=fa}
+
+- [**[Uncertainty]{lang=en} [عدم‌قطعیت]{lang=fa}**](mathematics_fundamentals.qmd#uncertainty)
+
+  [The range where the true answer could reasonably be.]{lang=en} [بازه‌ای که معقول است جواب واقعی در آن باشد. (Uncertainty)]{lang=fa}
+
+- [**[p value]{lang=en} [مقدار p]{lang=fa}**](mathematics_fundamentals.qmd#signal-and-noise)
+
+  [How often luck alone would give a result at least this strong.]{lang=en} [اینکه شانسِ تنها، هر چند وقت یک بار نتیجه‌ای دست‌کم به این شدت می‌دهد. (p value)]{lang=fa}
+
+- [**[FDR]{lang=en} [FDR]{lang=fa}**](mathematics_fundamentals.qmd#many-tests)
+
+  [Among the results you call discoveries, the share expected to be false.]{lang=en} [از میان چیزهایی که کشف می‌نامی، سهمی که انتظار می‌رود اشتباه باشد.]{lang=fa}
+
+- [**[PCA]{lang=en} [PCA]{lang=fa}**](mathematics_fundamentals.qmd#pca)
+
+  [Turning data until you see the side with the most spread.]{lang=en} [چرخاندن داده تا سمتی که بیشترین پراکندگی را نشان بدهد.]{lang=fa}
+
+- [**[Replicate]{lang=en} [تکرار زیستی]{lang=fa}**](spatial-python.qmd#cells-or-animals)
+
+  [Another animal, person or culture. Not another cell from the same one.]{lang=en} [یک حیوان، انسان یا کشت دیگر. نه یک سلول دیگر از همان یکی. (Replicate)]{lang=fa}
+
+- [**[Prevalence]{lang=en} [شیوع]{lang=fa}**](specialized-topics.qmd#clinical-bioinformatics)
+
+  [How common a disease is among the people tested.]{lang=en} [اینکه بیماری بین افراد آزمایش‌شده چقدر رایج است. (Prevalence)]{lang=fa}
+
+- [**[Optimal transport]{lang=en} [انتقال بهینه]{lang=fa}**](optimal-transport.qmd)
+
+  [The cheapest way to turn one crowd into another.]{lang=en} [کم‌هزینه‌ترین راه برای تبدیل یک جمعیت به جمعیت دیگر. (Optimal transport)]{lang=fa}
+
+
+## [Models and AI]{lang=en} [مدل و هوش مصنوعی]{lang=fa}
+
+- [**[Model]{lang=en} [مدل]{lang=fa}**](modeling-simulation.qmd)
+
+  [A small copy of something, with parts left out on purpose.]{lang=en} [نمونهٔ کوچکی از یک چیز که عمداً بخش‌هایی از آن کنار گذاشته شده. (Model)]{lang=fa}
+
+- [**[Steady state]{lang=en} [حالت پایا]{lang=fa}**](modeling-simulation.qmd#steady-state)
+
+  [In and out are equal, so the level stops changing.]{lang=en} [ورود و خروج برابر است و سطح دیگر تغییر نمی‌کند. (Steady state)]{lang=fa}
+
+- [**[Feedback]{lang=en} [بازخورد]{lang=fa}**](modeling-simulation.qmd#systems-biology)
+
+  [A product that changes its own production.]{lang=en} [محصولی که روی ساخته شدنِ خودش اثر می‌گذارد. (Feedback)]{lang=fa}
+
+- [**[Machine learning]{lang=en} [یادگیری ماشین]{lang=fa}**](specialized-topics.qmd#artificial-intelligence)
+
+  [Finding a rule from examples instead of writing it by hand.]{lang=en} [پیدا کردن قانون از روی مثال‌ها، به جای نوشتن آن با دست. (Machine learning)]{lang=fa}
+
+- [**[Overfitting]{lang=en} [بیش‌برازش]{lang=fa}**](specialized-topics.qmd#artificial-intelligence)
+
+  [Remembering the examples instead of learning the rule.]{lang=en} [حفظ کردن مثال‌ها به جای یاد گرفتن قانون. (Overfitting)]{lang=fa}
+
+- [**[Test data]{lang=en} [دادهٔ آزمون]{lang=fa}**](specialized-topics.qmd#artificial-intelligence)
+
+  [Examples hidden from the model until the very end.]{lang=en} [مثال‌هایی که تا آخر کار از مدل پنهان می‌مانند. (Test data)]{lang=fa}
+
+- [**[Baseline]{lang=en} [مبنای ساده]{lang=fa}**](research-directions.qmd#the-lazy-guess)
+
+  [The simplest method, kept as something to beat.]{lang=en} [ساده‌ترین روش، که مدل باید از آن بهتر باشد. (Baseline)]{lang=fa}
+
+
+## [Computers]{lang=en} [کامپیوتر]{lang=fa}
+
+- [**[Algorithm]{lang=en} [الگوریتم]{lang=fa}**](computer_science_fundamentals.qmd#algorithm)
+
+  [A list of steps clear enough for a machine.]{lang=en} [فهرستی از قدم‌ها که برای ماشین هم روشن باشد. (Algorithm)]{lang=fa}
+
+- [**[Git]{lang=en} [گیت]{lang=fa}**](computer_science_fundamentals.qmd#git)
+
+  [A tool that remembers every saved version of your work.]{lang=en} [ابزاری که همهٔ نسخه‌های ذخیره‌شدهٔ کارت را به یاد دارد. (Git)]{lang=fa}
+
+- [**[Pipeline]{lang=en} [پایپ‌لاین]{lang=fa}**](nextflow-intro.qmd)
+
+  [A chain of steps in which each one saves its result.]{lang=en} [زنجیره‌ای از قدم‌ها که هرکدام نتیجه‌اش را ذخیره می‌کند. (Pipeline)]{lang=fa}
+
+- [**[Nextflow]{lang=en} [Nextflow]{lang=fa}**](nextflow-intro.qmd#orchestration)
+
+  [A tool that decides which step runs, when, and where.]{lang=en} [ابزاری که تصمیم می‌گیرد کدام قدم، کِی و کجا اجرا شود.]{lang=fa}
+
+- [**[Process]{lang=en} [پردازه]{lang=fa}**](nextflow-build.qmd#a-process)
+
+  [One step of a pipeline, with an input, an output and a script.]{lang=en} [یک قدم از پایپ‌لاین، با ورودی، خروجی و اسکریپت. (Process)]{lang=fa}
+
+- [**[Channel]{lang=en} [کانال]{lang=fa}**](nextflow-build.qmd#a-channel)
+
+  [The road that carries files from one step to the next.]{lang=en} [راهی که فایل‌ها را از یک قدم به قدم بعدی می‌برد. (Channel)]{lang=fa}
+
+- [**[Module]{lang=en} [ماژول]{lang=fa}**](nextflow-build.qmd#one-file-each)
+
+  [One step in its own file, ready to be used again.]{lang=en} [یک قدم در فایل خودش، آماده برای استفادهٔ دوباره. (Module)]{lang=fa}
+
+- [**[AI agent]{lang=en} [عامل هوش مصنوعی]{lang=fa}**](nextflow-intro.qmd#agents)
+
+  [A model that may use tools and choose its next step.]{lang=en} [مدلی که اجازه دارد از ابزار استفاده کند و قدم بعدی را خودش انتخاب کند. (AI agent)]{lang=fa}
+
+- [**[Container]{lang=en} [کانتینر]{lang=fa}**](integrated-platforms.qmd#devops-for-bioinformatics)
+
+  [A box that carries the right version of every tool.]{lang=en} [جعبه‌ای که نسخهٔ درست هر ابزار را همراه دارد. (Container)]{lang=fa}
+
+- [**[Cluster]{lang=en} [کلاستر]{lang=fa}**](integrated-platforms.qmd#high-performance-computing-hpc)
+
+  [Many computers that share one long job.]{lang=en} [چندین کامپیوتر که یک کار بلند را بین خودشان تقسیم می‌کنند. (Cluster)]{lang=fa}
+
+
+::::
+
+:::::
+
+:::::::
+
 ```{=html}
-<div id="atlas">
-<nav class="at-nav" aria-label="Atlas navigation"><a class="at-brand" href="atlas.html">PATOQ<span>پاتوق</span></a><span class="at-nav-note">A FIELD GUIDE TO COMPUTATIONAL LIFE</span><button class="at-menu" aria-haspopup="dialog">Index <span>↗</span></button></nav>
-<div class="at-progress" aria-hidden="true"></div>
-<section class="at-journey" id="journey" aria-label="Explore the scientific landscape">
-<div class="at-stage">
-<div class="at-heading"><p class="at-eyebrow">AN OPEN BOOK. AN OPEN QUESTION.</p><h1>Life is connected.<br><em>Learn it that way.</em></h1><p class="at-deck">Biology × mathematics × computation.<br>Follow a question. Build your own way through.</p><a class="at-enter" href="#landscape">Enter the atlas <span>↘</span></a></div>
-<div class="at-map" aria-label="Eight connected research fields"><svg class="at-lines" viewBox="0 0 1000 720" aria-hidden="true"></svg><div class="at-orbit" aria-hidden="true"></div><div class="at-core" aria-hidden="true"><span>ASK<br>A BETTER<br><i>QUESTION.</i></span></div><div id="at-nodes"></div></div>
-<div class="at-map-caption"><span>01 — THE LANDSCAPE</span><p>Eight doors. No single starting point.<br><b>Click a field to look inside.</b></p><small>Connections suggest overlap, not prerequisites or causality.</small></div>
-<div class="at-scroll-cue">SCROLL TO CONNECT <span>↓</span></div>
-</div><div id="landscape" class="at-landmark"></div>
-</section>
-<section class="at-practice" id="practice"><div class="at-section-label">02 / THE PRACTICE <span>SCIENCE IS A LOOP, NOT A CHECKLIST</span></div><h2>Less collecting.<br><em>More connecting.</em></h2><div class="at-loop">
-<button class="at-step" aria-expanded="false"><span>01 ↗</span><h3>Observe.</h3><p>What was actually measured?</p><div hidden>Start with the organism, tissue, time and assay. Inspect the figures and supplements. Separate a measurement from its interpretation.</div></button>
-<button class="at-step" aria-expanded="false"><span>02 ↗</span><h3>Question.</h3><p>What else could explain it?</p><div hidden>Write one biological question and a competing explanation. Define an observation that would help distinguish them.</div></button>
-<button class="at-step" aria-expanded="false"><span>03 ↗</span><h3>Build.</h3><p>Make a small idea testable.</p><div hidden>Use code, a model or an experiment. Let AI assist; keep inputs, assumptions and outputs inspectable. Compare a simple baseline.</div></button>
-<button class="at-step" aria-expanded="false"><span>04 ↗</span><h3>Revise.</h3><p>Keep what changes your mind.</p><div hidden>Check uncertainty and independent evidence. Connect the result to its source in your knowledge base. Record what failed and ask the next question.</div></button>
-</div><a href="research-directions.html" class="at-text-link">Where does AI change this loop? Read the evidence ↗</a></section>
-<section class="at-library" id="library"><div class="at-section-label">03 / YOUR NEXT OPEN DOOR <span>GO DEEP WHERE YOUR QUESTION NEEDS IT</span></div><h2>A place to <em>begin.</em><br>A place to return.</h2><div class="at-books">
-<a href="biology_fundamentals.html"><span>01 / LIFE</span><h3>Think<br>biologically.</h3><p>Mechanism · anatomy · experiment</p><b>↗</b></a>
-<a href="mathematics_fundamentals.html"><span>02 / REASON</span><h3>Learn to<br>doubt a result.</h3><p>Probability · statistics · models</p><b>↗</b></a>
-<a href="computer_science_fundamentals.html"><span>03 / MAKE</span><h3>Turn a question<br>into a test.</h3><p>Code · algorithms · reproducibility</p><b>↗</b></a>
-</div><p class="at-library-note">Not an entrance exam. Start a small project and return to the foundations when you need them.</p></section>
-<footer class="at-footer"><a href="#journey" class="at-wordmark">PATOQ ↗</a><div>A gathering place for computational life science.<br>Curated by Arash B. Abadi & Hossein Asadkhanipour.</div><a href="research-directions.html">Research & perspectives ↗</a><a href="https://github.com/arashabadi/patoq">Open source ↗</a></footer>
-<dialog id="at-detail" aria-labelledby="at-detail-title"><button class="at-close" aria-label="Close field">×</button><div id="at-detail-content"></div></dialog>
-<dialog id="at-index" aria-labelledby="at-index-title"><button class="at-close" aria-label="Close index">×</button><p class="at-eyebrow">THE OPEN BOOK</p><h2 id="at-index-title">Follow your curiosity.</h2><div class="at-index-links"></div></dialog>
-<noscript><p>Explore the <a href="prerequisites.html">foundations</a>, <a href="omics-data.html">omics</a>, <a href="modeling-simulation.html">modeling</a>, or <a href="research-directions.html">research directions</a>.</p></noscript>
-</div>
-<script src="assets/atlas.js" defer></script>
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
 ```

@@ -1,0 +1,282 @@
+---
+title: "Nextflow: build it | Nextflow را بساز"
+toc: false
+number-sections: false
+page-layout: custom
+format:
+  html:
+    resources: [assets/nextflow.js, assets/nf-labs.js, assets/nf-figures.js]
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [Build your own pipeline]{lang=en} [پایپ‌لاین خودت را بساز]{lang=fa}
+
+[Six small parts, one growing example. Tap the underlined words in the code and the picture above it answers. If you have never run a pipeline, [begin here](nextflow-run.qmd).]{lang=en} [شش بخش کوچک و یک مثال که کم‌کم بزرگ می‌شود. روی کلمه‌های خط‌دار کد بزن تا تصویر بالایش جواب بدهد. اگر تا حالا پایپ‌لاینی اجرا نکرده‌ای، [از اینجا شروع کن](nextflow-run.qmd).]{lang=fa}
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 1. One step]{lang=en} [بخش ۱. یک قدم]{lang=fa} {#part-1}
+
+[Script, input, output. That is a process.]{lang=en} [اسکریپت، ورودی، خروجی. همین یک پردازه است.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/01_hello_world/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="process"}
+
+## [Wrap a command.]{lang=en} [یک فرمان را بسته‌بندی کن.]{lang=fa} {#a-process}
+
+[The three quotes hold a normal terminal command. Around it you say what file will come out. The workflow at the bottom calls the step.]{lang=en} [داخل سه نقل‌قول، یک فرمان معمولی ترمینال است. دورش می‌گویی چه فایلی بیرون می‌آید. workflow در پایین، قدم را صدا می‌زند.]{lang=fa}
+
+:::
+
+::: {.step do="input"}
+
+## [Leave a gap for the input.]{lang=en} [جای ورودی را خالی بگذار.]{lang=fa} {#an-input}
+
+[Write greeting where the words were. Its value comes from params, which you can change in the terminal with `--input`.]{lang=en} [به جای کلمه‌ها بنویس greeting. مقدارش از params می‌آید و در ترمینال با `--input` عوض می‌شود.]{lang=fa}
+
+:::
+
+::: {.step do="output"}
+
+## [Say what is worth keeping.]{lang=en} [بگو چه چیزی ارزش نگه داشتن دارد.]{lang=fa} {#an-output}
+
+[publish names a result. output says where it goes. Everything else stays in the work folder.]{lang=en} [publish به یک نتیجه اسم می‌دهد. output می‌گوید کجا برود. بقیه در پوشهٔ work می‌ماند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 2. Channels]{lang=en} [بخش ۲. کانال‌ها]{lang=fa} {#part-2}
+
+[How many things travel, and in what packets.]{lang=en} [چند چیز راه می‌افتد و در چه بسته‌هایی.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/02_hello_channels/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="channel"}
+
+## [A queue of things.]{lang=en} [صفی از چیزها.]{lang=fa} {#a-channel}
+
+[Put three things in a channel and the step runs three times. The order is not promised, because they run together.]{lang=en} [سه چیز در کانال بگذار و قدم سه بار اجرا می‌شود. ترتیبشان قول داده نمی‌شود، چون با هم اجرا می‌شوند.]{lang=fa}
+
+[Give each result its own name, or they will cover each other.]{lang=en} [به هر نتیجه اسم خودش را بده، وگرنه روی هم می‌افتند.]{lang=fa}
+
+:::
+
+::: {.step do="flatten"}
+
+## [A list is one packet.]{lang=en} [فهرست، یک بسته است.]{lang=fa} {#open-the-packet}
+
+[This is a mistake everybody makes. A whole list goes in as one thing. An operator changes what is in the channel: flatten opens the packet.]{lang=en} [همه این اشتباه را می‌کنند. کل فهرست مثل یک چیز وارد می‌شود. عملگرها محتوای کانال را عوض می‌کنند: flatten بسته را باز می‌کند.]{lang=fa}
+
+:::
+
+::: {.step do="csv"}
+
+## [Start from a table.]{lang=en} [از یک جدول شروع کن.]{lang=fa} {#from-a-table}
+
+[Real work begins with a sample sheet. Open the file, cut it into rows, pick a column. Turn each line off and see why you need it.]{lang=en} [کار واقعی با جدول نمونه‌ها شروع می‌شود. فایل را باز کن، سطرسطرش کن، یک ستون را بردار. هر خط را خاموش کن تا ببینی چرا لازم است.]{lang=fa}
+
+[If you are lost, add .view() at the end. It prints what is in the channel.]{lang=en} [اگر گم شدی، آخرش .view() بگذار. محتوای کانال را چاپ می‌کند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 3. Join the steps]{lang=en} [بخش ۳. قدم‌ها را وصل کن]{lang=fa} {#part-3}
+
+[The result of one is the input of the next.]{lang=en} [نتیجهٔ یکی، ورودی بعدی است.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/03_hello_workflow/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="chain"}
+
+## [Point to the last result.]{lang=en} [به نتیجهٔ قبلی اشاره کن.]{lang=fa} {#next-step}
+
+[sayHello.out means: whatever comes out of sayHello. Give it to the next step and they are joined. You never say when to start.]{lang=en} [sayHello.out یعنی هر چیزی که از sayHello بیرون بیاید. آن را به قدم بعدی بده و وصل شدند. هیچ‌وقت نمی‌گویی کِی شروع کند.]{lang=fa}
+
+:::
+
+::: {.step do="collect"}
+
+## [Wait for everyone.]{lang=en} [منتظر همه بمان.]{lang=fa} {#wait-for-all}
+
+[Some steps need all the results at once, like an average. collect() gathers them into one packet.]{lang=en} [بعضی قدم‌ها همهٔ نتیجه‌ها را با هم می‌خواهند، مثل گرفتن میانگین. collect() همه را در یک بسته جمع می‌کند.]{lang=fa}
+
+:::
+
+::: {.step do="emit"}
+
+## [Two in, two out.]{lang=en} [دو ورودی، دو خروجی.]{lang=fa} {#two-outputs}
+
+[A step may take several inputs, in the same order as you call them. Use emit to give each output a name, then pick it: collectGreetings.out.report.]{lang=en} [یک قدم می‌تواند چند ورودی بگیرد، به همان ترتیبی که صدایش می‌زنی. با emit به هر خروجی اسم بده و بعد انتخابش کن: collectGreetings.out.report]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 4. Modules]{lang=en} [بخش ۴. ماژول‌ها]{lang=fa} {#part-4}
+
+[One step, one file.]{lang=en} [هر قدم، یک فایل.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/04_hello_modules/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="module"}
+
+## [Move it, do not copy it.]{lang=en} [جابه‌جایش کن، کپی نکن.]{lang=fa} {#one-file-each}
+
+[Put each step in its own file and bring it back with include. Your next pipeline can use the same file. Repair it once, and it is repaired everywhere.]{lang=en} [هر قدم را در فایل خودش بگذار و با include برش گردان. پایپ‌لاین بعدی‌ات هم می‌تواند از همان فایل استفاده کند. یک بار درستش کن، همه‌جا درست می‌شود.]{lang=fa}
+
+[Many modules are already written. Look in [nf-core](https://nf-co.re/modules) before you write a new one.]{lang=en} [ماژول‌های زیادی از قبل نوشته شده‌اند. پیش از نوشتن یکی تازه، [nf-core](https://nf-co.re/modules) را نگاه کن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 5. Containers]{lang=en} [بخش ۵. کانتینرها]{lang=fa} {#part-5}
+
+[Bring the tool with the step.]{lang=en} [ابزار را همراه قدم بیاور.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/05_hello_containers/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="container"}
+
+## [Error 127.]{lang=en} [خطای ۱۲۷.]{lang=fa} {#command-not-found}
+
+[The pipeline works for its author, and fails for you. The tool cowpy is not on this computer.]{lang=en} [پایپ‌لاین برای نویسنده‌اش کار می‌کند و برای تو نه. ابزار cowpy روی این کامپیوتر نیست.]{lang=fa}
+
+[One line in the module names a box that already has it. One line in the settings lets Nextflow use boxes. It fetches the box, puts your files in, runs the step and leaves.]{lang=en} [یک خط در ماژول، جعبه‌ای را اسم می‌برد که این ابزار را دارد. یک خط در تنظیمات به Nextflow اجازهٔ استفاده از جعبه می‌دهد. جعبه را می‌آورد، فایل‌هایت را داخلش می‌گذارد، قدم را اجرا می‌کند و می‌رود.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 6. Settings for every place]{lang=en} [بخش ۶. تنظیمات برای هر جا]{lang=fa} {#part-6}
+
+[The pipeline stays. The place changes.]{lang=en} [پایپ‌لاین می‌ماند. جا عوض می‌شود.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/06_hello_config/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="executor"}
+
+## [From laptop to cluster.]{lang=en} [از لپ‌تاپ به کلاستر.]{lang=fa} {#where-to-run}
+
+[Change local to slurm. Nextflow now writes the job files for the cluster and sends them. Compare how the five greetings move.]{lang=en} [local را به slurm عوض کن. حالا Nextflow فایل‌های کار را برای کلاستر می‌نویسد و می‌فرستد. ببین پنج سلام چطور فرق می‌کنند.]{lang=fa}
+
+[Ask for enough memory, not for all of it. Run once with `-with-report` and read what was really used.]{lang=en} [حافظهٔ کافی بخواه، نه همه‌اش را. یک بار با `-with-report` اجرا کن و ببین واقعاً چقدر مصرف شده.]{lang=fa}
+
+:::
+
+::: {.step do="profiles"}
+
+## [Give each place a name.]{lang=en} [به هر جا یک اسم بده.]{lang=fa} {#profiles}
+
+[Now the whole choice is one word. Tap it and go through the three.]{lang=en} [حالا کل انتخاب، یک کلمه است. رویش بزن و هر سه را ببین.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Now yours]{lang=en} [حالا مال خودت]{lang=fa} {#yours}
+
+[Take one thing you do again and again, and make it a step.]{lang=en} [یک کار تکراری‌ات را بردار و به یک قدم تبدیل کن.]{lang=fa}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="own"}
+
+## [Your script, inside a step.]{lang=en} [اسکریپت تو، داخل یک قدم.]{lang=fa} {#your-script}
+
+[Keep your Python or R script in a folder called bin, beside main.nf, and make it executable. Every step can then call it by name.]{lang=en} [اسکریپت Python یا R خودت را در پوشه‌ای به اسم bin کنار main.nf بگذار و قابل اجرایش کن. بعد هر قدم می‌تواند با اسم صدایش بزند.]{lang=fa}
+
+[The conda line gives this step its own tools. Your notebook can stay for looking and drawing.]{lang=en} [خط conda ابزارهای این قدم را فراهم می‌کند. نوت‌بوکت می‌تواند برای نگاه کردن و کشیدن شکل بماند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [With a coding agent beside you]{lang=en} [با یک دستیار کدنویس کنارت]{lang=fa} {#with-an-agent}
+
+[If you use an agent, [give it the Nextflow skills](nextflow-intro.qmd#skills) first. Then ask for small things, one at a time:]{lang=en} [اگر از دستیار استفاده می‌کنی، اول [مهارت‌های Nextflow را به آن بده](nextflow-intro.qmd#skills). بعد چیزهای کوچک بخواه، یکی‌یکی:]{lang=fa}
+
+```text
+Turn count_cells.py into one Nextflow module.
+Input: a CSV file. Output: a CSV of counts.
+Give it a conda line, a small test, and nothing else.
+Run the test and show me the result before you go on.
+```
+
+[Read what it wrote. Run it on three samples that you know well. Commit it to Git. Then ask for the next step.]{lang=en} [چیزی را که نوشته بخوان. روی سه نمونه‌ای که خوب می‌شناسی اجرایش کن. در Git ثبتش کن. بعد قدم بعدی را بخواه.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Write a pipeline with two steps. The first counts the lines of each text file in a folder. The second puts all the counts in one table.]{lang=en} [پایپ‌لاینی با دو قدم بنویس. اولی خط‌های هر فایل متنی یک پوشه را می‌شمارد. دومی همهٔ عددها را در یک جدول می‌گذارد.]{lang=fa}
+
+[Then add one more file and run it with `-resume`. If only one count is new, you have understood it.]{lang=en} [بعد یک فایل دیگر اضافه کن و با `-resume` اجرایش کن. اگر فقط یک شمارش تازه انجام شد، موضوع را فهمیده‌ای.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Where this comes from]{lang=en} [این درس از کجا آمده]{lang=fa} {#credit}
+
+[The order of the lessons and the greeting example come from [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) and [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/), version 3.8.2, by the Nextflow community. We shortened them, wrote them in our own words, translated them into Persian and made them interactive. Nextflow and Seqera did not check or approve this version.]{lang=en} [ترتیب درس‌ها و مثالِ سلام از [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) و [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/) نسخهٔ 3.8.2 از جامعهٔ Nextflow آمده است. ما آن‌ها را کوتاه کردیم، به زبان خودمان نوشتیم، به فارسی برگرداندیم و تعاملی کردیم. Nextflow و Seqera این نسخه را بررسی یا تأیید نکرده‌اند.]{lang=fa}
+
+[These three Nextflow pages are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.]{lang=en} [این سه صفحهٔ Nextflow با مجوز [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) منتشر می‌شوند، همان مجوز نسخهٔ اصلی. می‌توانی آن‌ها را برای کار غیرتجاری به اشتراک بگذاری و تغییر بدهی، به شرط ذکر منبع و همین مجوز. بقیهٔ کتاب مجوز خودش را دارد.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/nf-figures.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/nf-labs.js" defer></script><script src="assets/nextflow.js" defer></script>
+```

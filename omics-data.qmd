@@ -1,15 +1,240 @@
-# Omics Data Analysis and Interpretation
+---
+title: "Omics | اومیکس"
+toc: false
+number-sections: false
+page-layout: custom
+---
 
-## Genomics
+::::::: {#living-book .lesson lang=en dir=ltr}
 
-### Key Concepts
+::::: {.opener symbol="tablet"}
+
+# [What is a cell doing right now?]{lang=en} [سلول همین حالا مشغول چیست؟]{lang=fa}
+
+[Count its molecules and put the numbers in a table. Every kind of molecule tells another part of the story.]{lang=en} [مولکول‌هایش را بشمار و عددها را در جدول بگذار. هر نوع مولکول بخش دیگری از داستان را می‌گوید.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="ledger"}
+
+::: {.step v="0"}
+
+## [A palace that counted everything.]{lang=en} [کاخی که همه‌چیز را می‌شمرد.]{lang=fa} {#transcriptomics}
+
+[About 2,500 years ago, clerks at Persepolis wrote on clay who had received how much food. Thousands of these tablets have survived.]{lang=en} [حدود ۲۵۰۰ سال پیش، دبیران تخت‌جمشید روی گل می‌نوشتند چه کسی چقدر خوراک گرفته است. هزاران لوح از آن‌ها مانده است.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[One tablet says very little. Put many in a table, one row for each group and one column for each food, and you can see how the place worked. These numbers are invented.]{lang=en} [یک لوح چیز زیادی نمی‌گوید. ولی اگر آن‌ها را در جدول بگذاری، هر گروه یک سطر و هر خوراک یک ستون، می‌بینی آنجا چطور کار می‌کرده. این عددها ساختگی‌اند.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[RNA sequencing gives the same kind of table. A row is a cell, a column is a gene, and each number counts copies of RNA. This field is called transcriptomics.]{lang=en} [توالی‌یابی RNA هم همین جدول را می‌دهد. هر سطر یک سلول، هر ستون یک ژن، و هر عدد تعداد نسخه‌های RNA است. اسم این حوزه ترنسکریپتومیکس است.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Before you compare two rows, ask how much was counted in each one. If one cell was simply read more deeply, all its numbers are larger. Correcting for this is called normalization.]{lang=en} [پیش از مقایسهٔ دو سطر بپرس در هرکدام چقدر شمرده شده است. اگر یک سلول فقط عمیق‌تر خوانده شده باشد، همهٔ عددهایش بزرگ‌ترند. اصلاح این تفاوت نرمال‌سازی نام دارد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="pileup"}
+
+::: {.step v="0"}
+
+## [A mistake, or a real difference?]{lang=en} [اشتباه است، یا تفاوت واقعی؟]{lang=fa} {#genomics}
+
+[A sequencing machine reads DNA in short pieces and sometimes gets a letter wrong. The top row is the reference. Here is one read with a different letter. Would you believe it?]{lang=en} [دستگاه توالی‌یاب DNA را تکه‌تکه می‌خواند و گاهی یک حرف را اشتباه می‌خواند. ردیف بالا توالی مرجع است. اینجا یک خوانش حرف متفاوتی دارد. باورش می‌کنی؟]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Add more reads. Grey mistakes appear once, here and there. The orange letter keeps coming back in one place. About half the reads show it, as if it came from one parent.]{lang=en} [خوانش‌های بیشتری اضافه کن. اشتباه‌های خاکستری یک بار و پراکنده‌اند. حرف نارنجی مدام در یک جا برمی‌گردد. حدود نصف خوانش‌ها آن را دارند، انگار از یکی از والدین آمده باشد.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[A difference is not yet a cause. You carry millions of small differences, and most of them do no harm.]{lang=en} [تفاوت هنوز به معنی علت نیست. خود تو میلیون‌ها تفاوت کوچک داری و بیشترشان بی‌ضررند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="chromatin"}
+
+::: {.step v="0"}
+
+## [Is the page open?]{lang=en} [صفحه باز است؟]{lang=fa} {#epigenomics}
+
+[DNA is long, so the cell winds it around small spools made of protein. When it is packed tightly, the gene inside is hard to reach.]{lang=en} [DNA بلند است. سلول آن را دور قرقره‌های کوچک پروتئینی می‌پیچد. وقتی محکم بسته شده باشد، ژنِ داخلش در دسترس نیست.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Pull it open. Now the machinery can reach the gene and make copies. Epigenomics maps the open places and the small chemical marks on DNA and its spools.]{lang=en} [بازش کن. حالا دستگاه رونویسی به ژن می‌رسد و نسخه می‌سازد. اپی‌ژنومیکس نقشهٔ جاهای باز و نشانه‌های شیمیایی کوچک روی DNA و قرقره‌هاست.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="spectrum"}
+
+::: {.step v="0.02"}
+
+## [Weigh the pieces.]{lang=en} [تکه‌ها را وزن کن.]{lang=fa} {#proteomics}
+
+[RNA is a plan. Proteins do most of the work. To find them, we cut proteins into short chains and weigh them in a mass spectrometer.]{lang=en} [RNA نقشه است. بیشترِ کار را پروتئین‌ها انجام می‌دهند. برای پیدا کردنشان، پروتئین را به زنجیرهای کوتاه می‌بُریم و با طیف‌سنج جرمی وزن می‌کنیم.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Each piece is a little longer than the one before. The step in weight tells which block was added: 87 is S, 71 is A, 99 is V, 129 is E. Read the steps and you have read the chain.]{lang=en} [هر تکه کمی از قبلی بلندتر است. پلهٔ وزن می‌گوید چه قطعه‌ای اضافه شده: ۸۷ یعنی S، ۷۱ یعنی A، ۹۹ یعنی V و ۱۲۹ یعنی E. پله‌ها را بخوان، زنجیر را خوانده‌ای.]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[[]{#metabolomics}The same kind of machine can weigh sugars, fats and other small molecules. That field is called metabolomics.]{lang=en} [همین نوع دستگاه می‌تواند قندها، چربی‌ها و مولکول‌های کوچک دیگر را هم وزن کند. اسم آن حوزه متابولومیکس است.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="microbes"}
+
+::: {.step v="0"}
+
+## [One grew. Did the others shrink?]{lang=en} [یکی زیاد شد. بقیه کم شدند؟]{lang=fa} {#metagenomics}
+
+[Four kinds of microbes live in one sample. The left column shows the share of each. The right column shows the real amount.]{lang=en} [چهار نوع میکروب در یک نمونه زندگی می‌کنند. ستون چپ سهم هرکدام را نشان می‌دهد. ستون راست مقدار واقعی را.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Only the orange one grew. On the left the others seem to shrink. On the right nothing happened to them.]{lang=en} [فقط نارنجی زیاد شد. در ستون چپ انگار بقیه کم شده‌اند. در ستون راست هیچ اتفاقی برایشان نیفتاده است.]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[Sequencing usually gives shares, not amounts. So when a paper says a microbe went down, ask: down compared with what?]{lang=en} [توالی‌یابی معمولاً سهم را می‌دهد، نه مقدار را. پس وقتی مقاله‌ای می‌گوید میکروبی کم شد، بپرس: کم نسبت به چه؟]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="network"}
+
+::: {.step v="0"}
+
+## [Who holds it together?]{lang=en} [چه کسی همه را به هم وصل کرده؟]{lang=fa} {#network-and-pathway-analysis}
+
+[Genes and proteins work in groups. A line here means two of them work together. The orange one knows almost everybody.]{lang=en} [ژن‌ها و پروتئین‌ها گروهی کار می‌کنند. هر خط یعنی دو تا از آن‌ها با هم کار دارند. نارنجی تقریباً همه را می‌شناسد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Take it away and the network falls into pieces. Such a point is called a hub. A damaged hub can matter more than many damaged edges.]{lang=en} [آن را بردار، شبکه تکه‌تکه می‌شود. به چنین نقطه‌ای هاب می‌گویند. آسیب به یک هاب می‌تواند از آسیب به چند نقطهٔ کناری مهم‌تر باشد.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[One warning: famous proteins are studied more, so they also collect more lines. A hub in the data is not always a hub in the cell.]{lang=en} [یک هشدار: پروتئین‌های مشهور بیشتر مطالعه شده‌اند و خط‌های بیشتری جمع کرده‌اند. هاب در داده همیشه هاب در سلول نیست.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[**Genomes.** Open a small public example in IGV. Find one difference and look at the reads that support it. Would you still believe it with half of them?]{lang=en} [**ژنوم.** یک نمونهٔ کوچک عمومی را در IGV باز کن. یک تفاوت پیدا کن و خوانش‌های پشتیبانش را ببین. اگر نصف آن‌ها نبود، باز هم باورش می‌کردی؟]{lang=fa}
+
+[**Expression.** Take one small public RNA study. Repeat a single comparison. Then leave one sample out and see whether the answer stays.]{lang=en} [**بیان ژن.** یک مطالعهٔ کوچک و عمومی RNA بردار. فقط یک مقایسه را تکرار کن. بعد یک نمونه را کنار بگذار و ببین جواب می‌ماند یا نه.]{lang=fa}
+
+[**Proteins.** Compare the amount of a few proteins in two conditions. Count how many values are missing before you compare the rest.]{lang=en} [**پروتئین.** مقدار چند پروتئین را در دو حالت مقایسه کن. پیش از مقایسه بشمار چند مقدار گم شده است.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+
+- [Current best practices in single-cell RNA-seq analysis: a tutorial](https://doi.org/10.15252/msb.20188746)
+
+  [Luecken, Theis. Molecular Systems Biology, 2019]{.by}
+
+  [The clearest first tutorial for single-cell data.]{lang=en} [روشن‌ترین آموزش برای شروع کار با دادهٔ تک‌سلول.]{lang=fa}
+
+- [Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2](https://doi.org/10.1186/s13059-014-0550-8)
+
+  [Love, Huber, Anders. Genome Biology, 2014]{.by}
+
+  [How to compare gene counts when you only have a few samples.]{lang=en} [وقتی فقط چند نمونه داری، شمارش ژن‌ها را چطور مقایسه کنی.]{lang=fa}
+
+- [The complete sequence of a human genome](https://doi.org/10.1126/science.abj6987)
+
+  [Nurk and others. Science, 2022]{.by}
+
+  [The first human genome read from end to end.]{lang=en} [اولین ژنوم انسان که از ابتدا تا انتها خوانده شد.]{lang=fa}
+
+- [ATAC-seq: finding open chromatin](https://doi.org/10.1038/nmeth.2688)
+
+  [Buenrostro and others. Nature Methods, 2013]{.by}
+
+  [A quick way to find the open places in DNA.]{lang=en} [راهی سریع برای پیدا کردن جاهای باز DNA.]{lang=fa}
+
+- [Mass-spectrometric exploration of proteome structure and function](https://doi.org/10.1038/nature19949)
+
+  [Aebersold, Mann. Nature, 2016]{.by}
+
+  [What we can learn by weighing proteins.]{lang=en} [با وزن‌کردن پروتئین‌ها چه چیزهایی می‌فهمیم.]{lang=fa}
+
+- [Microbiome Datasets Are Compositional: And This Is Not Optional](https://doi.org/10.3389/fmicb.2017.02224)
+
+  [Gloor and others. Frontiers in Microbiology, 2017]{.by}
+
+  [Why shares can mislead you, with examples.]{lang=en} [چرا سهم‌ها می‌توانند گمراهت کنند، همراه با مثال.]{lang=fa}
+
+- [Network biology: understanding the cell’s functional organization](https://doi.org/10.1038/nrg1272)
+
+  [Barabási, Oltvai. Nature Reviews Genetics, 2004]{.by}
+
+  [The classic introduction to networks in the cell.]{lang=en} [معرفی کلاسیک شبکه‌ها در سلول.]{lang=fa}
+
+:::::
+
+<details class="more"><summary><span lang="en">Tools, courses and books</span><span lang="fa">ابزارها، دوره‌ها و کتاب‌ها</span></summary>
+
+:::: {.keep}
+
+[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+
+### Genomics
+
+#### Key Concepts
 - Whole Genome Sequencing (WGS) Analysis
 - Variant Calling and Analysis
 - Genome Assembly and Annotation
 - Comparative Genomics
 - Population Genomics
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [GATK](https://gatk.broadinstitute.org/) - Genome Analysis Toolkit
   - [BWA](http://bio-bwa.sourceforge.net/) - Burrows-Wheeler Aligner
@@ -18,18 +243,18 @@
 
 - **Learning Resources**:
   - [GATK Best Practices](https://gatk.broadinstitute.org/hc/en-us/articles/360035890711-Best-Practices-Tutorials)
-  - [Galaxy Training Network](https://training.galaxyproject.org/training-material/topics/genomics/)
+  - [Galaxy Training Network](https://training.galaxyproject.org/training-material/)
 
-## Transcriptomics
+### Transcriptomics
 
-### Key Concepts
+#### Key Concepts
 - RNA-Seq Data Analysis
 - Differential Expression Analysis
 - Alternative Splicing Analysis
 - Single-Cell RNA-Seq
 - Long-Read RNA Sequencing
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [DESeq2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) - Differential Expression Analysis
   - [STAR](https://github.com/alexdobin/STAR) - RNA-Seq Aligner
@@ -38,18 +263,17 @@
 
 - **Learning Resources**:
   - [RNA-Seq Analysis Course](https://www.ebi.ac.uk/training/online/courses/functional-genomics-ii-common-technologies-and-data-analysis-methods/rna-sequencing/)
-  - [Single-Cell RNA-Seq Analysis](https://www.ebi.ac.uk/training/online/courses/single-cell-rna-seq-analysis/)
 
-## Proteomics
+### Proteomics
 
-### Key Concepts
+#### Key Concepts
 - Mass Spectrometry Data Analysis
 - Protein Identification and Quantification
 - Post-Translational Modifications
 - Protein-Protein Interactions
 - Structural Proteomics
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [MaxQuant](https://www.maxquant.org/) - Quantitative Proteomics
   - [OpenMS](https://www.openms.de/) - Open Source Mass Spectrometry
@@ -57,19 +281,17 @@
   - [STRING](https://string-db.org/) - Protein-Protein Interaction Networks
 
 - **Learning Resources**:
-  - [Proteomics Data Analysis Course](https://www.ebi.ac.uk/training/online/courses/proteomics-data-analysis/)
-  - [MaxQuant Tutorials](https://www.maxquant.org/tutorials)
 
-## Metabolomics
+### Metabolomics
 
-### Key Concepts
+#### Key Concepts
 - Metabolite Identification
 - Metabolic Pathway Analysis
 - Flux Balance Analysis
 - Metabolite Profiling
 - Integration with Other Omics Data
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [XCMS Online](https://xcmsonline.scripps.edu/) - Metabolomics Data Processing
   - [MetaboAnalyst](https://www.metaboanalyst.ca/) - Comprehensive Metabolomics Analysis
@@ -78,18 +300,17 @@
 
 - **Learning Resources**:
   - [Metabolomics Society Training](https://metabolomicssociety.org/resources/training)
-  - [Metabolomics Data Analysis Course](https://www.ebi.ac.uk/training/online/courses/metabolomics-data-analysis/)
 
-## Epigenomics
+### Epigenomics
 
-### Key Concepts
+#### Key Concepts
 - DNA Methylation Analysis
 - Chromatin Accessibility (ATAC-Seq)
 - Histone Modification Analysis
 - ChIP-Seq Analysis
 - Epigenetic Regulation
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [Bismark](https://www.bioinformatics.babraham.ac.uk/projects/bismark/) - DNA Methylation Analysis
   - [MACS2](https://github.com/macs3-project/MACS) - ChIP-Seq Peak Calling
@@ -97,19 +318,17 @@
   - [DeepTools](https://deeptools.readthedocs.io/) - ChIP-Seq Data Analysis
 
 - **Learning Resources**:
-  - [Epigenomics Data Analysis Course](https://www.ebi.ac.uk/training/online/courses/epigenomics-data-analysis/)
-  - [ChIP-Seq Analysis Tutorial](https://hbctraining.github.io/Intro-to-ChIPseq/)
 
-## Metagenomics
+### Metagenomics
 
-### Key Concepts
+#### Key Concepts
 - 16S rRNA Analysis
 - Shotgun Metagenomics
 - Taxonomic Classification
 - Functional Profiling
 - Microbial Community Analysis
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [QIIME2](https://qiime2.org/) - Microbiome Analysis
   - [MetaPhlAn](https://huttenhower.sph.harvard.edu/metaphlan/) - Metagenomic Profiling
@@ -117,19 +336,18 @@
   - [MG-RAST](https://www.mg-rast.org/) - Metagenomics Analysis Server
 
 - **Learning Resources**:
-  - [QIIME2 Tutorials](https://docs.qiime2.org/2023.7/tutorials/)
-  - [Metagenomics Analysis Course](https://www.ebi.ac.uk/training/online/courses/metagenomics-data-analysis/)
+  - [QIIME2 Tutorials](https://docs.qiime2.org/)
 
-## Network and Pathway Analysis
+### Network and Pathway Analysis
 
-### Key Concepts
+#### Key Concepts
 - Gene Regulatory Networks
 - Protein-Protein Interaction Networks
 - Metabolic Networks
 - Pathway Enrichment Analysis
 - Network Visualization
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [Cytoscape](https://cytoscape.org/) - Network Visualization
   - [STRING](https://string-db.org/) - Protein Interaction Networks
@@ -138,4 +356,13 @@
 
 - **Learning Resources**:
   - [Cytoscape Tutorials](https://cytoscape.org/documentation_users.html)
-  - [Pathway Analysis Course](https://www.ebi.ac.uk/training/online/courses/pathway-analysis/) 
+
+::::
+
+</details>
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+```

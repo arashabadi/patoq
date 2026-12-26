@@ -1,0 +1,96 @@
+---
+title: "Suggest a change | پیشنهاد و اصلاح"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [Tell us what to change]{lang=en} [بگو چه چیزی را عوض کنیم]{lang=fa}
+
+[Write it here. We prepare the note for GitHub, the place where this book is made. If you have never used GitHub, [four steps](#first-time) are enough.]{lang=en} [همین‌جا بنویس. ما یادداشت را برای گیت‌هاب آماده می‌کنیم؛ جایی که این کتاب ساخته می‌شود. اگر تا حالا با گیت‌هاب کار نکرده‌ای، [چهار قدم](#first-time) کافی است.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+```{=html}
+<form class="tell">
+<fieldset><legend><span lang="en">What is it?</span><span lang="fa">چه چیزی است؟</span></legend><label><input type="radio" name="kind" value="fix" checked><span><span lang="en">Something is wrong</span><span lang="fa">چیزی اشتباه است</span></span></label><label><input type="radio" name="kind" value="idea"><span><span lang="en">I have an idea</span><span lang="fa">پیشنهادی دارم</span></span></label><label><input type="radio" name="kind" value="ask"><span><span lang="en">I have a question</span><span lang="fa">سؤالی دارم</span></span></label></fieldset>
+<label><span lang="en">Which page?</span><span lang="fa">کدام صفحه؟</span><select name="page"></select></label>
+<label><span lang="en">What did you see?</span><span lang="fa">چه چیزی دیدی؟</span><textarea name="what" rows="3" maxlength="450"></textarea></label>
+<label><span lang="en">What do you suggest? You can leave this empty.</span><span lang="fa">چه پیشنهادی داری؟ می‌توانی خالی بگذاری.</span><textarea name="idea" rows="2" maxlength="350"></textarea></label>
+<div><a class="lb-enter" target="_blank" rel="noopener" href="https://github.com/arashabadi/patoq/issues/new"><span lang="en">Open it on GitHub</span><span lang="fa">در گیت‌هاب بازش کن</span></a><p><span lang="en">GitHub shows your note, ready to send. Look at it and press the last button there. It will be public, so leave out phone numbers, patient data and anything private.</span><span lang="fa">گیت‌هاب یادداشتت را آماده نشان می‌دهد. نگاهش کن و دکمهٔ آخر را همان‌جا بزن. یادداشت عمومی است، پس شماره تلفن، دادهٔ بیمار و هر چیز خصوصی را ننویس.</span></p></div>
+</form>
+```
+
+:::::
+
+::::: {.scene fig="issue"}
+
+::: {.step v="0"}
+
+## [Your first time on GitHub.]{lang=en} [اولین بار در گیت‌هاب.]{lang=fa} {#first-time}
+
+[[Make a free account](https://github.com/signup) with your email. You do this once. You do not need to know how to code.]{lang=en} [با ایمیلت [یک حساب رایگان بساز](https://github.com/signup). این کار فقط یک بار است. لازم نیست کدنویسی بلد باشی.]{lang=fa}
+
+:::
+
+::: {.step v="0.333"}
+
+[A note on GitHub is called an issue. It lives in a list that everybody can read. Look through [the list](https://github.com/arashabadi/patoq/issues) first; perhaps somebody has already said it.]{lang=en} [به یادداشت در گیت‌هاب issue می‌گویند. در فهرستی می‌ماند که همه می‌توانند بخوانند. اول [فهرست](https://github.com/arashabadi/patoq/issues) را نگاه کن؛ شاید یک نفر قبلاً گفته باشد.]{lang=fa}
+
+:::
+
+::: {.step v="0.667"}
+
+[Give it a title and a few lines, in English or Persian. If you use the form above, this is already done. Press the button that creates it.]{lang=en} [یک عنوان و چند خط بنویس، به فارسی یا انگلیسی. اگر از فرم بالا استفاده کنی، این بخش آماده است. دکمهٔ ساختن را بزن.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[We answer under your note and GitHub sends you an email. When the work is done, the issue is closed.]{lang=en} [زیر یادداشتت جواب می‌دهیم و گیت‌هاب به تو ایمیل می‌زند. وقتی کار انجام شد، issue بسته می‌شود.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="clear"}
+
+::: {.step v="0"}
+
+## [A good note answers three questions.]{lang=en} [یک یادداشت خوب به سه سؤال جواب می‌دهد.]{lang=fa} {#a-good-issue}
+
+[“It does not work.” We believe you, but we do not know where to look. Pull the slider.]{lang=en} [«کار نمی‌کند.» حرفت را باور می‌کنیم، ولی نمی‌دانیم کجا را نگاه کنیم. لغزنده را بکش.]{lang=fa}
+
+:::
+
+::: {.step v="0.4"}
+
+[**Where?** The page, and the place on it.]{lang=en} [**کجا؟** صفحه، و جای آن در صفحه.]{lang=fa}
+
+:::
+
+::: {.step v="0.68"}
+
+[**What is wrong?** What you saw, and what you expected. A screenshot helps.]{lang=en} [**چه مشکلی؟** چه دیدی و چه انتظاری داشتی. عکس از صفحه کمک می‌کند.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[**What do you suggest?** A better word, a paper, a link. If you have no idea yet, that is fine too. One issue for one thing, and a kind tone.]{lang=en} [**چه پیشنهادی؟** یک کلمهٔ بهتر، یک مقاله، یک لینک. اگر هنوز پیشنهادی نداری هم اشکالی ندارد. هر issue برای یک موضوع، با لحن مهربان.]{lang=fa}
+
+:::
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/suggest.js" defer></script><script src="assets/lesson.js" defer></script>
+```

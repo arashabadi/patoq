@@ -1,0 +1,74 @@
+// The reading engine. Text scrolls, the picture stays and follows it. Dragging the picture is the only control.
+// A scene in a page:  ::: {.scene fig="name"}  with steps  :::: {.step v="0.4"}.  The pictures live in figures.js.
+(() => {
+  'use strict';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const FIG = window.FIGURES || {}, fa = () => document.documentElement.lang === 'fa', scenes = []; let running = false, last = 0;
+  const digits = (x) => fa() ? String(x).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]).replace(/(?<=[۰-۹])\.(?=[۰-۹])/g, '٫') : String(x);
+  window.figureState = (v, st = 9) => ({ v, st, k: st, x: null, t: (en, f) => fa() ? f : en, n: digits });
+
+  const jumpy = (m) => { m.onclick = () => { m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop'); }; return m; };
+  // Mirza walks on a line under a picture and says one useful thing
+  window.mirzaGuide = (say) => {
+    const row = document.createElement('div'); row.className = 'guide'; row.innerHTML = `<button type="button" class="mirza" aria-label="Mirza"><span>${window.MIRZA || ''}</span></button><p role="status"></p>`;
+    const m = jumpy(row.firstChild), text = row.lastChild; let at = null, width = 0, stop = 0; const tell = (t) => { const now = t && t[fa() ? 1 : 0] || ''; if (text.textContent !== now) text.textContent = now; };
+    new ResizeObserver(() => { width = row.clientWidth; if (at !== null) { const v = at; at = null; go(v); } }).observe(row);
+    function go(v) { if (!width) { at = v; return; } const x = (width - 46) * clamp(v); if (at !== null && Math.abs(v - at) > .0008) { m.classList.add('walk'); m.classList.toggle('back', v < at); clearTimeout(stop); stop = setTimeout(() => m.classList.remove('walk'), 160); } at = v; m.style.transform = `translateX(${x.toFixed(1)}px)`; }
+    tell(say); return { row, go, tell, hop: () => m.onclick() };
+  };
+
+  // The opening: the chapter's object stands on the line, Mirza beside it
+  for (const box of document.querySelectorAll('.opener')) {
+    const stand = document.createElement('div'), note = window.SYMBOL_NOTES?.[box.dataset.symbol]; stand.className = 'stand';
+    stand.innerHTML = `<div class="object">${window.SYMBOLS?.[box.dataset.symbol] || ''}${note ? `<p><span lang="en">${note[0]}</span><span lang="fa">${note[1]}</span></p>` : ''}</div><p class="hint"><span lang="en">Come with me. Pull the pictures, they answer.</span><span lang="fa">با من بیا. تصویرها را بکش، جواب می‌دهند.</span></p><button type="button" class="mirza" aria-label="Mirza">${window.MIRZA || ''}</button>`; box.append(stand);
+    jumpy(stand.querySelector('.mirza'));
+  }
+  for (const e of document.querySelectorAll('.portrait')) e.innerHTML = window.SYMBOLS?.[e.dataset.symbol] || '';
+  // A link to something inside a closed reading opens it
+  const reveal = () => { let e = null; try { e = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; } if (!e) return; let d = e.closest('details'), was = false; while (d) { if (!d.open) { d.open = true; was = true; } d = d.parentElement.closest('details'); } if (was) e.scrollIntoView(); };
+  addEventListener('hashchange', reveal); reveal();
+  // Lists that become shorter while you type
+  for (const box of document.querySelectorAll('.findable')) {
+    const input = document.createElement('input'), none = document.createElement('p'), fold = (q) => q.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\s]+/g, ' ').trim(); input.type = 'search'; input.className = 'find'; none.className = 'none'; none.hidden = true; none.setAttribute('role', 'status'); box.prepend(input, none);
+    const label = () => { input.placeholder = fa() ? 'هر چه می‌خواهی بنویس' : 'Type what you need'; input.setAttribute('aria-label', input.placeholder); none.textContent = fa() ? 'چیزی پیدا نشد.' : 'Nothing found.'; }; label(); addEventListener('patoq:change', label);
+    const items = [...box.querySelectorAll('li, .word')];
+    input.addEventListener('input', () => { const q = fold(input.value); let n = 0; for (const e of items) { const on = !q || fold(e.textContent + ' ' + (e.closest('section')?.querySelector('h2, h3')?.textContent || '')).includes(q); e.hidden = !on; n += on; } for (const e of box.querySelectorAll('section, ul')) e.hidden = !!q && !e.querySelector('li:not([hidden]), .word:not([hidden])'); for (const e of box.querySelectorAll('p:not(.none, .word p, li p)')) e.hidden = !!q; none.hidden = n > 0; });
+  }
+
+  for (const box of document.querySelectorAll('.scene')) {
+    const fig = FIG[box.dataset.fig]; if (!fig) continue;
+    const pic = document.createElement('div'), steps = [...box.querySelectorAll('.step')]; pic.className = 'scene-pic';
+    pic.innerHTML = '<svg viewBox="0 0 640 480" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100"></svg>'; box.prepend(pic); const guide = window.mirzaGuide(window.TIPS?.[box.dataset.fig]); pic.append(guide.row); addEventListener('patoq:change', () => guide.tell(window.TIPS?.[box.dataset.fig]));
+    const svg = pic.firstChild, s = Object.assign(window.figureState(+(steps[0]?.dataset.v ?? .3), 0), { box, svg, fig, steps, guide, vel: 0, goal: null, dirty: true, seen: false, held: false });
+    scenes.push(s);
+    const point = (e) => { const r = svg.getBoundingClientRect(), z = Math.min(r.width / 640, r.height / 480); return [(e.clientX - r.left - (r.width - 640 * z) / 2) / z, (e.clientY - r.top - (r.height - 480 * z) / 2) / z]; };
+    const move = (e) => { const [x, y] = point(e); s.goal = null; s.vel = 0; box.classList.add('touched'); if (fig.grab) fig.grab(s, x, y); else s.v = clamp((x - 70) / 500); wake(s); };
+    svg.addEventListener('pointerdown', (e) => { if (e.button) return; s.held = true; svg.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') { e.preventDefault(); svg.focus({ preventScroll: true }); } move(e); });
+    svg.addEventListener('pointermove', (e) => { if (s.held) move(e); }); for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { s.held = false; });
+    svg.addEventListener('keydown', (e) => { const d = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05 }[e.key]; if (!d) return; e.preventDefault(); s.goal = null; s.v = clamp(s.v + d); s.pos = null; wake(s); });
+  }
+  function draw(s) {
+    s.svg.innerHTML = s.fig.draw(s); s.dirty = false; s.guide.go(s.v);
+    s.svg.setAttribute('aria-label', s.fig.name[fa() ? 1 : 0]); s.svg.setAttribute('aria-valuenow', Math.round(s.v * 100));
+  }
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false;
+    for (const s of scenes) {
+      if (!s.seen) continue;
+      if (s.goal !== null) { s.vel += ((s.goal - s.v) * 34 - s.vel * 8.6) * dt; s.v = clamp(s.v + s.vel * dt); if (Math.abs(s.goal - s.v) < .002 && Math.abs(s.vel) < .02) { s.v = s.goal; s.vel = 0; s.goal = null; } s.dirty = true; }
+      if (Math.abs(s.k - s.st) > .003) { s.k += (s.st - s.k) * (1 - Math.exp(-dt * 6)); s.dirty = true; } else if (s.k !== s.st) { s.k = s.st; s.dirty = true; }
+      if (s.dirty) { draw(s); busy = true; }
+    }
+    if (busy) requestAnimationFrame(loop); else running = false;
+  }
+  function wake(s) { s.dirty = true; if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  function follow() {
+    for (const s of scenes) {
+      const r = s.box.getBoundingClientRect(); s.seen = r.bottom > -200 && r.top < innerHeight + 200; if (!s.seen) continue;
+      const line = innerHeight * (innerWidth < 900 ? .82 : .62); let i = 0; s.steps.forEach((e, n) => { if (e.getBoundingClientRect().top < line) i = n; });
+      if (i !== s.st || !s.ready) { s.st = i; s.steps.forEach((e, n) => e.classList.toggle('now', n === i)); const v = s.steps[i]?.dataset.v; if (v !== undefined && !s.held) { s.pos = null; if (still || !s.ready) s.v = +v; else s.goal = +v; } if (still || !s.ready) s.k = i; s.ready = true; wake(s); } else if (s.dirty) wake(s);
+    }
+  }
+  let queued = false; const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; follow(); }); } };
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('patoq:change', () => { scenes.forEach((s) => { s.dirty = true; }); soon(); }); follow();
+})();

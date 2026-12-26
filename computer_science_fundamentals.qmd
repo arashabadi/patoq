@@ -1,43 +1,167 @@
-# Computer science fundamentals and resources
+---
+title: "Computing | محاسبات"
+toc: false
+number-sections: false
+page-layout: custom
+---
 
-  - *Bioinformatics Data Skills* by Vince Buffalo
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="bricks"}
+
+# [How do you explain a job to a machine that knows nothing?]{lang=en} [به ماشینی که هیچ‌چیز نمی‌داند، چطور کاری را توضیح می‌دهی؟]{lang=fa}
+
+[In small steps, each so clear that it cannot be misunderstood.]{lang=en} [با قدم‌های کوچک. هر قدم آن‌قدر روشن که نشود اشتباه فهمید.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="bricks"}
+
+::: {.step v="0"}
+
+## [A wall that tells you how to build it.]{lang=en} [دیواری که می‌گوید چطور ساخته شود.]{lang=fa} {#algorithm}
+
+[Builders in Achaemenid Iran made pictures from glazed bricks. At Tol-e Ajori, close to Persepolis, the bricks carry small marks on their upper faces, where nobody would see them later.]{lang=en} [سازندگان ایرانِ هخامنشی با آجر لعاب‌دار تصویر می‌ساختند. در تُل آجری، نزدیک تخت‌جمشید، روی سطح بالایی آجرها نشانه‌های کوچکی هست. بعد از ساخت، کسی آن‌ها را نمی‌دید.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[The marks helped the workers put each brick in its place. Nobody had to know the whole picture. Read the mark, place the brick, take the next one.]{lang=en} [نشانه‌ها کمک می‌کردند هر آجر سر جایش برود. لازم نبود کسی کل تصویر را بداند. نشانه را بخوان، آجر را بگذار، بعدی را بردار.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[A list of clear steps like this is an algorithm. A program is an algorithm written in a language a computer can follow, such as Python or R.]{lang=en} [به چنین فهرستی از قدم‌های روشن، الگوریتم می‌گویند. برنامه همان الگوریتم است که به زبانی مثل پایتون یا R نوشته شده تا کامپیوتر اجرایش کند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="halve"}
+
+::: {.step v="0"}
+
+## [Find one name among a thousand.]{lang=en} [یک نام را بین هزار نام پیدا کن.]{lang=fa} {#search}
+
+[You have a list of 1,024 names in alphabetical order. You could check them one by one. In the worst case that is 1,024 looks.]{lang=en} [فهرستی از ۱٬۰۲۴ نام به ترتیب الفبا داری. می‌توانی یکی‌یکی نگاه کنی. در بدترین حالت، ۱٬۰۲۴ بار.]{lang=fa}
+
+:::
+
+::: {.step v="0.4"}
+
+[Or open the list in the middle and ask: before or after? One question removes half of the names.]{lang=en} [یا فهرست را از وسط باز کن و بپرس: قبل از این یا بعد از این؟ یک سؤال، نصف نام‌ها را کنار می‌گذارد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Ten questions are enough. For a million names, twenty. A better method often helps more than a faster computer.]{lang=en} [ده سؤال کافی است. برای یک میلیون نام، بیست سؤال. روش بهتر اغلب بیشتر از کامپیوتر سریع‌تر کمک می‌کند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="commits"}
+
+::: {.step v="0.25"}
+
+## [Save every step, not only the last.]{lang=en} [همهٔ قدم‌ها را ذخیره کن، نه فقط آخری را.]{lang=fa} {#git}
+
+[You change a file, and the next day you are sorry. Git keeps every version you save. Drag to move back and forth in time.]{lang=en} [فایلی را عوض می‌کنی و فردا پشیمان می‌شوی. گیت هر نسخه‌ای را که ذخیره کنی نگه می‌دارد. بکش تا در زمان عقب و جلو بروی.]{lang=fa}
+
+:::
+
+::: {.step v="0.75"}
+
+[A branch is a safe side road. Try your idea there. The main road stays as it was.]{lang=en} [شاخه یک راه فرعی امن است. فکر تازه را آنجا امتحان کن. راه اصلی همان‌طور که بود می‌ماند.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[If the idea works, join the two roads. If not, leave it. In six months this history will tell you what you did and why.]{lang=en} [اگر فکرت جواب داد، دو راه را یکی کن. اگر نه، رهایش کن. شش ماه بعد، همین تاریخچه به تو می‌گوید چه کردی و چرا.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Write the steps for making tea so that a person who has never seen a kitchen could follow them. Give the list to a friend and watch where they get stuck.]{lang=en} [قدم‌های دم‌کردن چای را طوری بنویس که کسی که هرگز آشپزخانه ندیده هم بتواند انجامش بدهد. فهرست را به دوستت بده و ببین کجا گیر می‌کند.]{lang=fa}
+
+[That is what debugging feels like.]{lang=en} [رفع اشکالِ برنامه همین حس را دارد.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+
+- [Basic local alignment search tool](https://doi.org/10.1016/S0022-2836(05)80360-2)
+
+  [Altschul and others. Journal of Molecular Biology, 1990]{.by}
+
+  [BLAST. A clever search that made it possible to compare a sequence with a whole library.]{lang=en} [BLAST. جست‌وجوی هوشمندانه‌ای که مقایسهٔ یک توالی با یک کتابخانهٔ کامل را ممکن کرد.]{lang=fa}
+
+- [Ten Simple Rules for Taking Advantage of Git and GitHub](https://doi.org/10.1371/journal.pcbi.1004947)
+
+  [Perez-Riverol and others. PLOS Computational Biology, 2016]{.by}
+
+  [How scientists use Git, step by step.]{lang=en} [دانشمندان چطور از گیت استفاده می‌کنند، قدم‌به‌قدم.]{lang=fa}
+
+- [Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510)
+
+  [Wilson and others. PLOS Computational Biology, 2017]{.by}
+
+  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده را شروع کرده است.]{lang=fa}
+
+- [Array programming with NumPy](https://doi.org/10.1038/s41586-020-2649-2)
+
+  [Harris and others. Nature, 2020]{.by}
+
+  [The library under most scientific work in Python.]{lang=en} [کتابخانه‌ای که زیرِ بیشتر کارهای علمی در پایتون است.]{lang=fa}
+
+:::::
+
+<details class="more"><summary><span lang="en">Tools, courses and a short Git tutorial</span><span lang="fa">ابزارها، دوره‌ها و آموزش کوتاه گیت</span></summary>
+
+:::: {.keep}
+
+[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+
+- *Bioinformatics Data Skills* by Vince Buffalo
 
 
 
-# Operating system Linux
-## Linux basic resources
-### Books
-### Online courses
-
-## Linux advanced resources
-### Books
-### Online courses
-
-## Linux persian reources
-
-## Linux fast tutorial
 
 
-# Git and Github
 
-## Git basic resources
 
-### Books
+
+### Git and Github
+
+### Git basic resources
+
+#### Books
 - [head first git](https://i-love-git.com/)
 
-### Online courses
+#### Online courses
 - [git - the simple guide - no deep shit!](https://rogerdudler.github.io/git-guide/)
 - [Git Tutorial - Medium by Jaaeehoonkim](https://medium.com/@jaaeehoonkim/git-tutorial-1-31d0b1db1940)
 
-## Git advanced resources
-### Books
+### Git advanced resources
+#### Books
 - The best and most reliable: [Free book of Pro Git](https://git-scm.com/book/en/v2)  
 - [Happy Git and GitHub for the useR](https://happygitwithr.com/)
 
-### Online courses
+#### Online courses
 - [Introduction to Git and GitHub](https://www.coursera.org/learn/introduction-git-github) on Coursera
 
-## Git persian reources
+### Git persian reources
 - [ دوره رایگان، جذاب و خیلییی کوتاه گیت جادی تو فرادرس](https://faradars.org/courses/fvgit9609-git-github-gitlab)  
 - [Milad Bahrami youtube playlist](https://www.youtube.com/playlist?list=PLhpS3tgUDZcpamFNTdjXyRKzFGaBAkcLq)  
 - [Ashkan Rahmani youtube playlist](https://www.youtube.com/playlist?list=PLG-hncsy5aQ4keIG-pNoGj-zzU7TpFNPR)  
@@ -47,18 +171,18 @@
 - [Sarvin Style Coding youtube video](https://www.youtube.com/watch?v=xDdal3QSypE)  
 
 
-## Git fast tutorial
+### Git fast tutorial
 <div style="text-align: center">
 ![Source: Google Images](./images/git/git_finalfinal.jpg){.image width="700px"}
 </div>
 
-### What is Version Control?
+#### What is Version Control?
 
 Imagine you're writing a research paper. You make changes, save different versions, and sometimes want to go back to previous versions. Version control is like having a time machine for your files - it helps you track changes, collaborate with others, and maintain a history of your work.
 
 Git was made by Linus Torvalds, the same person who made Linux! It is like a super-powered save system. Instead of saving files with names like `paper_FINAL_final_UPDATED_NEW.docx` or `proj_NEW_LASTEST.R`, Git keeps track of all changes automatically.
 
-### Basic Git Concepts & Commands
+#### Basic Git Concepts & Commands
 
 - **Repository (Repo)**: Think of it as a project folder that Git watches. Like a photo album that keeps track of all your project's versions. **Local repo** is a copy of the remote repo on your computer. **Remote repo** can be the version stored on GitHub or GitLab.
 
@@ -91,11 +215,11 @@ git commit -m "Description of changes"
 # See your project history
 git log
 
-# Reset your branch to the latest commit
+# Reset your branch to the latest commit. Careful: this deletes every change you have not committed
 git reset --hard
 ```
 
-### GitHub: Your Project's Home on the Internet
+#### GitHub: Your Project's Home on the Internet
 
 ![GitHub vs Bitbucket vs GitLab](./images/git/github.jpg)
 
@@ -114,7 +238,7 @@ git push
 
 ```
 
-### Common Scenarios and Best Practices
+#### Common Scenarios and Best Practices
 
 When working with Git, follow these key practices: write short & clear commit messages to document changes, create feature branches for new work, keep your local copy updated regularly, and review changes before committing. For beginners, **start with basic commands and simple projects**, you can utilize visual tools like GitHub Desktop or VS Code's Git integration but I prefer to use the command line (more straightforward), learn from mistakes. Git maintains history so you can always revert!!
 
@@ -153,39 +277,35 @@ What usually happens daily:
 </div>
 
 
-# R
-## Link to fast tutorial
+### R
 
-## R basic resources
 
-### Books
 
-### Online courses
 
-## R advanced resources
 
-### Books
 
-### Online courses
 
-## R persian reources  
+### R persian reources  
   - *R for Data Science* by Hadley Wickham
   - [R Programming](https://www.coursera.org/learn/r-programming) on Coursera  
 
-## R fast tutorial
 
-# Python
+### Python
 
-## Python basic resources
-### Books
+### Python basic resources
+#### Books
   - *Python for Biologists* by Martin Jones
-### Online courses
 
-## Python advanced resources
-### Books
-### Online courses
+### Python advanced resources
+#### Online courses
   - [Python for Data Science and AI](https://www.coursera.org/learn/python-for-applied-data-science-ai) on Coursera
 
-## Python persian reources
+::::
 
-## Python fast tutorial
+</details>
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+```

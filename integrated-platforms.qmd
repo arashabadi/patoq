@@ -1,17 +1,174 @@
-# Integrated Platforms, Tools, and Technologies
+---
+title: "Working at scale | کار در مقیاس بزرگ"
+toc: false
+number-sections: false
+page-layout: custom
+---
 
-## Version Control: Git & GitHub
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="road"}
+
+# [How do you finish a job that is too long for one computer?]{lang=en} [کاری را که برای یک کامپیوتر زیادی بزرگ است، چطور تمام می‌کنی؟]{lang=fa}
+
+[Split it into stations. Save the result at each one. Write down exactly how it was done.]{lang=en} [آن را به چند ایستگاه تقسیم کن. نتیجهٔ هر ایستگاه را ذخیره کن. دقیق بنویس چطور انجام شد.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="road"}
+
+::: {.step v="0"}
+
+## [Nobody rode the whole way.]{lang=en} [هیچ‌کس همهٔ راه را نمی‌رفت.]{lang=fa} {#workflow-management-systems}
+
+[The Royal Road joined Sardis to Susa, about 2,500 kilometres. There were stations along the way. Drag the rider.]{lang=en} [راه شاهی سارد را به شوش وصل می‌کرد، حدود ۲۵۰۰ کیلومتر. در طول راه ایستگاه‌هایی بود. سوار را بکش.]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[Herodotus wrote that royal messengers passed the letter from one rider to the next. Each rider had to know only one part of the road.]{lang=en} [هرودوت نوشته است پیک‌های شاهی نامه را دست‌به‌دست می‌رساندند. هر سوار فقط باید یک بخش از راه را می‌شناخت.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[A pipeline works in the same way: read, check, align, count, report. Every station saves its result. If one fails, you start again from there and not from the beginning.]{lang=en} [پایپ‌لاین هم همین‌طور کار می‌کند: خواندن، بررسی، هم‌ترازی، شمارش، گزارش. هر ایستگاه نتیجه‌اش را ذخیره می‌کند. اگر یکی خراب شد، از همان‌جا دوباره شروع می‌کنی، نه از اول.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="box"}
+
+::: {.step v="0"}
+
+## [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کند!]{lang=fa} {#devops-for-bioinformatics}
+
+[The same data and the same code, but two different answers. The tools on the two computers have different versions.]{lang=en} [داده یکی است و کد هم یکی، ولی دو جواب متفاوت داریم. نسخهٔ ابزارها روی دو کامپیوتر فرق دارد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Put the tools in a box and send the box together with the code. The answers match. The box is called a container. Docker and Apptainer make them.]{lang=en} [ابزارها را داخل یک جعبه بگذار و جعبه را همراه کد بفرست. جواب‌ها یکی می‌شوند. اسم این جعبه کانتینر است. داکر و اپتینر آن را می‌سازند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="workers"}
+
+::: {.step v="0"}
+
+## [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تمام می‌کنند؟]{lang=fa} {#high-performance-computing-hpc}
+
+[One worker has 24 small tasks. Each takes an hour. Starting and joining the results takes six more hours.]{lang=en} [یک کارگر ۲۴ کار کوچک دارد. هرکدام یک ساعت طول می‌کشد. شروع کردن و جمع کردن نتیجه‌ها هم شش ساعت دیگر می‌برد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[With twelve workers the middle becomes very short. The start and the end do not. So the whole job goes from 30 hours to 8, not to 2 and a half.]{lang=en} [با دوازده کارگر، بخش وسط خیلی کوتاه می‌شود. شروع و پایان نه. پس کل کار از ۳۰ ساعت به ۸ ساعت می‌رسد، نه به دو ساعت و نیم.]{lang=fa}
+
+:::
+
+::: {.step v="0.3"}
+
+[[]{#cloud-computing-and-data-management}A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی را یک‌جا به تو می‌دهد. فضای ابری آن‌ها را ساعتی اجاره می‌دهد. اول یک کار کوچک را امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شوند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="axis"}
+
+::: {.step v="0"}
+
+## [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گوید.]{lang=fa} {#data-visualization-techniques}
+
+[Two numbers: 96 and 98. The chart starts at zero, and the bars look almost the same. They are almost the same.]{lang=en} [دو عدد داریم: ۹۶ و ۹۸. نمودار از صفر شروع می‌شود و ستون‌ها تقریباً هم‌اندازه‌اند. واقعاً هم تقریباً برابرند.]{lang=fa}
+
+:::
+
+::: {.step v="0.98"}
+
+[Move the start of the axis up. Not one number has changed, but the right bar now looks far taller.]{lang=en} [شروع محور را بالا ببر. هیچ عددی عوض نشده، ولی ستون راست حالا خیلی بلندتر دیده می‌شود.]{lang=fa}
+
+:::
+
+::: {.step v="0.3"}
+
+[When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.]{lang=en} [هر وقت ستون دیدی، اول پایین محور را نگاه کن. وقتی خودت می‌کشی، نقطه‌ها را هم نشان بده تا دیگران ببینند پشت ستون چیست.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Take one small analysis you did by hand. Write it as three steps, each reading one file and writing one file. Delete the last file and run it again.]{lang=en} [یک تحلیل کوچک را که دستی انجام داده‌ای بردار. آن را در سه قدم بنویس، هر قدم یک فایل بخواند و یک فایل بنویسد. فایل آخر را پاک کن و دوباره اجرا کن.]{lang=fa}
+
+[If it comes back the same, you have built your first pipeline.]{lang=en} [اگر همان برگشت، اولین پایپ‌لاینت را ساخته‌ای.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+
+- [Nextflow enables reproducible computational workflows](https://doi.org/10.1038/nbt.3820)
+
+  [Di Tommaso and others. Nature Biotechnology, 2017]{.by}
+
+  [Pipelines that give the same answer on every computer.]{lang=en} [پایپ‌لاین‌هایی که روی هر کامپیوتر همان جواب را می‌دهند.]{lang=fa}
+
+- [Sustainable data analysis with Snakemake](https://doi.org/10.12688/f1000research.29032.2)
+
+  [Mölder and others. F1000Research, 2021]{.by}
+
+  [Another way to write pipelines, close to Python.]{lang=en} [راه دیگری برای نوشتن پایپ‌لاین، نزدیک به پایتون.]{lang=fa}
+
+- [Bioconda: sustainable and comprehensive software distribution for the life sciences](https://doi.org/10.1038/s41592-018-0046-7)
+
+  [Grüning and others. Nature Methods, 2018]{.by}
+
+  [Install biology tools without fighting your computer.]{lang=en} [نصب ابزارهای زیستی بدون دعوا با کامپیوتر.]{lang=fa}
+
+- [Beyond Bar and Line Graphs](https://doi.org/10.1371/journal.pbio.1002128)
+
+  [Weissgerber and others. PLOS Biology, 2015]{.by}
+
+  [Why you should show the points behind the bars.]{lang=en} [چرا باید نقطه‌های پشت ستون‌ها را نشان بدهی.]{lang=fa}
+
+- [The FAIR Guiding Principles](https://doi.org/10.1038/sdata.2016.18)
+
+  [Wilkinson and others. Scientific Data, 2016]{.by}
+
+  [How to share data so that others can really use it.]{lang=en} [چطور داده را به اشتراک بگذاری که دیگران واقعاً بتوانند استفاده کنند.]{lang=fa}
+
+:::::
+
+<details class="more"><summary><span lang="en">Tools, courses and books</span><span lang="fa">ابزارها، دوره‌ها و کتاب‌ها</span></summary>
+
+:::: {.keep}
+
+[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+
+### Version Control: Git & GitHub
 <div style="text-align: center">
 ![Source: Google Images](./images/git/git_finalfinal.jpg){.image width="700px"}
 </div>
 
-### What is Version Control?
+#### What is Version Control?
 
 Imagine you're writing a research paper. You make changes, save different versions, and sometimes want to go back to previous versions. Version control is like having a time machine for your files - it helps you track changes, collaborate with others, and maintain a history of your work.
 
 Git was made by Linus Torvalds, the same person who made Linux! It is like a super-powered save system. Instead of saving files with names like `paper_FINAL_final_UPDATED_NEW.docx` or `proj_NEW_LASTEST.R`, Git keeps track of all changes automatically.
 
-### Basic Git Concepts & Commands
+#### Basic Git Concepts & Commands
 
 - **Repository (Repo)**: Think of it as a project folder that Git watches. Like a photo album that keeps track of all your project's versions. **Local repo** is a copy of the remote repo on your computer. **Remote repo** can be the version stored on GitHub or GitLab.
 
@@ -44,11 +201,11 @@ git commit -m "Description of changes"
 # See your project history
 git log
 
-# Reset your branch to the latest commit
+# Reset your branch to the latest commit. Careful: this deletes every change you have not committed
 git reset --hard
 ```
 
-### GitHub: Your Project's Home on the Internet
+#### GitHub: Your Project's Home on the Internet
 
 ![GitHub vs Bitbucket vs GitLab](./images/git/github.jpg)
 
@@ -67,7 +224,7 @@ git push
 
 ```
 
-### Common Scenarios and Best Practices
+#### Common Scenarios and Best Practices
 
 When working with Git, follow these key practices: write short & clear commit messages to document changes, create feature branches for new work, keep your local copy updated regularly, and review changes before committing. For beginners, **start with basic commands and simple projects**, you can utilize visual tools like GitHub Desktop or VS Code's Git integration but I prefer to use the command line (more straightforward), learn from mistakes. Git maintains history so you can always revert!!
 
@@ -105,7 +262,7 @@ What usually happens daily:
 ![Git and B Cell Analogy!](./images/git/git-bcell-r.png){.image width="500px"}
 </div>
 
-### Learning resources 
+#### Learning resources 
 - [git - the simple guide - no deep shit!](https://rogerdudler.github.io/git-guide/)
 - [Git Tutorial - Medium by Jaaeehoonkim](https://medium.com/@jaaeehoonkim/git-tutorial-1-31d0b1db1940)
 - The best and most reliable: [Free book of Pro Git](https://git-scm.com/book/en/v2)
@@ -116,10 +273,10 @@ What usually happens daily:
 ![Git Cheat Sheet! [PDF](https://wizardzines.com/git-cheat-sheet.pdf)](./images/git/git-cheat-sheet.png){.image width="500px"}
 </div>
 
-## DevOps for Bioinformatics
+### DevOps for Bioinformatics
 > DevOps is a set of practices that combines software development (Dev) and operations (Ops) to improve collaboration and speed of delivery. Bioinformatitians need it to make their pipelines reproducible, scalable, and efficient.
 
-### Key Concepts
+#### Key Concepts
 - Continuous Integration/Continuous Deployment (CI/CD)
 - Infrastructure as Code (IaC)
 - Container Orchestration
@@ -127,7 +284,7 @@ What usually happens daily:
 - Monitoring and Logging
 - Reproducible Environments
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [Docker](https://www.docker.com/) - Containerization
   - [Singularity](https://sylabs.io/singularity/) - Container Platform for HPC
@@ -138,12 +295,8 @@ What usually happens daily:
   - [Grafana](https://grafana.com/) - Visualization and Monitoring
 
 - **Learning Resources**:
-  - [Docker for Bioinformatics](https://www.ebi.ac.uk/training/online/courses/docker-bioinformatics/)
-  - [Bioconda](https://bioconda.github.io/) - Package Management
-  - [Bioconductor Docker](https://www.bioconductor.org/help/docker/) - R/Bioconductor Containers
-  - [BioContainers](https://biocontainers.pro/) - Container Registry for Bioinformatics
 
-### Essential DevOps Skills for Bioinformaticians
+#### Essential DevOps Skills for Bioinformaticians
 
 1. **Containerization**
    - Creating reproducible environments
@@ -171,7 +324,7 @@ What usually happens daily:
    - Access control
    - Example: Implementing secure data transfer protocols
 
-### Common DevOps Workflows in Bioinformatics
+#### Common DevOps Workflows in Bioinformatics
 
 1. **Pipeline Development**
    ```yaml
@@ -211,7 +364,7 @@ What usually happens daily:
    }
    ```
 
-### Best Practices
+#### Best Practices
 
 1. **Version Control**
    - Use Git for all code and configuration
@@ -239,16 +392,16 @@ What usually happens daily:
    - Implement caching strategies 
 
 
-## Workflow Management Systems
+### Workflow Management Systems
 
-### Key Concepts
+#### Key Concepts
 - Pipeline Automation
 - Reproducible Analysis
 - Resource Management
 - Parallel Processing
 - Error Handling
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [Nextflow](https://www.nextflow.io/) - Workflow Management System
   - [Snakemake](https://snakemake.readthedocs.io/) - Workflow Management System
@@ -260,7 +413,7 @@ What usually happens daily:
   - [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html)
   - [CWL User Guide](https://www.commonwl.org/user_guide/)
 
-### Essential Workflow Management Skills
+#### Essential Workflow Management Skills
 
 1. **Pipeline Design**
    - Modular workflow components
@@ -286,7 +439,7 @@ What usually happens daily:
    - Performance monitoring
    - Example: Implementing logging and monitoring in workflows
 
-### Common Workflow Patterns
+#### Common Workflow Patterns
 
 1. **Data Processing Pipeline**
    ```groovy
@@ -339,16 +492,16 @@ What usually happens daily:
    }
    ```
 
-## SaaS Platforms
+### SaaS Platforms
 
-### Key Concepts
+#### Key Concepts
 - Cloud-Based Bioinformatics Tools
 - Web-Based Analysis Platforms
 - Collaborative Research Environments
 - Data Sharing and Management
 - Workflow Automation
 
-### Recommended Resources
+#### Recommended Resources
 - **Platforms**:
   - [Galaxy](https://galaxyproject.org/) - Web-based platform for data analysis
   - [BaseSpace](https://basespace.illumina.com/) - Illumina's cloud platform
@@ -359,16 +512,16 @@ What usually happens daily:
   - [Galaxy Training Network](https://training.galaxyproject.org/)
   - [BaseSpace Learning Center](https://basespace.illumina.com/learn)
 
-## Cloud Computing and Data Management
+### Cloud Computing and Data Management
 
-### Key Concepts
+#### Key Concepts
 - Cloud Infrastructure (AWS, GCP, Azure)
 - Containerization (Docker, Singularity)
 - Workflow Management
 - Data Storage and Transfer
 - Cost Optimization
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [AWS Genomics CLI](https://aws.amazon.com/genomics-cli/) - Genomics on AWS
   - [Terraform](https://www.terraform.io/) - Infrastructure as Code
@@ -379,16 +532,16 @@ What usually happens daily:
   - [AWS Genomics Workshop](https://aws.amazon.com/genomics/)
   - [Nextflow Training](https://www.nextflow.io/docs/latest/getstarted.html)
 
-## High-Performance Computing (HPC)
+### High-Performance Computing (HPC)
 
-### Key Concepts
+#### Key Concepts
 - Cluster Computing
 - Parallel Processing
 - Job Scheduling
 - Resource Management
 - Performance Optimization
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [SLURM](https://slurm.schedmd.com/) - Job Scheduler
   - [OpenMPI](https://www.open-mpi.org/) - Message Passing Interface
@@ -399,16 +552,16 @@ What usually happens daily:
   - [HPC Carpentry](https://hpc-carpentry.org/)
   - [SLURM Documentation](https://slurm.schedmd.com/documentation.html)
 
-## Data Visualization Techniques
+### Data Visualization Techniques
 
-### Key Concepts
+#### Key Concepts
 - Scientific Visualization
 - Interactive Dashboards
 - Statistical Graphics
 - Network Visualization
 - 3D Visualization
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [Plotly](https://plotly.com/) - Interactive Visualization
   - [Tableau](https://www.tableau.com/) - Data Visualization
@@ -416,19 +569,17 @@ What usually happens daily:
   - [BioRender](https://biorender.com/) - Scientific Illustration
 
 - **Learning Resources**:
-  - [Data Visualization Course](https://www.ebi.ac.uk/training/online/courses/data-visualisation/)
-  - [Plotly Python Documentation](https://plotly.com/python/)
 
-## Big Data Analysis
+### Big Data Analysis
 
-### Key Concepts
+#### Key Concepts
 - Distributed Computing
 - Data Processing Frameworks
 - Machine Learning at Scale
 - Real-time Analytics
 - Data Warehousing
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [Apache Spark](https://spark.apache.org/) - Distributed Computing
   - [Hadoop](https://hadoop.apache.org/) - Distributed Storage
@@ -438,3 +589,13 @@ What usually happens daily:
 - **Learning Resources**:
   - [Spark Documentation](https://spark.apache.org/docs/latest/)
   - [Dask Tutorial](https://tutorial.dask.org/)
+
+::::
+
+</details>
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+```

@@ -1,0 +1,59 @@
+/* First page: garden water runs along one line, and Mirza walks it from question to question. */
+#home { color: var(--text); font-family: var(--font); position: relative; }
+#home :is(h1, h2, h3, p) { margin: 0; }
+#home[lang='fa'] [lang='en'], #home[lang='en'] [lang='fa'] { display: none !important; }
+#home main { overflow: clip; position: relative; }
+.channel { height: 100%; inset: 0; pointer-events: none; position: absolute; width: 100%; z-index: 1; }
+.channel path { fill: none; stroke-linejoin: round; } .channel .way { stroke: var(--text); stroke-width: 3.4; } .channel .water { stroke: var(--water); stroke-width: 11; } .channel .flow { stroke: var(--text); stroke-dasharray: 3 26; stroke-linecap: round; stroke-width: 2.6; animation: flow 1.1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -29; } }
+
+.open { height: calc(100svh - var(--head)); max-height: 60rem; min-height: 35rem; position: relative; }
+.open-words { inset-block-end: calc(27% + 6.4rem); inset-inline-start: var(--edge); position: absolute; z-index: 3; }
+#home h1 { font-size: clamp(3.8rem, 11vw, 10rem); font-weight: 600; letter-spacing: -.055em; line-height: .95; }
+#home[lang='fa'] h1 { font-size: clamp(3.6rem, 9.4vw, 8.4rem); letter-spacing: 0; line-height: 1.3; }
+#home .open-words p { color: var(--muted); font-size: 1.25rem; margin-top: .8rem !important; }
+.garden { bottom: 27%; height: min(76%, 34rem); inset-inline-end: 0; position: absolute; width: min(56vw, 56rem); } #home[dir='rtl'] .garden { transform: scaleX(-1); }
+.garden .tree { animation: sway 6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; } .garden .tree:nth-of-type(even) { animation-delay: -2.4s; animation-duration: 7.5s; }
+@keyframes sway { 0%, 100% { transform: rotate(-.7deg); } 50% { transform: rotate(.9deg); } }
+.open-go { align-items: center; display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; inset-inline: var(--edge); position: absolute; top: calc(73% + 2.2rem); z-index: 3; }
+.open-go .lb-enter { margin: 0; }
+.open-go a:not(.lb-enter) { align-items: center; border-bottom: 2px solid var(--mirza); color: var(--text); display: inline-flex; font-weight: 600; min-height: 2.4rem; text-decoration: none; }
+
+/* A stretch of the line. What belongs to it hangs below, he walks above */
+.part { padding: 5.5rem calc(var(--edge) + 1.4rem) 0; position: relative; scroll-margin-top: 1rem; }
+#home h2 { border: 0; font-size: clamp(2.1rem, 4.6vw, 4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; padding: 0; }
+#home[lang='fa'] h2 { font-size: clamp(1.9rem, 3.9vw, 3.3rem); letter-spacing: 0; line-height: 1.5; }
+.run { height: 6.6rem; margin-inline: calc(var(--edge) * -1); }
+.doors { display: grid; gap: 0 2rem; grid-template-columns: repeat(4, 1fr); margin-top: 3rem; } .doors.n3 { grid-template-columns: repeat(3, 1fr); } .doors.n1 { grid-template-columns: 1fr; }
+.doors a { color: var(--text); display: block; text-decoration: none; }
+.thing { align-items: flex-end; display: flex; height: 11rem; justify-content: center; } .thing svg { display: block; height: 9.6rem; max-width: 100%; overflow: visible; transform-origin: 50% 100%; transition: transform 380ms cubic-bezier(.3, 1.9, .5, 1); width: auto; }
+.doors a:is(:hover, :focus-visible) .thing svg { transform: translateY(-3px) rotate(-1.4deg) scale(1.05); } .doors a:active .thing svg { transform: scale(1.04, .93); }
+.doors b, .rest b { display: block; font-size: 1.32rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; margin-top: 1.3rem; } .doors small, .rest small { color: var(--muted); display: block; font-size: 1.04rem; font-weight: 400; line-height: 1.45; margin-top: .25rem; } #home[lang='fa'] :is(.doors, .rest) :is(b, small) { letter-spacing: 0; line-height: 1.8; } .doors a:hover b { color: var(--gold); }
+.wide .thing { height: 15rem; justify-content: flex-start; } .wide .thing svg { height: 14.4rem; }
+#home .lead { color: var(--muted); font-size: 1.25rem; margin-top: .7rem; }
+.makers { display: grid; gap: 1rem 4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); list-style: none; margin: 1.8rem 0 0; padding: 0; } .makers a { color: var(--text); display: inline-block; text-decoration: none; } .makers b { display: block; font-size: clamp(1.7rem, 3.1vw, 2.7rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; } .makers small { border-bottom: 2px solid var(--mirza); color: var(--muted); display: inline-block; font-size: 1.08rem; margin-top: .45rem; padding-bottom: .15rem; } .makers a:hover b { color: var(--gold); } #home[lang='fa'] .makers { direction: rtl; } #home[lang='fa'] .makers a { direction: ltr; text-align: right; }
+#home .everyone { font-size: clamp(1.25rem, 1.9vw, 1.55rem); line-height: 1.5; margin-top: 2.2rem; max-width: 40rem; } #home[lang='fa'] .everyone { line-height: 1.95; }
+#home .join { color: var(--muted); font-size: 1.1rem; margin-top: 1.6rem; } .join a { color: var(--text); text-decoration-color: var(--mirza); text-decoration-thickness: 2px; text-underline-offset: .28em; }
+
+.rest { display: grid; gap: 0 2rem; } .rest.three { grid-template-columns: repeat(3, 1fr); } .rest a { color: var(--text); text-decoration: none; } .rest a:hover b { color: var(--gold); }
+.gather { margin: 5rem 0 0; } .gather img { border-radius: var(--radius); display: block; height: auto; width: 100%; } .gather figcaption { color: var(--muted); display: flex; flex-wrap: wrap; font-size: 1rem; gap: .3rem 2rem; justify-content: space-between; margin-top: .8rem; } .gather a { color: var(--text); }
+#home details { margin: 2.5rem 0 0; max-width: 46rem; } #home summary { color: var(--text); cursor: pointer; font-weight: 600; min-height: 2.75rem; } #home details p { color: var(--muted); }
+#home footer { align-items: center; color: var(--muted); display: flex; flex-wrap: wrap; font-size: 1rem; gap: .6rem 2rem; justify-content: space-between; padding: 3.5rem calc(var(--edge) + 1.4rem) 2.5rem; } #home footer a { color: var(--text); }
+
+/* Mirza */
+.walker { color: var(--text); height: 62px; left: 0; margin: -61px 0 0 -27px; position: absolute; top: 0; width: 54px; will-change: transform; z-index: 5; }
+.walker button { background: none; border: 0; color: inherit; cursor: pointer; height: 100%; padding: 0; width: 100%; } .walker svg { display: block; overflow: visible; width: 100%; } .walker .body { transition: scale 200ms; }
+.walker .lip { transform-box: fill-box; transform-origin: 50% 40%; } .walker.fly .lip { animation: spin .22s linear infinite; } @keyframes spin { 50% { transform: scaleX(-1); } }
+.speech { background: var(--text); border-radius: .85rem; color: var(--bg); font-size: 1.12rem; font-weight: 600; left: 0; line-height: 1.4; max-width: 21rem; opacity: 0; padding: .55rem .9rem; pointer-events: none; position: absolute; top: 0; transition: opacity 160ms; width: max-content; z-index: 5; } #home[lang='fa'] .speech { line-height: 1.8; }
+.speech.on { opacity: 1; } .speech.on a { pointer-events: auto; } .speech a { border-bottom: 2px solid var(--mirza); color: inherit; text-decoration: none; }
+.speech::after { background: inherit; bottom: 1rem; content: ''; height: .7rem; left: -.3rem; position: absolute; transform: rotate(45deg); width: .7rem; } .speech.over::after { display: none; } .speech.left::after { left: auto; right: -.3rem; }
+
+@media (max-width: 860px) { .doors { gap: 2.4rem 1rem; grid-template-columns: 1fr 1fr; } .rest.three { grid-template-columns: 1fr; } .rest b { margin-top: 1.1rem; } }
+@media (max-width: 680px) {
+  .part { padding: 4rem calc(var(--edge) + .8rem) 0; } .run { height: 6.2rem; }
+  .open { min-height: 36rem; } .open-words { inset-block-end: auto; top: 1.6rem; } .garden { bottom: 34%; height: 46%; width: 94vw; } .open-go { top: calc(66% + 1.6rem); } #home .open-words p { font-size: 1.12rem; }
+  .doors.n3 { grid-template-columns: 1fr 1fr; } .thing { height: 8.4rem; } .thing svg { height: 7.4rem; } .wide .thing { height: 9rem; } .wide .thing svg { height: 8.6rem; } .doors b { font-size: 1.14rem; } .doors small { font-size: 1rem; }
+  .walker { height: 50px; margin: -49px 0 0 -22px; width: 44px; } .speech { font-size: 1rem; max-width: 13.5rem; }
+}
+@media (min-width: 681px) { #home .open-words p { max-width: calc(43vw - var(--edge)); } }
+@media (max-height: 560px) and (min-width: 681px) { .open { min-height: 24rem; } #home h1 { font-size: 3.6rem !important; } .open-words { inset-block-end: calc(27% + 4.6rem); } }

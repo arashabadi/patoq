@@ -1,13 +1,146 @@
-# Biology fundamentals and resources
+---
+title: "Biology | زیست‌شناسی"
+toc: false
+number-sections: false
+page-layout: custom
+---
 
-## Key Concepts In Biology
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="seal"}
+
+# [How can the same DNA make an eye and a hand?]{lang=en} [چطور یک DNA یکسان هم چشم می‌سازد، هم دست؟]{lang=fa}
+
+[Every cell keeps the whole book, but copies only the pages it needs.]{lang=en} [هر سلول کل کتاب را نگه می‌دارد، ولی فقط از صفحه‌هایی که لازم دارد نسخه برمی‌دارد.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="seal"}
+
+::: {.step v="0.25"}
+
+## [One seal, many copies.]{lang=en} [یک مُهر، نسخه‌های زیاد.]{lang=fa} {#gene-expression}
+
+[In ancient Iran an official rolled a small carved stone over wet clay. The stone stayed the same, and the picture could be printed again and again. Drag the seal.]{lang=en} [در ایران باستان مأمور دولت یک سنگ کوچک کنده‌کاری‌شده را روی گل نرم می‌غلتاند. سنگ تغییری نمی‌کرد و نقش بارها چاپ می‌شد. مُهر را بکش.]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[Your DNA works in a similar way. The cell does not use it up. It makes copies of one part at a time.]{lang=en} [DNA تو هم شبیه همین کار می‌کند. سلول آن را مصرف نمی‌کند. هر بار از یک بخشش نسخه برمی‌دارد.]{lang=fa}
+
+:::
+
+::: {.step v="0.97"}
+
+[The copies are called RNA. A busy gene gives many copies, a quiet one gives few or none. Counting them shows what a cell is doing now.]{lang=en} [به این نسخه‌ها RNA می‌گویند. ژن پرکار نسخهٔ زیاد می‌دهد و ژن ساکت کم یا هیچ. با شمردن آن‌ها می‌فهمیم سلول الان مشغول چیست.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="codon"}
+
+::: {.step v="0.35"}
+
+## [Three letters, one block.]{lang=en} [سه حرف، یک قطعه.]{lang=fa} {#from-letters-to-protein}
+
+[A small machine called the ribosome moves along the RNA and reads three letters at a time. Each group of three adds one block to a chain. The finished chain is a protein.]{lang=en} [ماشین کوچکی به نام ریبوزوم روی RNA حرکت می‌کند و حرف‌ها را سه‌تا سه‌تا می‌خواند. هر سه حرف یک قطعه به زنجیر اضافه می‌کند. زنجیر کامل، پروتئین است.]{lang=fa}
+
+:::
+
+::: {.step v="0.99"}
+
+[These seven blocks are real. They begin the beta chain of haemoglobin, the protein that carries oxygen in your blood.]{lang=en} [این هفت قطعه واقعی‌اند. آغازِ زنجیرهٔ بتای هموگلوبین هستند، پروتئینی که اکسیژن را در خون تو می‌برد.]{lang=fa}
+
+:::
+
+::: {.step v="0.99"}
+
+[Now one letter is different: GAG has become GUG. The sixth block changes from Glu to Val. A child who receives this change from both parents has sickle cell disease.]{lang=en} [حالا فقط یک حرف فرق دارد: GAG شده GUG. قطعهٔ ششم از Glu به Val تغییر می‌کند. کودکی که این تغییر را از هر دو والد بگیرد، به کم‌خونی داسی‌شکل مبتلا می‌شود.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="pages"}
+
+::: {.step v="0"}
+
+## [One book, different pages.]{lang=en} [یک کتاب، صفحه‌های متفاوت.]{lang=fa} {#one-genome-many-cells}
+
+[This is a nerve cell. The eight bars are eight genes, and a tall bar means a busy gene. Drag slowly to the other side.]{lang=en} [این یک سلول عصبی است. هشت ستون، هشت ژن هستند و ستون بلند یعنی ژن پرکار. آرام به آن طرف بکش.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Now it is a muscle cell. No gene was added and none was removed. Only the amounts changed.]{lang=en} [حالا سلول ماهیچه شد. هیچ ژنی اضافه یا کم نشد. فقط مقدارها عوض شد.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[So a biologist asks more than “which genes are there?” The useful question is: which ones are in use, in which cell, and when?]{lang=en} [پس زیست‌شناس فقط نمی‌پرسد «چه ژن‌هایی هست؟» سؤال مفیدتر این است: کدام‌ها در حال کارند، در کدام سلول، و چه وقت؟]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Take one picture from any biology paper. Write three short lines: what was measured, what it was compared with, and one other way to explain the same picture.]{lang=en} [یک شکل از هر مقالهٔ زیست‌شناسی بردار. سه خط کوتاه بنویس: چه چیزی اندازه گرفته شد، با چه چیزی مقایسه شد، و چه توضیح دیگری برای همان شکل ممکن است.]{lang=fa}
+
+[If you can write the third line, you are already thinking like a scientist.]{lang=en} [اگر توانستی خط سوم را بنویسی، از همین حالا مثل یک دانشمند فکر می‌کنی.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+
+- [Central Dogma of Molecular Biology](https://doi.org/10.1038/227561a0)
+
+  [Crick. Nature, 1970]{.by}
+
+  [Crick explains in his own words how information moves from DNA to RNA to protein.]{lang=en} [کریک با زبان خودش توضیح می‌دهد اطلاعات چطور از DNA به RNA و پروتئین می‌رود.]{lang=fa}
+
+- [Gene Mutations in Human Haemoglobin](https://doi.org/10.1038/180326a0)
+
+  [Ingram. Nature, 1957]{.by}
+
+  [The study that found the single changed block in sickle cell haemoglobin.]{lang=en} [مطالعه‌ای که همان یک قطعهٔ عوض‌شده را در هموگلوبین داسی‌شکل پیدا کرد.]{lang=fa}
+
+- [Molecular Structure of Nucleic Acids](https://doi.org/10.1038/171737a0)
+
+  [Watson, Crick. Nature, 1953]{.by}
+
+  [One page that described the shape of DNA. It is short enough to read today.]{lang=en} [یک صفحه که شکل DNA را توضیح داد. آن‌قدر کوتاه است که همین امروز بخوانی.]{lang=fa}
+
+- [The Human Cell Atlas](https://doi.org/10.7554/eLife.27041)
+
+  [Regev and others. eLife, 2017]{.by}
+
+  [A plan to describe every kind of cell in the human body.]{lang=en} [طرحی برای شناختن همهٔ انواع سلول در بدن انسان.]{lang=fa}
+
+:::::
+
+<details class="more"><summary><span lang="en">Tools, courses and books</span><span lang="fa">ابزارها، دوره‌ها و کتاب‌ها</span></summary>
+
+:::: {.keep}
+
+[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+
+### Key Concepts In Biology
 - Molecular Biology: DNA, RNA, proteins, gene expression
 - Cell Biology: Cell structure, organelles, and functions
 - Genetics: Inheritance, genetic variation, genomics
 - Biochemistry: Metabolic pathways, enzyme kinetics
 - Biophysics: Physical principles in biological systems  
 
-## Recommended Resources
+### Recommended Resources
 - **Books**:
   - *Molecular Biology of the Cell* by Bruce Alberts
   - *Lewin's Genes* by Jocelyn E. Krebs et al.
@@ -15,5 +148,13 @@
   - *Physical Biology of the Cell* by Rob Phillips
 
 - **Online Courses**:
-  - [Introduction to Biology: The Secret of Life](https://www.edx.org/course/introduction-to-biology-the-secret-of-life) on edX
-  - [MIT OpenCourseWare: Introduction to Biology](https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/)
+
+::::
+
+</details>
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+```

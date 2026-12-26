@@ -1,17 +1,210 @@
-# Specialized Topics
+---
+title: "Designing life | طراحی زیستی"
+toc: false
+number-sections: false
+page-layout: custom
+---
 
-## Artificial Intelligence
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="griffin"}
+
+# [Can we build something new from parts nature already has?]{lang=en} [می‌شود از قطعه‌های آمادهٔ طبیعت چیز تازه‌ای ساخت؟]{lang=fa}
+
+[Sometimes. The hard part is finding out whether it really works.]{lang=en} [گاهی بله. بخش سختش این است که بفهمیم واقعاً کار می‌کند یا نه.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="griffin"}
+
+::: {.step v="0"}
+
+## [An eagle, a lion and an idea.]{lang=en} [یک عقاب، یک شیر و یک فکر.]{lang=fa} {#synthetic-biology}
+
+[Stone carvers at Persepolis made griffins: the head of an eagle, the body of a lion. Every part was known. The animal was new. Drag the parts together.]{lang=en} [سنگ‌تراشان تخت‌جمشید شیردال می‌ساختند: سر عقاب، بدن شیر. همهٔ قطعه‌ها آشنا بودند. خود جانور تازه بود. قطعه‌ها را به هم برسان.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Two such heads, back to back, were carved to stand on top of a column. In stone, any combination will stand.]{lang=en} [دو تا از این سرها را پشت به پشت تراشیدند تا بالای ستون بنشیند. در سنگ، هر ترکیبی سر پا می‌ماند.]{lang=fa}
+
+:::
+
+::: {.step v="0.9"}
+
+[Synthetic biology joins parts of genes: one that senses, one that switches, one that makes something. In a living cell the parts disturb each other, so every design has to be tested.]{lang=en} [زیست‌شناسی مصنوعی قطعه‌های ژنی را به هم وصل می‌کند: یکی حس می‌کند، یکی مثل کلید است، یکی چیزی می‌سازد. در سلول زنده، قطعه‌ها روی هم اثر می‌گذارند. پس هر طرحی را باید آزمایش کرد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="guide"}
+
+::: {.step v="0"}
+
+## [Search and cut.]{lang=en} [جست‌وجو و برش.]{lang=fa} {#genetic-engineering}
+
+[CRISPR carries a short guide. The guide slides along DNA and looks for its match. Drag it. The real guide has 20 letters, this one has 10.]{lang=en} [کریسپر یک راهنمای کوتاه همراه دارد. راهنما روی DNA حرکت می‌کند و دنبال جفتش می‌گردد. آن را بکش. راهنمای واقعی ۲۰ حرف دارد و این یکی ۱۰ حرف.]{lang=fa}
+
+:::
+
+::: {.step v="0.77"}
+
+[All the letters match, and the letters GG sit right beside it. Both are needed. Then the protein Cas9 cuts here.]{lang=en} [همهٔ حرف‌ها جور شدند و حرف‌های GG هم درست کنارش هستند. هر دو لازم است. آن‌وقت پروتئین Cas9 همین‌جا را می‌بُرد.]{lang=fa}
+
+:::
+
+::: {.step v="0.4"}
+
+[A genome has three billion letters. Another place can match almost as well, and may also be cut. Finding such places is a job for a computer.]{lang=en} [ژنوم انسان سه میلیارد حرف دارد. ممکن است جای دیگری هم تقریباً جور باشد و آن هم بریده شود. پیدا کردن چنین جاهایی کار کامپیوتر است.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="overfit"}
+
+::: {.step v="0.1"}
+
+## [The student who memorised the answers.]{lang=en} [شاگردی که جواب‌ها را حفظ کرده بود.]{lang=fa} {#artificial-intelligence}
+
+[The full dots are examples the model has seen. The curve is what it learned. A stiff curve misses the shape.]{lang=en} [نقطه‌های پر، مثال‌هایی هستند که مدل دیده است. منحنی چیزی است که یاد گرفته. منحنی خیلی خشک، شکل داده را از دست می‌دهد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Give it more freedom and it touches every dot. But look at the empty dots, which it has never seen. There it does much worse. It memorised instead of learning. This is called overfitting.]{lang=en} [آزادی بیشتری به آن بده، از همهٔ نقطه‌ها رد می‌شود. ولی نقطه‌های توخالی را ببین که هرگز ندیده است. آنجا خیلی بدتر شده. به جای یاد گرفتن، حفظ کرده. اسمش بیش‌برازش است.]{lang=fa}
+
+:::
+
+::: {.step v="0.3"}
+
+[So keep some data hidden and test on it at the end. In biology, hide whole patients or whole experiments, not just a few cells.]{lang=en} [پس بخشی از داده را کنار بگذار و آخر کار با آن امتحان کن. در زیست‌شناسی، یک بیمار یا یک آزمایش کامل را کنار بگذار، نه فقط چند سلول را.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="rare"}
+
+::: {.step v="0"}
+
+## [Your test is positive. Are you ill?]{lang=en} [جواب آزمایشت مثبت است. بیماری؟]{lang=fa} {#clinical-bioinformatics}
+
+[A thousand people take a test. It finds 90 of every 100 ill people, and it is wrong for only 5 of every 100 healthy people. That sounds good.]{lang=en} [هزار نفر آزمایش می‌دهند. آزمایش از هر ۱۰۰ بیمار ۹۰ نفر را پیدا می‌کند و از هر ۱۰۰ آدم سالم فقط دربارهٔ ۵ نفر اشتباه می‌کند. خوب به نظر می‌رسد.]{lang=fa}
+
+:::
+
+::: {.step v="0.02"}
+
+[But the disease is rare. Five healthy people in every hundred make many more gold dots than orange ones. Most positive results are false.]{lang=en} [ولی بیماری کم‌یاب است. پنج نفر از هر صد آدم سالم، نقطه‌های طلایی خیلی بیشتری از نارنجی می‌سازد. بیشترِ جواب‌های مثبت اشتباه‌اند.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[Make the disease more common. The test is exactly the same, but now a positive result means much more. Always ask: how common is it?]{lang=en} [بیماری را رایج‌تر کن. آزمایش دقیقاً همان است، ولی حالا جواب مثبت معنای بیشتری دارد. همیشه بپرس: این بیماری چقدر رایج است؟]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="dose"}
+
+::: {.step v="0.12"}
+
+## [One pill, two bodies.]{lang=en} [یک قرص، دو بدن.]{lang=fa} {#personalized-medicine}
+
+[The same pill, every twelve hours. In this body the medicine stays in the helpful range.]{lang=en} [همان قرص، هر دوازده ساعت. در این بدن، مقدار دارو در بازهٔ مفید می‌ماند.]{lang=fa}
+
+:::
+
+::: {.step v="0"}
+
+[Some people carry a gene version that clears the drug slowly. It builds up and can harm them.]{lang=en} [بعضی‌ها نسخه‌ای از یک ژن دارند که دارو را آهسته پاک می‌کند. دارو روی هم جمع می‌شود و می‌تواند آسیب بزند.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Others clear it so fast that it hardly works. For some drugs, a genetic test already helps doctors choose the dose.]{lang=en} [بعضی‌ها هم آن‌قدر زود پاکش می‌کنند که تقریباً اثر ندارد. برای بعضی داروها، همین حالا هم آزمایش ژنتیک به پزشک کمک می‌کند دوز را انتخاب کند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Find one published design, for example a small protein or a gene switch. Before you read the results, write down what would count as success.]{lang=en} [یک طراحی منتشرشده پیدا کن، مثلاً یک پروتئین کوچک یا یک کلید ژنی. پیش از خواندن نتیجه بنویس چه چیزی را موفقیت حساب می‌کنی.]{lang=fa}
+
+[Then compare it with the simplest thing that could have worked.]{lang=en} [بعد آن را با ساده‌ترین چیزی که ممکن بود جواب بدهد مقایسه کن.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+
+- [A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity](https://doi.org/10.1126/science.1225829)
+
+  [Jinek and others. Science, 2012]{.by}
+
+  [The paper that turned a bacterial defence into a tool.]{lang=en} [مقاله‌ای که دفاعِ باکتری را به یک ابزار تبدیل کرد.]{lang=fa}
+
+- [A brief history of synthetic biology](https://doi.org/10.1038/nrmicro3239)
+
+  [Cameron, Bashor, Collins. Nature Reviews Microbiology, 2014]{.by}
+
+  [How the field grew, told as a story.]{lang=en} [این حوزه چطور بزرگ شد، به شکل یک داستان.]{lang=fa}
+
+- [Deep learning: new computational modelling techniques for genomics](https://doi.org/10.1038/s41576-019-0122-6)
+
+  [Eraslan and others. Nature Reviews Genetics, 2019]{.by}
+
+  [Deep learning explained for people who know genes.]{lang=en} [یادگیری عمیق برای کسی که ژن‌ها را می‌شناسد.]{lang=fa}
+
+- [Medicine’s Uncomfortable Relationship With Math](https://doi.org/10.1001/jamainternmed.2014.1059)
+
+  [Manrai and others. JAMA Internal Medicine, 2014]{.by}
+
+  [The positive test question, asked in a real hospital. Most answers were wrong.]{lang=en} [همان سؤال جواب مثبت، در یک بیمارستان واقعی. بیشترِ جواب‌ها اشتباه بود.]{lang=fa}
+
+- [CPIC: Clinical Pharmacogenetics Implementation Consortium](https://doi.org/10.1038/clpt.2010.279)
+
+  [Relling, Klein. Clinical Pharmacology & Therapeutics, 2011]{.by}
+
+  [The group that turns gene results into dosing advice.]{lang=en} [گروهی که نتیجهٔ ژن‌ها را به راهنمای دوز تبدیل می‌کند.]{lang=fa}
+
+- [De novo design of protein structure and function with RFdiffusion](https://doi.org/10.1038/s41586-023-06415-8)
+
+  [Watson and others. Nature, 2023]{.by}
+
+  [Proteins that never existed, designed by a model and tested in the lab.]{lang=en} [پروتئین‌هایی که هرگز وجود نداشتند؛ با مدل طراحی و در آزمایشگاه امتحان شدند.]{lang=fa}
+
+:::::
+
+<details class="more"><summary><span lang="en">Tools, courses and books</span><span lang="fa">ابزارها، دوره‌ها و کتاب‌ها</span></summary>
+
+:::: {.keep}
+
+[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+
+### Artificial Intelligence
 
 See [Research in the AI era](research-directions.qmd) for recent evidence, competing perspectives and the implications for learning bioinformatics.
 
-### Key Concepts
+#### Key Concepts
 - Machine Learning in Bioinformatics
 - Deep Learning for Genomics
 - Natural Language Processing
 - Computer Vision in Biology
 - Reinforcement Learning
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [TensorFlow](https://www.tensorflow.org/) - Deep Learning Framework
   - [PyTorch](https://pytorch.org/) - Machine Learning Library
@@ -19,19 +212,17 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [Keras](https://keras.io/) - Deep Learning API
 
 - **Learning Resources**:
-  - [Deep Learning for Genomics](https://www.ebi.ac.uk/training/online/courses/deep-learning-genomics/)
-  - [Machine Learning for Bioinformatics](https://www.coursera.org/learn/machine-learning-bioinformatics)
 
-## Clinical Bioinformatics
+### Clinical Bioinformatics
 
-### Key Concepts
+#### Key Concepts
 - Clinical Genomics
 - Precision Medicine
 - Medical Imaging Analysis
 - Clinical Decision Support
 - Healthcare Data Integration
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [OMIM](https://www.omim.org/) - Online Mendelian Inheritance in Man
   - [ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/) - Clinical Variants Database
@@ -39,19 +230,17 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [Monarch Initiative](https://monarchinitiative.org/) - Disease Analysis
 
 - **Learning Resources**:
-  - [Clinical Bioinformatics Course](https://www.ebi.ac.uk/training/online/courses/clinical-bioinformatics/)
-  - [Precision Medicine Training](https://www.ebi.ac.uk/training/online/courses/precision-medicine/)
 
-## Agricultural Bioinformatics
+### Agricultural Bioinformatics
 
-### Key Concepts
+#### Key Concepts
 - Plant Genomics
 - Crop Improvement
 - Agricultural Metagenomics
 - Plant-Microbe Interactions
 - Agricultural Biotechnology
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [Ensembl Plants](https://plants.ensembl.org/) - Plant Genomics
   - [Gramene](https://www.gramene.org/) - Plant Comparative Genomics
@@ -59,19 +248,17 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [PlantGDB](http://www.plantgdb.org/) - Plant Genome Database
 
 - **Learning Resources**:
-  - [Plant Bioinformatics Course](https://www.ebi.ac.uk/training/online/courses/plant-bioinformatics/)
-  - [Agricultural Genomics Resources](https://www.ebi.ac.uk/training/online/courses/agricultural-genomics/)
 
-## Synthetic Biology
+### Synthetic Biology
 
-### Key Concepts
+#### Key Concepts
 - DNA Synthesis
 - Genetic Circuit Design
 - Metabolic Engineering
 - Cell-Free Systems
 - Bioprinting
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [SnapGene](https://www.snapgene.com/) - Molecular Biology Software
   - [Benchling](https://www.benchling.com/) - Molecular Biology Platform
@@ -79,19 +266,17 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [SynBioHub](https://synbiohub.org/) - Synthetic Biology Repository
 
 - **Learning Resources**:
-  - [Synthetic Biology Course](https://www.ebi.ac.uk/training/online/courses/synthetic-biology/)
-  - [iGEM Learning Resources](https://igem.org/Education)
 
-## Personalized Medicine
+### Personalized Medicine
 
-### Key Concepts
+#### Key Concepts
 - Pharmacogenomics
 - Individualized Treatment
 - Patient Stratification
 - Biomarker Discovery
 - Clinical Decision Making
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [PharmGKB](https://www.pharmgkb.org/) - Pharmacogenomics Knowledge Base
   - [CPIC](https://cpicpgx.org/) - Clinical Pharmacogenetics Implementation Consortium
@@ -99,19 +284,17 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [MyCancerGenome](https://www.mycancergenome.org/) - Cancer Genomics
 
 - **Learning Resources**:
-  - [Personalized Medicine Course](https://www.ebi.ac.uk/training/online/courses/personalised-medicine/)
-  - [Pharmacogenomics Training](https://www.ebi.ac.uk/training/online/courses/pharmacogenomics/)
 
-## Environmental Bioinformatics & Epidemiology
+### Environmental Bioinformatics & Epidemiology
 
-### Key Concepts
+#### Key Concepts
 - Environmental Genomics
 - Disease Surveillance
 - Pathogen Tracking
 - Environmental Monitoring
 - Public Health Informatics
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [NCBI Pathogen Detection](https://www.ncbi.nlm.nih.gov/pathogens/) - Pathogen Analysis
   - [GISAID](https://www.gisaid.org/) - Global Initiative on Sharing All Influenza Data
@@ -119,19 +302,17 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [EpiCollect](https://five.epicollect.net/) - Field Data Collection
 
 - **Learning Resources**:
-  - [Environmental Genomics Course](https://www.ebi.ac.uk/training/online/courses/environmental-genomics/)
-  - [Epidemiology Training](https://www.ebi.ac.uk/training/online/courses/epidemiology/)
 
-## Biomolecular Engineering
+### Biomolecular Engineering
 
-### Key Concepts
+#### Key Concepts
 - Protein Engineering
 - Enzyme Design
 - Biomaterials
 - Bioprocessing
 - Metabolic Engineering
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [Rosetta](https://www.rosettacommons.org/) - Protein Structure Prediction
   - [FoldX](http://foldxsuite.crg.eu/) - Protein Design
@@ -139,19 +320,17 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [Modeller](https://salilab.org/modeller/) - Protein Structure Modeling
 
 - **Learning Resources**:
-  - [Protein Engineering Course](https://www.ebi.ac.uk/training/online/courses/protein-engineering/)
-  - [Rosetta Documentation](https://www.rosettacommons.org/docs/latest/Home)
 
-## Genetic Engineering
+### Genetic Engineering
 
-### Key Concepts
+#### Key Concepts
 - CRISPR-Cas9
 - Gene Editing
 - Genome Engineering
 - Synthetic Biology
 - Genetic Modification
 
-### Recommended Resources
+#### Recommended Resources
 - **Tools and Software**:
   - [CRISPOR](http://crispor.tefor.net/) - CRISPR Design Tool
   - [CHOPCHOP](https://chopchop.cbu.uib.no/) - CRISPR Target Design
@@ -159,5 +338,13 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [CRISPR-ERA](http://crispr-era.stanford.edu/) - CRISPR Editing Design
 
 - **Learning Resources**:
-  - [CRISPR Course](https://www.ebi.ac.uk/training/online/courses/crispr/)
-  - [Genetic Engineering Resources](https://www.ebi.ac.uk/training/online/courses/genetic-engineering/) 
+
+::::
+
+</details>
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+```

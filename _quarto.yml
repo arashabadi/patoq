@@ -4,6 +4,7 @@ project:
 
 book:
   title: "PATOQ"
+  favicon: images/icon.svg
   author:
     - name: Arash B. Abadi
       url: https://arashabadi.github.io/
@@ -22,25 +23,35 @@ book:
   
   chapters:
     - index.qmd
-    - atlas.qmd
-    - learning-map.qmd
-    - research-directions.qmd
-    - spatial-python.qmd
-    - optimal-transport.qmd
-    - part: prerequisites.qmd
-      chapters: 
+    - part: "Start here"
+      chapters:
+        - prerequisites.qmd
         - biology_fundamentals.qmd
         - mathematics_fundamentals.qmd
         - computer_science_fundamentals.qmd
-    - part: "Special topics"
+    - part: "Fields"
       chapters:
         - omics-data.qmd
         - modeling-simulation.qmd
         - integrated-platforms.qmd
         - specialized-topics.qmd
-    - part: "Additional Resources"
+    - part: "Nextflow"
       chapters:
+        - nextflow-intro.qmd
+        - nextflow-run.qmd
+        - nextflow-build.qmd
+    - part: "Go deeper"
+      chapters:
+        - spatial-python.qmd
+        - optimal-transport.qmd
+        - research-directions.qmd
+    - part: "Find"
+      chapters:
+        - learning-map.qmd
+        - atlas.qmd
         - additional-resources.qmd
+        - contributors.qmd
+        - suggest.qmd
 
 bibliography: references.bib
 
@@ -49,12 +60,12 @@ format:
     theme:
       dark: [darkly, theme-dark.scss]
       light: [flatly, theme-light.scss]
-    css: styles.css
-    include-in-header: assets/palace-head.html
-    include-after-body: assets/reader.html
-    resources: [assets/reader.css, assets/reader.js, assets/palace.css, assets/fonts.css, assets/fonts/**, assets/palace.js, assets/stone.svg, assets/relief.svg, images/patoq-entry.png]
+    css: [styles.css, assets/book.css]
+    include-in-header: [assets/book-head.html]
+    include-after-body: assets/book-end.html
+    resources: [assets/book.js, assets/figures.js, assets/tips.js, assets/lesson.js, assets/people.js, assets/suggest.js, assets/nf-figures.js, images/icon.svg, images/icon-180.png, images/icon-192.png, images/icon-512.png, site.webmanifest, assets/fonts.css, assets/fonts/**]
     highlight-style: arrow
-    number-sections: true
+    number-sections: false
     code-fold: true
     code-tools: false
     code-copy: true
@@ -65,7 +76,7 @@ format:
     toc-expand: false
     toc-depth: 2
     smooth-scroll: false
-    link-external-icon: true
+    link-external-icon: false
     link-external-newwindow: true
     grid:
       sidebar-width: 270px

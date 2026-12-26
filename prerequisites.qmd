@@ -1,15 +1,118 @@
-# Prerequisites {.unnumbered}
+---
+title: "Where to begin | از کجا شروع کنیم"
+toc: false
+number-sections: false
+page-layout: custom
+---
 
-> "You can't build a great building on a weak foundation. You must have a solid foundation if you're going to have a strong superstructure." --- Gordon B. Hinckley    
+::::::: {#living-book .lesson lang=en dir=ltr}
 
-> "Success is neither magical nor mysterious. Success is the natural consequence of consistently applying the basic fundamentals." --- Jim Rohn  
+::::: {.opener symbol="script"}
 
-> "Get the fundamentals down and the level of everything you do will rise." --- Michael Jordan  
+# [How do you read something nobody can read?]{lang=en} [چیزی را که هیچ‌کس بلد نیست، چطور می‌خوانند؟]{lang=fa}
 
-> "If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them." --- Henry David Thoreau  
+[You look for what repeats. People read Old Persian this way, and biologists read DNA this way.]{lang=en} [دنبال چیزی می‌گردند که تکرار می‌شود. خط میخی فارسی باستان همین‌طور خوانده شد. DNA را هم همین‌طور می‌خوانند.]{lang=fa}
 
+:::::
 
+::::: {.scene fig="script"}
 
-Bioinformatics is a multidisciplinary field of study. Based on your goals and backgrounds, you will choose different paths. You can go through each chapter and explore resources for yourself. We recommend you to learn the basic level of each fundamental, and then start to delve into advanced resources and special topics. 
+::: {.step v="0.05"}
 
-![Fundamental of bioinformatics](images/bioinformatics_ven_diagram.jpg)
+## [Find the word that comes back.]{lang=en} [واژه‌ای را پیدا کن که برمی‌گردد.]{lang=fa} {#first-pattern}
+
+[This text is carved in the palace of Darius at Persepolis. For a very long time nobody could read it. Drag across the stone and look for a word you have already seen.]{lang=en} [این نوشته در کاخ داریوش در تخت‌جمشید کنده شده است. مدت خیلی زیادی هیچ‌کس نمی‌توانست آن را بخواند. روی سنگ بکش و دنبال واژه‌ای بگرد که قبلاً دیده‌ای.]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[One group of seven signs keeps coming back. Scholars noticed it before they knew a single sound of the language.]{lang=en} [یک گروه هفت‌نشانه‌ای مدام برمی‌گردد. پژوهشگران این را دیدند، پیش از آنکه حتی یک صدای این زبان را بدانند.]{lang=fa}
+
+:::
+
+::: {.step v="0.95"}
+
+[In 1802 Georg Grotefend made a guess. Later Persian kings wrote their name, then “great king, king of kings”, then their father’s name. The word that repeats means king. After that, the names could be read.]{lang=en} [در سال ۱۸۰۲ گئورگ گروتفند حدسی زد. شاهان بعدی ایران اول نام خود را می‌نوشتند، بعد «شاه بزرگ، شاه شاهان»، بعد نام پدرشان را. پس واژهٔ تکراری یعنی شاه. بعد از آن، نام‌ها هم خوانده شدند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="motif"}
+
+::: {.step v="0"}
+
+## [DNA is a long text too.]{lang=en} [DNA هم یک متن بلند است.]{lang=fa} {#pattern-in-dna}
+
+[DNA is written with only four letters: A, C, G and T. Slide the small window along the text. The rule is the same. Look for what comes back.]{lang=en} [DNA فقط با چهار حرف نوشته می‌شود: A، C، G و T. پنجرهٔ کوچک را روی متن بکش. قانون همان است: دنبال چیزی بگرد که برمی‌گردد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[TATAAA appears three times here. In some genes, a word like this sits just before the place where copying begins. Biologists call it the TATA box.]{lang=en} [اینجا TATAAA سه بار آمده است. در بعضی ژن‌ها چنین واژه‌ای درست پیش از جایی می‌نشیند که رونویسی شروع می‌شود. زیست‌شناس‌ها به آن جعبهٔ TATA می‌گویند.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[A repeat is a clue, not a proof. Short words also come back by luck. To tell the two apart you need biology, mathematics and computing together. That mix is bioinformatics.]{lang=en} [تکرار یک نشانه است، نه اثبات. واژه‌های کوتاه گاهی فقط از روی شانس تکرار می‌شوند. برای جدا کردن این دو، زیست‌شناسی، ریاضی و محاسبات را با هم لازم داری. اسم این ترکیب بیوانفورماتیک است.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="triangle"}
+
+::: {.step v="0.1"}
+
+## [Where do you stand today?]{lang=en} [امروز کجای کاری؟]{lang=fa} {#your-place}
+
+[Biology asks the question. Mathematics says how sure we can be. Computing does the work when there are millions of letters.]{lang=en} [زیست‌شناسی سؤال را می‌پرسد. ریاضی می‌گوید چقدر می‌شود مطمئن بود. محاسبات وقتی میلیون‌ها حرف داریم کار را انجام می‌دهد.]{lang=fa}
+
+:::
+
+::: {.step v="0.45"}
+
+[Put the orange face where you feel at home. Almost nobody starts in the middle. The corner that is farthest from you is where one hour of reading helps most.]{lang=en} [صورت نارنجی را جایی بگذار که در آن راحتی. تقریباً هیچ‌کس از وسط شروع نمی‌کند. گوشه‌ای که از تو دورتر است، همان جایی است که یک ساعت خواندن بیشترین کمک را می‌کند.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[Choose a corner: [Biology](biology_fundamentals.qmd), [Mathematics](mathematics_fundamentals.qmd) or [Computing](computer_science_fundamentals.qmd). Each one takes a few minutes and starts from zero.]{lang=en} [یک گوشه را انتخاب کن: [زیست‌شناسی](biology_fundamentals.qmd)، [ریاضی](mathematics_fundamentals.qmd) یا [محاسبات](computer_science_fundamentals.qmd). هرکدام چند دقیقه وقت می‌گیرد و از صفر شروع می‌شود.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+
+- [Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510)
+
+  [Wilson and others. PLOS Computational Biology, 2017]{.by}
+
+  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده را شروع کرده است.]{lang=fa}
+
+- [Molecular Structure of Nucleic Acids](https://doi.org/10.1038/171737a0)
+
+  [Watson, Crick. Nature, 1953]{.by}
+
+  [One page that described the shape of DNA. It is short enough to read today.]{lang=en} [یک صفحه که شکل DNA را توضیح داد. آن‌قدر کوتاه است که همین امروز بخوانی.]{lang=fa}
+
+- [The inscription DPa](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/)
+
+  [Livius.org]{.by}
+
+  [The words of the stone above, with a translation.]{lang=en} [متن همان سنگ بالا، همراه با ترجمه.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+```

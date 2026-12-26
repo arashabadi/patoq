@@ -1,0 +1,90 @@
+---
+title: "Contributors | مشارکت‌کننده‌ها"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [The people behind PATOQ]{lang=en} [آدم‌های پشت پاتوق]{lang=fa}
+
+[The thing beside each name is one lesson they worked on.]{lang=en} [چیزی که کنار هر اسم ایستاده، یکی از درس‌هایی است که رویش کار کرده.]{lang=fa}
+
+:::::
+
+:::::: {.plain .people}
+
+::::: {#arashabadi .person}
+
+[]{.portrait symbol="relief"}
+
+## [Arash Bagherabadi]{lang=en} [آرش باقرآبادی]{lang=fa}
+
+[Arash started PATOQ and keeps it going. A PhD student at the University of Alabama at Birmingham, who studies how immune cells organize in the lung, with single-cell and spatial methods.]{lang=en} [آرش پاتوق را شروع کرد و آن را پیش می‌برد. دانشجوی دکترا در دانشگاه آلاباما در بیرمنگام است و با روش‌های تک‌سلولی و فضایی بررسی می‌کند سلول‌های ایمنی چطور در ریه کنار هم سازمان پیدا می‌کنند.]{lang=fa}
+
+[In this book: most of the chapters, and the lessons on tissue, optimal transport and Nextflow.]{lang=en} [در این کتاب: بیشتر فصل‌ها و درس‌های بافت، انتقال بهینه و Nextflow.]{lang=fa}
+
+[[Website]{lang=en} [وب‌سایت]{lang=fa}](https://arashabadi.github.io/) [GitHub](https://github.com/arashabadi) [[See the lesson]{lang=en} [دیدن درس]{lang=fa}](spatial-python.qmd)
+
+:::::
+
+::::: {#h-asadkhanipour .person}
+
+[]{.portrait symbol="bricks"}
+
+## [Hossein Asadkhanipour]{lang=en} [حسین اسدخانی‌پور]{lang=fa}
+
+[Hossein is interested in genetics, computational biology and bioinformatics.]{lang=en} [حسین به ژنتیک، زیست‌شناسی محاسباتی و بیوانفورماتیک علاقه دارد.]{lang=fa}
+
+[In this book: the first computing chapter, and early parts of the biology and mathematics chapters.]{lang=en} [در این کتاب: اولین نسخهٔ فصل محاسبات و بخش‌های آغازین فصل‌های زیست‌شناسی و ریاضی.]{lang=fa}
+
+[GitHub](https://github.com/h-asadkhanipour) [[See the lesson]{lang=en} [دیدن درس]{lang=fa}](computer_science_fundamentals.qmd)
+
+:::::
+
+::::: {#hamid .person}
+
+[]{.portrait symbol="charter"}
+
+## [Hamid]{lang=en} [حمید]{lang=fa}
+
+[In this book: the six-part course inside the lesson on optimal transport.]{lang=en} [در این کتاب: دورهٔ شش‌بخشی داخل درس انتقال بهینه.]{lang=fa}
+
+[[See the lesson]{lang=en} [دیدن درس]{lang=fa}](optimal-transport.qmd)
+
+:::::
+
+::::::
+
+::::: {.plain}
+
+## [And all of you]{lang=en} [و همهٔ شما]{lang=fa} {#everyone}
+
+[PATOQ did not grow from code alone. It grew from your questions, answers and ideas on social media, from many people in many places. This book belongs to you too. Thank you.]{lang=en} [پاتوق فقط با کد بزرگ نشد. با سؤال‌ها، جواب‌ها و ایده‌های شما در شبکه‌های اجتماعی بزرگ شد؛ آدم‌های مختلف، از جاهای مختلف. این کتاب مال شما هم هست. ممنونیم.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Claude and Codex]{lang=en} [Claude و Codex]{lang=fa} {#ai}
+
+[Two AI assistants are contributors too. [Claude](https://claude.com/product/claude-code), by Anthropic, and [Codex](https://openai.com/codex/), by OpenAI, helped with the code, the pictures and the first drafts of the text. Thank you both. People choose what goes into the book, and people are responsible for its mistakes.]{lang=en} [دو دستیار هوش مصنوعی هم مشارکت‌کنندهٔ این کتاب‌اند. [Claude](https://claude.com/product/claude-code) از Anthropic و [Codex](https://openai.com/codex/) از OpenAI در کد، تصویرها و پیش‌نویس متن‌ها کمک کردند. از هر دو ممنونیم. اینکه چه چیزی در کتاب بیاید با آدم‌هاست و مسئولیت اشتباه‌ها هم با آدم‌هاست.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [The next name can be yours]{lang=en} [اسم بعدی می‌تواند اسم تو باشد]{lang=fa} {#join}
+
+[[Suggest a change](suggest.qmd), even one word. No code needed. If you know Git, [send the change yourself](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md); when it is accepted, your GitHub name appears here by itself.]{lang=en} [[یک پیشنهاد یا اصلاح بفرست](suggest.qmd)، حتی یک کلمه. کد لازم نیست. اگر Git بلدی، [تغییر را خودت بفرست](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md)؛ وقتی پذیرفته شود، اسم گیت‌هابت خودش اینجا اضافه می‌شود.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/people.js" defer></script>
+```

@@ -1,0 +1,316 @@
+---
+title: "Nextflow: what it is | Nextflow چیست"
+toc: false
+number-sections: false
+page-layout: custom
+format:
+  html:
+    resources: [assets/nextflow.js, assets/nf-labs.js, assets/nf-figures.js]
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="qanat"}
+
+# [A thousand samples. Ten steps each. Who keeps them in order?]{lang=en} [هزار نمونه. هرکدام ده قدم. چه کسی نظم را نگه می‌دارد؟]{lang=fa}
+
+[That is the job Nextflow was made for. You bring the tools. It decides what runs, when, and where.]{lang=en} [Nextflow برای همین کار ساخته شد. ابزارها با تو. اینکه چه چیزی، کِی و کجا اجرا شود با او.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="qanat"}
+
+::: {.step v="0.98"}
+
+## [First, a channel.]{lang=en} [اول، یک کانال.]{lang=fa} {#a-channel}
+
+[In Iran, a qanat carries water from the mountain to the village through a long channel under the ground. Pull the water along.]{lang=en} [در ایران، قنات آب را از راه یک کانال بلند زیرزمینی از کوه به روستا می‌رساند. آب را با دست جلو ببر.]{lang=fa}
+
+:::
+
+::: {.step v="0.45"}
+
+[If one part falls in, the water stops there. Nobody digs the whole channel again.]{lang=en} [اگر یک بخش فرو بریزد، آب همان‌جا می‌ایستد. کسی کل کانال را دوباره نمی‌کَند.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Someone goes down the nearest shaft and repairs that one part. Nextflow treats your analysis in the same way: small parts, joined by channels, each with its own door.]{lang=en} [یک نفر از نزدیک‌ترین چاه پایین می‌رود و همان یک بخش را درست می‌کند. Nextflow با تحلیل تو همین کار را می‌کند: بخش‌های کوچک که با کانال به هم وصل‌اند و هرکدام دری برای خودش دارد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="restart"}
+
+::: {.step v="0.3"}
+
+## [Hour nine. It stops.]{lang=en} [ساعت نُهم. متوقف می‌شود.]{lang=fa} {#the-old-pain}
+
+[Before tools like this, many labs joined their steps with long scripts. If step nine failed, you often started again from step one.]{lang=en} [پیش از ابزارهایی مثل این، خیلی از آزمایشگاه‌ها قدم‌ها را با اسکریپت‌های بلند به هم وصل می‌کردند. اگر قدم نهم خراب می‌شد، خیلی وقت‌ها باید از قدم اول شروع می‌کردی.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Nextflow remembers every finished step. You repair the broken one and go on.]{lang=en} [Nextflow هر قدمِ تمام‌شده را به یاد دارد. همان قدم خراب را درست می‌کنی و ادامه می‌دهی.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="story"}
+
+::: {.step v="0"}
+
+## [How it began.]{lang=en} [چطور شروع شد.]{lang=fa} {#the-story}
+
+[Paolo Di Tommaso worked in the lab of Cedric Notredame at the Centre for Genomic Regulation in Barcelona. He helped people run their analyses, and saw the same trouble every day: scripts that only their author understood, and that broke on every other computer.]{lang=en} [پائولو دی توماسو در آزمایشگاه سدریک نوتردام، در مرکز تنظیم ژنوم بارسلون کار می‌کرد. به بقیه کمک می‌کرد تحلیل‌هایشان را اجرا کنند و هر روز همان دردسر را می‌دید: اسکریپت‌هایی که فقط نویسنده‌شان می‌فهمید و روی هر کامپیوتر دیگری خراب می‌شد.]{lang=fa}
+
+:::
+
+::: {.step v="0.31"}
+
+[The idea caught on. In 2017 came the paper, and nf-core, where people build and check pipelines together.]{lang=en} [ایده جا افتاد. در ۲۰۱۷ مقاله منتشر شد و nf-core هم شروع شد؛ جایی که آدم‌ها با هم پایپ‌لاین می‌سازند و بررسی می‌کنند.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[By 2026 the newest version can hold an AI agent as one step. We will come to that.]{lang=en} [در ۲۰۲۶ تازه‌ترین نسخه می‌تواند یک عامل هوش مصنوعی را هم به عنوان یک قدم داشته باشد. به آن هم می‌رسیم.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="hands"}
+
+::: {.step v="0.05"}
+
+## [It does not play. It conducts.]{lang=en} [ساز نمی‌زند. رهبری می‌کند.]{lang=fa} {#orchestration}
+
+[Nextflow does not analyse your data. Your tools do that, in Python, R, Bash or anything else.]{lang=en} [Nextflow دادهٔ تو را تحلیل نمی‌کند. آن کار با ابزارهای خودت است، با Python و R و Bash یا هر چیز دیگر.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Its job is orchestration: who starts first, who waits, what can run together, and what to do when something fails. Pull the samples up to a thousand.]{lang=en} [کار او هماهنگی است: چه کسی اول شروع کند، چه کسی صبر کند، چه چیزهایی با هم اجرا شوند و اگر چیزی خراب شد چه کنیم. نمونه‌ها را تا هزار بالا ببر.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="jvm"}
+
+::: {.step v="0.1"}
+
+## [A small language for one job.]{lang=en} [یک زبان کوچک برای یک کار.]{lang=fa} {#the-language}
+
+[You describe the steps in a small language made only for this. Such a language is called a DSL. It grew out of Groovy, a relative of Java.]{lang=en} [قدم‌ها را با زبان کوچکی توضیح می‌دهی که فقط برای همین ساخته شده. به چنین زبانی DSL می‌گویند. ریشه‌اش Groovy است، از خویشاوندان Java.]{lang=fa}
+
+:::
+
+::: {.step v="0.7"}
+
+[Java has an old promise: write once, run anywhere. Any computer with a recent Java can run Nextflow. That is one reason it travels so well.]{lang=en} [جاوا یک قول قدیمی دارد: یک بار بنویس، همه‌جا اجرا کن. هر کامپیوتری که جاوای جدید داشته باشد، Nextflow را اجرا می‌کند. این یکی از دلیل‌هایی است که راحت جابه‌جا می‌شود.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[But this covers only Nextflow itself. Your own tools still have to be there. For them we use Conda or Docker.]{lang=en} [ولی این فقط برای خودِ Nextflow است. ابزارهای خودت هنوز باید آنجا باشند. برای آن‌ها از Conda یا Docker استفاده می‌کنیم.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="anywhere"}
+
+::: {.step v="0"}
+
+## [Same page, three machines.]{lang=en} [همان برگه، سه دستگاه.]{lang=fa} {#one-pipeline-many-places}
+
+[Start on your laptop with three samples.]{lang=en} [با سه نمونه روی لپ‌تاپ خودت شروع کن.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[Move the same file to a cluster when three become three hundred.]{lang=en} [وقتی سه تا شد سیصد تا، همان فایل را به کلاستر ببر.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Or to the cloud. What you do stays in one file. Where it runs stays in another. That separation is the heart of the design.]{lang=en} [یا به ابر. اینکه چه کار می‌کنی در یک فایل است و اینکه کجا اجرا می‌شود در فایلی دیگر. این جدایی قلب طراحی است.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Five words are enough to start]{lang=en} [پنج کلمه برای شروع کافی است]{lang=fa} {#five-words}
+
+[**Process.** One step. It has an input, an output and a script.]{lang=en} [**Process یا پردازه.** یک قدم. ورودی دارد، خروجی دارد و یک اسکریپت.]{lang=fa}
+
+[**Channel.** The road between two steps. Things travel through it one by one.]{lang=en} [**Channel یا کانال.** راه بین دو قدم. چیزها یکی‌یکی از آن رد می‌شوند.]{lang=fa}
+
+[**Workflow.** The drawing that says which step is joined to which.]{lang=en} [**Workflow یا گردش کار.** نقشه‌ای که می‌گوید کدام قدم به کدام وصل است.]{lang=fa}
+
+[**Config.** The settings: where to run, how much memory, which box of tools.]{lang=en} [**Config یا تنظیمات.** کجا اجرا شود، چقدر حافظه بگیرد، کدام جعبهٔ ابزار را بردارد.]{lang=fa}
+
+[**Work folder.** Every task gets its own small folder there. When something breaks, you look inside it.]{lang=en} [**پوشهٔ work.** هر کار آنجا یک پوشهٔ کوچک برای خودش دارد. وقتی چیزی خراب شد، داخلش را نگاه می‌کنی.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="rooms"}
+
+::: {.step v="0.05"}
+
+## [Learn these four beside it.]{lang=en} [این چهار تا را هم کنارش یاد بگیر.]{lang=fa} {#four-friends}
+
+[**Conda** first. Two projects often need two versions of the same tool. On one shared shelf, they fight.]{lang=en} [اول **Conda**. دو پروژه خیلی وقت‌ها دو نسخهٔ متفاوت از یک ابزار می‌خواهند. در یک قفسهٔ مشترک، دعوایشان می‌شود.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Conda gives each project its own room. One line makes a room, one line goes in.]{lang=en} [Conda به هر پروژه یک اتاق جدا می‌دهد. با یک خط اتاق می‌سازی و با یک خط وارد می‌شوی.]{lang=fa}
+
+:::
+
+::: {.step v="0.98"}
+
+[**Docker** goes further and packs the whole room into a [box you can send](integrated-platforms.qmd#devops-for-bioinformatics). **Git** [remembers every version](computer_science_fundamentals.qmd#git) of your code. **GitHub** keeps a copy online, so others can use it.]{lang=en} [**Docker** یک قدم جلوتر می‌رود و کل اتاق را در [جعبه‌ای قابل ارسال](integrated-platforms.qmd#devops-for-bioinformatics) می‌گذارد. **Git** [همهٔ نسخه‌های کدت را به یاد دارد](computer_science_fundamentals.qmd#git). **GitHub** یک نسخهٔ آنلاین نگه می‌دارد تا بقیه هم استفاده کنند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [The first lines to type]{lang=en} [اولین خط‌ها برای تایپ]{lang=fa} {#first-lines}
+
+```bash
+# a room for one project
+conda create -n cells python=3.12
+conda activate cells
+
+# remember this version
+git init
+git add .
+git commit -m "First version"
+```
+
+:::::
+
+::::: {.scene fig="layers"}
+
+::: {.step v="0.2"}
+
+## [A way of working we suggest.]{lang=en} [روشی که ما پیشنهاد می‌کنیم.]{lang=fa} {#a-way-to-work}
+
+[Ask your question in plain words. A coding agent such as OpenCode, Codex or Claude Code turns it into small Nextflow modules. The model behind it may be online, or run on your own computer, so private data can stay at home.]{lang=en} [سؤالت را به زبان ساده بپرس. یک دستیار کدنویس مثل OpenCode یا Codex یا Claude Code آن را به ماژول‌های کوچک Nextflow تبدیل می‌کند. مدلِ پشت آن می‌تواند آنلاین باشد یا روی کامپیوتر خودت اجرا شود تا دادهٔ خصوصی بیرون نرود.]{lang=fa}
+
+:::
+
+::: {.step v="0.42"}
+
+[The agent does not run your study from its memory. It writes files into a Git repository, where you can read every line.]{lang=en} [دستیار، پژوهش تو را از روی حافظه‌اش اجرا نمی‌کند. فایل می‌نویسد و در یک مخزن Git می‌گذارد، جایی که می‌توانی خط به خطش را بخوانی.]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[Then come the checks: a small test, a small dataset, and you. If something is wrong, it goes back.]{lang=en} [بعد نوبت بررسی است: یک آزمون کوچک، یک دادهٔ کوچک و خودت. اگر چیزی اشتباه بود، برمی‌گردد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Only then does Nextflow run it, on a laptop or on a cluster. A notebook is still the best place to explore. When a cell of the notebook becomes something you repeat, move it into a module.]{lang=en} [تازه بعد از آن Nextflow اجرایش می‌کند، روی لپ‌تاپ یا کلاستر. نوت‌بوک هنوز بهترین جا برای گشتن و امتحان کردن است. وقتی بخشی از نوت‌بوک را مدام تکرار کردی، آن را به یک ماژول ببر.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="agent"}
+
+## [An agent as one step.]{lang=en} [یک عامل هوش مصنوعی، به عنوان یک قدم.]{lang=fa} {#agents}
+
+[Since version 26.10, a step may also be an agent. A normal step follows your script. An agent reads an instruction and decides how to do it.]{lang=en} [از نسخهٔ 26.10، یک قدم می‌تواند agent هم باشد. قدم معمولی، اسکریپت تو را اجرا می‌کند. agent دستور را می‌خواند و خودش تصمیم می‌گیرد چطور انجامش دهد.]{lang=fa}
+
+[It may only use the tools you list, and its answer must have the shape you ask for. With `-resume`, old answers are replayed and the model is not asked again.]{lang=en} [فقط می‌تواند از ابزارهایی استفاده کند که تو اسم برده‌ای و جوابش باید همان شکلی باشد که خواسته‌ای. با `-resume` جواب‌های قبلی دوباره پخش می‌شوند و از مدل سؤال تازه‌ای پرسیده نمی‌شود.]{lang=fa}
+
+[This is still a preview and may change. Use an agent only where judgement is needed. For everything else a plain script is cheaper and gives the same answer every time. [Read the guide](https://docs.seqera.io/nextflow/agent).]{lang=en} [این هنوز آزمایشی است و ممکن است عوض شود. agent را فقط جایی به کار ببر که قضاوت لازم است. برای بقیه، اسکریپت ساده ارزان‌تر است و هر بار همان جواب را می‌دهد. [راهنما را بخوان](https://docs.seqera.io/nextflow/agent).]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Teach your coding agent Nextflow]{lang=en} [به دستیار کدنویست Nextflow یاد بده]{lang=fa} {#skills}
+
+[The makers of Nextflow share 28 [skills](https://github.com/seqeralabs/nextflow-plugin): short guides that a coding agent reads before it works. They cover building, testing, repairing and moving old pipelines. They are open source (Apache 2.0) and work with Claude Code, Codex, Cursor and OpenCode.]{lang=en} [سازندگان Nextflow ‏۲۸ [مهارت](https://github.com/seqeralabs/nextflow-plugin) را منتشر کرده‌اند: راهنماهای کوتاهی که دستیار کدنویس پیش از کار می‌خواند. ساختن، آزمودن، تعمیر و به‌روز کردن پایپ‌لاین‌ها را پوشش می‌دهند. متن‌بازند (Apache 2.0) و با Claude Code و Codex و Cursor و OpenCode کار می‌کنند.]{lang=fa}
+
+```bash
+npx skills add seqeralabs/nextflow-plugin
+```
+
+[Seqera also has its own assistant, [Co-Scientist](https://docs.seqera.io/platform-cloud/seqera-ai/), in the terminal and on its website. It needs an account.]{lang=en} [Seqera دستیار خودش را هم دارد، [Co-Scientist](https://docs.seqera.io/platform-cloud/seqera-ai/)، هم در ترمینال و هم در سایتش. به حساب کاربری نیاز دارد.]{lang=fa}
+
+[Now [run your first pipeline](nextflow-run.qmd).]{lang=en} [حالا [اولین پایپ‌لاینت را اجرا کن](nextflow-run.qmd).]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+
+- [Nextflow enables reproducible computational workflows](https://doi.org/10.1038/nbt.3820)
+
+  [Di Tommaso and others. Nature Biotechnology, 2017]{.by}
+
+  [The original paper. Short.]{lang=en} [مقالهٔ اصلی. کوتاه است.]{lang=fa}
+
+- [The nf-core framework for community-curated bioinformatics pipelines](https://doi.org/10.1038/s41587-020-0439-x)
+
+  [Ewels and others. Nature Biotechnology, 2020]{.by}
+
+  [How people build pipelines together.]{lang=en} [چطور آدم‌ها با هم پایپ‌لاین می‌سازند.]{lang=fa}
+
+- [The story of Nextflow: Building a modern pipeline orchestrator](https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator)
+
+  [Paolo Di Tommaso. eLife Labs, 2021]{.by}
+
+  [The story, told by the person who started it.]{lang=en} [ماجرا از زبان کسی که شروعش کرد.]{lang=fa}
+
+- [Making Agentic Data Analysis Reproducible and Scalable with Nextflow](https://seqera.io/blog/agentic-nextflow/)
+
+  [Paolo Di Tommaso. Seqera, 2026]{.by}
+
+  [Why agents became a step in the pipeline.]{lang=en} [چرا agentها یک قدم از پایپ‌لاین شدند.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Where this comes from]{lang=en} [این درس از کجا آمده]{lang=fa} {#credit}
+
+[The order of the lessons and the greeting example come from [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) and [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/), version 3.8.2, by the Nextflow community. We shortened them, wrote them in our own words, translated them into Persian and made them interactive. Nextflow and Seqera did not check or approve this version.]{lang=en} [ترتیب درس‌ها و مثالِ سلام از [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) و [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/) نسخهٔ 3.8.2 از جامعهٔ Nextflow آمده است. ما آن‌ها را کوتاه کردیم، به زبان خودمان نوشتیم، به فارسی برگرداندیم و تعاملی کردیم. Nextflow و Seqera این نسخه را بررسی یا تأیید نکرده‌اند.]{lang=fa}
+
+[These three Nextflow pages are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.]{lang=en} [این سه صفحهٔ Nextflow با مجوز [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) منتشر می‌شوند، همان مجوز نسخهٔ اصلی. می‌توانی آن‌ها را برای کار غیرتجاری به اشتراک بگذاری و تغییر بدهی، به شرط ذکر منبع و همین مجوز. بقیهٔ کتاب مجوز خودش را دارد.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/nf-figures.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/nf-labs.js" defer></script><script src="assets/nextflow.js" defer></script>
+```

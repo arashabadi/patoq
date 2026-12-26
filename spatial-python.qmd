@@ -1,25 +1,239 @@
 ---
-title: "Spatial Biology in Python | زیست‌شناسی فضایی با پایتون"
+title: "Inside a tissue | درون بافت"
 toc: false
 number-sections: false
 page-layout: custom
-format:
-  html:
-    css: [styles.css, assets/living-book.css, assets/spatial-book.css]
-    resources: [assets/spatial-book.js, assets/spatial-labs.js, content/spatial-labs.json]
 ---
 
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="relief"}
+
+# [Two cells stand side by side. Are they talking?]{lang=en} [دو سلول کنار هم ایستاده‌اند. با هم حرف می‌زنند؟]{lang=fa}
+
+[Perhaps. Being close is where the question begins, not where it ends.]{lang=en} [شاید. نزدیک بودن شروعِ سؤال است، نه پایانش.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="relief"}
+
+::: {.step v="0.1"}
+
+## [Near is not the same as together.]{lang=en} [نزدیک یعنی با هم؟ نه همیشه.]{lang=fa} {#near-is-not-contact}
+
+[This row is drawn after the stone reliefs of Persepolis. Everybody stands at the same distance from the next person. Drag the light along the row.]{lang=en} [این ردیف از روی نقش‌برجسته‌های تخت‌جمشید کشیده شده است. فاصلهٔ هر نفر با نفر بعدی یکسان است. نور را روی ردیف بکش.]{lang=fa}
+
+:::
+
+::: {.step v="0.36"}
+
+[Only one pair is hand in hand. On the real reliefs a Persian leads a Mede by the hand. If you measured only the distance, you would miss this.]{lang=en} [فقط یک جفت دست در دست‌اند. در نقش‌های واقعی هم یک پارسی دست یک ماد را گرفته و او را می‌برد. اگر فقط فاصله را اندازه می‌گرفتی، این را نمی‌دیدی.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[Cells are the same. A map of a tissue shows who is near whom. To say that two cells talk, you need more: a signal, a receiver, and an experiment.]{lang=en} [سلول‌ها هم همین‌طورند. نقشهٔ بافت نشان می‌دهد چه کسی نزدیک چه کسی است. برای گفتن اینکه دو سلول حرف می‌زنند، چیز بیشتری لازم است: یک پیام، یک گیرنده و یک آزمایش.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="radius"}
+
+::: {.step v="0.12"}
+
+## [How far away is a neighbour?]{lang=en} [همسایه تا کجا همسایه است؟]{lang=fa} {#lab}
+
+[You decide. With a small circle, the cell in the middle is surrounded by its own kind.]{lang=en} [تو تعیین می‌کنی. با دایرهٔ کوچک، دورِ سلول وسط پر از هم‌نوع‌های خودش است.]{lang=fa}
+
+:::
+
+::: {.step v="0.98"}
+
+[Drag the edge of the circle outward. The very same tissue now gives another answer.]{lang=en} [لبهٔ دایره را به بیرون بکش. همان بافت حالا جواب دیگری می‌دهد.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[So choose the distance before you look, for a reason from biology. Then try a few other distances and say honestly whether the answer survives.]{lang=en} [پس فاصله را پیش از نگاه کردن و با یک دلیل زیستی انتخاب کن. بعد چند فاصلهٔ دیگر را هم امتحان کن و صادقانه بگو جواب می‌ماند یا نه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="border"}
+
+::: {.step v="0.5"}
+
+## [Where does one cell end?]{lang=en} [یک سلول کجا تمام می‌شود؟]{lang=fa} {#spatial-foundation-labs}
+
+[Every dot is one RNA molecule. The computer draws a wall between the cells and says which dot belongs to whom.]{lang=en} [هر نقطه یک مولکول RNA است. کامپیوتر بین سلول‌ها دیوار می‌کشد و می‌گوید هر نقطه مال کدام سلول است.]{lang=fa}
+
+:::
+
+::: {.step v="0.68"}
+
+[Move the wall a little. The left cell now seems to use a gene that it never used. Nothing in the tissue has changed.]{lang=en} [دیوار را کمی جابه‌جا کن. حالا انگار سلول چپ از ژنی استفاده می‌کند که هرگز نکرده بود. در بافت هیچ‌چیز عوض نشده است.]{lang=fa}
+
+:::
+
+::: {.step v="0.42"}
+
+[Drawing these walls is called segmentation. When a cell shows two identities at once, check the wall before you announce a new kind of cell.]{lang=en} [کشیدن این دیوارها سگمنتیشن نام دارد. وقتی سلولی دو هویت را با هم نشان می‌دهد، پیش از اعلام یک نوع سلول تازه، دیوار را بررسی کن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="depth"}
+
+::: {.step v="0"}
+
+## [A slice has a top and a bottom.]{lang=en} [برش بافت، بالا و پایین دارد.]{lang=fa} {#flat-pictures}
+
+[Seen from above, these two cells touch.]{lang=en} [از بالا که نگاه کنی، این دو سلول به هم چسبیده‌اند.]{lang=fa}
+
+:::
+
+::: {.step v="0.9"}
+
+[Drag to look from the side. One is near the top of the slice and the other near the bottom. A flat picture hides the depth.]{lang=en} [بکش تا از پهلو ببینی. یکی نزدیک بالای برش است و دیگری نزدیک پایین. عکسِ تخت، عمق را پنهان می‌کند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="spot"}
+
+::: {.step v="0.1"}
+
+## [One spot, many cells.]{lang=en} [یک نقطه، چند سلول.]{lang=fa} {#mixed-spots}
+
+[Some methods do not measure single cells. They measure a spot that covers several cells and give one answer for all of them. Drag the spot.]{lang=en} [بعضی روش‌ها تک‌سلول را اندازه نمی‌گیرند. نقطه‌ای را اندازه می‌گیرند که روی چند سلول است و برای همه یک جواب می‌دهند. نقطه را بکش.]{lang=fa}
+
+:::
+
+::: {.step v="0.52"}
+
+[The colour below is the mix that the machine reports. Two very different neighbourhoods can give nearly the same colour.]{lang=en} [رنگ پایین همان مخلوطی است که دستگاه گزارش می‌کند. دو محلهٔ کاملاً متفاوت می‌توانند تقریباً یک رنگ بدهند.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="align"}
+
+::: {.step v="0.05"}
+
+## [Lay one slice over another.]{lang=en} [یک برش را روی دیگری بگذار.]{lang=fa} {#line-up-two-slices}
+
+[Often one slice shows RNA and the next one shows proteins. To compare them, they must lie exactly on top of each other.]{lang=en} [خیلی وقت‌ها یک برش RNA را نشان می‌دهد و برش بعدی پروتئین را. برای مقایسه باید دقیقاً روی هم قرار بگیرند.]{lang=fa}
+
+:::
+
+::: {.step v="0.7"}
+
+[Drag until the rings fall on the dots. A miss of ten micrometres is about one cell, enough to give a signal to the wrong neighbour.]{lang=en} [بکش تا حلقه‌ها روی نقطه‌ها بیفتند. ده میکرون خطا تقریباً به اندازهٔ یک سلول است و کافی است تا یک سیگنال به همسایهٔ اشتباه برسد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="animals"}
+
+::: {.step v="0.05"}
+
+## [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوان بیشتر؟]{lang=fa} {#cells-or-animals}
+
+[Three mice in the upper row, twelve in the lower one. The bar shows how unsure we still are. Shorter is better.]{lang=en} [ردیف بالا سه موش دارد و ردیف پایین دوازده تا. نوار نشان می‌دهد هنوز چقدر مطمئن نیستیم. کوتاه‌تر بهتر است.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Measure ten thousand cells from every mouse. After a while the bar stops shrinking, because three mice are still only three mice.]{lang=en} [از هر موش ده هزار سلول اندازه بگیر. از جایی به بعد نوار کوتاه‌تر نمی‌شود، چون سه موش هنوز فقط سه موش است.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="average"}
+
+::: {.step v="0"}
+
+## [The average looked fine.]{lang=en} [میانگین خوب بود.]{lang=fa} {#a-good-average}
+
+[A model predicts genes from a picture of the tissue. Its average score is 0.85. Good enough?]{lang=en} [مدلی از روی عکس بافت، ژن‌ها را پیش‌بینی می‌کند. نمرهٔ میانگینش ۰٫۸۵ است. کافی است؟]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Open the average and look at each gene. One of them failed completely. If that gene is the one you need, the model is useless to you.]{lang=en} [میانگین را باز کن و ژن‌ها را یکی‌یکی ببین. یکی کاملاً خراب است. اگر همان ژن را لازم داری، این مدل به درد تو نمی‌خورد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Take a small public spatial dataset. Draw the cells. Choose a distance, count the neighbours of one cell type, and write the number down.]{lang=en} [یک دادهٔ فضایی کوچک و عمومی بردار. سلول‌ها را بکش. یک فاصله انتخاب کن، همسایه‌های یک نوع سلول را بشمار و عدد را بنویس.]{lang=fa}
+
+[Then double the distance and count again. Tell a friend both numbers, not only the nicer one.]{lang=en} [بعد فاصله را دو برابر کن و دوباره بشمار. هر دو عدد را به دوستت بگو، نه فقط عدد قشنگ‌تر را.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+
+- [Visualization and analysis of gene expression in tissue sections by spatial transcriptomics](https://doi.org/10.1126/science.aaf2403)
+
+  [Ståhl and others. Science, 2016]{.by}
+
+  [The paper that put gene counts back on the tissue.]{lang=en} [مقاله‌ای که شمارش ژن‌ها را به جای خودشان روی بافت برگرداند.]{lang=fa}
+
+- [Exploring tissue architecture using spatial transcriptomics](https://doi.org/10.1038/s41586-021-03634-9)
+
+  [Rao and others. Nature, 2021]{.by}
+
+  [A readable overview of the methods and their limits.]{lang=en} [مروری روان بر روش‌ها و محدودیت‌هایشان.]{lang=fa}
+
+- [Museum of spatial transcriptomics](https://doi.org/10.1038/s41592-022-01409-2)
+
+  [Moses, Pachter. Nature Methods, 2022]{.by}
+
+  [The history of the field, with a large collection of examples.]{lang=en} [تاریخ این حوزه، با مجموعهٔ بزرگی از نمونه‌ها.]{lang=fa}
+
+- [Squidpy: a scalable framework for spatial omics analysis](https://doi.org/10.1038/s41592-021-01358-2)
+
+  [Palla and others. Nature Methods, 2022]{.by}
+
+  [The Python tool for neighbours, distances and images.]{lang=en} [ابزار پایتون برای همسایه‌ها، فاصله‌ها و تصویرها.]{lang=fa}
+
+- [SpatialData: an open and universal data framework for spatial omics](https://doi.org/10.1038/s41592-024-02212-x)
+
+  [Marconato and others. Nature Methods, 2024]{.by}
+
+  [How to keep images, cells and coordinates together.]{lang=en} [چطور تصویر، سلول و مختصات را کنار هم نگه داریم.]{lang=fa}
+
+- [High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis](https://doi.org/10.1038/s41467-023-43458-x)
+
+  [Janesick and others. Nature Communications, 2023]{.by}
+
+  [Several methods on one breast tumour. A good dataset for practice.]{lang=en} [چند روش روی یک تومور پستان. دادهٔ خوبی برای تمرین.]{lang=fa}
+
+- [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2)
+
+  [Squair and others. Nature Communications, 2021]{.by}
+
+  [Why cells cannot stand in for animals or patients.]{lang=en} [چرا سلول نمی‌تواند جای حیوان یا بیمار را بگیرد.]{lang=fa}
+
 ```{=html}
-<div id="living-book" class="spatial-book" lang="en" dir="ltr" data-theme="night">
-<nav class="lb-nav"><a href="index.html" class="lb-brand">پاتوق <span>PATOQ / SPATIAL</span></a><div><button id="sp-language">English</button><button id="sp-theme" aria-label="Toggle theme">☾</button><a href="#curriculum"><span lang="fa">فصل‌ها</span><span lang="en">Chapters</span></a></div></nav>
-<main>
-<header class="lb-section sp-intro"><p class="lb-eyebrow">SPATIAL BIOLOGY IN PYTHON</p><h1><span lang="fa">از بافت،<br>تا استنباط زیستی.</span><span lang="en">From tissue.<br>To biological inference.</span></h1><p class="lb-lead" lang="fa">کنار هم بودن دو سلول، تازه شروع سؤال است. این مسیر کمک می‌کند بفهمیم داده چطور ساخته شده، چرا یک روش را انتخاب می‌کنیم و نتیجه تا کجا قابل‌دفاع است.</p><p class="lb-lead" lang="en">Two nearby cells are the beginning of a question. Learn how the data were made, why a method fits the question and how far the evidence supports an interpretation.</p><a class="lb-enter" href="#lab"><span lang="fa">آزمایشگاه همسایگی را باز کن ↓</span><span lang="en">Enter the neighborhood lab ↓</span></a><p class="sp-status"><span lang="fa">نسخهٔ اول: مسیر آموزشی + درس تعاملی مصنوعی. workflow واقعی Xenium و Visium هنوز اجرا نشده است.</span><span lang="en">First edition: curriculum + synthetic interactive lesson. Real Xenium and Visium workflows have not yet been executed.</span></p></header>
-<section class="lb-section lb-foundations"><div class="lb-section-label">01 / THE SCIENTIFIC CONTRACT</div><h2 lang="fa">قبل از کد، سؤال را روشن کن.</h2><h2 lang="en">Define the question before the code.</h2><div class="sp-three"><article><h3 lang="fa">چرا این روش؟</h3><h3 lang="en">Why this method?</h3><p lang="fa">واحد مشاهده، نوع داده و کمیت موردنظر را مشخص کن: مالکیت یک نشانگر در سلول، نزدیکی دو جمعیت، همبستگی میدان‌ها یا موقعیت نسبت به یک ساختار آناتومیک؟ این‌ها یک سؤال نیستند.</p><p lang="en">Name the observation unit, modality and estimand: marker ownership within a cell, proximity between populations, field association or position relative to anatomy? These are different questions.</p></article><article><h3 lang="fa">چقدر پایدار است؟</h3><h3 lang="en">How sensitive is it?</h3><p lang="fa">ببین با تغییر شعاع، segmentation، annotation یا تعریف ناحیه، نتیجه چقدر عوض می‌شود. سناریوی اصلی را پیش از جست‌وجوی نتیجهٔ جذاب ثبت کن.</p><p lang="en">Check changes in radius, segmentation, annotation and ROI definition. Record the primary analysis before searching for an attractive result.</p></article><article><h3 lang="fa">چه چیزی می‌فهمیم؟</h3><h3 lang="en">What can we infer?</h3><p lang="fa">نزدیکی با تماس، سیگنال‌دهی یا علت یکسان نیست. سلول‌ها، میدان‌ها و برش‌ها را در سلسله‌مراتب نمونه نگه دار؛ تعدادشان به‌تنهایی تعداد حیوان یا بیمار مستقل را زیاد نمی‌کند.</p><p lang="en">Proximity is distinct from contact, signaling and causality. Retain cells, fields and sections within their specimen hierarchy; more observations do not create more independent animals or patients.</p></article></div></section>
-<section class="lb-section"><p class="lb-eyebrow">PATOQ / OPTIMAL TRANSPORT</p><h2 lang="fa">انتقال بهینه، از اولین سؤال</h2><h2 lang="en">Optimal transport, from the first question</h2><p lang="fa">شش پارت مستقل و شانزده مثال تعاملی دوزبانه، با محاسبه، پیش‌بینی و بازخورد؛ از coupling تا چنداُمیکس و دینامیک.</p><p lang="en">Six self-contained parts with sixteen bilingual interactive examples with computation, prediction and feedback, from coupling to multi-omics and dynamics.</p><a class="lb-enter" href="optimal-transport.html"><span lang="fa">ورود به آزمایشگاه OT ↗</span><span lang="en">Enter the OT lab ↗</span></a></section>
-<section class="lb-section" id="curriculum"><div class="lb-section-label">02 / THE LEARNING PATH</div><h2 lang="fa">فصل را با مسئله باز کن.</h2><h2 lang="en">Open a chapter through its question.</h2><div id="sp-curriculum"></div></section>
-<section class="lb-section lb-foundations" id="lab"><div class="lb-section-label">03 / INTERACTIVE LESSON</div><h2 lang="fa">همسایه یعنی چه؟</h2><h2 lang="en">What counts as a neighbor?</h2><p class="lb-lead" lang="fa">این سلول‌ها و مختصات ساختگی‌اند. شعاع را تغییر بده؛ بعد فاصلهٔ خالی بین دو قطعه را از گراف حذف کن. تعداد اتصال‌های آبی–نارنجی چقدر تغییر می‌کند؟</p><p class="lb-lead" lang="en">These cells and coordinates are synthetic. Change the radius, then exclude edges crossing the gap between fragments. How much does the blue–orange edge count change?</p><div id="sp-challenge" class="sp-challenge" aria-label="Guided learning challenge"></div><div class="sp-lab-controls"><div role="group" aria-label="Radius in synthetic units"><button data-radius="25">r = 25</button><button data-radius="55">r = 55</button><button data-radius="95">r = 95</button></div><button id="sp-mask" aria-pressed="false"><span lang="fa">حذف اتصال‌های عبوری از شکاف</span><span lang="en">Exclude gap-crossing edges</span></button></div><svg id="sp-map" viewBox="0 0 600 320" role="img" aria-labelledby="sp-map-title"><title id="sp-map-title">Synthetic radius graph with a gap between two fragments</title></svg><div class="sp-result" aria-live="polite" id="sp-result"></div><p class="sp-status" lang="fa">آبی = A، نارنجی = B؛ هر خط یک جفت بدون جهت است و یک‌بار شمرده می‌شود. شکاف بین x=280 و x=320 است. واحدها قراردادی‌اند، نه میکرومتر. امتیاز enrichment، آزمون فرض یا دادهٔ زیستی نمایش داده نمی‌شود.</p><p class="sp-status" lang="en">Blue = A, orange = B; each undirected pair is counted once. The gap spans x=280 to x=320. Coordinates use arbitrary units, not micrometers. No enrichment score, hypothesis test or biological data are shown.</p><div class="sp-three"><article><h3 lang="fa">مشاهده</h3><h3 lang="en">Observe</h3><p lang="fa">شعاع بزرگ‌تر تعریف «همسایه» را تغییر می‌دهد. خطی که از ناحیهٔ فاقد بافت می‌گذرد ممکن است برای سؤال تماس موضعی نامعتبر باشد.</p><p lang="en">A larger radius changes the definition of a neighbor. An edge crossing missing tissue may be inappropriate for a local-contact question.</p></article><article><h3 lang="fa">توضیح جایگزین</h3><h3 lang="en">Alternative explanation</h3><p lang="fa">افزایش جفت‌های A–B می‌تواند از تعریف گراف، تعداد سلول‌ها یا هم‌مکانی با یک ساختار بیاید. این نمودار هیچ‌کدام را به‌تنهایی جدا نمی‌کند.</p><p lang="en">More A–B pairs can arise from graph definition, cell abundance or shared anatomical positioning. This diagram does not isolate these explanations.</p></article><article><h3 lang="fa">قدم بعدی</h3><h3 lang="en">Next test</h3><p lang="fa">برای دادهٔ واقعی، گراف را روی تصویر ببین، فراوانی و حمایت فضایی را گزارش کن و null را متناسب با سؤال و نمونه طراحی کن.</p><p lang="en">On real data, inspect the graph over the tissue, report abundance and spatial support, and choose a null consistent with the question and specimen.</p></article></div></section>
-<section class="lb-section"><div class="lb-section-label">04 / FROM DEMO TO ANALYSIS</div><h2 lang="fa">از شکل آموزشی تا نتیجهٔ قابل‌دفاع.</h2><h2 lang="en">From a teaching diagram to a defensible result.</h2><details open><summary><span lang="fa">درس اول: حساسیت، تراکم و null</span><span lang="en">Lesson one: sensitivity, density and the null</span></summary><div lang="fa"><p>اول کمیت را تعریف کن: آیا تعداد جفت‌ها مهم است، سهم یک نوع همسایه، فاصله تا نزدیک‌ترین سلول، یا موقعیت نسبت به مرز راه هوایی؟ فاصله تا مرکز یک ساختار با فاصله تا مرز آن یکسان نیست. موقعیت دوبعدی یک برش هم بازسازی سه‌بعدی اندام نیست.</p><p>در گراف شعاعی، فاصلهٔ فیزیکی مشترکی تعریف می‌کنی و تعداد همسایه می‌تواند تغییر کند. در kNN تعداد انتخاب اولیهٔ همسایه‌ها مشخص است، اما فاصلهٔ آن‌ها می‌تواند در نواحی کم‌تراکم بزرگ شود؛ متقارن‌سازی هم درجهٔ نهایی را عوض می‌کند. هیچ انتخابی برای همهٔ سؤال‌ها مناسب نیست. مقیاس، تراکم، مرزها و اتصال اجزای جدا را روی نقشه بررسی کن.</p><p>جابجایی تصادفی برچسب‌ها روی گراف ثابت می‌پرسد آیا این آرایش برچسب نسبت به بازتخصیص انتخاب‌شده متفاوت است. اگر برچسب‌ها به آناتومی یا کیفیت اندازه‌گیری وابسته باشند، این جابه‌جایی ممکن است برای سؤال تو موجه نباشد. محدودکردن جابه‌جایی به compartmentها هم سؤال را عوض می‌کند و ممکن است بخشی از سیگنال موردنظر را شرطی کند؛ null را از روی فرض زیستی انتخاب کن، نه برای کوچک‌شدن p-value.</p><p>در چند نمونه، ابتدا اثر و عدم‌قطعیت را در سطح نمونه تعریف کن. مقایسهٔ هزاران سلول یک حیوان با هزاران سلول حیوان دیگر جای تکرار مستقل را نمی‌گیرد. برای آزمون‌های چند شعاع و چند جفت، خانوادهٔ مقایسه‌ها را مشخص کن. یک نمودار «پایدار/ناپایدار» به‌تنهایی اعتبارسنجی زیستی نیست.</p></div><div lang="en"><p>Define the estimand first: pair count, neighbor composition, nearest-cell distance or position relative to an airway boundary? Distance to a structure's center differs from distance to its boundary. A two-dimensional section is not a three-dimensional reconstruction.</p><p>A radius graph uses a shared physical distance, with a variable number of neighbors. kNN fixes the initial number selected, but distances may become large in sparse areas; symmetrization also changes final degree. Neither is universally appropriate. Inspect scale, density, boundaries and disconnected fragments on the native map.</p><p>Randomly permuting labels on a fixed graph asks whether the observed labeling differs from the chosen reallocation scheme. If labels depend on anatomy or measurement quality, exchangeability may not hold for your question. Restricting permutations within compartments changes the question and can condition away part of the signal of interest. Choose the null from the biological hypothesis, not to obtain a small p-value.</p><p>Across specimens, define effects and uncertainty at the specimen level. Thousands of cells from one animal versus thousands from another do not replace independent replication. Prespecify the comparison family across radii and population pairs. A stable/unstable sensitivity display alone is not biological validation.</p></div></details><details><summary><span lang="fa">قرارداد workflowهای Xenium و Visium</span><span lang="en">Contract for the Xenium and Visium workflows</span></summary><p lang="fa">هر workflow باید شناسه و نسخهٔ دادهٔ عمومی، مجوز، جاندار و بافت، واحد مستقل، نسخهٔ segmentation، واحد مختصات و تبدیل‌ها، محیط قفل‌شده، counts و لایه‌های تبدیل‌شده، seed، پارامترها، خروجی‌های میانی و آزمون‌های صحت را ثبت کند. زمان، RAM و GPU از اجرای واقعی گزارش می‌شوند؛ هنوز عددی اندازه‌گیری نشده است. در Xenium مالکیت مولکول و مرز سلول مهم‌اند؛ spot یا bin در Visium را به‌طور خودکار سلول ننام.</p><p lang="en">Each workflow must retain public dataset accession/version, license, organism/tissue, independent specimen unit, segmentation version, coordinate units/transforms, locked environment, counts and transformed layers, seeds, parameters, intermediate outputs and correctness checks. Runtime, RAM and GPU requirements come from actual execution; none have been measured yet. Xenium requires molecule-ownership and boundary review; a Visium spot or bin must not automatically be called a cell.</p></details></section>
-<section class="lb-section lb-foundations" id="sources"><div class="lb-section-label">05 / SOURCES & COVERAGE</div><h2 lang="fa">به منابع وصل بمان.</h2><h2 lang="en">Keep the evidence within reach.</h2><p lang="fa">این مسیر یک طراحی آموزشی مستقل در پاتوق است؛ ترجمهٔ رسمی OSTA یا همکاری تأییدشده با scverse نیست. نقشهٔ منابع میرزا برای جهت‌دهی استفاده شد و مستندات زیر در ۲ نوامبر ۲۰۲۶ بررسی شدند. صرف دیدن مستندات به‌معنی اجرای آموزش‌ها نیست.</p><p lang="en">This is an independent PATOQ curriculum, not an official OSTA translation or an endorsed scverse collaboration. Mirza's source map informed the design; the documentation below was checked on 2 November 2026. Documentation inspection is not tutorial execution.</p><ul><li><a href="https://spatialdata.scverse.org/en/stable/tutorials/notebooks/notebooks.html">SpatialData tutorials</a> — <span lang="fa">ساختار داده، مختصات و تبدیل‌ها؛ فهرست آموزش‌ها بررسی شد.</span><span lang="en">Data structure, coordinate systems and transforms; tutorial index inspected.</span></li><li><a href="https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.spatial_neighbors.html">Squidpy spatial neighbors</a> — <span lang="fa">مستندات گراف بررسی شد؛ API و نسخه باید پیش از workflow قفل شوند.</span><span lang="en">Graph documentation inspected; pin the API and version before workflow execution.</span></li><li><a href="https://www.sc-best-practices.org/spatial/neighborhood/">Single-cell Best Practices: neighborhood analysis</a> — <span lang="fa">توضیح و نمونه‌های فصل بررسی شد؛ نوت‌بوک اجرا نشد.</span><span lang="en">Chapter explanation/examples inspected; notebook not executed.</span></li><li><a href="https://bioconductor.org/books/release/OSTA/">OSTA</a> — <span lang="fa">منبع مکمل R/Bioconductor از نقشهٔ منابع میرزا؛ این درس متن یا شکل آن را بازتولید نمی‌کند.</span><span lang="en">Complementary R/Bioconductor resource retained in Mirza's source map; no text or figures reproduced here.</span></li></ul><p class="sp-status" lang="fa">تفسیرهای مربوط به آناتومی، null، segmentation و تکرار زیستی، سنتز آموزشی این فصل‌اند. نمایش تعاملی فقط محاسبهٔ هندسی روی نقاط مصنوعی است و اجرای Squidpy یا benchmark محسوب نمی‌شود.</p><p class="sp-status" lang="en">Anatomy, null-model, segmentation and replication guidance is this chapter's educational synthesis. The interactive display computes geometry on synthetic points; it is not a Squidpy run or benchmark.</p>
 <article id="multimodal-spatial-biology">
   <h3>Multimodal Spatial Biology <span lang="fa">از DigitalSreeni</span><span lang="en">by DigitalSreeni</span></h3>
   <p lang="fa">این مجموعه روی یک مجموعه‌دادهٔ منتشرشده نشان می‌دهد چطور می‌شود تصویر بافت‌شناسی H&amp;E، تصویربرداری چندنشانگری پروتئین با COMET و بیان فضایی RNA با Xenium را از همان برش‌های بافتی کنار هم تحلیل کرد. ویدئوها هم‌ترازی تصاویر، جداسازی سلول‌ها، اندازه‌گیری در سطح تک‌سلول و مقایسهٔ سیگنال‌های RNA و پروتئین را پوشش می‌دهند.</p>
@@ -29,7 +243,25 @@ format:
     <li><a href="https://github.com/bnsreenu/Multimodal-Spatial-Biology"><span lang="fa">کد و نوت‌بوک‌های مجموعه</span><span lang="en">Companion code and notebooks</span></a></li>
   </ul>
 </article>
-</section>
-<section class="lb-section" id="spatial-foundation-labs"><h2 lang="en">Test the measurement before interpreting the biology.</h2><h2 lang="fa">قبل از تفسیر زیست‌شناسی، اندازه‌گیری را امتحان کن.</h2><div id="spatial-labs"></div></section><footer><a href="index.html">پاتوق / PATOQ ↗</a><p lang="fa">یادگیری با پرسش، شواهد و بازبینی.</p><p lang="en">Learning through questions, evidence and revision.</p></footer>
-</main></div><script src="assets/spatial-book.js" defer></script><script src="assets/spatial-labs.js" defer></script>
+```
+
+:::::
+
+```{=html}
+<details class="more" id="curriculum"><summary><span lang="en">The full path, in eight parts</span><span lang="fa">مسیر کامل، در هشت بخش</span></summary><div class="keep" data-both><section id="sp-chapter-1"><h3><span lang="en">Study design &amp; anatomy</span><span lang="fa">طرح مطالعه و آناتومی</span></h3><p lang="en">Name the specimen, section, region and observation units. Draw the tissue support and define what comparison is identifiable.</p><p lang="fa">واحد نمونه، برش، ناحیه و مشاهده را مشخص کن. حمایت بافتی را روی نقشه نشان بده و بگو کدام مقایسه از این طرح قابل‌شناسایی است.</p><p lang="en"><strong>Exercise:</strong> Write a design table with subject, condition, section and ROI IDs; identify confounding before analysis.</p><p lang="fa"><strong>تمرین:</strong> جدولی با شناسهٔ فرد یا حیوان، شرایط، برش و ROI بساز؛ پیش از تحلیل عوامل مخدوش‌کننده را پیدا کن.</p></section><section id="sp-chapter-2"><h3><span lang="en">AnnData, SpatialData &amp; coordinates</span><span lang="fa">AnnData، SpatialData و مختصات</span></h3><p lang="en">Track table-to-geometry IDs, coordinate units, transforms and image alignment. Successful loading does not establish correct registration.</p><p lang="fa">شناسهٔ جدول و هندسه، واحد مختصات، تبدیل‌ها و انطباق تصویر را دنبال کن. بارگیری موفق فایل به‌معنی ثبت فضایی درست نیست.</p><p lang="en"><strong>Exercise:</strong> Check a few landmarks by hand and trace one cell across table, mask and native image.</p><p lang="fa"><strong>تمرین:</strong> چند landmark را دستی بررسی کن و یک سلول را بین جدول، ماسک و تصویر اصلی دنبال کن.</p></section><section id="sp-chapter-3"><h3><span lang="en">QC, segmentation &amp; assignment</span><span lang="fa">QC، segmentation و انتساب</span></h3><p lang="en">Separate detection quality, boundary error and molecule ownership. Compare raw and corrected signals without automatically chaining correction tools.</p><p lang="fa">کیفیت آشکارسازی، خطای مرز و مالکیت مولکول را جدا کن. سیگنال خام و اصلاح‌شده را کنار هم ببین؛ ابزارهای اصلاح را خودکار زنجیر نکن.</p><p lang="en"><strong>Exercise:</strong> Inspect crowded and sparse regions, negative controls and unassigned molecules. Record which observations change.</p><p lang="fa"><strong>تمرین:</strong> ناحیه‌های شلوغ و خلوت، کنترل منفی و مولکول‌های انتساب‌نیافته را بررسی کن؛ ثبت کن کدام مشاهده عوض می‌شود.</p></section><section id="sp-chapter-4"><h3><span lang="en">Expression &amp; annotation</span><span lang="fa">بیان ژن و annotation</span></h3><p lang="en">Retain counts separately from transformed values. Use multigene and morphological evidence, with uncertain or mixed labels when warranted.</p><p lang="fa">counts را از مقادیر تبدیل‌شده جدا نگه دار. شواهد چندژنی و ریخت‌شناختی را ترکیب کن؛ برچسب نامطمئن یا مختلط را وقتی لازم است حفظ کن.</p><p lang="en"><strong>Exercise:</strong> Trace one annotation to its supporting markers, absent panel features and alternative identities.</p><p lang="fa"><strong>تمرین:</strong> یک annotation را تا نشانگرهای پشتیبان، ویژگی‌های خارج از پنل و هویت‌های جایگزین دنبال کن.</p></section><section id="sp-chapter-5"><h3><span lang="en">Graphs, distances &amp; spatial statistics</span><span lang="fa">گراف، فاصله و آمار فضایی</span></h3><p lang="en">Choose physical radius, kNN or a justified graph from the question. Audit disconnected tissue, degree distributions and the permutation support.</p><p lang="fa">شعاع فیزیکی، kNN یا گراف موجه را از روی سؤال انتخاب کن. بافت‌های جدا، توزیع درجه و حمایت جابه‌جایی را بررسی کن.</p><p lang="en"><strong>Exercise:</strong> Use the synthetic lesson below, then prespecify a sensitivity grid and a biological null for real data.</p><p lang="fa"><strong>تمرین:</strong> درس مصنوعی پایین را امتحان کن؛ سپس شبکهٔ تحلیل حساسیت و null زیستی را برای دادهٔ واقعی از پیش مشخص کن.</p></section><section id="sp-chapter-6"><h3><span lang="en">Domains, niches &amp; interpretation</span><span lang="fa">domain، niche و تفسیر</span></h3><p lang="en">A discovered spatial domain is an algorithmic grouping until linked to anatomy and independent functional evidence.</p><p lang="fa">یک domain فضایی کشف‌شده تا پیش از اتصال به آناتومی و شواهد عملکردی مستقل، یک گروه‌بندی الگوریتمی است.</p><p lang="en"><strong>Exercise:</strong> Compare domain boundaries with native images and test whether a label persists across reasonable analysis choices.</p><p lang="fa"><strong>تمرین:</strong> مرز domain را روی تصویر اصلی ببین و بررسی کن برچسب در انتخاب‌های تحلیلی موجه دیگر هم باقی می‌ماند یا نه.</p></section><section id="sp-chapter-7"><h3><span lang="en">Multiple specimens &amp; conditions</span><span lang="fa">چند نمونه و شرایط</span></h3><p lang="en">Estimate specimen-level contrasts and account for repeated sections, cell abundance and anatomical composition.</p><p lang="fa">تفاوت در سطح نمونه را برآورد کن و برش‌های تکراری، فراوانی سلول و ترکیب آناتومیک را در نظر بگیر.</p><p lang="en"><strong>Exercise:</strong> Write the primary contrast and independent denominator before choosing a statistical model.</p><p lang="fa"><strong>تمرین:</strong> پیش از انتخاب مدل آماری، مقایسهٔ اصلی و مخرج مستقل را بنویس.</p></section><section id="sp-chapter-8"><h3><span lang="en">Xenium &amp; Visium workflows</span><span lang="fa">workflowهای Xenium و Visium</span></h3><p lang="en">Planned platform workflows will connect public data to QC, annotation, graph analysis and qualified interpretation. No dataset run is claimed yet.</p><p lang="fa">workflowهای برنامه‌ریزی‌شده دادهٔ عمومی را به QC، annotation، گراف و تفسیر محدود به شواهد وصل می‌کنند. هنوز اجرای داده‌ای گزارش نشده است.</p><p lang="en"><strong>Exercise:</strong> Select a versioned dataset and license, define its sample hierarchy, then lock and execute a tested environment.</p><p lang="fa"><strong>تمرین:</strong> دادهٔ نسخه‌دار و مجوزش را انتخاب کن، سلسله‌مراتب نمونه را روشن کن و سپس محیط آزموده‌شده را قفل و اجرا کن.</p></section></div></details>
+```
+
+```{=html}
+<details class="more"><summary><span lang="en">More detail on graphs, distances and comparisons</span><span lang="fa">جزئیات بیشتر دربارهٔ گراف، فاصله و مقایسه</span></summary><div class="keep" data-both><div lang="fa"><p>اول کمیت را تعریف کن: آیا تعداد جفت‌ها مهم است، سهم یک نوع همسایه، فاصله تا نزدیک‌ترین سلول، یا موقعیت نسبت به مرز راه هوایی؟ فاصله تا مرکز یک ساختار با فاصله تا مرز آن یکسان نیست. موقعیت دوبعدی یک برش هم بازسازی سه‌بعدی اندام نیست.</p><p>در گراف شعاعی، فاصلهٔ فیزیکی مشترکی تعریف می‌کنی و تعداد همسایه می‌تواند تغییر کند. در kNN تعداد انتخاب اولیهٔ همسایه‌ها مشخص است، اما فاصلهٔ آن‌ها می‌تواند در نواحی کم‌تراکم بزرگ شود؛ متقارن‌سازی هم درجهٔ نهایی را عوض می‌کند. هیچ انتخابی برای همهٔ سؤال‌ها مناسب نیست. مقیاس، تراکم، مرزها و اتصال اجزای جدا را روی نقشه بررسی کن.</p><p>جابجایی تصادفی برچسب‌ها روی گراف ثابت می‌پرسد آیا این آرایش برچسب نسبت به بازتخصیص انتخاب‌شده متفاوت است. اگر برچسب‌ها به آناتومی یا کیفیت اندازه‌گیری وابسته باشند، این جابه‌جایی ممکن است برای سؤال تو موجه نباشد. محدودکردن جابه‌جایی به compartmentها هم سؤال را عوض می‌کند و ممکن است بخشی از سیگنال موردنظر را شرطی کند؛ null را از روی فرض زیستی انتخاب کن، نه برای کوچک‌شدن p-value.</p><p>در چند نمونه، ابتدا اثر و عدم‌قطعیت را در سطح نمونه تعریف کن. مقایسهٔ هزاران سلول یک حیوان با هزاران سلول حیوان دیگر جای تکرار مستقل را نمی‌گیرد. برای آزمون‌های چند شعاع و چند جفت، خانوادهٔ مقایسه‌ها را مشخص کن. یک نمودار «پایدار/ناپایدار» به‌تنهایی اعتبارسنجی زیستی نیست.</p></div><div lang="en"><p>Define the estimand first: pair count, neighbor composition, nearest-cell distance or position relative to an airway boundary? Distance to a structure's center differs from distance to its boundary. A two-dimensional section is not a three-dimensional reconstruction.</p><p>A radius graph uses a shared physical distance, with a variable number of neighbors. kNN fixes the initial number selected, but distances may become large in sparse areas; symmetrization also changes final degree. Neither is universally appropriate. Inspect scale, density, boundaries and disconnected fragments on the native map.</p><p>Randomly permuting labels on a fixed graph asks whether the observed labeling differs from the chosen reallocation scheme. If labels depend on anatomy or measurement quality, exchangeability may not hold for your question. Restricting permutations within compartments changes the question and can condition away part of the signal of interest. Choose the null from the biological hypothesis, not to obtain a small p-value.</p><p>Across specimens, define effects and uncertainty at the specimen level. Thousands of cells from one animal versus thousands from another do not replace independent replication. Prespecify the comparison family across radii and population pairs. A stable/unstable sensitivity display alone is not biological validation.</p></div><p lang="fa">هر workflow باید شناسه و نسخهٔ دادهٔ عمومی، مجوز، جاندار و بافت، واحد مستقل، نسخهٔ segmentation، واحد مختصات و تبدیل‌ها، محیط قفل‌شده، counts و لایه‌های تبدیل‌شده، seed، پارامترها، خروجی‌های میانی و آزمون‌های صحت را ثبت کند. زمان، RAM و GPU از اجرای واقعی گزارش می‌شوند؛ هنوز عددی اندازه‌گیری نشده است. در Xenium مالکیت مولکول و مرز سلول مهم‌اند؛ spot یا bin در Visium را به‌طور خودکار سلول ننام.</p><p lang="en">Each workflow must retain public dataset accession/version, license, organism/tissue, independent specimen unit, segmentation version, coordinate units/transforms, locked environment, counts and transformed layers, seeds, parameters, intermediate outputs and correctness checks. Runtime, RAM and GPU requirements come from actual execution; none have been measured yet. Xenium requires molecule-ownership and boundary review; a Visium spot or bin must not automatically be called a cell.</p></div></details>
+```
+
+```{=html}
+<details class="more" id="sources"><summary><span lang="en">Documentation and coverage</span><span lang="fa">مستندات و دامنهٔ بررسی</span></summary><div class="keep" data-both><p lang="fa">این مسیر یک طراحی آموزشی مستقل در پاتوق است؛ ترجمهٔ رسمی OSTA یا همکاری تأییدشده با scverse نیست. نقشهٔ منابع میرزا برای جهت‌دهی استفاده شد و مستندات زیر در ۲ نوامبر ۲۰۲۶ بررسی شدند. صرف دیدن مستندات به‌معنی اجرای آموزش‌ها نیست.</p><p lang="en">This is an independent PATOQ curriculum, not an official OSTA translation or an endorsed scverse collaboration. Mirza's source map informed the design; the documentation below was checked on 2 November 2026. Documentation inspection is not tutorial execution.</p><ul><li><a href="https://spatialdata.scverse.org/en/stable/tutorials/notebooks/notebooks.html">SpatialData tutorials</a> — <span lang="fa">ساختار داده، مختصات و تبدیل‌ها؛ فهرست آموزش‌ها بررسی شد.</span><span lang="en">Data structure, coordinate systems and transforms; tutorial index inspected.</span></li><li><a href="https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.spatial_neighbors.html">Squidpy spatial neighbors</a> — <span lang="fa">مستندات گراف بررسی شد؛ API و نسخه باید پیش از workflow قفل شوند.</span><span lang="en">Graph documentation inspected; pin the API and version before workflow execution.</span></li><li><a href="https://www.sc-best-practices.org/spatial/neighborhood/">Single-cell Best Practices: neighborhood analysis</a> — <span lang="fa">توضیح و نمونه‌های فصل بررسی شد؛ نوت‌بوک اجرا نشد.</span><span lang="en">Chapter explanation/examples inspected; notebook not executed.</span></li><li><a href="https://bioconductor.org/books/release/OSTA/">OSTA</a> — <span lang="fa">منبع مکمل R/Bioconductor از نقشهٔ منابع میرزا؛ این درس متن یا شکل آن را بازتولید نمی‌کند.</span><span lang="en">Complementary R/Bioconductor resource retained in Mirza's source map; no text or figures reproduced here.</span></li></ul><p class="sp-status" lang="fa">تفسیرهای مربوط به آناتومی، null، segmentation و تکرار زیستی، سنتز آموزشی این فصل‌اند. نمایش تعاملی فقط محاسبهٔ هندسی روی نقاط مصنوعی است و اجرای Squidpy یا benchmark محسوب نمی‌شود.</p><p class="sp-status" lang="en">Anatomy, null-model, segmentation and replication guidance is this chapter's educational synthesis. The interactive display computes geometry on synthetic points; it is not a Squidpy run or benchmark.</p>
+</div></details>
+```
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
 ```
