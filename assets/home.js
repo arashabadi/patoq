@@ -21,6 +21,7 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
      Horizontal stretches are where he talks */
   const HELLO = ['I am Mirza! Come, I know the way.', 'من میرزا هستم! بیا، راه رو بلدم.'], INVITE = ['Scroll down with me!', 'با من بیا، اسکرول کن!'], SAYS = [
     ['Not sure where to go? Start with a question.', 'نمی‌دونی از کجا شروع کنی؟ یه سوال انتخاب کن.'],
+    ['Three tools, and the rest becomes easy.', 'سه تا ابزار، بعدش بقیه‌اش راحته.'],
   ];
   const main = $('main'), svg = $('.channel'), way = $('.way'), water = $('.channel > .water'), wet = $('#wet path'), flow = $('.flow'), hero = $('.walker'), speech = $('.speech'), legs = $$('.legs path', hero), lip = $('.lip', hero);
   let met = false; // has he said his name?

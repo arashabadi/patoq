@@ -15,6 +15,8 @@ Add a few lines here with every new version.
 - `scripts/check-code.sh` runs all of that code on your own computer. 122 files run here; the rest need Docker, a cluster or a model key.
 - The Nextflow lessons follow Nextflow 26.10.9, checked against the official documentation: typed `params`, the `output` block, records, `nextflow module`, `resourceLimits` and agents.
 - [DEVELOPING.md](DEVELOPING.md) for anybody who forks the book.
+- One order for the whole book, on the home page, in the contents and in the sidebar: start here, your workbench, Nextflow, fields, go deeper, find. The terminal, Git and Conda now have their own row on the home page instead of hiding inside “a field”.
+- “Where do you stand today?” answers with a plan: your weakest side, the first lesson to read, and the one after it.
 - The home page lost its list of people, which belongs on the contributors page, and the photograph no longer opens a window. Mirza's way down the page is shorter.
 - Old images and drafts that nothing used are gone.
 

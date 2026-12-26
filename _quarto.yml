@@ -29,34 +29,30 @@ book:
       chapters:
         - prerequisites.qmd
         - biology_fundamentals.qmd
-    - part: "Data and numbers"
-      chapters:
-        - omics-data.qmd
         - mathematics_fundamentals.qmd
-    - part: "Computing"
-      chapters:
         - computer_science_fundamentals.qmd
+    - part: "Your workbench"
+      chapters:
         - terminal.qmd
         - git-github.qmd
         - conda-docker.qmd
-        - integrated-platforms.qmd
     - part: "Nextflow"
       chapters:
         - nextflow-intro.qmd
         - nextflow-run.qmd
         - nextflow-build.qmd
         - nextflow-real.qmd
-    - part: "Spatial biology"
+    - part: "Fields"
       chapters:
+        - omics-data.qmd
         - spatial-intro.qmd
         - spatial-python.qmd
-    - part: "Go deeper"
-      chapters:
         - modeling-simulation.qmd
         - specialized-topics.qmd
-        - optimal-transport.qmd
-    - part: "Work with AI"
+    - part: "Go deeper"
       chapters:
+        - optimal-transport.qmd
+        - integrated-platforms.qmd
         - research-directions.qmd
     - part: "Find"
       chapters:

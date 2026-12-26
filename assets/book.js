@@ -6,22 +6,22 @@
     ['index.html', 'Home', 'خونه', ''],
     ['prerequisites.html', 'Where to begin', 'از کجا شروع کنیم', 'base'],
     ['biology_fundamentals.html', 'Biology', 'زیست‌شناسی', 'base'],
-    ['omics-data.html', 'Counting molecules', 'شمردن مولکول‌ها', 'data'],
-    ['mathematics_fundamentals.html', 'Luck and numbers', 'شانس و عددها', 'data'],
-    ['computer_science_fundamentals.html', 'Thinking in steps', 'فکر کردن قدم‌به‌قدم', 'code'],
-    ['terminal.html', 'The terminal', 'خط فرمان', 'code'],
-    ['git-github.html', 'Git and GitHub', 'گیت و گیت‌هاب', 'code'],
-    ['conda-docker.html', 'Conda and Docker', 'کاندا و داکر', 'code'],
-    ['integrated-platforms.html', 'Work others can repeat', 'کاری که بشه تکرارش کرد', 'code'],
+    ['mathematics_fundamentals.html', 'Luck and numbers', 'شانس و عددها', 'base'],
+    ['computer_science_fundamentals.html', 'Thinking in steps', 'فکر کردن قدم‌به‌قدم', 'base'],
+    ['terminal.html', 'The terminal', 'خط فرمان', 'work'],
+    ['git-github.html', 'Git and GitHub', 'گیت و گیت‌هاب', 'work'],
+    ['conda-docker.html', 'Conda and Docker', 'کاندا و داکر', 'work'],
     ['nextflow-intro.html', 'What it is', 'نکست فلو چیه؟', 'flow'],
     ['nextflow-run.html', 'Run it', 'اجراش کن', 'flow'],
     ['nextflow-build.html', 'Build it', 'خودت بساز', 'flow'],
     ['nextflow-real.html', 'Real data', 'با داده واقعی', 'flow'],
-    ['spatial-intro.html', 'The map', 'نقشه', 'space'],
-    ['spatial-python.html', 'Inside a tissue', 'توی بافت', 'space'],
-    ['modeling-simulation.html', 'Models', 'مدل‌ها', 'deep'],
-    ['specialized-topics.html', 'Designing life', 'طراحی زیستی', 'deep'],
+    ['omics-data.html', 'Counting molecules', 'شمردن مولکول‌ها', 'field'],
+    ['spatial-intro.html', 'The map', 'نقشه', 'field'],
+    ['spatial-python.html', 'Inside a tissue', 'توی بافت', 'field'],
+    ['modeling-simulation.html', 'Models', 'مدل‌ها', 'field'],
+    ['specialized-topics.html', 'Designing life', 'طراحی زیستی', 'field'],
     ['optimal-transport.html', 'Optimal transport', 'انتقال بهینه', 'deep'],
+    ['integrated-platforms.html', 'Work others can repeat', 'کاری که بشه تکرارش کرد', 'deep'],
     ['research-directions.html', 'Research with AI', 'پژوهش با هوش مصنوعی', 'deep'],
     ['learning-map.html', 'Questions', 'سوال‌ها', 'maps'],
     ['atlas.html', 'Words', 'واژه‌ها', 'maps'],
@@ -29,7 +29,7 @@
     ['suggest.html', 'First time on GitHub', 'اولین بار توی گیت‌هاب', 'maps'],
     ['contributors.html', 'Contributors', 'مشارکت‌کننده‌ها', 'maps'],
   ];
-  const GROUPS = { base: ['Start here', 'شروع'], data: ['Data and numbers', 'داده و عدد'], code: ['Computing', 'محاسبات'], flow: ['Nextflow', 'نکست فلو'], space: ['Spatial biology', 'زیست‌شناسی فضایی'], deep: ['Go deeper', 'عمیق‌تر'] }, GITHUB = 'https://github.com/arashabadi/patoq';
+  const GROUPS = { base: ['Start here', 'شروع'], work: ['Your workbench', 'میز کار'], flow: ['Nextflow', 'نکست فلو'], field: ['Fields', 'حوزه‌ها'], deep: ['Go deeper', 'عمیق‌تر'], maps: ['Find', 'پیدا کن'] }, GITHUB = 'https://github.com/arashabadi/patoq';
   const $ = (q, e = document) => e.querySelector(q), html = document.documentElement, book = $('#living-book'), atlas = $('#atlas'), plain = book?.classList.contains('lesson'); // a plain lesson takes its language and colours from here
   const here = location.pathname.split('/').pop() || 'index.html', page = PAGES.find((p) => p[0] === here), both = !!page || !!book;
   const get = (k, v) => { try { return localStorage.getItem(k) || v; } catch { return v; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } };
