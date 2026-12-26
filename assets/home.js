@@ -17,7 +17,8 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
     said = -1; measure();
   }
 
-  /* The way: down one side, across, down the other. Horizontal stretches are where he talks */
+  /* The way follows the eye: along a row in reading order, down, back through the gap between two rows, and along the next one.
+     Horizontal stretches are where he talks */
   const HELLO = ['Scroll down with me!', 'با من بیا، اسکرول کن!'], SAYS = [
     ['Let’s grow together.', 'همگی در کنار هم رشد کنیم.'],
     ['Not sure where to go? Start with a question.', 'نمی‌دونی از کجا شروع کنی؟ یه سوال انتخاب کن.'],
@@ -26,15 +27,22 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   let W = 0, keys = [], runs = [], corners = [], total = 1, at = 0, want = 0, said = -1, jump = 0, vy = 0, phase = 0, face = 1, then = 0, near = false;
   function measure() {
     const box = main.getBoundingClientRect(), rtl = root.dir === 'rtl', edge = parseFloat(getComputedStyle(root).getPropertyValue('--edge')) || 5, m = Math.max(11, innerWidth * edge / 100 / 2); W = box.width;
-    const stops = []; for (const e of $$('.run, .thing')) { const b = e.getBoundingClientRect().bottom - box.top; if (!stops.some((q) => Math.abs(q[0] - b) < 4)) stops.push([b, SAYS[e.dataset.say]]); }
-    const ys = [$('.gather').getBoundingClientRect().bottom - box.top, ...stops.map((q) => q[0])], side = (right) => right !== rtl ? W - m : m;
-    corners = []; runs = []; let len = 0, x0 = rtl ? W : 0; keys = [];
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), stops = [{ y: $('.gather').getBoundingClientRect().bottom - box.top, say: HELLO }];
+    for (const e of $$('.run, .thing')) {
+      const y = e.getBoundingClientRect().bottom - box.top; if (stops.some((q) => Math.abs(q.y - y) < 4)) continue;
+      const part = e.closest('.part'), first = !part.contains(stops.at(-1).e || null), card = e.closest('a'); // back: how high the way back runs above this row
+      stops.push({ e, y, say: SAYS[e.dataset.say], back: first ? part.getBoundingClientRect().top - box.top + rem * 2 : card.getBoundingClientRect().top - box.top - rem * 1.2 });
+    }
+    const first = rtl ? W - m : m, end = rtl ? m : W - m; corners = []; runs = []; keys = []; let len = 0;
     const go = (x, yy) => { const p = corners.at(-1); if (p) len += Math.abs(x - p[0]) + Math.abs(yy - p[1]); corners.push([x, yy, len]); };
-    go(x0, ys[0]); ys.forEach((yy, i) => { if (i) go(corners.at(-1)[0], yy); const a = len, last = i === ys.length - 1; go(last ? W / 2 : side(i % 2 === 0), yy); runs.push({ y: yy, a: i ? a : 0, b: len, say: i ? stops[i - 1][1] : HELLO }); });
+    go(rtl ? W : 0, stops[0].y); stops.forEach((q, i) => {
+      const last = i === stops.length - 1; if (i && !last) { go(end, q.back); go(first, q.back); } if (i) go(corners.at(-1)[0], q.y); // the last stretch has no cards, so he needs no way back
+      const a = len; go(last ? W / 2 : end, q.y); runs.push({ y: q.y, a: i ? a : 0, b: len, say: q.say });
+    });
     total = len; const d = 'M' + corners.map((c) => c[0].toFixed(1) + ' ' + c[1].toFixed(1)).join('L'); svg.setAttribute('viewBox', `0 0 ${W} ${main.offsetHeight}`); for (const p of [way, water, wet, flow]) p.setAttribute('d', d);
     // each stretch takes some scrolling, in the middle of the screen
     const top = box.top + scrollY, max = document.documentElement.scrollHeight - innerHeight, start = Math.min(W * .3, innerWidth <= 680 ? 38 : innerWidth * edge / 100 + 40);
-    keys = [[0, start]]; runs.forEach((r, i) => { const c = r.y + top - innerHeight * .58; if (!i) keys.push([Math.max(60, innerHeight * .3), r.b]); else { const s = Math.max(keys.at(-1)[0] + 40, c - innerHeight * .2); keys.push([s, r.a + 34], [s + innerHeight * .42, r.b - 34]); } });
+    keys = [[0, start]]; runs.forEach((r, i) => { const c = r.y + top - innerHeight * .58; if (!i) keys.push([Math.max(60, innerHeight * .3), r.b]); else { const s = Math.max(keys.at(-1)[0] + 40, c - innerHeight * .2), room = (runs[i + 1]?.y ?? Infinity) - r.y; keys.push([s, r.a + 34], [s + Math.min(innerHeight * .38, room * .55), r.b - 34]); } });
     const over = keys.at(-1)[0]; if (over > max) { const k = keys.length; keys[k - 1][0] = Math.max(1, max); for (let i = k - 2; i > 0; i--) keys[i][0] = Math.min(keys[i][0], keys[i + 1][0] - 30); }
     if (!then) at = target(); if (still) step(0);
   }
@@ -65,23 +73,17 @@ addEventListener('DOMContentLoaded', () => {
   const dialog = root.querySelector('.media-view');
   const story = root.querySelector('.story');
   const film = dialog.querySelector('.film');
-  function showMedia(video) {
-    const fa = root.lang === 'fa';
-    dialog.classList.toggle('playing', video);
-    dialog.setAttribute('aria-label', video ? (fa ? 'تخت جمشید' : 'Persepolis') : (fa ? 'دورهمی' : 'Gathering'));
-    if (video) {
-      const frame = document.createElement('iframe');
-      frame.title = dialog.getAttribute('aria-label');
-      frame.src = 'https://www.youtube-nocookie.com/embed/DYM3PSwpELw?autoplay=1';
-      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      film.replaceChildren(frame);
-    }
-    if (!dialog.open) dialog.showModal();
+  function showFilm() {
+    const frame = document.createElement('iframe');
+    dialog.setAttribute('aria-label', frame.title = root.lang === 'fa' ? 'تخت جمشید' : 'Persepolis');
+    frame.src = 'https://www.youtube-nocookie.com/embed/DYM3PSwpELw?autoplay=1';
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    film.replaceChildren(frame);
+    dialog.showModal();
     dialog.querySelector('form button').focus();
   }
-  root.querySelector('.art').onclick = () => showMedia(false);
-  root.querySelectorAll('.watch').forEach(button => button.onclick = () => showMedia(true));
+  root.querySelector('.watch').onclick = showFilm;
   root.querySelector('.about').onclick = () => story.showModal();
   dialog.onclose = () => film.replaceChildren();
   for (const modal of [dialog, story]) {

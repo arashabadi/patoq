@@ -7,7 +7,7 @@ format:
   html:
     css: assets/home.css
     anchor-sections: false
-    resources: [assets/home.js, images/patoq-entry.jpg, images/patoq-entry-mobile.jpg, images/patoq-entry-wide.jpg]
+    resources: [assets/home.js, images/patoq-entry.jpg]
 ---
 
 ```{=html}
@@ -16,30 +16,53 @@ format:
 <svg class="channel" preserveAspectRatio="none" aria-hidden="true"><mask id="wet" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path class="water" style="stroke:#fff"/></mask><path class="water"/><path class="way"/><g mask="url(#wet)"><path class="flow"/></g></svg>
 <section class="open" aria-label="PATOQ">
   <div class="gather">
-    <button type="button" class="art" aria-haspopup="dialog">
-      <picture>
-        <source media="(max-width: 680px)" srcset="images/patoq-entry-mobile.jpg">
-        <img src="images/patoq-entry-wide.jpg" fetchpriority="high" alt="">
-      </picture>
-      <span class="expand"><span aria-hidden="true">⤢</span> <span lang="fa">عکس دورهمی</span><span lang="en">View photo</span></span>
-    </button>
+    <svg class="scene-home" viewBox="180 0 740 480" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    <!-- Three friends on a stone bench at Persepolis. A strand of DNA rises from their book. -->
+    <circle class="sun" cx="560" cy="330" r="222"/>
+    <g transform="translate(262 480) scale(0.9)"><path class="stone" d="M-30 0h60l-5-16q-2-10-9-14h-32q-7 4-9 14zM-15-30h30L12-205h-24z"/><path class="cut" d="M-7-34L-5-201M0-34V-201M7-34L5-201"/><path class="stone" d="M0-199V-223Q10-225 13-238Q19-257 35-256L38-264L43-255Q53-250 60-229Q61-221 53-221Q46-223 42-235Q34-233 32-220Q30-205 16-199z"/><path class="stone" transform="scale(-1 1)" d="M0-199V-223Q10-225 13-238Q19-257 35-256L38-264L43-255Q53-250 60-229Q61-221 53-221Q46-223 42-235Q34-233 32-220Q30-205 16-199z"/></g>
+    <g transform="translate(352 480) scale(1)"><path class="stone" d="M-30 0h60l-5-16q-2-10-9-14h-32q-7 4-9 14zM-15-30h30L12-300h-24z"/><path class="cut" d="M-7-34L-5-296M0-34V-296M7-34L5-296"/><path class="stone" d="M0-294V-318Q10-320 13-333Q19-352 35-351L38-359L43-350Q53-345 60-324Q61-316 53-316Q46-318 42-330Q34-328 32-315Q30-300 16-294z"/><path class="stone" transform="scale(-1 1)" d="M0-294V-318Q10-320 13-333Q19-352 35-351L38-359L43-350Q53-345 60-324Q61-316 53-316Q46-318 42-330Q34-328 32-315Q30-300 16-294z"/></g>
+    <g transform="translate(846 480) scale(1.08)"><path class="stone" d="M-30 0h60l-5-16q-2-10-9-14h-32q-7 4-9 14zM-15-30h30L12-340h-24z"/><path class="cut" d="M-7-34L-5-336M0-34V-336M7-34L5-336"/><path class="stone" d="M0-334V-358Q10-360 13-373Q19-392 35-391L38-399L43-390Q53-385 60-364Q61-356 53-356Q46-358 42-370Q34-368 32-355Q30-340 16-334z"/><path class="stone" transform="scale(-1 1)" d="M0-334V-358Q10-360 13-373Q19-392 35-391L38-399L43-390Q53-385 60-364Q61-356 53-356Q46-358 42-370Q34-368 32-355Q30-340 16-334z"/></g>
+    <path class="bench" d="M296 372H920V480H296z"/><path class="edge" d="M284 362H920V380H284z"/><path class="cut" d="M296 398H920"/>
+    <g class="helix"><g style="animation-delay:-0.00s"><path d="M488 292H544"/><circle cx="488" cy="292" r="6.5" class="h1"/><circle cx="544" cy="292" r="6.5" class="h2"/></g><g style="animation-delay:-0.42s"><path d="M486 271H546"/><circle cx="486" cy="271" r="6.5" class="h1"/><circle cx="546" cy="271" r="6.5" class="h2"/></g><g style="animation-delay:-0.84s"><path d="M485 250H547"/><circle cx="485" cy="250" r="6.5" class="h1"/><circle cx="547" cy="250" r="6.5" class="h2"/></g><g style="animation-delay:-1.26s"><path d="M484 229H548"/><circle cx="484" cy="229" r="6.5" class="h1"/><circle cx="548" cy="229" r="6.5" class="h2"/></g><g style="animation-delay:-1.68s"><path d="M483 208H549"/><circle cx="483" cy="208" r="6.5" class="h1"/><circle cx="549" cy="208" r="6.5" class="h2"/></g><g style="animation-delay:-2.10s"><path d="M482 187H550"/><circle cx="482" cy="187" r="6.5" class="h1"/><circle cx="550" cy="187" r="6.5" class="h2"/></g><g style="animation-delay:-2.52s"><path d="M483 166H549"/><circle cx="483" cy="166" r="6.5" class="h1"/><circle cx="549" cy="166" r="6.5" class="h2"/></g><g style="animation-delay:-2.94s"><path d="M484 145H548"/><circle cx="484" cy="145" r="6.5" class="h1"/><circle cx="548" cy="145" r="6.5" class="h2"/></g><g style="animation-delay:-3.36s"><path d="M485 124H547"/><circle cx="485" cy="124" r="6.5" class="h1"/><circle cx="547" cy="124" r="6.5" class="h2"/></g><g style="animation-delay:-3.78s"><path d="M486 103H546"/><circle cx="486" cy="103" r="6.5" class="h1"/><circle cx="546" cy="103" r="6.5" class="h2"/></g><g style="animation-delay:-4.20s"><path d="M488 82H544"/><circle cx="488" cy="82" r="6.5" class="h1"/><circle cx="544" cy="82" r="6.5" class="h2"/></g><g style="animation-delay:-4.62s"><path d="M489 61H543"/><circle cx="489" cy="61" r="6.5" class="h1"/><circle cx="543" cy="61" r="6.5" class="h2"/></g><g style="animation-delay:-5.04s"><path d="M490 40H542"/><circle cx="490" cy="40" r="6.5" class="h1"/><circle cx="542" cy="40" r="6.5" class="h2"/></g></g>
+    <g transform="translate(392 372) scale(1.22 1.22)">
+      <path fill="var(--hair)" d="M56 82h30q14 2 19 11H56z"/>
+      <path fill="#35568a" d="M-30 6C-40-44-31-98-8-108Q8-114 19-102C29-88 27-56 31-26Q74-26 86-14Q94-4 92 24L89 84H53L50 26L-30 12z"/>
+      <path fill="none" stroke="#dfb25c" stroke-width="4.5" d="M53 78H89.5"/>
+      <g transform="rotate(9 4 -106)"><path stroke="#c98f68" stroke-width="15" stroke-linecap="round" d="M5-104L8-120"/><path fill="#c98f68" d="M-6-140Q-6-160 12-160Q28-159 29-144L34-135Q34-132 29-131Q29-117 16-117Q-4-119-6-140z"/><path fill="var(--hair)" d="M30-146Q24-150 17-148Q8-146 7-134Q3-122-8-118Q-19-128-15-146Q-10-167 12-167Q29-166 30-146z"/><path stroke="#dfb25c" stroke-width="3.4" fill="none" d="M-13-147Q8-155 30-149"/></g>
+      <path fill="none" stroke="#2b4874" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M0-88L14-48L56-46"/><circle cx="66" cy="-46" r="7.5" fill="#c98f68"/>
+    </g>
+    <g transform="translate(640 372) scale(-1.22 1.22)">
+      <path fill="var(--hair)" d="M56 82h30q14 2 19 11H56z"/>
+      <path fill="#b4512f" d="M-30 6C-40-44-31-98-8-108Q8-114 19-102C29-88 27-56 31-26Q74-26 86-14Q94-4 92 24L89 84H53L50 26L-30 12z"/>
+      <path fill="none" stroke="#f0cf8e" stroke-width="4.5" d="M53 78H89.5"/>
+      <g transform="rotate(7 4 -106)"><path stroke="#d9a57f" stroke-width="15" stroke-linecap="round" d="M5-104L8-120"/><path fill="#d9a57f" d="M-6-140Q-6-160 12-160Q28-159 29-144L34-135Q34-132 29-131Q29-117 16-117Q-4-119-6-140z"/><path fill="var(--hair)" d="M30-147Q23-152 15-147Q7-142 7-130Q6-110-3-92Q-12-74-25-76Q-34-94-24-118Q-20-130-17-146Q-10-168 12-168Q29-167 30-147z"/><path stroke="#dfb25c" stroke-width="3.4" fill="none" d="M-14-148Q8-157 30-150"/></g>
+      <path fill="none" stroke="#96411f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M0-88L18-52L58-58"/><circle cx="68" cy="-59" r="7.5" fill="#d9a57f"/>
+    </g>
+    <path fill="#8a6a34" d="M462 322Q490 314 516 328Q542 314 570 322L566 330Q540 324 516 338Q492 324 466 330z"/><path fill="#f3ead6" d="M464 316Q492 306 516 322Q540 306 568 316L570 324Q540 316 516 331Q492 316 462 324z"/>
+    <g transform="translate(742 372) scale(1.22 1.22)">
+      <path fill="var(--hair)" d="M56 82h30q14 2 19 11H56z"/>
+      <path fill="#2f7f76" d="M-30 6C-40-44-31-98-8-108Q8-114 19-102C29-88 27-56 31-26Q74-26 86-14Q94-4 92 24L89 84H53L50 26L-30 12z"/>
+      <path fill="none" stroke="#f0cf8e" stroke-width="4.5" d="M53 78H89.5"/>
+      <g transform="rotate(5 4 -106)"><path stroke="#b97f58" stroke-width="15" stroke-linecap="round" d="M5-104L8-120"/><path fill="#b97f58" d="M-6-140Q-6-160 12-160Q28-159 29-144L34-135Q34-132 29-131Q29-117 16-117Q-4-119-6-140z"/><path fill="var(--hair)" d="M29-148Q22-153 14-149Q9-146 9-138Q10-128 18-127Q26-128 31-129Q31-113 17-111Q2-113-5-128Q-14-134-12-148Q-8-166 12-167Q28-166 29-148z"/></g>
+      <path fill="#8a94a1" d="M46-31h42l15-33q1-4 5-4q4 1 3 5L94-26Q93-24 90-24H46z"/><path fill="none" stroke="#24665f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M0-88L16-46L52-40"/><circle cx="62" cy="-39" r="7.5" fill="#b97f58"/>
+    </g>
+    </svg>
     <div class="open-words">
       <h1><span lang="en">PATOQ</span><span lang="fa">پاتوق</span></h1>
       <p lang="en">Bioinformatics from scratch.<br>Let’s explore biology with data and code.</p>
       <p lang="fa">بیوانفورماتیک از صفر<br>بیا با داده و کد سر از کار سلول‌ها دربیاریم.</p>
     </div>
-    <button type="button" class="watch" aria-haspopup="dialog">
-      <span aria-hidden="true">▶</span><span lang="fa">تماشای تخت‌جمشید</span><span lang="en">Watch Persepolis</span>
-    </button>
   </div>
   <div class="open-go">
     <a class="lb-enter" href="prerequisites.html"><span lang="en">Start from scratch</span><span lang="fa">از صفر شروع کن</span></a>
     <a class="again" hidden></a>
     <a href="learning-map.html"><span lang="en">I have a question</span><span lang="fa">یه سوال دارم</span></a>
     <button type="button" class="about" aria-haspopup="dialog"><span lang="fa">چرا پاتوق؟</span><span lang="en">Why Patoq?</span></button>
+    <button type="button" class="watch" aria-haspopup="dialog"><span lang="fa">تماشای تخت‌جمشید</span><span lang="en">Watch Persepolis</span></button>
   </div>
   <dialog class="story" aria-labelledby="why-title">
     <form method="dialog"><button><span lang="fa">بستن ×</span><span lang="en">Close ×</span></button></form>
+        <img src="images/patoq-entry.jpg" loading="lazy" width="1672" height="941" alt="چهار نفر در تخت‌جمشید با کتاب و کامپیوتر · Four readers at Persepolis">
         <h2 id="why-title"><span lang="fa">چرا پاتوق؟</span><span lang="en">Why Patoq?</span></h2>
         <p lang="fa">پاتوق جاییه که بهش برمی‌گردی. می‌دونی اونجا کسی هست که دلش می‌خواد حرفت رو بشنوه.</p>
         <p lang="fa">یکی از ما زیست‌شناسی خونده، یکی ریاضی، یکی هم با کد سر و کار داره. همه یه سوال داریم. «چطور می‌شه با داده و کد، زندگی رو بهتر فهمید؟»</p>
@@ -51,11 +74,9 @@ format:
   </dialog>
   <dialog class="media-view">
     <div class="media-bar">
-      <button type="button" class="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span><span lang="fa">تماشای تخت‌جمشید</span><span lang="en">Watch Persepolis</span></button>
       <a href="https://www.youtube.com/watch?v=DYM3PSwpELw" rel="noopener" target="_blank"><span lang="fa">باز کردن توی یوتیوب ↗</span><span lang="en">Open on YouTube ↗</span></a>
       <form method="dialog"><button type="submit"><span lang="fa">بستن ×</span><span lang="en">Close ×</span></button></form>
     </div>
-    <img src="images/patoq-entry.jpg" loading="lazy" width="1672" height="941" alt="چهار نفر در تخت‌جمشید با کتاب و کامپیوتر · Four readers at Persepolis">
     <div class="film"></div>
   </dialog>
 </section>
