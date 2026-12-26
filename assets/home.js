@@ -20,7 +20,6 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   /* The way follows the eye: along a row in reading order, down, back through the gap between two rows, and along the next one.
      Horizontal stretches are where he talks */
   const HELLO = ['I am Mirza! Come, I know the way.', 'من میرزا هستم! بیا، راه رو بلدم.'], INVITE = ['Scroll down with me!', 'با من بیا، اسکرول کن!'], SAYS = [
-    ['Let’s grow together.', 'همگی در کنار هم رشد کنیم.'],
     ['Not sure where to go? Start with a question.', 'نمی‌دونی از کجا شروع کنی؟ یه سوال انتخاب کن.'],
   ];
   const main = $('main'), svg = $('.channel'), way = $('.way'), water = $('.channel > .water'), wet = $('#wet path'), flow = $('.flow'), hero = $('.walker'), speech = $('.speech'), legs = $$('.legs path', hero), lip = $('.lip', hero);
@@ -37,8 +36,8 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
     const first = rtl ? W - m : m, end = rtl ? m : W - m; corners = []; runs = []; keys = []; let len = 0;
     const go = (x, yy) => { const p = corners.at(-1); if (p) len += Math.abs(x - p[0]) + Math.abs(yy - p[1]); corners.push([x, yy, len]); };
     go(rtl ? W : 0, stops[0].y); stops.forEach((q, i) => {
-      const last = i === stops.length - 1; if (i && !last) { go(end, q.back); go(first, q.back); } if (i) go(corners.at(-1)[0], q.y); // the last stretch has no cards, so he needs no way back
-      const a = len; go(last ? W / 2 : end, q.y); const x0 = corners.at(-2)?.[0] ?? 0, row = !q.e ? [] : q.e.matches('.run') ? [...(q.e.nextElementSibling?.matches('.rest') ? q.e.nextElementSibling.children : [])] : $$('.thing').filter((e) => Math.abs(e.getBoundingClientRect().bottom - box.top - q.y) < 4);
+      if (i) { go(end, q.back); go(first, q.back); } if (i) go(corners.at(-1)[0], q.y);
+      const a = len; go(end, q.y); const x0 = corners.at(-2)?.[0] ?? 0, row = !q.e ? [] : q.e.matches('.run') ? [...(q.e.nextElementSibling?.matches('.rest') ? q.e.nextElementSibling.children : [])] : $$('.thing').filter((e) => Math.abs(e.getBoundingClientRect().bottom - box.top - q.y) < 4);
       const rests = row.map((e) => { const r = e.getBoundingClientRect(); return a + Math.abs((r.left + r.right) / 2 - box.left - x0); }).filter((l) => l > a + 40 && l < len - 40).sort((m, n) => m - n); // the places of the cards along this row
       runs.push({ y: q.y, a: i ? a : 0, b: len, say: q.say, rests });
     });
@@ -80,23 +79,18 @@ addEventListener('DOMContentLoaded', () => {
   const dialog = root.querySelector('.media-view');
   const story = root.querySelector('.story');
   const film = dialog.querySelector('.film');
-  function showMedia(video) {
-    const fa = root.lang === 'fa';
-    dialog.classList.toggle('playing', video);
-    dialog.setAttribute('aria-label', video ? (fa ? 'تخت جمشید' : 'Persepolis') : (fa ? 'دورهمی' : 'Gathering'));
-    if (video) {
-      const frame = document.createElement('iframe');
-      frame.title = dialog.getAttribute('aria-label');
-      frame.src = 'https://www.youtube-nocookie.com/embed/DYM3PSwpELw?autoplay=1';
-      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      film.replaceChildren(frame);
-    }
-    if (!dialog.open) dialog.showModal();
+  // The photograph itself opens nothing. Only this button opens the film
+  root.querySelector('.watch').onclick = () => {
+    const frame = document.createElement('iframe');
+    frame.title = root.lang === 'fa' ? 'تخت جمشید' : 'Persepolis';
+    dialog.setAttribute('aria-label', frame.title);
+    frame.src = 'https://www.youtube-nocookie.com/embed/DYM3PSwpELw?autoplay=1';
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    film.replaceChildren(frame);
+    dialog.showModal();
     dialog.querySelector('form button').focus();
-  }
-  root.querySelector('.art').onclick = () => showMedia(false);
-  root.querySelectorAll('.watch').forEach(button => button.onclick = () => showMedia(true));
+  };
   root.querySelector('.about').onclick = () => story.showModal();
   dialog.onclose = () => film.replaceChildren();
   for (const modal of [dialog, story]) {

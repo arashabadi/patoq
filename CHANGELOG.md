@@ -13,6 +13,7 @@ Add a few lines here with every new version.
 - Three new lessons with a practice terminal: the terminal, Git and GitHub, Conda and Docker. Type any command; nothing real runs.
 - The text of every lesson is longer and more scientific, with worked numbers beside the pictures.
 - The Nextflow lessons explain caching, work folders, settings, retries, modules and records, checked against the official documentation.
+- The version stands beside the name of the book. The photo on the home page opens nothing, and the people behind the book are on the contributors page.
 - Search the whole book in both languages with the / key. Contents shows the lessons in reading order.
 - Mirza stays on the line at the bottom, tells a joke for each section, and gives his briefing when you click.
 - The form for questions is on the questions page. The contributors page explains how to help.

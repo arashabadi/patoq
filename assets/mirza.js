@@ -58,7 +58,7 @@ addEventListener('DOMContentLoaded', () => {
   }
   function bar() {
     const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); wet.style.width = ((W < 900 ? p : rest(p)) * 100).toFixed(2) + '%'; soil.setAttribute('aria-valuenow', 100 - n);
-    left.textContent = n ? tr(`${n}% left`, `${num(n)}٪ مونده`) : tr('We made it!', 'رسیدیم!'); let h = null; for (const q of heads) if (q[0] <= p + .004) h = q[1]; const name = (h || book.querySelector('h1'))?.innerText.trim() || ''; if (where.textContent !== name) where.textContent = name;
+    left.textContent = n ? tr(`${n}% left`, `${num(n)}٪ مونده`) : tr('We made it!', 'رسیدیم!'); let h = null; for (const q of heads) if (q[0] <= p + .004) h = q[1]; const name = (h || book.querySelector('h1'))?.innerText.replace(/\s*v?[\d۰-۹]+(\.[\d۰-۹]+){2}$/, '').trim() || ''; if (where.textContent !== name) where.textContent = name;
   }
 
   /* ---------- What he says ---------- */

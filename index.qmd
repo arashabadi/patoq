@@ -16,13 +16,12 @@ format:
 <svg class="channel" preserveAspectRatio="none" aria-hidden="true"><mask id="wet" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path class="water" style="stroke:#fff"/></mask><path class="water"/><path class="way"/><g mask="url(#wet)"><path class="flow"/></g></svg>
 <section class="open" aria-label="PATOQ">
   <div class="gather">
-    <button type="button" class="art" aria-haspopup="dialog">
+    <div class="art">
       <picture>
         <source media="(max-width: 680px)" srcset="images/patoq-entry-mobile.jpg">
-        <img src="images/patoq-entry-wide.jpg" fetchpriority="high" alt="">
+        <img src="images/patoq-entry-wide.jpg" fetchpriority="high" alt="چهار نفر در تخت‌جمشید با کتاب و کامپیوتر · Four readers at Persepolis">
       </picture>
-      <span class="expand"><span aria-hidden="true">⤢</span> <span lang="fa">عکس دورهمی</span><span lang="en">View photo</span></span>
-    </button>
+    </div>
     <div class="open-words">
       <h1><span lang="en">PATOQ</span><span lang="fa">پاتوق</span></h1>
       <p lang="en">Bioinformatics from scratch.<br>Let’s explore biology with data and code.</p>
@@ -54,11 +53,9 @@ format:
   </dialog>
   <dialog class="media-view">
     <div class="media-bar">
-      <button type="button" class="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span><span lang="fa">تماشای تخت‌جمشید</span><span lang="en">Watch Persepolis</span></button>
       <a href="https://www.youtube.com/watch?v=DYM3PSwpELw" rel="noopener" target="_blank"><span lang="fa">باز کردن توی یوتیوب ↗</span><span lang="en">Open on YouTube ↗</span></a>
       <form method="dialog"><button type="submit"><span lang="fa">بستن ×</span><span lang="en">Close ×</span></button></form>
     </div>
-    <img src="images/patoq-entry.jpg" loading="lazy" width="1672" height="941" alt="چهار نفر در تخت‌جمشید با کتاب و کامپیوتر · Four readers at Persepolis">
     <div class="film"></div>
   </dialog>
 </section>
@@ -74,15 +71,7 @@ format:
 <section class="part" id="nextflow"><h2 lang="en">Nextflow</h2><h2 lang="fa">نکست فلو</h2><p class="lead"><span lang="en">A thousand samples, ten steps each, one command.</span><span lang="fa">هزار نمونه، هرکدوم ده قدم، یه فرمان.</span></p><div class="doors n1"><a href="nextflow-intro.html" class="wide"><span class="thing" data-symbol="qanat"></span></a></div><div class="rest four"><a href="nextflow-intro.html"><b><span lang="en">What it is</span><span lang="fa">چیه؟</span></b><small><span lang="en">The story, the idea and AI agents</span><span lang="fa">ماجرا، ایده و عامل‌های هوش مصنوعی</span></small></a><a href="nextflow-run.html"><b><span lang="en">Run it</span><span lang="fa">اجرا کن</span></b><small><span lang="en">Four parts, no code to write</span><span lang="fa">چهار بخش، بدون کدنویسی</span></small></a><a href="nextflow-build.html"><b><span lang="en">Build it</span><span lang="fa">بساز</span></b><small><span lang="en">Six parts, your own pipeline</span><span lang="fa">شش بخش، گردش کار خودت</span></small></a><a href="nextflow-real.html"><b><span lang="en">Real data</span><span lang="fa">داده واقعی</span></b><small><span lang="en">Your samples, errors and tests</span><span lang="fa">نمونه‌های تو، خطاها و آزمون‌ها</span></small></a></div></section>
 <section class="part" id="lessons"><h2 lang="en">Go deeper.</h2><h2 lang="fa">عمیق‌تر برو.</h2><div class="doors n3"><a href="spatial-intro.html"><span class="thing" data-symbol="relief"></span><b><span lang="en">Spatial biology</span><span lang="fa">زیست‌شناسی فضایی</span></b><small><span lang="en">Side by side. Are they talking?</span><span lang="fa">کنار همن. با هم حرف می‌زنن؟</span></small></a><a href="optimal-transport.html"><span class="thing" data-symbol="charter"></span><b><span lang="en">Optimal transport</span><span lang="fa">انتقال بهینه</span></b><small><span lang="en">Two photographs. Who went where?</span><span lang="fa">دو عکس. کی کجا رفته؟</span></small></a><a href="research-directions.html"><span class="thing" data-symbol="reader"></span><b><span lang="en">Research with AI</span><span lang="fa">پژوهش با هوش مصنوعی</span></b><small><span lang="en">What is left for you?</span><span lang="fa">برای تو چی می‌مونه؟</span></small></a></div></section>
 <section class="part" id="rest"><h2 lang="en">Find what you need.</h2><h2 lang="fa">چیزی رو که لازم داری پیدا کن.</h2>
-<div class="run" data-say="1"></div><div class="rest three"><a href="learning-map.html"><b><span lang="en">Questions</span><span lang="fa">سوال‌ها</span></b><small><span lang="en">Start from what you want to know</span><span lang="fa">از چیزی که می‌خوای بدونی شروع کن</span></small></a><a href="atlas.html"><b><span lang="en">Words</span><span lang="fa">واژه‌ها</span></b><small><span lang="en">One plain sentence for each</span><span lang="fa">برای هرکدوم یه جمله ساده</span></small></a><a href="additional-resources.html"><b><span lang="en">Library</span><span lang="fa">کتابخونه</span></b><small><span lang="en">Papers, courses, videos</span><span lang="fa">مقاله، دوره، ویدیو</span></small></a></div>
-</section>
-<section class="part" id="makers"><div class="run" data-say="0"></div><h2 lang="en">The people behind PATOQ</h2><h2 lang="fa">آدم‌های پشت پاتوق</h2>
-<ul class="makers">
-  <li id="arashabadi"><a href="https://arashabadi.github.io/"><b><span lang="en">Arash</span><span lang="fa">آرش</span></b><small><span lang="fa">وب‌سایت</span><span lang="en">Website</span> ↗</small></a></li>
-  <li id="h-asadkhanipour"><a href="https://h-asadkhanipour.github.io/"><b><span lang="en">Hossein</span><span lang="fa">حسین</span></b><small><span lang="fa">وب‌سایت</span><span lang="en">Website</span> ↗</small></a></li>
-</ul>
-<p class="everyone" lang="en">And everyone on social media who asked, answered and gave us ideas, from many places, all this time. And Claude and Codex, two AI assistants who helped build it. Thank you.</p><p class="everyone" lang="fa">و همه کسایی که توی این مدت، از جاهای مختلف و توی شبکه‌های اجتماعی پرسیدن، جواب دادن و ایده دادن. و کلاد (Claude) و کدکس (Codex)، دو دستیار هوش مصنوعی که توی ساختنش کمک کردن. ممنونیم.</p>
-<p class="join" lang="en"><a href="contributors.html">Meet the contributors.</a> <a href="suggest.html">Suggest a change.</a></p><p class="join" lang="fa"><a href="contributors.html">با مشارکت‌کننده‌ها آشنا شو.</a> <a href="suggest.html">پیشنهاد یا اصلاحی داری؟</a></p>
+<div class="run" data-say="0"></div><div class="rest three"><a href="learning-map.html"><b><span lang="en">Questions</span><span lang="fa">سوال‌ها</span></b><small><span lang="en">Start from what you want to know</span><span lang="fa">از چیزی که می‌خوای بدونی شروع کن</span></small></a><a href="atlas.html"><b><span lang="en">Words</span><span lang="fa">واژه‌ها</span></b><small><span lang="en">One plain sentence for each</span><span lang="fa">برای هرکدوم یه جمله ساده</span></small></a><a href="additional-resources.html"><b><span lang="en">Library</span><span lang="fa">کتابخونه</span></b><small><span lang="en">Papers, courses, videos</span><span lang="fa">مقاله، دوره، ویدیو</span></small></a></div>
 </section>
 <div class="walker"><button type="button" aria-label="Mirza" title="Mirza"><svg viewBox="0 0 44 50" aria-hidden="true"><g class="body" style="transform-origin:22px 25px"><g class="legs" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"><path/><path/></g><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"/><circle cx="22" cy="4.4" r="3" fill="currentColor"/><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"/><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"/><g fill="#f4efe6"><rect x="17.6" y="17.2" width="2.9" height="5.2" rx="1.45"/><rect x="25.5" y="17.2" width="2.9" height="5.2" rx="1.45"/></g><path class="lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"/></g></svg></button></div>
 <div class="speech"></div>
