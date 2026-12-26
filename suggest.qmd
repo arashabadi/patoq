@@ -1,5 +1,5 @@
 ---
-title: "Suggest a change | پیشنهاد و اصلاح"
+title: "First time on GitHub | اولین بار توی گیت‌هاب"
 toc: false
 number-sections: false
 page-layout: custom
@@ -9,31 +9,20 @@ page-layout: custom
 
 ::::: {.plain .top}
 
-# [Tell us what to change]{lang=en} [بگو چی رو عوض کنیم]{lang=fa}
+# [Your first time on GitHub]{lang=en} [اولین بار توی گیت‌هاب]{lang=fa}
 
-[Write it here. We prepare the note for [GitHub](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue), the place where this book is made. If you have never used GitHub, [four steps](#first-time) are enough.]{lang=en} [همین‌جا بنویس. ما یادداشت رو برای [گیت‌هاب](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue) آماده می‌کنیم؛ جایی که این کتاب ساخته می‌شه. اگه تا حالا با گیت‌هاب کار نکردی، [چهار قدم](#first-time) کافیه.]{lang=fa}
+[GitHub is the place where this book is made. Everybody can read there, and anybody with a free account can write. You do not need to know how to code. Four steps, about five minutes, and only the first time.]{lang=en} [گیت‌هاب جاییه که این کتاب ساخته می‌شه. همه می‌تونن بخونن و هر کی یه حساب رایگان داشته باشه می‌تونه بنویسه. لازم نیست کدنویسی بلد باشی. چهار قدمه، حدود پنج دقیقه، اون هم فقط بار اول.]{lang=fa}
 
-:::::
-
-::::: {.plain}
-
-```{=html}
-<form class="tell">
-<fieldset><legend><span lang="en">What is it?</span><span lang="fa">چیه؟</span></legend><label><input type="radio" name="kind" value="fix" checked><span><span lang="en">Something is wrong</span><span lang="fa">چیزی اشتباهه</span></span></label><label><input type="radio" name="kind" value="idea"><span><span lang="en">I have an idea</span><span lang="fa">پیشنهادی دارم</span></span></label><label><input type="radio" name="kind" value="ask"><span><span lang="en">I have a question</span><span lang="fa">سوالی دارم</span></span></label></fieldset>
-<label><span lang="en">Which page?</span><span lang="fa">کدوم صفحه؟</span><select name="page"></select></label>
-<label><span lang="en">What did you see?</span><span lang="fa">چی دیدی؟</span><textarea name="what" rows="3" maxlength="450"></textarea></label>
-<label><span lang="en">What do you suggest? You can leave this empty.</span><span lang="fa">چه پیشنهادی داری؟ می‌تونی خالی بذاری.</span><textarea name="idea" rows="2" maxlength="350"></textarea></label>
-<div><a class="lb-enter" target="_blank" rel="noopener" href="https://github.com/arashabadi/patoq/issues/new"><span lang="en">Open it on GitHub</span><span lang="fa">توی گیت‌هاب بازش کن</span></a><p><span lang="en">GitHub shows your note, ready to send. Look at it and press the last button there. It will be public, so leave out phone numbers, patient data and anything private.</span><span lang="fa">گیت‌هاب یادداشتت رو آماده نشون می‌ده. نگاهش کن و دکمه آخر رو همون‌جا بزن. یادداشت عمومیه، پس شماره تلفن، داده بیمار و هر چیز خصوصی رو ننویس.</span></p></div>
-</form>
-```
+[[Go to the form and write your note](learning-map.qmd#ask)]{lang=en} [[برو سراغ فرم و یادداشتت رو بنویس](learning-map.qmd#ask)]{lang=fa}
 
 :::::
+
 
 ::::: {.scene fig="issue"}
 
 ::: {.step v="0"}
 
-## [Your first time on GitHub.]{lang=en} [اولین بار توی گیت‌هاب.]{lang=fa} {#first-time}
+## [From an account to an answer.]{lang=en} [از ساختن حساب تا گرفتن جواب.]{lang=fa} {#first-time}
 
 [[Make a free account](https://github.com/signup) with your email. You do this once. You do not need to know how to code.]{lang=en} [با ایمیلت [یه حساب رایگان بساز](https://github.com/signup). این کار فقط یه باره. لازم نیست کدنویسی بلد باشی.]{lang=fa}
 
@@ -47,7 +36,7 @@ page-layout: custom
 
 ::: {.step v="0.667"}
 
-[Give it a title and a few lines, in English or Persian. If you use the form above, this is already done. Press the button that creates it.]{lang=en} [یه عنوان و چند خط بنویس، به فارسی یا انگلیسی. اگه از فرم بالا استفاده کنی، این بخش آماده‌ست. دکمه ساختن رو بزن.]{lang=fa}
+[Give it a title and a few lines, in English or Persian. If you use [our form](learning-map.qmd#ask), this is already done. Press the button that creates it.]{lang=en} [یه عنوان و چند خط بنویس، به فارسی یا انگلیسی. اگه از [فرم خودمون](learning-map.qmd#ask) استفاده کنی، این بخش آماده‌ست. دکمه ساختن رو بزن.]{lang=fa}
 
 :::
 

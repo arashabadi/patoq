@@ -32,7 +32,7 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
     for (const e of $$('.run, .thing')) {
       const y = e.getBoundingClientRect().bottom - box.top; if (stops.some((q) => Math.abs(q.y - y) < 4)) continue;
       const part = e.closest('.part'), first = !part.contains(stops.at(-1).e || null), card = e.closest('a'); // back: how high the way back runs above this row
-      stops.push({ e, y, say: SAYS[e.dataset.say], back: first ? part.getBoundingClientRect().top - box.top + rem * 2 : card.getBoundingClientRect().top - box.top - rem * 1.2 });
+      stops.push({ e, y, say: SAYS[e.dataset.say], back: first ? part.getBoundingClientRect().top - box.top + rem * (innerWidth <= 680 ? 3.8 : 4.8) : card.getBoundingClientRect().top - box.top - rem });
     }
     const first = rtl ? W - m : m, end = rtl ? m : W - m; corners = []; runs = []; keys = []; let len = 0;
     const go = (x, yy) => { const p = corners.at(-1); if (p) len += Math.abs(x - p[0]) + Math.abs(yy - p[1]); corners.push([x, yy, len]); };

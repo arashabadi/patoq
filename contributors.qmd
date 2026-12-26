@@ -41,6 +41,76 @@ page-layout: custom
 
 ::::: {.plain}
 
+## [How to help]{lang=en} [چطور کمک کنی؟]{lang=fa} {#join}
+
+[Pick the way that fits your day. A corrected word is as welcome as a new lesson.]{lang=en} [راهی رو انتخاب کن که به وقتت می‌خوره. یه کلمه درست‌شده هم به اندازه یه درس تازه ارزش داره.]{lang=fa}
+
+:::: {.ways}
+
+::: {}
+
+### [Ask or report]{lang=en} [بپرس یا خبر بده]{lang=fa}
+
+[2 minutes, no code]{lang=en} [۲ دقیقه، بدون کد]{lang=fa}
+
+[Something is wrong, missing or hard to understand? [Fill in the short form](learning-map.qmd#ask). It becomes an issue on GitHub, and we answer there.]{lang=en} [چیزی اشتباهه، کمه یا سخت فهمیده می‌شه؟ [فرم کوتاه رو پر کن](learning-map.qmd#ask). می‌شه یه issue توی گیت‌هاب و همون‌جا جواب می‌دیم.]{lang=fa}
+
+:::
+
+::: {}
+
+### [Fix a sentence]{lang=en} [یه جمله رو درست کن]{lang=fa}
+
+[10 minutes, in the browser]{lang=en} [۱۰ دقیقه، توی مرورگر]{lang=fa}
+
+[Go to the end of any page and press “Edit on GitHub”. Change the text, press “Commit changes”, then “Create pull request”. GitHub makes your own copy by itself, so you cannot break the book.]{lang=en} [برو ته هر صفحه و «ویرایش توی گیت‌هاب» رو بزن. متن رو عوض کن، بعد Commit changes و بعد Create pull request. گیت‌هاب خودش یه نسخه جدا برات می‌سازه، پس کتاب خراب نمی‌شه.]{lang=fa}
+
+:::
+
+::: {}
+
+### [Write or draw something new]{lang=en} [یه چیز تازه بنویس یا بکش]{lang=fa}
+
+[An afternoon, on your computer]{lang=en} [یه بعدازظهر، روی کامپیوترت]{lang=fa}
+
+[A lesson, an exercise or an interactive picture. Tell us your idea in an issue first, so two people do not do the same work. Then follow the steps below.]{lang=en} [یه درس، یه تمرین یا یه شکل تعاملی. اول ایده‌ات رو توی یه issue بگو که دو نفر یه کار رو نکنن. بعد قدم‌های پایین رو برو.]{lang=fa}
+
+:::
+
+::::
+
+### [On your own computer]{lang=en} [روی کامپیوتر خودت]{lang=fa}
+
+1. [Install [Quarto](https://quarto.org/docs/get-started/), version 1.7.32 or newer. You need nothing else.]{lang=en} [[کوارتو (Quarto)](https://quarto.org/docs/get-started/) نسخه ۱٫۷٫۳۲ یا جدیدتر رو نصب کن. چیز دیگه‌ای لازم نیست.]{lang=fa}
+2. [Press “Fork” on [our GitHub page](https://github.com/arashabadi/patoq). Then download your copy and make a branch:]{lang=en} [توی [صفحه گیت‌هاب ما](https://github.com/arashabadi/patoq) دکمه Fork رو بزن. بعد نسخه خودت رو بگیر و یه شاخه بساز:]{lang=fa}
+
+```bash
+git clone https://github.com/YOUR-NAME/patoq.git
+cd patoq
+git switch -c my-change
+quarto preview
+```
+
+3. [Each lesson is one `.qmd` file. Change it, and the browser shows the result. Write both languages. If you know only one, write that one and say so; we help with the other.]{lang=en} [هر درس یه فایل `.qmd` هست. عوضش کن تا مرورگر نتیجه رو نشون بده. هر دو زبان رو بنویس. اگه فقط یکی رو بلدی، همون رو بنویس و بگو، برای اون یکی کمکت می‌کنیم.]{lang=fa}
+4. [Run `quarto render`, send your branch, and open a pull request. Say what changes for the reader.]{lang=en} [دستور `quarto render` رو اجرا کن، شاخه‌ات رو بفرست و یه pull request باز کن. بگو برای خواننده چی عوض می‌شه.]{lang=fa}
+
+[Which file holds the pictures, the questions or the games? There is a small table in [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md).]{lang=en} [شکل‌ها، سوال‌ها و بازی‌ها توی کدوم فایلن؟ یه جدول کوچیک توی [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md) هست.]{lang=fa}
+
+### [Before you send it]{lang=en} [قبل از فرستادن]{lang=fa}
+
+- [Give a source for every fact, and link it where the reader needs it.]{lang=en} [برای هر حرف علمی منبع بده و لینکش رو همون‌جایی بذار که خواننده لازم داره.]{lang=fa}
+- [Do not copy text or pictures unless their licence allows it. Name the source and the licence.]{lang=en} [متن یا تصویر کسی رو کپی نکن، مگه مجوزش اجازه بده. منبع و مجوز رو هم بنویس.]{lang=fa}
+- [Leave out patient data, phone numbers and anything private. Everything here is public.]{lang=en} [داده بیمار، شماره تلفن و چیز خصوصی نذار. اینجا همه‌چیز عمومیه.]{lang=fa}
+- [Did an AI help you? Fine. Check every sentence yourself and tell us.]{lang=en} [هوش مصنوعی کمکت کرد؟ اشکالی نداره. جمله به جمله خودت بررسی کن و بهمون بگو.]{lang=fa}
+
+### [What happens next]{lang=en} [بعدش چی می‌شه؟]{lang=fa}
+
+[We read your change and perhaps ask a question. When we accept it, the site builds itself again in a few minutes and your name appears among [the contributors on GitHub](https://github.com/arashabadi/patoq/graphs/contributors). What helps us most now: corrections to the Persian text, better sources, and tests on old phones.]{lang=en} [تغییرت رو می‌خونیم و شاید یه سوال بپرسیم. وقتی قبولش کنیم، سایت توی چند دقیقه دوباره ساخته می‌شه و اسمت بین [مشارکت‌کننده‌های گیت‌هاب](https://github.com/arashabadi/patoq/graphs/contributors) میاد. الان بیشتر از همه این‌ها کمکمون می‌کنه: اصلاح متن فارسی، منبع بهتر، و امتحان کردن کتاب روی گوشی‌های قدیمی.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
 ## [And all of you]{lang=en} [و همه شما]{lang=fa} {#everyone}
 
 [PATOQ did not grow from code alone. It grew from your questions, answers and ideas on social media, from many people in many places. This book belongs to you too. Thank you.]{lang=en} [پاتوق فقط با کد بزرگ نشد. با سوال‌ها، جواب‌ها و ایده‌های شما توی شبکه‌های اجتماعی بزرگ شد؛ آدم‌های مختلف، از جاهای مختلف. این کتاب مال شما هم هست. ممنونیم.]{lang=fa}
@@ -67,6 +137,8 @@ page-layout: custom
 
 [**And our own words?** Every field has names that no general dictionary holds. STE accepts them as technical nouns and technical verbs. For us these are words such as gene, read, cell, container and segmentation. Choose one name for one thing and never change it on the way.]{lang=en} [**پس واژه‌های خودمون چی؟** هر رشته اسم‌هایی داره که توی واژه‌نامه عمومی نیست. STE این‌ها رو به عنوان اسم فنی و فعل فنی قبول می‌کنه. برای ما یعنی واژه‌هایی مثل ژن، خوانش، سلول، کانتینر و تفکیک. برای هر چیز یه اسم انتخاب کن و وسط راه عوضش نکن.]{lang=fa}
 
+<details class="more"><summary>[The rules, an example and the check]{lang=en} [قانون‌ها، یه مثال و ابزار بررسی]{lang=fa}</summary>
+
 ### [The rules we use]{lang=en} [قانون‌هایی که ما استفاده می‌کنیم]{lang=fa}
 
 1. [One sentence, one instruction.]{lang=en} [هر جمله، یه کار.]{lang=fa}
@@ -90,17 +162,11 @@ page-layout: custom
 node scripts/check-brief.cjs
 ```
 
+</details>
+
 [Two honest notes. The standard is made for English, so the Persian follows its ideas, not its dictionary. And our script checks a few writing rules only. It does not compare words with the official dictionary, so we do not call these texts certified STE. The lessons themselves stay warm and free. Only the briefings are this strict.]{lang=en} [دو تا نکته صادقانه. این استاندارد برای انگلیسیه، پس فارسی ما از ایده‌هاش پیروی می‌کنه، نه از واژه‌نامه‌اش. اسکریپت ما هم فقط چند تا از قانون‌های نوشتن رو بررسی می‌کنه و واژه‌ها رو با واژه‌نامه رسمی مقایسه نمی‌کنه. برای همین نمی‌گیم این متن‌ها STE تاییدشده‌ان. متن خود درس‌ها گرم و آزاد می‌مونه. فقط توضیح‌های میرزا این‌قدر دقیقن.]{lang=fa}
 
 [The full standard is free. You ask for a copy at [asd-ste100.org](https://www.asd-ste100.org/). It is a copyright and a trade mark of ASD, Brussels, so we link to it and do not copy its dictionary here. A good first read is [Simplified Technical English on Wikipedia](https://en.wikipedia.org/wiki/Simplified_Technical_English), our source for the facts above.]{lang=en} [متن کامل استاندارد رایگانه و از [asd-ste100.org](https://www.asd-ste100.org/) درخواستش می‌کنی. حق نشر و نشان تجاریش مال ASD در بروکسله. برای همین فقط بهش لینک می‌دیم و واژه‌نامه‌اش رو اینجا کپی نمی‌کنیم. برای شروع، [صفحه ویکی‌پدیاش](https://en.wikipedia.org/wiki/Simplified_Technical_English) خوبه. اطلاعات بالا رو هم از همون‌جا گرفتیم.]{lang=fa}
-
-:::::
-
-::::: {.plain}
-
-## [The next name can be yours]{lang=en} [اسم بعدی می‌تونه اسم تو باشه]{lang=fa} {#join}
-
-[[Suggest a change](suggest.qmd) or [see all contributors on GitHub](https://github.com/arashabadi/patoq/graphs/contributors).]{lang=en} [[یه پیشنهاد بفرست](suggest.qmd) یا [همه مشارکت‌کننده‌ها رو توی گیت‌هاب ببین](https://github.com/arashabadi/patoq/graphs/contributors).]{lang=fa}
 
 :::::
 

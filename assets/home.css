@@ -8,11 +8,12 @@
 @keyframes flow { to { stroke-dashoffset: -29; } }
 
 /* A stretch of the line. What belongs to it hangs below, he walks above */
-.part { padding: 5.5rem calc(var(--edge) + 1.4rem) 0; position: relative; scroll-margin-top: 1rem; }
+/* Every stretch keeps an empty strip as tall as Mirza above the line, and he walks behind the pictures */
+.part { padding: 8.2rem calc(var(--edge) + 1.4rem) 0; position: relative; scroll-margin-top: 1rem; }
 #home h2 { border: 0; font-size: clamp(2.1rem, 4.6vw, 4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; padding: 0; }
 #home[lang='fa'] h2 { font-size: clamp(1.9rem, 3.9vw, 3.3rem); letter-spacing: 0; line-height: 1.5; }
-.run { height: 5rem; margin-inline: calc(var(--edge) * -1); }
-.doors { display: grid; gap: 0 2rem; grid-template-columns: repeat(4, 1fr); margin-top: 3rem; } .doors.n3 { grid-template-columns: repeat(3, 1fr); } .doors.n1 { grid-template-columns: 1fr; }
+.run { height: 7.6rem; margin-inline: calc(var(--edge) * -1); }
+.doors { display: grid; gap: 0 2rem; grid-template-columns: repeat(4, 1fr); margin-top: 3rem; position: relative; z-index: 3; } .doors.n3 { grid-template-columns: repeat(3, 1fr); } .doors.n1 { grid-template-columns: 1fr; }
 .doors a { color: var(--text); display: block; text-decoration: none; }
 .thing { align-items: flex-end; display: flex; height: 11rem; justify-content: center; } .thing svg { display: block; height: 9.6rem; max-width: 100%; overflow: visible; transform-origin: 50% 100%; transition: transform 380ms cubic-bezier(.3, 1.9, .5, 1); width: auto; }
 .doors a:is(:hover, :focus-visible) .thing svg { transform: translateY(-3px) rotate(-1.4deg) scale(1.05); } .doors a:active .thing svg { transform: scale(1.04, .93); }
@@ -28,16 +29,16 @@
 #home footer { align-items: center; color: var(--muted); display: flex; flex-wrap: wrap; font-size: 1rem; gap: .6rem 2rem; justify-content: space-between; padding: 3.5rem calc(var(--edge) + 1.4rem) 2.5rem; } #home footer a { color: var(--text); }
 
 /* Mirza */
-.walker { color: var(--text); height: 62px; left: 0; margin: -61px 0 0 -27px; position: absolute; top: 0; width: 54px; will-change: transform; z-index: 5; }
+.walker { color: var(--text); height: 62px; left: 0; margin: -61px 0 0 -27px; position: absolute; top: 0; width: 54px; will-change: transform; z-index: 2; }
 .walker button { background: none; border: 0; color: inherit; cursor: pointer; height: 100%; padding: 0; width: 100%; } .walker svg { display: block; overflow: visible; width: 100%; } .walker .body { transition: scale 200ms; }
 .walker .lip { transform-box: fill-box; transform-origin: 50% 40%; } .walker.fly .lip { animation: spin .22s linear infinite; } @keyframes spin { 50% { transform: scaleX(-1); } }
 .speech { background: var(--text); border-radius: .85rem; color: var(--bg); font-size: 1.12rem; font-weight: 600; left: 0; line-height: 1.4; max-width: 21rem; opacity: 0; padding: .55rem .9rem; pointer-events: none; position: absolute; top: 0; transition: opacity 160ms; width: max-content; z-index: 5; } #home[lang='fa'] .speech { line-height: 1.8; }
 .speech.on { opacity: 1; } .speech.on a { pointer-events: auto; } .speech a { border-bottom: 2px solid var(--mirza); color: inherit; text-decoration: none; }
 .speech::after { background: inherit; bottom: 1rem; content: ''; height: .7rem; left: -.3rem; position: absolute; transform: rotate(45deg); width: .7rem; } .speech.over::after { display: none; } .speech.left::after { left: auto; right: -.3rem; }
 
-@media (max-width: 860px) { .doors { gap: 2.4rem 1rem; grid-template-columns: 1fr 1fr; } .rest.three, .rest.four { grid-template-columns: 1fr; } .rest b { margin-top: 1.1rem; } }
+@media (max-width: 860px) { .doors { gap: 5.4rem 1rem; grid-template-columns: 1fr 1fr; } .rest.three, .rest.four { grid-template-columns: 1fr; } .rest b { margin-top: 1.1rem; } }
 @media (max-width: 680px) {
-  .part { padding: 4rem calc(var(--edge) + .8rem) 0; } .run { height: 6.2rem; }
+  .part { padding: 6.6rem calc(var(--edge) + .8rem) 0; } .run { height: 8.2rem; }
   .doors.n3 { grid-template-columns: 1fr 1fr; } .thing { height: 8.4rem; } .thing svg { height: 7.4rem; } .wide .thing { height: 9rem; } .wide .thing svg { height: 8.6rem; } .doors b { font-size: 1.14rem; } .doors small { font-size: 1rem; }
   .walker { height: 50px; margin: -49px 0 0 -22px; width: 44px; } .speech { font-size: 1rem; max-width: 13.5rem; }
 }

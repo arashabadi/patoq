@@ -19,14 +19,14 @@
     ['modeling-simulation.html', 'Models', 'مدل‌ها', 'deep'],
     ['specialized-topics.html', 'Designing life', 'طراحی زیستی', 'deep'],
     ['optimal-transport.html', 'Optimal transport', 'انتقال بهینه', 'deep'],
-    ['research-directions.html', 'Research with AI', 'پژوهش با هوش مصنوعی', 'ai'],
+    ['research-directions.html', 'Research with AI', 'پژوهش با هوش مصنوعی', 'deep'],
     ['learning-map.html', 'Questions', 'سوال‌ها', 'maps'],
     ['atlas.html', 'Words', 'واژه‌ها', 'maps'],
     ['additional-resources.html', 'Library', 'کتابخونه', 'maps'],
-    ['suggest.html', 'Suggest a change', 'پیشنهاد و اصلاح', 'maps'],
-    ['contributors.html', 'People behind PATOQ', 'آدم‌های پشت پاتوق', 'maps'],
+    ['suggest.html', 'First time on GitHub', 'اولین بار توی گیت‌هاب', 'maps'],
+    ['contributors.html', 'Contributors', 'مشارکت‌کننده‌ها', 'maps'],
   ];
-  const GROUPS = { base: ['Start here', 'شروع'], data: ['Data and numbers', 'داده و عدد'], code: ['Computing', 'محاسبات'], flow: ['Nextflow', 'نکست فلو'], space: ['Spatial biology', 'زیست‌شناسی فضایی'], deep: ['Go deeper', 'عمیق‌تر'], ai: ['Work with AI', 'کار با هوش مصنوعی'], maps: ['Find', 'پیدا کن'] };
+  const GROUPS = { base: ['Start here', 'شروع'], data: ['Data and numbers', 'داده و عدد'], code: ['Computing', 'محاسبات'], flow: ['Nextflow', 'نکست فلو'], space: ['Spatial biology', 'زیست‌شناسی فضایی'], deep: ['Go deeper', 'عمیق‌تر'] }, GITHUB = 'https://github.com/arashabadi/patoq';
   const $ = (q, e = document) => e.querySelector(q), html = document.documentElement, book = $('#living-book'), atlas = $('#atlas'), plain = book?.classList.contains('lesson'); // a plain lesson takes its language and colours from here
   const here = location.pathname.split('/').pop() || 'index.html', page = PAGES.find((p) => p[0] === here), both = !!page || !!book;
   const get = (k, v) => { try { return localStorage.getItem(k) || v; } catch { return v; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } };
@@ -37,32 +37,63 @@
   const head = document.createElement('header'); head.className = 'bk-head'; document.body.prepend(head);
   const ICON = {
     night: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>',
+    find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.5 15.5L21 21"/></svg>',
+    people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.4" r="3.4"/><path d="M2.8 19.4c.5-3.6 3-5.4 6.2-5.4s5.7 1.8 6.2 5.4M15.8 5.3a3.3 3.3 0 0 1 0 6.2M18 14.4c1.9.7 3 2.3 3.3 5"/></svg>',
+    github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9a10.3 10.3 0 0 0-3.25 20.07c.51.1.7-.22.7-.49v-1.73c-2.87.62-3.47-1.38-3.47-1.38-.47-1.19-1.15-1.51-1.15-1.51-.93-.64.07-.62.07-.62 1.04.07 1.58 1.06 1.58 1.06.92 1.58 2.42 1.12 3.01.86.09-.67.36-1.12.65-1.38-2.29-.26-4.69-1.14-4.69-5.09 0-1.13.4-2.05 1.06-2.77-.11-.26-.46-1.31.1-2.73 0 0 .86-.28 2.83 1.06a9.8 9.8 0 0 1 5.15 0c1.97-1.34 2.83-1.06 2.83-1.06.56 1.42.21 2.47.1 2.73.66.72 1.06 1.64 1.06 2.77 0 3.96-2.41 4.83-4.71 5.08.37.32.7.95.7 1.91v2.83c0 .27.18.6.71.49A10.3 10.3 0 0 0 12 1.9Z"/></svg>',
     day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>',
   };
   function drawHead() {
     const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`;
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr';
     head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خونه')}"><b lang="fa">پاتوق</b><span>PATOQ</span></a>
-<nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${link('learning-map.html', tr('Questions', 'سوال‌ها'), here === 'learning-map.html')}${link('additional-resources.html', tr('Library', 'کتابخونه'), here === 'additional-resources.html')}</nav>
-<div class="bk-tools"><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button></div>`;
+<nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${link('learning-map.html', tr('Questions', 'سوال‌ها'), here === 'learning-map.html')}${link('additional-resources.html', tr('Library', 'کتابخونه'), here === 'additional-resources.html')}<a class="bk-crew" href="contributors.html"${here === 'contributors.html' ? ' aria-current="page"' : ''}>${tr('Contributors', 'مشارکت‌کننده‌ها')}</a></nav>
+<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-people" href="contributors.html" aria-label="${tr('Contributors', 'مشارکت‌کننده‌ها')}">${ICON.people}</a><a class="bk-icon" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button></div>`;
   }
   head.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if ('contents' in b.dataset) openContents(b);
+    if ('contents' in b.dataset) openContents(b); if ('find' in b.dataset) openContents(b, true);
     if ('themeSwitch' in b.dataset) { const mine = own('theme'); if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } $('[data-theme-switch]', head).focus({ preventScroll: true }); }
     if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } $('[data-language]', head).focus({ preventScroll: true }); }
   });
 
   /* Contents */
   const box = document.createElement('dialog'); box.id = 'bk-contents'; box.setAttribute('aria-labelledby', 'bk-contents-title'); document.body.append(box); let from = null;
-  function openContents(b) {
+  function openContents(b, search) {
     from = b; box.lang = lang; box.dir = lang === 'fa' ? 'rtl' : 'ltr';
-    const inside = [...document.querySelectorAll('main h2')].filter((h) => !h.closest('dialog') && h.getClientRects().length && here !== 'index.html').slice(0, 14); inside.forEach((h, i) => { if (!h.id) h.id = 'part-' + (i + 1); });
-    const row = (href, text, note, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}><span>${text}</span><small>${note}</small></a>`, esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    const won = window.PROGRESS?.get() || { seals: [], points: 0 }, d = (n) => lang === 'fa' ? n.toLocaleString('fa-IR') : String(n);
-    box.innerHTML = `<div class="bk-top"><h2 id="bk-contents-title">${tr('Contents', 'فهرست')}</h2><button type="button" class="bk-close">${tr('Close', 'بستن')}</button></div>${won.points ? `<p class="bk-won">${tr(`${won.seals.length} of ${window.PROGRESS.total} seals, ${won.points} points`, `${d(won.seals.length)} مهر از ${d(window.PROGRESS.total)} تا، ${d(won.points)} امتیاز`)}</p>` : ''}<div class="bk-groups">${Object.entries(GROUPS).map(([g, t]) => `<section><h3>${t[lang === 'fa' ? 1 : 0]}</h3>${PAGES.filter((p) => p[3] === g).map((p) => row(p[0], name(p), won.seals.includes(p[0].replace('.html', '')) ? window.SEAL : '', p === page)).join('')}</section>`).join('')}${inside.length > 1 ? `<section><h3>${tr('On this page', 'توی همین صفحه')}</h3>${inside.map((h) => row('#' + h.id, esc(h.innerText.trim()), '')).join('')}</section>` : ''}<section><h3>${tr('Take the book with you', 'کتاب رو با خودت ببر')}</h3>${row(`downloads/patoq-${lang}.pdf`, 'PDF', '')}${row(`downloads/patoq-${lang}.md`, 'Markdown', '')}</section></div>`;
-    box.showModal(); $('.bk-close', box).focus();
+    const won = window.PROGRESS?.get() || { seals: [], points: 0 }, d = (n) => lang === 'fa' ? n.toLocaleString('fa-IR') : String(n), L = lang === 'fa' ? 1 : 0, lessons = PAGES.filter((p) => GROUPS[p[3]]);
+    // Every lesson has its number on the road, so the list is also the reading order
+    const row = (p) => `<a href="${p[0]}"${p === page ? ' aria-current="page"' : ''}><i>${d(lessons.indexOf(p) + 1)}</i><span>${name(p)}</span>${won.seals.includes(p[0].replace('.html', '')) ? window.SEAL : ''}</a>`, quick = (href, text) => `<a href="${href}">${text}</a>`;
+    box.innerHTML = `<div class="bk-top"><h2 id="bk-contents-title">${tr('Contents', 'فهرست')}</h2>${won.points ? `<p class="bk-won">${tr(`${won.seals.length} of ${window.PROGRESS.total} seals, ${won.points} points`, `${d(won.seals.length)} مهر از ${d(window.PROGRESS.total)} تا، ${d(won.points)} امتیاز`)}</p>` : ''}<button type="button" class="bk-close">${tr('Close', 'بستن')}</button></div>
+<label class="bk-find">${ICON.find}<input type="search" autocomplete="off" spellcheck="false" placeholder="${tr('Search the whole book', 'توی کل کتاب بگرد')}" aria-label="${tr('Search the whole book', 'توی کل کتاب بگرد')}"><kbd>/</kbd></label><div class="bk-found" role="status" hidden></div>
+<div class="bk-all"><div class="bk-groups">${Object.entries(GROUPS).map(([g, t]) => `<section><h3>${t[L]}</h3>${lessons.filter((p) => p[3] === g).map(row).join('')}</section>`).join('')}</div>
+<div class="bk-quick"><p><b>${tr('Find', 'پیدا کن')}</b>${PAGES.filter((p) => p[3] === 'maps').map((p) => quick(p[0], name(p))).join('')}</p><p><b>${tr('Take the book with you', 'کتاب رو با خودت ببر')}</b>${quick(`downloads/patoq-${lang}.pdf`, 'PDF')}${quick(`downloads/patoq-${lang}.md`, 'Markdown')}</p></div></div>`;
+    if (!box.open) box.showModal(); $(search ? '.bk-find input' : '.bk-close', box).focus(); load();
   }
+  /* Search. The index is made by scripts/downloads.ts and loads when this window opens for the first time */
+  const index = {}, load = () => Promise.all(['en', 'fa'].map((l) => index[l] ??= fetch(`find-${l}.json`).then((r) => r.ok ? r.json() : []).catch(() => [])));
+  const fold = (q) => q.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[۰-۹]/g, (n) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(n)).replace(/\s/g, ' ');
+  // A half space or a space inside a Persian word does not matter: نرمال‌سازی and نرمالسازی are the same
+  const finder = (w) => new RegExp([...w.replace(/\u200c/g, '')].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\u200c?'), 'g'), count = (t, w) => (t.match(w) || []).length;
+  async function search() {
+    const asked = $('.bk-find input', box).value, words = fold(asked).split(' ').map((w) => w.replace(/\u200c/g, '')).filter(Boolean).map(finder), out = $('.bk-found', box), all = $('.bk-all', box); all.hidden = !!words.length; out.hidden = !words.length; if (!words.length) return;
+    const [en, fa] = await load(), mine = lang === 'fa' ? fa : en, other = lang === 'fa' ? en : fa, hits = new Map(); if ($('.bk-find input', box).value !== asked) return; // something newer was typed
+    for (const [list, bonus] of [[mine, 1], [other, 0]]) for (const q of list) {
+      const t = fold(q.t), page = PAGES.find((p) => p[0] === q.p + '.html'), names = fold(page.slice(1, 3).join(' ')), x = fold(q.x); if (!words.every((w) => count(t, w) || count(x, w) || count(names, w))) continue;
+      const key = q.p + '#' + q.id, score = bonus + words.reduce((n, w) => n + (count(t, w) ? 12 : 0) + (count(names, w) ? 5 : 0) + Math.min(4, count(x, w)), 0); if ((hits.get(key)?.score || 0) < score) hits.set(key, { q, score, page, own: bonus });
+    }
+    const best = [...hits.values()].sort((a, b) => b.score - a.score).slice(0, 12), esc = (v) => v.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); out.replaceChildren(); if (!best.length) { out.textContent = tr('Nothing found. Try a shorter word.', 'چیزی پیدا نشد. یه کلمه کوتاه‌تر امتحان کن.'); return; }
+    for (const { q, page } of best) {
+      const here_ = mine.find((z) => z.p === q.p && z.id === q.id) || q, body = fold(here_.x), first = words.map((w) => body.search(w)).filter((n) => n >= 0).sort((a, b) => a - b)[0] ?? 0, a = Math.max(0, here_.x.lastIndexOf(' ', Math.max(0, first - 40))), cut = here_.x.slice(a, a + 150); let html_ = '', low = fold(cut), at = 0;
+      while (at < cut.length) { const next = words.map((w) => { w.lastIndex = at; const m = w.exec(low); return m ? [m.index, m[0].length] : [-1, 0]; }).filter((n) => n[0] >= 0).sort((m, n) => m[0] - n[0])[0]; if (!next) break; html_ += esc(cut.slice(at, next[0])) + `<mark>${esc(cut.slice(next[0], next[0] + next[1]))}</mark>`; at = next[0] + next[1]; }
+      const link = document.createElement('a'); link.href = page[0] + (q.id ? '#' + q.id : ''); link.innerHTML = `<small>${name(page)}</small><b>${esc(here_.t)}</b><span>${a ? '… ' : ''}${html_}${esc(cut.slice(at))}${a + 150 < here_.x.length ? ' …' : ''}</span>`; link.onclick = () => box.close(); out.append(link);
+    }
+  }
+  box.addEventListener('input', search);
+  box.addEventListener('keydown', (e) => { // up and down walk through the results
+    const links = [...box.querySelectorAll('.bk-found a')], i = links.indexOf(document.activeElement); if (!links.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); (links[i + 1] || links[0]).focus(); } if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (links[i - 1] || $('.bk-find input', box)).focus(); } if (e.key === 'Enter' && i < 0) links[0].click();
+  });
+  addEventListener('keydown', (e) => { if (e.target.closest?.('input, textarea, select, [contenteditable]') || document.documentElement.classList.contains('hunting') || document.querySelector('dialog[open]:not(#bk-contents)')) return; if (e.key === '/' || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); openContents($('[data-find]', head), true); } });
   box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.bk-close') || e.target.closest('a[href^="#"]')) box.close(); });
   box.addEventListener('close', () => { if (from?.isConnected) from.focus({ preventScroll: true }); });
 
@@ -83,8 +114,8 @@
     if (!next.isConnected) return; const i = PAGES.indexOf(page), a = PAGES[i - 1], b = PAGES[(i + 1) % PAGES.length];
     next.lang = lang; next.dir = lang === 'fa' ? 'rtl' : 'ltr'; next.setAttribute('aria-label', tr('Next page', 'صفحه بعد'));
     const file = page[0].replace('.html', '-' + lang), full = 'patoq-' + lang, get = (f, type) => `<a href="downloads/${f}.${type}" download>${type === 'md' ? 'Markdown' : 'PDF'}</a>`; // made by scripts/downloads.ts
-    const keep = ['suggest.html', 'contributors.html'].includes(here) ? '' : `<p class="bk-files">${tr('Keep this page', 'این صفحه رو نگه دار')}: ${get(file, 'pdf')} ${get(file, 'md')} <span>${tr('The whole book', 'کل کتاب')}: ${get(full, 'pdf')} ${get(full, 'md')}</span> <a href="https://github.com/arashabadi/patoq/blob/main/CHANGELOG.md">${tr('Version', 'نسخه')} ${$('meta[name="patoq-version"]')?.content || ''}</a></p>`;
-    next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${here === 'suggest.html' ? '' : `<p><a href="suggest.html?from=${here}">${tr('Something wrong or missing? Tell us', 'چیزی اشتباهه یا کمه؟ بهمون بگو')}</a></p>`}${keep}`;
+    const keep = ['suggest.html', 'contributors.html'].includes(here) ? '' : `<p class="bk-files">${tr('Keep this page', 'این صفحه رو نگه دار')}: ${get(file, 'pdf')} ${get(file, 'md')} <span>${tr('The whole book', 'کل کتاب')}: ${get(full, 'pdf')} ${get(full, 'md')}</span> <a href="${GITHUB}/edit/main/${here.replace('.html', '.qmd')}">${tr('Edit on GitHub', 'ویرایش توی گیت‌هاب')}</a> <a href="${GITHUB}/blob/main/CHANGELOG.md">${tr('Version', 'نسخه')} ${$('meta[name="patoq-version"]')?.content || ''}</a></p>`;
+    next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${['suggest.html', 'learning-map.html'].includes(here) ? '' : `<p><a href="learning-map.html?from=${here}#ask">${tr('Something wrong or missing? Tell us', 'چیزی اشتباهه یا کمه؟ بهمون بگو')}</a></p>`}${keep}`;
   }
 
   /* The lessons and the header always agree */

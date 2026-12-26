@@ -11,18 +11,18 @@ page-layout: custom
 
 # [What do you want to know?]{lang=en} [دوست داری چی بدونی؟]{lang=fa}
 
-[Choose a question. Every one of them starts from zero.]{lang=en} [یه سوال انتخاب کن. هر کدوم رو می‌تونی از صفر شروع کنی.]{lang=fa}
+[Choose a subject, then a question. Every one of them starts from zero.]{lang=en} [یه موضوع انتخاب کن، بعد یه سوال. هر کدوم رو می‌تونی از صفر شروع کنی.]{lang=fa}
 
 :::: {.findable .questions}
 
-## [I’m a biologist. Where should I start?]{lang=en} [زیست خوندم، از کجا شروع کنم؟]{lang=fa}
+## [Where to start]{lang=en} [از کجا شروع کنم؟]{lang=fa}
 
 - [[What does each row in my table represent?]{lang=en} [هر ردیف جدولم نشون‌دهنده چیه؟]{lang=fa}](omics-data.qmd)
 - [[Do more cells mean more independent samples?]{lang=en} [سلول بیشتر یعنی نمونه مستقل بیشتر؟]{lang=fa}](spatial-python.qmd#cells-or-animals)
 - [[Why do repeated measurements disagree?]{lang=en} [چرا هر بار اندازه می‌گیرم یه عدد دیگه می‌بینم؟]{lang=fa}](mathematics_fundamentals.qmd#uncertainty)
 - [[How do I check an AI answer before I run the code?]{lang=en} [قبل از اجرای کد چطور جواب هوش مصنوعی رو بررسی کنم؟]{lang=fa}](research-directions.qmd#check-ai)
 
-## [About living things]{lang=en} [درباره موجودات زنده]{lang=fa}
+## [Living things]{lang=en} [موجودات زنده]{lang=fa}
 
 - [[How can the same DNA make an eye and a hand?]{lang=en} [چطور با یه دی‌ان‌ای (DNA) مشترک هم چشم داریم هم دست؟]{lang=fa}](biology_fundamentals.qmd)
 - [[What can one wrong letter do?]{lang=en} [یه حرف اشتباه چی کار می‌کنه؟]{lang=fa}](biology_fundamentals.qmd#from-letters-to-protein)
@@ -32,7 +32,7 @@ page-layout: custom
 - [[How do we know who is related to whom?]{lang=en} [از کجا می‌دونیم کی با کی فامیله؟]{lang=fa}](modeling-simulation.qmd#computational-ecology-evolution-and-phylogenetics)
 - [[What lives inside us, and how much of it?]{lang=en} [چه چیزهایی توی ما زندگی می‌کنن و چقدر؟]{lang=fa}](omics-data.qmd#metagenomics)
 
-## [About health]{lang=en} [درباره سلامتی]{lang=fa}
+## [Health]{lang=en} [سلامتی]{lang=fa}
 
 - [[My test is positive. Am I ill?]{lang=en} [جواب آزمایشم مثبته. بیمارم؟]{lang=fa}](specialized-topics.qmd#clinical-bioinformatics)
 - [[Why does one dose not suit everybody?]{lang=en} [چرا یه دوز برای همه مناسب نیست؟]{lang=fa}](specialized-topics.qmd#personalized-medicine)
@@ -40,7 +40,7 @@ page-layout: custom
 - [[What does CRISPR really do?]{lang=en} [کریسپر واقعا چی کار می‌کنه؟]{lang=fa}](specialized-topics.qmd#genetic-engineering)
 - [[Why does an outbreak suddenly grow?]{lang=en} [چرا همه‌گیری ناگهان بزرگ می‌شه؟]{lang=fa}](modeling-simulation.qmd#mathematical-modeling-of-biological-systems)
 
-## [About data]{lang=en} [درباره داده]{lang=fa}
+## [Data]{lang=en} [داده]{lang=fa}
 
 - [[I measured twice and got two answers. Now what?]{lang=en} [دو بار اندازه گرفتم و دو جواب شد. حالا چی؟]{lang=fa}](mathematics_fundamentals.qmd)
 - [[Is this difference real, or just luck?]{lang=en} [این تفاوت واقعیه یا فقط شانس؟]{lang=fa}](mathematics_fundamentals.qmd#signal-and-noise)
@@ -50,7 +50,7 @@ page-layout: custom
 - [[Is it a mutation or a reading mistake?]{lang=en} [جهشه یا خطای خوندن؟]{lang=fa}](omics-data.qmd#genomics)
 - [[Can a true chart lie?]{lang=en} [نمودار درست می‌تونه دروغ بگه؟]{lang=fa}](integrated-platforms.qmd#data-visualization-techniques)
 
-## [About computers]{lang=en} [درباره کامپیوتر]{lang=fa}
+## [Computers]{lang=en} [کامپیوتر]{lang=fa}
 
 - [[What is an algorithm?]{lang=en} [الگوریتم چیه؟]{lang=fa}](computer_science_fundamentals.qmd)
 - [[How do I stop losing old versions of my work?]{lang=en} [چطور نسخه‌های قبلی کارم رو گم نکنم؟]{lang=fa}](computer_science_fundamentals.qmd#git)
@@ -58,7 +58,7 @@ page-layout: custom
 - [[Do more computers finish faster?]{lang=en} [کامپیوتر بیشتر یعنی زودتر تموم شدن؟]{lang=fa}](integrated-platforms.qmd#high-performance-computing-hpc)
 - [[How do I manage a very long analysis?]{lang=en} [یه تحلیل خیلی طولانی رو چطور مدیریت کنم؟]{lang=fa}](integrated-platforms.qmd)
 
-## [About Nextflow and long analyses]{lang=en} [درباره نکست فلو و تحلیل‌های بلند]{lang=fa}
+## [Nextflow]{lang=en} [نکست فلو]{lang=fa}
 
 - [[What is Nextflow, and why did somebody make it?]{lang=en} [نکست فلو چیه و چرا ساخته شد؟]{lang=fa}](nextflow-intro.qmd)
 - [[I only want to run a ready pipeline. How?]{lang=en} [فقط می‌خوام یه گردش کار آماده رو اجرا کنم. چطور؟]{lang=fa}](nextflow-run.qmd)
@@ -69,7 +69,7 @@ page-layout: custom
 - [[Can an AI agent write my pipeline?]{lang=en} [هوش مصنوعی می‌تونه گردش کارم رو بنویسه؟]{lang=fa}](nextflow-intro.qmd#a-way-to-work)
 - [[What are Conda, Docker and Git for?]{lang=en} [کاندا (Conda) و داکر (Docker) و گیت (Git) به چه دردی می‌خورن؟]{lang=fa}](nextflow-intro.qmd#four-friends)
 
-## [About tissues and cells]{lang=en} [درباره بافت و سلول]{lang=fa}
+## [Tissues and cells]{lang=en} [بافت و سلول]{lang=fa}
 
 - [[What is spatial biology, and which method do I need?]{lang=en} [زیست‌شناسی فضایی چیه و کدوم روش به دردم می‌خوره؟]{lang=fa}](spatial-intro.qmd)
 - [[How small is one measurement?]{lang=en} [هر اندازه‌گیری چقدر کوچیکه؟]{lang=fa}](spatial-intro.qmd#resolution)
@@ -78,7 +78,7 @@ page-layout: custom
 - [[Do I need more cells or more animals?]{lang=en} [سلول بیشتر لازم دارم یا حیوون بیشتر؟]{lang=fa}](spatial-python.qmd#cells-or-animals)
 - [[How does a crowd of cells change from day to day?]{lang=en} [جمعیت سلول‌ها از روزی به روز دیگه چطور تغییر می‌کنه؟]{lang=fa}](optimal-transport.qmd)
 
-## [About AI]{lang=en} [درباره هوش مصنوعی]{lang=fa}
+## [AI]{lang=en} [هوش مصنوعی]{lang=fa}
 
 - [[Did the model learn, or only memorise?]{lang=en} [مدل یاد گرفته یا فقط حفظ کرده؟]{lang=fa}](specialized-topics.qmd#artificial-intelligence)
 - [[If AI does the work, what should I learn?]{lang=en} [اگه هوش مصنوعی کار رو انجام می‌ده، من چی یاد بگیرم؟]{lang=fa}](research-directions.qmd)
@@ -90,21 +90,19 @@ page-layout: custom
 
 ::::: {.plain}
 
-## [Or read in order]{lang=en} [یا به ترتیب بخون]{lang=fa}
+## [Your question is not here? Ask it.]{lang=en} [سوالت اینجا نیست؟ بپرس.]{lang=fa} {#ask}
 
-1. [[Where to begin]{lang=en} [از کجا شروع کنیم]{lang=fa}](prerequisites.qmd)
-2. [[Biology]{lang=en} [زیست‌شناسی]{lang=fa}](biology_fundamentals.qmd)
-3. [[Counting molecules]{lang=en} [شمردن مولکول‌ها]{lang=fa}](omics-data.qmd)
-4. [[Luck and numbers]{lang=en} [شانس و عددها]{lang=fa}](mathematics_fundamentals.qmd)
-5. [[Thinking in steps]{lang=en} [فکر کردن قدم‌به‌قدم]{lang=fa}](computer_science_fundamentals.qmd)
-6. [[Work others can repeat]{lang=en} [کاری که بشه تکرارش کرد]{lang=fa}](integrated-platforms.qmd)
-7. [[Nextflow, four pages]{lang=en} [نکست فلو، چهار صفحه]{lang=fa}](nextflow-intro.qmd)
-8. [[Spatial biology: the map]{lang=en} [زیست‌شناسی فضایی: نقشه]{lang=fa}](spatial-intro.qmd)
-9. [[Inside a tissue]{lang=en} [توی بافت]{lang=fa}](spatial-python.qmd)
-10. [[Models]{lang=en} [مدل‌ها]{lang=fa}](modeling-simulation.qmd)
-11. [[Designing life]{lang=en} [طراحی زیستی]{lang=fa}](specialized-topics.qmd)
-12. [[Optimal transport]{lang=en} [انتقال بهینه]{lang=fa}](optimal-transport.qmd)
-13. [[Research with AI]{lang=en} [پژوهش با هوش مصنوعی]{lang=fa}](research-directions.qmd)
+[Write a question, a correction or an idea. We turn it into a ready note, called an issue, on [GitHub](https://github.com/arashabadi/patoq/issues), the place where this book is made. You need a free account. [Your first time? Four steps.](suggest.qmd)]{lang=en} [سوال، اصلاح یا پیشنهادت رو بنویس. ما اون رو به یه یادداشت آماده (issue) توی [گیت‌هاب](https://github.com/arashabadi/patoq/issues) تبدیل می‌کنیم؛ جایی که این کتاب ساخته می‌شه. یه حساب رایگان لازم داری. [بار اولته؟ چهار قدم.](suggest.qmd)]{lang=fa}
+
+```{=html}
+<form class="tell">
+<fieldset><legend><span lang="en">What is it?</span><span lang="fa">چیه؟</span></legend><label><input type="radio" name="kind" value="fix"><span><span lang="en">Something is wrong</span><span lang="fa">چیزی اشتباهه</span></span></label><label><input type="radio" name="kind" value="idea"><span><span lang="en">I have an idea</span><span lang="fa">پیشنهادی دارم</span></span></label><label><input type="radio" name="kind" value="ask" checked><span><span lang="en">I have a question</span><span lang="fa">سوالی دارم</span></span></label></fieldset>
+<label><span lang="en">Which page?</span><span lang="fa">کدوم صفحه؟</span><select name="page"></select></label>
+<label><span lang="en">What did you see?</span><span lang="fa">چی دیدی؟</span><textarea name="what" rows="3" maxlength="450"></textarea></label>
+<label><span lang="en">What do you suggest? You can leave this empty.</span><span lang="fa">چه پیشنهادی داری؟ می‌تونی خالی بذاری.</span><textarea name="idea" rows="2" maxlength="350"></textarea></label>
+<div><a class="lb-enter" target="_blank" rel="noopener" href="https://github.com/arashabadi/patoq/issues/new"><span lang="en">Open it on GitHub</span><span lang="fa">توی گیت‌هاب بازش کن</span></a><p><span lang="en">GitHub shows your note, ready to send. Look at it and press the last button there. It will be public, so leave out phone numbers, patient data and anything private.</span><span lang="fa">گیت‌هاب یادداشتت رو آماده نشون می‌ده. نگاهش کن و دکمه آخر رو همون‌جا بزن. یادداشت عمومیه، پس شماره تلفن، داده بیمار و هر چیز خصوصی رو ننویس.</span></p></div>
+</form>
+```
 
 :::::
 
@@ -127,5 +125,5 @@ page-layout: custom
 :::::::
 
 ```{=html}
-<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/suggest.js" defer></script><script src="assets/lesson.js" defer></script>
 ```

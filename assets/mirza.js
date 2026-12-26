@@ -16,7 +16,9 @@ addEventListener('DOMContentLoaded', () => {
   const soil = ground.firstChild, wet = soil.querySelector('i'), marks = soil.querySelector('b'), where = ground.querySelector('button'), left = ground.querySelector('span'), words = say.firstChild, picks = say.lastChild, legs = hero.querySelectorAll('.leg'), body = hero.querySelector('.body');
   where.onclick = () => document.querySelector('.bk-head [data-contents]')?.click();
   const topics = [...book.querySelectorAll('.scene, .bench')].map((box) => ({ box, steps: [...box.querySelectorAll('.step')] })).filter((t) => t.steps.length);
+  const idOf = (h) => h?.closest('section[id]')?.id || h?.id || ''; // Quarto puts the name on the section around the heading
   const parts = () => [...book.querySelectorAll('h2')].filter((h) => !h.closest('dialog, details') && h.getClientRects().length);
+  const lane = () => ground.offsetHeight - (ground.getBoundingClientRect().bottom - soil.getBoundingClientRect().top); // the height of his strip
   let heads = [], W = 0, H = 0, floor = 0, long = 1, size = 46;
   function measure() {
     W = document.documentElement.clientWidth; H = innerHeight; floor = soil.getBoundingClientRect().bottom - 2; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
@@ -25,7 +27,8 @@ addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------- Where he belongs: always on the ground, as far along as you have read ---------- */
-  const spot = () => { const p = clamp(scrollY / long); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
+  // On a phone he waits at the start of the line, so that his words have room beside him
+  const spot = () => { const p = W < 900 ? 0 : clamp(scrollY / long); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
   // The step of a picture that is on the screen now, for his briefing
   function reading() {
     const head = parseFloat(getComputedStyle(document.body).paddingTop) || 70;
@@ -59,13 +62,20 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- What he says ---------- */
   let told = '', timer = 0, at = null;
   const hide = () => { if (picks.children.length) return; say.classList.remove('on'); };
-  function tell(text, stay = 0) { clearTimeout(timer); at = null; say.classList.remove('quiz', 'brief'); words.textContent = text; picks.replaceChildren(); say.classList.toggle('on', !!text); place(); if (stay) timer = setTimeout(hide, stay); }
+  function tell(text, stay = 0) { clearTimeout(timer); at = null; say.classList.remove('quiz', 'brief', 'lane'); say.style.maxWidth = ''; words.textContent = text; picks.replaceChildren(); say.classList.toggle('on', !!text); place(); if (stay) timer = setTimeout(hide, stay); }
+  // What he says while you read stays on his own strip of the ground, never on the text
+  const aside = (text) => { tell(text); say.classList.add('lane'); place(); };
   function speak() {
     if (picks.children.length || me.game) return;
-    const p = scrollY / long, k = p < .004 ? 0 : p > .985 ? 2 : 1, line = [book.querySelector('.opener') ? tr('Come on, scroll down with me!', 'بیا بریم پایین، من جلو می‌رم!') : tr('I’m down here if you need me.', 'من همین پایینم، کاری داشتی صدام کن.'), '', tr('That’s it. Could you explain it to a friend?', 'تموم شد! حالا می‌تونی برای یه دوست تعریفش کنی؟')][k];
-    if (told !== 'g' + k) { told = 'g' + k; if (k === 2) finished(); if (line) tell(line, 6000); else hide(); }
+    const p = scrollY / long, k = p < .004 ? 0 : p > .985 ? 2 : 1, jokes = window.JOKES?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, id = k === 1 ? section(jokes) : '', key = 'g' + k + id;
+    const line = k === 0 ? (jokes.hello || window.JOKES?.any?.hello)?.[fa() ? 1 : 0] : k === 2 ? (jokes.end || window.JOKES?.any?.end)?.[fa() ? 1 : 0] : jokes[id]?.[fa() ? 1 : 0];
+    if (told !== key) { told = key; if (k === 2) finished(); if (line) aside(line); else hide(); }
   }
   function place() {
+    if (say.classList.contains('lane')) { // beside him, on the side with more room
+      const gap = size / 2 + 13, right = me.x < W / 2, room = Math.max(120, (right ? W - me.x : me.x) - gap - 12), y = soil.getBoundingClientRect().top; say.style.maxWidth = Math.min(room, 680) + 'px'; const w = say.offsetWidth, h = say.offsetHeight;
+      say.dataset.side = right ? 'right' : 'left'; say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${(y - 5 - h - Math.max(0, (lane() - 8 - h) / 2)).toFixed(1)}px,0)`; return;
+    }
     const r = at ? at() : { x: me.x, y: me.y }, w = say.offsetWidth, h = say.offsetHeight, gap = size / 2 + 13, room = [r.x + gap + w < W - 8, r.x - gap - w > 8], right = fa() ? !room[1] && room[0] : room[0] || !room[1]; let x = right ? r.x + gap : r.x - gap - w, y = r.y - Math.max(h + 6, size * .5 + h / 2); const over = !room[0] && !room[1];
     if (over) { x = clamp(r.x - w / 2, 8, W - w - 8); y = r.y - size * 1.2 - h - 8; } say.dataset.side = over ? 'over' : right ? 'right' : 'left'; say.style.transform = `translate3d(${x.toFixed(1)}px,${Math.max(8, y).toFixed(1)}px,0)`;
   }
@@ -81,8 +91,11 @@ addEventListener('DOMContentLoaded', () => {
     [(e) => spin(e, [{ transform: 'none' }, { transform: 'scale(3)', offset: .25 }, { transform: 'scale(3)', offset: .7 }, { transform: 'none' }], 1800), 'Overexpressed. Give me a second.', 'زیادی بیان شدم! یه لحظه صبر کن.'],
   ];
   /* ---------- A click: one trick, and the briefing of the section you are reading (brief.js) ---------- */
+  function section(has) { // the last heading above the reading line that is in the list
+    let id = ''; for (const h of parts()) if (h.getBoundingClientRect().top < H * .72) { const q = idOf(h); if (!has || has[q]) id = q; } return id;
+  }
   function briefing() {
-    const page = window.BRIEF?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, any = window.BRIEF?.any || {}, idOf = (h) => h?.closest('section[id]')?.id || h?.id || ''; let id = ''; // Quarto puts the name on the section around the heading
+    const page = window.BRIEF?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, any = window.BRIEF?.any || {}; let id = '';
     const now = reading(); if (now) for (let i = now.i; i >= 0 && !id; i--) id = idOf(now.t.steps[i]?.querySelector('h2'));
     if (!id) for (const h of parts()) if (h.getBoundingClientRect().top < H * .72) id = idOf(h);
     const lines = page[id] || any[id] || page.page || any.page; return lines ? lines[fa() ? 1 : 0] : null;
