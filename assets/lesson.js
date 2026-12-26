@@ -52,7 +52,13 @@
     const fig = FIG[box.dataset.fig]; if (!fig) continue;
     const pic = document.createElement('div'), steps = [...box.querySelectorAll('.step')]; pic.className = 'scene-pic';
     pic.innerHTML = '<svg viewBox="0 0 640 480" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100"></svg>'; box.prepend(pic); const guide = window.mirzaGuide(tip(box.dataset.fig, 0)); pic.append(guide.row);
-    let advice = null; if (fig.advice) { advice = document.createElement('div'); advice.className = 'advice'; advice.setAttribute('aria-live', 'polite'); pic.append(advice); } // what to do about where you stand
+    // what to do about where you stand: beside the picture on a wide screen, under the reading on a narrow one
+    let advice = null;
+    if (fig.advice) {
+      advice = document.createElement('div'); advice.className = 'advice'; advice.setAttribute('aria-live', 'polite');
+      const narrow = matchMedia('(max-width: 899px)'), place = () => (narrow.matches ? box : pic).append(advice);
+      place(); narrow.addEventListener('change', place);
+    }
     const svg = pic.firstChild, s = Object.assign(window.figureState(+(steps[0]?.dataset.v ?? .3), 0), { box, svg, fig, steps, guide, advice, vel: 0, goal: null, dirty: true, seen: false, held: false });
     scenes.push(s);
     const point = (e) => { const r = svg.getBoundingClientRect(), z = Math.min(r.width / 640, r.height / 480); return [(e.clientX - r.left - (r.width - 640 * z) / 2) / z, (e.clientY - r.top - (r.height - 480 * z) / 2) / z]; };

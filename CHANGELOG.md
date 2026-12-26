@@ -16,7 +16,7 @@ Add a few lines here with every new version.
 - The Nextflow lessons follow Nextflow 26.10.9, checked against the official documentation: typed `params`, the `output` block, records, `nextflow module`, `resourceLimits` and agents.
 - [DEVELOPING.md](DEVELOPING.md) for anybody who forks the book.
 - One order for the whole book, on the home page, in the contents and in the sidebar: start here, your workbench, Nextflow, fields, go deeper, find. The terminal, Git and Conda now have their own row on the home page instead of hiding inside “a field”.
-- “Where do you stand today?” answers with a plan: your weakest side, the first lesson to read, and the one after it.
+- Eighteen figures now answer with something to do, not only a picture: your weakest side and the first lesson to read, how deep a pileup must be before you call a variant, how many workers are worth asking for, what a positive test is worth for a rare disease, why shares are not amounts, and so on. The answer follows what you move, and on a phone it sits under the reading instead of squeezing the picture.
 - The home page lost its list of people, which belongs on the contributors page, and the photograph no longer opens a window. Mirza's way down the page is shorter.
 - Old images and drafts that nothing used are gone.
 

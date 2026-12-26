@@ -68,4 +68,16 @@
     scale: [['Add more blank glass. Which row of cells changes?', 'شیشه خالی رو بیشتر کن. کدوم ردیف عوض می‌شه؟'], ['Compare the first cell in both rows.', 'سلول اول هر دو ردیف رو با هم مقایسه کن.']],
     seam: [['Put the cell right on the line. How many do we count?', 'سلول رو درست بذار روی خط. چند تا شمردیم؟'], ['Cross the line slowly. When does it change owner?', 'آروم از خط ردش کن. کی صاحبش عوض می‌شه؟']],
   });
+
+  // What to do about it
+  const A2 = (en, fa) => `<p lang="en">${en}</p><p lang="fa">${fa}</p>`;
+  window.FIGURES.zoom.advice = (s) => { const um = Math.round(55 * (5 / 55) ** s.v), fine = um < 14;
+    return A2(fine
+      ? `<b>Squares of about ${um} µm: smaller than a cell.</b> Now each square holds a piece of a cell, and its counts are small and noisy. Join the squares into cells first, then count; or keep the squares and say clearly that a square is not a cell.`
+      : `<b>Squares of about ${um} µm: several cells in each.</b> Everything you measure here is an average of a neighbourhood. That is fine for a map of regions, but not for “this cell type talks to that one”. For that, go smaller, or take the mixture apart. See <a href="spatial-python.html#mixed-spots">Mixed spots</a>.`,
+      fine
+      ? `<b>خونه‌های حدود ${s.n(um)} میکرون: کوچیک‌تر از یه سلول.</b> هر خونه فقط تکه‌ای از یه سلوله و شمارشش کم و پرنویز می‌شه. اول خونه‌ها رو به سلول تبدیل کن بعد بشمار؛ یا خونه‌ها رو نگه دار و صریح بگو که خونه، سلول نیست.`
+      : `<b>خونه‌های حدود ${s.n(um)} میکرون: چند سلول توی هرکدوم.</b> هرچی اینجا اندازه می‌گیری میانگین یه همسایگیه. برای نقشه ناحیه‌ها خوبه، ولی برای «این نوع سلول با اون یکی حرف می‌زنه» نه. برای اون باید کوچیک‌تر بری یا مخلوط رو باز کنی. <a href="spatial-python.html#mixed-spots">نقطه‌های مخلوط</a> رو ببین.`);
+  };
+
 })();
