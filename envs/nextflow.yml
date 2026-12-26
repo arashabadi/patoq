@@ -1,0 +1,12 @@
+# Nextflow and its test tool. Java comes with it.
+#   conda env create -f envs/nextflow.yml -p .dev/envs/patoq-nextflow
+#   conda run -p .dev/envs/patoq-nextflow nextflow -version
+name: patoq-nextflow
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - openjdk=17
+  - nextflow=26.10.9
+  - nf-test=0.9.5

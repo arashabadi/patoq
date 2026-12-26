@@ -30,8 +30,12 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), stops = [{ y: $('.calm').getBoundingClientRect().bottom - box.top, say: met ? INVITE : HELLO }];
     for (const e of $$('.run, .thing')) {
       const y = e.getBoundingClientRect().bottom - box.top; if (stops.some((q) => Math.abs(q.y - y) < 4)) continue;
-      const part = e.closest('.part'), first = !part.contains(stops.at(-1).e || null), card = e.closest('a'); // back: how high the way back runs above this row
-      stops.push({ e, y, say: SAYS[e.dataset.say], back: first ? part.getBoundingClientRect().top - box.top + rem * (innerWidth <= 680 ? 3.8 : 4.8) : card.getBoundingClientRect().top - box.top - rem });
+      // the way back hugs the row: just above its cards, never up beside the heading
+      const cards = e.matches('.run') ? [...(e.nextElementSibling?.matches('.rest') ? e.nextElementSibling.children : [])] : [e.closest('a')].filter(Boolean);
+      const over = cards.length ? Math.min(...cards.map((c) => c.getBoundingClientRect().top)) - box.top : y - rem * 4;
+      // the way back runs in the empty band under the heading of this part, or just above this row
+      const part = e.closest('.part'), first = !part.contains(stops.at(-1).e || null);
+      stops.push({ e, y, say: SAYS[e.dataset.say], back: first ? part.getBoundingClientRect().top - box.top + rem * (innerWidth <= 680 ? 3.8 : 4.8) : over - rem });
     }
     const first = rtl ? W - m : m, end = rtl ? m : W - m; corners = []; runs = []; keys = []; let len = 0;
     const go = (x, yy) => { const p = corners.at(-1); if (p) len += Math.abs(x - p[0]) + Math.abs(yy - p[1]); corners.push([x, yy, len]); };
@@ -44,7 +48,7 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
     total = len; const d = 'M' + corners.map((c) => c[0].toFixed(1) + ' ' + c[1].toFixed(1)).join('L'); svg.setAttribute('viewBox', `0 0 ${W} ${main.offsetHeight}`); for (const p of [way, water, wet, flow]) p.setAttribute('d', d);
     // each stretch takes some scrolling, in the middle of the screen
     const top = box.top + scrollY, max = document.documentElement.scrollHeight - innerHeight, start = Math.min(W * .3, innerWidth <= 680 ? 38 : innerWidth * edge / 100 + 40);
-    keys = [[0, start]]; runs.forEach((r, i) => { const c = r.y + top - innerHeight * .58; if (!i) keys.push([Math.max(60, innerHeight * .3), r.b]); else { const s = Math.max(keys.at(-1)[0] + 40, c - innerHeight * .2), room = (runs[i + 1]?.y ?? Infinity) - r.y; const span = Math.min(innerHeight * .5, room * .62), n = r.rests.length; keys.push([s, r.a + 34]); r.rests.forEach((l, k) => keys.push([s + span * (k + .3) / n, l - 5], [s + span * (k + .78) / n, l + 5])); keys.push([s + span, r.b - 34]); } }); // he slows down beside every card
+    keys = [[0, start]]; runs.forEach((r, i) => { const c = r.y + top - innerHeight * .58; if (!i) keys.push([Math.max(60, innerHeight * .3), r.b]); else { const s = Math.max(keys.at(-1)[0] + 40, c - innerHeight * .2), room = (runs[i + 1]?.y ?? Infinity) - r.y; const span = Math.min(innerHeight * .5, room * .62), n = r.rests.length; const was = keys.at(-1)[0]; keys.push([was + (s - was) * .4, r.a + 34]); r.rests.forEach((l, k) => keys.push([s + span * (k + .3) / n, l - 5], [s + span * (k + .78) / n, l + 5])); keys.push([s + span, r.b - 34]); } }); // he crosses the empty way back quickly, then slows down beside every card
     const over = keys.at(-1)[0]; if (over > max) { const k = keys.length; keys[k - 1][0] = Math.max(1, max); for (let i = k - 2; i > 0; i--) keys[i][0] = Math.min(keys[i][0], keys[i + 1][0] - 30); }
     if (!then) at = target(); if (still) step(0);
   }

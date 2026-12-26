@@ -1,0 +1,15 @@
+# The Python used by the lessons on biology, data, numbers and models.
+#   conda env create -f envs/python.yml -p .dev/envs/patoq-python
+#   conda run -p .dev/envs/patoq-python python lessons/prerequisites/pattern-in-dna.py
+name: patoq-python
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - numpy=2.2
+  - scipy=1.15
+  - pandas=2.2
+  - matplotlib-base=3.10
+  - scikit-learn=1.6
+  - pyyaml=6.0

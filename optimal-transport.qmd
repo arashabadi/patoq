@@ -148,6 +148,148 @@ format:
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/optimal-transport/`](https://github.com/arashabadi/patoq/tree/main/lessons/optimal-transport) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/optimal-transport/`](https://github.com/arashabadi/patoq/tree/main/lessons/optimal-transport) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [Everything had to be carried.]{lang=en} [همه‌چیز رو باید از راه دور می‌آوردن.]{lang=fa}
+
+[Back to this section](#ot-start){.back lang=en} [برگرد به همین بخش](#ot-start){.back lang=fa}
+
+```{.python filename="lessons/optimal-transport/ot-start.py"}
+# What is ready, what is needed, and how far. The distances are rough and only for practice
+ready  = {"Lebanon": 3, "Sardis": 4, "Bactria": 3}
+needed = {"beams": 3, "gold": 4, "stone": 3}
+road = {("Lebanon", "beams"): 1.2, ("Lebanon", "gold"): 1.9, ("Lebanon", "stone"): 2.4,
+        ("Sardis", "beams"): 2.0,  ("Sardis", "gold"): 1.6,  ("Sardis", "stone"): 2.6,
+        ("Bactria", "beams"): 2.8, ("Bactria", "gold"): 2.5, ("Bactria", "stone"): 1.7}
+
+assert sum(ready.values()) == sum(needed.values()), "not enough goods, or too many"
+
+plan = {("Lebanon", "beams"): 3, ("Sardis", "gold"): 4, ("Bactria", "stone"): 3}
+print("effort:", round(sum(load * road[way] for way, load in plan.items()), 1))
+```
+
+### [Same goods, less road.]{lang=en} [همون بار، راه کمتر.]{lang=fa}
+
+[Back to this section](#the-cheapest-plan){.back lang=en} [برگرد به همین بخش](#the-cheapest-plan){.back lang=fa}
+
+```{.python filename="lessons/optimal-transport/the-cheapest-plan.py"}
+stores, sites = [0, 4, 8], [1, 5, 9]              # places on a line
+have, need = [3, 4, 3], [3, 4, 3]
+cost = [[abs(a - b) for b in sites] for a in stores]
+
+def total(plan):
+    return sum(plan[i][j] * cost[i][j] for i in range(3) for j in range(3))
+
+def plans(have, need):
+    """Every allowed table of whole loads."""
+    if len(have) == 1:
+        yield [list(need)]
+        return
+    a, b, c = need
+    for i in range(min(a, have[0]) + 1):
+        for j in range(min(b, have[0] - i) + 1):
+            k = have[0] - i - j
+            if k <= c:
+                for rest in plans(have[1:], [a - i, b - j, c - k]):
+                    yield [[i, j, k]] + rest
+
+everything = list(plans(have, need))
+crossed = [[0, 0, 3], [0, 4, 0], [3, 0, 0]]
+best = min(everything, key=total)
+print(len(everything), "allowed plans")
+print("crossed roads:", total(crossed))
+print("cheapest:     ", total(best), best)
+```
+
+### [Now the goods are cells.]{lang=en} [حالا بارها سلول‌ان.]{lang=fa}
+
+[Back to this section](#cells-on-two-days){.back lang=en} [برگرد به همین بخش](#cells-on-two-days){.back lang=fa}
+
+```{.python filename="lessons/optimal-transport/cells-on-two-days.py"}
+from itertools import permutations
+
+import numpy as np
+
+rng = np.random.default_rng(2)
+
+# Five cells on Monday, five others on Friday, each with two genes. They drifted by (3, 1)
+monday = rng.uniform(0, 10, (5, 2))
+hidden_order = rng.permutation(5)
+friday = (monday + [3, 1] + rng.normal(0, 0.3, (5, 2)))[hidden_order]
+
+cost = ((monday[:, None] - friday[None, :]) ** 2).sum(axis=2)
+best = min(permutations(range(5)), key=lambda p: sum(cost[i, j] for i, j in enumerate(p)))
+truth = tuple(int(q) for q in np.argsort(hidden_order))
+
+print("the plan: ", best)
+print("the truth:", truth)
+print("right pairs:", sum(a == b for a, b in zip(best, truth)), "of 5")
+# In a real experiment nobody can print the second line
+```
+
+### [One match, or many?]{lang=en} [یه جفت، یا چند جفت؟]{lang=fa}
+
+[Back to this section](#how-sure){.back lang=en} [برگرد به همین بخش](#how-sure){.back lang=fa}
+
+```{.python filename="lessons/optimal-transport/how-sure.py"}
+import numpy as np
+
+have = np.array([0.3, 0.4, 0.3])
+need = np.array([0.3, 0.4, 0.3])
+cost = np.array([[1, 5, 9], [3, 1, 5], [7, 3, 1]], float)
+
+def sinkhorn(cost, have, need, spread, rounds=2000):
+    k = np.exp(-cost / spread)
+    u = np.ones(len(have))
+    for _ in range(rounds):
+        v = need / (k.T @ u)          # make every column right
+        u = have / (k @ v)            # make every row right
+    return u[:, None] * k * v[None, :]
+
+for spread in (0.3, 2, 50):
+    plan = sinkhorn(cost, have, need, spread)
+    print(f"spread {spread}: total cost {(plan * cost).sum():.2f}")
+    print(plan.round(2))
+```
+
+### [Cells do not keep still. They divide.]{lang=en} [سلول‌ها ثابت نمی‌مونن. تقسیم می‌شن.]{lang=fa}
+
+[Back to this section](#cells-divide){.back lang=en} [برگرد به همین بخش](#cells-divide){.back lang=fa}
+
+```{.python filename="lessons/optimal-transport/cells-divide.py"}
+import numpy as np
+
+# Two kinds. The green one divided and is now three times larger
+before = np.array([50, 50])          # green, orange
+after  = np.array([150, 50])
+cost = np.array([[0, 9], [9, 0]], float)
+
+def sinkhorn(have, need, spread=0.5, rounds=500):
+    have, need = have / have.sum(), need / need.sum()
+    k = np.exp(-cost / spread)
+    u = np.ones(2)
+    for _ in range(rounds):
+        v = need / (k.T @ u)
+        u = have / (k @ v)
+    return u[:, None] * k * v[None, :]
+
+for name, growth in (("growth forgotten", [1, 1]), ("growth told", [3, 1])):
+    plan = sinkhorn(before * growth, after)
+    print(f"{name}: orange cells that seem to turn green: {plan[1, 0] / plan[1].sum():.0%}")
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain .papers}
 
 ## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}

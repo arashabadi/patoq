@@ -1,0 +1,4 @@
+# Save as test-params.yaml, then: nextflow run main.nf -params-file test-params.yaml
+input: data/greetings.csv
+batch: yaml
+character: stegosaurus

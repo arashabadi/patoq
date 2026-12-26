@@ -1,0 +1,25 @@
+// Save as tests/main.sayhello.snapshot.nf.test
+// The first run writes the photograph, a file that ends with .snap. Read it, then commit it
+// You changed the output on purpose? nf-test test --update-snapshot
+nextflow_process {
+
+    name "Snapshot of sayHello"
+    script "main.nf"
+    process "sayHello"
+
+    test("The output is the same as last time") {
+        when {
+            process {
+                """
+                input[0] = "hello"
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

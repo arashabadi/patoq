@@ -127,6 +127,126 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/mathematics_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/mathematics_fundamentals) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/mathematics_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/mathematics_fundamentals) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [Weigh it again.]{lang=en} [دوباره وزنش کن.]{lang=fa}
+
+[Back to this section](#uncertainty){.back lang=en} [برگرد به همین بخش](#uncertainty){.back lang=fa}
+
+```{.python filename="lessons/mathematics_fundamentals/uncertainty.py"}
+import numpy as np
+
+rng = np.random.default_rng(1)      # the same luck every time
+true_weight, spread = 100, 6
+
+for n in (4, 16, 64):
+    readings = rng.normal(true_weight, spread, n)
+    error = spread / np.sqrt(n)
+    print(f"{n:3} readings: mean {readings.mean():6.1f}  ± {1.96 * error:.1f} g")
+
+def hits(bias, n=16, people=1000):
+    means = rng.normal(true_weight + bias, spread, (people, n)).mean(axis=1)
+    half = 1.96 * spread / np.sqrt(n)
+    return int((abs(means - true_weight) <= half).sum())
+
+print("bars of 1,000 people that hold the true weight:", hits(bias=0))
+print("the same with a scale that adds 5 g:           ", hits(bias=5))
+```
+
+### [A real difference, or luck?]{lang=en} [تفاوت واقعی، یا شانس؟]{lang=fa}
+
+[Back to this section](#signal-and-noise){.back lang=en} [برگرد به همین بخش](#signal-and-noise){.back lang=fa}
+
+```{.python filename="lessons/mathematics_fundamentals/signal-and-noise.py"}
+import numpy as np
+
+rng = np.random.default_rng(3)
+n, gap = 10, 4
+
+for spread in (2, 8):
+    # two groups with exactly this gap and this spread
+    z = rng.normal(size=(2, n))
+    z = (z - z.mean(axis=1, keepdims=True)) / z.std(axis=1, ddof=1, keepdims=True)
+    control, treated = z[0] * spread, z[1] * spread + gap
+    noise = np.sqrt(control.var(ddof=1) / n + treated.var(ddof=1) / n)
+
+    # What would luck do? Mix the labels ten thousand times
+    both = np.concatenate([control, treated])
+    mixed = rng.permuted(np.tile(both, (10_000, 1)), axis=1)
+    by_luck = abs(mixed[:, :n].mean(axis=1) - mixed[:, n:].mean(axis=1))
+    p = (np.sum(by_luck >= gap - 1e-9) + 1) / 10_001
+    print(f"spread {spread}: noise {noise:.1f}  gap/noise {gap / noise:.1f}  p = {p:.4f}")
+```
+
+### [Ask 400 questions and luck answers some.]{lang=en} [۴۰۰ سوال بپرس، شانس به چندتا جواب می‌ده.]{lang=fa}
+
+[Back to this section](#many-tests){.back lang=en} [برگرد به همین بخش](#many-tests){.back lang=fa}
+
+```{.python filename="lessons/mathematics_fundamentals/many-tests.py"}
+import numpy as np
+
+rng = np.random.default_rng(5)
+
+print("chance of a false alarm in 20 questions:", round(1 - 0.95**20, 2))
+
+# 20,000 genes: 19,000 where nothing happens, 1,000 with a real change
+p = np.concatenate([rng.uniform(size=19_000), rng.beta(0.05, 5, size=1_000)])
+real = np.arange(20_000) >= 19_000
+
+def fdr(p):
+    """Benjamini-Hochberg: the smallest FDR at which each gene is called."""
+    order = np.argsort(p)
+    q = p[order] * len(p) / np.arange(1, len(p) + 1)
+    q = np.minimum.accumulate(q[::-1])[::-1]
+    out = np.empty_like(q)
+    out[order] = np.minimum(q, 1)
+    return out
+
+for name, called in [("p < 0.05", p < 0.05),
+                     ("Bonferroni", p < 0.05 / len(p)),
+                     ("FDR < 5%", fdr(p) < 0.05)]:
+    print(f"{name:11} called {called.sum():5}  false {(called & ~real).sum():4}  "
+          f"real changes missed {(~called & real).sum():4}")
+```
+
+### [Find the best side to look from.]{lang=en} [بهترین زاویه نگاه رو پیدا کن.]{lang=fa}
+
+[Back to this section](#pca){.back lang=en} [برگرد به همین بخش](#pca){.back lang=fa}
+
+```{.python filename="lessons/mathematics_fundamentals/pca.py"}
+import numpy as np
+
+rng = np.random.default_rng(0)
+
+# 90 cells of three kinds, 200 genes. Each kind has 20 busy genes of its own
+kind = np.repeat([0, 1, 2], 30)
+cells = rng.normal(size=(90, 200))
+for k in range(3):
+    cells[kind == k, k * 20:(k + 1) * 20] += 3
+
+# PCA: centre every gene, then find the widest directions
+centred = cells - cells.mean(axis=0)
+u, s, recipe = np.linalg.svd(centred, full_matrices=False)
+where = u * s                       # the new coordinates of each cell
+share = s**2 / (s**2).sum()
+
+print("share of the spread:", [f"PC{i + 1} {q:.0%}" for i, q in enumerate(share[:4])])
+for k in range(3):
+    print("kind", k, "stands at", np.round(where[kind == k, :2].mean(axis=0), 1))
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

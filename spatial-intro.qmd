@@ -217,6 +217,138 @@ for reach in (10, 30):
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/spatial-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-intro) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/spatial-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-intro) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [The map we used to throw away.]{lang=en} [نقشه‌ای که قبلا دور می‌ریختیم.]{lang=fa}
+
+[Back to this section](#why-space){.back lang=en} [برگرد به همین بخش](#why-space){.back lang=fa}
+
+```{.python filename="lessons/spatial-intro/why-space.py"}
+import numpy as np
+
+# The same cells in two tissues: 1 is an orange cell, 0 a gold one
+together = np.array([[0, 0, 0, 0, 0],
+                     [0, 1, 1, 1, 0],
+                     [0, 1, 1, 1, 0],
+                     [0, 1, 1, 1, 0],
+                     [0, 0, 0, 0, 0]])
+mixed = np.random.default_rng(1).permutation(together.ravel()).reshape(5, 5)
+
+def orange_beside_orange(tissue):
+    t = np.pad(tissue, 1)
+    around = t[:-2, 1:-1] + t[2:, 1:-1] + t[1:-1, :-2] + t[1:-1, 2:]
+    return (around * tissue).sum() / (4 * tissue.sum())
+
+for name, tissue in (("together", together), ("mixed", mixed)):
+    share = orange_beside_orange(tissue)
+    print(f"{name:8}  orange cells: {tissue.sum()}  orange neighbours of orange: {share:.0%}")
+# Pull the tissue apart and only the first number is left
+```
+
+### [How small is one measurement?]{lang=en} [هر اندازه‌گیری چقدر کوچیکه؟]{lang=fa}
+
+[Back to this section](#resolution){.back lang=en} [برگرد به همین بخش](#resolution){.back lang=fa}
+
+```{.python filename="lessons/spatial-intro/resolution.py"}
+import math
+
+import numpy as np
+
+spot = math.pi * (55 / 2) ** 2
+cell = math.pi * (10 / 2) ** 2
+print(f"spot {spot:.0f} µm², cell {cell:.0f} µm², at most about {spot / cell:.0f} cells under a spot")
+
+# 300 cells in a square of 200 µm. A small group near one corner is of another kind
+rng = np.random.default_rng(0)
+where = rng.uniform(0, 200, (300, 2))
+rare = np.linalg.norm(where - [150, 150], axis=1) < 15
+
+for width in (100, 50, 10):
+    square = (where // width).astype(int)
+    ids = square[:, 0] * 1000 + square[:, 1]
+    purest = max(rare[ids == i].mean() for i in np.unique(ids))
+    per = len(where) / len(np.unique(ids))
+    print(f"squares of {width:3} µm: {per:5.1f} cells in each, the rare kind fills at most {purest:.0%} of one")
+```
+
+### [One cell, three records.]{lang=en} [یه سلول، سه پرونده.]{lang=fa}
+
+[Back to this section](#three-records){.back lang=en} [برگرد به همین بخش](#three-records){.back lang=fa}
+
+```{.python filename="lessons/spatial-intro/three-records.py"}
+import numpy as np
+
+# Three records of the same cells, joined by the number of the cell
+picture = np.zeros((40, 40), int)                 # each pixel holds a cell number, 0 is empty
+picture[5:12, 6:14] = 1
+picture[20:30, 18:26] = 2
+table = {1: {"CD3E": 7, "MS4A1": 0}, 2: {"CD3E": 0, "MS4A1": 9}}
+place_um = {1: (4.75, 4.0), 2: (10.75, 12.25)}    # x, y in micrometres
+pixel_um = 0.5
+
+for cell in table:
+    rows, cols = np.nonzero(picture == cell)
+    centre = (float(cols.mean() * pixel_um), float(rows.mean() * pixel_um))
+    miss = np.hypot(centre[0] - place_um[cell][0], centre[1] - place_um[cell][1])
+    print(f"cell {cell}: {table[cell]}  picture {centre}  table {place_um[cell]}  miss {miss:.2f} µm")
+
+assert set(np.unique(picture)) - {0} == set(table) == set(place_um), "the records do not fit"
+```
+
+### [What counts as dark?]{lang=en} [به چی می‌گیم تاریک؟]{lang=fa}
+
+[Back to this section](#intensity-scale){.back lang=en} [برگرد به همین بخش](#intensity-scale){.back lang=fa}
+
+```{.python filename="lessons/spatial-intro/intensity-scale.py"}
+import numpy as np
+
+rng = np.random.default_rng(0)
+tissue = rng.normal(400, 80, 10_000)              # pixels of cells
+glass = rng.normal(100, 5, 40_000)                # empty glass around them
+
+def scale(pixels, based_on):
+    low, high = np.percentile(based_on, [1, 99])
+    return np.clip((pixels - low) / (high - low), 0, 1)
+
+print("tissue only:       ", scale(tissue, tissue).mean().round(2))
+print("with a lot of glass:", scale(tissue, np.concatenate([tissue, glass])).mean().round(2))
+# The cells did not change. Only the pixels that set the scale did
+```
+
+### [A cell on the border.]{lang=en} [سلولی که لب مرزه.]{lang=fa}
+
+[Back to this section](#tile-borders){.back lang=en} [برگرد به همین بخش](#tile-borders){.back lang=fa}
+
+```{.python filename="lessons/spatial-intro/tile-borders.py"}
+# Cells of 20 µm on a strip of 1,000 pixels, cut into tiles of 250. One pixel is 0.5 µm
+centres = [60, 130, 245, 252, 330, 495, 505, 610, 748, 760, 880]
+half_cell, tile, overlap = 20, 250, 40
+
+def tiles_that_see(centre):
+    return [t for t in range(4)
+            if centre + half_cell <= (t + 1) * tile + overlap and centre - half_cell >= t * tile - overlap]
+
+seen = [(c, t) for c in centres for t in tiles_that_see(c)]
+kept = [(c, t) for c, t in seen if t * tile <= c < (t + 1) * tile]    # the tile with the centre keeps it
+
+print("real cells:", len(centres))
+print("seen by all tiles together:", len(seen))
+print("after the rule:", len(kept))
+assert [c for c, _ in kept] == centres
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

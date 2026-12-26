@@ -8,6 +8,16 @@ The version is one line in `assets/book-head.html`. The pages, the downloads and
 
 Add a few lines here with every new version.
 
+## 1.2.0, 26 December 2026
+
+- Every section of every lesson now has its complete code in the book, ready to copy: 136 files in `lessons/`, written into the pages by `scripts/sync-code.py`.
+- The code says which versions it was run with. The versions come from the new Conda files in `envs/`.
+- `scripts/check-code.sh` runs all of that code on your own computer. 122 files run here; the rest need Docker, a cluster or a model key.
+- The Nextflow lessons follow Nextflow 26.10.9, checked against the official documentation: typed `params`, the `output` block, records, `nextflow module`, `resourceLimits` and agents.
+- [DEVELOPING.md](DEVELOPING.md) for anybody who forks the book.
+- The home page lost its list of people, which belongs on the contributors page, and the photograph no longer opens a window. Mirza's way down the page is shorter.
+- Old images and drafts that nothing used are gone.
+
 ## 1.1.0, 26 December 2026
 
 - Three new lessons with a practice terminal: the terminal, Git and GitHub, Conda and Docker. Type any command; nothing real runs.

@@ -99,6 +99,60 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/prerequisites/`](https://github.com/arashabadi/patoq/tree/main/lessons/prerequisites) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/prerequisites/`](https://github.com/arashabadi/patoq/tree/main/lessons/prerequisites) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [Find the word that comes back.]{lang=en} [کدوم کلمه دوباره اومده؟]{lang=fa}
+
+[Back to this section](#first-pattern){.back lang=en} [برگرد به همین بخش](#first-pattern){.back lang=fa}
+
+```{.python filename="lessons/prerequisites/first-pattern.py"}
+# Find the word that comes back, in the names of a royal inscription
+text = "great king king of kings king of Persia king of lands"
+words = text.split()
+
+for word in sorted(set(words), key=words.count, reverse=True)[:3]:
+    print(word, words.count(word))
+
+# The pattern also hides inside a longer word
+print([w for w in words if "king" in w and w != "king"])
+```
+
+### [DNA is a long text too.]{lang=en} [دی‌ان‌ای (DNA) هم یه متن بلنده.]{lang=fa}
+
+[Back to this section](#pattern-in-dna){.back lang=en} [برگرد به همین بخش](#pattern-in-dna){.back lang=fa}
+
+```{.python filename="lessons/prerequisites/pattern-in-dna.py"}
+import re
+
+dna = "GCTATAAAGGCGTTACGTATAAACCGTAGGCATATAAAGC"
+motif = "TATAAA"
+
+def other_strand(seq):
+    """The partner of each letter, read in its own direction."""
+    return seq.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+
+# (?=...) also finds copies that overlap
+def places(motif, seq):
+    return [m.start() for m in re.finditer(f"(?={motif})", seq)]
+
+print("this strand: ", places(motif, dna))
+print("other strand:", places(other_strand(motif), dna))
+print("expected by luck here:", round((len(dna) - 5) / 4**6, 3))
+print("expected by luck in 3.1 billion letters:", round(3.1e9 / 4**6))
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain .papers}
 
 ## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}

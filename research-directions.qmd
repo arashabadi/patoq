@@ -107,6 +107,91 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/research-directions/`](https://github.com/arashabadi/patoq/tree/main/lessons/research-directions) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/research-directions/`](https://github.com/arashabadi/patoq/tree/main/lessons/research-directions) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [A machine learns to read clay.]{lang=en} [ماشینی که خوندن گل رو یاد می‌گیره.]{lang=fa}
+
+[Back to this section](#ai-reads-tablets){.back lang=en} [برگرد به همین بخش](#ai-reads-tablets){.back lang=fa}
+
+```{.python filename="lessons/research-directions/ai-reads-tablets.py"}
+import numpy as np
+
+rng = np.random.default_rng(2)
+
+# 1,000 signs. The machine says how sure it is, and it is usually right when it is sure
+sure = rng.uniform(0.2, 1, 1000)
+right = rng.uniform(size=1000) < sure
+
+for limit in (0.0, 0.5, 0.8, 0.95):
+    taken = sure >= limit
+    precision = right[taken].mean()
+    print(f"accept above {limit:.2f}: reads {taken.sum():4} signs, "
+          f"{precision:.0%} of them right, {(~taken).sum():4} go to a person")
+```
+
+### [Compare it with a lazy guess.]{lang=en} [با یه حدس تنبل مقایسه‌اش کن.]{lang=fa}
+
+[Back to this section](#the-lazy-guess){.back lang=en} [برگرد به همین بخش](#the-lazy-guess){.back lang=fa}
+
+```{.python filename="lessons/research-directions/the-lazy-guess.py"}
+import numpy as np
+
+rng = np.random.default_rng(6)
+experiments, genes = 50, 500
+
+def score(shared_size):
+    shared = rng.normal(0, shared_size, genes)            # the same stress every time
+    own = rng.normal(0, 1, (experiments, genes))          # what this gene really does
+    truth = shared + own
+    clever = truth + rng.normal(0, 1, truth.shape)        # a model that knows something
+    lazy = (truth.sum(axis=0) - truth) / (experiments - 1)  # the average of the others
+    corr = lambda a, b: np.mean([np.corrcoef(p, q)[0, 1] for p, q in zip(a, b)])
+    return corr(clever, truth), corr(lazy, truth), corr(clever - lazy, truth - lazy)
+
+for size in (0, 3):
+    c, l, fair = score(size)
+    print(f"shared stress {size}: clever {c:.2f}  lazy {l:.2f}  clever without the shared part {fair:.2f}")
+```
+
+### [Would you trust this AI answer?]{lang=en} [این جواب هوش مصنوعی رو قبول می‌کنی؟]{lang=fa}
+
+[Back to this section](#check-ai){.back lang=en} [برگرد به همین بخش](#check-ai){.back lang=fa}
+
+```{.python filename="lessons/research-directions/check-ai.py"}
+# One row for each cell. The assistant counted rows, but the donors are the people
+cells = [("donor_1", f"cell_{i}") for i in range(100)] + \
+        [("donor_2", f"cell_{i}") for i in range(900)]
+
+def count(cells):
+    donors = {}
+    for donor, _ in cells:
+        donors[donor] = donors.get(donor, 0) + 1
+    return donors
+
+print("rows:", len(cells), " donors:", len(count(cells)), count(cells))
+
+# Copy one row twice: the rows grow, the donors must not
+copied = cells + [cells[0]]
+print("rows:", len(copied), " donors:", len(count(copied)), " different cells:", len(set(copied)))
+
+# Pooled, the second person has nine times the weight. One mean per person is fair
+value = {"donor_1": 10, "donor_2": 20}
+print("pooled mean:", sum(value[d] for d, _ in cells) / len(cells))
+print("mean of the two people:", sum(value.values()) / len(value))
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain .papers}
 
 ## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}

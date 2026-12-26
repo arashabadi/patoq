@@ -189,6 +189,169 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/omics-data/`](https://github.com/arashabadi/patoq/tree/main/lessons/omics-data) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/omics-data/`](https://github.com/arashabadi/patoq/tree/main/lessons/omics-data) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [A palace that counted everything.]{lang=en} [کاخی که همه‌چیز رو می‌شمرد.]{lang=fa}
+
+[Back to this section](#transcriptomics){.back lang=en} [برگرد به همین بخش](#transcriptomics){.back lang=fa}
+
+```{.python filename="lessons/omics-data/transcriptomics.py"}
+import numpy as np
+
+# rows are cells, columns are genes
+cells = ["A", "B"]
+genes = ["gene_1", "all_other_genes"]
+counts = np.array([[10, 4990],
+                   [40, 19960]])
+
+total = counts.sum(axis=1, keepdims=True)
+per_10k = counts / total * 10_000
+logged = np.log1p(per_10k)
+
+for i, cell in enumerate(cells):
+    print(f"cell {cell}: total {total[i, 0]:6}  raw {counts[i, 0]:3}  "
+          f"per 10,000 {per_10k[i, 0]:.0f}  log {logged[i, 0]:.2f}")
+```
+
+### [A mistake, or a real difference?]{lang=en} [اشتباهه، یا تفاوت واقعی؟]{lang=fa}
+
+[Back to this section](#genomics){.back lang=en} [برگرد به همین بخش](#genomics){.back lang=fa}
+
+```{.python filename="lessons/omics-data/genomics.py"}
+from collections import Counter
+from math import comb
+
+reference = "GATTACA"
+reads = ["GATTACA", "GATCACA", "GATCACA", "GATTACA", "GATCACA", "GCTTACA",
+         "GATCACA", "GATTACA", "GATCACA", "GATTACA", "GATCACA"]
+
+for i, ref in enumerate(reference):
+    seen = Counter(read[i] for read in reads)
+    other, n = max(((b, k) for b, k in seen.items() if b != ref),
+                   key=lambda q: q[1], default=("-", 0))
+    share = n / len(reads)
+    call = "a real difference?" if share > 0.2 else "a mistake" if n else ""
+    print(i + 1, ref, dict(seen), call)
+
+# Six or more machine errors in 11 reads, with one error in 1,000 letters (Q30)
+error = 10 ** (-30 / 10)
+luck = sum(comb(11, k) * error**k * (1 - error)**(11 - k) for k in range(6, 12))
+print(f"by luck: {luck:.1e}")
+```
+
+### [Is the page open?]{lang=en} [صفحه بازه؟]{lang=fa}
+
+[Back to this section](#epigenomics){.back lang=en} [برگرد به همین بخش](#epigenomics){.back lang=fa}
+
+```{.python filename="lessons/omics-data/epigenomics.py"}
+# Every number is the place of one ATAC-seq cut. The numbers are invented
+cuts = [12, 95, 210, 404, 409, 411, 417, 420, 422, 428, 433, 436, 441, 447, 610, 790]
+window = 50
+
+piles = {}
+for cut in cuts:
+    start = cut // window * window
+    piles[start] = piles.get(start, 0) + 1
+
+average = len(cuts) / (800 / window)
+for start in range(0, 800, window):
+    n = piles.get(start, 0)
+    print(f"{start:3}-{start + window - 1:3} {'#' * n:12} {'open' if n > 5 * average else ''}")
+```
+
+### [Weigh the pieces.]{lang=en} [تکه‌ها رو وزن کن.]{lang=fa}
+
+[Back to this section](#proteomics){.back lang=en} [برگرد به همین بخش](#proteomics){.back lang=fa}
+
+```{.python filename="lessons/omics-data/proteomics.py"}
+import re
+
+# Weights of the blocks (monoisotopic, in daltons)
+mass = {"G": 57.021, "A": 71.037, "S": 87.032, "P": 97.053, "V": 99.068, "T": 101.048,
+        "L/I": 113.084, "N": 114.043, "D": 115.027, "Q": 128.059, "K": 128.095, "E": 129.043,
+        "M": 131.040, "H": 137.059, "F": 147.068, "R": 156.101, "Y": 163.063, "W": 186.079}
+
+# Each piece is one block longer than the one before
+ladder = [0.0, 87.03, 158.07, 257.14, 386.18]
+steps = [b - a for a, b in zip(ladder, ladder[1:])]
+read = [min(mass, key=lambda block: abs(mass[block] - step)) for step in steps]
+print([round(s, 2) for s in steps], "->", "".join(read))
+
+# Trypsin cuts after K and R, but not when P comes next
+protein = "MASVEKLLRPGTRSAVEK"
+print(re.findall(r".*?(?:[KR](?!P)|$)", protein)[:-1])
+```
+
+### [One grew. Did the others shrink?]{lang=en} [یکی زیاد شد. بقیه کم شدن؟]{lang=fa}
+
+[Back to this section](#metagenomics){.back lang=en} [برگرد به همین بخش](#metagenomics){.back lang=fa}
+
+```{.python filename="lessons/omics-data/metagenomics.py"}
+import numpy as np
+
+names = ["orange", "gold", "green", "blue"]
+before = np.array([100, 100, 100, 100])
+after  = np.array([700, 100, 100, 100])     # only the first one grew
+
+for name, b, a in zip(names, before / before.sum(), after / after.sum()):
+    print(f"{name:7} share {b:.0%} -> {a:.0%}")
+
+# Shares fell for three microbes that did not change. Their ratio did not
+print("gold / green:", before[1] / before[2], "->", after[1] / after[2])
+
+# A known amount of foreign DNA brings the real numbers back
+spike = 50
+seen = np.append(after, spike) / (after.sum() + spike)      # what sequencing gives
+print("real amounts:", np.round(seen[:-1] / seen[-1] * spike))
+```
+
+### [Who holds it together?]{lang=en} [کی همه رو به هم وصل کرده؟]{lang=fa}
+
+[Back to this section](#network-and-pathway-analysis){.back lang=en} [برگرد به همین بخش](#network-and-pathway-analysis){.back lang=fa}
+
+```{.python filename="lessons/omics-data/network-and-pathway-analysis.py"}
+edges = [("hub", "a"), ("hub", "b"), ("hub", "c"), ("hub", "d"), ("hub", "e"),
+         ("a", "b"), ("d", "f")]
+
+def neighbours(edges, gone=()):
+    links = {p: set() for e in edges for p in e if p not in gone}
+    for p, q in edges:
+        if p in links and q in links:
+            links[p].add(q)
+            links[q].add(p)
+    return links
+
+def pieces(links):
+    left, found = set(links), []
+    while left:
+        group, queue = set(), [left.pop()]
+        while queue:
+            p = queue.pop()
+            group.add(p)
+            queue += links[p] - group
+        left -= group
+        found.append(sorted(group))
+    return sorted(found)
+
+links = neighbours(edges)
+print("degree:", {p: len(q) for p, q in links.items()})
+print("all points:     ", pieces(links))
+print("without the hub:", pieces(neighbours(edges, gone={"hub"})))
+print("without f:      ", pieces(neighbours(edges, gone={"f"})))
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

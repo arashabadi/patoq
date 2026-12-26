@@ -159,6 +159,141 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/specialized-topics/`](https://github.com/arashabadi/patoq/tree/main/lessons/specialized-topics) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/specialized-topics/`](https://github.com/arashabadi/patoq/tree/main/lessons/specialized-topics) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [An eagle, a lion and an idea.]{lang=en} [یه عقاب، یه شیر و یه فکر.]{lang=fa}
+
+[Back to this section](#synthetic-biology){.back lang=en} [برگرد به همین بخش](#synthetic-biology){.back lang=fa}
+
+```{.python filename="lessons/specialized-topics/synthetic-biology.py"}
+# A switch made of two genes that silence each other. Every new gene also costs the cell something
+def switch(a, b, push_a=0.0, hours=60, dt=0.01):
+    for _ in range(int(hours / dt)):
+        da = 4 / (1 + b**2) + push_a - a
+        db = 4 / (1 + a**2) - b
+        a, b = a + da * dt, b + db * dt
+    return a, b
+
+start = switch(0.1, 3.0)
+print("start:           A %.1f  B %.1f" % start)
+pushed = switch(*start, push_a=4.0)
+after = switch(*pushed)
+print("after a push:    A %.1f  B %.1f" % after, "(it remembers)")
+
+# Cells that lose the circuit grow 10% faster. After some generations they rule
+with_circuit, without = 0.999, 0.001
+for generation in range(1, 101):
+    without *= 1.1
+    if generation % 50 == 0:
+        print(f"generation {generation}: {with_circuit / (with_circuit + without):.0%} still carry it")
+```
+
+### [Search and cut.]{lang=en} [جست‌وجو و برش.]{lang=fa}
+
+[Back to this section](#genetic-engineering){.back lang=en} [برگرد به همین بخش](#genetic-engineering){.back lang=fa}
+
+```{.python filename="lessons/specialized-topics/genetic-engineering.py"}
+guide = "GACGTTACCA"                       # a real guide has 20 letters
+dna = "TTGACGTTACCATGGCATTAGACGTAACCAAGGTTCGACGTTACCATCAGG"
+
+def matches(dna, guide, allowed=2):
+    n = len(guide)
+    for i in range(len(dna) - n - 2):
+        place, pam = dna[i:i + n], dna[i + n:i + n + 3]
+        wrong = sum(a != b for a, b in zip(place, guide))
+        if wrong <= allowed:
+            yield i, place, pam, wrong
+
+for i, place, pam, wrong in matches(dna, guide):
+    if pam[1:] == "GG":                    # the PAM is NGG
+        print(f"{i:2} {place} {pam}  wrong letters: {wrong}  cut after letter {i + len(guide) - 3}")
+    else:
+        print(f"{i:2} {place} {pam}  wrong letters: {wrong}  no PAM, no cut")
+
+print(f"different words of 20 letters: {4**20:,}")
+# Search the other strand too before you use a guide
+```
+
+### [The student who memorised the answers.]{lang=en} [شاگردی که جواب‌ها رو حفظ کرده بود.]{lang=fa}
+
+[Back to this section](#artificial-intelligence){.back lang=en} [برگرد به همین بخش](#artificial-intelligence){.back lang=fa}
+
+```{.python filename="lessons/specialized-topics/artificial-intelligence.py"}
+import numpy as np
+
+rng = np.random.default_rng(4)
+x = np.sort(rng.uniform(-1, 1, 40))
+y = np.sin(3 * x) + rng.normal(0, 0.25, 40)       # a pattern plus noise
+
+hidden = np.zeros(40, bool)
+hidden[rng.choice(40, 25, replace=False)] = True   # keep 25 points away from the model
+
+def error(knobs, points):
+    curve = np.polynomial.Polynomial.fit(x[~hidden], y[~hidden], knobs, domain=[-1, 1])
+    return np.sqrt(np.mean((curve(x[points]) - y[points]) ** 2))
+
+for knobs in (1, 3, 8):
+    seen, new = error(knobs, ~hidden), error(knobs, hidden)
+    print(f"degree {knobs}: error on seen points {seen:.2f}, on hidden points {new:.2f}")
+```
+
+### [Your test is positive. Are you ill?]{lang=en} [جواب آزمایشت مثبته. بیماری؟]{lang=fa}
+
+[Back to this section](#clinical-bioinformatics){.back lang=en} [برگرد به همین بخش](#clinical-bioinformatics){.back lang=fa}
+
+```{.python filename="lessons/specialized-topics/clinical-bioinformatics.py"}
+def positive_means(ill, people=1000, sensitivity=0.90, specificity=0.95):
+    healthy = people - ill
+    true_alarm = ill * sensitivity
+    false_alarm = healthy * (1 - specificity)
+    return true_alarm, false_alarm, true_alarm / (true_alarm + false_alarm)
+
+for ill in (10, 100, 300):
+    t, f, share = positive_means(ill)
+    print(f"{ill:3} ill of 1,000: {t:.0f} true and {f:.1f} false alarms -> ill if positive: {share:.0%}")
+```
+
+### [One pill, two bodies.]{lang=en} [یه قرص، دو بدن.]{lang=fa}
+
+[Back to this section](#personalized-medicine){.back lang=en} [برگرد به همین بخش](#personalized-medicine){.back lang=fa}
+
+```{.python filename="lessons/specialized-topics/personalized-medicine.py"}
+import math
+
+def level(half_life, dose=100, every=12, days=10, low=60, high=250):
+    left = 0.5 ** (every / half_life)          # the share that stays until the next pill
+    before = 0.0
+    for _ in range(days * 24 // every):
+        after = before + dose                  # just after the pill
+        before = after * left                  # just before the next one
+    if after > high:
+        verdict = "too high"
+    elif before < low:
+        verdict = "too low before the next pill"
+    else:
+        verdict = "in the helpful range"
+    return round(before), round(after), verdict
+
+for name, half_life in [("usual", 12), ("slow", 24), ("fast", 4)]:
+    print(name, "body:", level(half_life))
+
+# Half the clearance, twice the average level
+print("average level, usual and slow:",
+      [round(100 / 12 / (math.log(2) / h)) for h in (12, 24)])
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

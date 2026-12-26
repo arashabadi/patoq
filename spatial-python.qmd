@@ -193,6 +193,208 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/spatial-python/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-python) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/spatial-python/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-python) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [Near is not the same as together.]{lang=en} [نزدیک یعنی با هم؟ نه همیشه.]{lang=fa}
+
+[Back to this section](#near-is-not-contact){.back lang=en} [برگرد به همین بخش](#near-is-not-contact){.back lang=fa}
+
+```{.python filename="lessons/spatial-python/near-is-not-contact.py"}
+# Seven people in a row. Near is a distance; together is something you must see
+place = {"a": 0.0, "b": 1.1, "c": 2.0, "d": 3.1, "e": 3.9, "f": 5.0, "g": 5.9}
+holding_hands = {("d", "e")}
+
+names = list(place)
+near = [(p, q) for p, q in zip(names, names[1:]) if place[q] - place[p] < 1.0]
+print("near:    ", near)
+print("together:", [pair for pair in near if pair in holding_hands])
+
+# For cells: near, one sends the signal, and the other one can hear it
+cells = {1: {"x": 0, "sends": True, "hears": False}, 2: {"x": 12, "sends": False, "hears": True},
+         3: {"x": 15, "sends": False, "hears": False}, 4: {"x": 90, "sends": False, "hears": True}}
+print("could talk:", [(i, j) for i, p in cells.items() for j, q in cells.items()
+                      if i != j and abs(p["x"] - q["x"]) <= 30 and p["sends"] and q["hears"]])
+```
+
+### [How far away is a neighbour?]{lang=en} [همسایه تا کجا همسایه‌ست؟]{lang=fa}
+
+[Back to this section](#lab){.back lang=en} [برگرد به همین بخش](#lab){.back lang=fa}
+
+```{.python filename="lessons/spatial-python/lab.py"}
+import numpy as np
+
+rng = np.random.default_rng(7)
+
+# A ball of T cells inside a tissue of B cells
+where = rng.uniform(0, 300, (600, 2))
+kind = np.where(np.linalg.norm(where - 150, axis=1) < 60, "T", "B")
+gap = np.linalg.norm(where[:, None] - where[None, :], axis=2)
+
+def b_share(kind, reach):
+    """Among the neighbours of T cells, how many are B cells?"""
+    close = (gap <= reach) & (gap > 0)
+    around_t = close[kind == "T"]
+    return around_t[:, kind == "B"].sum() / around_t.sum()
+
+for reach in (15, 30, 60, 100):
+    real = b_share(kind, reach)
+    luck = [b_share(rng.permutation(kind), reach) for _ in range(200)]
+    lower = np.mean([q <= real for q in luck])
+    print(f"{reach:3} µm: {real:.0%} B cells, by luck {np.mean(luck):.0%}, "
+          f"shuffles as low as this: {lower:.1%}")
+```
+
+### [Where does one cell end?]{lang=en} [یه سلول کجا تموم می‌شه؟]{lang=fa}
+
+[Back to this section](#spatial-foundation-labs){.back lang=en} [برگرد به همین بخش](#spatial-foundation-labs){.back lang=fa}
+
+```{.python filename="lessons/spatial-python/spatial-foundation-labs.py"}
+# Each dot is one RNA molecule: its place on a line and its gene
+dots = [(2, "CD3E"), (5, "CD3E"), (8, "CD3E"), (11, "CD3E"),
+        (13, "MS4A1"), (16, "MS4A1"), (19, "MS4A1"), (22, "MS4A1")]
+
+def count(wall):
+    cells = {"left": {}, "right": {}}
+    for x, gene in dots:
+        cell = cells["left" if x < wall else "right"]
+        cell[gene] = cell.get(gene, 0) + 1
+    return cells
+
+for wall in (12, 17):
+    cells = count(wall)
+    double = [name for name, genes in cells.items() if {"CD3E", "MS4A1"} <= set(genes)]
+    print(f"wall at {wall}: {cells}  two identities at once: {double or 'nobody'}")
+```
+
+### [A slice has a top and a bottom.]{lang=en} [برش بافت، بالا و پایین داره.]{lang=fa}
+
+[Back to this section](#flat-pictures){.back lang=en} [برگرد به همین بخش](#flat-pictures){.back lang=fa}
+
+```{.python filename="lessons/spatial-python/flat-pictures.py"}
+import math
+
+# Two cells in a slice: x, y and depth of the centre, and the radius, all in micrometres
+a = (10, 10, 2, 4)
+b = (15, 10, 12, 4)
+
+flat = math.dist(a[:2], b[:2])
+real = math.dist(a[:3], b[:3])
+touch = a[3] + b[3]
+
+print(f"from above: {flat:.1f} µm apart ->", "they touch" if flat <= touch else "apart")
+print(f"in depth:  {real:.1f} µm apart ->", "they touch" if real <= touch else "apart")
+```
+
+### [One spot, many cells.]{lang=en} [یه نقطه، چند سلول.]{lang=fa}
+
+[Back to this section](#mixed-spots){.back lang=en} [برگرد به همین بخش](#mixed-spots){.back lang=fa}
+
+```{.python filename="lessons/spatial-python/mixed-spots.py"}
+import numpy as np
+
+# What each pure kind looks like (columns), for five genes (rows)
+pure = np.array([[9, 1, 0],
+                 [8, 0, 1],
+                 [1, 9, 1],
+                 [0, 8, 2],
+                 [1, 1, 9]], float)
+share = np.array([0.6, 0.3, 0.1])
+spot = pure @ share                                  # the machine sees only this mix
+
+def unmix(pure, spot, rounds=5000):
+    """Shares that are never negative and rebuild the spot (multiplicative updates)."""
+    w = np.ones(pure.shape[1])
+    for _ in range(rounds):
+        w *= (pure.T @ spot) / (pure.T @ (pure @ w) + 1e-12)
+    return w / w.sum(), np.abs(pure @ w - spot).max()
+
+shares, miss = unmix(pure, spot)
+print("all kinds known:   ", shares.round(2), "largest miss", round(miss, 2))
+shares, miss = unmix(pure[:, :2], spot)
+print("third kind missing:", shares.round(2), "largest miss", round(miss, 2))
+```
+
+### [Lay one slice over another.]{lang=en} [یه برش رو روی اون یکی بذار.]{lang=fa}
+
+[Back to this section](#line-up-two-slices){.back lang=en} [برگرد به همین بخش](#line-up-two-slices){.back lang=fa}
+
+```{.python filename="lessons/spatial-python/line-up-two-slices.py"}
+import numpy as np
+
+rng = np.random.default_rng(0)
+first = rng.uniform(0, 100, (12, 2))                 # landmarks in the first slice
+angle = np.radians(20)
+turn = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+second = first @ turn.T + [30, -10] + rng.normal(0, 0.5, first.shape)
+
+def fit(a, b):
+    """The best turn and shift from a to b (Kabsch)."""
+    ca, cb = a.mean(axis=0), b.mean(axis=0)
+    u, _, vt = np.linalg.svd((a - ca).T @ (b - cb))
+    flip = np.diag([1, np.sign(np.linalg.det(vt.T @ u.T))])
+    r = vt.T @ flip @ u.T
+    return r, cb - r @ ca
+
+use, keep = slice(0, 8), slice(8, 12)                # four landmarks stay aside for the check
+r, shift = fit(first[use], second[use])
+miss = np.linalg.norm(first @ r.T + shift - second, axis=1)
+print("before:", np.linalg.norm(first - second, axis=1).mean().round(1), "µm")
+print("turn:", np.degrees(np.arctan2(r[1, 0], r[0, 0])).round(1), "degrees")
+print("after, landmarks used:      ", miss[use].mean().round(2), "µm")
+print("after, landmarks kept aside:", miss[keep].mean().round(2), "µm")
+```
+
+### [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوون بیشتر؟]{lang=fa}
+
+[Back to this section](#cells-or-animals){.back lang=en} [برگرد به همین بخش](#cells-or-animals){.back lang=fa}
+
+```{.python filename="lessons/spatial-python/cells-or-animals.py"}
+import math
+
+def unsure(mice, cells_per_mouse, between=2, inside=8):
+    return math.sqrt(between**2 / mice + inside**2 / (mice * cells_per_mouse))
+
+for mice in (3, 12):
+    for cells in (10, 100, 10_000):
+        print(f"{mice:2} mice, {cells:6,} cells from each: ± {unsure(mice, cells):.2f}")
+# Ten thousand cells from three mice are worse than ten cells from twelve
+```
+
+### [The average looked fine.]{lang=en} [میانگین خوب بود.]{lang=fa}
+
+[Back to this section](#a-good-average){.back lang=en} [برگرد به همین بخش](#a-good-average){.back lang=fa}
+
+```{.python filename="lessons/spatial-python/a-good-average.py"}
+import numpy as np
+
+rng = np.random.default_rng(1)
+places = 400
+crowd = rng.gamma(5, 1, places)                      # how many cells are in each place
+genes = {f"gene_{i}": crowd + rng.normal(0, 0.8, places) for i in range(1, 8)}
+genes["the_one_you_need"] = rng.normal(5, 1, places)      # does not follow the crowd
+
+truth = np.array(list(genes.values()))
+model = np.array([crowd + rng.normal(0, 0.5, places) for _ in genes])  # it only learned the crowd
+
+scores = [np.corrcoef(m, t)[0, 1] for m, t in zip(model, truth)]
+lazy = [np.corrcoef(crowd, t)[0, 1] for t in truth]       # counting nuclei, nothing else
+print(f"average score {np.mean(scores):.2f}, lazy guess {np.mean(lazy):.2f}")
+for name, s in zip(genes, scores):
+    print(f"  {name:17} {s:5.2f}", "<- failed" if s < 0.3 else "")
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

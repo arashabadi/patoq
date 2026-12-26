@@ -189,6 +189,182 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/modeling-simulation/`](https://github.com/arashabadi/patoq/tree/main/lessons/modeling-simulation) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/modeling-simulation/`](https://github.com/arashabadi/patoq/tree/main/lessons/modeling-simulation) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [Water comes in, water goes out.]{lang=en} [آب میاد، آب می‌ره.]{lang=fa}
+
+[Back to this section](#steady-state){.back lang=en} [برگرد به همین بخش](#steady-state){.back lang=fa}
+
+```{.python filename="lessons/modeling-simulation/steady-state.py"}
+def basin(inflow, k, level=0.0, hours=200, dt=0.1):
+    """change = inflow - k * level"""
+    path = [level]
+    for _ in range(int(hours / dt)):
+        level += (inflow - k * level) * dt
+        path.append(level)
+    return path
+
+print("k = 0.1 settles at", round(basin(10, 0.1)[-1], 1))
+print("k = 0.2 settles at", round(basin(10, 0.2)[-1], 1))
+
+# How long until half of the way? Only k decides
+for inflow, k in [(10, 0.1), (50, 0.1), (10, 0.2)]:
+    path = basin(inflow, k)
+    half = next(i for i, x in enumerate(path) if x >= path[-1] / 2) * 0.1
+    print(f"inflow {inflow}, k {k}: half way after {half:.1f} hours")
+```
+
+### [What if the news arrives late?]{lang=en} [اگه خبر دیر برسه چی؟]{lang=fa}
+
+[Back to this section](#systems-biology){.back lang=en} [برگرد به همین بخش](#systems-biology){.back lang=fa}
+
+```{.python filename="lessons/modeling-simulation/systems-biology.py"}
+# The cell makes less when it sees much product. But it sees the level of some time ago
+def loop(delay, steepness=6, hours=120, dt=0.05):
+    level = [0.2]
+    for i in range(int(hours / dt)):
+        old = level[max(0, i - int(delay / dt))]
+        made = 2 / (1 + old**steepness)
+        level.append(level[-1] + (made - level[-1]) * dt)
+    return level
+
+for delay, steepness in [(0, 6), (3, 6), (3, 1)]:
+    end = loop(delay, steepness)[-800:]           # the last 40 hours
+    wave = max(end) - min(end)
+    print(f"delay {delay} h, steepness {steepness}: level {min(end):.2f} to {max(end):.2f}",
+          "-> waves" if wave > 0.05 else "-> steady")
+```
+
+### [Why does a chain fold?]{lang=en} [چرا زنجیر تا می‌خوره؟]{lang=fa}
+
+[Back to this section](#molecular-modeling-and-dynamics){.back lang=en} [برگرد به همین بخش](#molecular-modeling-and-dynamics){.back lang=fa}
+
+```{.python filename="lessons/modeling-simulation/molecular-modeling-and-dynamics.py"}
+# A chain on a grid. O avoids water, w likes it. Two O side by side win one point
+from itertools import product
+
+chain = "OwOwwOwO"
+moves = {"R": (1, 0), "L": (-1, 0), "U": (0, 1), "D": (0, -1)}
+
+def walk(path):
+    spots = [(0, 0)]
+    for m in path:
+        x, y = spots[-1]
+        spot = (x + moves[m][0], y + moves[m][1])
+        if spot in spots:                      # two blocks cannot share a place
+            return None
+        spots.append(spot)
+    return spots
+
+def points(spots):
+    return sum(chain[i] == chain[j] == "O" and
+               abs(spots[i][0] - spots[j][0]) + abs(spots[i][1] - spots[j][1]) == 1
+               for i in range(len(spots)) for j in range(i + 2, len(spots)))
+
+shapes = [s for p in product("RLUD", repeat=len(chain) - 2) if (s := walk("R" + "".join(p)))]
+best = max(shapes, key=points)
+print(len(shapes), "possible shapes, straight chain:", points(walk("R" * 7)), "best:", points(best))
+
+for y in range(max(q[1] for q in best), min(q[1] for q in best) - 1, -1):
+    print(" ".join(chain[best.index((x, y))] if (x, y) in best else "."
+                   for x in range(min(q[0] for q in best), max(q[0] for q in best) + 1)))
+print("shapes of 100 blocks with 3 positions each:", f"{3**100:.0e}")
+```
+
+### [Close, but not too close.]{lang=en} [نزدیک، ولی نه زیادی نزدیک.]{lang=fa}
+
+[Back to this section](#computational-pharmacology-and-drug-design){.back lang=en} [برگرد به همین بخش](#computational-pharmacology-and-drug-design){.back lang=fa}
+
+```{.python filename="lessons/modeling-simulation/computational-pharmacology-and-drug-design.py"}
+import numpy as np
+
+# Lennard-Jones: a wall when too close, a pull when near, nothing when far
+def energy(distance, size=3.4, depth=1.0):
+    q = (size / distance) ** 6
+    return 4 * depth * (q * q - q)
+
+for r in (3.2, 3.4, 3.8, 5.0, 8.0):
+    print(f"{r} Å: {energy(r):6.2f}")
+
+r = np.linspace(3, 10, 7001)
+print("best distance:", round(r[energy(r).argmin()], 2), "Å")
+
+# Kd is the concentration at which half of the pockets are full
+kd = 10
+for drug in (1, 10, 100, 1000):
+    print(f"{drug:4} nM: {drug / (drug + kd):.0%} of the pockets are full")
+```
+
+### [Copies slowly drift apart.]{lang=en} [نسخه‌ها آروم از هم دور می‌شن.]{lang=fa}
+
+[Back to this section](#computational-ecology-evolution-and-phylogenetics){.back lang=en} [برگرد به همین بخش](#computational-ecology-evolution-and-phylogenetics){.back lang=fa}
+
+```{.python filename="lessons/modeling-simulation/computational-ecology-evolution-and-phylogenetics.py"}
+import math
+
+words = {"mirza": "GATTACAGATTACAGATTACA",
+         "sara":  "GATTACAGATCACAGATTACA",
+         "omid":  "GATTGCAGATTACACATTGCA",
+         "roya":  "GATTGCAGATTACACATCGCA"}
+
+def distance(a, b):
+    share = sum(x != y for x, y in zip(a, b)) / len(a)
+    return -0.75 * math.log(1 - 4 / 3 * share)      # Jukes-Cantor: some places changed twice
+
+# UPGMA: join the two closest groups, again and again
+groups = {name: [name] for name in words}
+def gap(p, q):
+    pairs = [(a, b) for a in groups[p] for b in groups[q]]
+    return sum(distance(words[a], words[b]) for a, b in pairs) / len(pairs)
+
+while len(groups) > 1:
+    names = list(groups)
+    d, p, q = min((gap(p, q), p, q) for i, p in enumerate(names) for q in names[i + 1:])
+    print(f"join {p} and {q} at {d:.3f}")
+    groups[f"({p},{q})"] = groups.pop(p) + groups.pop(q)
+print("tree:", next(iter(groups)))
+
+# The number of possible unrooted trees for n species
+for n in (4, 10):
+    print(n, "species:", math.prod(range(1, 2 * n - 4, 2)), "trees")
+```
+
+### [One number decides.]{lang=en} [یه عدد تعیین می‌کنه.]{lang=fa}
+
+[Back to this section](#mathematical-modeling-of-biological-systems){.back lang=en} [برگرد به همین بخش](#mathematical-modeling-of-biological-systems){.back lang=fa}
+
+```{.python filename="lessons/modeling-simulation/mathematical-modeling-of-biological-systems.py"}
+def wave(r0, days_ill=5, people=10_000, days=400, dt=0.1):
+    can_catch, ill, total_ill, peak = people - 10, 10.0, 10.0, 10.0
+    for _ in range(int(days / dt)):
+        new = r0 / days_ill * can_catch * ill / people * dt
+        can_catch -= new
+        ill += new - ill / days_ill * dt
+        total_ill += new
+        peak = max(peak, ill)
+    return round(peak), round(total_ill)
+
+for r0 in (0.8, 1.5, 2.0, 4.0):
+    peak, total = wave(r0)
+    immune = f"{1 - 1 / r0:.0%}" if r0 > 1 else "none"
+    print(f"R0 {r0}: at most {peak:5} ill at once, {total:5} in all, immune share needed: {immune}")
+
+# The question the model is good for: what do 20% fewer contacts change?
+print("R0 2.0 with 20% fewer contacts:", wave(2.0 * 0.8))
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

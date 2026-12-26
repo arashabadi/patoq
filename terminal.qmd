@@ -173,6 +173,397 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18.]{lang=fa}
+
+[The same files live in [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal) in the book's repository. To build the room for them, use `envs/bio.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal) هم هستن. برای ساختن محیطشون از `envs/bio.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [Where am I?]{lang=en} [من کجام؟]{lang=fa}
+
+[Back to this section](#where-am-i){.back lang=en} [برگرد به همین بخش](#where-am-i){.back lang=fa}
+
+```{.bash filename="lessons/terminal/where-am-i.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+pwd                 # where am I?
+ls                  # what is here?
+ls -l data          # sizes and rights
+cd data && pwd      # walk in
+cd .. && pwd        # one folder up
+```
+
+### [Look inside, but not at all of it.]{lang=en} [یه نگاه بنداز، نه به همه‌ش.]{lang=fa}
+
+[Back to this section](#look-inside){.back lang=en} [برگرد به همین بخش](#look-inside){.back lang=fa}
+
+```{.bash filename="lessons/terminal/look-inside.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+head -4 data/mouse_1.fastq        # the first read
+tail -4 data/mouse_1.fastq        # the last one
+
+# Four lines are one read
+lines=$(wc -l < data/mouse_1.fastq)
+echo "$((lines / 4)) reads"
+
+# What does the quality sign I mean? Its place in the ASCII table minus 33
+echo "I is Q$(( $(printf '%d' "'I") - 33 ))"
+```
+
+### [Find the lines that matter.]{lang=en} [خط‌های مهم رو پیدا کن.]{lang=fa}
+
+[Back to this section](#find-lines){.back lang=en} [برگرد به همین بخش](#find-lines){.back lang=fa}
+
+```{.bash filename="lessons/terminal/find-lines.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+grep treated samples.csv            # every line with this word
+grep -c treated samples.csv         # how many
+grep -v treated samples.csv         # all the others
+grep -n late notes.txt              # with the line number
+
+printf '>gene_1
+ATGGCC
+>gene_2
+ATGTTT
+' > genes.fasta
+grep -c '^>' genes.fasta            # sequences in a FASTA file. Keep the quotes!
+```
+
+### [Join small tools with a pipe.]{lang=en} [ابزارهای کوچیک رو با لوله وصل کن.]{lang=fa}
+
+[Back to this section](#join-tools){.back lang=en} [برگرد به همین بخش](#join-tools){.back lang=fa}
+
+```{.bash filename="lessons/terminal/join-tools.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+# How many mice are in each group? Leave out the header, take column 2, sort, count
+tail -n +2 samples.csv | cut -d, -f2 | sort | uniq -c
+
+# Without sort, uniq only sees neighbours
+tail -n +2 samples.csv | cut -d, -f2 | uniq -c
+```
+
+### [Keep the answer in a file.]{lang=en} [جواب رو توی فایل نگه دار.]{lang=fa}
+
+[Back to this section](#keep-the-answer){.back lang=en} [برگرد به همین بخش](#keep-the-answer){.back lang=fa}
+
+```{.bash filename="lessons/terminal/keep-the-answer.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+grep treated samples.csv > treated.csv      # one arrow: a new file, the old text is lost
+echo "checked" >> treated.csv               # two arrows: add at the end
+cat treated.csv
+
+# Errors take another road. 2> sends them to their own file
+ls no_such_file.txt > list.txt 2> errors.txt || true
+cat errors.txt
+```
+
+### [One sentence for many files.]{lang=en} [یه جمله برای کلی فایل.]{lang=fa}
+
+[Back to this section](#many-files){.back lang=en} [برگرد به همین بخش](#many-files){.back lang=fa}
+
+```{.bash filename="lessons/terminal/many-files.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+# First a rehearsal: echo prints the command and does nothing
+for f in data/*.fastq; do
+    echo gzip "$f"
+done
+
+# Then for real: one line for each file
+for f in data/*.fastq; do
+    name=$(basename "$f" .fastq)
+    reads=$(( $(wc -l < "$f") / 4 ))
+    echo "$name,$reads"
+done > reads.csv
+cat reads.csv
+```
+
+### [Copy, move, remove. Slowly.]{lang=en} [کپی، جابه‌جا، پاک. آروم.]{lang=fa}
+
+[Back to this section](#move-and-remove){.back lang=en} [برگرد به همین بخش](#move-and-remove){.back lang=fa}
+
+```{.bash filename="lessons/terminal/move-and-remove.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+mkdir -p results
+cp samples.csv results/             # a copy, the old one stays
+mv notes.txt results/notes_2026.txt # move and rename
+ls results
+
+rm -i results/samples.csv < <(echo y)   # -i asks first. There is no bin
+rmdir results 2> /dev/null || echo "the folder is not empty, so it stays"
+```
+
+### [Leave big files packed.]{lang=en} [فایل بزرگ رو فشرده نگه دار.]{lang=fa}
+
+[Back to this section](#packed-files){.back lang=en} [برگرد به همین بخش](#packed-files){.back lang=fa}
+
+```{.bash filename="lessons/terminal/packed-files.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+gzip data/mouse_1.fastq
+ls data
+
+# Unpack into the pipe, not on the disk
+gzip -dc data/mouse_1.fastq.gz | head -4
+echo "$(( $(gzip -dc data/mouse_1.fastq.gz | wc -l) / 4 )) reads"
+```
+
+### [Turn it into your own command.]{lang=en} [فرمان خودت رو بساز.]{lang=fa}
+
+[Back to this section](#your-own-command){.back lang=en} [برگرد به همین بخش](#your-own-command){.back lang=fa}
+
+```{.bash filename="lessons/terminal/your-own-command.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+cat > count.sh <<'EOF'
+#!/usr/bin/env bash
+# Counts the reads that hold a word.  Usage: ./count.sh file.fastq WORD
+set -euo pipefail
+file=$1
+word=${2:-TATAAA}
+found=$(awk -v word="$word" 'NR % 4 == 2 && index($0, word) { n++ } END { print n + 0 }' "$file")
+echo "$file,$word,$found"
+EOF
+
+chmod +x count.sh                   # now it may run
+for f in data/*.fastq; do ./count.sh "$f" TATAAA; done
+```
+
+### [“Command not found.”]{lang=en} [«فرمان پیدا نشد.»]{lang=fa}
+
+[Back to this section](#read-the-error){.back lang=en} [برگرد به همین بخش](#read-the-error){.back lang=fa}
+
+```{.bash filename="lessons/terminal/read-the-error.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+# 1. Is it the tool? Ask where it lives
+for tool in grep samtools; do
+    command -v "$tool" || echo "$tool: not installed here"
+done
+
+# 2. Is it the path? Look before you use it
+file=data/mouse_9.fastq
+[ -f "$file" ] || { echo "no $file. I have:"; ls data; }
+
+# 3. Every command leaves a number. 0 is fine, 127 is "command not found"
+set +e
+no_such_tool 2> /dev/null
+echo "exit code: $?"
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

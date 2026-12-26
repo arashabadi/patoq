@@ -1,0 +1,17 @@
+# The command line tools used by the lessons on the terminal, Conda and Docker.
+#   conda env create -f envs/bio.yml -p .dev/envs/patoq-bio
+# On an Apple computer with an M chip, some of these are built for Intel only.
+# Then make the room this way instead:
+#   CONDA_SUBDIR=osx-64 conda env create -f envs/bio.yml -p .dev/envs/patoq-bio
+name: patoq-bio
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - git=2.51
+  - samtools=1.21
+  - bcftools=1.21
+  - seqtk=1.4
+  - fastqc=0.12.1
+  - bwa=0.7.18

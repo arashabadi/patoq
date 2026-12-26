@@ -1,0 +1,3 @@
+# One folder for the whole lesson. The .nf files run on their own, see scripts/check-code.sh
+file  a-channel.nf  main.nf
+run   one-file-each.sh

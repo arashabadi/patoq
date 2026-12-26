@@ -1,0 +1,3 @@
+# The recipe of the room is written in one section and used in the next, so these run together.
+file  write-the-recipe.yml  environment.yml
+run   write-the-recipe.sh

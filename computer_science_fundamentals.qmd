@@ -99,6 +99,107 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18 · Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان، پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18 · پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/computer_science_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/computer_science_fundamentals) in the book's repository. To build the room for them, use `envs/bio.yml` and `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/computer_science_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/computer_science_fundamentals) هم هستن. برای ساختن محیطشون از `envs/bio.yml` و `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [A wall that tells you how to build it.]{lang=en} [دیواری که می‌گه چطور ساخته بشه.]{lang=fa}
+
+[Back to this section](#algorithm){.back lang=en} [برگرد به همین بخش](#algorithm){.back lang=fa}
+
+```{.python filename="lessons/computer_science_fundamentals/algorithm.py"}
+# The wall: read the mark, place the brick, take the next one
+pile = [("lion", 3), ("flower", 1), ("archer", 4), ("wing", 2), ("broken", None)]
+wall, aside = {}, []
+
+for brick, mark in pile:
+    if mark is None:
+        aside.append(brick)
+    else:
+        wall[mark] = brick
+print([wall[m] for m in sorted(wall)], "aside:", aside)
+
+# The same idea in biology: the share of G and C in a DNA text
+def gc_share(seq):
+    known = [letter for letter in seq.upper() if letter in "ACGT"]
+    if not known:                   # an empty text, or only N
+        return None
+    return sum(letter in "GC" for letter in known) / len(known)
+
+for seq in ("GATTACA", "GGNNCC", ""):
+    print(repr(seq), gc_share(seq))
+```
+
+### [Find one name among a thousand.]{lang=en} [یه اسم رو بین هزار اسم پیدا کن.]{lang=fa}
+
+[Back to this section](#search){.back lang=en} [برگرد به همین بخش](#search){.back lang=fa}
+
+```{.python filename="lessons/computer_science_fundamentals/search.py"}
+def one_by_one(names, wanted):
+    for looks, name in enumerate(names, 1):
+        if name == wanted:
+            return looks
+
+def halving(names, wanted):
+    low, high, looks = 0, len(names) - 1, 0
+    while low < high:
+        middle = (low + high) // 2
+        looks += 1                  # one question: is it after the middle?
+        if wanted > names[middle]:
+            low = middle + 1
+        else:
+            high = middle
+    return looks if names[low] == wanted else None
+
+for size in (1024, 1_000_000):
+    names = [f"gene_{i:07}" for i in range(size)]       # already sorted
+    most = max(halving(names, names[0]), halving(names, names[-1]))
+    print(f"{size:,} names: up to {one_by_one(names, names[-1]):,} looks, or {most} questions")
+```
+
+### [Save every step, not only the last.]{lang=en} [همه قدم‌ها رو ذخیره کن، نه فقط آخری رو.]{lang=fa}
+
+[Back to this section](#git){.back lang=en} [برگرد به همین بخش](#git){.back lang=fa}
+
+```{.bash filename="lessons/computer_science_fundamentals/git.sh"}
+# A safe place: a new, empty folder
+cd "$(mktemp -d)"
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+
+echo "threshold = 10" > settings.txt
+git add settings.txt
+git commit -qm "Start with threshold 10"
+
+# Try an idea on its own road
+git switch -qc stricter
+echo "threshold = 20" > settings.txt
+git commit -qam "Use 20, because 10 keeps empty drops"
+
+# Back to the main road: the file is the old one again
+git switch -q main
+cat settings.txt
+
+# The idea worked, so join the roads
+git merge -q stricter
+cat settings.txt
+
+# See every step, and read an old version without changing anything
+git log --oneline --graph
+git show HEAD~1:settings.txt
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

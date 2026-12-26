@@ -121,6 +121,160 @@ page-layout: custom
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Python, the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18 · Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان، پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18 · پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+
+[The same files live in [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms) in the book's repository. To build the room for them, use `envs/bio.yml` and `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms) هم هستن. برای ساختن محیطشون از `envs/bio.yml` و `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [Nobody rode the whole way.]{lang=en} [هیچ‌کس کل راه رو تنها نمی‌رفت.]{lang=fa}
+
+[Back to this section](#workflow-management-systems){.back lang=en} [برگرد به همین بخش](#workflow-management-systems){.back lang=fa}
+
+```{.python filename="lessons/integrated-platforms/workflow-management-systems.py"}
+# A tiny workflow manager: do a step only when its input or its text has changed
+import hashlib
+import json
+import pathlib
+import tempfile
+
+folder = pathlib.Path(tempfile.mkdtemp())
+(folder / "reads.txt").write_text("GATTACA
+GGNNCC
+TTTTAA
+")
+diary = {}
+
+steps = [
+    ("check",  "reads.txt",  "clean.txt",  lambda t: "
+".join(r for r in t.split() if "N" not in r)),
+    ("count",  "clean.txt",  "counts.txt", lambda t: json.dumps({r: len(r) for r in t.split()})),
+    ("report", "counts.txt", "report.txt", lambda t: f"{len(json.loads(t))} good reads"),
+]
+
+def run(versions):
+    for name, source, target, work in steps:
+        text = (folder / source).read_text()
+        mark = hashlib.sha256(f"{name}{versions.get(name, 1)}{text}".encode()).hexdigest()
+        if diary.get(name) == mark:
+            print(f"  {name}: already done")
+            continue
+        (folder / target).write_text(work(text))
+        diary[name] = mark
+        print(f"  {name}: running")
+
+print("first run");                      run({})
+print("again");                          run({})
+print("a new version of count");         run({"count": 2})
+print((folder / "report.txt").read_text())
+```
+
+### [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کنه!]{lang=fa}
+
+[Back to this section](#devops-for-bioinformatics){.back lang=en} [برگرد به همین بخش](#devops-for-bioinformatics){.back lang=fa}
+
+```{.dockerfile filename="lessons/integrated-platforms/Dockerfile"}
+# Save this as "Dockerfile" beside a file called analysis.py, then:
+#   docker build -t my-analysis:1.0 .
+#   docker run --rm -v "$PWD":/work -w /work my-analysis:1.0
+FROM python:3.12-slim
+RUN pip install --no-cache-dir numpy==2.2.3 pandas==2.2.3
+COPY analysis.py /app/analysis.py
+CMD ["python", "/app/analysis.py"]
+```
+
+```{.python filename="lessons/integrated-platforms/devops-for-bioinformatics.py"}
+# Write down what an answer depends on: tools, versions, data and the starting number
+import hashlib
+import json
+import platform
+import random
+from importlib import metadata
+
+data = "sample,count
+mouse_1,12
+mouse_2,7
+"
+seed = 42
+
+def version(tool):
+    try:
+        return metadata.version(tool)
+    except metadata.PackageNotFoundError:
+        return "not installed"
+
+random.seed(seed)
+record = {
+    "python": platform.python_version(),
+    "tools": {tool: version(tool) for tool in ("numpy", "pandas")},
+    "data": hashlib.sha256(data.encode()).hexdigest()[:12],
+    "seed": seed,
+    "answer": round(random.gauss(0, 1), 4),
+}
+print(json.dumps(record, indent=2))
+```
+
+### [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تموم می‌کنن؟]{lang=fa}
+
+[Back to this section](#high-performance-computing-hpc){.back lang=en} [برگرد به همین بخش](#high-performance-computing-hpc){.back lang=fa}
+
+```{.python filename="lessons/integrated-platforms/high-performance-computing-hpc.py"}
+def hours(workers, alone=6, shared=24):
+    """Amdahl's law: a part nobody can share, and a part that is divided."""
+    return alone + shared / workers
+
+for workers in (1, 2, 4, 12, 24, 1_000_000):
+    t = hours(workers)
+    print(f"{workers:9,} workers: {t:5.1f} hours, {hours(1) / t:.2f} times faster")
+```
+
+```{.bash filename="lessons/integrated-platforms/high-performance-computing-hpc.sh"}
+#!/usr/bin/env bash
+# Save as count.sbatch and send it with: sbatch count.sbatch
+# This one only runs on a cluster, so our own check skips it
+# It needs a cluster with Slurm. Ask yours for the names of its queues
+#SBATCH --job-name=count
+#SBATCH --array=1-24
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=2G
+#SBATCH --time=01:15:00
+#SBATCH --output=logs/%x-%A-%a.out
+set -euo pipefail
+
+# samples.txt has one FASTQ file on each line, 24 lines. Make the folder logs first
+file=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)
+mkdir -p counts
+echo "$file,$(( $(gzip -dc "$file" | wc -l) / 4 ))" > "counts/${SLURM_ARRAY_TASK_ID}.csv"
+```
+
+### [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گه.]{lang=fa}
+
+[Back to this section](#data-visualization-techniques){.back lang=en} [برگرد به همین بخش](#data-visualization-techniques){.back lang=fa}
+
+```{.python filename="lessons/integrated-platforms/data-visualization-techniques.py"}
+values = {"A": 96, "B": 98}
+
+for start in (0, 95):
+    heights = {k: v - start for k, v in values.items()}
+    ratio = heights["B"] / heights["A"]
+    print(f"axis from {start}: B looks {ratio:.2f} times as tall as A")
+    for k, h in heights.items():
+        print("  ", k, "#" * round(40 * h / max(heights.values())))
+
+# The same mean, two different stories
+close = [49, 50, 50, 50, 51]
+one_high = [30, 30, 30, 30, 130]
+print(sum(close) / 5, sum(one_high) / 5)
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

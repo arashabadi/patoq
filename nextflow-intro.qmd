@@ -277,6 +277,181 @@ npx skills add seqeralabs/nextflow-plugin
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Nextflow, and we ran it with: Nextflow 26.10.9, nf-test 0.9.5, Java 17.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای نکست فلو نوشته شده و ما با این نسخه‌ها اجراش کردیم: نکست فلو 26.10.9، nf-test 0.9.5، جاوا 17.]{lang=fa}
+
+[The same files live in [`lessons/nextflow-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-intro) in the book's repository. To build the room for them, use `envs/nextflow.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/nextflow-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-intro) هم هستن. برای ساختن محیطشون از `envs/nextflow.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [First, a channel.]{lang=en} [اول، یه کانال.]{lang=fa}
+
+[Back to this section](#a-channel){.back lang=en} [برگرد به همین بخش](#a-channel){.back lang=fa}
+
+```{.nextflow filename="lessons/nextflow-intro/a-channel.nf"}
+// Look inside the channel at every step: nextflow run main.nf
+workflow {
+    channel.of(3, 1, 2)
+        .view { n -> "enters: ${n}" }
+        .map { n -> n * 10 }
+        .view { n -> "after map: ${n}" }
+}
+```
+
+### [Hour nine. It stops.]{lang=en} [ساعت نهم. متوقف می‌شه.]{lang=fa}
+
+[Back to this section](#the-old-pain){.back lang=en} [برگرد به همین بخش](#the-old-pain){.back lang=fa}
+
+```{.nextflow filename="lessons/nextflow-intro/the-old-pain.nf"}
+// Save as main.nf and run it: step two fails on purpose.
+// Then run: nextflow run main.nf --fixed -resume      Step one is not repeated
+params {
+    fixed: Boolean = false
+}
+
+process stepOne {
+    output:
+    path 'one.txt'
+
+    script:
+    """
+    sleep 5
+    echo 'nine hours of work' > one.txt
+    """
+}
+
+process stepTwo {
+    input:
+    path one
+    val fixed
+
+    output:
+    path 'two.txt'
+
+    script:
+    """
+    ${fixed ? 'true' : 'exit 1'}
+    cat ${one} > two.txt
+    echo 'and the rest' >> two.txt
+    """
+}
+
+workflow {
+    stepOne()
+    stepTwo(stepOne.out, params.fixed)
+    stepTwo.out.view { file -> file.text }
+}
+```
+
+### [It does not play. It conducts.]{lang=en} [ساز نمی‌زنه. رهبری می‌کنه.]{lang=fa}
+
+[Back to this section](#orchestration){.back lang=en} [برگرد به همین بخش](#orchestration){.back lang=fa}
+
+```{.nextflow filename="lessons/nextflow-intro/orchestration.nf"}
+// Ten samples, each waits one second. How long does the whole thing take?
+process work {
+    input:
+    val sample
+
+    output:
+    stdout
+
+    script:
+    """
+    sleep 1
+    echo "sample ${sample} is done"
+    """
+}
+
+workflow {
+    work(channel.of(1..10))
+    work.out.view { line -> line.trim() }     // not in order: they run side by side
+}
+```
+
+### [Same page, three machines.]{lang=en} [همون برگه، سه دستگاه.]{lang=fa}
+
+[Back to this section](#one-pipeline-many-places){.back lang=en} [برگرد به همین بخش](#one-pipeline-many-places){.back lang=fa}
+
+```{.groovy filename="lessons/nextflow-intro/one-pipeline-many-places.config"}
+// nextflow.config: main.nf stays the same, one word chooses the place
+//   nextflow run main.nf -profile laptop
+//   nextflow run main.nf -profile cluster
+//   nextflow run main.nf -profile cloud
+profiles {
+    laptop {
+        process.executor = 'local'
+        docker.enabled = true
+    }
+    cluster {
+        process.executor = 'slurm'
+        process.queue = 'YOUR-QUEUE'
+        apptainer.enabled = true
+        apptainer.autoMounts = true
+    }
+    cloud {
+        process.executor = 'awsbatch'
+        process.queue = 'YOUR-BATCH-QUEUE'
+        aws.region = 'eu-west-1'
+        workDir = 's3://YOUR-BUCKET/work'
+    }
+}
+```
+
+### [An agent as one step.]{lang=en} [یه عامل هوش مصنوعی، به عنوان یه قدم.]{lang=fa}
+
+[Back to this section](#agents){.back lang=en} [برگرد به همین بخش](#agents){.back lang=fa}
+
+```{.nextflow filename="lessons/nextflow-intro/agents.nf"}
+// Preview since Nextflow 26.10; the words may change. It needs a model and its key:
+//   export OPENAI_API_KEY=...        and in nextflow.config:  agent.runner = 'langchain4j'
+nextflow.enable.types = true
+
+record Verdict {
+    keep: Boolean
+    reason: String
+}
+
+process qualityReport {
+    input:
+    sample: String
+
+    output:
+    stdout()
+
+    script:
+    """
+    echo "${sample}: 2 million reads, 91% of the letters above Q30"
+    """
+}
+
+agent reviewSample {
+    model 'openai/gpt-6-luna'
+    instruction 'Read the report. If you are not sure, say so.'
+
+    input:
+    report: String
+
+    output:
+    verdict: Verdict
+
+    prompt:
+    "Is this sample good enough to keep? ${report}"
+}
+
+workflow {
+    reports = qualityReport(channel.of('mouse_1', 'mouse_2', 'mouse_3'))
+    reviewSample(reports).view()
+}
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain .papers}
 
 ## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}

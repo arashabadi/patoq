@@ -264,6 +264,415 @@ cd training/nextflow-run
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for Nextflow, the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18 · Nextflow 26.10.9, nf-test 0.9.5, Java 17.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان، نکست فلو نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18 · نکست فلو 26.10.9، nf-test 0.9.5، جاوا 17.]{lang=fa}
+
+[The same files live in [`lessons/nextflow-run/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-run) in the book's repository. To build the room for them, use `envs/bio.yml` and `envs/nextflow.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/nextflow-run/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-run) هم هستن. برای ساختن محیطشون از `envs/bio.yml` و `envs/nextflow.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [One command.]{lang=en} [یه فرمان.]{lang=fa}
+
+[Back to this section](#hello){.back lang=en} [برگرد به همین بخش](#hello){.back lang=fa}
+
+```{.nextflow filename="lessons/nextflow-run/hello.nf"}
+// Save as 1-hello.nf, then: nextflow run 1-hello.nf --input 'Hello World!'
+params {
+    input: String = 'Hello World!'
+}
+
+process sayHello {
+    input:
+    val greeting
+
+    output:
+    path 'output.txt'
+
+    script:
+    """
+    echo '${greeting}' > output.txt
+    """
+}
+
+workflow {
+    main:
+    sayHello(params.input)
+
+    publish:
+    first_output = sayHello.out
+}
+
+output {
+    first_output {
+        path '1-hello'
+        mode 'copy'
+    }
+}
+```
+
+### [Every task has a room.]{lang=en} [هر کار یه اتاق داره.]{lang=fa}
+
+[Back to this section](#work-folder){.back lang=en} [برگرد به همین بخش](#work-folder){.back lang=fa}
+
+```{.bash filename="lessons/nextflow-run/work-folder.sh"}
+nextflow run 1-hello.nf --input 'Hello World!'
+
+# Go to the folder of the newest task and look at everything in it
+task=$(ls -td work/*/*/ | head -1)
+ls -a "$task"
+cat "$task/.command.sh"             # the exact command
+cat "$task/.command.err"            # its complaints
+cat "$task/.exitcode"               # 0 is fine
+
+# Ask Nextflow for the folder of every task in the last run
+nextflow log last -f name,status,exit,workdir
+```
+
+### [One becomes three.]{lang=en} [یکی می‌شه سه‌تا.]{lang=fa}
+
+[Back to this section](#many-inputs){.back lang=en} [برگرد به همین بخش](#many-inputs){.back lang=fa}
+
+```{.nextflow filename="lessons/nextflow-run/many-inputs.nf"}
+// Save as 2-inputs.nf, then: nextflow run 2-inputs.nf --input data/greetings.csv
+params {
+    input: Path = 'data/greetings.csv'
+}
+
+process sayHello {
+    input:
+    val greeting
+
+    output:
+    path "${greeting}-output.txt"
+
+    script:
+    """
+    echo '${greeting}' > '${greeting}-output.txt'
+    """
+}
+
+workflow {
+    main:
+    greeting_ch = channel.fromPath(params.input)
+        .splitCsv()
+        .map { line -> line[0] }
+    sayHello(greeting_ch)
+
+    publish:
+    first_output = sayHello.out
+}
+
+output {
+    first_output {
+        path '2-inputs'
+        mode 'copy'
+    }
+}
+```
+
+```{.bash filename="lessons/nextflow-run/many-inputs.sh"}
+# The table that the pipeline reads
+mkdir -p data
+printf 'Hello,English,123
+Bonjour,French,456
+Hola,Spanish,789
+' > data/greetings.csv
+
+nextflow run 2-inputs.nf --input data/greetings.csv
+ls results/2-inputs
+```
+
+### [Add two, run two.]{lang=en} [دوتا اضافه کن، دوتا اجرا بشه.]{lang=fa}
+
+[Back to this section](#resume){.back lang=en} [برگرد به همین بخش](#resume){.back lang=fa}
+
+```{.bash filename="lessons/nextflow-run/resume.sh"}
+# Two more greetings. The first three lines are the same
+cp data/greetings.csv data/greetings-extended.csv
+printf 'Ciao,Italian,234
+Ola,Portuguese,567
+' >> data/greetings-extended.csv
+
+nextflow run 2-inputs.nf --input data/greetings.csv
+nextflow run 2-inputs.nf --input data/greetings-extended.csv -resume    # cached: 3
+
+# Something ran again and you do not know why? Compare the fingerprints of two runs
+nextflow -log one.log run 2-inputs.nf -resume -dump-hashes
+nextflow -log two.log run 2-inputs.nf -resume -dump-hashes
+hashes() { grep -o 'cache hash: [0-9a-f]*' "$1" | sort; }
+diff <(hashes one.log) <(hashes two.log) && echo "the same fingerprints, so nothing runs again"
+```
+
+### [Four steps in a row.]{lang=en} [چهار قدم پشت سر هم.]{lang=fa}
+
+[Back to this section](#whole-pipeline){.back lang=en} [برگرد به همین بخش](#whole-pipeline){.back lang=fa}
+
+```{.nextflow filename="lessons/nextflow-run/whole-pipeline.nf"}
+// Save as main.nf, then: nextflow run main.nf --input data/greetings.csv --character tux
+// It needs Docker for the last step, and the settings file from the next part
+params {
+    input: Path = 'data/greetings.csv'
+    batch: String = 'batch'
+    character: String = 'turkey'
+}
+
+process sayHello {
+    input:
+    val greeting
+
+    output:
+    path "${greeting}-output.txt"
+
+    script:
+    """
+    echo '${greeting}' > '${greeting}-output.txt'
+    """
+}
+
+process convertToUpper {
+    input:
+    path input_file
+
+    output:
+    path "UPPER-${input_file}"
+
+    script:
+    """
+    cat '${input_file}' | tr '[a-z]' '[A-Z]' > 'UPPER-${input_file}'
+    """
+}
+
+process collectGreetings {
+    input:
+    path input_files
+    val batch_name
+
+    output:
+    path "COLLECTED-${batch_name}-output.txt", emit: outfile
+    path "${batch_name}-report.txt", emit: report
+
+    script:
+    """
+    cat ${input_files} > 'COLLECTED-${batch_name}-output.txt'
+    echo "\$(cat ${input_files} | wc -l) greetings in this batch" > '${batch_name}-report.txt'
+    """
+}
+
+process cowpy {
+    container 'community.wave.seqera.io/library/cowpy:1.1.5--3db457ae1977a273'
+
+    input:
+    path input_file
+    val character
+
+    output:
+    path "cowpy-${input_file}"
+
+    script:
+    """
+    cat ${input_file} | cowpy -c "${character}" > cowpy-${input_file}
+    """
+}
+
+workflow {
+    main:
+    greeting_ch = channel.fromPath(params.input)
+        .splitCsv()
+        .map { line -> line[0] }
+    sayHello(greeting_ch)
+    convertToUpper(sayHello.out)
+    collectGreetings(convertToUpper.out.collect(), params.batch)
+    cowpy(collectGreetings.out.outfile, params.character)
+
+    publish:
+    collected = collectGreetings.out.outfile
+    report = collectGreetings.out.report
+    animal = cowpy.out
+}
+
+output {
+    collected {
+        path 'hello'
+        mode 'copy'
+    }
+    report {
+        path 'hello'
+        mode 'copy'
+    }
+    animal {
+        path 'hello'
+        mode 'copy'
+    }
+}
+```
+
+### [The settings file.]{lang=en} [فایل تنظیمات.]{lang=fa}
+
+[Back to this section](#settings){.back lang=en} [برگرد به همین بخش](#settings){.back lang=fa}
+
+```{.groovy filename="lessons/nextflow-run/settings.config"}
+// Save as nextflow.config beside main.nf
+docker.enabled = true
+
+process {
+    cpus = 1
+    memory = 1.GB
+}
+```
+
+```{.bash filename="lessons/nextflow-run/settings.sh"}
+nextflow config                     # the final mixture of all settings, before anything runs
+nextflow run main.nf
+```
+
+### [Defaults save typing.]{lang=en} [پیش‌فرض، تایپ رو کم می‌کنه.]{lang=fa}
+
+[Back to this section](#defaults){.back lang=en} [برگرد به همین بخش](#defaults){.back lang=fa}
+
+```{.groovy filename="lessons/nextflow-run/defaults.config"}
+// nextflow.config with your own defaults. What you type after -- still wins
+docker.enabled = true
+
+process {
+    cpus = 1
+    memory = 1.GB
+}
+
+params {
+    input = 'data/greetings.csv'
+    batch = 'monday'
+    character = 'stegosaurus'
+}
+```
+
+### [One name for many settings.]{lang=en} [یه اسم برای چند تنظیم.]{lang=fa}
+
+[Back to this section](#profile){.back lang=en} [برگرد به همین بخش](#profile){.back lang=fa}
+
+```{.groovy filename="lessons/nextflow-run/profile.config"}
+// Add this to nextflow.config, then: nextflow run main.nf -profile test
+profiles {
+    test {
+        params.input = 'data/greetings.csv'
+        params.batch = 'test'
+        params.character = 'tux'
+    }
+}
+```
+
+### [A machine without Docker.]{lang=en} [کامپیوتری بدون Docker.]{lang=fa}
+
+[Back to this section](#another-machine){.back lang=en} [برگرد به همین بخش](#another-machine){.back lang=fa}
+
+```{.groovy filename="lessons/nextflow-run/another-machine.config"}
+// Save as custom.config, then: nextflow run main.nf -c custom.config
+docker.enabled = false
+conda.enabled = true
+
+process {
+    memory = 2.GB
+    withName: 'cowpy' {
+        conda = 'conda-forge::cowpy==1.1.5'
+    }
+}
+```
+
+### [Send your exact values to a friend.]{lang=en} [مقدارهای دقیقت رو برای دوستت بفرست.]{lang=fa}
+
+[Back to this section](#share-settings){.back lang=en} [برگرد به همین بخش](#share-settings){.back lang=fa}
+
+```{.yaml filename="lessons/nextflow-run/share-settings.yml"}
+# Save as test-params.yaml, then: nextflow run main.nf -params-file test-params.yaml
+input: data/greetings.csv
+batch: yaml
+character: stegosaurus
+```
+
+### [A copy, or only a pointer?]{lang=en} [یه نسخه، یا فقط یه آدرس؟]{lang=fa}
+
+[Back to this section](#keep-results){.back lang=en} [برگرد به همین بخش](#keep-results){.back lang=fa}
+
+```{.groovy filename="lessons/nextflow-run/keep-results.config"}
+// Add this to nextflow.config. It counts where the output block does not name a mode
+outputDir = 'results'
+workflow.output.mode = 'copy'
+```
+
+### [Where did the time go?]{lang=en} [زمان کجا رفت؟]{lang=fa}
+
+[Back to this section](#timeline){.back lang=en} [برگرد به همین بخش](#timeline){.back lang=fa}
+
+```{.bash filename="lessons/nextflow-run/timeline.sh"}
+nextflow run main.nf -with-timeline timeline.html -with-report report.html -with-trace trace.txt
+
+# The slowest tasks, without opening a browser
+column -t -s "$(printf '	')" trace.txt | head
+```
+
+### [It keeps a diary.]{lang=en} [دفتر خاطرات داره.]{lang=fa}
+
+[Back to this section](#history){.back lang=en} [برگرد به همین بخش](#history){.back lang=fa}
+
+```{.bash filename="lessons/nextflow-run/history.sh"}
+nextflow log                        # every run, with its name
+nextflow log last                   # the task folders of the last one
+nextflow log last -f name,status,duration,peak_rss
+```
+
+### [Rehearse before you delete.]{lang=en} [قبل از پاک کردن، تمرین کن.]{lang=fa}
+
+[Back to this section](#rehearse){.back lang=en} [برگرد به همین بخش](#rehearse){.back lang=fa}
+
+```{.bash filename="lessons/nextflow-run/rehearse.sh"}
+nextflow log                        # choose a run name from this list
+keep=$(nextflow log -q | tail -1)   # here: the newest run
+
+nextflow clean -before "$keep" -n   # -n only shows what would go
+```
+
+### [Now really delete.]{lang=en} [حالا واقعا پاک کن.]{lang=fa}
+
+[Back to this section](#clean-up){.back lang=en} [برگرد به همین بخش](#clean-up){.back lang=fa}
+
+```{.bash filename="lessons/nextflow-run/clean-up.sh"}
+keep=$(nextflow log -q | tail -1)
+
+du -sh work                         # how much is there now?
+nextflow clean -before "$keep" -n   # look first
+nextflow clean -before "$keep" -f   # then delete. Those runs cannot be resumed
+du -sh work
+```
+
+### [No download button.]{lang=en} [دکمه دانلود لازم نیست.]{lang=fa}
+
+[Back to this section](#from-github){.back lang=en} [برگرد به همین بخش](#from-github){.back lang=fa}
+
+```{.bash filename="lessons/nextflow-run/from-github.sh"}
+nextflow run nextflow-io/hello      # fetch from GitHub and run
+nextflow list                       # what has been fetched
+nextflow info nextflow-io/hello     # where the copy is, and which versions exist
+```
+
+### [Say which version.]{lang=en} [بگو کدوم نسخه.]{lang=fa}
+
+[Back to this section](#pin-a-version){.back lang=en} [برگرد به همین بخش](#pin-a-version){.back lang=fa}
+
+```{.bash filename="lessons/nextflow-run/pin-a-version.sh"}
+nextflow run nextflow-io/hello -r v1.3
+
+# For a paper: write the version of the pipeline and of Nextflow itself
+export NXF_VER=26.10.9               # Nextflow fetches and uses exactly this version
+nextflow -version
+nextflow run nextflow-io/hello -r v1.3
+```
+
+:::::
+
+<!-- code: end -->
+
 :::::::
 
 ```{=html}

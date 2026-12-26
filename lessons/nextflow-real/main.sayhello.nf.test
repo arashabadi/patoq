@@ -1,0 +1,22 @@
+// Save as tests/main.sayhello.nf.test. main.nf is the file from "A queue of things"
+// Run it with: nf-test test tests/main.sayhello.nf.test
+nextflow_process {
+
+    name "Test Process sayHello"
+    script "main.nf"
+    process "sayHello"
+
+    test("Writes my word into a file") {
+        when {
+            process {
+                """
+                input[0] = "hello"
+                """
+            }
+        }
+        then {
+            assert process.success
+            assert path(process.out[0][0]).readLines().contains('hello')
+        }
+    }
+}

@@ -222,6 +222,259 @@ conda config --set channel_priority strict
 
 :::::
 
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+
+[Every section above has its code here, ready to copy. It is written for the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18.]{lang=fa}
+
+[The same files live in [`lessons/conda-docker/`](https://github.com/arashabadi/patoq/tree/main/lessons/conda-docker) in the book's repository. To build the room for them, use `envs/bio.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/conda-docker/`](https://github.com/arashabadi/patoq/tree/main/lessons/conda-docker) هم هستن. برای ساختن محیطشون از `envs/bio.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+
+### [Make a room.]{lang=en} [یه اتاق بساز.]{lang=fa}
+
+[Back to this section](#make-a-room){.back lang=en} [برگرد به همین بخش](#make-a-room){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/make-a-room.sh"}
+# Needs Conda with internet. Makes a new environment and changes nothing else
+conda create -y -n align -c conda-forge -c bioconda samtools=1.21 bwa=0.7.18
+conda env list
+```
+
+### [Walk in, walk out.]{lang=en} [برو تو، بیا بیرون.]{lang=fa}
+
+[Back to this section](#walk-in){.back lang=en} [برگرد به همین بخش](#walk-in){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/walk-in.sh"}
+# In a script, conda activate needs this line first. In your terminal, conda init did it
+eval "$(conda shell.bash hook)"
+
+conda activate align
+which samtools
+samtools --version | head -1
+conda deactivate
+
+# Or run one command in the room without walking in
+conda run -n align samtools --version | head -1
+```
+
+### [Two versions, two rooms.]{lang=en} [دو نسخه، دو اتاق.]{lang=fa}
+
+[Back to this section](#two-versions){.back lang=en} [برگرد به همین بخش](#two-versions){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/two-versions.sh"}
+# pandas 1.5.3 was never built for Python 3.12, so this fails. Read the message
+conda create -y -n old -c conda-forge python=3.12 pandas=1.5.3 || echo "they cannot live together"
+
+# Two versions, two rooms
+conda create -y -n old -c conda-forge python=3.11 pandas=1.5.3
+conda create -y -n new -c conda-forge python=3.12 pandas=2.2.3
+
+for room in old new; do
+    conda run -n "$room" python -c "import sys, pandas; print(sys.version.split()[0], pandas.__version__)"
+done
+```
+
+### [“Package not found.”]{lang=en} [«بسته پیدا نشد.»]{lang=fa}
+
+[Back to this section](#the-right-shelf){.back lang=en} [برگرد به همین بخش](#the-right-shelf){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/the-right-shelf.sh"}
+# Do this once on each computer. The last one added is the first one asked
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+conda config --show channels
+
+conda search fastqc                 # is it on the shelf?
+conda create -y -n qc fastqc=0.12.1
+conda run -n qc fastqc --version
+```
+
+### [Write the recipe down.]{lang=en} [دستور پختش رو بنویس.]{lang=fa}
+
+[Back to this section](#write-the-recipe){.back lang=en} [برگرد به همین بخش](#write-the-recipe){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/write-the-recipe.sh"}
+# Build the room from the recipe
+conda env create -f environment.yml
+
+# Changed the recipe? Bring the room up to date
+conda env update -f environment.yml --prune
+
+# The other way: write the recipe of a room you already have
+conda env export -n align --from-history > environment-short.yml    # only what you asked for
+conda list -n align --explicit > align-exact.txt                    # every package, for this system only
+```
+
+```{.yaml filename="lessons/conda-docker/write-the-recipe.yml"}
+# Save as environment.yml, and keep it in Git
+name: align
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - samtools=1.21
+  - bwa=0.7.18
+```
+
+### [The first box.]{lang=en} [اولین جعبه.]{lang=fa}
+
+[Back to this section](#first-box){.back lang=en} [برگرد به همین بخش](#first-box){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/first-box.sh"}
+# Needs Docker running, and internet
+docker run --rm hello-world         # --rm removes the container when it is done
+docker images                       # the image stays for the next time
+docker ps -a                        # containers, also the finished ones
+```
+
+### [Borrow a tool.]{lang=en} [یه ابزار قرض بگیر.]{lang=fa}
+
+[Back to this section](#borrow-a-tool){.back lang=en} [برگرد به همین بخش](#borrow-a-tool){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/borrow-a-tool.sh"}
+IMAGE=quay.io/biocontainers/samtools:1.21--h50ea8bc_0
+docker run --rm "$IMAGE" samtools --version | head -2
+
+# The digest names exactly this image for ever. Write it in your methods
+docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE"
+```
+
+### [The box cannot see your files.]{lang=en} [جعبه فایل‌هات رو نمی‌بینه.]{lang=fa}
+
+[Back to this section](#lend-a-folder){.back lang=en} [برگرد به همین بخش](#lend-a-folder){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/lend-a-folder.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+# The box cannot see your folder
+docker run --rm ubuntu:24.04 ls data || true
+
+# -v lends it: here on the left, inside on the right. -w: start there
+docker run --rm -v "$PWD":/work -w /work ubuntu:24.04 ls data
+
+# -u makes the results yours and not root's
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work \
+    quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0 fastqc data/mouse_1.fastq
+ls data
+```
+
+### [What stays in the box is lost.]{lang=en} [چیزی که توی جعبه بمونه می‌ره.]{lang=fa}
+
+[Back to this section](#what-stays){.back lang=en} [برگرد به همین بخش](#what-stays){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/what-stays.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+# Written inside the box, lost with the box
+docker run --rm ubuntu:24.04 bash -c 'echo result > /tmp/answer.txt'
+ls
+
+# Written through the window, it stays
+docker run --rm -v "$PWD":/work -w /work ubuntu:24.04 bash -c 'echo result > answer.txt'
+cat answer.txt
+
+# :ro lets the box look at your raw data but not change it
+docker run --rm -v "$PWD/data":/data:ro ubuntu:24.04 touch /data/new.txt || echo "read only, good"
+```
+
+### [Build your own box.]{lang=en} [جعبه خودت رو بساز.]{lang=fa}
+
+[Back to this section](#build-a-box){.back lang=en} [برگرد به همین بخش](#build-a-box){.back lang=fa}
+
+```{.bash filename="lessons/conda-docker/build-a-box.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+' > samples.csv
+printf 'Mouse 1 is well.
+Mouse 2 came late.
+' > notes.txt
+for i in 1 2 3; do
+    printf '@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+' > "data/mouse_$i.fastq"
+done
+
+cat > count.py <<'EOF'
+import sys
+
+import pandas as pd
+
+table = pd.read_csv(sys.argv[1])
+print(table.groupby("group")["count"].agg(["size", "mean"]))
+EOF
+
+cat > Dockerfile <<'EOF'
+FROM python:3.12-slim
+RUN pip install --no-cache-dir pandas==2.2.3
+COPY count.py /app/count.py
+ENTRYPOINT ["python", "/app/count.py"]
+EOF
+printf 'data/
+.git/
+' > .dockerignore      # keep big folders out of the build
+
+docker build -t mice:1.0 .
+docker run --rm -v "$PWD":/work -w /work mice:1.0 samples.csv
+```
+
+:::::
+
+<!-- code: end -->
+
 ::::: {.plain}
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}

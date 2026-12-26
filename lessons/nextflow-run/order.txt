@@ -1,0 +1,16 @@
+# The steps of this lesson build on each other, so they run in one folder, in this order.
+# The names on the right are the names the lesson uses. Steps marked dock need Docker.
+file  hello.nf           1-hello.nf
+file  many-inputs.nf     2-inputs.nf
+file  whole-pipeline.nf  main.nf
+file  defaults.config    nextflow.config
+file  another-machine.config  custom.config
+file  share-settings.yml      test-params.yaml
+run   work-folder.sh
+run   many-inputs.sh
+run   resume.sh
+dock  settings.sh
+dock  timeline.sh
+run   history.sh
+run   rehearse.sh
+run   clean-up.sh

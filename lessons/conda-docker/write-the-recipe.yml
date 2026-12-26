@@ -1,0 +1,9 @@
+# Save as environment.yml, and keep it in Git
+name: align
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - samtools=1.21
+  - bwa=0.7.18
