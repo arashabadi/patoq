@@ -19,15 +19,16 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
 
   /* The way follows the eye: along a row in reading order, down, back through the gap between two rows, and along the next one.
      Horizontal stretches are where he talks */
-  const HELLO = ['Scroll down with me!', 'با من بیا، اسکرول کن!'], SAYS = [
+  const HELLO = ['I am Mirza! Come, I know the way.', 'من میرزا هستم! بیا، راه رو بلدم.'], INVITE = ['Scroll down with me!', 'با من بیا، اسکرول کن!'], SAYS = [
     ['Let’s grow together.', 'همگی در کنار هم رشد کنیم.'],
     ['Not sure where to go? Start with a question.', 'نمی‌دونی از کجا شروع کنی؟ یه سوال انتخاب کن.'],
   ];
   const main = $('main'), svg = $('.channel'), way = $('.way'), water = $('.channel > .water'), wet = $('#wet path'), flow = $('.flow'), hero = $('.walker'), speech = $('.speech'), legs = $$('.legs path', hero), lip = $('.lip', hero);
+  let met = false; // has he said his name?
   let W = 0, keys = [], runs = [], corners = [], total = 1, at = 0, want = 0, said = -1, jump = 0, vy = 0, phase = 0, face = 1, then = 0, near = false;
   function measure() {
     const box = main.getBoundingClientRect(), rtl = root.dir === 'rtl', edge = parseFloat(getComputedStyle(root).getPropertyValue('--edge')) || 5, m = Math.max(11, innerWidth * edge / 100 / 2); W = box.width;
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), stops = [{ y: $('.gather').getBoundingClientRect().bottom - box.top, say: HELLO }];
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), stops = [{ y: $('.calm').getBoundingClientRect().bottom - box.top, say: met ? INVITE : HELLO }];
     for (const e of $$('.run, .thing')) {
       const y = e.getBoundingClientRect().bottom - box.top; if (stops.some((q) => Math.abs(q.y - y) < 4)) continue;
       const part = e.closest('.part'), first = !part.contains(stops.at(-1).e || null), card = e.closest('a'); // back: how high the way back runs above this row
@@ -60,6 +61,8 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
     if (n !== said) { said = n; speech.classList.toggle('on', n >= 0); if (n >= 0) { speech.innerHTML = runs[n].say[lang === 'fa' ? 1 : 0]; speech.dataset.w = speech.offsetWidth; speech.dataset.h = speech.offsetHeight; } }
     if (n >= 0) { const w = +speech.dataset.w, h = +speech.dataset.h, half = hero.offsetWidth / 2 + 12, fits = [px - half - w > 8, px + half + w < W - 8], over = !fits[0] && !fits[1], right = root.dir === 'rtl' ? !fits[0] : fits[1]; speech.classList.toggle('left', !right && !over); speech.classList.toggle('over', over); speech.style.transform = `translate(${(over ? Math.max(8, Math.min(W - w - 8, px - w / 2)) : right ? px + half : px - half - w).toFixed(1)}px,${(py - h - (over ? hero.offsetHeight + 8 : 12)).toFixed(1)}px)`; }
   }
+  // First his name, then the invitation
+  requestAnimationFrame(() => setTimeout(() => { met = true; if (runs[0]) runs[0].say = INVITE; if (said === 0) { said = -1; if (still) step(0); } }, 6000));
   const loop = (ms) => { const dt = Math.min(.1, (ms - then) / 1000); then = ms; if (near) step(dt); requestAnimationFrame(loop); };
   addEventListener('patoq:change', speak); addEventListener('resize', measure); new ResizeObserver(measure).observe(main); document.fonts?.ready.then(measure);
   new IntersectionObserver((e) => { near = e[0].isIntersecting; }).observe(main);
@@ -73,17 +76,23 @@ addEventListener('DOMContentLoaded', () => {
   const dialog = root.querySelector('.media-view');
   const story = root.querySelector('.story');
   const film = dialog.querySelector('.film');
-  function showFilm() {
-    const frame = document.createElement('iframe');
-    dialog.setAttribute('aria-label', frame.title = root.lang === 'fa' ? 'تخت جمشید' : 'Persepolis');
-    frame.src = 'https://www.youtube-nocookie.com/embed/DYM3PSwpELw?autoplay=1';
-    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    film.replaceChildren(frame);
-    dialog.showModal();
+  function showMedia(video) {
+    const fa = root.lang === 'fa';
+    dialog.classList.toggle('playing', video);
+    dialog.setAttribute('aria-label', video ? (fa ? 'تخت جمشید' : 'Persepolis') : (fa ? 'دورهمی' : 'Gathering'));
+    if (video) {
+      const frame = document.createElement('iframe');
+      frame.title = dialog.getAttribute('aria-label');
+      frame.src = 'https://www.youtube-nocookie.com/embed/DYM3PSwpELw?autoplay=1';
+      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      film.replaceChildren(frame);
+    }
+    if (!dialog.open) dialog.showModal();
     dialog.querySelector('form button').focus();
   }
-  root.querySelector('.watch').onclick = showFilm;
+  root.querySelector('.art').onclick = () => showMedia(false);
+  root.querySelectorAll('.watch').forEach(button => button.onclick = () => showMedia(true));
   root.querySelector('.about').onclick = () => story.showModal();
   dialog.onclose = () => film.replaceChildren();
   for (const modal of [dialog, story]) {
