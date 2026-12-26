@@ -43,7 +43,7 @@ page-layout: custom
 
 ## [And all of you]{lang=en} [و همه شما]{lang=fa} {#everyone}
 
-[PATOQ did not grow from code alone. It grew from your questions, answers and ideas on social media, from many people in many places. This book belongs to you too. Thank you.]{lang=en} [پاتوق فقط با کد بزرگ نشد. با سوال‌ها، جواب‌ها و ایده‌های شما در شبکه‌های اجتماعی بزرگ شد؛ آدم‌های مختلف، از جاهای مختلف. این کتاب مال شما هم هست. ممنونیم.]{lang=fa}
+[PATOQ did not grow from code alone. It grew from your questions, answers and ideas on social media, from many people in many places. This book belongs to you too. Thank you.]{lang=en} [پاتوق فقط با کد بزرگ نشد. با سوال‌ها، جواب‌ها و ایده‌های شما توی شبکه‌های اجتماعی بزرگ شد؛ آدم‌های مختلف، از جاهای مختلف. این کتاب مال شما هم هست. ممنونیم.]{lang=fa}
 
 :::::
 
@@ -51,13 +51,54 @@ page-layout: custom
 
 ## [Claude and Codex]{lang=en} [کلاد (Claude) و کدکس (Codex)]{lang=fa} {#ai}
 
-[Two AI assistants are contributors too. [Claude](https://claude.com/product/claude-code), by Anthropic, and [Codex](https://openai.com/codex/), by OpenAI, helped with the code, the pictures and the first drafts of the text. Thank you both. People choose what goes into the book, and people are responsible for its mistakes.]{lang=en} [دو دستیار هوش مصنوعی هم مشارکت‌کننده این کتاب‌اند. [کلاد](https://claude.com/product/claude-code) از انتروپیک (Anthropic) و [کدکس](https://openai.com/codex/) از اوپن‌ای‌آی (OpenAI) در کد، تصویرها و پیش‌نویس متن‌ها کمک کردند. از هر دو ممنونیم. اینکه چی در کتاب بیاید با آدم‌هاست و مسوولیت اشتباه‌ها هم با آدم‌هاست.]{lang=fa}
+[Two AI assistants are contributors too. [Claude](https://claude.com/product/claude-code), by Anthropic, and [Codex](https://openai.com/codex/), by OpenAI, helped with the code, the pictures and the first drafts of the text. Thank you both. People choose what goes into the book, and people are responsible for its mistakes.]{lang=en} [دو دستیار هوش مصنوعی هم توی این کتاب مشارکت دارن. [کلاد](https://claude.com/product/claude-code) از انتروپیک (Anthropic) و [کدکس](https://openai.com/codex/) از اوپن‌ای‌آی (OpenAI) توی کد، تصویرها و پیش‌نویس متن‌ها کمک کردن. از هر دو ممنونیم. اینکه چی توی کتاب بیاد با آدم‌هاست و مسوولیت اشتباه‌ها هم با آدم‌هاست.]{lang=fa}
 
 :::::
 
 ::::: {.plain}
 
-## [The next name can be yours]{lang=en} [اسم بعدی می‌تونه اسم تو باشد]{lang=fa} {#join}
+## [Write as if a pilot will read it]{lang=en} [طوری بنویس که انگار خلبان می‌خوندش]{lang=fa} {#clear-words}
+
+[Click Mirza anywhere in the book. He gives a short briefing: the aim, what to do, and what to check. For these we follow the ideas of ASD-STE100, also called Simplified Technical English.]{lang=en} [هر جای کتاب روی میرزا بزن. یه توضیح کوتاه می‌ده: هدف چیه، چی کار کنی و چی رو بررسی کنی. این متن‌ها رو با ایده‌های ASD-STE100 می‌نویسیم که بهش انگلیسی فنی ساده‌شده (Simplified Technical English) هم می‌گن.]{lang=fa}
+
+[**What is it?** A controlled form of English. European airlines wanted aircraft manuals that every technician could understand, also in a second language. The first guide came out in 1985. The aerospace association ASD owns it and keeps it up to date.]{lang=en} [**چیه؟** یه جور انگلیسی با قانون‌های مشخص. شرکت‌های هوایی اروپا راهنمای تعمیر هواپیمایی می‌خواستن که هر تکنسینی بفهمه، حتی اگه انگلیسی زبان دومش باشه. اولین راهنما سال ۱۹۸۵ منتشر شد. صاحبش انجمن هوافضای ASD هست و خودش هم به‌روزش می‌کنه.]{lang=fa}
+
+[**How do its words work?** It has two parts: writing rules, and a dictionary of about 900 approved words. Each word has a fixed meaning and a fixed job in the sentence. “Close” is a verb, as in “close the door”. For distance you write “near”, not “close to”.]{lang=en} [**واژه‌هاش چطور کار می‌کنن؟** دو بخش داره: قانون‌های نوشتن، و یه واژه‌نامه با حدود ۹۰۰ واژه مجاز. هر واژه معنی مشخص و نقش مشخصی توی جمله داره. مثلا close فقط فعله: «در رو ببند». برای فاصله باید بنویسی near، نه close to.]{lang=fa}
+
+[**And our own words?** Every field has names that no general dictionary holds. STE accepts them as technical nouns and technical verbs. For us these are words such as gene, read, cell, container and segmentation. Choose one name for one thing and never change it on the way.]{lang=en} [**پس واژه‌های خودمون چی؟** هر رشته اسم‌هایی داره که توی واژه‌نامه عمومی نیست. STE این‌ها رو به عنوان اسم فنی و فعل فنی قبول می‌کنه. برای ما یعنی واژه‌هایی مثل ژن، خوانش، سلول، کانتینر و تفکیک. برای هر چیز یه اسم انتخاب کن و وسط راه عوضش نکن.]{lang=fa}
+
+### [The rules we use]{lang=en} [قانون‌هایی که ما استفاده می‌کنیم]{lang=fa}
+
+1. [One sentence, one instruction.]{lang=en} [هر جمله، یه کار.]{lang=fa}
+2. [At most 20 words in an instruction, 25 in a description.]{lang=en} [دستور حداکثر ۲۰ کلمه، توضیح حداکثر ۲۵ کلمه.]{lang=fa}
+3. [Say who does it. “Nextflow keeps the file”, not “the file is kept”.]{lang=en} [بگو کی انجامش می‌ده. «نکست فلو فایل رو نگه می‌داره»، نه «فایل نگه داشته می‌شود».]{lang=fa}
+4. [Simple tenses. No “-ing” verbs, no contractions, no more than three nouns in a row.]{lang=en} [زمان‌های ساده. توی انگلیسی فعل با -ing و شکل کوتاه مثل don’t ننویس و بیشتر از سه تا اسم رو پشت هم نچین.]{lang=fa}
+5. [Put the condition first: “If the test fails, stop.”]{lang=en} [اول شرط رو بگو: «اگه آزمایش خراب شد، وایسا.»]{lang=fa}
+6. [Put a warning before the step, never after it.]{lang=en} [هشدار رو قبل از قدم بنویس، نه بعدش.]{lang=fa}
+
+### [Before and after]{lang=en} [قبل و بعد]{lang=fa}
+
+[**Before:** “It should be noted that, prior to segmentation being performed, intensity normalisation parameters need to be carefully considered.”]{lang=en} [**قبل:** «شایان ذکر است پیش از انجام تفکیک، می‌بایست پارامترهای نرمال‌سازی شدت مورد توجه قرار گیرند.»]{lang=fa}
+
+[**After:** “Set the brightness scale first. Use the same scale for all slides. Then start the segmentation.”]{lang=en} [**بعد:** «اول مقیاس روشنی رو تعیین کن. برای همه لام‌ها همون مقیاس رو به کار ببر. بعد تفکیک رو شروع کن.»]{lang=fa}
+
+### [Add a briefing]{lang=en} [یه توضیح اضافه کن]{lang=fa}
+
+[All of them are in one file, `assets/brief.js`. Each section has three lines in English and three in Persian. Then run this check. It finds long sentences, contractions, “-ing” verbs and sections without a briefing:]{lang=en} [همه‌شون توی یه فایلن: `assets/brief.js`. هر بخش سه خط انگلیسی داره و سه خط فارسی. بعد این بررسی رو اجرا کن. جمله‌های بلند، شکل‌های کوتاه، فعل‌های -ing دار و بخش‌های بدون توضیح رو پیدا می‌کنه:]{lang=fa}
+
+```bash
+node scripts/check-brief.cjs
+```
+
+[Two honest notes. The standard is made for English, so the Persian follows its ideas, not its dictionary. And our script checks a few writing rules only. It does not compare words with the official dictionary, so we do not call these texts certified STE. The lessons themselves stay warm and free. Only the briefings are this strict.]{lang=en} [دو تا نکته صادقانه. این استاندارد برای انگلیسیه، پس فارسی ما از ایده‌هاش پیروی می‌کنه، نه از واژه‌نامه‌اش. اسکریپت ما هم فقط چند تا از قانون‌های نوشتن رو بررسی می‌کنه و واژه‌ها رو با واژه‌نامه رسمی مقایسه نمی‌کنه. برای همین نمی‌گیم این متن‌ها STE تاییدشده‌ان. متن خود درس‌ها گرم و آزاد می‌مونه. فقط توضیح‌های میرزا این‌قدر دقیقن.]{lang=fa}
+
+[The full standard is free. You ask for a copy at [asd-ste100.org](https://www.asd-ste100.org/). It is a copyright and a trade mark of ASD, Brussels, so we link to it and do not copy its dictionary here. A good first read is [Simplified Technical English on Wikipedia](https://en.wikipedia.org/wiki/Simplified_Technical_English), our source for the facts above.]{lang=en} [متن کامل استاندارد رایگانه و از [asd-ste100.org](https://www.asd-ste100.org/) درخواستش می‌کنی. حق نشر و نشان تجاریش مال ASD در بروکسله. برای همین فقط بهش لینک می‌دیم و واژه‌نامه‌اش رو اینجا کپی نمی‌کنیم. برای شروع، [صفحه ویکی‌پدیاش](https://en.wikipedia.org/wiki/Simplified_Technical_English) خوبه. اطلاعات بالا رو هم از همون‌جا گرفتیم.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [The next name can be yours]{lang=en} [اسم بعدی می‌تونه اسم تو باشه]{lang=fa} {#join}
 
 [[Suggest a change](suggest.qmd) or [see all contributors on GitHub](https://github.com/arashabadi/patoq/graphs/contributors).]{lang=en} [[یه پیشنهاد بفرست](suggest.qmd) یا [همه مشارکت‌کننده‌ها رو توی گیت‌هاب ببین](https://github.com/arashabadi/patoq/graphs/contributors).]{lang=fa}
 

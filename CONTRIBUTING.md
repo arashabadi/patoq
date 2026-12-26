@@ -1,48 +1,41 @@
-# Contributing to PATOQ
+# Helping PATOQ
 
-> :warning: I will be re-styling the entire repository and implementing new categorizations. Please prioritize creating issues over submitting pull requests during this process. :warning: 
+Thank you. Small corrections are as welcome as new lessons. You can write in English or in Persian.
 
-Thank you for considering contributing to the PATOQ repository! I appreciate your efforts to make this a place for bioinformatics, data science, machine learning, and related fields.
+## The easy way, without code
 
-## How to Contribute
+Use the [suggestion page](https://arashabadi.github.io/patoq/suggest.html), or open an [issue](https://github.com/arashabadi/patoq/issues). Tell us the page, what is wrong or missing, and a source if you have one.
 
-### 1. Reporting Issues
-- **Found a bug or a broken link?** Please open an [issue](https://github.com/arashbioinfo/patoq/issues) and describe the problem with 'bug' label.
-- **Have a suggestion?** I'm always looking for new ideas. Use the same [issue tracker](https://github.com/arashbioinfo/patoq/issues) to submit your suggestions under the 'enhancement' label.
+## The other way, with code
 
-### 2. Adding New Resources
+1. Install [Quarto](https://quarto.org/docs/get-started/) 1.7.32 or newer. You need nothing else.
+2. Fork the repository and make a branch.
+3. Run `quarto preview` and change a page. Each lesson is one `.qmd` file.
+4. Run `quarto render` before you send your work. It also builds the Markdown and PDF files.
+5. Open a pull request and say what changed for the reader.
 
-You can add new resources to the repository using one of the following methods:
+## Where things are
 
-#### Method 1: Fork and Pull Request
-- **Step 1:** Fork the repository.
-- **Step 2:** Create a new branch (`git checkout -b your-branch-name`).
-- **Step 3:** Add your resource to the relevant section. Ensure it fits the format and organization of the existing content.
-- **Step 4:** Commit your changes (`git commit -m 'Add new resource XYZ'`).
-- **Step 5:** Push to your fork (`git push origin your-branch-name`).
-- **Step 6:** Open a pull request, and I'll review your changes as soon as possible.
+| You want to change | Open |
+| --- | --- |
+| The words of a lesson | the `.qmd` file with the same name |
+| A moving picture | `assets/figures.js`, `assets/nf-figures.js`, `assets/spatial-figures.js` |
+| What Mirza explains when you click | `assets/brief.js`, then run `node scripts/check-brief.cjs` |
+| The questions at the end of a lesson | `assets/quiz.js` |
+| The games | `assets/games.js` |
+| The Nextflow examples | `assets/nf-labs.js` |
+| The Contents and the order of pages | `assets/book.js` and `_quarto.yml` |
+| The Markdown and PDF files | `scripts/downloads.ts` |
+| The version | `assets/book-head.html`, and write it in `CHANGELOG.md` |
 
-#### Method 2: Opening an Issue
-If you're not comfortable with Git or prefer a simpler way:
+## How we write
 
-- **Step 1:** Open an [issue](https://github.com/arashbioinfo/patoq/issues) in the repository.
-- **Step 2:** Describe the resource you would like to add, including: <!-- Remember to make issue templates -->
-  - The title and link to the resource.
-  - A brief description of what the resource is and why it's valuable. 
-  - The section where you think the resource should be placed.
-- **Step 3:** Label the issue with 'new resource'.
-- **Step 4:** I will review your suggestion and, if appropriate, add it to the repository.
+- Short sentences and simple words. One idea at a time.
+- Write both languages. The Persian is warm and spoken, without extra marks.
+- Give a source for facts. Link it where the reader needs it.
+- Do not copy text or pictures unless their licence allows it. Name the source and the licence.
+- Do not put personal or patient data in the repository.
 
-### 3. Formatting Guidelines
-- Use consistent naming conventions for titles and links.
-- Ensure that descriptions are concise and informative.
-- Check for duplicates before adding a new resource.
+The full guide, with examples and the idea behind ASD-STE100, is on the [contributors page](https://arashabadi.github.io/patoq/contributors.html#clear-words).
 
-### 4. Code of Conduct
-I am committed to fostering a welcoming and inclusive environment. Please be respectful to other contributors, and remember that we're all here to learn and share.
-
-### 5. Updates & Maintenance
-- I periodically review the content for accuracy and relevance. If you notice outdated information, please let me know or submit a pull request to update it.
-
-Thank you for contributing!
-
+Be kind. Everybody here is learning.

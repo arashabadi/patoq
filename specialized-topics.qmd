@@ -11,7 +11,7 @@ page-layout: custom
 
 # [Can we build something new from parts nature already has?]{lang=en} [می‌شه از قطعه‌های آماده طبیعت چیز تازه‌ای ساخت؟]{lang=fa}
 
-[Sometimes. The hard part is finding out whether it really works.]{lang=en} [گاهی بله. بخش سختش این است که بفهمیم واقعا کار می‌کنه یا نه.]{lang=fa}
+[Sometimes. The hard part is finding out whether it really works.]{lang=en} [گاهی بله. بخش سختش اینه که بفهمیم واقعا کار می‌کنه یا نه.]{lang=fa}
 
 :::::
 
@@ -19,21 +19,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [An eagle, a lion and an idea.]{lang=en} [یک عقاب، یک شیر و یک فکر.]{lang=fa} {#synthetic-biology}
+## [An eagle, a lion and an idea.]{lang=en} [یه عقاب، یه شیر و یه فکر.]{lang=fa} {#synthetic-biology}
 
-[Stone carvers at [Persepolis](https://www.livius.org/articles/place/persepolis/) made griffins: the head of an eagle, the body of a lion. Every part was known. The animal was new. Drag the parts together.]{lang=en} [سنگ‌تراشان [تخت‌جمشید](https://www.livius.org/articles/place/persepolis/) شیردال می‌ساختند: سر عقاب، بدن شیر. همه قطعه‌ها آشنا بودند. خود جانور تازه بود. قطعه‌ها رو به هم برسان.]{lang=fa}
+[Stone carvers at [Persepolis](https://www.livius.org/articles/place/persepolis/) made griffins: the head of an eagle, the body of a lion. Every part was known. The animal was new. Drag the parts together.]{lang=en} [سنگ‌تراش‌های [تخت‌جمشید](https://www.livius.org/articles/place/persepolis/) شیردال می‌ساختن: سر عقاب، بدن شیر. همه قطعه‌ها آشنا بودن. خود جانور تازه بود. قطعه‌ها رو به هم برسون.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Two such heads, back to back, were carved to stand on top of a column. In stone, any combination will stand.]{lang=en} [دو تا از این سرها رو پشت به پشت تراشیدند تا بالای ستون بنشیند. در سنگ، هر ترکیبی سر پا می‌مونه.]{lang=fa}
+[Two such heads, back to back, were carved to stand on top of a column. In stone, any combination will stand.]{lang=en} [دو تا از این سرها رو پشت به پشت تراشیدن تا بالای ستون بشینه. توی سنگ، هر ترکیبی سر پا می‌مونه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.9"}
 
-[Synthetic biology joins parts of genes: one that senses, one that switches, one that makes something. In a living cell the parts disturb each other, so every design has to be tested.]{lang=en} [زیست‌شناسی مصنوعی قطعه‌های ژنی رو به هم وصل می‌کنه: یکی حس می‌کنه، یکی مثل کلید است، یکی چیزی می‌سازه. در سلول زنده، قطعه‌ها روی هم اثر می‌ذارن. پس هر طرحی رو باید آزمایش کرد.]{lang=fa}
+[Synthetic biology joins parts of genes: one that senses, one that switches, one that makes something. In a living cell the parts disturb each other, so every design has to be tested.]{lang=en} [زیست‌شناسی مصنوعی قطعه‌های ژنی رو به هم وصل می‌کنه: یکی حس می‌کنه، یکی مثل کلیده، یکی چیزی می‌سازه. توی سلول زنده، قطعه‌ها روی هم اثر می‌ذارن. پس هر طرحی رو باید آزمایش کرد.]{lang=fa}
 
 :::
 
@@ -45,19 +45,19 @@ page-layout: custom
 
 ## [Search and cut.]{lang=en} [جست‌وجو و برش.]{lang=fa} {#genetic-engineering}
 
-[CRISPR carries a short guide. The guide slides along DNA and looks for its match. Drag it. The real guide has 20 letters, this one has 10.]{lang=en} [کریسپر یک راهنمای کوتاه همراه دارد. راهنما روی دی‌ان‌ای (DNA) حرکت می‌کنه و دنبال جفتش می‌گردد. اون رو بکش. راهنمای واقعی ۲۰ حرف دارد و این یکی ۱۰ حرف.]{lang=fa}
+[CRISPR carries a short guide. The guide slides along DNA and looks for its match. Drag it. The real guide has 20 letters, this one has 10.]{lang=en} [کریسپر یه راهنمای کوتاه همراه داره. راهنما روی دی‌ان‌ای (DNA) حرکت می‌کنه و دنبال جفتش می‌گرده. اون رو بکش. راهنمای واقعی ۲۰ حرف داره و این یکی ۱۰ حرف.]{lang=fa}
 
 :::
 
 ::: {.step v="0.77"}
 
-[All the letters match, and the letters GG sit right beside it. Both are needed. Then the protein Cas9 cuts here.]{lang=en} [همه حرف‌ها جور شدند و حرف‌های GG هم درست کنارش هستن. هر دو لازم است. آن‌وقت پروتئین Cas9 همین‌جا رو می‌برد.]{lang=fa}
+[All the letters match, and the letters GG sit right beside it. Both are needed. Then the protein Cas9 cuts here.]{lang=en} [همه حرف‌ها جور شدن و حرف‌های GG هم درست کنارش هستن. هر دو لازمه. اون‌وقت پروتئین Cas9 همین‌جا رو می‌بره.]{lang=fa}
 
 :::
 
 ::: {.step v="0.4"}
 
-[A genome has three billion letters. Another place can match almost as well, and may also be cut. Finding such places is a job for a computer.]{lang=en} [ژنوم انسان سه میلیارد حرف دارد. ممکن است جای دیگری هم تقریبا جور باشد و آن هم بریده شود. پیدا کردن چنین جاهایی کار کامپیوتر است.]{lang=fa}
+[A genome has three billion letters. Another place can match almost as well, and may also be cut. Finding such places is a job for a computer.]{lang=en} [ژنوم انسان سه میلیارد حرف داره. ممکنه جای دیگه‌ای هم تقریبا جور باشه و اون هم بریده بشه. پیدا کردن همچین جاهایی کار کامپیوتره.]{lang=fa}
 
 :::
 
@@ -69,19 +69,19 @@ page-layout: custom
 
 ## [The student who memorised the answers.]{lang=en} [شاگردی که جواب‌ها رو حفظ کرده بود.]{lang=fa} {#artificial-intelligence}
 
-[The full dots are examples the model has seen. The curve is what it learned. A stiff curve misses the shape.]{lang=en} [نقطه‌های پر، مثال‌هایی هستن که مدل دیده است. منحنی چیزی است که یاد گرفته. منحنی خیلی خشک، شکل داده رو از دست می‌ده.]{lang=fa}
+[The full dots are examples the model has seen. The curve is what it learned. A stiff curve misses the shape.]{lang=en} [نقطه‌های پر، مثال‌هایی‌ان که مدل دیده. منحنی چیزیه که یاد گرفته. منحنی خیلی خشک، شکل داده رو از دست می‌ده.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Give it more freedom and it touches every dot. But look at the empty dots, which it has never seen. There it does much worse. It memorised instead of learning. This is called [overfitting](https://scikit-learn.org/stable/modules/cross_validation.html).]{lang=en} [آزادی بیشتری به آن بده، از همه نقطه‌ها رد می‌شه. ولی نقطه‌های توخالی رو ببین که هرگز ندیده است. آنجا خیلی بدتر شده. به جای یاد گرفتن، حفظ کرده. اسمش [بیش‌برازش](https://scikit-learn.org/stable/modules/cross_validation.html) است.]{lang=fa}
+[Give it more freedom and it touches every dot. But look at the empty dots, which it has never seen. There it does much worse. It memorised instead of learning. This is called [overfitting](https://scikit-learn.org/stable/modules/cross_validation.html).]{lang=en} [یه‌کم آزادترش بذار، از همه نقطه‌ها رد می‌شه. ولی نقطه‌های توخالی رو ببین که هیچ‌وقت ندیده. اونجا خیلی بدتر شده. به جای یاد گرفتن، حفظ کرده. اسمش [بیش‌برازش](https://scikit-learn.org/stable/modules/cross_validation.html) هست.]{lang=fa}
 
 :::
 
 ::: {.step v="0.3"}
 
-[So keep some data hidden and test on it at the end. In biology, hide whole patients or whole experiments, not just a few cells.]{lang=en} [پس بخشی از داده رو کنار بذار و آخر کار با آن امتحان کن. در زیست‌شناسی، یک بیمار یا یک آزمایش کامل رو کنار بگذار، نه فقط چند سلول را.]{lang=fa}
+[So keep some data hidden and test on it at the end. In biology, hide whole patients or whole experiments, not just a few cells.]{lang=en} [پس بخشی از داده رو کنار بذار و آخر کار با اون امتحان کن. توی زیست‌شناسی، یه بیمار یا یه آزمایش کامل رو کنار بذار، نه فقط چند سلول رو.]{lang=fa}
 
 :::
 
@@ -91,7 +91,7 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Your test is positive. Are you ill?]{lang=en} [جواب آزمایشت مثبت است. بیماری؟]{lang=fa} {#clinical-bioinformatics}
+## [Your test is positive. Are you ill?]{lang=en} [جواب آزمایشت مثبته. بیماری؟]{lang=fa} {#clinical-bioinformatics}
 
 [A thousand people take a test. It finds 90 of every 100 ill people, and it is wrong for only 5 of every 100 healthy people. That sounds good.]{lang=en} [هزار نفر آزمایش می‌دن. آزمایش از هر ۱۰۰ بیمار ۹۰ نفر رو پیدا می‌کنه و از هر ۱۰۰ آدم سالم فقط درباره ۵ نفر اشتباه می‌کنه. خوب به نظر می‌رسه.]{lang=fa}
 
@@ -99,13 +99,13 @@ page-layout: custom
 
 ::: {.step v="0.02"}
 
-[But the disease is rare. Five healthy people in every hundred make many more gold dots than orange ones. Most positive results are false.]{lang=en} [ولی بیماری کم‌یاب است. پنج نفر از هر صد آدم سالم، نقطه‌های طلایی خیلی بیشتری از نارنجی می‌سازه. بیشتر جواب‌های مثبت اشتباه‌اند.]{lang=fa}
+[But the disease is rare. Five healthy people in every hundred make many more gold dots than orange ones. Most positive results are false.]{lang=en} [ولی بیماری کم‌یابه. پنج نفر از هر صد آدم سالم، نقطه‌های طلایی خیلی بیشتری از نارنجی می‌سازه. بیشتر جواب‌های مثبت اشتباه‌ان.]{lang=fa}
 
 :::
 
 ::: {.step v="0.8"}
 
-[Make the disease more common. The test is exactly the same, but now a positive result means much more. Always ask: how common is it?]{lang=en} [بیماری رو رایج‌تر کن. آزمایش دقیقا همون است، ولی حالا جواب مثبت معنای بیشتری دارد. همیشه بپرس: این بیماری چقدر رایج است؟]{lang=fa}
+[Make the disease more common. The test is exactly the same, but now a positive result means much more. Always ask: how common is it?]{lang=en} [بیماری رو رایج‌تر کن. آزمایش دقیقا همونه، ولی حالا جواب مثبت معنای بیشتری داره. همیشه بپرس: این بیماری چقدر رایجه؟]{lang=fa}
 
 :::
 
@@ -115,21 +115,21 @@ page-layout: custom
 
 ::: {.step v="0.12"}
 
-## [One pill, two bodies.]{lang=en} [یک قرص، دو بدن.]{lang=fa} {#personalized-medicine}
+## [One pill, two bodies.]{lang=en} [یه قرص، دو بدن.]{lang=fa} {#personalized-medicine}
 
-[The same pill, every twelve hours. In this body the medicine stays in the helpful range.]{lang=en} [همون قرص، هر دوازده ساعت. در این بدن، مقدار دارو در بازه مفید می‌مونه.]{lang=fa}
+[The same pill, every twelve hours. In this body the medicine stays in the helpful range.]{lang=en} [همون قرص، هر دوازده ساعت. توی این بدن، مقدار دارو توی بازه مفید می‌مونه.]{lang=fa}
 
 :::
 
 ::: {.step v="0"}
 
-[Some people carry a gene version that clears the drug slowly. It builds up and can harm them.]{lang=en} [بعضی‌ها نسخه‌ای از یک ژن دارند که دارو رو آهسته پاک می‌کنه. دارو روی هم جمع می‌شه و می‌تونه آسیب بزند.]{lang=fa}
+[Some people carry a gene version that clears the drug slowly. It builds up and can harm them.]{lang=en} [بعضی‌ها نسخه‌ای از یه ژن دارن که دارو رو آهسته پاک می‌کنه. دارو روی هم جمع می‌شه و می‌تونه آسیب بزنه.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Others clear it so fast that it hardly works. For some drugs, a genetic test already helps doctors choose the dose.]{lang=en} [بعضی‌ها هم آن‌قدر زود پاکش می‌کنن که تقریبا اثر ندارد. برای بعضی داروها، همین حالا هم آزمایش ژنتیک به پزشک کمک می‌کنه دوز رو انتخاب کند.]{lang=fa}
+[Others clear it so fast that it hardly works. For some drugs, a genetic test already helps doctors choose the dose.]{lang=en} [بعضی‌ها هم اون‌قدر زود پاکش می‌کنن که تقریبا اثر نداره. برای بعضی داروها، همین حالا هم آزمایش ژنتیک به پزشک کمک می‌کنه دوز رو انتخاب کنه.]{lang=fa}
 
 :::
 
@@ -139,9 +139,9 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Find one published design, for example a small protein or a gene switch. Before you read the results, write down what would count as success.]{lang=en} [یک طراحی منتشرشده پیدا کن، مثلا یک پروتئین کوچک یا یک کلید ژنی. پیش از خواندن نتیجه بنویس چی رو موفقیت حساب می‌کنی.]{lang=fa}
+[Find one published design, for example a small protein or a gene switch. Before you read the results, write down what would count as success.]{lang=en} [یه طراحی منتشرشده پیدا کن، مثلا یه پروتئین کوچیک یا یه کلید ژنی. قبل از خوندن نتیجه بنویس چی رو موفقیت حساب می‌کنی.]{lang=fa}
 
-[Then compare it with the simplest thing that could have worked.]{lang=en} [بعد اون رو با ساده‌ترین چیزی که ممکن بود جواب بدهد مقایسه کن.]{lang=fa}
+[Then compare it with the simplest thing that could have worked.]{lang=en} [بعد اون رو با ساده‌ترین چیزی که ممکن بود جواب بده مقایسه کن.]{lang=fa}
 
 :::::
 
@@ -153,25 +153,25 @@ page-layout: custom
 
   [Jinek and others. Science, 2012]{.by}
 
-  [The paper that turned a bacterial defence into a tool.]{lang=en} [مقاله‌ای که دفاع باکتری رو به یک ابزار تبدیل کرد.]{lang=fa}
+  [The paper that turned a bacterial defence into a tool.]{lang=en} [مقاله‌ای که دفاع باکتری رو به یه ابزار تبدیل کرد.]{lang=fa}
 
 - [A brief history of synthetic biology](https://doi.org/10.1038/nrmicro3239)
 
   [Cameron, Bashor, Collins. Nature Reviews Microbiology, 2014]{.by}
 
-  [How the field grew, told as a story.]{lang=en} [این حوزه چطور بزرگ شد، به شکل یک داستان.]{lang=fa}
+  [How the field grew, told as a story.]{lang=en} [این حوزه چطور بزرگ شد، به شکل یه داستان.]{lang=fa}
 
 - [Deep learning: new computational modelling techniques for genomics](https://doi.org/10.1038/s41576-019-0122-6)
 
   [Eraslan and others. Nature Reviews Genetics, 2019]{.by}
 
-  [Deep learning explained for people who know genes.]{lang=en} [یادگیری عمیق برای کسی که ژن‌ها رو می‌شناسد.]{lang=fa}
+  [Deep learning explained for people who know genes.]{lang=en} [یادگیری عمیق برای کسی که ژن‌ها رو می‌شناسه.]{lang=fa}
 
 - [Medicine’s Uncomfortable Relationship With Math](https://doi.org/10.1001/jamainternmed.2014.1059)
 
   [Manrai and others. JAMA Internal Medicine, 2014]{.by}
 
-  [The positive test question, asked in a real hospital. Most answers were wrong.]{lang=en} [همون سوال جواب مثبت، در یک بیمارستان واقعی. بیشتر جواب‌ها اشتباه بود.]{lang=fa}
+  [The positive test question, asked in a real hospital. Most answers were wrong.]{lang=en} [همون سوال جواب مثبت، توی یه بیمارستان واقعی. بیشتر جواب‌ها اشتباه بود.]{lang=fa}
 
 - [CPIC: Clinical Pharmacogenetics Implementation Consortium](https://doi.org/10.1038/clpt.2010.279)
 
@@ -183,7 +183,7 @@ page-layout: custom
 
   [Watson and others. Nature, 2023]{.by}
 
-  [Proteins that never existed, designed by a model and tested in the lab.]{lang=en} [پروتئین‌هایی که هرگز وجود نداشتند؛ با مدل طراحی و در آزمایشگاه امتحان شدند.]{lang=fa}
+  [Proteins that never existed, designed by a model and tested in the lab.]{lang=en} [پروتئین‌هایی که هیچ‌وقت وجود نداشتن؛ با مدل طراحی و توی آزمایشگاه امتحان شدن.]{lang=fa}
 
 :::::
 
@@ -191,7 +191,7 @@ page-layout: custom
 
 :::: {.keep}
 
-[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+[This list is in English.]{lang=en} [این فهرست به انگلیسیه.]{lang=fa}
 
 ### Artificial Intelligence
 

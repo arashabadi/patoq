@@ -16,7 +16,7 @@ jobs:
       - name: Setup Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: '1.4.549'
+          version: '1.7.32' # scripts/downloads.ts needs the newer Typst that comes with it
           tinytex: false
           
       - name: Debug Information

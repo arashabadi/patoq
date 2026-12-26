@@ -3,28 +3,30 @@
   'use strict';
   // file, English, Persian, group. Every page is in both languages
   const PAGES = [
-    ['index.html', 'Home', 'خانه', ''],
+    ['index.html', 'Home', 'خونه', ''],
     ['prerequisites.html', 'Where to begin', 'از کجا شروع کنیم', 'base'],
     ['biology_fundamentals.html', 'Biology', 'زیست‌شناسی', 'base'],
-    ['mathematics_fundamentals.html', 'Mathematics', 'ریاضی', 'base'],
-    ['computer_science_fundamentals.html', 'Computing', 'محاسبات', 'base'],
-    ['omics-data.html', 'Omics', 'اومیکس', 'fields'],
-    ['modeling-simulation.html', 'Models', 'مدل‌ها', 'fields'],
-    ['integrated-platforms.html', 'Working at scale', 'کار در مقیاس بزرگ', 'fields'],
-    ['specialized-topics.html', 'Designing life', 'طراحی زیستی', 'fields'],
-    ['nextflow-intro.html', 'Nextflow: what it is', 'نکست فلو چیه؟', 'flow'],
-    ['nextflow-run.html', 'Nextflow: run it', 'نکست فلو رو اجرا کن', 'flow'],
-    ['nextflow-build.html', 'Nextflow: build it', 'با نکست فلو بساز', 'flow'],
-    ['spatial-python.html', 'Inside a tissue', 'درون بافت', 'labs'],
-    ['optimal-transport.html', 'Optimal transport', 'انتقال بهینه', 'labs'],
-    ['research-directions.html', 'Research with AI', 'پژوهش با هوش مصنوعی', 'labs'],
+    ['omics-data.html', 'Counting molecules', 'شمردن مولکول‌ها', 'data'],
+    ['mathematics_fundamentals.html', 'Luck and numbers', 'شانس و عددها', 'data'],
+    ['computer_science_fundamentals.html', 'Thinking in steps', 'فکر کردن قدم‌به‌قدم', 'code'],
+    ['integrated-platforms.html', 'Work others can repeat', 'کاری که بشه تکرارش کرد', 'code'],
+    ['nextflow-intro.html', 'What it is', 'نکست فلو چیه؟', 'flow'],
+    ['nextflow-run.html', 'Run it', 'اجراش کن', 'flow'],
+    ['nextflow-build.html', 'Build it', 'خودت بساز', 'flow'],
+    ['nextflow-real.html', 'Real data', 'با داده واقعی', 'flow'],
+    ['spatial-intro.html', 'The map', 'نقشه', 'space'],
+    ['spatial-python.html', 'Inside a tissue', 'توی بافت', 'space'],
+    ['modeling-simulation.html', 'Models', 'مدل‌ها', 'deep'],
+    ['specialized-topics.html', 'Designing life', 'طراحی زیستی', 'deep'],
+    ['optimal-transport.html', 'Optimal transport', 'انتقال بهینه', 'deep'],
+    ['research-directions.html', 'Research with AI', 'پژوهش با هوش مصنوعی', 'ai'],
     ['learning-map.html', 'Questions', 'سوال‌ها', 'maps'],
     ['atlas.html', 'Words', 'واژه‌ها', 'maps'],
-    ['additional-resources.html', 'Library', 'کتابخانه', 'maps'],
+    ['additional-resources.html', 'Library', 'کتابخونه', 'maps'],
     ['suggest.html', 'Suggest a change', 'پیشنهاد و اصلاح', 'maps'],
-    ['contributors.html', 'Contributors', 'مشارکت‌کننده‌ها', 'maps'],
+    ['contributors.html', 'People behind PATOQ', 'آدم‌های پشت پاتوق', 'maps'],
   ];
-  const GROUPS = { base: ['Start here', 'شروع'], fields: ['Fields', 'حوزه‌ها'], flow: ['Nextflow', 'نکست فلو'], labs: ['Go deeper', 'عمیق‌تر'], maps: ['Find', 'پیدا کن'] };
+  const GROUPS = { base: ['Start here', 'شروع'], data: ['Data and numbers', 'داده و عدد'], code: ['Computing', 'محاسبات'], flow: ['Nextflow', 'نکست فلو'], space: ['Spatial biology', 'زیست‌شناسی فضایی'], deep: ['Go deeper', 'عمیق‌تر'], ai: ['Work with AI', 'کار با هوش مصنوعی'], maps: ['Find', 'پیدا کن'] };
   const $ = (q, e = document) => e.querySelector(q), html = document.documentElement, book = $('#living-book'), atlas = $('#atlas'), plain = book?.classList.contains('lesson'); // a plain lesson takes its language and colours from here
   const here = location.pathname.split('/').pop() || 'index.html', page = PAGES.find((p) => p[0] === here), both = !!page || !!book;
   const get = (k, v) => { try { return localStorage.getItem(k) || v; } catch { return v; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } };
@@ -34,16 +36,15 @@
   /* Header */
   const head = document.createElement('header'); head.className = 'bk-head'; document.body.prepend(head);
   const ICON = {
-    git: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>',
     night: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>',
     day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>',
   };
   function drawHead() {
     const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`;
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr';
-    head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خانه')}"><b lang="fa">پاتوق</b><span>PATOQ</span></a>
-<nav class="bk-links" aria-label="${tr('Book', 'کتاب')}">${link('index.html#foundations', tr('Start here', 'شروع'), page?.[3] === 'base')}${link('learning-map.html', tr('Questions', 'سوال‌ها'), here === 'learning-map.html')}${link('additional-resources.html', tr('Library', 'کتابخانه'), here === 'additional-resources.html')}<button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button></nav>
-<div class="bk-tools"><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-git" href="https://github.com/arashabadi/patoq" aria-label="GitHub">${ICON.git}</a><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button></div>`;
+    head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خونه')}"><b lang="fa">پاتوق</b><span>PATOQ</span></a>
+<nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${link('learning-map.html', tr('Questions', 'سوال‌ها'), here === 'learning-map.html')}${link('additional-resources.html', tr('Library', 'کتابخونه'), here === 'additional-resources.html')}</nav>
+<div class="bk-tools"><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button></div>`;
   }
   head.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -58,7 +59,8 @@
     from = b; box.lang = lang; box.dir = lang === 'fa' ? 'rtl' : 'ltr';
     const inside = [...document.querySelectorAll('main h2')].filter((h) => !h.closest('dialog') && h.getClientRects().length && here !== 'index.html').slice(0, 14); inside.forEach((h, i) => { if (!h.id) h.id = 'part-' + (i + 1); });
     const row = (href, text, note, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}><span>${text}</span><small>${note}</small></a>`, esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    box.innerHTML = `<div class="bk-top"><h2 id="bk-contents-title">${tr('Contents', 'فهرست')}</h2><button type="button" class="bk-close">${tr('Close', 'بستن')}</button></div><div class="bk-groups">${Object.entries(GROUPS).map(([g, t]) => `<section><h3>${t[lang === 'fa' ? 1 : 0]}</h3>${PAGES.filter((p) => p[3] === g).map((p) => row(p[0], name(p), '', p === page)).join('')}</section>`).join('')}${inside.length > 1 ? `<section><h3>${tr('On this page', 'در همین صفحه')}</h3>${inside.map((h) => row('#' + h.id, esc(h.innerText.trim()), '')).join('')}</section>` : ''}</div>`;
+    const won = window.PROGRESS?.get() || { seals: [], points: 0 }, d = (n) => lang === 'fa' ? n.toLocaleString('fa-IR') : String(n);
+    box.innerHTML = `<div class="bk-top"><h2 id="bk-contents-title">${tr('Contents', 'فهرست')}</h2><button type="button" class="bk-close">${tr('Close', 'بستن')}</button></div>${won.points ? `<p class="bk-won">${tr(`${won.seals.length} of ${window.PROGRESS.total} seals, ${won.points} points`, `${d(won.seals.length)} مهر از ${d(window.PROGRESS.total)} تا، ${d(won.points)} امتیاز`)}</p>` : ''}<div class="bk-groups">${Object.entries(GROUPS).map(([g, t]) => `<section><h3>${t[lang === 'fa' ? 1 : 0]}</h3>${PAGES.filter((p) => p[3] === g).map((p) => row(p[0], name(p), won.seals.includes(p[0].replace('.html', '')) ? window.SEAL : '', p === page)).join('')}</section>`).join('')}${inside.length > 1 ? `<section><h3>${tr('On this page', 'توی همین صفحه')}</h3>${inside.map((h) => row('#' + h.id, esc(h.innerText.trim()), '')).join('')}</section>` : ''}<section><h3>${tr('Take the book with you', 'کتاب رو با خودت ببر')}</h3>${row(`downloads/patoq-${lang}.pdf`, 'PDF', '')}${row(`downloads/patoq-${lang}.md`, 'Markdown', '')}</section></div>`;
     box.showModal(); $('.bk-close', box).focus();
   }
   box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.bk-close') || e.target.closest('a[href^="#"]')) box.close(); });
@@ -66,9 +68,9 @@
 
   /* One small line in the footer opens the words */
   const words = document.createElement('dialog'), SIGNS = '𐎲𐎱𐎼𐎿 𐏐 𐎲𐎹𐎠𐏀𐎶𐎠 𐏐 𐎲𐎹𐎠𐎶𐎢𐏀'; words.id = 'bk-inscription'; words.setAttribute('aria-label', 'Ask. Test. Learn.');
-  words.innerHTML = `<p class="bk-signs" lang="peo">${SIGNS}</p><p lang="fa" dir="rtl">بپرس، بیازما، بیاموز.</p><p lang="en" dir="ltr">Ask. Test. Learn.</p><small lang="en" dir="ltr">Words of today, written approximately in the signs of Old Persian. Not a historical quotation or a translation.</small><small lang="fa" dir="rtl">سخن امروزی با آوانویسی تقریبی نشانه‌های میخی. نقل‌قول باستانی یا ترجمه نیست.</small><form method="dialog"><button class="bk-close">Close / بستن</button></form>`;
+  words.innerHTML = `<p class="bk-signs" lang="peo">${SIGNS}</p><p lang="fa" dir="rtl">بپرس، امتحان کن، یاد بگیر.</p><p lang="en" dir="ltr">Ask. Test. Learn.</p><small lang="en" dir="ltr">Words of today, written approximately in the signs of Old Persian. Not a historical quotation or a translation.</small><small lang="fa" dir="rtl">حرف امروزه که تقریبی با نشونه‌های فارسی باستان نوشتیم. نقل‌قول تاریخی یا ترجمه نیست.</small><form method="dialog"><button class="bk-close">Close / بستن</button></form>`;
   document.body.append(words); words.addEventListener('click', (e) => { if (e.target === words) words.close(); });
-  const signs = document.createElement('button'); signs.type = 'button'; signs.className = 'bk-signs'; signs.lang = 'peo'; signs.innerHTML = `<span>${SIGNS}</span><small lang="fa">بپرس، بیازما، بیاموز</small><small lang="en">Ask. Test. Learn.</small>`; signs.setAttribute('aria-label', 'Ask. Test. Learn. / بپرس، بیازما، بیاموز'); signs.setAttribute('aria-haspopup', 'dialog'); signs.onclick = () => words.showModal();
+  const signs = document.createElement('button'); signs.type = 'button'; signs.className = 'bk-signs'; signs.lang = 'peo'; signs.innerHTML = `<span>${SIGNS}</span><small lang="fa">بپرس، امتحان کن، یاد بگیر</small><small lang="en">Ask. Test. Learn.</small>`; signs.setAttribute('aria-label', 'Ask. Test. Learn. / بپرس، امتحان کن، یاد بگیر'); signs.setAttribute('aria-haspopup', 'dialog'); signs.onclick = () => words.showModal();
 
   /* Before, next, and a hand for Persian readers */
   const next = document.createElement('nav'); next.className = 'bk-next';
@@ -80,7 +82,9 @@
   function around() {
     if (!next.isConnected) return; const i = PAGES.indexOf(page), a = PAGES[i - 1], b = PAGES[(i + 1) % PAGES.length];
     next.lang = lang; next.dir = lang === 'fa' ? 'rtl' : 'ltr'; next.setAttribute('aria-label', tr('Next page', 'صفحه بعد'));
-    next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${here === 'suggest.html' ? '' : `<p><a href="suggest.html?from=${here}">${tr('Something wrong or missing? Tell us', 'چیزی اشتباه است یا کم است؟ به ما بگو')}</a></p>`}`;
+    const file = page[0].replace('.html', '-' + lang), full = 'patoq-' + lang, get = (f, type) => `<a href="downloads/${f}.${type}" download>${type === 'md' ? 'Markdown' : 'PDF'}</a>`; // made by scripts/downloads.ts
+    const keep = ['suggest.html', 'contributors.html'].includes(here) ? '' : `<p class="bk-files">${tr('Keep this page', 'این صفحه رو نگه دار')}: ${get(file, 'pdf')} ${get(file, 'md')} <span>${tr('The whole book', 'کل کتاب')}: ${get(full, 'pdf')} ${get(full, 'md')}</span> <a href="https://github.com/arashabadi/patoq/blob/main/CHANGELOG.md">${tr('Version', 'نسخه')} ${$('meta[name="patoq-version"]')?.content || ''}</a></p>`;
+    next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${here === 'suggest.html' ? '' : `<p><a href="suggest.html?from=${here}">${tr('Something wrong or missing? Tell us', 'چیزی اشتباهه یا کمه؟ بهمون بگو')}</a></p>`}${keep}`;
   }
 
   /* The lessons and the header always agree */

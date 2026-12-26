@@ -1,5 +1,5 @@
 ---
-title: "Working at scale | کار در مقیاس بزرگ"
+title: "Working at scale | کار توی مقیاس بزرگ"
 toc: false
 number-sections: false
 page-layout: custom
@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="road"}
 
-# [How do you finish a job that is too long for one computer?]{lang=en} [کاری رو که برای یک کامپیوتر زیادی بزرگ است، چطور تمام می‌کنی؟]{lang=fa}
+# [How do you finish a job that is too long for one computer?]{lang=en} [کاری رو که برای یه کامپیوتر زیادی بزرگه، چطور تموم می‌کنی؟]{lang=fa}
 
-[Split it into stations. Save the result at each one. Write down exactly how it was done.]{lang=en} [اون رو به چند ایستگاه تقسیم کن. نتیجه هر ایستگاه رو ذخیره کن. دقیق بنویس چطور انجام شد.]{lang=fa}
+[Split it into stations. Save the result at each one. Write down exactly how it was done.]{lang=en} [بین چند ایستگاه تقسیمش کن. نتیجه هر ایستگاه رو ذخیره کن. دقیق بنویس چطور انجام شد.]{lang=fa}
 
 :::::
 
@@ -19,7 +19,7 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Nobody rode the whole way.]{lang=en} [هیچ‌کس همه راه رو نمی‌رفت.]{lang=fa} {#workflow-management-systems}
+## [Nobody rode the whole way.]{lang=en} [هیچ‌کس کل راه رو تنها نمی‌رفت.]{lang=fa} {#workflow-management-systems}
 
 [I’ll take you along the [Royal Road](https://www.livius.org/articles/concept/royal-road/) from Sardis in present-day Turkey to Susa in Iran. Imagine a relay race stretching some 1,550 miles. Drag the rider from one station to the next.]{lang=en} [بیا با هم از سارد تا شوش بریم. [راه شاهی](https://www.livius.org/articles/concept/royal-road/) این دو شهر رو به هم وصل می‌کرد. مسیر حدود ۲۵۰۰ کیلومتر بود. سوار رو تا ایستگاه بعدی بکش.]{lang=fa}
 
@@ -33,7 +33,7 @@ page-layout: custom
 
 ::: {.step v="0.8"}
 
-[A pipeline works in the same way: read, check, align, count, report. Every station saves its result. If one fails, you start again from there and not from the beginning.]{lang=en} [گردش کار هم همین‌طور کار می‌کنه: خواندن، بررسی، هم‌ترازی، شمارش، گزارش. هر ایستگاه نتیجه‌اش رو ذخیره می‌کنه. اگه یکی خراب شد، از همان‌جا دوباره شروع می‌کنی، نه از اول.]{lang=fa}
+[A pipeline works in the same way: read, check, align, count, report. Every station saves its result. If one fails, you start again from there and not from the beginning.]{lang=en} [گردش کار هم همین‌طور کار می‌کنه: خوندن، بررسی، هم‌ترازی، شمارش، گزارش. هر ایستگاه نتیجه‌ش رو ذخیره می‌کنه. اگه یکی خراب شد، از همون‌جا دوباره شروع می‌کنی، نه از اول.]{lang=fa}
 
 :::
 
@@ -45,13 +45,13 @@ page-layout: custom
 
 ## [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کنه!]{lang=fa} {#devops-for-bioinformatics}
 
-[The same data and the same code, but two different answers. The tools on the two computers have different versions.]{lang=en} [داده یکی است و کد هم یکی، ولی دو جواب متفاوت داریم. نسخه ابزارها روی دو کامپیوتر فرق دارد.]{lang=fa}
+[The same data and the same code, but two different answers. The tools on the two computers have different versions.]{lang=en} [داده یکیه و کد هم یکی، ولی دو جواب متفاوت داریم. نسخه ابزارها روی دو کامپیوتر فرق داره.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Put the tools in a box and send the box together with the code. The answers match. The box is called a [container](https://docs.docker.com/get-started/). [Docker](https://docs.docker.com/get-started/) and Apptainer make them.]{lang=en} [ابزارها رو داخل یک جعبه بذار و جعبه رو همراه کد بفرست. جواب‌ها یکی می‌شن. اسم این جعبه [کانتینر](https://docs.docker.com/get-started/) است. [داکر](https://docs.docker.com/get-started/) و اپتینر اون رو می‌سازند.]{lang=fa}
+[Put the tools in a box and send the box together with the code. The answers match. The box is called a [container](https://docs.docker.com/get-started/). [Docker](https://docs.docker.com/get-started/) and Apptainer make them.]{lang=en} [ابزارها رو داخل یه جعبه بذار و جعبه رو همراه کد بفرست. جواب‌ها یکی می‌شن. اسم این جعبه [کانتینر](https://docs.docker.com/get-started/) هست. [داکر](https://docs.docker.com/get-started/) و اپتینر همچین جعبه‌ای می‌سازن.]{lang=fa}
 
 :::
 
@@ -61,9 +61,9 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تمام می‌کنن؟]{lang=fa} {#high-performance-computing-hpc}
+## [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تموم می‌کنن؟]{lang=fa} {#high-performance-computing-hpc}
 
-[One worker has 24 small tasks. Each takes an hour. Starting and joining the results takes six more hours.]{lang=en} [یک کارگر ۲۴ کار کوچک دارد. هرکدوم یک ساعت طول می‌کشد. شروع کردن و جمع کردن نتیجه‌ها هم شش ساعت دیگر می‌برد.]{lang=fa}
+[One worker has 24 small tasks. Each takes an hour. Starting and joining the results takes six more hours.]{lang=en} [یه کارگر ۲۴ کار کوچیک داره. هرکدوم یه ساعت طول می‌کشه. شروع کردن و جمع کردن نتیجه‌ها هم شش ساعت دیگه می‌بره.]{lang=fa}
 
 :::
 
@@ -75,7 +75,7 @@ page-layout: custom
 
 ::: {.step v="0.3"}
 
-[[]{#cloud-computing-and-data-management}A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی رو یک‌جا به تو می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یک کار کوچک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.]{lang=fa}
+[[]{#cloud-computing-and-data-management}A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی رو یک‌جا بهت می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یه کار کوچیک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.]{lang=fa}
 
 :::
 
@@ -87,7 +87,7 @@ page-layout: custom
 
 ## [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گه.]{lang=fa} {#data-visualization-techniques}
 
-[Two numbers: 96 and 98. The chart starts at zero, and the bars look almost the same. They are almost the same.]{lang=en} [دو عدد داریم: ۹۶ و ۹۸. نمودار از صفر شروع می‌شه و ستون‌ها تقریبا هم‌اندازه‌اند. واقعا هم تقریبا برابرند.]{lang=fa}
+[Two numbers: 96 and 98. The chart starts at zero, and the bars look almost the same. They are almost the same.]{lang=en} [دو عدد داریم: ۹۶ و ۹۸. نمودار از صفر شروع می‌شه و ستون‌ها تقریبا هم‌اندازه‌ان. واقعا هم تقریبا برابرن.]{lang=fa}
 
 :::
 
@@ -99,7 +99,7 @@ page-layout: custom
 
 ::: {.step v="0.3"}
 
-[When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.]{lang=en} [هر وقت ستون دیدی، اول پایین محور رو نگاه کن. وقتی خودت می‌کشی، نقطه‌ها رو هم نشان بده تا دیگران ببینند پشت ستون چیست.]{lang=fa}
+[When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.]{lang=en} [هر وقت ستون دیدی، اول پایین محور رو نگاه کن. وقتی خودت می‌کشی، نقطه‌ها رو هم نشون بده تا بقیه ببینن پشت ستون چیه.]{lang=fa}
 
 :::
 
@@ -109,9 +109,9 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Take one small analysis you did by hand. Write it as three steps, each reading one file and writing one file. Delete the last file and run it again.]{lang=en} [یک تحلیل کوچک رو که دستی انجام داده‌ای بردار. اون رو در سه قدم بنویس، هر قدم یک فایل بخوند و یک فایل بنویسد. فایل آخر رو پاک کن و دوباره اجرا کن.]{lang=fa}
+[Take one small analysis you did by hand. Write it as three steps, each reading one file and writing one file. Delete the last file and run it again.]{lang=en} [یه تحلیل کوچیک رو که دستی انجام دادی بردار. اون رو توی سه قدم بنویس، هر قدم یه فایل بخونه و یه فایل بنویسه. فایل آخر رو پاک کن و دوباره اجرا کن.]{lang=fa}
 
-[If it comes back the same, you have built your first pipeline.]{lang=en} [اگه همون برگشت، اولین گردش کارت رو ساخته‌ای.]{lang=fa}
+[If it comes back the same, you have built your first pipeline.]{lang=en} [اگه همون برگشت، اولین گردش کارت رو ساختی.]{lang=fa}
 
 :::::
 
@@ -129,7 +129,7 @@ page-layout: custom
 
   [Mölder and others. F1000Research, 2021]{.by}
 
-  [Another way to write pipelines, close to Python.]{lang=en} [راه دیگری برای نوشتن گردش کار، نزدیک به پایتون.]{lang=fa}
+  [Another way to write pipelines, close to Python.]{lang=en} [راه دیگه‌ای برای نوشتن گردش کار، نزدیک به پایتون.]{lang=fa}
 
 - [Bioconda: sustainable and comprehensive software distribution for the life sciences](https://doi.org/10.1038/s41592-018-0046-7)
 
@@ -141,13 +141,13 @@ page-layout: custom
 
   [Weissgerber and others. PLOS Biology, 2015]{.by}
 
-  [Why you should show the points behind the bars.]{lang=en} [چرا باید نقطه‌های پشت ستون‌ها رو نشان بدهی.]{lang=fa}
+  [Why you should show the points behind the bars.]{lang=en} [چرا باید نقطه‌های پشت ستون‌ها رو نشون بدی.]{lang=fa}
 
 - [The FAIR Guiding Principles](https://doi.org/10.1038/sdata.2016.18)
 
   [Wilkinson and others. Scientific Data, 2016]{.by}
 
-  [How to share data so that others can really use it.]{lang=en} [چطور داده رو به اشتراک بگذاری که دیگران واقعا بتوانند استفاده کنند.]{lang=fa}
+  [How to share data so that others can really use it.]{lang=en} [چطور داده رو به اشتراک بذاری که بقیه واقعا بتونن استفاده کنن.]{lang=fa}
 
 :::::
 
@@ -155,7 +155,7 @@ page-layout: custom
 
 :::: {.keep}
 
-[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+[This list is in English.]{lang=en} [این فهرست به انگلیسیه.]{lang=fa}
 
 ### Version Control: Git & GitHub
 <div style="text-align: center">

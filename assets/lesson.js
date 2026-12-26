@@ -7,25 +7,18 @@
   const digits = (x) => fa() ? String(x).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]).replace(/(?<=[۰-۹])\.(?=[۰-۹])/g, '٫') : String(x);
   window.figureState = (v, st = 9) => ({ v, st, k: st, x: null, t: (en, f) => fa() ? f : en, n: digits });
 
-  // Each figure supplies a short hint. The shared reader moves Mirza to the active step.
+  // The place under a picture where Mirza stands. He says what the picture asks for.
   window.mirzaGuide = (say) => {
-    const row = document.createElement('div');
-    row.className = 'guide';
-    const text = document.createElement('p');
-    text.setAttribute('role', 'status');
-    row.append(text);
-    function tell(pair) {
-      text.textContent = pair?.[fa() ? 1 : 0] || '';
-    }
-    tell(say);
-    return { row, tell };
+    const row = document.createElement('div'); row.className = 'guide'; row.say = say || null;
+    return { row, tell(pair) { row.say = pair || null; dispatchEvent(new Event('mirza:say')); } };
   };
+  // One question for a figure, or one for each step
+  const tip = (name, i) => { const q = window.TIPS?.[name]; return !q ? null : typeof q[0] === 'string' ? q : q[Math.min(i, q.length - 1)]; };
 
   // The opening: the chapter object stands on the line
   for (const box of document.querySelectorAll('.opener')) {
     const stand = document.createElement('div'), note = window.SYMBOL_NOTES?.[box.dataset.symbol]; stand.className = 'stand';
-    stand.innerHTML = `<div class="object">${window.SYMBOLS?.[box.dataset.symbol] || ''}${note ? `<p><span lang="en">${note[0]}</span><span lang="fa">${note[1]}</span></p>` : ''}</div><p class="hint"><span lang="en">Try dragging the picture. What changes?</span><span lang="fa">شکل رو بکش. ببین چی عوض می‌شه!</span></p>`; box.append(stand);
-
+    stand.innerHTML = `<div class="object">${window.SYMBOLS?.[box.dataset.symbol] || ''}${note ? `<p><span lang="en">${note[0]}</span><span lang="fa">${note[1]}</span></p>` : ''}</div>`; box.append(stand);
   }
   for (const e of document.querySelectorAll('.portrait')) e.innerHTML = window.SYMBOLS?.[e.dataset.symbol] || '';
   // A link to something inside a closed reading opens it
@@ -36,11 +29,11 @@
     const input = document.createElement('input'), none = document.createElement('p'), fold = (q) => q.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\s]+/g, ' ').trim(); input.type = 'search'; input.className = 'find'; none.className = 'none'; none.hidden = true; none.setAttribute('role', 'status'); box.prepend(input, none);
     const label = () => { input.placeholder = fa() ? 'دنبال چی می‌گردی؟' : 'Type what you need'; input.setAttribute('aria-label', input.placeholder); none.textContent = fa() ? 'چیزی پیدا نشد.' : 'Nothing found.'; }; label(); addEventListener('patoq:change', label);
     const items = [...box.querySelectorAll('li, .word')];
-    input.addEventListener('input', () => { const q = fold(input.value); let n = 0; for (const e of items) { const on = !q || fold(e.textContent + ' ' + (e.closest('section')?.querySelector('h2, h3')?.textContent || '')).includes(q); e.hidden = !on; n += on; } for (const e of box.querySelectorAll('section, ul')) e.hidden = !!q && !e.querySelector('li:not([hidden]), .word:not([hidden])'); for (const e of box.querySelectorAll('p:not(.none, .word p, li p)')) e.hidden = !!q; none.hidden = n > 0; });
+    input.addEventListener('input', () => { const q = fold(input.value); let n = 0; for (const e of items) { const text = fold(e.textContent + ' ' + (e.closest('section')?.querySelector('h2, h3')?.textContent || '')), on = q.split(' ').every((word) => text.includes(word)); e.hidden = !on; n += on; } for (const e of box.querySelectorAll('section, ul')) e.hidden = !!q && !e.querySelector('li:not([hidden]), .word:not([hidden])'); for (const e of box.querySelectorAll('p:not(.none, .word p, li p)')) e.hidden = !!q; none.hidden = n > 0; });
   }
 
   // Use the first visible line of each step rather than its empty top padding.
-  window.readingLine = () => innerHeight * (innerWidth < 900 ? .81 : .68);
+  window.readingLine = () => innerHeight * (innerWidth < 900 ? .8 : .7);
   window.readingStep = steps => {
     const line = window.readingLine();
     let current = 0;
@@ -53,7 +46,7 @@
   for (const box of document.querySelectorAll('.scene')) {
     const fig = FIG[box.dataset.fig]; if (!fig) continue;
     const pic = document.createElement('div'), steps = [...box.querySelectorAll('.step')]; pic.className = 'scene-pic';
-    pic.innerHTML = '<svg viewBox="0 0 640 480" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100"></svg>'; box.prepend(pic); const guide = window.mirzaGuide(window.TIPS?.[box.dataset.fig]); pic.append(guide.row); addEventListener('patoq:change', () => guide.tell(window.TIPS?.[box.dataset.fig]));
+    pic.innerHTML = '<svg viewBox="0 0 640 480" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100"></svg>'; box.prepend(pic); const guide = window.mirzaGuide(tip(box.dataset.fig, 0)); pic.append(guide.row);
     const svg = pic.firstChild, s = Object.assign(window.figureState(+(steps[0]?.dataset.v ?? .3), 0), { box, svg, fig, steps, guide, vel: 0, goal: null, dirty: true, seen: false, held: false });
     scenes.push(s);
     const point = (e) => { const r = svg.getBoundingClientRect(), z = Math.min(r.width / 640, r.height / 480); return [(e.clientX - r.left - (r.width - 640 * z) / 2) / z, (e.clientY - r.top - (r.height - 480 * z) / 2) / z]; };
@@ -81,7 +74,7 @@
     for (const s of scenes) {
       const r = s.box.getBoundingClientRect(); s.seen = r.bottom > -200 && r.top < innerHeight + 200; if (!s.seen) continue;
       const i = window.readingStep(s.steps);
-      if (i !== s.st || !s.ready) { s.st = i; s.steps.forEach((e, n) => e.classList.toggle('now', n === i)); const v = s.steps[i]?.dataset.v; if (v !== undefined && !s.held) { s.pos = null; if (still || !s.ready) s.v = +v; else s.goal = +v; } if (still || !s.ready) s.k = i; s.ready = true; wake(s); } else if (s.dirty) wake(s);
+      if (i !== s.st || !s.ready) { s.st = i; s.guide.tell(tip(s.box.dataset.fig, i)); s.steps.forEach((e, n) => e.classList.toggle('now', n === i)); const v = s.steps[i]?.dataset.v; if (v !== undefined && !s.held) { s.pos = null; if (still || !s.ready) s.v = +v; else s.goal = +v; } if (still || !s.ready) s.k = i; s.ready = true; wake(s); } else if (s.dirty) wake(s);
     }
   }
   let queued = false; const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; follow(); }); } };

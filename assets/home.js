@@ -53,7 +53,6 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
     if (n >= 0) { const w = +speech.dataset.w, h = +speech.dataset.h, half = hero.offsetWidth / 2 + 12, fits = [px - half - w > 8, px + half + w < W - 8], over = !fits[0] && !fits[1], right = root.dir === 'rtl' ? !fits[0] : fits[1]; speech.classList.toggle('left', !right && !over); speech.classList.toggle('over', over); speech.style.transform = `translate(${(over ? Math.max(8, Math.min(W - w - 8, px - w / 2)) : right ? px + half : px - half - w).toFixed(1)}px,${(py - h - (over ? hero.offsetHeight + 8 : 12)).toFixed(1)}px)`; }
   }
   const loop = (ms) => { const dt = Math.min(.1, (ms - then) / 1000); then = ms; if (near) step(dt); requestAnimationFrame(loop); };
-  $('button', hero).onclick = () => { if (!jump && !still) vy = 560; };
   addEventListener('patoq:change', speak); addEventListener('resize', measure); new ResizeObserver(measure).observe(main); document.fonts?.ready.then(measure);
   new IntersectionObserver((e) => { near = e[0].isIntersecting; }).observe(main);
   if (still) addEventListener('scroll', () => step(0), { passive: true }); speak(); if (!still) requestAnimationFrame((ms) => { then = ms; at = target(); near = true; requestAnimationFrame(loop); });

@@ -12,9 +12,9 @@ format:
 
 ::::: {.opener symbol="charter"}
 
-# [Two photographs of a crowd. Who went where?]{lang=en} [دو عکس از یک جمعیت داری. کی کجا رفته؟]{lang=fa}
+# [Two photographs of a crowd. Who went where?]{lang=en} [دو عکس از یه جمعیت داری. کی کجا رفته؟]{lang=fa}
 
-[We cannot see it. But we can find the cheapest way it could have happened.]{lang=en} [اون رو نمی‌بینیم. ولی می‌تونیم کم‌هزینه‌ترین راهی رو پیدا کنیم که ممکن بوده اتفاق بیفتد.]{lang=fa}
+[We cannot see it. But we can find the cheapest way it could have happened.]{lang=en} [اون رو نمی‌بینیم. ولی می‌تونیم کم‌هزینه‌ترین راهی رو پیدا کنیم که ممکن بوده اتفاق بیفته.]{lang=fa}
 
 :::::
 
@@ -22,15 +22,15 @@ format:
 
 ::: {.step v="0.1"}
 
-## [Everything had to be carried.]{lang=en} [همه‌چیز رو باید می‌آوردند.]{lang=fa} {#ot-start}
+## [Everything had to be carried.]{lang=en} [همه‌چیز رو باید از راه دور می‌آوردن.]{lang=fa} {#ot-start}
 
-[In an [inscription from Susa](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dsf/), Darius lists what his palace was made of: cedar from Lebanon, gold from Sardis and Bactria, lapis lazuli from Sogdia, turquoise from Chorasmia, ivory from Kush and India.]{lang=en} [داریوش در [کتیبه‌ای از شوش](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dsf/) می‌گه کاخش از چه ساخته شد: سدر از لبنان، طلا از سارد و باختر، لاجورد از سغد، فیروزه از خوارزم، عاج از کوش و هند.]{lang=fa}
+[In an [inscription from Susa](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dsf/), Darius lists what his palace was made of: cedar from Lebanon, gold from Sardis and Bactria, lapis lazuli from Sogdia, turquoise from Chorasmia, ivory from Kush and India.]{lang=en} [داریوش توی [کتیبه‌ای از شوش](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dsf/) می‌گه کاخش از چی ساخته شده: سدر از لبنان، طلا از سارد و باختر، لاجورد از سغد، فیروزه از خوارزم، عاج از کوش و هند.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Imagine planning it. You know what is ready and what is needed. The question is what should go where, so that the total effort is as small as possible.]{lang=en} [تصور کن خودت برنامه‌ریزی می‌کنی. می‌دونی چی آماده است و چی لازم. سوال این است: چی کجا برود تا کل زحمت کمترین شود.]{lang=fa}
+[Imagine planning it. You know what is ready and what is needed. The question is what should go where, so that the total effort is as small as possible.]{lang=en} [تصور کن خودت برنامه‌ریزی می‌کنی. می‌دونی چی آماده‌ست و چی لازمه. سوال اینه: چی کجا بره تا کل زحمت کمترین بشه.]{lang=fa}
 
 :::
 
@@ -42,19 +42,19 @@ format:
 
 ## [Same goods, less road.]{lang=en} [همون بار، راه کمتر.]{lang=fa} {#the-cheapest-plan}
 
-[Three stores hold 3, 4 and 3 loads. Three sites need 3, 4 and 3. This plan works, but the roads cross and the total distance is large.]{lang=en} [سه انبار ۳، ۴ و ۳ بار دارند. سه محل هم ۳، ۴ و ۳ بار لازم دارند. این نقشه جواب می‌ده، ولی راه‌ها از هم رد می‌شن و مسافت کل زیاد است.]{lang=fa}
+[Three stores hold 3, 4 and 3 loads. Three sites need 3, 4 and 3. This plan works, but the roads cross and the total distance is large.]{lang=en} [سه انبار ۳، ۴ و ۳ بار دارن. سه محل هم ۳، ۴ و ۳ بار لازم دارن. این نقشه جواب می‌ده، ولی راه‌ها از هم رد می‌شن و مسافت کل زیاده.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Drag to change the plan. Everybody still gets the right amount, and the distance falls. The cheapest plan is called optimal transport.]{lang=en} [بکش تا نقشه عوض شود. همه همون مقدار رو می‌گیرن و مسافت کم می‌شه. به کم‌هزینه‌ترین نقشه انتقال بهینه می‌گن.]{lang=fa}
+[Drag to change the plan. Everybody still gets the right amount, and the distance falls. The cheapest plan is called optimal transport.]{lang=en} [بکش تا نقشه عوض بشه. همه همون مقدار رو می‌گیرن و مسافت کم می‌شه. به کم‌هزینه‌ترین نقشه انتقال بهینه می‌گن.]{lang=fa}
 
 :::
 
 ::: {.step v="0.8"}
 
-[A load may also be divided between two sites. The table that says how much goes from each store to each site is the transport plan.]{lang=en} [یک بار رو می‌شه بین دو محل تقسیم کرد. جدولی که می‌گه از هر انبار چقدر به هر محل می‌رود، طرح انتقال نام دارد.]{lang=fa}
+[A load may also be divided between two sites. The table that says how much goes from each store to each site is the transport plan.]{lang=en} [یه بار رو می‌شه بین دو محل تقسیم کرد. جدولی که می‌گه از هر انبار چقدر به هر محل می‌ره، طرح انتقال اسم داره.]{lang=fa}
 
 :::
 
@@ -64,21 +64,21 @@ format:
 
 ::: {.step v="0"}
 
-## [Now the goods are cells.]{lang=en} [حالا بارها سلول‌اند.]{lang=fa} {#cells-on-two-days}
+## [Now the goods are cells.]{lang=en} [حالا بارها سلول‌ان.]{lang=fa} {#cells-on-two-days}
 
-[Reading the [RNA](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) of a cell usually destroys it. So on Monday we measure some cells, and on Friday we measure others. No cell appears twice.]{lang=en} [خواندن [آران‌ای](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) (RNA) معمولا سلول رو از بین می‌برد. پس دوشنبه چند سلول رو اندازه می‌گیریم و جمعه چند سلول دیگر را. هیچ سلولی دو بار دیده نمی‌شه.]{lang=fa}
+[Reading the [RNA](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) of a cell usually destroys it. So on Monday we measure some cells, and on Friday we measure others. No cell appears twice.]{lang=en} [خوندن [آران‌ای](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) (RNA) معمولا سلول رو از بین می‌بره. پس دوشنبه چند سلول رو اندازه می‌گیریم و جمعه چند سلول دیگه رو. هیچ سلولی دو بار دیده نمی‌شه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.55"}
 
-[[Optimal transport](https://doi.org/10.1016/j.cell.2019.01.006) joins the two days at the lowest total change. Each line says: these two are alike enough to be connected.]{lang=en} [[انتقال بهینه](https://doi.org/10.1016/j.cell.2019.01.006) دو روز رو با کمترین تغییر کل به هم وصل می‌کنه. هر خط می‌گه: این دو آن‌قدر شبیه‌اند که بشود وصلشان کرد.]{lang=fa}
+[[Optimal transport](https://doi.org/10.1016/j.cell.2019.01.006) joins the two days at the lowest total change. Each line says: these two are alike enough to be connected.]{lang=en} [[انتقال بهینه](https://doi.org/10.1016/j.cell.2019.01.006) دو روز رو با کمترین تغییر کل به هم وصل می‌کنه. هر خط می‌گه: این دو اون‌قدر شبیه‌ان که بشه وصلشون کرد.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Remember what it is: a sensible guess. Nobody watched these cells move. If the cells took a strange road, this method cannot know.]{lang=en} [یادت باشد این چیست: یک حدس معقول. هیچ‌کس حرکت این سلول‌ها رو ندیده است. اگه سلول‌ها از راه عجیبی رفته باشند، این روش خبر ندارد.]{lang=fa}
+[Remember what it is: a sensible guess. Nobody watched these cells move. If the cells took a strange road, this method cannot know.]{lang=en} [یادت باشه این فقط یه حدس معقوله. هیچ‌کس حرکت این سلول‌ها رو ندیده. اگه سلول‌ها از راه عجیبی رفته باشن، این روش خبر نداره.]{lang=fa}
 
 :::
 
@@ -88,21 +88,21 @@ format:
 
 ::: {.step v="0.02"}
 
-## [One match, or many?]{lang=en} [یک جفت، یا چند جفت؟]{lang=fa} {#how-sure}
+## [One match, or many?]{lang=en} [یه جفت، یا چند جفت؟]{lang=fa} {#how-sure}
 
-[A strict plan gives almost every cell a single partner. It looks very sure of itself.]{lang=en} [نقشه سخت‌گیر تقریبا به هر سلول یک جفت می‌ده. خیلی از خودش بااعتمادبه‌نفس به نظر می‌رسه.]{lang=fa}
+[A strict plan gives almost every cell a single partner. It looks very sure of itself.]{lang=en} [نقشه سخت‌گیر تقریبا به هر سلول یه جفت می‌ده. زیادی از خودش مطمئنه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.55"}
 
-[Drag to let the plan spread. Now each cell has several possible partners. This is faster to compute, and often more honest. The method is called Sinkhorn.]{lang=en} [بکش تا نقشه پخش شود. حالا هر سلول چند جفت ممکن دارد. حسابش سریع‌تر است و خیلی وقت‌ها صادقانه‌تر. اسم این روش سینک‌هورن است.]{lang=fa}
+[Drag to let the plan spread. Now each cell has several possible partners. This is faster to compute, and often more honest. The method is called Sinkhorn.]{lang=en} [بکش تا نقشه پخش بشه. حالا هر سلول چند جفت ممکن داره. حسابش سریع‌تره و خیلی وقت‌ها صادقانه‌تر. اسم این روش سینک‌هورنه.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Too much spread, and everything is joined to everything. The amount is your choice, so write it down.]{lang=en} [اگه زیادی پخش شود، همه به همه وصل می‌شن. مقدارش انتخاب توست، پس اون رو بنویس.]{lang=fa}
+[Too much spread, and everything is joined to everything. The amount is your choice, so write it down.]{lang=en} [اگه زیادی پخش بشه، همه به همه وصل می‌شن. مقدارش رو خودت انتخاب می‌کنی، پس حتما بنویسش.]{lang=fa}
 
 :::
 
@@ -114,13 +114,13 @@ format:
 
 ## [Cells do not keep still. They divide.]{lang=en} [سلول‌ها ثابت نمی‌مونن. تقسیم می‌شن.]{lang=fa} {#cells-divide}
 
-[The green group divided and is now three times larger. If the plan is not told, it must fill the gap with orange cells. It invents a change that never happened.]{lang=en} [گروه سبز تقسیم شده و حالا سه برابر است. اگه به نقشه نگوییم، مجبور می‌شه جای خالی رو با سلول‌های نارنجی پر کند. تغییری می‌سازه که هرگز رخ نداده است.]{lang=fa}
+[The green group divided and is now three times larger. If the plan is not told, it must fill the gap with orange cells. It invents a change that never happened.]{lang=en} [گروه سبز تقسیم شده و حالا سه برابره. اگه به نقشه نگیم، مجبور می‌شه جای خالی رو با سلول‌های نارنجی پر کنه. تغییری می‌سازه که هیچ‌وقت رخ نداده.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Allow growth, and the false road disappears. Before you believe a map of cell fates, ask how it treats birth and death.]{lang=en} [رشد رو مجاز کن، راه اشتباه ناپدید می‌شه. پیش از باور کردن نقشه سرنوشت سلول‌ها بپرس با تولد و مرگ چه کرده است.]{lang=fa}
+[Allow growth, and the false road disappears. Before you believe a map of cell fates, ask how it treats birth and death.]{lang=en} [رشد رو مجاز کن، راه اشتباه ناپدید می‌شه. قبل از باور کردن نقشه سرنوشت سلول‌ها بپرس با تولد و مرگ سلول‌ها چی کار کرده.]{lang=fa}
 
 :::
 
@@ -130,7 +130,7 @@ format:
 
 ## [Go deeper]{lang=en} [عمیق‌تر برو]{lang=fa} {#deeper}
 
-[Six parts written with Hamid, from the first idea to the tools. Open one and move the slider. Nothing is graded.]{lang=en} [شش بخش که با همکاری حمید نوشته شده، از اولین ایده تا ابزارها. یکی رو باز کن و لغزنده رو حرکت بده. نمره‌ای در کار نیست.]{lang=fa}
+[Six parts written with Hamid, from the first idea to the tools. Open one and move the slider. Nothing is graded.]{lang=en} [شش بخش که با همکاری حمید نوشته شده، از اولین ایده تا ابزارها. یکی رو باز کن و دسته رو بکش. اینجا کسی نمره نمی‌ده.]{lang=fa}
 
 ```{=html}
 <div id="ot-course" class="deep"></div>
@@ -162,17 +162,38 @@ format:
 
 :::::
 
-```{=html}
-<details class="more"><summary><span lang="en">The four basic ideas, in words</span><span lang="fa">چهار ایده پایه، با کلمه‌ها</span></summary><div class="keep" data-both>
-<p lang="fa">فرض کن روز اول از چند سلول مقدار دو ژن رو اندازه می‌گیری. برای یک سلول، جواب می‌تونه (۲، ۵) باشد: مقدار ژن اول ۲ و ژن دوم ۵. این دو عدد کنار هم یک <strong>بردار</strong> هستند. اگر هر سلول یک سطر داشته باشد، جدول حاصل یک <strong>ماتریس</strong> است. روز بعد سلول‌های دیگری را اندازه می‌گیری؛ هنوز نمی‌دانی کدام حالت امروز به کدام حالت فردا مربوط است.</p><p lang="en">Imagine measuring two genes in several cells on day one. One cell gives you (2, 5): gene 1 has value 2, gene 2 has value 5. Those numbers form a <strong>vector</strong>. Put one cell on each row and the table is a <strong>matrix</strong>. The next day you measure other cells. You still do not know which earlier states correspond to which later states.</p>
-<div class="hc-basics"><div><h3 lang="fa">۱. حالت و توزیع</h3><h3 lang="en">1. State and distribution</h3><p lang="fa">«حالت» همین ویژگی‌های اندازه‌گیری‌شده یک سلول است. «توزیع» می‌گه جمعیت چطور بین حالت‌ها پخش شده: مثلا ۶۰ درصد در A و ۴۰ درصد در B. تغییر این نسبت‌ها به‌تنهایی مسیر تک‌تک سلول‌ها رو نمی‌گه.</p><p lang="en">A state describes a cell through measured features. A distribution describes how the population is spread across states: perhaps 60% in A and 40% in B. A change in these fractions does not tell us each cell’s path.</p></div><div><h3 lang="fa">۲. جرم یا وزن</h3><h3 lang="en">2. Mass or weight</h3><p lang="fa">اینجا «جرم» معمولا وزن آماری است، نه وزن سلول روی ترازو. اگه چهار سلول هم‌وزن نماینده کل جمعیت باشند، سهم هرکدوم ۱/۴ است و جمع سهم‌ها ۱ می‌شه.</p><p lang="en">Here, mass usually means a statistical weight, not the cell’s physical weight. If four equally weighted cells represent the population, each contributes 1/4 and the weights add up to 1.</p></div><div><h3 lang="fa">۳. هزینه</h3><h3 lang="en">3. Cost</h3><p lang="fa">هزینه عددی است که برای دشواری وصل‌کردن دو حالت تعریف می‌کنیم؛ مثلا فاصله اون‌ها در بیان ژن. این عدد خودکار انرژی واقعی یا احتمال زیستی نیست. انتخابش بخشی از فرض مدل است.</p><p lang="en">Cost is a number we choose to describe how difficult it is to match two states—for example, their distance in gene expression. It is not automatically physical energy or a biological probability. Choosing it is part of the model.</p></div><div><h3 lang="fa">۴. طرح انتقال</h3><h3 lang="en">4. Transport plan</h3><p lang="fa">طرح انتقال جدولی است که می‌گه چه مقدار وزن از هر حالت مبدا به هر حالت مقصد اختصاص داده شده. OT، یعنی انتقال بهینه، طرح کم‌هزینه رو با رعایت شرط‌های مشخص پیدا می‌کنه. این مدل تناظر است؛ فیلم واقعی سلول‌ها نیست.</p><p lang="en">A transport plan is a table of how much weight is assigned from each source state to each target state. OT—optimal transport—finds a low-cost plan while obeying specified constraints. It models correspondence; it is not a movie of the cells.</p></div></div>
-<details><summary><span lang="fa">برای بخش‌های پیشرفته، این واژه‌ها چه می‌گن؟</span><span lang="en">A small glossary for the later parts</span></summary><p lang="fa"><strong>میانگین</strong> مرکز عددی داده‌هاست؛ <strong>واریانس</strong> میانگین مربع فاصله از آن مرکز و سنجه پراکندگی است. <strong>تابع</strong> قانونی برای تبدیل ورودی به خروجی است؛ <strong>مشتق</strong> نرخ تغییر خروجی و در چند بعد <strong>گرادیان</strong> بردار مشتق‌هاست. <strong>محدب</strong> یعنی شکل تابع به سمت بالا کاسه‌مانند است؛ این ویژگی را از کم‌هزینه‌بودن هر نگاشت جدا می‌کنیم. <strong>پتانسیل</strong> در اینجا یک تابع ریاضی کمکی است، نه لزوما انرژی واقعی سلول. <strong>توزیع نرمال یا گوسی</strong> یک مدل زنگوله‌ای است. «گشتاور دوم متناهی» یعنی میانگین مربع اندازه متغیر بی‌نهایت نیست؛ «مطلقا پیوسته» یعنی توزیع مبدا چگالی دارد و همه وزنش روی چند نقطه جمع نشده. این‌ها فرض‌های نتیجه ریاضی‌اند، نه واژه‌هایی که برای شروع باید حفظ کنی.</p><p lang="en"><strong>Mean</strong> is the numerical center; <strong>variance</strong> is the average squared distance from it, a measure of spread. A <strong>function</strong> is a rule from input to output. A <strong>derivative</strong> describes the rate of change; in several dimensions, a <strong>gradient</strong> collects the derivatives. A <strong>convex</strong> function has an upward-bowl shape; that property alone does not make every proposed map optimal. A <strong>potential</strong> here is a mathematical helper function, not necessarily a cell’s physical energy. A <strong>normal or Gaussian distribution</strong> is a bell-shaped model. “Finite second moment” means the average squared magnitude is finite. “Absolutely continuous” means the source has a density rather than concentrating its mass on isolated points. These are assumptions behind a theorem, not vocabulary you must memorize before starting.</p></details>
-</div></details>
-```
+<details class="more" id="four-ideas"><summary>[The four basic ideas, in words]{lang=en} [چهار ایده اصلی، به زبان ساده]{lang=fa}</summary>
 
-```{=html}
-<details class="more" id="ot-sources"><summary><span lang="en">Sources, credit and scope</span><span lang="fa">منبع‌ها، سهم هر نفر و محدودیت‌ها</span></summary><div class="keep" data-both><p lang="fa">این شش پارت به‌صورت مستقل بازنویسی و با مثال‌های تازه تکمیل شده‌اند. اصلاح‌های علمی مسوولیت پاتوق‌اند؛ متن و شکل مقاله بازنشر نشده است.</p><p lang="en">These six parts are independently rewritten and expanded with new examples. Scientific corrections are PATOQ’s editorial responsibility; the article’s text and figures are not reproduced.</p><ul><li><a href="https://doi.org/10.1038/s43586-024-00334-2">Bunne, Schiebinger, Krause, Regev & Cuturi (2024). Optimal transport for single-cell and spatial omics. Nature Reviews Methods Primers 4, 58.</a> <span lang="fa">هویت، چکیده و وضعیت ناشر بررسی شد. PDF محلی موجود است؛ در این بازبینی، بخش‌های متنی مشخص درباره نگاشت، دینامیک و ادغام خوانده شدند، نه همه شکل‌ها و نتایج. مقاله با PrimeView همراهش یک رکورد نیست.</span><span lang="en">Identity, abstract and publisher status checked. A local PDF is available; this revision checked selected extracted text on maps, dynamics and integration, not every figure or result. The related PrimeView is a different record.</span></li><li><a href="https://optimaltransport.github.io/book/">Peyré & Cuturi — Computational Optimal Transport</a> / <a href="https://arxiv.org/abs/1803.00567">author manuscript</a></li><li><a href="https://pythonot.github.io/quickstart.html">POT documentation: primal/dual, regularization, Gaussian maps, unbalanced, partial and GW</a></li><li><a href="https://proceedings.mlr.press/v70/amos17b.html">Amos, Xu &amp; Kolter (2017): Input Convex Neural Networks</a> · <a href="https://proceedings.mlr.press/v216/somnath23a.html">Somnath et al. (2023): Aligned Diffusion Schrödinger Bridges</a><span lang="fa"> — چکیده‌ها برای توضیح نقش معماری و فرایند مرجع بررسی شدند؛ مدل‌ها اجرا نشده‌اند.</span><span lang="en"> — Abstracts checked for architecture/reference-process scope; models not executed.</span></li><li><a href="https://ott-jax.readthedocs.io/">OTT</a> · <a href="https://www.kernel-operations.io/geomloss/">GeomLoss</a> · <a href="https://moscot.readthedocs.io/en/stable/">moscot</a></li></ul><p class="ot-small" lang="fa">بررسی مستندات: ۲ نوامبر ۲۰۲۶. نمونه‌ها حل‌گرهای کوچک آموزشی یا محاسبه مستقیم‌اند؛ هیچ بسته، مدل عصبی، Schrödinger bridge، داده بیمار یا benchmark مقاله اینجا اجرا نشده است. بازسازی مختصات یا سرنوشت مدل‌محور به‌معنی اثبات lineage، تماس یا علت نیست.</p><p class="ot-small" lang="en">Documentation checked2 November2026. Examples use tiny teaching solvers or direct calculations; no package workflow, neural model, Schrödinger bridge, patient data or paper benchmark is executed here. Model-based coordinates or fate estimates do not establish lineage, contact or causation.</p><details><summary><span lang="fa">درباره استفاده از مطالب دیگران</span><span lang="en">About reuse</span></summary><p lang="fa">مقاله مرجع در صفحه ناشر اشتراکی و دارای حقوق انحصاری معرفی شده است. هیچ متن یا شکل آن وارد این درس نشده است. مفاهیم رو با بیان، ساختار و مثال‌های مستقل آموزش می‌دهیم؛ انتساب نام و لینک منبع جای مجوز بازتولید بیان یا شکل رو نمی‌گیره. دسترسی آزاد هم به‌تنهایی مجوز هر نوع استفاده نیست؛ مجوز هر اثر و اقلام شخص ثالث باید جدا بررسی شود.</p><p lang="en">The publisher identifies the reference as subscription content with exclusive rights. No article text or figures are included here. Concepts are taught through independently written explanations, structure and examples; attribution is not permission to reproduce protected expression or figures. Open access alone does not determine all reuse conditions; check each work’s license and third-party material separately.</p></details></div></details>
-```
+[**State.** What you measured in one cell. If gene one is 2 and gene two is 5, the state is (2, 5).]{lang=en} [**حالت.** چیزی که از یه سلول اندازه گرفتی. اگه ژن اول ۲ باشه و ژن دوم ۵، حالت سلول می‌شه (۲، ۵).]{lang=fa}
+
+[**Weight.** The share of the crowd that a cell stands for. With four equal cells, each one is a quarter. Books call it mass, but nobody used a scale.]{lang=en} [**وزن.** سهم هر سلول از کل جمعیت. با چهار تا سلول برابر، سهم هر کدوم یه‌چهارمه. توی کتاب‌ها بهش می‌گن جرم، ولی کسی چیزی رو روی ترازو نذاشته.]{lang=fa}
+
+[**Cost.** The number we choose for how hard it is to go from one state to another, often the distance. It is our choice, not a law of the cell.]{lang=en} [**هزینه.** عددی که خودمون انتخاب می‌کنیم تا بگیم رفتن از یه حالت به حالت دیگه چقدر سخته. معمولا همون فاصله‌ست. انتخاب ماست، نه قانون سلول.]{lang=fa}
+
+[**Plan.** A table that says how much weight goes from each start to each end. Optimal transport finds the cheapest table that uses everything. It is a good guess about who became whom, not a film of the cells.]{lang=en} [**طرح انتقال.** جدولی که می‌گه از هر شروع چقدر وزن به هر پایان می‌ره. انتقال بهینه ارزون‌ترین جدولی رو پیدا می‌کنه که هیچ وزنی جا نمونه. حدس خوبیه درباره اینکه کی به کی تبدیل شده، ولی فیلم سلول‌ها نیست.]{lang=fa}
+
+</details>
+
+<details class="more" id="ot-words"><summary>[Words for the harder parts]{lang=en} [واژه‌های بخش‌های سخت‌تر]{lang=fa}</summary>
+
+- [**Variance:** how spread out the numbers are around their average.]{lang=en} [**واریانس (Variance):** عددها چقدر دور میانگینشون پخش شدن.]{lang=fa}
+- [**Gradient:** the direction in which something grows fastest, like the steepest way up a hill.]{lang=en} [**گرادیان (Gradient):** جهتی که یه چیز توش از همه سریع‌تر زیاد می‌شه، مثل تندترین راه بالا رفتن از تپه.]{lang=fa}
+- [**Convex:** shaped like a bowl. A ball always rolls to the same bottom.]{lang=en} [**محدب (Convex):** شکلش مثل کاسه‌ست. توپ رو هر جا بذاری، می‌ره همون ته.]{lang=fa}
+- [**Potential:** a helper function whose slope gives the arrows. It is not the energy of the cell.]{lang=en} [**پتانسیل (Potential):** یه تابع کمکی که شیبش جهت پیکان‌ها رو می‌ده. انرژی سلول نیست.]{lang=fa}
+- [**Normal distribution:** the bell shape.]{lang=en} [**توزیع نرمال (Normal distribution):** همون شکل زنگوله‌ای.]{lang=fa}
+
+</details>
+
+<details class="more" id="ot-sources"><summary>[More to read, and tools]{lang=en} [بیشتر بخون، و ابزارها]{lang=fa}</summary>
+
+- [Optimal transport for single-cell and spatial omics](https://doi.org/10.1038/s43586-024-00334-2) [The review that guided the order of this page (Bunne and others, 2024). We used our own words, numbers and pictures.]{lang=en} [مقاله مروری‌ای که ترتیب این صفحه رو ازش گرفتیم (Bunne و همکاران، ۲۰۲۴). متن، عددها و شکل‌ها کار خودمونه.]{lang=fa}
+- [Computational Optimal Transport](https://optimaltransport.github.io/book/) [A free book by Peyré and Cuturi, with the mathematics.]{lang=en} [کتاب رایگان Peyré و Cuturi، با همه ریاضیاتش.]{lang=fa}
+- [Python Optimal Transport](https://pythonot.github.io/quickstart.html) [Start here if you want to run it.]{lang=en} [اگه می‌خوای خودت اجراش کنی، از اینجا شروع کن.]{lang=fa}
+- [moscot](https://moscot.readthedocs.io/en/stable/) [Made for single cells, through time and in space.]{lang=en} [برای تک‌سلول ساخته شده، هم توی زمان هم توی فضا.]{lang=fa}
+- [OTT](https://ott-jax.readthedocs.io/), [GeomLoss](https://www.kernel-operations.io/geomloss/) [Fast tools for large data.]{lang=en} [ابزارهای سریع برای داده‌های بزرگ.]{lang=fa}
+- [Input Convex Neural Networks](https://proceedings.mlr.press/v70/amos17b.html), [Aligned Diffusion Schrödinger Bridges](https://proceedings.mlr.press/v216/somnath23a.html) [Two papers behind the neural methods.]{lang=en} [دو مقاله پشت روش‌های عصبی.]{lang=fa}
+
+</details>
 
 :::::::
 

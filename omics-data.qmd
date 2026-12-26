@@ -11,7 +11,7 @@ page-layout: custom
 
 # [What is a cell doing right now?]{lang=en} [سلول الان داره چی کار می‌کنه؟]{lang=fa}
 
-[Count its molecules and put the numbers in a table. Every kind of molecule tells another part of the story.]{lang=en} [مولکول‌هایش رو بشمار و عددها رو در جدول بگذار. هر نوع مولکول بخش دیگری از داستان رو می‌گه.]{lang=fa}
+[Count its molecules and put the numbers in a table. Every kind of molecule tells another part of the story.]{lang=en} [مولکول‌هاش رو بشمار و عددها رو توی جدول بذار. هر نوع مولکول بخش دیگه‌ای از داستان رو می‌گه.]{lang=fa}
 
 :::::
 
@@ -27,7 +27,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[One tablet says very little. Put many in a table, one row for each group and one column for each food, and you can see how the place worked. These numbers are invented.]{lang=en} [یک لوح چیز زیادی نمی‌گه. ولی اگه اون‌ها رو در جدول بگذاری، هر گروه یک سطر و هر خوراک یک ستون، می‌بینی آنجا چطور کار می‌کرده. این عددها ساختگی‌اند.]{lang=fa}
+[One tablet says very little. Put many in a table, one row for each group and one column for each food, and you can see how the place worked. These numbers are invented.]{lang=en} [یه لوح چیز زیادی نمی‌گه. ولی اگه اون‌ها رو توی جدول بذاری، هر گروه یه سطر و هر خوراک یه ستون، می‌بینی اونجا چطور کار می‌کرده. این عددها ساختگی‌ان.]{lang=fa}
 
 :::
 
@@ -39,7 +39,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[Before you compare two rows, ask how much was counted in each one. If one cell was simply read more deeply, all its numbers are larger. Correcting for this is called normalization.]{lang=en} [پیش از مقایسه دو سطر بپرس در هرکدوم چقدر شمرده شده است. اگه یک سلول فقط عمیق‌تر خوانده شده باشد، همه عددهایش بزرگ‌ترند. اصلاح این تفاوت نرمال‌سازی نام دارد.]{lang=fa}
+[Before you compare two rows, ask how much was counted in each one. If one cell was simply read more deeply, all its numbers are larger. Correcting for this is called normalization.]{lang=en} [قبل از مقایسه دو سطر بپرس توی هرکدوم چقدر شمرده شده. اگه یه سلول فقط عمیق‌تر خونده شده باشه، همه عددهاش بزرگ‌ترن. اصلاح این تفاوت نرمال‌سازی اسم داره.]{lang=fa}
 
 :::
 
@@ -49,21 +49,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [A mistake, or a real difference?]{lang=en} [اشتباه است، یا تفاوت واقعی؟]{lang=fa} {#genomics}
+## [A mistake, or a real difference?]{lang=en} [اشتباهه، یا تفاوت واقعی؟]{lang=fa} {#genomics}
 
-[A sequencing machine reads DNA in short pieces and sometimes gets a letter wrong. The top row is the reference. Here is one read with a different letter. Would you believe it?]{lang=en} [دستگاه توالی‌یاب دی‌ان‌ای (DNA) رو تکه‌تکه می‌خونه و گاهی یک حرف رو اشتباه می‌خونه. ردیف بالا توالی مرجع است. اینجا یک خوانش حرف متفاوتی دارد. باورش می‌کنی؟]{lang=fa}
+[A sequencing machine reads DNA in short pieces and sometimes gets a letter wrong. The top row is the reference. Here is one read with a different letter. Would you believe it?]{lang=en} [دستگاه توالی‌یاب دی‌ان‌ای (DNA) رو تکه‌تکه می‌خونه و گاهی یه حرف رو اشتباه می‌خونه. ردیف بالا توالی مرجعه. اینجا یه خوانش حرف متفاوتی داره. باورش می‌کنی؟]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Add more reads. Grey mistakes appear once, here and there. The orange letter keeps coming back in one place. About half the reads show it, as if it came from one parent.]{lang=en} [خوانش‌های بیشتری اضافه کن. اشتباه‌های خاکستری یک بار و پراکنده‌اند. حرف نارنجی مدام در یک جا برمی‌گردد. حدود نصف خوانش‌ها اون رو دارند، انگار از یکی از والدین آمده باشد.]{lang=fa}
+[Add more reads. Grey mistakes appear once, here and there. The orange letter keeps coming back in one place. About half the reads show it, as if it came from one parent.]{lang=en} [خوانش‌های بیشتری اضافه کن. اشتباه‌های خاکستری یه بار و پراکنده‌ان. حرف نارنجی مدام توی یه جا برمی‌گرده. حدود نصف خوانش‌ها اون رو دارن، انگار از یکی از والدین اومده باشه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.8"}
 
-[A difference is not yet a cause. You carry millions of small differences, and most of them do no harm.]{lang=en} [تفاوت هنوز به معنی علت نیست. خود تو میلیون‌ها تفاوت کوچک داری و بیشترشان بی‌ضررند.]{lang=fa}
+[A difference is not yet a cause. You carry millions of small differences, and most of them do no harm.]{lang=en} [تفاوت هنوز به معنی علت نیست. خود تو میلیون‌ها تفاوت کوچیک داری و بیشترشون بی‌ضررن.]{lang=fa}
 
 :::
 
@@ -73,15 +73,15 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Is the page open?]{lang=en} [صفحه باز است؟]{lang=fa} {#epigenomics}
+## [Is the page open?]{lang=en} [صفحه بازه؟]{lang=fa} {#epigenomics}
 
-[DNA is long, so the cell winds it around small spools made of protein. When it is packed tightly, the gene inside is hard to reach.]{lang=en} [دی‌ان‌ای بلند است. سلول اون رو دور قرقره‌های کوچک پروتئینی می‌پیچد. وقتی محکم بسته شده باشد، ژن داخلش در دسترس نیست.]{lang=fa}
+[DNA is long, so the cell winds it around small spools made of protein. When it is packed tightly, the gene inside is hard to reach.]{lang=en} [دی‌ان‌ای بلنده. سلول اون رو دور قرقره‌های کوچیک پروتئینی می‌پیچونه. وقتی محکم بسته شده باشه، ژن داخلش در دسترس نیست.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Pull it open. Now the machinery can reach the gene and make copies. Epigenomics maps the open places and the small chemical marks on DNA and its spools.]{lang=en} [بازش کن. حالا دستگاه رونویسی به ژن می‌رسه و نسخه می‌سازه. اپی‌ژنومیکس نقشه جاهای باز و نشانه‌های شیمیایی کوچک روی دی‌ان‌ای و قرقره‌هاست.]{lang=fa}
+[Pull it open. Now the machinery can reach the gene and make copies. Epigenomics maps the open places and the small chemical marks on DNA and its spools.]{lang=en} [بازش کن. حالا دستگاه رونویسی به ژن می‌رسه و نسخه می‌سازه. اپی‌ژنومیکس نقشه جاهای باز و نشونه‌های شیمیایی کوچیک روی دی‌ان‌ای و قرقره‌هاست.]{lang=fa}
 
 :::
 
@@ -93,19 +93,19 @@ page-layout: custom
 
 ## [Weigh the pieces.]{lang=en} [تکه‌ها رو وزن کن.]{lang=fa} {#proteomics}
 
-[RNA is a plan. Proteins do most of the work. To find them, we cut proteins into short chains and weigh them in a mass spectrometer.]{lang=en} [آران‌ای نقشه است. بیشتر کار رو پروتئین‌ها انجام می‌دن. برای پیدا کردنشان، پروتئین رو به زنجیرهای کوتاه می‌بریم و با طیف‌سنج جرمی وزن می‌کنیم.]{lang=fa}
+[RNA is a plan. Proteins do most of the work. To find them, we cut proteins into short chains and weigh them in a mass spectrometer.]{lang=en} [آران‌ای نقشه‌ست. بیشتر کار رو پروتئین‌ها انجام می‌دن. برای پیدا کردنشون، پروتئین رو به زنجیرهای کوتاه می‌بریم و با طیف‌سنج جرمی وزن می‌کنیم.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Each piece is a little longer than the one before. The step in weight tells which block was added: 87 is S, 71 is A, 99 is V, 129 is E. Read the steps and you have read the chain.]{lang=en} [هر تکه کمی از قبلی بلندتر است. پله وزن می‌گه چه قطعه‌ای اضافه شده: ۸۷ یعنی S، ۷۱ یعنی A، ۹۹ یعنی V و ۱۲۹ یعنی E. پله‌ها رو بخون، زنجیر رو خوانده‌ای.]{lang=fa}
+[Each piece is a little longer than the one before. The step in weight tells which block was added: 87 is S, 71 is A, 99 is V, 129 is E. Read the steps and you have read the chain.]{lang=en} [هر تکه یه‌کم از قبلی بلندتره. پله وزن می‌گه چه قطعه‌ای اضافه شده: ۸۷ یعنی S، ۷۱ یعنی A، ۹۹ یعنی V و ۱۲۹ یعنی E. پله‌ها رو بخون، زنجیر رو خوندی!]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[[]{#metabolomics}The same kind of machine can weigh sugars, fats and other small molecules. That field is called metabolomics.]{lang=en} [همین نوع دستگاه می‌تونه قندها، چربی‌ها و مولکول‌های کوچک دیگر رو هم وزن کند. اسم آن حوزه متابولومیکس است.]{lang=fa}
+[[]{#metabolomics}The same kind of machine can weigh sugars, fats and other small molecules. That field is called metabolomics.]{lang=en} [همین نوع دستگاه می‌تونه قندها، چربی‌ها و مولکول‌های کوچیک دیگه رو هم وزن کنه. اسم اون حوزه متابولومیکسه.]{lang=fa}
 
 :::
 
@@ -115,21 +115,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [One grew. Did the others shrink?]{lang=en} [یکی زیاد شد. بقیه کم شدند؟]{lang=fa} {#metagenomics}
+## [One grew. Did the others shrink?]{lang=en} [یکی زیاد شد. بقیه کم شدن؟]{lang=fa} {#metagenomics}
 
-[Four kinds of microbes live in one sample. The left column shows the share of each. The right column shows the real amount.]{lang=en} [چهار نوع میکروب در یک نمونه زندگی می‌کنن. ستون چپ سهم هرکدوم رو نشان می‌ده. ستون راست مقدار واقعی را.]{lang=fa}
+[Four kinds of microbes live in one sample. The left column shows the share of each. The right column shows the real amount.]{lang=en} [چهار نوع میکروب توی یه نمونه زندگی می‌کنن. ستون چپ سهم هرکدوم رو نشون می‌ده. ستون راست مقدار واقعی رو.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Only the orange one grew. On the left the others seem to shrink. On the right nothing happened to them.]{lang=en} [فقط نارنجی زیاد شد. در ستون چپ انگار بقیه کم شده‌اند. در ستون راست هیچ اتفاقی برایشان نیفتاده است.]{lang=fa}
+[Only the orange one grew. On the left the others seem to shrink. On the right nothing happened to them.]{lang=en} [فقط نارنجی زیاد شد. توی ستون چپ انگار بقیه کم شدن. توی ستون راست هیچ اتفاقی براشون نیفتاده.]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[Sequencing usually gives shares, not amounts. So when a paper says a microbe went down, ask: down compared with what?]{lang=en} [توالی‌یابی معمولا سهم رو می‌ده، نه مقدار را. پس وقتی مقاله‌ای می‌گه میکروبی کم شد، بپرس: کم نسبت به چه؟]{lang=fa}
+[Sequencing usually gives shares, not amounts. So when a paper says a microbe went down, ask: down compared with what?]{lang=en} [توالی‌یابی معمولا سهم رو می‌ده، نه مقدار رو. پس وقتی مقاله‌ای می‌گه میکروبی کم شد، بپرس: کم نسبت به چی؟]{lang=fa}
 
 :::
 
@@ -141,19 +141,19 @@ page-layout: custom
 
 ## [Who holds it together?]{lang=en} [کی همه رو به هم وصل کرده؟]{lang=fa} {#network-and-pathway-analysis}
 
-[Genes and proteins work in groups. A line here means two of them work together. The orange one knows almost everybody.]{lang=en} [ژن‌ها و پروتئین‌ها گروهی کار می‌کنن. هر خط یعنی دو تا از اون‌ها با هم کار دارند. نارنجی تقریبا همه رو می‌شناسد.]{lang=fa}
+[Genes and proteins work in groups. A line here means two of them work together. The orange one knows almost everybody.]{lang=en} [ژن‌ها و پروتئین‌ها گروهی کار می‌کنن. هر خط یعنی دو تا از اون‌ها با هم کار دارن. نارنجی تقریبا همه رو می‌شناسه.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Take it away and the network falls into pieces. Such a point is called a hub. A damaged hub can matter more than many damaged edges.]{lang=en} [اون رو بردار، شبکه تکه‌تکه می‌شه. به چنین نقطه‌ای هاب می‌گن. آسیب به یک هاب می‌تونه از آسیب به چند نقطه کناری مهم‌تر باشد.]{lang=fa}
+[Take it away and the network falls into pieces. Such a point is called a hub. A damaged hub can matter more than many damaged edges.]{lang=en} [اون رو بردار، شبکه تکه‌تکه می‌شه. به همچین نقطه‌ای هاب می‌گن. آسیب به یه هاب می‌تونه از آسیب به چند نقطه کناری مهم‌تر باشه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.5"}
 
-[One warning: famous proteins are studied more, so they also collect more lines. A hub in the data is not always a hub in the cell.]{lang=en} [یک هشدار: پروتئین‌های مشهور بیشتر مطالعه شده‌اند و خط‌های بیشتری جمع کرده‌اند. هاب در داده همیشه هاب در سلول نیست.]{lang=fa}
+[One warning: famous proteins are studied more, so they also collect more lines. A hub in the data is not always a hub in the cell.]{lang=en} [یه هشدار: پروتئین‌های مشهور بیشتر مطالعه شدن و خط‌های بیشتری جمع کردن. هاب توی داده همیشه هاب توی سلول نیست.]{lang=fa}
 
 :::
 
@@ -163,11 +163,11 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[**Genomes.** Open a small public example in IGV. Find one difference and look at the reads that support it. Would you still believe it with half of them?]{lang=en} [**ژنوم.** یک نمونه کوچک عمومی رو در نمایشگر ژنوم (IGV) باز کن. یک تفاوت پیدا کن و خوانش‌های پشتیبانش رو ببین. اگه نصف اون‌ها نبود، باز هم باورش می‌کردی؟]{lang=fa}
+[**Genomes.** Open a small public example in IGV. Find one difference and look at the reads that support it. Would you still believe it with half of them?]{lang=en} [**ژنوم.** یه نمونه کوچیک عمومی رو توی نمایشگر ژنوم (IGV) باز کن. یه تفاوت پیدا کن و خوانش‌های پشتیبانش رو ببین. اگه نصف اون‌ها نبود، باز هم باورش می‌کردی؟]{lang=fa}
 
-[**Expression.** Take one small public RNA study. Repeat a single comparison. Then leave one sample out and see whether the answer stays.]{lang=en} [**بیان ژن.** یک مطالعه کوچک و عمومی آران‌ای بردار. فقط یک مقایسه رو تکرار کن. بعد یک نمونه رو کنار بذار و ببین جواب می‌مونه یا نه.]{lang=fa}
+[**Expression.** Take one small public RNA study. Repeat a single comparison. Then leave one sample out and see whether the answer stays.]{lang=en} [**بیان ژن.** یه مطالعه کوچیک و عمومی آران‌ای بردار. فقط یه مقایسه رو تکرار کن. بعد یه نمونه رو کنار بذار و ببین جواب می‌مونه یا نه.]{lang=fa}
 
-[**Proteins.** Compare the amount of a few proteins in two conditions. Count how many values are missing before you compare the rest.]{lang=en} [**پروتئین.** مقدار چند پروتئین رو در دو حالت مقایسه کن. پیش از مقایسه بشمار چند مقدار گم شده است.]{lang=fa}
+[**Proteins.** Compare the amount of a few proteins in two conditions. Count how many values are missing before you compare the rest.]{lang=en} [**پروتئین.** مقدار چند پروتئین رو توی دو حالت مقایسه کن. قبل از مقایسه بشمار چند مقدار گم شده.]{lang=fa}
 
 :::::
 
@@ -191,7 +191,7 @@ page-layout: custom
 
   [Nurk and others. Science, 2022]{.by}
 
-  [The first human genome read from end to end.]{lang=en} [اولین ژنوم انسان که از ابتدا تا انتها خوانده شد.]{lang=fa}
+  [The first human genome read from end to end.]{lang=en} [اولین ژنوم انسان که از ابتدا تا انتها خونده شد.]{lang=fa}
 
 - [ATAC-seq: finding open chromatin](https://doi.org/10.1038/nmeth.2688)
 
@@ -209,13 +209,13 @@ page-layout: custom
 
   [Gloor and others. Frontiers in Microbiology, 2017]{.by}
 
-  [Why shares can mislead you, with examples.]{lang=en} [چرا سهم‌ها می‌توانند گمراهت کنند، همراه با مثال.]{lang=fa}
+  [Why shares can mislead you, with examples.]{lang=en} [چرا سهم‌ها می‌تونن گمراهت کنن، همراه با مثال.]{lang=fa}
 
 - [Network biology: understanding the cell’s functional organization](https://doi.org/10.1038/nrg1272)
 
   [Barabási, Oltvai. Nature Reviews Genetics, 2004]{.by}
 
-  [The classic introduction to networks in the cell.]{lang=en} [معرفی کلاسیک شبکه‌ها در سلول.]{lang=fa}
+  [The classic introduction to networks in the cell.]{lang=en} [معرفی کلاسیک شبکه‌ها توی سلول.]{lang=fa}
 
 :::::
 
@@ -223,7 +223,7 @@ page-layout: custom
 
 :::: {.keep}
 
-[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+[This list is in English.]{lang=en} [این فهرست به انگلیسیه.]{lang=fa}
 
 ### Genomics
 

@@ -21,7 +21,7 @@ page-layout: custom
 
 ## [Find the word that comes back.]{lang=en} [کدوم کلمه دوباره اومده؟]{lang=fa} {#first-pattern}
 
-[I’ve picked a short [inscription](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/) from the palace of Darius at [Persepolis](https://www.livius.org/articles/place/persepolis/), an ancient royal center in Iran. Drag across it. Can you spot a word you’ve seen before?]{lang=en} [بخشی از [کتیبه داریوش](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/) در [تخت‌جمشید](https://www.livius.org/articles/place/persepolis/) رو برات آوردم. روی نوشته بکش. کدوم کلمه رو قبلا دیدی؟]{lang=fa}
+[I’ve picked a short [inscription](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/) from the palace of Darius at [Persepolis](https://www.livius.org/articles/place/persepolis/), an ancient royal center in Iran. Drag across it. Can you spot a word you’ve seen before?]{lang=en} [بخشی از [کتیبه داریوش](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/) توی [تخت‌جمشید](https://www.livius.org/articles/place/persepolis/) رو برات آوردم. روی نوشته بکش. کدوم کلمه رو قبلا دیدی؟]{lang=fa}
 
 :::
 
@@ -43,21 +43,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [DNA is a long text too.]{lang=en} [دی‌ان‌ای (DNA) هم یک متن بلند است.]{lang=fa} {#pattern-in-dna}
+## [DNA is a long text too.]{lang=en} [دی‌ان‌ای (DNA) هم یه متن بلنده.]{lang=fa} {#pattern-in-dna}
 
-[DNA is written with only four letters: A, C, G and T. Slide the small window along the text. The rule is the same. Look for what comes back.]{lang=en} [دی‌ان‌ای فقط با چهار حرف نوشته می‌شه: A، C، G و T. پنجره کوچک رو روی متن بکش. قانون همون است: دنبال چیزی بگرد که برمی‌گردد.]{lang=fa}
+[DNA is written with only four letters: A, C, G and T. Slide the small window along the text. The rule is the same. Look for what comes back.]{lang=en} [دی‌ان‌ای فقط با چهار حرف نوشته می‌شه: A، C، G و T. پنجره کوچیک رو روی متن بکش. قانون همونه: دنبال چیزی بگرد که برمی‌گرده.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[TATAAA appears three times here. In some genes, a word like this sits just before the place where copying begins. Biologists call it the TATA box.]{lang=en} [اینجا TATAAA سه بار آمده است. در بعضی ژن‌ها چنین واژه‌ای درست پیش از جایی می‌نشیند که رونویسی شروع می‌شه. زیست‌شناس‌ها به آن جعبه تاتا (TATA) می‌گن.]{lang=fa}
+[TATAAA appears three times here. In some genes, a word like this sits just before the place where copying begins. Biologists call it the TATA box.]{lang=en} [اینجا TATAAA سه بار اومده. توی بعضی ژن‌ها همچین واژه‌ای درست قبل از جایی می‌شینه که رونویسی شروع می‌شه. زیست‌شناس‌ها به اون جعبه تاتا (TATA) می‌گن.]{lang=fa}
 
 :::
 
 ::: {.step v="0.5"}
 
-[A repeat is a clue, not a proof. Short words also come back by luck. To tell the two apart you need biology, mathematics and computing together. That mix is bioinformatics.]{lang=en} [تکرار یک نشانه است، نه اثبات. واژه‌های کوتاه گاهی فقط از روی شانس تکرار می‌شن. برای جدا کردن این دو، زیست‌شناسی، ریاضی و محاسبات رو با هم لازم داری. اسم این ترکیب بیوانفورماتیک است.]{lang=fa}
+[A repeat is a clue, not a proof. Short words also come back by luck. To tell the two apart you need biology, mathematics and computing together. That mix is bioinformatics.]{lang=en} [تکرار یه نشانه‌ست، نه اثبات. واژه‌های کوتاه گاهی فقط از روی شانس تکرار می‌شن. برای جدا کردن این دو، زیست‌شناسی، ریاضی و محاسبات رو با هم لازم داری. اسم این ترکیب بیوانفورماتیکه.]{lang=fa}
 
 :::
 
@@ -69,19 +69,19 @@ page-layout: custom
 
 ## [Where do you stand today?]{lang=en} [امروز کجای کاری؟]{lang=fa} {#your-place}
 
-[Biology asks the question. Mathematics says how sure we can be. Computing does the work when there are millions of letters.]{lang=en} [زیست‌شناسی سوال رو می‌پرسد. ریاضی می‌گه چقدر می‌شه به جواب اعتماد کرد. محاسبات وقتی میلیون‌ها حرف داریم کار رو انجام می‌ده.]{lang=fa}
+[Biology asks the question. Mathematics says how sure we can be. Computing does the work when there are millions of letters.]{lang=en} [زیست‌شناسی سوال رو می‌پرسه. ریاضی می‌گه چقدر می‌شه به جواب اعتماد کرد. محاسبات وقتی میلیون‌ها حرف داریم کار رو انجام می‌ده.]{lang=fa}
 
 :::
 
 ::: {.step v="0.45"}
 
-[Put the orange face where you feel at home. Almost nobody starts in the middle. The corner that is farthest from you is where one hour of reading helps most.]{lang=en} [صورت نارنجی رو جایی بذار که در اون روحتی. تقریبا هیچ‌کس از وسط شروع نمی‌کنه. گوشه‌ای که از تو دورتر است، همون جایی است که یک ساعت خواندن بیشترین کمک رو می‌کنه.]{lang=fa}
+[Put the orange face where you feel at home. Almost nobody starts in the middle. The corner that is farthest from you is where one hour of reading helps most.]{lang=en} [صورت نارنجی رو جایی بذار که توش راحتی. تقریبا هیچ‌کس از وسط شروع نمی‌کنه. گوشه‌ای که از تو دورتره، همون جاییه که یه ساعت خوندن بیشترین کمک رو می‌کنه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.8"}
 
-[Choose a corner: [Biology](biology_fundamentals.qmd), [Mathematics](mathematics_fundamentals.qmd) or [Computing](computer_science_fundamentals.qmd). Each one takes a few minutes and starts from zero.]{lang=en} [یک گوشه رو انتخاب کن: [زیست‌شناسی](biology_fundamentals.qmd)، [ریاضی](mathematics_fundamentals.qmd) یا [محاسبات](computer_science_fundamentals.qmd). هرکدوم چند دقیقه وقت می‌گیره و از صفر شروع می‌شه.]{lang=fa}
+[Choose a corner: [Biology](biology_fundamentals.qmd), [Mathematics](mathematics_fundamentals.qmd) or [Computing](computer_science_fundamentals.qmd). Each one takes a few minutes and starts from zero.]{lang=en} [یه گوشه رو انتخاب کن: [زیست‌شناسی](biology_fundamentals.qmd)، [ریاضی](mathematics_fundamentals.qmd) یا [محاسبات](computer_science_fundamentals.qmd). هرکدوم چند دقیقه وقت می‌گیره و از صفر شروع می‌شه.]{lang=fa}
 
 :::
 
@@ -95,13 +95,13 @@ page-layout: custom
 
   [Wilson and others. PLOS Computational Biology, 2017]{.by}
 
-  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده رو شروع کرده است.]{lang=fa}
+  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده رو شروع کرده.]{lang=fa}
 
 - [Molecular Structure of Nucleic Acids](https://doi.org/10.1038/171737a0)
 
   [Watson, Crick. Nature, 1953]{.by}
 
-  [One page that described the shape of DNA. It is short enough to read today.]{lang=en} [یک صفحه که شکل دی‌ان‌ای رو توضیح داد. آن‌قدر کوتاه است که همین امروز بخونی.]{lang=fa}
+  [One page that described the shape of DNA. It is short enough to read today.]{lang=en} [یه صفحه که شکل دی‌ان‌ای رو توضیح داد. اون‌قدر کوتاهه که همین امروز بخونی.]{lang=fa}
 
 - [The inscription DPa](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/)
 

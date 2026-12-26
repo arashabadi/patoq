@@ -1,5 +1,5 @@
 ---
-title: "Library | کتابخانه"
+title: "Library | کتابخونه"
 toc: false
 number-sections: false
 page-layout: custom
@@ -9,25 +9,453 @@ page-layout: custom
 
 ::::: {.plain .top}
 
-# [Library]{lang=en} [کتابخانه]{lang=fa}
+# [Library]{lang=en} [کتابخونه]{lang=fa}
 
-[Every paper in this book, then videos, courses and books from the web. Type a word to make the list shorter.]{lang=en} [اینجا مقاله‌ها و آموزش‌های قدیمی پاتوق رو کنار هم گذاشتم. مثلا «منابع فارسی» یا «آمار» رو جستجو کن.]{lang=fa}
+[Courses, videos, books and the papers behind every page. Type a word in either language. Unless we say so, everything is free to read or watch.]{lang=en} [دوره، ویدیو، کتاب و مقاله‌های پشت هر صفحه. فارسی یا انگلیسی یه کلمه بنویس. جز جاهایی که گفتیم، خوندن و دیدن بقیه رایگانه.]{lang=fa}
 
 :::: {.findable .library}
 
-## [Where to begin]{lang=en} [از کجا شروع کنیم]{lang=fa}
+## [Five good first steps]{lang=en} [پنج تا شروع خوب]{lang=fa} {#first-steps}
+
+- [Seeing Theory](https://seeing-theory.brown.edu/)
+
+  [Probability you can play with.]{lang=en} [شانس و احتمال، با شکل‌هایی که می‌شه باهاشون بازی کرد.]{lang=fa}
+
+- [StatQuest](https://www.youtube.com/@statquest)
+
+  [Statistics in small, cheerful videos.]{lang=en} [آمار توی ویدیوهای کوتاه و بامزه.]{lang=fa}
+
+- [The Unix Shell](https://swcarpentry.github.io/shell-novice/)
+
+  [Your first day with the terminal.]{lang=en} [روز اولت با خط فرمان.]{lang=fa}
+
+- [Rosalind](https://rosalind.info/problems/locations/)
+
+  [Learn to code by solving small biology puzzles.]{lang=en} [با حل معماهای کوچیک زیستی، کدنویسی یاد بگیر.]{lang=fa}
+
+- [OSSU Bioinformatics](https://github.com/ossu/bioinformatics)
+
+  [A full free path, built from university courses.]{lang=en} [یه مسیر کامل و رایگان، از دوره‌های دانشگاهی.]{lang=fa}
+
+## [In Persian]{lang=en} [منابع فارسی]{lang=fa} {#persian-resources}
+
+- [[Ali Sharifi-Zarchi’s courses]{lang=en} [دوره‌های علی شریفی زارچی]{lang=fa}](https://t.me/SharifiZarchiCourses)
+
+  [All of his courses, on Telegram. For bioinformatics: the [introductory course](https://maktabkhooneh.org/course/%D9%85%D9%82%D8%AF%D9%85%D9%87-%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D8%AF%D9%87-%D8%B2%DB%8C%D8%B3%D8%AA%DB%8C-mk374/), then the [advanced one](https://maktabkhooneh.org/course/%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA%D9%87-mk375/), both on Maktabkhooneh.]{lang=en} [همه دوره‌هاش توی تلگرام. برای بیوانفورماتیک اول [دوره مقدماتی](https://maktabkhooneh.org/course/%D9%85%D9%82%D8%AF%D9%85%D9%87-%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D8%AF%D9%87-%D8%B2%DB%8C%D8%B3%D8%AA%DB%8C-mk374/) و بعد [دوره پیشرفته](https://maktabkhooneh.org/course/%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA%D9%87-mk375/) توی مکتب‌خونه.]{lang=fa}
+
+- [[Farshid Noorbakhsh, bioinformatics]{lang=en} [فرشید نوربخش، بیوانفورماتیک]{lang=fa}](https://www.aparat.com/TUMS_Immunology/playlists)
+
+  [Playlists on Aparat, from Tehran University of Medical Sciences.]{lang=en} [فهرست‌های پخش توی آپارات، از دانشگاه علوم پزشکی تهران.]{lang=fa}
+
+- [[Bioskill, Milad Ghafoori]{lang=en} [بایواسکیل، میلاد غفوری]{lang=fa}](https://www.youtube.com/bioskill)
+
+  [Structural biology, free.]{lang=en} [زیست‌شناسی ساختاری، رایگان.]{lang=fa}
+
+## [Courses]{lang=en} [دوره‌ها]{lang=fa} {#courses}
+
+- [Galaxy Training](https://training.galaxyproject.org/training-material/)
+
+  [Hands-on lessons that run in the browser. No code at first.]{lang=en} [درس‌های عملی توی مرورگر. اولش کد هم لازم نیست.]{lang=fa}
+
+- [EMBL-EBI Training](https://www.ebi.ac.uk/training/on-demand)
+
+  [Short courses from the people who keep the big databases.]{lang=en} [دوره‌های کوتاه از کسایی که پایگاه‌های داده بزرگ رو نگه می‌دارن.]{lang=fa}
+
+- [Canadian Bioinformatics Hub](https://www.youtube.com/@bioinformaticsdotca)
+
+  [Whole recorded workshops, with open material.]{lang=en} [کارگاه‌های کامل ضبط‌شده، با فایل‌های آزاد.]{lang=fa}
+
+- [Foundations of Computational and Systems Biology](https://ocw.mit.edu/courses/7-91j-foundations-of-computational-and-systems-biology-spring-2014/)
+
+  [A full MIT course, for when you want depth.]{lang=en} [یه دوره کامل از ام‌آی‌تی (MIT)، برای وقتی که عمق می‌خوای.]{lang=fa}
+
+- [Python for Genomic Data Science](https://www.coursera.org/learn/python-genomics)
+
+  [Python with DNA examples, on Coursera.]{lang=en} [پایتون با مثال‌های دی‌ان‌ای، توی کورسرا.]{lang=fa}
+
+- [The Missing Semester](https://missing.csail.mit.edu/)
+
+  [Terminal, Git and the small tools nobody teaches you.]{lang=en} [خط فرمان، گیت و ابزارهای کوچیکی که هیچ‌کس یادت نمی‌ده.]{lang=fa}
+
+- [Version Control with Git](https://swcarpentry.github.io/git-novice/)
+
+  [Git from zero, step by step.]{lang=en} [گیت از صفر، قدم‌به‌قدم.]{lang=fa}
+
+- [Working on a remote computer (HPC)](https://epcced.github.io/hpc-intro/12-cluster/index.html)
+
+  [What a cluster is and how to wait in its queue.]{lang=en} [خوشه محاسباتی چیه و چطور باید توی صفش وایسی.]{lang=fa}
+
+- [Nextflow training](https://training.nextflow.io/latest/)
+
+  [The official course behind our Nextflow pages.]{lang=en} [دوره رسمی‌ای که صفحه‌های نکست فلوی ما از روش ساخته شده.]{lang=fa}
+
+- [Babraham training](https://www.bioinformatics.babraham.ac.uk/training.html)
+
+  [Slides and exercises from a working bioinformatics team.]{lang=en} [اسلاید و تمرین از یه گروه بیوانفورماتیک واقعی.]{lang=fa}
+
+- [Harvard Chan Bioinformatics Core](https://hbctraining.github.io/main/)
+
+  [RNA-seq, single cell and R. Start with [this one](https://github.com/hbctraining/Intro-to-R-with-DGE).]{lang=en} [آران‌ای‌سک، تک‌سلول و آر. از [این یکی](https://github.com/hbctraining/Intro-to-R-with-DGE) شروع کن.]{lang=fa}
+
+## [Videos]{lang=en} [ویدیوها]{lang=fa} {#videos}
+
+- [OMGenomics](https://www.youtube.com/@OMGenomics)
+
+  [Maria Nattestad talks about genomes and careers.]{lang=en} [ماریا ناتستاد از ژنوم و مسیر کاری می‌گه.]{lang=fa}
+
+- [Sanbomics](https://www.youtube.com/@sanbomics)
+
+  [Single cell and RNA-seq, with the code on screen.]{lang=en} [تک‌سلول و آران‌ای‌سک، با کد جلوی چشمت.]{lang=fa}
+
+- [Bioinformagician](https://www.youtube.com/@Bioinformagician)
+
+  [Slow and clear R lessons for sequencing data.]{lang=en} [درس‌های آروم و روشن آر برای داده توالی‌یابی.]{lang=fa}
+
+- [Danny Arends](https://www.youtube.com/@DannyArends)
+
+  [Full university lectures on R and genetics.]{lang=en} [درس‌های کامل دانشگاهی درباره آر و ژنتیک.]{lang=fa}
+
+- [Niema Moshiri](https://www.youtube.com/@niemasd)
+
+  [Algorithms behind genomics.]{lang=en} [الگوریتم‌های پشت ژنومیکس.]{lang=fa}
+
+- [3Blue1Brown, linear algebra](https://www.3blue1brown.com/topics/linear-algebra)
+
+  [Finally see what a matrix does.]{lang=en} [بالاخره ببین یه ماتریس چی کار می‌کنه.]{lang=fa}
+
+- [Bioinformatics Coach](https://www.youtube.com/@bioinformaticscoach)
+
+  [Practical tutorials, from beginner to large data.]{lang=en} [آموزش عملی، از شروع تا داده بزرگ.]{lang=fa}
+
+- [Fenyo Lab](https://www.youtube.com/@fenyolab8658)
+
+  [Gene expression and proteomics lectures.]{lang=en} [درس‌های بیان ژن و پروتئومیکس.]{lang=fa}
+
+- [profbiot](https://www.youtube.com/@profbiot)
+
+  [Bioinformatics with R.]{lang=en} [بیوانفورماتیک با آر.]{lang=fa}
+
+- [rebelScience](https://www.youtube.com/@rebelScience)
+
+  [Programming and machine learning with open tools.]{lang=en} [برنامه‌نویسی و یادگیری ماشین با ابزارهای آزاد.]{lang=fa}
+
+- [Farhan Haq](https://www.youtube.com/@FarhanHaqj)
+
+  [University lectures for students.]{lang=en} [درس‌های دانشگاهی برای دانشجوها.]{lang=fa}
+
+- [OmicsLogic](https://www.youtube.com/@omicslogic)
+
+  [Talks and lessons on omics data.]{lang=en} [گفت‌وگو و درس درباره داده‌های اومیکس.]{lang=fa}
+
+- [Stat Genetics](https://www.youtube.com/@statgenetics7923)
+
+  [Statistical genetics and the command line.]{lang=en} [ژنتیک آماری و خط فرمان.]{lang=fa}
+
+- [X-omics](https://www.youtube.com/@x-omics2154)
+
+  [Joining several kinds of omics, from the Netherlands.]{lang=en} [کنار هم گذاشتن چند جور داده اومیکس، از هلند.]{lang=fa}
+
+- [Michael Gonzalez](https://www.youtube.com/@michaelgonzalez7296)
+
+  [Genomes and transcripts.]{lang=en} [ژنوم و رونوشت‌ها.]{lang=fa}
+
+- [Immune Epitope Database](https://www.youtube.com/@immuneepitopedatabase4682)
+
+  [How to use the IEDB immune database.]{lang=en} [کار با پایگاه داده ایمنی IEDB.]{lang=fa}
+
+- [Bioinformatica](https://www.youtube.com/@BioinformaticaYT)
+
+  [First ideas for new students.]{lang=en} [ایده‌های اول برای تازه‌واردها.]{lang=fa}
+
+- [Sanket Bapat](https://www.youtube.com/@sanketbapat)
+
+  [Introductory lectures.]{lang=en} [درس‌های مقدماتی.]{lang=fa}
+
+- [OGGY INFORMATICS](https://www.youtube.com/@oggyinformatics)
+
+  [Short bioinformatics tutorials.]{lang=en} [آموزش‌های کوتاه بیوانفورماتیک.]{lang=fa}
+
+- [Bioinfoxpert](https://www.youtube.com/channel/UC8HVUWFcUhEGmt_flxUa_9g)
+
+  [Data science for biology.]{lang=en} [علم داده برای زیست‌شناسی.]{lang=fa}
+
+- [Michael Edwards](https://www.youtube.com/@MichaelEdwardsbioinfo)
+
+  [Making sense of large data.]{lang=en} [سر درآوردن از داده‌های بزرگ.]{lang=fa}
+
+- [Vahid Aryadoust](https://www.youtube.com/@VahidAryadoust)
+
+  [Statistics and measurement, from language research.]{lang=en} [آمار و سنجش، از دنیای پژوهش زبان.]{lang=fa}
+
+- [Bio-Informatics IITM](https://www.youtube.com/@bio-informatics-iitm6423)
+
+  [Lectures from IIT Madras.]{lang=en} [درس‌هایی از موسسه فناوری هند در مدرس.]{lang=fa}
+
+- [Bioinformatics Tools](https://www.youtube.com/@bioinformaticstools-explan5733)
+
+  [One tool in each video.]{lang=en} [هر ویدیو یه ابزار.]{lang=fa}
+
+- [Yann Academy](https://www.youtube.com/@yannacademy)
+
+  [More tutorials to explore.]{lang=en} [چند تا آموزش دیگه برای گشتن.]{lang=fa}
+
+- [Scribbles in Bioinformatics](https://www.youtube.com/@scribblesinbioinformatics6246)
+
+  [More tutorials to explore.]{lang=en} [چند تا آموزش دیگه برای گشتن.]{lang=fa}
+
+- [Bioinformatics for Precision Medicine 2020](https://www.youtube.com/playlist?list=PLtfyFsgaWppZeCE-eNSqLmVrRkadUJMbL)
+
+  [A playlist on genes and treatment.]{lang=en} [فهرست پخشی درباره ژن و درمان.]{lang=fa}
+
+- [Popular Programming Courses](https://www.youtube.com/playlist?list=PLWKjhJtqVAblfum5WiQblKPwIbqYXkDoC)
+
+  [Long free courses by freeCodeCamp.]{lang=en} [دوره‌های بلند و رایگان فری‌کدکمپ (freeCodeCamp).]{lang=fa}
+
+## [Biology and drawing]{lang=en} [زیست‌شناسی و طراحی]{lang=fa} {#biology-and-drawing}
+
+- [Nikolay’s Genetics Lessons](https://www.youtube.com/@GeneticsLessons)
+
+  [Human genetics from the beginning.]{lang=en} [ژنتیک انسان از اول.]{lang=fa}
+
+- [Biology Lectures](https://www.youtube.com/@BiologyLectures)
+
+  [Biology, microbes and immunity.]{lang=en} [زیست‌شناسی، میکروب‌ها و ایمنی.]{lang=fa}
+
+- [the bumbling biochemist](https://www.youtube.com/@thebumblingbiochemist)
+
+  [Biochemistry with everyday examples.]{lang=en} [بیوشیمی با مثال‌های روزمره.]{lang=fa}
+
+- [Biochemistry Boot Camp](https://www.youtube.com/playlist?list=PLffXXtqYi9Pd26tkd-hCsTs4YiDu0I5Ns)
+
+  [A fast review of the basics.]{lang=en} [مرور سریع پایه‌ها.]{lang=fa}
+
+- [What is Epigenetics?](https://www.youtube.com/playlist?list=PLXwHgASiClJkl89UbCgm5Fc28DtEwGpS5)
+
+  [Short videos on how cells remember.]{lang=en} [ویدیوهای کوتاه درباره اینکه سلول‌ها چطور یادشون می‌مونه.]{lang=fa}
+
+- [Animated biology With arpan](https://www.youtube.com/@animatedbiologywitharpan)
+
+  [Moving pictures of cell biology.]{lang=en} [زیست‌شناسی سلول با پویانمایی.]{lang=fa}
+
+- [DrawBioMed](https://www.youtube.com/@DrawBioMed)
+
+  [Draw your own scientific figures.]{lang=en} [شکل‌های علمیت رو خودت بکش.]{lang=fa}
+
+- [Fundamentals of Data Visualization](https://clauswilke.com/dataviz/)
+
+  [How to make an honest, clear plot. Free book.]{lang=en} [چطور یه نمودار صادق و روشن بکشیم. کتاب رایگان.]{lang=fa}
+
+## [Single cells and tissues]{lang=en} [تک‌سلول و بافت]{lang=fa} {#single-cells}
+
+- [Single-cell best practices](https://www.sc-best-practices.org/)
+
+  [What to do at each step, in Python, and why.]{lang=en} [توی هر قدم چی کار کنیم و چرا، با پایتون.]{lang=fa}
+
+- [OSCA](https://bioconductor.org/books/release/OSCA/)
+
+  [The single-cell book in R.]{lang=en} [کتاب تک‌سلول با آر.]{lang=fa}
+
+- [OSTA](https://lmweber.org/OSTA/)
+
+  [The spatial transcriptomics book in R.]{lang=en} [کتاب رونوشت‌شناسی فضایی با آر.]{lang=fa}
+
+- [NBIS single-cell workshop](https://nbisweden.github.io/workshop-scRNAseq/)
+
+  [A Swedish workshop, the same steps in several tools.]{lang=en} [یه کارگاه سوئدی، همون قدم‌ها با چند ابزار.]{lang=fa}
+
+- [Scanpy](https://scanpy.scverse.org/en/stable/)
+
+  [The Python tool for single cells.]{lang=en} [ابزار پایتون برای تک‌سلول.]{lang=fa}
+
+- [Seurat](https://satijalab.org/seurat/)
+
+  [The R tool for single cells.]{lang=en} [ابزار آر برای تک‌سلول.]{lang=fa}
+
+- [SpatialData](https://spatialdata.scverse.org/en/stable/)
+
+  [Pictures, cells and coordinates in one object.]{lang=en} [عکس، سلول و مختصات توی یه شیء.]{lang=fa}
+
+- [Squidpy](https://squidpy.scverse.org/en/stable/)
+
+  [Neighbours and patterns in tissue.]{lang=en} [همسایه‌ها و الگوها توی بافت.]{lang=fa}
+
+- [A benchmark of batch correction for single cells](https://doi.org/10.1186/s13059-019-1850-9)
+
+  [Which method mixes the days and keeps the biology?]{lang=en} [کدوم روش فرق روزها رو پاک می‌کنه و زیست‌شناسی رو نگه می‌داره؟]{lang=fa}
+
+## [Genes and RNA]{lang=en} [ژن‌ها و آران‌ای]{lang=fa} {#genes-and-rna}
+
+- [RNA-seq analysis in R](https://sbc.shef.ac.uk/prostate-bioinformatics/rna-seq-preprocessing.nb.html)
+
+  [A worked example, start to finish.]{lang=en} [یه مثال کامل، از اول تا آخر.]{lang=fa}
+
+- [Omics Data Analysis, RNA-seq](https://uclouvain-cbio.github.io/WSBIM2122/sec-rnaseq.html)
+
+  [A clear chapter by Laurent Gatto and colleagues.]{lang=en} [یه فصل روشن از لوران گاتو و همکارهاش.]{lang=fa}
+
+- [Why remove genes with low counts?](https://seqqc.wordpress.com/2020/02/17/removing-low-count-genes-for-rna-seq-downstream-analysis/)
+
+  [A short answer with plots.]{lang=en} [یه جواب کوتاه با نمودار.]{lang=fa}
+
+- [Differential expression for count data](https://doi.org/10.1186/gb-2010-11-10-r106)
+
+  [The paper behind DESeq.]{lang=en} [مقاله پشت دی‌ای‌سک (DESeq).]{lang=fa}
+
+- [ComBat-seq](https://doi.org/10.1093/nargab/lqaa078)
+
+  [Removing the effect of the day from RNA counts.]{lang=en} [پاک کردن اثر روز آزمایش از شمارش‌های آران‌ای.]{lang=fa}
+
+- [Batch effects found by machine learning](https://doi.org/10.1186/s12859-022-04775-y)
+
+  [Using sample quality to spot them.]{lang=en} [پیدا کردن اثر دسته از روی کیفیت نمونه.]{lang=fa}
+
+- [RNA-seq with microarrays, breast cancer](https://doi.org/10.1186/s12859-017-1925-0)
+
+  [Joining an old and a new kind of data.]{lang=en} [کنار هم گذاشتن داده قدیمی و جدید.]{lang=fa}
+
+- [RNA-seq with microarrays, pancreatic cancer](https://doi.org/10.3389/fgene.2021.663787)
+
+  [Another worked example of joining studies.]{lang=en} [یه مثال دیگه از ترکیب مطالعه‌ها.]{lang=fa}
+
+- [Meta-analysis of RNA-seq in livestock](https://doi.org/10.3389/fgene.2022.983043)
+
+  [How to combine many small studies.]{lang=en} [چطور چند مطالعه کوچیک رو با هم ترکیب کنیم.]{lang=fa}
+
+- [Mixing sequencing depths](https://bioinformatics.stackexchange.com/questions/20879/integrating-bulk-rna-seq-data-with-different-sequencing-depths-and-from-differen)
+
+  [A practical discussion. See also [Biostars](https://www.biostars.org/p/9556181/).]{lang=en} [یه بحث عملی. [بایواستارز (Biostars)](https://www.biostars.org/p/9556181/) رو هم ببین.]{lang=fa}
+
+- [Analysis of microarray data](https://www.ebi.ac.uk/training/online/courses/functional-genomics-ii-common-technologies-and-data-analysis-methods/microarrays/analysis-of-microarray-data/)
+
+  [For older datasets, still useful.]{lang=en} [برای داده‌های قدیمی‌تر، هنوز به درد می‌خوره.]{lang=fa}
+
+- [clusterProfiler](https://yulab-smu.top/biomedical-knowledge-mining-book/)
+
+  [What do my genes have in common?]{lang=en} [ژن‌هام چه وجه مشترکی دارن؟]{lang=fa}
+
+- [TCGA volcano plot](https://rdrr.io/bioc/TCGAbiolinks/man/TCGAVisualize_volcano.html)
+
+  [One function, one plot. The [TCGA barcode](https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/#reading-barcodes) explained.]{lang=en} [یه تابع، یه نمودار. اینجا هم [بارکد TCGA](https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/#reading-barcodes) رو توضیح می‌ده.]{lang=fa}
+
+## [Molecules in motion]{lang=en} [مولکول‌های در حرکت]{lang=fa} {#molecules}
+
+- [MD Tutorials](http://www.mdtutorials.com/)
+
+  [The usual first steps with GROMACS. Suggested by Mohammad.]{lang=en} [قدم‌های اول با گرومکس (GROMACS). پیشنهاد محمد.]{lang=fa}
+
+- [Learn-at-ease](https://www.youtube.com/@DweipayanG)
+
+  [Biochemistry and simulation. See [this playlist](https://www.youtube.com/playlist?list=PLNSfch27bUn1Q_dZEJGCAnfRw6qfX0Rsg) too. Suggested by Amir.]{lang=en} [بیوشیمی و شبیه‌سازی. [این فهرست پخش](https://www.youtube.com/playlist?list=PLNSfch27bUn1Q_dZEJGCAnfRw6qfX0Rsg) رو هم ببین. پیشنهاد امیر.]{lang=fa}
+
+- [Statistical Foundation for Molecular Dynamics](https://www.youtube.com/watch?v=XrdcGZppwI4)
+
+  [One MIT lecture on why it works.]{lang=en} [یه جلسه از ام‌آی‌تی درباره اینکه چرا جواب می‌ده.]{lang=fa}
+
+- [Computer Aided Drug Design](https://www.youtube.com/playlist?list=PLyqSpQzTE6M9FEUejpQGsxcaRmKB1SdcU)
+
+  [A full course from India.]{lang=en} [یه دوره کامل از هند.]{lang=fa}
+
+- [GROMACS manual](https://manual.gromacs.org/current/reference-manual/index.html)
+
+  [To look things up, not to read in order.]{lang=en} [برای پیدا کردن جواب، نه برای خوندن از اول تا آخر.]{lang=fa}
+
+- [LAMMPS tutorials](https://www.lammps.org/documentation/tutorials/)
+
+  [For materials as well as molecules.]{lang=en} [هم برای مواد، هم برای مولکول‌ها.]{lang=fa}
+
+- [Books on molecular dynamics](https://mattermodeling.stackexchange.com/questions/1697/references-for-molecular-dynamics)
+
+  [People recommend their favourites, among them [Allen and Tildesley](https://www.amazon.com/Computer-Simulation-Liquids-Science-Publications/dp/0198556454).]{lang=en} [آدم‌ها کتاب محبوبشون رو پیشنهاد دادن، مثل [آلن و تیلدزلی](https://www.amazon.com/Computer-Simulation-Liquids-Science-Publications/dp/0198556454).]{lang=fa}
+
+## [Python]{lang=en} [پایتون]{lang=fa} {#python}
+
+- [The Python Tutorial](https://docs.python.org/3/tutorial/)
+
+  [The official one. Good after your first week.]{lang=en} [آموزش رسمی. بعد از هفته اول خیلی به درد می‌خوره.]{lang=fa}
+
+- [Biopython Tutorial](https://biopython.org/docs/latest/Tutorial/index.html)
+
+  [Read and write biological files.]{lang=en} [خوندن و نوشتن فایل‌های زیستی.]{lang=fa}
+
+- [Biopython playlist](https://www.youtube.com/playlist?list=PLhYDP66xNTKRdtUM8ekEmq1fC0mosXrgn)
+
+  [The same tool in videos, by Lana Dominkovic.]{lang=en} [همون ابزار توی ویدیو، از لانا دومینکوویچ.]{lang=fa}
+
+- [Learn Biopython](https://www.udemy.com/course/learn-biopython/)
+
+  [A paid course on Udemy.]{lang=en} [یه دوره پولی توی یودمی (Udemy).]{lang=fa}
+
+## [R and statistics]{lang=en} [آر و آمار]{lang=fa} {#r-and-statistics}
+
+- [Modern Statistics for Modern Biology](https://www.huber.embl.de/msmb/)
+
+  [Statistics through real biological data. Free book.]{lang=en} [آمار با داده‌های واقعی زیستی. کتاب رایگان.]{lang=fa}
+
+- [Hands-On Programming with R](https://rstudio-education.github.io/hopr/)
+
+  [For people who have never coded.]{lang=en} [برای کسی که تا حالا کد ننوشته.]{lang=fa}
+
+- [R for Data Science](https://r4ds.hadley.nz/)
+
+  [Bring data in, tidy it, plot it.]{lang=en} [داده رو بیار، مرتبش کن، بکشش.]{lang=fa}
+
+- [R Cookbook](https://rc2e.com/)
+
+  [Small recipes for daily problems.]{lang=en} [دستورهای کوتاه برای مشکل‌های هرروزه.]{lang=fa}
+
+- [ggplot2](https://ggplot2-book.org/)
+
+  [The book of the famous plotting tool.]{lang=en} [کتاب ابزار معروف رسم نمودار.]{lang=fa}
+
+- [Advanced R](https://adv-r.hadley.nz/)
+
+  [When you want to know why R behaves like that.]{lang=en} [وقتی می‌خوای بدونی چرا آر این‌جوری رفتار می‌کنه.]{lang=fa}
+
+- [Text Mining with R](https://www.tidytextmining.com/)
+
+  [Turn a pile of text into a table.]{lang=en} [یه عالمه متن رو به جدول تبدیل کن.]{lang=fa}
+
+- [Awesome R data visualisation](https://github.com/krzjoa/awesome-r-dataviz)
+
+  [A long list of plotting tools.]{lang=en} [یه فهرست بلند از ابزارهای رسم نمودار.]{lang=fa}
+
+## [Lists of lists]{lang=en} [فهرست فهرست‌ها]{lang=fa} {#lists}
+
+- [Awesome Bioinformatics](https://github.com/danielecook/Awesome-Bioinformatics)
+
+  [Mostly tools for the command line.]{lang=en} [بیشتر ابزارهای خط فرمان.]{lang=fa}
+
+- [Awesome computational biology](https://github.com/inoue0426/awesome-computational-biology)
+
+  [Databases, software and papers.]{lang=en} [پایگاه داده، نرم‌افزار و مقاله.]{lang=fa}
+
+- [openbiox bioinformatics list](https://github.com/openbiox/awosome-bioinformatics)
+
+  [Resources for learning.]{lang=en} [منابع یادگیری.]{lang=fa}
+
+- [Awesome](https://github.com/sindresorhus/awesome)
+
+  [Lists about almost anything.]{lang=en} [فهرست درباره تقریبا همه چیز.]{lang=fa}
+
+- [bioinformatics.org](https://www.bioinformatics.org/)
+
+  [An old community, still open.]{lang=en} [یه جمع قدیمی که هنوز بازه.]{lang=fa}
+
+## [Papers in this book]{lang=en} [مقاله‌های این کتاب]{lang=fa} {#book-papers}
+
+### [Where to begin]{lang=en} [از کجا شروع کنیم]{lang=fa}
 
 - [Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510). Wilson and others. PLOS Computational Biology, 2017
 - [Molecular Structure of Nucleic Acids](https://doi.org/10.1038/171737a0). Watson, Crick. Nature, 1953
 - [The inscription DPa](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/). Livius.org
 
-## [Biology]{lang=en} [زیست‌شناسی]{lang=fa}
+### [Biology]{lang=en} [زیست‌شناسی]{lang=fa}
 
 - [Central Dogma of Molecular Biology](https://doi.org/10.1038/227561a0). Crick. Nature, 1970
 - [Gene Mutations in Human Haemoglobin](https://doi.org/10.1038/180326a0). Ingram. Nature, 1957
 - [The Human Cell Atlas](https://doi.org/10.7554/eLife.27041). Regev and others. eLife, 2017
 
-## [Mathematics]{lang=en} [ریاضی]{lang=fa}
+### [Luck and numbers]{lang=en} [شانس و عددها]{lang=fa}
 
 - [Importance of being uncertain](https://doi.org/10.1038/nmeth.2613). Krzywinski, Altman. Nature Methods, 2013
 - [The ASA Statement on p-Values](https://doi.org/10.1080/00031305.2016.1154108). Wasserstein, Lazar. The American Statistician, 2016
@@ -35,13 +463,13 @@ page-layout: custom
 - [What is principal component analysis?](https://doi.org/10.1038/nbt0308-303). Ringnér. Nature Biotechnology, 2008
 - [Why Most Published Research Findings Are False](https://doi.org/10.1371/journal.pmed.0020124). Ioannidis. PLOS Medicine, 2005
 
-## [Computing]{lang=en} [محاسبات]{lang=fa}
+### [Thinking in steps]{lang=en} [فکر کردن قدم‌به‌قدم]{lang=fa}
 
 - [Basic local alignment search tool](https://doi.org/10.1016/S0022-2836(05)80360-2). Altschul and others. Journal of Molecular Biology, 1990
 - [Ten Simple Rules for Taking Advantage of Git and GitHub](https://doi.org/10.1371/journal.pcbi.1004947). Perez-Riverol and others. PLOS Computational Biology, 2016
 - [Array programming with NumPy](https://doi.org/10.1038/s41586-020-2649-2). Harris and others. Nature, 2020
 
-## [Omics]{lang=en} [اومیکس]{lang=fa}
+### [Counting molecules]{lang=en} [شمردن مولکول‌ها]{lang=fa}
 
 - [Current best practices in single-cell RNA-seq analysis: a tutorial](https://doi.org/10.15252/msb.20188746). Luecken, Theis. Molecular Systems Biology, 2019
 - [Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2](https://doi.org/10.1186/s13059-014-0550-8). Love, Huber, Anders. Genome Biology, 2014
@@ -51,7 +479,7 @@ page-layout: custom
 - [Microbiome Datasets Are Compositional: And This Is Not Optional](https://doi.org/10.3389/fmicb.2017.02224). Gloor and others. Frontiers in Microbiology, 2017
 - [Network biology: understanding the cell’s functional organization](https://doi.org/10.1038/nrg1272). Barabási, Oltvai. Nature Reviews Genetics, 2004
 
-## [Models]{lang=en} [مدل‌ها]{lang=fa}
+### [Models]{lang=en} [مدل‌ها]{lang=fa}
 
 - [A synthetic oscillatory network of transcriptional regulators](https://doi.org/10.1038/35002125). Elowitz, Leibler. Nature, 2000
 - [Network motifs: theory and experimental approaches](https://doi.org/10.1038/nrg2102). Alon. Nature Reviews Genetics, 2007
@@ -61,7 +489,7 @@ page-layout: custom
 - [Molecular phylogenetics: principles and practice](https://doi.org/10.1038/nrg3186). Yang, Rannala. Nature Reviews Genetics, 2012
 - [A contribution to the mathematical theory of epidemics](https://doi.org/10.1098/rspa.1927.0118). Kermack, McKendrick. Proceedings of the Royal Society A, 1927
 
-## [Working at scale]{lang=en} [کار در مقیاس بزرگ]{lang=fa}
+### [Work others can repeat]{lang=en} [کاری که بشه تکرارش کرد]{lang=fa}
 
 - [Nextflow enables reproducible computational workflows](https://doi.org/10.1038/nbt.3820). Di Tommaso and others. Nature Biotechnology, 2017
 - [Sustainable data analysis with Snakemake](https://doi.org/10.12688/f1000research.29032.2). Mölder and others. F1000Research, 2021
@@ -69,7 +497,7 @@ page-layout: custom
 - [Beyond Bar and Line Graphs](https://doi.org/10.1371/journal.pbio.1002128). Weissgerber and others. PLOS Biology, 2015
 - [The FAIR Guiding Principles](https://doi.org/10.1038/sdata.2016.18). Wilkinson and others. Scientific Data, 2016
 
-## [Designing life]{lang=en} [طراحی زیستی]{lang=fa}
+### [Designing life]{lang=en} [طراحی زیستی]{lang=fa}
 
 - [A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity](https://doi.org/10.1126/science.1225829). Jinek and others. Science, 2012
 - [A brief history of synthetic biology](https://doi.org/10.1038/nrmicro3239). Cameron, Bashor, Collins. Nature Reviews Microbiology, 2014
@@ -78,14 +506,16 @@ page-layout: custom
 - [CPIC: Clinical Pharmacogenetics Implementation Consortium](https://doi.org/10.1038/clpt.2010.279). Relling, Klein. Clinical Pharmacology & Therapeutics, 2011
 - [De novo design of protein structure and function with RFdiffusion](https://doi.org/10.1038/s41586-023-06415-8). Watson and others. Nature, 2023
 
-## [Nextflow]{lang=en} [نکست فلو]{lang=fa}
+### [Nextflow]{lang=en} [نکست فلو]{lang=fa}
 
 - [The nf-core framework for community-curated bioinformatics pipelines](https://doi.org/10.1038/s41587-020-0439-x). Ewels and others. Nature Biotechnology, 2020
 - [The story of Nextflow: Building a modern pipeline orchestrator](https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator). Paolo Di Tommaso. eLife Labs, 2021
 - [Making Agentic Data Analysis Reproducible and Scalable with Nextflow](https://seqera.io/blog/agentic-nextflow/). Paolo Di Tommaso. Seqera, 2026
 
-## [Inside a tissue]{lang=en} [درون بافت]{lang=fa}
+### [Inside a tissue]{lang=en} [توی بافت]{lang=fa}
 
+- [Orchestrating Spatial Transcriptomics Analysis with Bioconductor](https://doi.org/10.1101/2025.11.20.688607). Crowell and others. bioRxiv, 2025
+- [Best practices for single-cell analysis across modalities](https://doi.org/10.1038/s41576-023-00586-w). Heumos and others. Nature Reviews Genetics, 2023
 - [Visualization and analysis of gene expression in tissue sections by spatial transcriptomics](https://doi.org/10.1126/science.aaf2403). Ståhl and others. Science, 2016
 - [Exploring tissue architecture using spatial transcriptomics](https://doi.org/10.1038/s41586-021-03634-9). Rao and others. Nature, 2021
 - [Museum of spatial transcriptomics](https://doi.org/10.1038/s41592-022-01409-2). Moses, Pachter. Nature Methods, 2022
@@ -94,323 +524,23 @@ page-layout: custom
 - [High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis](https://doi.org/10.1038/s41467-023-43458-x). Janesick and others. Nature Communications, 2023
 - [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2). Squair and others. Nature Communications, 2021
 
-## [Optimal transport]{lang=en} [انتقال بهینه]{lang=fa}
+### [Optimal transport]{lang=en} [انتقال بهینه]{lang=fa}
 
 - [Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming](https://doi.org/10.1016/j.cell.2019.01.006). Schiebinger and others. Cell, 2019
 - [Optimal transport for single-cell and spatial omics](https://doi.org/10.1038/s43586-024-00334-2). Bunne and others. Nature Reviews Methods Primers, 2024
 - [Computational Optimal Transport](https://doi.org/10.1561/2200000073). Peyré, Cuturi. Foundations and Trends in Machine Learning, 2019
 
-## [Research with AI]{lang=en} [پژوهش با هوش مصنوعی]{lang=fa}
+### [Research with AI]{lang=en} [پژوهش با هوش مصنوعی]{lang=fa}
 
+- [A guide to machine learning for biologists](https://doi.org/10.1038/s41580-021-00407-0). Greener and others. Nature Reviews Molecular Cell Biology, 2022
 - [Rethinking bioinformatics expertise in the era of artificial intelligence](https://doi.org/10.1038/s41746-026-02777-1). Goh and others. npj Digital Medicine, 2026
 - [The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies](https://doi.org/10.1038/s41586-025-09442-9). Swanson and others. Nature, 2025
 - [Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation](https://doi.org/10.1038/s41587-025-02777-8). Viñas Torné and others. Nature Biotechnology, 2025
 - [DeepScribe: Localization and Classification of Elamite Cuneiform Signs Via Deep Learning](https://arxiv.org/abs/2306.01268). Williams and others. arXiv, 2023
 
-## [Working With HPC]{lang=en} [رایانش پرقدرت (HPC)]{lang=fa}
-- <https://epcced.github.io/hpc-intro/12-cluster/index.html>
-
-
-## [YouTube Channels]{lang=en} [کانال‌های یوتیوب]{lang=fa}
-- [Bioinformatics DotCa](https://www.youtube.com/@bioinformaticsdotca)  
-  [Bioinformatics.ca is dedicated to creating and maintaining a skilled bioinformatics workforce through open content.  Our workshops are recorded and posted here and our materials can be found at https://bioinformaticsdotca.github.io.]{lang=en} [آموزش آزاد بیوانفورماتیک و کارگاه‌های عملی کانادا]{lang=fa}
-
-- [Pine Biotech](https://www.youtube.com/@omicslogic)  
-  [Really a good page!]{lang=en} [دوره‌ها و گفتگوهای آموزشی درباره تحلیل داده‌های زیستی]{lang=fa}
-
-- [Sanbomics](https://www.youtube.com/@sanbomics)  
-  [Bioinformatics tutorials with a focus on next-generation sequencing analysis. Topics cover RNAseq, single-cell RNAseq, linux/shell usage, python, R, phylogenetics, alignments, and more.]{lang=en} [آموزش توالی‌یابی، داده‌های تک‌سلولی، لینوکس، پایتون و آر]{lang=fa}
-
-- [Stat Genetics](https://www.youtube.com/@statgenetics7923)  
-  [Genomics, Transcriptomics, Linuc, etc.]{lang=en} [ژنتیک آماری، ژنوم و کار با خط فرمان]{lang=fa}
-
-- [Bioinformagician](https://www.youtube.com/@Bioinformagician)  
-  [a new page uploading bioinformatics videos(Suggested)]{lang=en} [ویدیوهای آموزشی بیوانفورماتیک]{lang=fa}
-
-- [Farhan Haq](https://www.youtube.com/@FarhanHaqj)  
-  [The channel is dedicated for developing skilled bioinformatics students and researchers. Our lectures and tutorials from interdisciplinary fields are recorded and uploaded here. The administrator and main instructor of this channel is a Professor of Bioinformatics in a renowned university of Pakistan.]{lang=en} [درس‌های بیوانفورماتیک برای دانشجوها]{lang=fa}
-
-- [OMGenomics](https://www.youtube.com/@OMGenomics)  
-  [Bioinformatics discussions and training videos.Hosted by Maria Nattestad.]{lang=en} [گفتگو و آموزش بیوانفورماتیک با ماریا ناتستاد]{lang=fa}
-
-- [OGGY INFORMATICS](https://www.youtube.com/@oggyinformatics)  
-  [a new page uploading bioinformatics videos]{lang=en} [ویدیوهای آموزشی برای آشنایی با این حوزه]{lang=fa}
-
-- [Danny Arends](https://youtube.com/@DannyArends)  
-  [World-class geneticist, Lecturencer, ESPRIT Fanboy, and Associate Professor in Bioinformatics at Northumbria University. I live-stream my lectures (R programming & Bioinformatics) for MSc and PhD students on YouTube. I create educational streams about my work on genetics and multi-omics analysis using amongst others DNA and RNA sequencing techniques. Occasionally, you can find me playing games on my Twitch.tv channel.]{lang=en} [درس‌های دنی آرندز درباره ژنتیک، برنامه‌نویسی با آر و تحلیل داده‌های چندلایه]{lang=fa}
-
-- [Statistics & Theory](https://youtube.com/@VahidAryadoust)  
-  [a YouTube channel dedicated to promoting and propagating anything scientific about language in general and quantitative and assessment methods in particular.]{lang=en} [آمار و روش‌های سنجش در پژوهش زبان]{lang=fa}
-
-- [Bioinformatica](https://www.youtube.com/@BioinformaticaYT)  
-  ["BIOINFORMATICA" is an initiative to provide quality videos on bioinformatics related topics for a better understanding of the students who are studying bioinformatics or those who want to join bioinformatics.]{lang=en} [آشنایی با مفاهیم بیوانفورماتیک برای تازه‌کارها]{lang=fa}
-
-
-- [Data Science Bioinformatics](https://www.youtube.com/channel/UC8HVUWFcUhEGmt_flxUa_9g)  
-  [This channel aims to provide best possible information related to Bioinformatics and data science.]{lang=en} [آموزش علم داده و بیوانفورماتیک]{lang=fa}
-
-- [Bioinformatics Coach](https://www.youtube.com/@bioinformaticscoach/)  
-  [This Channels provides tutorials on bioinformatics and big data analysis. The content is suitable for both beginners and advanced learners.]{lang=en} [آموزش تحلیل داده‌های حجیم برای سطح مقدماتی و پیشرفته]{lang=fa}
-
-- [Fenyo Lab](https://www.youtube.com/@fenyolab8658)  
-  [Gene Expression Analysis]{lang=en} [تحلیل بیان ژن]{lang=fa}
-
-- [rebelScience](https://www.youtube.com/@rebelScience/)  
-  [dedicated to all things Programming, Bioinformatics, Machine Learning and Open-Source Software.]{lang=en} [برنامه‌نویسی، یادگیری ماشین و نرم‌افزار متن‌باز]{lang=fa}
-
-- [Niema Moshiri](https://www.youtube.com/@niemasd)  
-  [Mostly Genomics]{lang=en} [بیشتر درباره ژنوم]{lang=fa}
-
-- [Michael Gonzalez](https://www.youtube.com/@michaelgonzalez7296)  
-  [Genomics and Transcriptomics (Suggested)]{lang=en} [ژنوم و رونوشت‌های سلولی]{lang=fa}
-
-- [X-omics](https://www.youtube.com/@x-omics2154)  
-  [The project aims to establish a X-omics research infrastructure across the Netherlands consisting of several existing facilities with various expertise's related to molecular biology research (genomics, proteomics, metabolomics and data integration & analysis).]{lang=en} [آشنایی با ادغام لایه‌های مختلف داده‌های زیستی در هلند]{lang=fa}
-
-- [profbiot](https://www.youtube.com/@profbiot)  
-  [Bioinformatics and R]{lang=en} [بیوانفورماتیک با آر]{lang=fa}
-
-- [Learn-at-ease](https://www.youtube.com/@DweipayanG)  
-  [Very useful videos about biochemistry and Bioinformatics (especcially MD and structural biology) [Thanks to Amir].]{lang=en} [بیوشیمی، زیست‌شناسی ساختاری و دینامیک مولکولی، به پیشنهاد امیر]{lang=fa}
-
-- [Immune Epitope Database](https://www.youtube.com/@immuneepitopedatabase4682)  
-  [The Immune Epitope Database and Analysis Resource (IEDB) serves the scientific community as an online, freely available, one-stop resource to advance immunology research.]{lang=en} [معرفی پایگاه داده اپی‌توپ‌های ایمنی (IEDB)]{lang=fa}
-
-- [Sanket Bapat](https://www.youtube.com/@sanketbapat)  
-  [Hi, Dr. Sanket Bapat here, I make Bioinformatics video lectures and tutorials for students and everyone who is new to this field!]{lang=en} [درس‌های مقدماتی بیوانفورماتیک با سانکت باپات]{lang=fa}
-
-- [Bio-Informatics - IITM](https://www.youtube.com/@bio-informatics-iitm6423/)
-
-- [Bioinformatics Tools - Explanation](https://www.youtube.com/@bioinformaticstools-explan5733)
-
-- [Yann Academy](https://www.youtube.com/@yannacademy)
-
-- [Scribbles in Bioinformatics](https://www.youtube.com/@scribblesinbioinformatics6246)
-
-- [OmicsLogic](https://www.youtube.com/@omicslogic)  
-  [Our core technology is a research platform design to simplify processing, integration and mining of big biomedical data - especially molecular data like NGS, Mass-Spec and structural biology.]{lang=en} [آموزش تحلیل داده‌های زیستی و آشنایی با اومیکس]{lang=fa}
-
-- [Michael Edwards](https://www.youtube.com/@MichaelEdwardsbioinfo/)  
-  [I am founder and CEO of the data analytics company, Bioinfo Solutions LLC, where I specialize in extracting wisdom out of a sea of information.]{lang=en} [تحلیل و تفسیر داده‌های بزرگ با مایکل ادواردز]{lang=fa}
-
-##### [Selected playlists]{lang=en} [فهرست‌های پخش پیشنهادی]{lang=fa}
-- [Bioinformatics for precision medicine 2020](https://www.youtube.com/playlist?list=PLtfyFsgaWppZeCE-eNSqLmVrRkadUJMbL)
-
-- [Biochemistry bootcamp](https://youtube.com/playlist?list=PLffXXtqYi9Pd26tkd-hCsTs4YiDu0I5Ns)
-
-- [Epigenetics explained](https://www.youtube.com/playlist?list=PLXwHgASiClJkl89UbCgm5Fc28DtEwGpS5)
-
-- [Popular Programming Courses by freecodecamp](https://www.youtube.com/playlist?list=PLWKjhJtqVAblfum5WiQblKPwIbqYXkDoC)
-
-
-## [Courses in Persian]{lang=en} [منابع فارسی]{lang=fa} {#persian-resources}
-
-- [[Ali Sharifi-Zarchi’s courses on Telegram]{lang=en} [دوره‌های علی شریفی زارچی در تلگرام]{lang=fa}](https://t.me/SharifiZarchiCourses)
-
-  [For bioinformatics, try the [introductory course](https://maktabkhooneh.org/course/%D9%85%D9%82%D8%AF%D9%85%D9%87-%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D8%AF%D9%87-%D8%B2%DB%8C%D8%B3%D8%AA%DB%8C-mk374/) on Maktabkhooneh, then the [advanced course](https://maktabkhooneh.org/course/%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA%D9%87-mk375/).]{lang=en} [برای بیوانفورماتیک، می‌تونی توی مکتب‌خونه از [دوره مقدماتی](https://maktabkhooneh.org/course/%D9%85%D9%82%D8%AF%D9%85%D9%87-%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D8%AF%D9%87-%D8%B2%DB%8C%D8%B3%D8%AA%DB%8C-mk374/) شروع کنی و بعد بری سراغ [دوره پیشرفته](https://maktabkhooneh.org/course/%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA%D9%87-mk375/).]{lang=fa}
-
-- [Bioinformatics with Dr. Farshid Noorbakhsh](https://www.aparat.com/TUMS_Immunology/playlists)\
-  [This is the link for the playlists in TUMS Immuno Aparat Channel. Consider viewing the courses based on your need!]{lang=en} [مجموعه درس‌های ایمنی‌شناسی دانشگاه علوم پزشکی تهران در آپارات]{lang=fa}
-
-- [Bioskill with Dr. Milad Ghafoori](https://www.youtube.com/bioskill)\
-  [Learn structural biology with dear Milad for free!]{lang=en} [آموزش رایگان زیست‌شناسی ساختاری با میلاد غفوری]{lang=fa}
-
-## [GitHub Repositories]{lang=en} [مخزن‌های گیت‌هاب]{lang=fa}
-
-- [Open Source Society University_Bioinformatics](https://github.com/ossu/bioinformatics)  
-  [This is a solid path for those of you who want to complete a Bioinformatics course on your own time, for free, with courses from the best universities in the World.]{lang=en} [مسیر رایگان خودآموز با دوره‌های دانشگاهی]{lang=fa}
-
-- [Awesome Series](https://github.com/sindresorhus/awesome)   
-  [a great curated collection series for many things...]{lang=en} [فهرست‌های موضوعی منابع منتخب]{lang=fa}
-
-[Three collections to explore]{lang=en} [سه مجموعه برای شروع جستجو]{lang=fa}
-
-- [openbiox-awosome-bioinformatics](https://github.com/openbiox/awosome-bioinformatics)  
-  [A curated list of resources for learning bioinformatics.]{lang=en} [منابع یادگیری بیوانفورماتیک]{lang=fa}
-
-- [inoue0426-awesome-computational-biology](https://github.com/inoue0426/awesome-computational-biology)  
-  [A knowledge collection of databases, software and papers related to computational biology.]{lang=en} [پایگاه‌های داده، نرم‌افزار و مقاله در زیست‌شناسی محاسباتی]{lang=fa}
-
-- [danielecook-awosome-bioinformatics](https://github.com/danielecook/Awesome-Bioinformatics)  
-  [A curated list of awesome Bioinformatics software, resources, and libraries. Mostly command line based, and free or open-source.]{lang=en} [ابزارها و کتابخانه‌های بیوانفورماتیک، بیشتر برای خط فرمان]{lang=fa}
-
-- [awesome-r-dataviz](https://github.com/krzjoa/awesome-r-dataviz)  
-  [A Curated resources for Data Visualization, Drawing & Publishing in R]{lang=en} [منابع رسم نمودار و آماده کردن شکل برای انتشار با آر]{lang=fa}
-
-- [Introduction to R and differential gene expression (DGE) analysis](https://github.com/hbctraining/Intro-to-R-with-DGE)
-
-  [Harvard Chan Bioinformatics Core](https://hbctraining.github.io/main/)
-  
-## [Courses]{lang=en} [دوره‌ها]{lang=fa}
-
-- [Foundations Of Computational And Systems Biology](https://ocw.mit.edu/courses/7-91j-foundations-of-computational-and-systems-biology-spring-2014/)  
-  [MIT OCW / This course is an introduction to computational biology emphasizing the fundamentals of nucleic acid and protein sequence and structural analysis; it also includes an introduction to the analysis of complex biological systems. Topics covered in the course include principles and methods used for sequence alignment, motif finding, structural modeling, structure prediction and network modeling, as well as currently emerging research areas. 7.91J | Spring 2014 | Graduate]{lang=en} [دوره زیست‌شناسی محاسباتی دانشگاه ام‌آی‌تی در بهار ۲۰۱۴، از تحلیل توالی تا مدل‌سازی و شبکه‌ها]{lang=fa}
-
-- [COURSERA_Python for Genomic Data Science](https://www.coursera.org/learn/python-genomics)
-
-## [Books]{lang=en} [کتاب‌ها]{lang=fa}
-##### [Learn R programming for FREE]{lang=en} [آموزش رایگان آر (R)]{lang=fa}
-- [Hands-On Programming with R](https://rstudio-education.github.io/hopr/)  
-  [This is the website for "Hands-On Programming with R". This book will teach you how to program in R, with hands-on examples. He wrote it for non-programmers to provide a friendly introduction to the R language.]{lang=en} [اولین تجربه برنامه‌نویسی با آر برای کسی که قبلا کد ننوشته]{lang=fa}
-
-- [R for Data Science (1e)](https://r4ds.had.co.nz/)  
-  [This is the website for the first edition of "R for Data Science", published January 2017.]{lang=en} [ویرایش اول کتاب علم داده با آر]{lang=fa}
-
-- [R for Data Science (2e)](https://r4ds.hadley.nz/)  
-  [This is the website for the work-in-progress 2nd edition of "R for Data Science". This book will teach you how to do data science with R: You'll learn how to get your data into R, get it into the most useful structure, transform it and visualize.]{lang=en} [ویرایش دوم، از وارد کردن و مرتب کردن داده تا تبدیل و رسم نمودار]{lang=fa}
-
-- [Advanced R (1e)](http://adv-r.had.co.nz/)  
-  [This is the companion website for "Advanced R", a book in Chapman & Hall's R Series. The book is designed primarily for R users who want to improve their programming skills and understanding of the language.]{lang=en} [مفاهیم پیشرفته برنامه‌نویسی با آر]{lang=fa}
-
-- [Advanced R (2e)](https://adv-r.hadley.nz/)  
-  [This is the website for 2nd edition of "Advanced R", a book in Chapman & Hall's R Series. The book is designed primarily for R users who want to improve their programming skills and understanding of the language.]{lang=en} [ویرایش دوم کتاب آر پیشرفته]{lang=fa}
-
-- [ggplot2: Elegant Graphics for Data Analysis (3e)](https://ggplot2-book.org/)  
-  [This is the on-line version of work-in-progress 3rd edition of "ggplot2: elegant graphics for data analysis" published by Springer.]{lang=en} [ویرایش سوم کتاب رسم نمودار با جی‌جی‌پلات (ggplot2)]{lang=fa}
-
-- [R Cookbook, 2nd Edition](https://rc2e.com/)  
-  [This book is full of how-to recipes, each of which solves a specific problem. The recipe includes a quick introduction to the solution followed by a discussion that aims to unpack the solution and give you some insight into how it works. We know these recipes are useful and we know they work, because we use them ourselves.]{lang=en} [دستور کارهای کوتاه برای حل مسائل رایج رسم نمودار]{lang=fa}
-
-- [Text Mining with R: A Tidy Approach](https://www.tidytextmining.com/)  
-  [This book serves as an introduction of text mining using the tidytext package and other tidy tools in R. The functions provided by the tidytext package are relatively simple; what is important are the possible applications. Thus, this book provides compelling examples of real text mining problems.]{lang=en} [متن‌کاوی در آر با بسته تایدی‌تکست (tidytext)]{lang=fa}
-
-
-## [Papers]{lang=en} [مقاله‌ها]{lang=fa}
-- [A guide to machine learning for biologists](https://www.nature.com/articles/s41580-021-00407-0)
-
-_Joe G. Greener, Shaun M. Kandathil, Lewis Moffat & David T. Jones 
-Nature Reviews Molecular Cell Biology volume 23, pages40–55 (2022)_
-
-- [Differential expression analysis for sequence count data](https://genomebiology.biomedcentral.com/articles/10.1186/gb-2010-11-10-r106)  
-  Anders, S., Huber, W. Genome Biol 11, R106 (2010)
-
-
-#### [Meta analysis bioinformatics (integration datasets)]{lang=en} [فراتحلیل و ترکیب مجموعه داده‌ها]{lang=fa}
-
-- [Recent developments and future directions in meta-analysis of differential gene expression in livestock RNA-Seq](https://www.frontiersin.org/articles/10.3389/fgene.2022.983043/full) 
-
-
-- [Batch effect detection and correction in RNA-seq data using machine-learning-based automated assessment of quality](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-022-04775-y) 
-
-
-- [Integration of RNA-Seq data with heterogeneous microarray data for breast cancer profiling](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1925-0)
-
-- [Integrated Analysis of Microarray and RNA-Seq Data for the Identification of Hub Genes and Networks Involved in the Pancreatic Cancer](https://www.frontiersin.org/articles/10.3389/fgene.2021.663787/full)
-
-- [ComBat-seq: batch effect adjustment for RNA-seq count data](https://academic.oup.com/nargab/article/2/3/lqaa078/5909519)
-
-- [A benchmark of batch-effect correction methods for single-cell RNA sequencing data](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1850-9)
-
-- [Batch effect in integrated RNA-seq analysis_Biostars](https://www.biostars.org/p/9556181/)
-
-- [Integrating bulk RNA-Seq data with different sequencing depths and from different sources_bioinformatics.stackexchange](https://bioinformatics.stackexchange.com/questions/20879/integrating-bulk-rna-seq-data-with-different-sequencing-depths-and-from-differen)
-
-## [Vignettes and Websites]{lang=en} [راهنماهای عملی و وب‌سایت‌ها]{lang=fa}
-- [clusterProfiler](http://yulab-smu.top/clusterProfiler-book/)  
-  [clusterProfiler is an R package that implements methods to analyze and visualize functional profiles of genomic coordinates (supported by ChIPseeker), gene and gene clusters]{lang=en} [مقایسه و تفسیر کارکرد گروه‌های ژن]{lang=fa}
-
-- [MD Tutorials](http://www.mdtutorials.com/)   
-  [On this site, you will find tutorials written for various molecular dynamics programs. This site is still very much under construction, so please check back frequently for updates.]{lang=en} [راهنمای کار با نرم‌افزارهای دینامیک مولکولی]{lang=fa}
-
-- [Massive open online course (MOOC)](https://www.mooc.org/)  
-  [MOOC.org is an extension of edX.org, a leader in online courses. Whether you're interested in learning for yourself, leveraging online courses to educate your workforce, or creating a MOOC, edX can help.]{lang=en} [دوره‌های آزاد آنلاین]{lang=fa}
-
-## [R packages]{lang=en} [بسته‌های آر (R)]{lang=fa}
-- [TCGAVisualize_volcano](https://rdrr.io/bioc/TCGAbiolinks/man/TCGAVisualize_volcano.html)  
-  [Creates a volcano plot for DNA methylation or expression]{lang=en} [نمودار آتشفشانی برای نمایش تغییر متیلاسیون یا بیان ژن]{lang=fa}
-
-
-## [Miscellaneous]{lang=en} [منابع بیشتر]{lang=fa}
-
-- [Welcome to Galaxy Training!](https://training.galaxyproject.org/training-material/)
-
-- [bioinformatics.org](https://www.bioinformatics.org/)
-
-
-- [15 Best Bioinformatics Youtube Channels For Training](https://interestedvideos.com/bioinformatics-youtube-channels/)  
-  [As it says in the title!]{lang=en} [فهرست کانال‌های آموزشی بیوانفورماتیک]{lang=fa}
-
-
-##### [Become a graphic designer as a biologist]{lang=en} [طراحی علمی برای زیست‌شناس‌ها]{lang=fa}
-- [DrawBioMed](https://youtube.com/@DrawBioMed)  
-  [The scientific illustration channel for scientists]{lang=en} [آموزش تصویرسازی علمی]{lang=fa}
-
-- [Animated biology With arpan](https://youtube.com/@animatedbiologywitharpan)  
-  [Ideas for your design + learn basic biology]{lang=en} [ایده‌هایی برای طراحی و مرور مفاهیم زیست‌شناسی]{lang=fa}
-
-- [Nikolay's Genetics Lessons](https://www.youtube.com/@GeneticsLessons)  
-  [This YouTube Channel is designed to provide students with a basic understanding of the concepts of human genetics and genomics, in preparation for later application in the context of human development and congenital and acquired disease.]{lang=en} [مبانی ژنتیک انسان و کاربردهای اون در درک بیماری‌ها]{lang=fa}
-
-
-- [Biology Lectures](https://www.youtube.com/@BiologyLectures)
-
-  [Lectures on biology, microbiology and immunology.]{lang=en} [درس‌های زیست، میکروب‌شناسی و ایمنی‌شناسی]{lang=fa}
-
-- [the bumbling biochemist](https://www.youtube.com/@thebumblingbiochemist)  
-  [Just a postdoc trying to make biochemistry fun and accessible for all.]{lang=en} [بیوشیمی با مثال‌های ساده]{lang=fa}
-
-
-- [TCGA Barcode](https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/#reading-barcodes)
-
-- [Differential gene expression](https://nbisweden.github.io/workshop-scRNAseq/)  
-  [By NBIS - National Bioinformatics Infrastructure Sweden]{lang=en} [زیرساخت ملی بیوانفورماتیک سوئد]{lang=fa}
-
-- [Seurat](https://satijalab.org/seurat/)
-
-- [Removing low count genes for RNA-seq downstream analysis](https://seqqc.wordpress.com/2020/02/17/removing-low-count-genes-for-rna-seq-downstream-analysis/)
-
-- [RNA-seq analysis in R](https://sbc.shef.ac.uk/prostate-bioinformatics/rna-seq-preprocessing.nb.html)
-
-- [Chapter 4 Differential expression analysis](https://uclouvain-cbio.github.io/WSBIM2122/sec-rnaseq.html)  
-  [Omics Data Analysis by Laurent Gatto]{lang=en} [درس تحلیل داده‌های اومیکس از لوران گاتو]{lang=fa}
-
-- [Analysis of microarray data](https://www.ebi.ac.uk/training/online/courses/functional-genomics-ii-common-technologies-and-data-analysis-methods/microarrays/analysis-of-microarray-data/)  
-  [EBI , Functional genomics II, Common technologies and data analysis methods]{lang=en} [آموزش تحلیل ریزآرایه از موسسه بیوانفورماتیک اروپا]{lang=fa}
-
-
-## [Topic Based]{lang=en} [منابع موضوعی]{lang=fa}
-
-#### [Molecular Dynamics Simulation]{lang=en} [شبیه‌سازی دینامیک مولکولی]{lang=fa}
-
-- [a Good Playlist on YouTube (Learn-at-ease)](https://youtube.com/playlist?list=PLNSfch27bUn1Q_dZEJGCAnfRw6qfX0Rsg&si=J4FMbCqA7LwFUrXX)   
-  [Thanks to Amir]{lang=en} [به پیشنهاد امیر]{lang=fa}
-
-
-- [MDTutorials](http://www.mdtutorials.com)   
-  [Thanks to Mohammad]{lang=en} [به پیشنهاد محمد]{lang=fa}
-
-- [Computer Aided Drug Design](https://www.youtube.com/playlist?list=PLyqSpQzTE6M9FEUejpQGsxcaRmKB1SdcU)  
-  [NPTEL-NOC IITM]{lang=en} [دوره موسسه فناوری هند در مدرس]{lang=fa}
-
-- [Quora Ideas](https://www.quora.com/How-can-I-learn-how-to-perform-molecular-dynamics-simulations-What-are-some-good-sources-for-learning-about-this-field) 
-
-- [Matter Modeling Ideas](https://mattermodeling.stackexchange.com/questions/1697/references-for-molecular-dynamics) 
-
-
-- [GROMACS Reference Manual](https://manual.gromacs.org/current/reference-manual/index.html) 
-
-- [LAMMPS Tutorials](https://www.lammps.org/tutorials.html) 
-
-- [Classical Allen-Tildesley book, Computer Simulation of Liquids](https://www.amazon.com/Computer-Simulation-Liquids-Science-Publications/dp/0198556454) 
-
-
-- [Statistical foundation video by MIT OCW](https://youtu.be/XrdcGZppwI4?si=tqDyCbIHHdkczHzk) 
-
-
-#### [Biopython]{lang=en} [بایوپایتون (Biopython)]{lang=fa}
-
-- [YouTube playlist](https://youtube.com/playlist?list=PLhYDP66xNTKRdtUM8ekEmq1fC0mosXrgn&si=JvC_4op2oEgNRCZv)
-  [A Good Playlist by Lana Dominkovic for biopython]{lang=en} [آموزش بایوپایتون با لانا دومینکوویچ]{lang=fa}
-
-
-- [Biopython Tutorial](https://biopython.org/docs/latest/Tutorial/index.html)
-  [I think this is a very useful file to learn and deepen your understanding of the subject. Obtained from: [biopython.org](https://biopython.org/)]{lang=en} [راهنمای رسمی بایوپایتون همراه با مثال‌های کاربردی]{lang=fa}
-
-- [UDEMY_Biopython](https://www.udemy.com/course/learn-biopython/)
-
-- [Training Courses_ babraham bioinformatics](https://www.bioinformatics.babraham.ac.uk/training.html)
-
 ::::
+
+[Know something better? [Tell us](suggest.qmd).]{lang=en} [چیز بهتری می‌شناسی؟ [بهمون بگو](suggest.qmd).]{lang=fa}
 
 :::::
 

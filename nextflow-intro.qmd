@@ -22,7 +22,7 @@ format:
 
 ::: {.step v="0.98"}
 
-## [First, a channel.]{lang=en} [اول، یک کانال.]{lang=fa} {#a-channel}
+## [First, a channel.]{lang=en} [اول، یه کانال.]{lang=fa} {#a-channel}
 
 [Let me show you a [qanat](https://www.waterhistory.org/histories/qanats/), a gently sloping underground tunnel that carries groundwater downhill in Iran. Drag the gold handle. See those vertical shafts? Think of access points along a water main.]{lang=en} [بیا با هم مسیر آب رو توی [قنات](https://www.waterhistory.org/histories/qanats/) دنبال کنیم. آب زیر زمین توی یه راه شیب‌دار به طرف روستا می‌ره. دسته طلایی رو بکش. اون چاه‌های عمودی رو می‌بینی؟]{lang=fa}
 
@@ -48,7 +48,7 @@ format:
 
 ## [Hour nine. It stops.]{lang=en} [ساعت نهم. متوقف می‌شه.]{lang=fa} {#the-old-pain}
 
-[Before tools like this, many labs joined their steps with long scripts. If step nine failed, you often started again from step one.]{lang=en} [پیش از ابزارهایی مثل این، خیلی از آزمایشگاه‌ها قدم‌ها رو با اسکریپت‌های بلند به هم وصل می‌کردند. اگه قدم نهم خراب می‌شد، خیلی وقت‌ها باید از قدم اول شروع می‌کردی.]{lang=fa}
+[Before tools like this, many labs joined their steps with long scripts. If step nine failed, you often started again from step one.]{lang=en} [قبل از ابزارهایی مثل این، خیلی از آزمایشگاه‌ها قدم‌ها رو با اسکریپت‌های بلند به هم وصل می‌کردن. اگه قدم نهم خراب می‌شد، خیلی وقت‌ها باید از قدم اول شروع می‌کردی.]{lang=fa}
 
 :::
 
@@ -66,7 +66,7 @@ format:
 
 ## [How it began.]{lang=en} [چطور شروع شد.]{lang=fa} {#the-story}
 
-[[Paolo Di Tommaso](https://github.com/pditommaso) worked in [Cédric Notredame’s](https://cedricnotredame.blogspot.com/2021/09/nextflow-flowing-in-love-with-data.html) [lab](https://tcoffee.org/) at the [Centre for Genomic Regulation](https://www.crg.eu/en) in Barcelona. His colleagues were trying to run each other’s scripts. [Here’s how Paolo tells the story](https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator).]{lang=en} [[پائولو دی توماسو](https://github.com/pditommaso) توی [آزمایشگاه](https://tcoffee.org/) [سدریک نوتردام](https://cedricnotredame.blogspot.com/2021/09/nextflow-flowing-in-love-with-data.html) در [مرکز تنظیم ژنوم بارسلون](https://www.crg.eu/en) کار می‌کرد. مشکل آشنا بود. چطور می‌شه کد یکی دیگه رو روی کامپیوتر خودت اجرا کنی؟ بیا [داستان رو از خود پائولو بشنویم](https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator).]{lang=fa}
+[[Paolo Di Tommaso](https://github.com/pditommaso) worked in [Cédric Notredame’s](https://cedricnotredame.blogspot.com/2021/09/nextflow-flowing-in-love-with-data.html) [lab](https://tcoffee.org/) at the [Centre for Genomic Regulation](https://www.crg.eu/en) in Barcelona. His colleagues were trying to run each other’s scripts. [Here’s how Paolo tells the story](https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator).]{lang=en} [[پائولو دی توماسو](https://github.com/pditommaso) توی [آزمایشگاه](https://tcoffee.org/) [سدریک نوتردام](https://cedricnotredame.blogspot.com/2021/09/nextflow-flowing-in-love-with-data.html) توی [مرکز تنظیم ژنوم بارسلون](https://www.crg.eu/en) کار می‌کرد. مشکل آشنا بود. چطور می‌شه کد یکی دیگه رو روی کامپیوتر خودت اجرا کنی؟ بیا [داستان رو از خود پائولو بشنویم](https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator).]{lang=fa}
 
 :::
 
@@ -78,7 +78,7 @@ format:
 
 ::: {.step v="1"}
 
-[By 2026 the newest version can hold [an AI agent](https://seqera.io/blog/agentic-nextflow/) as one step. We will come to that.]{lang=en} [در ۲۰۲۶ تازه‌ترین نسخه می‌تونه [یک عامل هوش مصنوعی](https://seqera.io/blog/agentic-nextflow/) رو هم به عنوان یک قدم داشته باشد. به آن هم می‌رسیم.]{lang=fa}
+[By 2026 the newest version can hold [an AI agent](https://seqera.io/blog/agentic-nextflow/) as one step. We will come to that.]{lang=en} [توی ۲۰۲۶ تازه‌ترین نسخه می‌تونه [یه عامل هوش مصنوعی](https://seqera.io/blog/agentic-nextflow/) رو هم به عنوان یه قدم داشته باشه. به اون هم می‌رسیم.]{lang=fa}
 
 :::
 
@@ -88,15 +88,15 @@ format:
 
 ::: {.step v="0.05"}
 
-## [It does not play. It conducts.]{lang=en} [ساز نمی‌زند. رهبری می‌کنه.]{lang=fa} {#orchestration}
+## [It does not play. It conducts.]{lang=en} [ساز نمی‌زنه. رهبری می‌کنه.]{lang=fa} {#orchestration}
 
-[Nextflow does not analyse your data. Your tools do that, in Python, R, Bash or anything else.]{lang=en} [نکست فلو داده تو رو تحلیل نمی‌کنه. آن کار با ابزارهای خودت است، با پایتون (Python) و آر (R) و بش (Bash) یا هر چیز دیگر.]{lang=fa}
+[Nextflow does not analyse your data. Your tools do that, in Python, R, Bash or anything else.]{lang=en} [نکست فلو داده تو رو تحلیل نمی‌کنه. اون کار با ابزارهای خودته، با پایتون (Python) و آر (R) و بش (Bash) یا هر چیز دیگه.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Its job is orchestration: who starts first, who waits, what can run together, and what to do when something fails. Pull the samples up to a thousand.]{lang=en} [کار او هماهنگی است: کی اول شروع کند، کی صبر کند، چه چیزهایی با هم اجرا شوند و اگه چیزی خراب شد چه کنیم. نمونه‌ها رو تا هزار بالا ببر.]{lang=fa}
+[Its job is orchestration: who starts first, who waits, what can run together, and what to do when something fails. Pull the samples up to a thousand.]{lang=en} [کارش هماهنگیه: کی اول شروع کنه، کی صبر کنه، چه چیزهایی با هم اجرا بشن و اگه چیزی خراب شد چی کار کنیم. نمونه‌ها رو تا هزار بالا ببر.]{lang=fa}
 
 :::
 
@@ -106,21 +106,21 @@ format:
 
 ::: {.step v="0.1"}
 
-## [A small language for one job.]{lang=en} [یک زبان کوچک برای یک کار.]{lang=fa} {#the-language}
+## [A small language for one job.]{lang=en} [یه زبان کوچیک برای یه کار.]{lang=fa} {#the-language}
 
-[You describe the steps in a small language made only for this. Such a language is called a DSL. It grew out of [Groovy](https://groovy-lang.org/), a relative of Java.]{lang=en} [قدم‌ها رو با زبان کوچکی توضیح می‌دی که فقط برای همین ساخته شده. بهش زبان مخصوص یک حوزه (DSL) می‌گن. ریشه‌اش [گرووی](https://groovy-lang.org/) (Groovy) است، از خویشاوندان Java.]{lang=fa}
+[You describe the steps in a small language made only for this. Such a language is called a DSL. It grew out of [Groovy](https://groovy-lang.org/), a relative of Java.]{lang=en} [قدم‌ها رو با زبان کوچیکی توضیح می‌دی که فقط برای همین ساخته شده. بهش زبان مخصوص یه حوزه (DSL) می‌گن. ریشه‌اش [گرووی](https://groovy-lang.org/) (Groovy) است، از فامیل‌های جاوا (Java).]{lang=fa}
 
 :::
 
 ::: {.step v="0.7"}
 
-[[Java](https://dev.java/) has an old promise: write once, run anywhere. Any computer with a recent Java can run Nextflow. That is one reason it travels so well.]{lang=en} [[جاوا](https://dev.java/) یه قول قدیمی داره: یک بار بنویس، همه‌جا اجرا کن. هر کامپیوتری که جاوای جدید داشته باشد، نکست فلو رو اجرا می‌کنه. این یکی از دلیل‌هایی است که راحت جابه‌جا می‌شه.]{lang=fa}
+[[Java](https://dev.java/) has an old promise: write once, run anywhere. Any computer with a recent Java can run Nextflow. That is one reason it travels so well.]{lang=en} [[جاوا](https://dev.java/) یه قول قدیمی داره: یه بار بنویس، همه‌جا اجرا کن. هر کامپیوتری که جاوای جدید داشته باشه، نکست فلو رو اجرا می‌کنه. این یکی از دلیل‌هاییه که راحت جابه‌جا می‌شه.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[But this covers only Nextflow itself. Your own tools still have to be there. For them we use [Conda](https://docs.conda.io/) or [Docker](https://docs.docker.com/get-started/).]{lang=en} [ولی این فقط برای خود نکست فلو است. ابزارهای خودت هنوز باید آنجا باشند. برای اون‌ها از [کاندا (Conda)](https://docs.conda.io/) یا [داکر (Docker)](https://docs.docker.com/get-started/) استفاده می‌کنیم.]{lang=fa}
+[But this covers only Nextflow itself. Your own tools still have to be there. For them we use [Conda](https://docs.conda.io/) or [Docker](https://docs.docker.com/get-started/).]{lang=en} [ولی این فقط برای خود نکست فلوئه. ابزارهای خودت هنوز باید اونجا باشن. برای اون‌ها از [کاندا (Conda)](https://docs.conda.io/) یا [داکر (Docker)](https://docs.docker.com/get-started/) هستفاده می‌کنیم.]{lang=fa}
 
 :::
 
@@ -144,7 +144,7 @@ format:
 
 ::: {.step v="1"}
 
-[Or to the cloud. What you do stays in one file. Where it runs stays in another. That separation is the heart of the design.]{lang=en} [یا به ابر. اینکه چه کار می‌کنی در یک فایل است و اینکه کجا اجرا می‌شه در فایلی دیگر. این جدایی قلب طراحی است.]{lang=fa}
+[Or to the cloud. What you do stays in one file. Where it runs stays in another. That separation is the heart of the design.]{lang=en} [یا به ابر. چی کار می‌کنی توی یه فایله، کجا اجرا می‌شه توی یه فایل دیگه. قلب طراحیش همین جداییه.]{lang=fa}
 
 :::
 
@@ -152,17 +152,17 @@ format:
 
 ::::: {.plain}
 
-## [Five words are enough to start]{lang=en} [پنج کلمه برای شروع کافی است]{lang=fa} {#five-words}
+## [Five words are enough to start]{lang=en} [پنج کلمه برای شروع کافیه]{lang=fa} {#five-words}
 
-[**[Process](https://docs.seqera.io/nextflow/process)** One step. It has an input, an output and a script.]{lang=en} [**[پردازه (Process)](https://docs.seqera.io/nextflow/process)** یک قدم. ورودی دارد، خروجی دارد و یک اسکریپت.]{lang=fa}
+[**[Process](https://docs.seqera.io/nextflow/process)** One step. It has an input, an output and a script.]{lang=en} [**[پردازه (Process)](https://docs.seqera.io/nextflow/process)** یه قدم. ورودی داره، خروجی داره و یه اسکریپت.]{lang=fa}
 
-[**[Channel](https://docs.seqera.io/nextflow/channel)** The road between two steps. Things travel through it one by one.]{lang=en} [**[کانال (Channel)](https://docs.seqera.io/nextflow/channel)** راه بین دو قدم. چیزها یکی‌یکی از آن رد می‌شن.]{lang=fa}
+[**[Channel](https://docs.seqera.io/nextflow/channel)** The road between two steps. Things travel through it one by one.]{lang=en} [**[کانال (Channel)](https://docs.seqera.io/nextflow/channel)** راه بین دو قدم. چیزها یکی‌یکی از اون رد می‌شن.]{lang=fa}
 
-[**[Workflow](https://docs.seqera.io/nextflow/workflow)** The drawing that says which step is joined to which.]{lang=en} [**[گردش کار (Workflow)](https://docs.seqera.io/nextflow/workflow)** نقشه‌ای که می‌گه کدوم قدم به کدوم وصل است.]{lang=fa}
+[**[Workflow](https://docs.seqera.io/nextflow/workflow)** The drawing that says which step is joined to which.]{lang=en} [**[گردش کار (Workflow)](https://docs.seqera.io/nextflow/workflow)** نقشه‌ای که می‌گه کدوم قدم به کدوم وصله.]{lang=fa}
 
-[**[Config](https://docs.seqera.io/nextflow/config)** The settings: where to run, how much memory, which box of tools.]{lang=en} [**[تنظیمات (Config)](https://docs.seqera.io/nextflow/config)** کجا اجرا شود، چقدر حافظه بگیرد، کدوم جعبه ابزار رو بردارد.]{lang=fa}
+[**[Config](https://docs.seqera.io/nextflow/config)** The settings: where to run, how much memory, which box of tools.]{lang=en} [**[تنظیمات (Config)](https://docs.seqera.io/nextflow/config)** کجا اجرا بشه، چقدر حافظه بگیره، کدوم جعبه ابزار رو برداره.]{lang=fa}
 
-[**Work folder.** Every task gets its own small folder there. When something breaks, you look inside it.]{lang=en} [**پوشه کار (`work`).** هر کار آنجا یک پوشه کوچک برای خودش دارد. وقتی چیزی خراب شد، داخلش رو نگاه می‌کنی.]{lang=fa}
+[**Work folder.** Every task gets its own small folder there. When something breaks, you look inside it.]{lang=en} [**پوشه کار (`work`).** هر کار اونجا یه پوشه کوچیک برای خودش داره. وقتی چیزی خراب شد، داخلش رو نگاه می‌کنی.]{lang=fa}
 
 :::::
 
@@ -172,19 +172,19 @@ format:
 
 ## [Learn these four beside it.]{lang=en} [این چهار تا رو هم کنارش یاد بگیر.]{lang=fa} {#four-friends}
 
-[**Conda** first. Two projects often need two versions of the same tool. On one shared shelf, they fight.]{lang=en} [اول **کاندا**. دو پروژه خیلی وقت‌ها دو نسخه متفاوت از یک ابزار می‌خواهند. در یک قفسه مشترک، دعوایشان می‌شه.]{lang=fa}
+[**Conda** first. Two projects often need two versions of the same tool. On one shared shelf, they fight.]{lang=en} [اول **کاندا**. دو پروژه خیلی وقت‌ها دو نسخه متفاوت از یه ابزار می‌خوان. توی یه قفسه مشترک، دعواشون می‌شه.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Conda gives each project its own room. One line makes a room, one line goes in.]{lang=en} [کاندا به هر پروژه یک اتاق جدا می‌ده. با یک خط اتاق می‌سازی و با یک خط وارد می‌شوی.]{lang=fa}
+[Conda gives each project its own room. One line makes a room, one line goes in.]{lang=en} [کاندا به هر پروژه یه اتاق جدا می‌ده. با یه خط اتاق می‌سازی و با یه خط وارد می‌شی.]{lang=fa}
 
 :::
 
 ::: {.step v="0.98"}
 
-[**Docker** goes further and packs the whole room into a [box you can send](integrated-platforms.qmd#devops-for-bioinformatics). **Git** [remembers every version](computer_science_fundamentals.qmd#git) of your code. **GitHub** keeps a copy online, so others can use it.]{lang=en} [**داکر** یک قدم جلوتر می‌رود و کل اتاق رو در [جعبه‌ای قابل ارسال](integrated-platforms.qmd#devops-for-bioinformatics) می‌گذارد. **گیت (Git)** [همه نسخه‌های کدت رو به یاد دارد](computer_science_fundamentals.qmd#git). **گیت‌هاب (GitHub)** یک نسخه آنلاین نگه می‌دارد تا بقیه هم استفاده کنند.]{lang=fa}
+[**Docker** goes further and packs the whole room into a [box you can send](integrated-platforms.qmd#devops-for-bioinformatics). **Git** [remembers every version](computer_science_fundamentals.qmd#git) of your code. **GitHub** keeps a copy online, so others can use it.]{lang=en} [**داکر** یه قدم جلوتر می‌ره و کل اتاق رو توی [جعبه‌ای قابل ارسال](integrated-platforms.qmd#devops-for-bioinformatics) می‌ذاره. **گیت (Git)** [همه نسخه‌های کدت رو به یاد داره](computer_science_fundamentals.qmd#git). **گیت‌هاب (GitHub)** یه نسخه آنلاین نگه می‌داره تا بقیه هم استفاده کنن.]{lang=fa}
 
 :::
 
@@ -213,25 +213,25 @@ git commit -m "First version"
 
 ## [A way of working we suggest.]{lang=en} [روشی که ما پیشنهاد می‌کنیم.]{lang=fa} {#a-way-to-work}
 
-[Ask your question in plain words. A coding agent such as OpenCode, Codex or Claude Code turns it into small Nextflow modules. The model behind it may be online, or run on your own computer, so private data can stay at home.]{lang=en} [سوالت رو به زبان ساده بپرس. یک دستیار کدنویس مثل اوپن کد (OpenCode) یا کدکس (Codex) یا کلاد کد (Claude Code) اون رو به ماژول‌های کوچک نکست فلو تبدیل می‌کنه. مدل پشت آن می‌تونه آنلاین باشد یا روی کامپیوتر خودت اجرا شود تا داده خصوصی بیرون نرود.]{lang=fa}
+[Ask your question in plain words. A coding agent such as OpenCode, Codex or Claude Code turns it into small Nextflow modules. The model behind it may be online, or run on your own computer, so private data can stay at home.]{lang=en} [سوالت رو به زبان ساده بپرس. یه دستیار کدنویس مثل اوپن کد (OpenCode) یا کدکس (Codex) یا کلاد کد (Claude Code) اون رو به ماژول‌های کوچیک نکست فلو تبدیل می‌کنه. مدل پشت اون می‌تونه آنلاین باشه یا روی کامپیوتر خودت اجرا بشه تا داده خصوصی بیرون نره.]{lang=fa}
 
 :::
 
 ::: {.step v="0.42"}
 
-[The agent does not run your study from its memory. It writes files into a [Git repository](https://git-scm.com/book/en/v2), where you can read every line.]{lang=en} [دستیار، پژوهش تو رو از روی حافظه‌اش اجرا نمی‌کنه. فایل می‌نویسه و در یک [مخزن گیت](https://git-scm.com/book/en/v2) می‌گذارد، جایی که می‌تونی خط به خطش رو بخونی.]{lang=fa}
+[The agent does not run your study from its memory. It writes files into a [Git repository](https://git-scm.com/book/en/v2), where you can read every line.]{lang=en} [دستیار، پژوهش تو رو از روی حافظه‌اش اجرا نمی‌کنه. فایل می‌نویسه و توی یه [مخزن گیت](https://git-scm.com/book/en/v2) می‌ذاره، جایی که می‌تونی خط به خطش رو بخونی.]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[Then come the checks: a small test, a small dataset, and you. If something is wrong, it goes back.]{lang=en} [بعد نوبت بررسی است: یک آزمون کوچک، یک داده کوچک و خودت. اگه چیزی اشتباه بود، برمی‌گردد.]{lang=fa}
+[Then come the checks: a small test, a small dataset, and you. If something is wrong, it goes back.]{lang=en} [بعد نوبت بررسیه: یه آزمون کوچیک، یه داده کوچیک و خودت. اگه چیزی اشتباه بود، برمی‌گرده.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Only then does Nextflow run it, on a laptop or on a cluster. A notebook is still the best place to explore. When a cell of the notebook becomes something you repeat, move it into a module.]{lang=en} [تازه بعد از آن نکست فلو اجرایش می‌کنه، روی لپ‌تاپ یا کلاستر. نوت‌بوک هنوز بهترین جا برای گشتن و امتحان کردن است. وقتی بخشی از نوت‌بوک رو مدام تکرار کردی، اون رو به یک ماژول ببر.]{lang=fa}
+[Only then does Nextflow run it, on a laptop or on a cluster. A notebook is still the best place to explore. When a cell of the notebook becomes something you repeat, move it into a module.]{lang=en} [تازه بعد از اون نکست فلو اجراش می‌کنه، روی لپ‌تاپ یا کلاستر. نوت‌بوک هنوز بهترین جا برای گشتن و امتحان کردنه. وقتی بخشی از نوت‌بوک رو مدام تکرار کردی، اون رو به یه ماژول ببر.]{lang=fa}
 
 :::
 
@@ -241,13 +241,13 @@ git commit -m "First version"
 
 ::: {.step do="agent"}
 
-## [An agent as one step.]{lang=en} [یک عامل هوش مصنوعی، به عنوان یک قدم.]{lang=fa} {#agents}
+## [An agent as one step.]{lang=en} [یه عامل هوش مصنوعی، به عنوان یه قدم.]{lang=fa} {#agents}
 
-[Since version 26.10, a step may also be an agent. A normal step follows your script. An agent reads an instruction and decides how to do it.]{lang=en} [از نسخه 26.10، یک قدم می‌تونه عامل (agent) هم باشد. قدم معمولی، اسکریپت تو رو اجرا می‌کنه. عامل دستور رو می‌خونه و خودش تصمیم می‌گیره چطور انجامش دهد.]{lang=fa}
+[Since version 26.10, a step may also be an agent. A normal step follows your script. An agent reads an instruction and decides how to do it.]{lang=en} [از نسخه 26.10، یه قدم می‌تونه عامل (agent) هم باشه. قدم معمولی، اسکریپت تو رو اجرا می‌کنه. عامل دستور رو می‌خونه و خودش تصمیم می‌گیره چطور انجامش بده.]{lang=fa}
 
-[It may only use the tools you list, and its answer must have the shape you ask for. With `-resume`, old answers are replayed and the model is not asked again.]{lang=en} [فقط می‌تونه از ابزارهایی استفاده کند که تو اسم برده‌ای و جوابش باید همون شکلی باشد که خواسته‌ای. با `-resume` جواب‌های قبلی دوباره پخش می‌شن و از مدل سوال تازه‌ای پرسیده نمی‌شه.]{lang=fa}
+[It may only use the tools you list, and its answer must have the shape you ask for. With `-resume`, old answers are replayed and the model is not asked again.]{lang=en} [فقط می‌تونه از ابزارهایی استفاده کنه که تو اسمشون رو گفتی و جوابش باید همون شکلی باشه که خواستی. با `-resume` جواب‌های قبلی دوباره پخش می‌شن و از مدل سوال تازه‌ای پرسیده نمی‌شه.]{lang=fa}
 
-[This is still a preview and may change. Use an agent only where judgement is needed. For everything else a plain script is cheaper and gives the same answer every time. [Read the guide](https://docs.seqera.io/nextflow/agent).]{lang=en} [این هنوز آزمایشی است و ممکن است عوض شود. عامل رو فقط جایی به کار ببر که قضاوت لازم است. برای بقیه، اسکریپت ساده ارزان‌تر است و هر بار همون جواب رو می‌ده. [راهنما رو بخون](https://docs.seqera.io/nextflow/agent).]{lang=fa}
+[This is still a preview and may change. Use an agent only where judgement is needed. For everything else a plain script is cheaper and gives the same answer every time. [Read the guide](https://docs.seqera.io/nextflow/agent).]{lang=en} [این هنوز آزمایشیه و ممکنه عوض بشه. عامل رو فقط جایی به کار ببر که قضاوت لازمه. برای بقیه، اسکریپت ساده ارزون‌تره و هر بار همون جواب رو می‌ده. [راهنما رو بخون](https://docs.seqera.io/nextflow/agent).]{lang=fa}
 
 :::
 
@@ -257,13 +257,13 @@ git commit -m "First version"
 
 ## [Teach your coding agent Nextflow]{lang=en} [به دستیار کدنویست نکست فلو یاد بده]{lang=fa} {#skills}
 
-[The makers of Nextflow share 28 [skills](https://github.com/seqeralabs/nextflow-plugin): short guides that a coding agent reads before it works. They cover building, testing, repairing and moving old pipelines. They are open source (Apache 2.0) and work with Claude Code, Codex, Cursor and OpenCode.]{lang=en} [سازندگان نکست فلو ‏۲۸ [مهارت](https://github.com/seqeralabs/nextflow-plugin) رو منتشر کرده‌اند: راهنماهای کوتاهی که دستیار کدنویس پیش از کار می‌خونه. ساختن، آزمودن، تعمیر و به‌روز کردن گردش کارها رو پوشش می‌دن. متن‌بازند (Apache 2.0) و با کلاد کد و کدکس و کرسر (Cursor) و اوپن کد کار می‌کنن.]{lang=fa}
+[The makers of Nextflow share 28 [skills](https://github.com/seqeralabs/nextflow-plugin): short guides that a coding agent reads before it works. They cover building, testing, repairing and moving old pipelines. They are open source (Apache 2.0) and work with Claude Code, Codex, Cursor and OpenCode.]{lang=en} [سازندگان نکست فلو ‏۲۸ [مهارت](https://github.com/seqeralabs/nextflow-plugin) رو منتشر کردن: راهنماهای کوتاهی که دستیار کدنویس قبل از کار می‌خونه. ساختن، آزمودن، تعمیر و به‌روز کردن گردش کارها رو پوشش می‌دن. متن‌بازن (Apache 2.0) و با کلاد کد و کدکس و کرسر (Cursor) و اوپن کد کار می‌کنن.]{lang=fa}
 
 ```bash
 npx skills add seqeralabs/nextflow-plugin
 ```
 
-[Seqera also has its own assistant, [Co-Scientist](https://docs.seqera.io/platform-cloud/seqera-ai/), in the terminal and on its website. It needs an account.]{lang=en} [سکویرا (Seqera) دستیار خودش رو هم دارد، [همکار پژوهشی (Co-Scientist)](https://docs.seqera.io/platform-cloud/seqera-ai/)، هم در ترمینال و هم در سایتش. به حساب کاربری نیاز دارد.]{lang=fa}
+[Seqera also has its own assistant, [Co-Scientist](https://docs.seqera.io/platform-cloud/seqera-ai/), in the terminal and on its website. It needs an account.]{lang=en} [سکویرا (Seqera) دستیار خودش رو هم داره، [همکار پژوهشی (Co-Scientist)](https://docs.seqera.io/platform-cloud/seqera-ai/)، هم توی ترمینال و هم توی سایتش. به حساب کاربری نیاز داره.]{lang=fa}
 
 [Now [run your first pipeline](nextflow-run.qmd).]{lang=en} [حالا [اولین گردش کارت (Pipeline) رو با نکست فلو اجرا کن](nextflow-run.qmd).]{lang=fa}
 
@@ -277,13 +277,13 @@ npx skills add seqeralabs/nextflow-plugin
 
   [Di Tommaso and others. Nature Biotechnology, 2017]{.by}
 
-  [The original paper. Short.]{lang=en} [مقاله اصلی. کوتاه است.]{lang=fa}
+  [The original paper. Short.]{lang=en} [مقاله اصلی. کوتاهه.]{lang=fa}
 
 - [The nf-core framework for community-curated bioinformatics pipelines](https://doi.org/10.1038/s41587-020-0439-x)
 
   [Ewels and others. Nature Biotechnology, 2020]{.by}
 
-  [How people build pipelines together.]{lang=en} [چطور آدم‌ها با هم گردش کار می‌سازند.]{lang=fa}
+  [How people build pipelines together.]{lang=en} [چطور آدم‌ها با هم گردش کار می‌سازن.]{lang=fa}
 
 - [The story of Nextflow: Building a modern pipeline orchestrator](https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator)
 
@@ -295,17 +295,17 @@ npx skills add seqeralabs/nextflow-plugin
 
   [Paolo Di Tommaso. Seqera, 2026]{.by}
 
-  [Why agents became a step in the pipeline.]{lang=en} [چرا عامل‌ها یک قدم از گردش کار شدند.]{lang=fa}
+  [Why agents became a step in the pipeline.]{lang=en} [چرا عامل‌ها یه قدم از گردش کار شدن.]{lang=fa}
 
 :::::
 
 ::::: {.plain}
 
-## [Where this comes from]{lang=en} [این درس از کجا آمده]{lang=fa} {#credit}
+## [Where this comes from]{lang=en} [این درس از کجا اومده]{lang=fa} {#credit}
 
-[The order of the lessons and the greeting example come from [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) and [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/), version 3.8.2, by the Nextflow community. We shortened them, wrote them in our own words, translated them into Persian and made them interactive. Nextflow and Seqera did not check or approve this version.]{lang=en} [ترتیب درس‌ها و مثال سلام از [اجرای نکست فلو (Nextflow Run)](https://training.nextflow.io/3.8.2/nextflow_run/) و [سلام نکست فلو (Hello Nextflow)](https://training.nextflow.io/3.8.2/hello_nextflow/) نسخه 3.8.2 از جامعه نکست فلو آمده است. ما اون‌ها رو کوتاه کردیم، به زبان خودمان نوشتیم، به فارسی برگرداندیم و تعاملی کردیم. نکست فلو و سکویرا این نسخه رو بررسی یا تایید نکرده‌اند.]{lang=fa}
+[The order of the lessons and the greeting example come from [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) and [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/), version 3.8.2, by the Nextflow community. We shortened them, wrote them in our own words, translated them into Persian and made them interactive. Nextflow and Seqera did not check or approve this version.]{lang=en} [ترتیب درس‌ها و مثال سلام از [اجرای نکست فلو (Nextflow Run)](https://training.nextflow.io/3.8.2/nextflow_run/) و [سلام نکست فلو (Hello Nextflow)](https://training.nextflow.io/3.8.2/hello_nextflow/) نسخه 3.8.2 از جامعه نکست فلو اومده. ما اون‌ها رو کوتاه کردیم، به زبان خودمون نوشتیم، به فارسی برگردوندیم و تعاملی کردیم. نکست فلو و سکویرا این نسخه رو بررسی یا تایید نکردن.]{lang=fa}
 
-[These three Nextflow pages are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.]{lang=en} [این سه صفحه نکست فلو با مجوز [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) منتشر می‌شن، همون مجوز نسخه اصلی. می‌تونی اون‌ها رو برای کار غیرتجاری به اشتراک بگذاری و تغییر بدهی، به شرط ذکر منبع و همین مجوز. بقیه کتاب مجوز خودش رو دارد.]{lang=fa}
+[The four Nextflow pages are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.]{lang=en} [این چهار صفحه نکست فلو با مجوز [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) منتشر می‌شن، همون مجوز نسخه اصلی. می‌تونی اون‌ها رو برای کار غیرتجاری به اشتراک بذاری و تغییر بدی، به شرط ذکر منبع و همین مجوز. بقیه کتاب مجوز خودش رو داره.]{lang=fa}
 
 :::::
 

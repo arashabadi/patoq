@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="bricks"}
 
-# [How do you explain a job to a machine that knows nothing?]{lang=en} [به ماشینی که هیچ‌چیز نمی‌داند، چطور کاری رو توضیح می‌دی؟]{lang=fa}
+# [How do you explain a job to a machine that knows nothing?]{lang=en} [به ماشینی که هیچ‌چیز نمی‌دونه، چطور کاری رو توضیح می‌دی؟]{lang=fa}
 
-[In small steps, each so clear that it cannot be misunderstood.]{lang=en} [با قدم‌های کوچک. هر قدم آن‌قدر روشن که نشود اشتباه فهمید.]{lang=fa}
+[In small steps, each so clear that it cannot be misunderstood.]{lang=en} [با قدم‌های کوچیک. هر قدم اون‌قدر روشن که نشه اشتباه فهمید.]{lang=fa}
 
 :::::
 
@@ -19,7 +19,7 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [A wall that tells you how to build it.]{lang=en} [دیواری که می‌گه چطور ساخته شود.]{lang=fa} {#algorithm}
+## [A wall that tells you how to build it.]{lang=en} [دیواری که می‌گه چطور ساخته بشه.]{lang=fa} {#algorithm}
 
 [Imagine making a mural from glazed bricks like the ones you’d see in an ancient Persian palace. I’ve numbered the pieces, like the bags in a furniture kit. Can you put them in order?]{lang=en} [فرض کن می‌خوای با آجرهای لعاب‌دار یه نقش ایرانی بسازی. من توی این مثال روی هر آجر یه نشونه گذاشتم، مثل شماره تکه‌های یه پازل. می‌تونی مرتبشون کنی؟]{lang=fa}
 
@@ -33,7 +33,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[A list of clear steps like this is an algorithm. A program is an algorithm written in a language a computer can follow, such as [Python](https://www.python.org/) or [R](https://www.r-project.org/).]{lang=en} [به چنین فهرستی از قدم‌های روشن، الگوریتم می‌گن. برنامه همون الگوریتم است که به زبانی مثل [پایتون](https://www.python.org/) یا [آر (R)](https://www.r-project.org/) نوشته شده تا کامپیوتر اجرایش کند.]{lang=fa}
+[A list of clear steps like this is an algorithm. A program is an algorithm written in a language a computer can follow, such as [Python](https://www.python.org/) or [R](https://www.r-project.org/).]{lang=en} [به همچین فهرستی از قدم‌های روشن، الگوریتم می‌گن. برنامه همون الگوریتمه که به زبانی مثل [پایتون](https://www.python.org/) یا [آر (R)](https://www.r-project.org/) نوشته شده تا کامپیوتر اجراش کنه.]{lang=fa}
 
 :::
 
@@ -43,21 +43,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Find one name among a thousand.]{lang=en} [یک نام رو بین هزار نام پیدا کن.]{lang=fa} {#search}
+## [Find one name among a thousand.]{lang=en} [یه اسم رو بین هزار اسم پیدا کن.]{lang=fa} {#search}
 
-[You have a list of 1,024 names in alphabetical order. You could check them one by one. In the worst case that is 1,024 looks.]{lang=en} [فهرستی از ۱٬۰۲۴ نام به ترتیب الفبا داری. می‌تونی یکی‌یکی نگاه کنی. در بدترین حالت، ۱٬۰۲۴ بار.]{lang=fa}
+[You have a list of 1,024 names in alphabetical order. You could check them one by one. In the worst case that is 1,024 looks.]{lang=en} [فهرستی از ۱٬۰۲۴ اسم به ترتیب الفبا داری. می‌تونی یکی‌یکی نگاه کنی. توی بدترین حالت، ۱٬۰۲۴ بار.]{lang=fa}
 
 :::
 
 ::: {.step v="0.4"}
 
-[Or open the list in the middle and ask: before or after? One question removes half of the names.]{lang=en} [یا فهرست رو از وسط باز کن و بپرس: قبل از این یا بعد از این؟ یک سوال، نصف نام‌ها رو کنار می‌گذارد.]{lang=fa}
+[Or open the list in the middle and ask: before or after? One question removes half of the names.]{lang=en} [یا فهرست رو از وسط باز کن و بپرس: قبل از این یا بعد از این؟ یه سوال، نصف اسم‌ها رو کنار می‌ذاره.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Ten questions are enough. For a million names, twenty. A better method often helps more than a faster computer.]{lang=en} [ده سوال کافی است. برای یک میلیون نام، بیست سوال. روش بهتر اغلب بیشتر از کامپیوتر سریع‌تر کمک می‌کنه.]{lang=fa}
+[Ten questions are enough. For a million names, twenty. A better method often helps more than a faster computer.]{lang=en} [ده سوال کافیه. برای یه میلیون اسم، بیست سوال. روش بهتر اغلب بیشتر از کامپیوتر سریع‌تر کمک می‌کنه.]{lang=fa}
 
 :::
 
@@ -67,7 +67,7 @@ page-layout: custom
 
 ::: {.step v="0.25"}
 
-## [Save every step, not only the last.]{lang=en} [همه قدم‌ها رو ذخیره کن، نه فقط آخری را.]{lang=fa} {#git}
+## [Save every step, not only the last.]{lang=en} [همه قدم‌ها رو ذخیره کن، نه فقط آخری رو.]{lang=fa} {#git}
 
 [I changed a file yesterday and now I want my old version back. [Git](https://git-scm.com/book/en/v2) remembers the versions I committed. Drag the handle to travel back in time.]{lang=en} [دیروز یه فایل رو عوض کردم و حالا نسخه قبلیش رو می‌خوام. [گیت (Git)](https://git-scm.com/book/en/v2) نسخه‌هایی رو که ثبت کردم نگه می‌داره. دسته رو بکش تا برگردیم عقب.]{lang=fa}
 
@@ -81,7 +81,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[If the idea works, join the two roads. If not, leave it. In six months this history will tell you what you did and why.]{lang=en} [اگه فکرت جواب داد، دو راه رو یکی کن. اگه نه، رهایش کن. شش ماه بعد، همین تاریخچه به تو می‌گه چه کردی و چرا.]{lang=fa}
+[If the idea works, join the two roads. If not, leave it. In six months this history will tell you what you did and why.]{lang=en} [اگه فکرت جواب داد، دو راه رو یکی کن. اگه نه، ولش کن. شش ماه بعد، همین تاریخچه بهت می‌گه چه کردی و چرا.]{lang=fa}
 
 :::
 
@@ -91,9 +91,9 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Write the steps for making tea so that a person who has never seen a kitchen could follow them. Give the list to a friend and watch where they get stuck.]{lang=en} [قدم‌های دم‌کردن چای رو طوری بنویس که کسی که هرگز آشپزخانه ندیده هم بتواند انجامش بدهد. فهرست رو به دوستت بده و ببین کجا گیر می‌کنه.]{lang=fa}
+[Write the steps for making tea so that a person who has never seen a kitchen could follow them. Give the list to a friend and watch where they get stuck.]{lang=en} [قدم‌های دم‌کردن چای رو طوری بنویس که کسی که هیچ‌وقت آشپزخونه ندیده هم بتونه انجامش بده. فهرست رو به دوستت بده و ببین کجا گیر می‌کنه.]{lang=fa}
 
-[That is what debugging feels like.]{lang=en} [رفع اشکال برنامه همین حس رو دارد.]{lang=fa}
+[That is what debugging feels like.]{lang=en} [رفع اشکال برنامه همین حس رو داره.]{lang=fa}
 
 :::::
 
@@ -105,7 +105,7 @@ page-layout: custom
 
   [Altschul and others. Journal of Molecular Biology, 1990]{.by}
 
-  [BLAST. A clever search that made it possible to compare a sequence with a whole library.]{lang=en} [BLAST. جست‌وجوی هوشمندانه‌ای که مقایسه یک توالی با یک کتابخانه کامل رو ممکن کرد.]{lang=fa}
+  [BLAST. A clever search that made it possible to compare a sequence with a whole library.]{lang=en} [BLAST. جست‌وجوی هوشمندانه‌ای که مقایسه یه توالی با یه کتابخونه کامل رو ممکن کرد.]{lang=fa}
 
 - [Ten Simple Rules for Taking Advantage of Git and GitHub](https://doi.org/10.1371/journal.pcbi.1004947)
 
@@ -117,13 +117,13 @@ page-layout: custom
 
   [Wilson and others. PLOS Computational Biology, 2017]{.by}
 
-  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده رو شروع کرده است.]{lang=fa}
+  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده رو شروع کرده.]{lang=fa}
 
 - [Array programming with NumPy](https://doi.org/10.1038/s41586-020-2649-2)
 
   [Harris and others. Nature, 2020]{.by}
 
-  [The library under most scientific work in Python.]{lang=en} [کتابخانه‌ای که زیر بیشتر کارهای علمی در پایتون است.]{lang=fa}
+  [The library under most scientific work in Python.]{lang=en} [کتابخونه‌ای که زیر بیشتر کارهای علمی توی پایتونه.]{lang=fa}
 
 :::::
 
@@ -131,7 +131,7 @@ page-layout: custom
 
 :::: {.keep}
 
-[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+[This list is in English.]{lang=en} [این فهرست به انگلیسیه.]{lang=fa}
 
 - *Bioinformatics Data Skills* by Vince Buffalo
 

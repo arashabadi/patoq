@@ -11,7 +11,7 @@ page-layout: custom
 
 # [Words, in plain language]{lang=en} [واژه‌ها، به زبان ساده]{lang=fa}
 
-[One sentence for each word. Press a word to see it in a picture.]{lang=en} [برای هر واژه یک جمله. روی واژه بزن تا اون رو در یک تصویر ببینی.]{lang=fa}
+[One sentence for each word. Press a word to see it in a picture.]{lang=en} [برای هر واژه یه جمله. روی واژه بزن تا اون رو توی یه تصویر ببینی.]{lang=fa}
 
 :::: {.findable .words}
 
@@ -19,15 +19,15 @@ page-layout: custom
 
 - [**[DNA]{lang=en} [دی‌ان‌ای (DNA)]{lang=fa}**](prerequisites.qmd#pattern-in-dna)
 
-  [The long text inside a cell, written with four letters.]{lang=en} [متن بلندی درون سلول که با چهار حرف نوشته شده است.]{lang=fa}
+  [The long text inside a cell, written with four letters.]{lang=en} [متن بلندی توی سلول که با چهار حرف نوشته شده.]{lang=fa}
 
 - [**[Gene]{lang=en} [ژن]{lang=fa}**](biology_fundamentals.qmd)
 
-  [A part of DNA that the cell can copy and use.]{lang=en} [بخشی از دی‌ان‌ای که سلول می‌تونه از آن نسخه بردارد و استفاده کند. (Gene)]{lang=fa}
+  [A part of DNA that the cell can copy and use.]{lang=en} [بخشی از دی‌ان‌ای که سلول می‌تونه از اون نسخه برداره و استفاده کنه. (Gene)]{lang=fa}
 
 - [**[RNA]{lang=en} [آران‌ای (RNA)]{lang=fa}**](biology_fundamentals.qmd#gene-expression)
 
-  [A working copy of a gene. It does not last long.]{lang=en} [نسخه کاری یک ژن. عمر کوتاهی دارد.]{lang=fa}
+  [A working copy of a gene. It does not last long.]{lang=en} [نسخه کاری یه ژن. عمر کوتاهی داره.]{lang=fa}
 
 - [**[Protein]{lang=en} [پروتئین]{lang=fa}**](biology_fundamentals.qmd#from-letters-to-protein)
 
@@ -35,23 +35,23 @@ page-layout: custom
 
 - [**[Amino acid]{lang=en} [آمینواسید]{lang=fa}**](biology_fundamentals.qmd#from-letters-to-protein)
 
-  [One block in the chain of a protein.]{lang=en} [یک قطعه از زنجیر پروتئین. (Amino acid)]{lang=fa}
+  [One block in the chain of a protein.]{lang=en} [یه قطعه از زنجیر پروتئین. (Amino acid)]{lang=fa}
 
 - [**[Genome]{lang=en} [ژنوم]{lang=fa}**](omics-data.qmd#genomics)
 
-  [All the DNA of a living thing.]{lang=en} [تمام دی‌ان‌ای یک موجود زنده. (Genome)]{lang=fa}
+  [All the DNA of a living thing.]{lang=en} [همه دی‌ان‌ای یه موجود زنده. (Genome)]{lang=fa}
 
 - [**[Mutation, variant]{lang=en} [جهش، واریانت]{lang=fa}**](omics-data.qmd#genomics)
 
-  [A place where one DNA differs from another. Most are harmless.]{lang=en} [جایی که دی‌ان‌ای یکی با دیگری فرق دارد. بیشترشان بی‌ضررند. (Mutation, variant)]{lang=fa}
+  [A place where one DNA differs from another. Most are harmless.]{lang=en} [جایی که دی‌ان‌ای یکی با اون یکی فرق داره. بیشترشون بی‌ضررن. (Mutation, variant)]{lang=fa}
 
 - [**[Gene expression]{lang=en} [بیان ژن]{lang=fa}**](biology_fundamentals.qmd#one-genome-many-cells)
 
-  [How much a gene is being copied right now.]{lang=en} [اینکه الان از یک ژن چقدر نسخه برداشته می‌شه. (Gene expression)]{lang=fa}
+  [How much a gene is being copied right now.]{lang=en} [اینکه الان از یه ژن چقدر نسخه برداشته می‌شه. (Gene expression)]{lang=fa}
 
 - [**[Chromatin]{lang=en} [کروماتین]{lang=fa}**](omics-data.qmd#epigenomics)
 
-  [DNA wound around protein spools.]{lang=en} [دی‌ان‌ای که دور قرقره‌های پروتئینی پیچیده است. (Chromatin)]{lang=fa}
+  [DNA wound around protein spools.]{lang=en} [دی‌ان‌ای که دور قرقره‌های پروتئینی پیچیده. (Chromatin)]{lang=fa}
 
 - [**[Cell type]{lang=en} [نوع سلول]{lang=fa}**](biology_fundamentals.qmd#one-genome-many-cells)
 
@@ -62,33 +62,33 @@ page-layout: custom
 
 - [**[Omics]{lang=en} [اومیکس]{lang=fa}**](omics-data.qmd)
 
-  [Measuring all molecules of one kind together, not one at a time.]{lang=en} [اندازه‌گیری همه مولکول‌های یک نوع با هم، نه یکی‌یکی. (Omics)]{lang=fa}
+  [Measuring all molecules of one kind together, not one at a time.]{lang=en} [اندازه‌گیری همه مولکول‌های یه نوع با هم، نه یکی‌یکی. (Omics)]{lang=fa}
 
 - [**[Sequencing]{lang=en} [توالی‌یابی]{lang=fa}**](omics-data.qmd#genomics)
 
-  [Reading the letters of DNA or RNA with a machine.]{lang=en} [خواندن حرف‌های دی‌ان‌ای یا آران‌ای با دستگاه. (Sequencing)]{lang=fa}
+  [Reading the letters of DNA or RNA with a machine.]{lang=en} [خوندن حرف‌های دی‌ان‌ای یا آران‌ای با دستگاه. (Sequencing)]{lang=fa}
 
 - [**[Read]{lang=en} [خوانش]{lang=fa}**](omics-data.qmd#genomics)
 
-  [One short piece of text from the sequencing machine.]{lang=en} [یک تکه متن کوتاه که دستگاه توالی‌یاب می‌ده. (Read)]{lang=fa}
+  [One short piece of text from the sequencing machine.]{lang=en} [یه تکه متن کوتاه که دستگاه توالی‌یاب می‌ده. (Read)]{lang=fa}
 
 - [**[Coverage]{lang=en} [پوشش]{lang=fa}**](omics-data.qmd#genomics)
 
-  [How many reads lie over the same place.]{lang=en} [چند خوانش روی یک نقطه افتاده است. (Coverage)]{lang=fa}
+  [How many reads lie over the same place.]{lang=en} [چند خوانش روی یه نقطه افتاده. (Coverage)]{lang=fa}
 
 - [**[Count matrix]{lang=en} [ماتریس شمارش]{lang=fa}**](omics-data.qmd#transcriptomics)
 
-  [A table: cells in rows, genes in columns, counts inside.]{lang=en} [یک جدول: سلول‌ها در سطر، ژن‌ها در ستون، شمارش‌ها داخلش. (Count matrix)]{lang=fa}
+  [A table: cells in rows, genes in columns, counts inside.]{lang=en} [یه جدول: سلول‌ها توی سطر، ژن‌ها توی ستون، شمارش‌ها داخلش. (Count matrix)]{lang=fa}
 
 - [**[Normalization]{lang=en} [نرمال‌سازی]{lang=fa}**](omics-data.qmd#transcriptomics)
 
-  [Making numbers comparable when some samples were read more deeply.]{lang=en} [قابل مقایسه کردن عددها وقتی بعضی نمونه‌ها عمیق‌تر خوانده شده‌اند. (Normalization)]{lang=fa}
+  [Making numbers comparable when some samples were read more deeply.]{lang=en} [قابل مقایسه کردن عددها وقتی بعضی نمونه‌ها عمیق‌تر خونده شدن. (Normalization)]{lang=fa}
 
 - [**[Mass spectrometry]{lang=en} [طیف‌سنجی جرمی]{lang=fa}**](omics-data.qmd#proteomics)
 
-  [Finding out what a molecule is by weighing its pieces.]{lang=en} [شناختن مولکول با وزن کردن تکه‌هایش. (Mass spectrometry)]{lang=fa}
+  [Finding out what a molecule is by weighing its pieces.]{lang=en} [شناختن مولکول با وزن کردن تکه‌هاش. (Mass spectrometry)]{lang=fa}
 
-- [**[Segmentation]{lang=en} [سگمنتیشن]{lang=fa}**](spatial-python.qmd#spatial-foundation-labs)
+- [**[Segmentation]{lang=en} [تفکیک سلول‌ها]{lang=fa}**](spatial-python.qmd#spatial-foundation-labs)
 
   [Drawing the border of each cell in a picture.]{lang=en} [کشیدن مرز هر سلول روی تصویر. (Segmentation)]{lang=fa}
 
@@ -105,50 +105,50 @@ page-layout: custom
 
 - [**[Uncertainty]{lang=en} [عدم‌قطعیت]{lang=fa}**](mathematics_fundamentals.qmd#uncertainty)
 
-  [The range where the true answer could reasonably be.]{lang=en} [بازه‌ای که معقول است جواب واقعی در آن باشد. (Uncertainty)]{lang=fa}
+  [The range where the true answer could reasonably be.]{lang=en} [بازه‌ای که معقوله جواب واقعی توش باشه. (Uncertainty)]{lang=fa}
 
 - [**[p value]{lang=en} [مقدار p]{lang=fa}**](mathematics_fundamentals.qmd#signal-and-noise)
 
-  [How often luck alone would give a result at least this strong.]{lang=en} [اینکه شانس تنها، هر چند وقت یک بار نتیجه‌ای دست‌کم به این شدت می‌ده. (p value)]{lang=fa}
+  [How often luck alone would give a result at least this strong.]{lang=en} [اینکه شانس تنها، هر چند وقت یه بار نتیجه‌ای دست‌کم به این شدت می‌ده. (p value)]{lang=fa}
 
 - [**[FDR]{lang=en} [نرخ کشف کاذب (FDR)]{lang=fa}**](mathematics_fundamentals.qmd#many-tests)
 
-  [Among the results you call discoveries, the share expected to be false.]{lang=en} [از میان چیزهایی که کشف می‌نامی، سهمی که انتظار می‌رود اشتباه باشد.]{lang=fa}
+  [Among the results you call discoveries, the share expected to be false.]{lang=en} [از بین چیزهایی که بهشون می‌گی کشف، سهمی که احتمالا اشتباهه.]{lang=fa}
 
 - [**[PCA]{lang=en} [تحلیل مولفه‌های اصلی (PCA)]{lang=fa}**](mathematics_fundamentals.qmd#pca)
 
-  [Turning data until you see the side with the most spread.]{lang=en} [چرخاندن داده تا سمتی که بیشترین پراکندگی رو نشان بدهد.]{lang=fa}
+  [Turning data until you see the side with the most spread.]{lang=en} [چرخوندن داده تا سمتی که بیشترین پراکندگی رو نشون بده.]{lang=fa}
 
 - [**[Replicate]{lang=en} [تکرار زیستی]{lang=fa}**](spatial-python.qmd#cells-or-animals)
 
-  [Another animal, person or culture. Not another cell from the same one.]{lang=en} [یک حیوان، انسان یا کشت دیگر. نه یک سلول دیگر از همون یکی. (Replicate)]{lang=fa}
+  [Another animal, person or culture. Not another cell from the same one.]{lang=en} [یه حیوون، انسان یا کشت دیگه. نه یه سلول دیگه از همون یکی. (Replicate)]{lang=fa}
 
 - [**[Prevalence]{lang=en} [شیوع]{lang=fa}**](specialized-topics.qmd#clinical-bioinformatics)
 
-  [How common a disease is among the people tested.]{lang=en} [اینکه بیماری بین افراد آزمایش‌شده چقدر رایج است. (Prevalence)]{lang=fa}
+  [How common a disease is among the people tested.]{lang=en} [اینکه بیماری بین افراد آزمایش‌شده چقدر رایجه. (Prevalence)]{lang=fa}
 
 - [**[Optimal transport]{lang=en} [انتقال بهینه]{lang=fa}**](optimal-transport.qmd)
 
-  [The cheapest way to turn one crowd into another.]{lang=en} [کم‌هزینه‌ترین راه برای تبدیل یک جمعیت به جمعیت دیگر. (Optimal transport)]{lang=fa}
+  [The cheapest way to turn one crowd into another.]{lang=en} [کم‌هزینه‌ترین راه برای تبدیل یه جمعیت به جمعیت دیگه. (Optimal transport)]{lang=fa}
 
 
 ## [Models and AI]{lang=en} [مدل و هوش مصنوعی]{lang=fa}
 
 - [**[Model]{lang=en} [مدل]{lang=fa}**](modeling-simulation.qmd)
 
-  [A small copy of something, with parts left out on purpose.]{lang=en} [نمونه کوچکی از یک چیز که عمدا بخش‌هایی از آن کنار گذاشته شده. (Model)]{lang=fa}
+  [A small copy of something, with parts left out on purpose.]{lang=en} [نمونه کوچیکی از یه چیز که عمدا بخش‌هایی از اون کنار گذاشته شده. (Model)]{lang=fa}
 
 - [**[Steady state]{lang=en} [حالت پایا]{lang=fa}**](modeling-simulation.qmd#steady-state)
 
-  [In and out are equal, so the level stops changing.]{lang=en} [ورود و خروج برابر است و سطح دیگر تغییر نمی‌کنه. (Steady state)]{lang=fa}
+  [In and out are equal, so the level stops changing.]{lang=en} [ورود و خروج برابره و سطح دیگه تغییر نمی‌کنه. (Steady state)]{lang=fa}
 
 - [**[Feedback]{lang=en} [بازخورد]{lang=fa}**](modeling-simulation.qmd#systems-biology)
 
-  [A product that changes its own production.]{lang=en} [محصولی که روی ساخته شدن خودش اثر می‌گذارد. (Feedback)]{lang=fa}
+  [A product that changes its own production.]{lang=en} [محصولی که روی ساخته شدن خودش اثر می‌ذاره. (Feedback)]{lang=fa}
 
 - [**[Machine learning]{lang=en} [یادگیری ماشین]{lang=fa}**](specialized-topics.qmd#artificial-intelligence)
 
-  [Finding a rule from examples instead of writing it by hand.]{lang=en} [پیدا کردن قانون از روی مثال‌ها، به جای نوشتن آن با دست. (Machine learning)]{lang=fa}
+  [Finding a rule from examples instead of writing it by hand.]{lang=en} [پیدا کردن قانون از روی مثال‌ها، به جای نوشتن اون با دست. (Machine learning)]{lang=fa}
 
 - [**[Overfitting]{lang=en} [بیش‌برازش]{lang=fa}**](specialized-topics.qmd#artificial-intelligence)
 
@@ -160,50 +160,50 @@ page-layout: custom
 
 - [**[Baseline]{lang=en} [مبنای ساده]{lang=fa}**](research-directions.qmd#the-lazy-guess)
 
-  [The simplest method, kept as something to beat.]{lang=en} [ساده‌ترین روش، که مدل باید از آن بهتر باشد. (Baseline)]{lang=fa}
+  [The simplest method, kept as something to beat.]{lang=en} [ساده‌ترین روش، که مدل باید از اون بهتر باشه. (Baseline)]{lang=fa}
 
 
 ## [Computers]{lang=en} [کامپیوتر]{lang=fa}
 
 - [**[Algorithm]{lang=en} [الگوریتم]{lang=fa}**](computer_science_fundamentals.qmd#algorithm)
 
-  [A list of steps clear enough for a machine.]{lang=en} [فهرستی از قدم‌ها که برای ماشین هم روشن باشد. (Algorithm)]{lang=fa}
+  [A list of steps clear enough for a machine.]{lang=en} [فهرستی از قدم‌ها که برای ماشین هم روشن باشه. (Algorithm)]{lang=fa}
 
 - [**[Git]{lang=en} [گیت]{lang=fa}**](computer_science_fundamentals.qmd#git)
 
-  [A tool that remembers every saved version of your work.]{lang=en} [ابزاری که همه نسخه‌های ذخیره‌شده کارت رو به یاد دارد. (Git)]{lang=fa}
+  [A tool that remembers every saved version of your work.]{lang=en} [ابزاری که همه نسخه‌های ذخیره‌شده کارت رو به یاد داره. (Git)]{lang=fa}
 
 - [**[Pipeline]{lang=en} [گردش کار]{lang=fa}**](nextflow-intro.qmd)
 
-  [A chain of steps in which each one saves its result.]{lang=en} [زنجیره‌ای از قدم‌ها که هرکدوم نتیجه‌اش رو ذخیره می‌کنه. (Pipeline)]{lang=fa}
+  [A chain of steps in which each one saves its result.]{lang=en} [زنجیره‌ای از قدم‌ها که هرکدوم نتیجه‌ش رو ذخیره می‌کنه. (Pipeline)]{lang=fa}
 
 - [**[Nextflow]{lang=en} [نکست فلو]{lang=fa}**](nextflow-intro.qmd#orchestration)
 
-  [A tool that decides which step runs, when, and where.]{lang=en} [ابزاری که تصمیم می‌گیره کدوم قدم، کی و کجا اجرا شود.]{lang=fa}
+  [A tool that decides which step runs, when, and where.]{lang=en} [ابزاری که تصمیم می‌گیره کدوم قدم، کی و کجا اجرا بشه.]{lang=fa}
 
 - [**[Process]{lang=en} [پردازه]{lang=fa}**](nextflow-build.qmd#a-process)
 
-  [One step of a pipeline, with an input, an output and a script.]{lang=en} [یک قدم از گردش کار، با ورودی، خروجی و اسکریپت. (Process)]{lang=fa}
+  [One step of a pipeline, with an input, an output and a script.]{lang=en} [یه قدم از گردش کار، با ورودی، خروجی و اسکریپت. (Process)]{lang=fa}
 
 - [**[Channel]{lang=en} [کانال]{lang=fa}**](nextflow-build.qmd#a-channel)
 
-  [The road that carries files from one step to the next.]{lang=en} [راهی که فایل‌ها رو از یک قدم به قدم بعدی می‌برد. (Channel)]{lang=fa}
+  [The road that carries files from one step to the next.]{lang=en} [راهی که فایل‌ها رو از یه قدم به قدم بعدی می‌بره. (Channel)]{lang=fa}
 
 - [**[Module]{lang=en} [ماژول]{lang=fa}**](nextflow-build.qmd#one-file-each)
 
-  [One step in its own file, ready to be used again.]{lang=en} [یک قدم در فایل خودش، آماده برای استفاده دوباره. (Module)]{lang=fa}
+  [One step in its own file, ready to be used again.]{lang=en} [یه قدم توی فایل خودش، آماده برای استفاده دوباره. (Module)]{lang=fa}
 
 - [**[AI agent]{lang=en} [عامل هوش مصنوعی]{lang=fa}**](nextflow-intro.qmd#agents)
 
-  [A model that may use tools and choose its next step.]{lang=en} [مدلی که اجازه دارد از ابزار استفاده کند و قدم بعدی رو خودش انتخاب کند. (AI agent)]{lang=fa}
+  [A model that may use tools and choose its next step.]{lang=en} [مدلی که اجازه داره از ابزار استفاده کنه و قدم بعدی رو خودش انتخاب کنه. (AI agent)]{lang=fa}
 
 - [**[Container]{lang=en} [کانتینر]{lang=fa}**](integrated-platforms.qmd#devops-for-bioinformatics)
 
-  [A box that carries the right version of every tool.]{lang=en} [جعبه‌ای که نسخه درست هر ابزار رو همراه دارد. (Container)]{lang=fa}
+  [A box that carries the right version of every tool.]{lang=en} [جعبه‌ای که نسخه درست هر ابزار رو همراه داره. (Container)]{lang=fa}
 
 - [**[Cluster]{lang=en} [کلاستر]{lang=fa}**](integrated-platforms.qmd#high-performance-computing-hpc)
 
-  [Many computers that share one long job.]{lang=en} [چندین کامپیوتر که یک کار بلند رو بین خودشان تقسیم می‌کنن. (Cluster)]{lang=fa}
+  [Many computers that share one long job.]{lang=en} [چندین کامپیوتر که یه کار بلند رو بین خودشون تقسیم می‌کنن. (Cluster)]{lang=fa}
 
 
 ::::

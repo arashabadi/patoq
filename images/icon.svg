@@ -1,11 +1,16 @@
+<!-- PATOQ icon: the double-bull capital of Persepolis, standing on a DNA helix. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="13" fill="#091b38"/>
-  <g fill="#ffcf75">
-    <path id="bull" d="M30 22Q29 13 22 12L17 7L16 13L10 10L12 17L8 21L11 26L18 24L21 20L20 27H30Z"/>
-    <use href="#bull" transform="translate(64) scale(-1 1)"/>
-    <rect x="16" y="26" width="32" height="4" rx="1"/>
-    <path d="M23 32H41L42 44L32 48L22 44Z"/>
+  <rect width="64" height="64" rx="13" fill="#0d1a2b"/>
+  <g id="bull">
+    <path fill="#f2b44b" d="M32 24H28C27 17 28 9 21 9H18.5L8 16.5C6.5 18 8 21 10.5 20.5L16.5 18.5C17 22 13 24 13 27L8.5 29.5C6 31 7 34 9.5 34H32Z"/>
+    <path fill="none" stroke="#f2b44b" stroke-width="2.6" stroke-linecap="round" d="M20 10C20 5.5 16 3.5 11.5 5.5"/>
+    <circle cx="16.5" cy="13.8" r="1.4" fill="#0d1a2b"/>
+    <path fill="none" stroke="#0d1a2b" stroke-width="1.8" d="M14 28.5H27"/>
   </g>
-  <path stroke="#091b38" stroke-width="2" d="M29 32V47M35 32V47M14 18H17M47 18H50"/>
-  <path fill="#fff2cb" d="M8 43Q21 43 30 50V57Q22 51 8 51ZM56 43Q43 43 34 50V57Q42 51 56 51Z"/>
+  <use href="#bull" transform="matrix(-1 0 0 1 64 0)"/>
+  <g fill="none" stroke-linecap="round" stroke-width="3.4">
+    <path stroke="#f7ecd6" stroke-width="2" d="M27 40H37M27 50H37"/>
+    <path stroke="#f2b44b" d="M25 38C25 45 39 45 39 51.5S25 57 25 61"/>
+    <path stroke="#f7ecd6" d="M39 38C39 45 25 45 25 51.5S39 57 39 61"/>
+  </g>
 </svg>

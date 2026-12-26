@@ -45,13 +45,13 @@ page-layout: custom
 
 ## [A real difference, or luck?]{lang=en} [تفاوت واقعی، یا شانس؟]{lang=fa} {#signal-and-noise}
 
-[Two groups of mice. The orange group got a medicine. The dots in each group are close together, so the difference is easy to believe.]{lang=en} [دو گروه موش داریم. گروه نارنجی دارو گرفته است. نقطه‌های هر گروه به هم نزدیک‌اند، پس تفاوت رو راحت باور می‌کنیم.]{lang=fa}
+[Two groups of mice. The orange group got a medicine. The dots in each group are close together, so the difference is easy to believe.]{lang=en} [دو گروه موش داریم. گروه نارنجی دارو گرفته. نقطه‌های هر گروه به هم نزدیک‌ان، پس تفاوت رو راحت باور می‌کنیم.]{lang=fa}
 
 :::
 
 ::: {.step v="0.97"}
 
-[Now spread the dots. The two averages have not moved. But a gap like this would now often appear even if the medicine did nothing.]{lang=en} [حالا نقطه‌ها رو پخش کن. دو میانگین جابه‌جا نشده‌اند. ولی چنین فاصله‌ای حالا زیاد پیش می‌آید، حتی اگه دارو هیچ اثری نداشته باشد.]{lang=fa}
+[Now spread the dots. The two averages have not moved. But a gap like this would now often appear even if the medicine did nothing.]{lang=en} [حالا نقطه‌ها رو پخش کن. دو میانگین جابه‌جا نشدن. ولی همچین فاصله‌ای حالا زیاد پیش میاد، حتی اگه دارو هیچ اثری نداشته باشه.]{lang=fa}
 
 :::
 
@@ -87,19 +87,19 @@ page-layout: custom
 
 ## [Find the best side to look from.]{lang=en} [بهترین زاویه نگاه رو پیدا کن.]{lang=fa} {#pca}
 
-[Each dot is a cell. From here they look like one cloud. Drag to walk around it.]{lang=en} [هر نقطه یک سلول است. از اینجا شبیه یک ابر دیده می‌شن. بکش تا دورشان بچرخی.]{lang=fa}
+[Each dot is a cell. From here they look like one cloud. Drag to walk around it.]{lang=en} [هر نقطه یه سلوله. از اینجا شبیه یه ابر دیده می‌شن. بکش تا دورشون بچرخی.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[From the other side, three groups appear. The computer looks for the side where the dots are most spread out. This is called [PCA](https://doi.org/10.1038/nbt0308-303).]{lang=en} [از سمت دیگر سه گروه پیدا می‌شه. کامپیوتر دنبال زاویه‌ای می‌گردد که نقطه‌ها در آن بیشتر پخش باشند. اسم این کار [تحلیل مولفه‌های اصلی (PCA)](https://doi.org/10.1038/nbt0308-303) است.]{lang=fa}
+[From the other side, three groups appear. The computer looks for the side where the dots are most spread out. This is called [PCA](https://doi.org/10.1038/nbt0308-303).]{lang=en} [از سمت دیگه سه گروه پیدا می‌شه. کامپیوتر دنبال زاویه‌ای می‌گرده که نقطه‌ها توش بیشتر پخش باشن. اسم این کار [تحلیل مولفه‌های اصلی (PCA)](https://doi.org/10.1038/nbt0308-303) هست.]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[The picture is only a shadow. Real cells are measured in thousands of directions. Always ask what the shadow might hide.]{lang=en} [این تصویر فقط یک سایه است. سلول‌های واقعی هزاران جهت دارند. همیشه بپرس سایه چی رو پنهان کرده است.]{lang=fa}
+[The picture is only a shadow. Real cells are measured in thousands of directions. Always ask what the shadow might hide.]{lang=en} [این تصویر فقط یه سایه‌ست. سلول‌های واقعی هزاران جهت دارن. همیشه بپرس این سایه چی رو پنهان کرده.]{lang=fa}
 
 :::
 
@@ -109,9 +109,9 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Measure one small thing ten times: your pulse, or the length of a table with a short ruler. Draw the ten answers as dots.]{lang=en} [یک چیز کوچک رو ده بار اندازه بگیر: نبضت، یا طول میز با یک خط‌کش کوتاه. ده جواب رو به شکل نقطه بکش.]{lang=fa}
+[Measure one small thing ten times: your pulse, or the length of a table with a short ruler. Draw the ten answers as dots.]{lang=en} [یه چیز کوچیک رو ده بار اندازه بگیر: نبضت، یا طول میز با یه خط‌کش کوتاه. ده جواب رو به شکل نقطه بکش.]{lang=fa}
 
-[Then ask: if I did it an eleventh time, where would the dot fall?]{lang=en} [بعد بپرس: اگه بار یازدهم اندازه بگیرم، نقطه کجا می‌افتد؟]{lang=fa}
+[Then ask: if I did it an eleventh time, where would the dot fall?]{lang=en} [بعد بپرس: اگه بار یازدهم اندازه بگیرم، نقطه کجا می‌افته؟]{lang=fa}
 
 :::::
 
@@ -123,19 +123,19 @@ page-layout: custom
 
   [Krzywinski, Altman. Nature Methods, 2013]{.by}
 
-  [Two pages on why a measurement needs its uncertainty.]{lang=en} [دو صفحه درباره اینکه چرا هر اندازه‌گیری باید عدم‌قطعیتش رو هم نشان بدهد.]{lang=fa}
+  [Two pages on why a measurement needs its uncertainty.]{lang=en} [دو صفحه درباره اینکه چرا هر اندازه‌گیری باید عدم‌قطعیتش رو هم نشون بده.]{lang=fa}
 
 - [The ASA Statement on p-Values](https://doi.org/10.1080/00031305.2016.1154108)
 
   [Wasserstein, Lazar. The American Statistician, 2016]{.by}
 
-  [What a p value means, and what it does not mean.]{lang=en} [مقدار p چه معنایی دارد و چه معنایی ندارد.]{lang=fa}
+  [What a p value means, and what it does not mean.]{lang=en} [مقدار p چه معنایی داره و چه معنایی نداره.]{lang=fa}
 
 - [Controlling the False Discovery Rate](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x)
 
   [Benjamini, Hochberg. Journal of the Royal Statistical Society B, 1995]{.by}
 
-  [The idea behind FDR, used in almost every gene study.]{lang=en} [ایده پشت نرخ کشف کاذب که تقریبا در همه مطالعه‌های ژنی به کار می‌رود.]{lang=fa}
+  [The idea behind FDR, used in almost every gene study.]{lang=en} [ایده پشت نرخ کشف کاذب که تقریبا توی همه مطالعه‌های ژنی به کار می‌ره.]{lang=fa}
 
 - [What is principal component analysis?](https://doi.org/10.1038/nbt0308-303)
 
@@ -147,7 +147,7 @@ page-layout: custom
 
   [Ioannidis. PLOS Medicine, 2005]{.by}
 
-  [A famous and much debated essay about luck, small studies and trust.]{lang=en} [مقاله‌ای مشهور و بحث‌برانگیز درباره شانس، مطالعه‌های کوچک و اعتماد.]{lang=fa}
+  [A famous and much debated essay about luck, small studies and trust.]{lang=en} [مقاله‌ای مشهور و بحث‌برانگیز درباره شانس، مطالعه‌های کوچیک و اعتماد.]{lang=fa}
 
 :::::
 
@@ -155,7 +155,7 @@ page-layout: custom
 
 :::: {.keep}
 
-[This list is in English.]{lang=en} [این فهرست به انگلیسی است.]{lang=fa}
+[This list is in English.]{lang=en} [این فهرست به انگلیسیه.]{lang=fa}
 
 ### Key Concepts
 - Linear Algebra: Vectors, matrices, and their applications

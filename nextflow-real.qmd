@@ -1,0 +1,211 @@
+---
+title: "Nextflow: real data | نکست فلو با داده واقعی"
+toc: false
+number-sections: false
+page-layout: custom
+format:
+  html:
+    resources: [assets/nextflow.js, assets/nf-labs.js, assets/nf-figures.js]
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [Now with real data]{lang=en} [حالا با داده واقعی]{lang=fa}
+
+[Hello was practice. Here you run a pipeline that scientists share, fix it when it breaks, and learn when to trust it.]{lang=en} [سلام نوشتن تمرین بود. اینجا گردش کاری رو اجرا می‌کنی که بقیه هم ازش استفاده می‌کنن، وقتی خراب شد درستش می‌کنی و یاد می‌گیری کی بهش اعتماد کنی.]{lang=fa}
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 1. Borrow a good pipeline]{lang=en} [بخش ۱. یه گردش کار خوب قرض بگیر]{lang=fa} {#part-1}
+
+[[nf-core](https://nf-co.re/) is a shared shelf of pipelines that people build and review together. We start with its smallest one, [nf-core/demo](https://nf-co.re/demo/1.2.0/).]{lang=en} [[ان‌اف کور (nf-core)](https://nf-co.re/) یه قفسه مشترک از گردش کارهاییه که آدم‌ها با هم می‌سازن و بررسی می‌کنن. با کوچیک‌ترینشون شروع می‌کنیم، [nf-core/demo](https://nf-co.re/demo/1.2.0/).]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/latest/nfcore_use/01_run_demo/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="sheet"}
+
+## [Your samples go in a table.]{lang=en} [نمونه‌هات می‌رن توی یه جدول.]{lang=fa} {#samplesheet}
+
+[One row for each pair of files from the sequencer. The first column says which sample they came from. I check this column twice, because the computer will believe whatever I write.]{lang=en} [هر ردیف یه جفت فایله که از دستگاه توالی‌یاب اومده. ستون اول می‌گه مال کدوم نمونه‌ست. من این ستون رو دو بار نگاه می‌کنم، چون کامپیوتر هر چی بنویسم باور می‌کنه.]{lang=fa}
+
+[If a sample was sequenced from one side only, leave the last column empty.]{lang=en} [اگه نمونه فقط از یه طرف خونده شده، ستون آخر رو خالی بذار.]{lang=fa}
+
+:::
+
+::: {.step do="demo"}
+
+## [First, their data. Then yours.]{lang=en} [اول داده خودشون، بعد داده تو.]{lang=fa} {#test-profile}
+
+[The word `test` brings a tiny dataset along. If that fails, the problem is your computer, not your samples. Good to know early.]{lang=en} [کلمه `test` یه داده خیلی کوچیک با خودش میاره. اگه همون هم خراب شد، مشکل از کامپیوترته، نه از نمونه‌هات. بهتره زود بفهمی.]{lang=fa}
+
+[`-r 1.2.0` fixes the version. Write it in your methods section.]{lang=en} [`-r 1.2.0` نسخه رو ثابت می‌کنه. توی بخش روش‌های مقاله‌ات هم بنویسش.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [What did I get?]{lang=en} [چی دستم اومد؟]{lang=fa} {#results}
+
+[Open the results folder in this order:]{lang=en} [پوشه نتیجه‌ها رو به این ترتیب باز کن:]{lang=fa}
+
+1. [`multiqc/multiqc_report.html`: one page about the quality of every sample. Look for the one that is not like the others.]{lang=en} [`multiqc/multiqc_report.html`: یه صفحه درباره کیفیت همه نمونه‌ها. دنبال اونی بگرد که شبیه بقیه نیست.]{lang=fa}
+2. [`pipeline_info/`: what ran, how long it took, and the version of every tool. Keep it with your results.]{lang=en} [`pipeline_info/`: چی اجرا شد، چقدر طول کشید و نسخه هر ابزار چی بود. کنار نتیجه‌هات نگهش دار.]{lang=fa}
+3. [`fq/`: the trimmed reads, ready for the next analysis.]{lang=en} [`fq/`: خوانش‌های تمیزشده، آماده برای تحلیل بعدی.]{lang=fa}
+
+[A green finish means the commands ran. It does not mean the biology is right. That question is still yours.]{lang=en} [تیک سبز یعنی فرمان‌ها اجرا شدن. یعنی زیست‌شناسیش هم درسته؟ نه. اون سوال هنوز با خودته.]{lang=fa}
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 2. When it breaks]{lang=en} [بخش ۲. وقتی خراب می‌شه]{lang=fa} {#part-2}
+
+[It will. This is the order I follow, from the cheapest look to the most expensive one.]{lang=en} [می‌شه، مطمئن باش. من به این ترتیب جلو می‌رم، از کم‌زحمت‌ترین کار تا پرزحمت‌ترین.]{lang=fa}
+
+1. [Read the first error, not the last. The others are often just its echo.]{lang=en} [اولین خطا رو بخون، نه آخری رو. بقیه خیلی وقت‌ها فقط پژواک همونن.]{lang=fa}
+2. [Go to the `work` folder in the message. `.command.sh` is what really ran. `.command.err` is what the tool complained about.]{lang=en} [برو به پوشه `work` که توی پیام نوشته. `.command.sh` همون چیزیه که واقعا اجرا شده. `.command.err` غر زدن‌های ابزاره.]{lang=fa}
+3. [Look at `.exitcode`. 127: the tool is missing. 137: the task was killed, often for using too much memory.]{lang=en} [`.exitcode` رو ببین. ۱۲۷ یعنی ابزار پیدا نشده. ۱۳۷ یعنی کار رو وسط راه بستن، خیلی وقت‌ها چون حافظه زیادی خواسته.]{lang=fa}
+4. [Something odd in a channel? Put `.view()` after it and see what is really inside.]{lang=en} [یه کانال عجیبه؟ آخرش `.view()` بذار و ببین واقعا چی توشه.]{lang=fa}
+5. [Try the plan without the work: `-preview` checks the wiring, `-stub-run` makes quick fake files.]{lang=en} [نقشه رو بدون خود کار امتحان کن: `-preview` سیم‌کشی رو می‌بینه و `-stub-run` فایل‌های الکی و سریع می‌سازه.]{lang=fa}
+6. [Fix one thing. Run again with `-resume`.]{lang=en} [فقط یه چیز رو درست کن و دوباره با `-resume` اجرا کن.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/latest/side_quests/debugging/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="memory"}
+
+## [One sample is too big.]{lang=en} [یه نمونه زیادی بزرگه.]{lang=fa} {#memory}
+
+[Two samples finish, the huge one is killed. You could give everyone more memory, but then the small ones waste it.]{lang=en} [دو تا نمونه تموم می‌شن و اون بزرگه وسط راه بسته می‌شه. می‌تونی به همه حافظه بیشتری بدی، ولی کوچیک‌ها هدرش می‌دن.]{lang=fa}
+
+[`task.attempt` is the number of the try. Multiply by it, and only the one that failed asks for more.]{lang=en} [`task.attempt` شماره دفعه‌ست. حافظه رو در اون ضرب کن تا فقط همونی که خراب شد بیشتر بخواد.]{lang=fa}
+
+:::
+
+::: {.step do="deadline"}
+
+## [Ask the cluster politely.]{lang=en} [از کلاستر درست بخواه.]{lang=fa} {#cluster}
+
+[A cluster is shared, so you say what you need before you start: how many processors, how much memory, how long. Then you wait in a queue.]{lang=en} [کلاستر مال همه‌ست. پس قبل از شروع می‌گی چی لازم داری: چند پردازنده، چقدر حافظه، چند ساعت. بعد توی صف می‌مونی.]{lang=fa}
+
+[`resourceLimits` is the ceiling. However many times a task tries again, it never asks for more than that.]{lang=en} [`resourceLimits` سقفه. یه کار هر چند بار هم دوباره امتحان کنه، بیشتر از اون نمی‌خواد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 3. How do you know it still works?]{lang=en} [بخش ۳. از کجا می‌دونی هنوز درست کار می‌کنه؟]{lang=fa} {#part-3}
+
+[You changed one line, or your coding agent changed twenty. A test is a small question with a known answer that you can ask again in a minute.]{lang=en} [یه خط رو عوض کردی، یا دستیار کدنویست بیست خط رو. آزمون یه سوال کوچیکه که جوابش رو از قبل می‌دونی و هر وقت خواستی توی یه دقیقه دوباره می‌پرسی.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/latest/side_quests/nf_test/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="nftest"}
+
+## [Ask a question you can answer.]{lang=en} [سوالی بپرس که جوابش رو بلدی.]{lang=fa} {#nf-test}
+
+[[nf-test](https://www.nf-test.com/) runs one step alone, gives it a known input, and checks what comes out. Biologists know this well. It is a positive control.]{lang=en} [[ان‌اف تست (nf-test)](https://www.nf-test.com/) یه قدم رو تنها اجرا می‌کنه، ورودی مشخصی بهش می‌ده و خروجی رو نگاه می‌کنه. زیست‌شناس‌ها این رو خوب می‌شناسن: همون کنترل مثبته.]{lang=fa}
+
+:::
+
+::: {.step do="snapshot"}
+
+## [Take a photograph of the answer.]{lang=en} [از جواب عکس بگیر.]{lang=fa} {#snapshot}
+
+[A snapshot remembers the first output and compares every later one with it. So look carefully at that first one: a wrong photograph protects a wrong answer.]{lang=en} [عکس فوری (Snapshot) اولین خروجی رو یادش می‌مونه و بعدی‌ها رو با همون مقایسه می‌کنه. پس اولی رو با دقت ببین؛ عکس اشتباه از جواب اشتباه محافظت می‌کنه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+[On your computer, inside the pipeline folder:]{lang=en} [روی کامپیوتر خودت، توی پوشه گردش کار:]{lang=fa}
+
+```bash
+nf-test init
+nf-test generate process main.nf
+nf-test test
+```
+
+[Each generated test is an empty frame. The question inside is your job.]{lang=en} [هر آزمونی که می‌سازه یه قاب خالیه. سوال توش رو خودت باید بنویسی.]{lang=fa}
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 4. Bring your own work]{lang=en} [بخش ۴. کار خودت رو بیار]{lang=fa} {#part-4}
+
+[You probably have a notebook that works, if you run the cells in the right order. Here is how it becomes a pipeline, one small piece at a time:]{lang=en} [احتمالا یه نوت‌بوک داری که کار می‌کنه، به شرطی که خونه‌هاش رو به ترتیب درست اجرا کنی. این‌جوری تکه‌تکه گردش کار می‌شه:]{lang=fa}
+
+1. [Find the cells you run again for every sample. Leave the plots and the exploring in the notebook.]{lang=en} [خونه‌هایی رو پیدا کن که برای هر نمونه دوباره اجرا می‌کنی. شکل‌ها و گشتن‌ها توی نوت‌بوک بمونن.]{lang=fa}
+2. [Move them to one script that takes a file name and writes a file.]{lang=en} [ببرشون توی یه اسکریپت که اسم یه فایل رو بگیره و یه فایل بنویسه.]{lang=fa}
+3. [Run that script by hand on one sample. Same answer as the notebook? Good.]{lang=en} [اسکریپت رو دستی روی یه نمونه اجرا کن. همون جواب نوت‌بوک اومد؟ خوبه.]{lang=fa}
+4. [Now [wrap it in one step](nextflow-build.qmd#your-script), add a test, and only then ask for the next piece.]{lang=en} [حالا [بذارش توی یه قدم](nextflow-build.qmd#your-script)، یه آزمون اضافه کن و تازه بعد برو سراغ تکه بعدی.]{lang=fa}
+
+[A coding agent is good at steps 2 and 4. Step 3 is yours, because only you know the right answer. Give it the [Nextflow skills](nextflow-intro.qmd#skills) first.]{lang=en} [دستیار کدنویس توی قدم ۲ و ۴ خوبه. قدم ۳ با خودته، چون فقط تو جواب درست رو می‌شناسی. اولش هم [مهارت‌های نکست فلو](nextflow-intro.qmd#skills) رو بهش بده.]{lang=fa}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="local"}
+
+## [Can the model stay at home?]{lang=en} [می‌شه مدل توی خونه بمونه؟]{lang=fa} {#local-model}
+
+[Patient data may not be allowed to leave your building. An [agent step](https://docs.seqera.io/nextflow/agent) can talk to a model that runs on your own machine. One address changes.]{lang=en} [شاید داده بیمار اجازه نداشته باشه از ساختمونتون بیرون بره. [قدمی که عامل هوش مصنوعیه](https://docs.seqera.io/nextflow/agent) می‌تونه با مدلی حرف بزنه که روی کامپیوتر خودته. فقط یه آدرس عوض می‌شه.]{lang=fa}
+
+[Agents are still a preview from version 26.10, so the words may change. The model on your machine must speak the same protocol as OpenAI’s.]{lang=en} [این بخش از نسخه 26.10 اومده و هنوز پیش‌نمایشه، پس ممکنه کلمه‌هاش عوض بشه. مدل روی کامپیوترت هم باید با پروتکل اوپن‌ای‌آی (OpenAI) حرف بزنه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Your turn]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Run nf-core/demo with the test profile. Find the exact command that made the trimmed file of one sample. Can you do it without searching the internet?]{lang=en} [nf-core/demo رو با پروفایل test اجرا کن. فرمان دقیقی رو پیدا کن که فایل تمیزشده یکی از نمونه‌ها رو ساخته. بدون گشتن توی اینترنت می‌تونی؟]{lang=fa}
+
+<details class="more"><summary>[Where I would look]{lang=en} [من کجا رو نگاه می‌کنم]{lang=fa}</summary>
+
+[Read the code in brackets beside SEQTK_TRIM, open that folder inside `work`, and read `.command.sh`.]{lang=en} [کد داخل کروشه کنار SEQTK_TRIM رو می‌خونم، همون پوشه رو توی `work` باز می‌کنم و `.command.sh` رو می‌خونم.]{lang=fa}
+
+</details>
+
+:::::
+
+::::: {.plain}
+
+## [Where this comes from]{lang=en} [این درس از کجا اومده]{lang=fa} {#credit}
+
+[The topics follow [Use nf-core](https://training.nextflow.io/latest/nfcore_use/01_run_demo/), [Debugging](https://training.nextflow.io/latest/side_quests/debugging/) and [nf-test](https://training.nextflow.io/latest/side_quests/nf_test/) from the Nextflow community training, and the [nf-core/demo](https://nf-co.re/demo/1.2.0/) documentation. We wrote them in our own words, translated them into Persian and made them interactive. The step sortReads, the mice and the cluster are invented for this page. Nextflow, nf-core and Seqera did not check or approve this version.]{lang=en} [موضوع‌ها از [استفاده از nf-core](https://training.nextflow.io/latest/nfcore_use/01_run_demo/)، [رفع خطا](https://training.nextflow.io/latest/side_quests/debugging/) و [nf-test](https://training.nextflow.io/latest/side_quests/nf_test/) در آموزش جامعه نکست فلو و مستندات [nf-core/demo](https://nf-co.re/demo/1.2.0/) اومده. ما به زبان خودمون نوشتیم، به فارسی برگردوندیم و تعاملی کردیم. قدم sortReads، موش‌ها و کلاستر رو برای همین صفحه ساختیم. نکست فلو، nf-core و سکویرا (Seqera) این نسخه رو بررسی یا تایید نکردن.]{lang=fa}
+
+[The four Nextflow pages are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.]{lang=en} [این چهار صفحه نکست فلو با مجوز [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) منتشر می‌شن، همون مجوز نسخه اصلی. می‌تونی اون‌ها رو برای کار غیرتجاری به اشتراک بذاری و تغییر بدی، به شرط ذکر منبع و همین مجوز. بقیه کتاب مجوز خودش رو داره.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/nf-figures.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/nf-labs.js" defer></script><script src="assets/nextflow.js" defer></script>
+```

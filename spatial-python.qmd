@@ -1,5 +1,5 @@
 ---
-title: "Inside a tissue | درون بافت"
+title: "Inside a tissue | توی بافت"
 toc: false
 number-sections: false
 page-layout: custom
@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="relief"}
 
-# [Two cells stand side by side. Are they talking?]{lang=en} [دو سلول کنار هم ایستاده‌اند. با هم حرف می‌زنند؟]{lang=fa}
+# [Two cells stand side by side. Are they talking?]{lang=en} [دو تا سلول کنار هم وایسادن. دارن با هم حرف می‌زنن؟]{lang=fa}
 
-[Perhaps. Being close is where the question begins, not where it ends.]{lang=en} [شاید. نزدیک بودن شروع سوال است، نه پایانش.]{lang=fa}
+[Perhaps. Being close is where the question begins, not where it ends.]{lang=en} [شاید. نزدیک بودن شروع سواله، نه پایانش.]{lang=fa}
 
 :::::
 
@@ -21,7 +21,7 @@ page-layout: custom
 
 ## [Near is not the same as together.]{lang=en} [نزدیک یعنی با هم؟ نه همیشه.]{lang=fa} {#near-is-not-contact}
 
-[I drew this row after the [carvings on the Apadana stairs](https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-apadana-east-stairs) at Persepolis, an ancient palace complex in Iran. Think of people waiting in line at a coffee shop. Who came together? Drag the light to find a clue.]{lang=en} [این ردیف رو با الهام از [نقش‌های پلکان آپادانا](https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-apadana-east-stairs) در تخت‌جمشید کشیدم. فرض کن این آدم‌ها توی صف نونوایی ایستادن. کدوماشون با هم اومدن؟ نور رو بکش تا یه سرنخ پیدا کنی.]{lang=fa}
+[I drew this row after the [carvings on the Apadana stairs](https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-apadana-east-stairs) at Persepolis, an ancient palace complex in Iran. Think of people waiting in line at a coffee shop. Who came together? Drag the light to find a clue.]{lang=en} [این ردیف رو با الهام از [نقش‌های پلکان آپادانا](https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-apadana-east-stairs) توی تخت‌جمشید کشیدم. فرض کن این آدم‌ها توی صف نونوایی وایسادن. کدوماشون با هم اومدن؟ نور رو بکش تا یه سرنخ پیدا کنی.]{lang=fa}
 
 :::
 
@@ -33,7 +33,7 @@ page-layout: custom
 
 ::: {.step v="0.8"}
 
-[Cells are the same. A map of a tissue shows who is near whom. To say that two cells talk, you need more: a signal, a receiver, and an experiment.]{lang=en} [سلول‌ها هم همین‌طورند. نقشه بافت نشان می‌ده کی نزدیک کی است. برای گفتن اینکه دو سلول حرف می‌زنند، چیز بیشتری لازم است: یک پیام، یک گیرنده و یک آزمایش.]{lang=fa}
+[Cells are the same. A map of a tissue shows who is near whom. To say that two cells talk, you need more: a signal, a receiver, and an experiment.]{lang=en} [سلول‌ها هم همین‌جورن. نقشه بافت نشون می‌ده کی نزدیک کیه. برای گفتن اینکه دو سلول حرف می‌زنن، چیز بیشتری لازمه: یه پیام، یه گیرنده و یه آزمایش.]{lang=fa}
 
 :::
 
@@ -43,21 +43,21 @@ page-layout: custom
 
 ::: {.step v="0.12"}
 
-## [How far away is a neighbour?]{lang=en} [همسایه تا کجا همسایه است؟]{lang=fa} {#lab}
+## [How far away is a neighbour?]{lang=en} [همسایه تا کجا همسایه‌ست؟]{lang=fa} {#lab}
 
-[You decide. With a small circle, the cell in the middle is surrounded by its own kind.]{lang=en} [تو تعیین می‌کنی. با دایره کوچک، دور سلول وسط پر از هم‌نوع‌های خودش است.]{lang=fa}
+[You decide. With a small circle, the cell in the middle is surrounded by its own kind.]{lang=en} [تو تعیین می‌کنی. با دایره کوچیک، دور سلول وسط پر از هم‌نوع‌های خودشه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.98"}
 
-[Drag the edge of the circle outward. The very same tissue now gives another answer.]{lang=en} [لبه دایره رو به بیرون بکش. همون بافت حالا جواب دیگری می‌ده.]{lang=fa}
+[Drag the edge of the circle outward. The very same tissue now gives another answer.]{lang=en} [لبه دایره رو به بیرون بکش. همون بافت حالا یه جواب دیگه می‌ده.]{lang=fa}
 
 :::
 
 ::: {.step v="0.5"}
 
-[So choose the distance before you look, for a reason from biology. Then try a few other distances and say honestly whether the answer survives.]{lang=en} [پس فاصله رو پیش از نگاه کردن و با یک دلیل زیستی انتخاب کن. بعد چند فاصله دیگر رو هم امتحان کن و صادقانه بگو جواب می‌مونه یا نه.]{lang=fa}
+[So choose the distance before you look, for a reason from biology. Then try a few other distances and say honestly whether the answer survives.]{lang=en} [پس فاصله رو قبل از نگاه کردن و با یه دلیل زیستی انتخاب کن. بعد چند فاصله دیگه رو هم امتحان کن و صادقانه بگو جواب می‌مونه یا نه.]{lang=fa}
 
 :::
 
@@ -67,21 +67,21 @@ page-layout: custom
 
 ::: {.step v="0.5"}
 
-## [Where does one cell end?]{lang=en} [یک سلول کجا تمام می‌شه؟]{lang=fa} {#spatial-foundation-labs}
+## [Where does one cell end?]{lang=en} [یه سلول کجا تموم می‌شه؟]{lang=fa} {#spatial-foundation-labs}
 
-[Every dot is [one RNA molecule](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid). The computer draws a wall between the cells and says which dot belongs to whom.]{lang=en} [هر نقطه یک [مولکول آران‌ای (RNA)](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) است. کامپیوتر بین سلول‌ها دیوار می‌کشد و می‌گه هر نقطه مال کدوم سلول است.]{lang=fa}
+[Every dot is [one RNA molecule](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid). The computer draws a wall between the cells and says which dot belongs to whom.]{lang=en} [هر نقطه یه [مولکول آران‌ای (RNA)](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) هست. کامپیوتر بین سلول‌ها دیوار می‌کشه و می‌گه هر نقطه مال کدوم سلوله.]{lang=fa}
 
 :::
 
 ::: {.step v="0.68"}
 
-[Move the wall a little. The left cell now seems to use a gene that it never used. Nothing in the tissue has changed.]{lang=en} [دیوار رو کمی جابه‌جا کن. حالا انگار سلول چپ از ژنی استفاده می‌کنه که هرگز نکرده بود. در بافت هیچ‌چیز عوض نشده است.]{lang=fa}
+[Move the wall a little. The left cell now seems to use a gene that it never used. Nothing in the tissue has changed.]{lang=en} [دیوار رو یه‌کم جابه‌جا کن. حالا انگار سلول چپ از ژنی استفاده می‌کنه که هیچ‌وقت نکرده بود. توی بافت هیچ‌چیز عوض نشده.]{lang=fa}
 
 :::
 
 ::: {.step v="0.42"}
 
-[Drawing these walls is called segmentation. When a cell shows two identities at once, check the wall before you announce a new kind of cell.]{lang=en} [کشیدن این دیوارها سگمنتیشن نام دارد. وقتی سلولی دو هویت رو با هم نشان می‌ده، پیش از اعلام یک نوع سلول تازه، دیوار رو بررسی کن.]{lang=fa}
+[Drawing these walls is called segmentation. When a cell shows two identities at once, check the wall before you announce a new kind of cell.]{lang=en} [کشیدن این دیوارها تفکیک سلول‌ها اسم داره. وقتی سلولی دو هویت رو با هم نشون می‌ده، قبل از اعلام یه نوع سلول تازه، دیوار رو بررسی کن.]{lang=fa}
 
 :::
 
@@ -91,15 +91,15 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [A slice has a top and a bottom.]{lang=en} [برش بافت، بالا و پایین دارد.]{lang=fa} {#flat-pictures}
+## [A slice has a top and a bottom.]{lang=en} [برش بافت، بالا و پایین داره.]{lang=fa} {#flat-pictures}
 
-[Seen from above, these two cells touch.]{lang=en} [از بالا که نگاه کنی، این دو سلول به هم چسبیده‌اند.]{lang=fa}
+[Seen from above, these two cells touch.]{lang=en} [از بالا که نگاه کنی، این دو سلول به هم چسبیدن.]{lang=fa}
 
 :::
 
 ::: {.step v="0.9"}
 
-[Drag to look from the side. One is near the top of the slice and the other near the bottom. A flat picture hides the depth.]{lang=en} [بکش تا از پهلو ببینی. یکی نزدیک بالای برش است و دیگری نزدیک پایین. عکس تخت، عمق رو پنهان می‌کنه.]{lang=fa}
+[Drag to look from the side. One is near the top of the slice and the other near the bottom. A flat picture hides the depth.]{lang=en} [بکش تا از پهلو ببینی. یکی بالای برشه و اون یکی پایین. عکس تخت، عمق رو پنهان می‌کنه.]{lang=fa}
 
 :::
 
@@ -109,15 +109,15 @@ page-layout: custom
 
 ::: {.step v="0.1"}
 
-## [One spot, many cells.]{lang=en} [یک نقطه، چند سلول.]{lang=fa} {#mixed-spots}
+## [One spot, many cells.]{lang=en} [یه نقطه، چند سلول.]{lang=fa} {#mixed-spots}
 
-[Some methods do not measure single cells. They measure a spot that covers several cells and give one answer for all of them. Drag the spot.]{lang=en} [بعضی روش‌ها تک‌سلول رو اندازه نمی‌گیرن. نقطه‌ای رو اندازه می‌گیرن که روی چند سلول است و برای همه یک جواب می‌دن. نقطه رو بکش.]{lang=fa}
+[Some methods do not measure single cells. They measure a spot that covers several cells and give one answer for all of them. Drag the spot.]{lang=en} [بعضی روش‌ها تک‌سلول رو اندازه نمی‌گیرن. نقطه‌ای رو اندازه می‌گیرن که روی چند سلوله و برای همه یه جواب می‌دن. نقطه رو بکش.]{lang=fa}
 
 :::
 
 ::: {.step v="0.52"}
 
-[The colour below is the mix that the machine reports. Two very different neighbourhoods can give nearly the same colour.]{lang=en} [رنگ پایین همون مخلوطی است که دستگاه گزارش می‌کنه. دو محله کاملا متفاوت می‌توانند تقریبا یک رنگ بدهند.]{lang=fa}
+[The colour below is the mix that the machine reports. Two very different neighbourhoods can give nearly the same colour.]{lang=en} [رنگ پایین همون مخلوطیه که دستگاه گزارش می‌کنه. دو محله کاملا متفاوت می‌تونن تقریبا یه رنگ بدن.]{lang=fa}
 
 :::
 
@@ -127,15 +127,15 @@ page-layout: custom
 
 ::: {.step v="0.05"}
 
-## [Lay one slice over another.]{lang=en} [یک برش رو روی دیگری بگذار.]{lang=fa} {#line-up-two-slices}
+## [Lay one slice over another.]{lang=en} [یه برش رو روی اون یکی بذار.]{lang=fa} {#line-up-two-slices}
 
-[Often one slice shows RNA and the next one shows proteins. To compare them, they must lie exactly on top of each other.]{lang=en} [خیلی وقت‌ها یک برش آران‌ای رو نشان می‌ده و برش بعدی پروتئین را. برای مقایسه باید دقیقا روی هم قرار بگیرند.]{lang=fa}
+[Often one slice shows RNA and the next one shows proteins. To compare them, they must lie exactly on top of each other.]{lang=en} [خیلی وقت‌ها یه برش آران‌ای رو نشون می‌ده و برش بعدی پروتئین رو. برای مقایسه باید دقیقا روی هم قرار بگیرن.]{lang=fa}
 
 :::
 
 ::: {.step v="0.7"}
 
-[Drag until the rings fall on the dots. A miss of ten micrometres is about one cell, enough to give a signal to the wrong neighbour.]{lang=en} [بکش تا حلقه‌ها روی نقطه‌ها بیفتند. ده میکرون خطا تقریبا به اندازه یک سلول است و کافی است تا یک سیگنال به همسایه اشتباه برسد.]{lang=fa}
+[Drag until the rings fall on the dots. A miss of ten micrometres is about one cell, enough to give a signal to the wrong neighbour.]{lang=en} [بکش تا حلقه‌ها روی نقطه‌ها بیفتن. ده میکرون خطا تقریبا به اندازه یه سلوله و کافیه تا یه سیگنال به همسایه اشتباه برسه.]{lang=fa}
 
 :::
 
@@ -145,15 +145,15 @@ page-layout: custom
 
 ::: {.step v="0.05"}
 
-## [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوان بیشتر؟]{lang=fa} {#cells-or-animals}
+## [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوون بیشتر؟]{lang=fa} {#cells-or-animals}
 
-[Three mice in the upper row, twelve in the lower one. The bar shows how unsure we still are. Shorter is better.]{lang=en} [ردیف بالا سه موش دارد و ردیف پایین دوازده تا. نوار نشان می‌ده هنوز چقدر تردید داریم. کوتاه‌تر بهتر است.]{lang=fa}
+[Three mice in the upper row, twelve in the lower one. The bar shows how unsure we still are. Shorter is better.]{lang=en} [ردیف بالا سه موش داره و ردیف پایین دوازده تا. نوار نشون می‌ده هنوز چقدر تردید داریم. کوتاه‌تر بهتره.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Measure ten thousand cells from every mouse. After a while the bar stops shrinking, because [three mice are still only three mice](https://doi.org/10.1038/s41467-021-25960-2).]{lang=en} [از هر موش ده هزار سلول اندازه بگیر. از جایی به بعد نوار کوتاه‌تر نمی‌شه، چون [سه موش هنوز فقط سه موش است](https://doi.org/10.1038/s41467-021-25960-2).]{lang=fa}
+[Measure ten thousand cells from every mouse. After a while the bar stops shrinking, because [three mice are still only three mice](https://doi.org/10.1038/s41467-021-25960-2).]{lang=en} [از هر موش ده هزار سلول اندازه بگیر. از جایی به بعد نوار کوتاه‌تر نمی‌شه، چون [سه موش هنوز فقط سه موشه](https://doi.org/10.1038/s41467-021-25960-2).]{lang=fa}
 
 :::
 
@@ -165,13 +165,13 @@ page-layout: custom
 
 ## [The average looked fine.]{lang=en} [میانگین خوب بود.]{lang=fa} {#a-good-average}
 
-[A model predicts genes from a picture of the tissue. Its average score is 0.85. Good enough?]{lang=en} [مدلی از روی عکس بافت، ژن‌ها رو پیش‌بینی می‌کنه. نمره میانگینش ۰٫۸۵ است. کافی است؟]{lang=fa}
+[A model predicts genes from a picture of the tissue. Its average score is 0.85. Good enough?]{lang=en} [مدلی از روی عکس بافت، ژن‌ها رو پیش‌بینی می‌کنه. نمره میانگینش ۰٫۸۵ هست. کافیه؟]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Open the average and look at each gene. One of them failed completely. If that gene is the one you need, the model is useless to you.]{lang=en} [میانگین رو باز کن و ژن‌ها رو یکی‌یکی ببین. یکی کاملا خراب است. اگه همون ژن رو لازم داری، این مدل به درد تو نمی‌خورد.]{lang=fa}
+[Open the average and look at each gene. One of them failed completely. If that gene is the one you need, the model is useless to you.]{lang=en} [میانگین رو باز کن و ژن‌ها رو یکی‌یکی ببین. یکی کاملا خرابه. اگه همون ژن رو لازم داری، این مدل به دردت نمی‌خوره.]{lang=fa}
 
 :::
 
@@ -181,9 +181,9 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Take a small public spatial dataset. Draw the cells. Choose a distance, count the neighbours of one cell type, and write the number down.]{lang=en} [یک داده فضایی کوچک و عمومی بردار. سلول‌ها رو بکش. یک فاصله انتخاب کن، همسایه‌های یک نوع سلول رو بشمار و عدد رو بنویس.]{lang=fa}
+[Take a small public spatial dataset. Draw the cells. Choose a distance, count the neighbours of one cell type, and write the number down.]{lang=en} [یه داده فضایی کوچیک و عمومی بردار. سلول‌ها رو بکش. یه فاصله انتخاب کن، همسایه‌های یه نوع سلول رو بشمار و عدد رو بنویس.]{lang=fa}
 
-[Then double the distance and count again. Tell a friend both numbers, not only the nicer one.]{lang=en} [بعد فاصله رو دو برابر کن و دوباره بشمار. هر دو عدد رو به دوستت بگو، نه فقط عدد قشنگ‌تر را.]{lang=fa}
+[Then double the distance and count again. Tell a friend both numbers, not only the nicer one.]{lang=en} [بعد فاصله رو دو برابر کن و دوباره بشمار. هر دو عدد رو به دوستت بگو، نه فقط عدد قشنگ‌تر رو.]{lang=fa}
 
 :::::
 
@@ -195,13 +195,13 @@ page-layout: custom
 
   [Ståhl and others. Science, 2016]{.by}
 
-  [The paper that put gene counts back on the tissue.]{lang=en} [مقاله‌ای که شمارش ژن‌ها رو به جای خودشان روی بافت برگرداند.]{lang=fa}
+  [The paper that put gene counts back on the tissue.]{lang=en} [مقاله‌ای که شمارش ژن‌ها رو به جای خودشون روی بافت برگردونه.]{lang=fa}
 
 - [Exploring tissue architecture using spatial transcriptomics](https://doi.org/10.1038/s41586-021-03634-9)
 
   [Rao and others. Nature, 2021]{.by}
 
-  [A readable overview of the methods and their limits.]{lang=en} [مروری روان بر روش‌ها و محدودیت‌هایشان.]{lang=fa}
+  [A readable overview of the methods and their limits.]{lang=en} [مروری روان بر روش‌ها و محدودیت‌هاشون.]{lang=fa}
 
 - [Museum of spatial transcriptomics](https://doi.org/10.1038/s41592-022-01409-2)
 
@@ -225,19 +225,19 @@ page-layout: custom
 
   [Janesick and others. Nature Communications, 2023]{.by}
 
-  [Several methods on one breast tumour. A good dataset for practice.]{lang=en} [چند روش روی یک تومور پستان. داده خوبی برای تمرین.]{lang=fa}
+  [Several methods on one breast tumour. A good dataset for practice.]{lang=en} [چند روش روی یه تومور پستان. داده خوبی برای تمرین.]{lang=fa}
 
 - [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2)
 
   [Squair and others. Nature Communications, 2021]{.by}
 
-  [Why cells cannot stand in for animals or patients.]{lang=en} [چرا سلول نمی‌تونه جای حیوان یا بیمار رو بگیرد.]{lang=fa}
+  [Why cells cannot stand in for animals or patients.]{lang=en} [چرا سلول نمی‌تونه جای حیوون یا بیمار رو بگیره.]{lang=fa}
 
 ```{=html}
 <article id="multimodal-spatial-biology">
   <h3>Multimodal Spatial Biology <span lang="fa">از DigitalSreeni</span><span lang="en">by DigitalSreeni</span></h3>
-  <p lang="fa">این مجموعه روی یک مجموعه‌داده منتشرشده نشان می‌ده چطور می‌شه تصویر بافت‌شناسی H&amp;E، تصویربرداری چندنشانگری پروتئین با COMET و بیان فضایی آران‌ای با Xenium رو از همون برش‌های بافتی کنار هم تحلیل کرد. ویدیوها هم‌ترازی تصاویر، جداسازی سلول‌ها، اندازه‌گیری در سطح تک‌سلول و مقایسه سیگنال‌های آران‌ای و پروتئین رو پوشش می‌دن.</p>
-  <p lang="en">Using a published dataset, this series shows how to analyze H&amp;E histology, COMET multiplex protein imaging and Xenium spatial gene expression from the same tissue sections. It covers image registration, cell segmentation, per-cell quantification and comparison of RNA and protein signals.</p>
+  <p lang="fa">سه جور عکس از همون برش‌های بافت: رنگ‌آمیزی معمولی (H&amp;E)، پروتئین با کامت (COMET) و آران‌ای با زنیوم (Xenium). ویدیوها قدم‌به‌قدم نشون می‌دن چطور عکس‌ها رو روی هم بندازی، سلول‌ها رو جدا کنی و سیگنال‌ها رو با هم مقایسه کنی.</p>
+  <p lang="en">Three kinds of pictures of the same tissue slices: ordinary H&amp;E staining, proteins with COMET, and RNA with Xenium. Step by step, the videos line the pictures up, separate the cells and compare the signals.</p>
   <ul>
     <li><a href="https://www.youtube.com/playlist?list=PLH_6wD9oP3kc"><span lang="fa">پلی‌لیست یوتیوب</span><span lang="en">YouTube playlist</span></a></li>
     <li><a href="https://github.com/bnsreenu/Multimodal-Spatial-Biology"><span lang="fa">کد و نوت‌بوک‌های مجموعه</span><span lang="en">Companion code and notebooks</span></a></li>
@@ -247,18 +247,17 @@ page-layout: custom
 
 :::::
 
-```{=html}
-<details class="more" id="curriculum"><summary><span lang="en">The full path, in eight parts</span><span lang="fa">مسیر کامل، در هشت بخش</span></summary><div class="keep" data-both><section id="sp-chapter-1"><h3><span lang="en">Study design &amp; anatomy</span><span lang="fa">طرح مطالعه و آناتومی</span></h3><p lang="en">Name the specimen, section, region and observation units. Draw the tissue support and define what comparison is identifiable.</p><p lang="fa">واحد نمونه، برش، ناحیه و مشاهده رو مشخص کن. حمایت بافتی رو روی نقشه نشان بده و بگو کدوم مقایسه از این طرح قابل‌شناسایی است.</p><p lang="en"><strong>Exercise:</strong> Write a design table with subject, condition, section and ROI IDs; identify confounding before analysis.</p><p lang="fa"><strong>تمرین:</strong> جدولی با شناسه فرد یا حیوان، شرایط، برش و ROI بساز؛ پیش از تحلیل عوامل مخدوش‌کننده را پیدا کن.</p></section><section id="sp-chapter-2"><h3><span lang="en">AnnData, SpatialData &amp; coordinates</span><span lang="fa">AnnData، SpatialData و مختصات</span></h3><p lang="en">Track table-to-geometry IDs, coordinate units, transforms and image alignment. Successful loading does not establish correct registration.</p><p lang="fa">شناسه جدول و هندسه، واحد مختصات، تبدیل‌ها و انطباق تصویر رو دنبال کن. بارگیری موفق فایل به‌معنی ثبت فضایی درست نیست.</p><p lang="en"><strong>Exercise:</strong> Check a few landmarks by hand and trace one cell across table, mask and native image.</p><p lang="fa"><strong>تمرین:</strong> چند landmark را دستی بررسی کن و یک سلول را بین جدول، ماسک و تصویر اصلی دنبال کن.</p></section><section id="sp-chapter-3"><h3><span lang="en">QC, segmentation &amp; assignment</span><span lang="fa">QC، segmentation و انتساب</span></h3><p lang="en">Separate detection quality, boundary error and molecule ownership. Compare raw and corrected signals without automatically chaining correction tools.</p><p lang="fa">کیفیت آشکارسازی، خطای مرز و مالکیت مولکول رو جدا کن. سیگنال خام و اصلاح‌شده رو کنار هم ببین؛ ابزارهای اصلاح رو خودکار زنجیر نکن.</p><p lang="en"><strong>Exercise:</strong> Inspect crowded and sparse regions, negative controls and unassigned molecules. Record which observations change.</p><p lang="fa"><strong>تمرین:</strong> ناحیه‌های شلوغ و خلوت، کنترل منفی و مولکول‌های انتساب‌نیافته را بررسی کن؛ ثبت کن کدام مشاهده عوض می‌شود.</p></section><section id="sp-chapter-4"><h3><span lang="en">Expression &amp; annotation</span><span lang="fa">بیان ژن و annotation</span></h3><p lang="en">Retain counts separately from transformed values. Use multigene and morphological evidence, with uncertain or mixed labels when warranted.</p><p lang="fa">counts رو از مقادیر تبدیل‌شده جدا نگه دار. شواهد چندژنی و ریخت‌شناختی رو ترکیب کن؛ برچسب نامشخص یا مختلط رو وقتی لازم است حفظ کن.</p><p lang="en"><strong>Exercise:</strong> Trace one annotation to its supporting markers, absent panel features and alternative identities.</p><p lang="fa"><strong>تمرین:</strong> یک annotation را تا نشانگرهای پشتیبان، ویژگی‌های خارج از پنل و هویت‌های جایگزین دنبال کن.</p></section><section id="sp-chapter-5"><h3><span lang="en">Graphs, distances &amp; spatial statistics</span><span lang="fa">گراف، فاصله و آمار فضایی</span></h3><p lang="en">Choose physical radius, kNN or a justified graph from the question. Audit disconnected tissue, degree distributions and the permutation support.</p><p lang="fa">شعاع فیزیکی، kNN یا گراف موجه رو از روی سوال انتخاب کن. بافت‌های جدا، توزیع درجه و حمایت جابه‌جایی رو بررسی کن.</p><p lang="en"><strong>Exercise:</strong> Use the synthetic lesson below, then prespecify a sensitivity grid and a biological null for real data.</p><p lang="fa"><strong>تمرین:</strong> درس مصنوعی پایین را امتحان کن؛ سپس شبکه تحلیل حساسیت و null زیستی را برای داده واقعی از پیش مشخص کن.</p></section><section id="sp-chapter-6"><h3><span lang="en">Domains, niches &amp; interpretation</span><span lang="fa">domain، niche و تفسیر</span></h3><p lang="en">A discovered spatial domain is an algorithmic grouping until linked to anatomy and independent functional evidence.</p><p lang="fa">یک domain فضایی کشف‌شده تا پیش از اتصال به آناتومی و شواهد عملکردی مستقل، یک گروه‌بندی الگوریتمی است.</p><p lang="en"><strong>Exercise:</strong> Compare domain boundaries with native images and test whether a label persists across reasonable analysis choices.</p><p lang="fa"><strong>تمرین:</strong> مرز domain را روی تصویر اصلی ببین و بررسی کن برچسب در انتخاب‌های تحلیلی موجه دیگر هم باقی می‌ماند یا نه.</p></section><section id="sp-chapter-7"><h3><span lang="en">Multiple specimens &amp; conditions</span><span lang="fa">چند نمونه و شرایط</span></h3><p lang="en">Estimate specimen-level contrasts and account for repeated sections, cell abundance and anatomical composition.</p><p lang="fa">تفاوت در سطح نمونه رو برآورد کن و برش‌های تکراری، فراوانی سلول و ترکیب آناتومیک رو در نظر بگیر.</p><p lang="en"><strong>Exercise:</strong> Write the primary contrast and independent denominator before choosing a statistical model.</p><p lang="fa"><strong>تمرین:</strong> پیش از انتخاب مدل آماری، مقایسه اصلی و مخرج مستقل را بنویس.</p></section><section id="sp-chapter-8"><h3><span lang="en">Xenium &amp; Visium workflows</span><span lang="fa">workflowهای Xenium و Visium</span></h3><p lang="en">Planned platform workflows will connect public data to QC, annotation, graph analysis and qualified interpretation. No dataset run is claimed yet.</p><p lang="fa">workflowهای برنامه‌ریزی‌شده داده عمومی رو به QC، annotation، گراف و تفسیر محدود به شواهد وصل می‌کنن. هنوز اجرای داده‌ای گزارش نشده است.</p><p lang="en"><strong>Exercise:</strong> Select a versioned dataset and license, define its sample hierarchy, then lock and execute a tested environment.</p><p lang="fa"><strong>تمرین:</strong> داده نسخه‌دار و مجوزش را انتخاب کن، سلسله‌مراتب نمونه را روشن کن و سپس محیط آزموده‌شده را قفل و اجرا کن.</p></section></div></details>
-```
+<details class="more" id="more-on-neighbours"><summary>[More about neighbours, for later]{lang=en} [بیشتر درباره همسایه‌ها، برای بعد]{lang=fa}</summary>
 
-```{=html}
-<details class="more"><summary><span lang="en">More detail on graphs, distances and comparisons</span><span lang="fa">توضیح بیشتر درباره گراف، فاصله و مقایسه</span></summary><div class="keep" data-both><div lang="fa"><p>اول کمیت را تعریف کن: آیا تعداد جفت‌ها مهم است، سهم یک نوع همسایه، فاصله تا نزدیک‌ترین سلول، یا موقعیت نسبت به مرز راه هوایی؟ فاصله تا مرکز یک ساختار با فاصله تا مرز آن یکسان نیست. موقعیت دوبعدی یک برش هم بازسازی سه‌بعدی اندام نیست.</p><p>در گراف شعاعی، فاصله فیزیکی مشترکی تعریف می‌کنی و تعداد همسایه می‌تواند تغییر کند. در kNN تعداد انتخاب اولیه همسایه‌ها مشخص است، اما فاصله آن‌ها می‌تواند در نواحی کم‌تراکم بزرگ شود؛ متقارن‌سازی هم درجه نهایی را عوض می‌کند. هیچ انتخابی برای همه سوال‌ها مناسب نیست. مقیاس، تراکم، مرزها و اتصال اجزای جدا را روی نقشه بررسی کن.</p><p>جابجایی تصادفی برچسب‌ها روی گراف ثابت می‌پرسد آیا این آرایش برچسب نسبت به بازتخصیص انتخاب‌شده متفاوت است. اگر برچسب‌ها به آناتومی یا کیفیت اندازه‌گیری وابسته باشند، این جابه‌جایی ممکن است برای سوال تو موجه نباشد. محدودکردن جابه‌جایی به compartmentها هم سوال را عوض می‌کند و ممکن است بخشی از سیگنال موردنظر را شرطی کند؛ null را از روی فرض زیستی انتخاب کن، نه برای کوچک‌شدن p-value.</p><p>در چند نمونه، ابتدا اثر و عدم‌قطعیت را در سطح نمونه تعریف کن. مقایسه هزاران سلول یک حیوان با هزاران سلول حیوان دیگر جای تکرار مستقل را نمی‌گیرد. برای آزمون‌های چند شعاع و چند جفت، خانواده مقایسه‌ها را مشخص کن. یک نمودار «پایدار/ناپایدار» به‌تنهایی اعتبارسنجی زیستی نیست.</p></div><div lang="en"><p>Define the estimand first: pair count, neighbor composition, nearest-cell distance or position relative to an airway boundary? Distance to a structure's center differs from distance to its boundary. A two-dimensional section is not a three-dimensional reconstruction.</p><p>A radius graph uses a shared physical distance, with a variable number of neighbors. kNN fixes the initial number selected, but distances may become large in sparse areas; symmetrization also changes final degree. Neither is universally appropriate. Inspect scale, density, boundaries and disconnected fragments on the native map.</p><p>Randomly permuting labels on a fixed graph asks whether the observed labeling differs from the chosen reallocation scheme. If labels depend on anatomy or measurement quality, exchangeability may not hold for your question. Restricting permutations within compartments changes the question and can condition away part of the signal of interest. Choose the null from the biological hypothesis, not to obtain a small p-value.</p><p>Across specimens, define effects and uncertainty at the specimen level. Thousands of cells from one animal versus thousands from another do not replace independent replication. Prespecify the comparison family across radii and population pairs. A stable/unstable sensitivity display alone is not biological validation.</p></div><p lang="fa">هر workflow باید شناسه و نسخه داده عمومی، مجوز، جاندار و بافت، واحد مستقل، نسخه segmentation، واحد مختصات و تبدیل‌ها، محیط قفل‌شده، counts و لایه‌های تبدیل‌شده، seed، پارامترها، خروجی‌های میانی و آزمون‌های صحت رو ثبت کند. زمان، RAM و GPU از اجرای واقعی گزارش می‌شن؛ هنوز عددی اندازه‌گیری نشده است. در Xenium مالکیت مولکول و مرز سلول مهم‌اند؛ spot یا bin در Visium رو به‌طور خودکار سلول ننام.</p><p lang="en">Each workflow must retain public dataset accession/version, license, organism/tissue, independent specimen unit, segmentation version, coordinate units/transforms, locked environment, counts and transformed layers, seeds, parameters, intermediate outputs and correctness checks. Runtime, RAM and GPU requirements come from actual execution; none have been measured yet. Xenium requires molecule-ownership and boundary review; a Visium spot or bin must not automatically be called a cell.</p></div></details>
-```
+[**Say what you count.** Pairs of cells, the mix around one cell, the nearest cell, or the distance to an airway? They are different questions. The distance to the middle of an airway is not the distance to its wall.]{lang=en} [**بگو چی رو می‌شمری.** جفت سلول‌ها، ترکیب دور یه سلول، نزدیک‌ترین سلول یا فاصله تا راه هوایی؟ این‌ها سوال‌های متفاوتین. فاصله تا وسط راه هوایی با فاصله تا دیواره‌اش فرق داره.]{lang=fa}
 
-```{=html}
-<details class="more" id="sources"><summary><span lang="en">Documentation and coverage</span><span lang="fa">مستندات و دامنه بررسی</span></summary><div class="keep" data-both><p lang="fa">این مسیر یک طراحی آموزشی مستقل در پاتوق است؛ ترجمه رسمی OSTA یا همکاری تاییدشده با scverse نیست. نقشه منابع میرزا برای جهت‌دهی استفاده شد و مستندات زیر در ۲ نوامبر ۲۰۲۶ بررسی شدند. صرف دیدن مستندات به‌معنی اجرای آموزش‌ها نیست.</p><p lang="en">This is an independent PATOQ curriculum, not an official OSTA translation or an endorsed scverse collaboration. Mirza's source map informed the design; the documentation below was checked on 2 November 2026. Documentation inspection is not tutorial execution.</p><ul><li><a href="https://spatialdata.scverse.org/en/stable/tutorials/notebooks/notebooks.html">SpatialData tutorials</a> — <span lang="fa">ساختار داده، مختصات و تبدیل‌ها؛ فهرست آموزش‌ها بررسی شد.</span><span lang="en">Data structure, coordinate systems and transforms; tutorial index inspected.</span></li><li><a href="https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.spatial_neighbors.html">Squidpy spatial neighbors</a> — <span lang="fa">مستندات گراف بررسی شد؛ API و نسخه باید پیش از workflow قفل شوند.</span><span lang="en">Graph documentation inspected; pin the API and version before workflow execution.</span></li><li><a href="https://www.sc-best-practices.org/spatial/neighborhood/">Single-cell Best Practices: neighborhood analysis</a> — <span lang="fa">توضیح و نمونه‌های فصل بررسی شد؛ نوت‌بوک اجرا نشد.</span><span lang="en">Chapter explanation/examples inspected; notebook not executed.</span></li><li><a href="https://bioconductor.org/books/release/OSTA/">OSTA</a> — <span lang="fa">منبع مکمل R/Bioconductor از نقشه منابع میرزا؛ این درس متن یا شکل اون رو بازتولید نمی‌کنه.</span><span lang="en">Complementary R/Bioconductor resource retained in Mirza's source map; no text or figures reproduced here.</span></li></ul><p class="sp-status" lang="fa">تفسیرهای مربوط به آناتومی، null، segmentation و تکرار زیستی، سنتز آموزشی این فصل‌اند. نمایش تعاملی فقط محاسبه هندسی روی نقاط مصنوعی است و اجرای Squidpy یا benchmark محسوب نمی‌شود.</p><p class="sp-status" lang="en">Anatomy, null-model, segmentation and replication guidance is this chapter's educational synthesis. The interactive display computes geometry on synthetic points; it is not a Squidpy run or benchmark.</p>
-</div></details>
-```
+[**A fixed distance or a fixed number?** With a fixed distance, crowded places give more neighbours. With the nearest six, a lonely cell gets neighbours that are far away. Look at both on the tissue before you choose.]{lang=en} [**فاصله ثابت یا تعداد ثابت؟** با فاصله ثابت، جاهای شلوغ همسایه بیشتری دارن. اگه همیشه شش تا نزدیک‌ترین رو بگیری، سلول تنها همسایه‌هایی پیدا می‌کنه که خیلی دورن. قبل از انتخاب، هر دو رو روی خود بافت ببین.]{lang=fa}
+
+[**Shuffling needs a reason.** A common test shuffles the names of the cells and asks if the pattern was luck. But if some cells can only live in one part of the tissue, shuffling them everywhere is an unfair comparison. Decide where they may move from the biology, not from the p value.]{lang=en} [**قاطی کردن هم دلیل می‌خواد.** یه آزمون رایج اسم سلول‌ها رو قاطی می‌کنه و می‌پرسه الگو شانسی بوده یا نه. ولی اگه بعضی سلول‌ها فقط توی یه بخش بافت زندگی می‌کنن، پخش کردنشون همه‌جا مقایسه منصفانه‌ای نیست. از روی زیست‌شناسی تصمیم بگیر کجا جابه‌جا بشن، نه از روی مقدار p.]{lang=fa}
+
+[**Compare samples, not cells.** First get one number for each animal or person. Then compare those numbers.]{lang=en} [**نمونه‌ها رو مقایسه کن، نه سلول‌ها رو.** اول برای هر حیوون یا آدم یه عدد به دست بیار، بعد همون عددها رو مقایسه کن.]{lang=fa}
+
+</details>
 
 :::::::
 
