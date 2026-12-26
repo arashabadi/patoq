@@ -42,11 +42,11 @@
       const order = [0, 1, 2].sort((m, n) => w[m] - w[n]), even = Math.max(...w) - Math.min(...w) < .06;
       const PLAN = [
         { en: ['Biology', 'biology_fundamentals.html#gene-expression', 'One seal, many copies', 'omics-data.html#transcriptomics', 'A palace that counted everything'],
-          fa: ['زیست‌شناسی', 'biology_fundamentals.html#gene-expression', 'یه مهر، کلی نسخه', 'omics-data.html#transcriptomics', 'کاخی که همه‌چیز رو می‌شمرد'] },
+          fa: ['زیست‌شناسی', 'biology_fundamentals.html#gene-expression', 'یه مهر، نسخه‌های زیاد', 'omics-data.html#transcriptomics', 'کاخی که همه‌چیز رو می‌شمرد'] },
         { en: ['Mathematics', 'mathematics_fundamentals.html#uncertainty', 'Weigh it again', 'mathematics_fundamentals.html#signal-and-noise', 'A real difference, or luck?'],
-          fa: ['ریاضی', 'mathematics_fundamentals.html#uncertainty', 'دوباره وزنش کن', 'mathematics_fundamentals.html#signal-and-noise', 'تفاوت واقعی یا شانس؟'] },
+          fa: ['ریاضی', 'mathematics_fundamentals.html#uncertainty', 'دوباره وزنش کن', 'mathematics_fundamentals.html#signal-and-noise', 'تفاوت واقعی، یا شانس؟'] },
         { en: ['Computing', 'computer_science_fundamentals.html#algorithm', 'A wall that tells you how to build it', 'terminal.html#where-am-i', 'Where am I?'],
-          fa: ['محاسبات', 'computer_science_fundamentals.html#algorithm', 'دیواری که می‌گه چطور بسازنش', 'terminal.html#where-am-i', 'من کجام؟'] },
+          fa: ['محاسبات', 'computer_science_fundamentals.html#algorithm', 'دیواری که می‌گه چطور ساخته بشه', 'terminal.html#where-am-i', 'من کجام؟'] },
       ];
       const pc = (i) => s.n(Math.round(w[i] * 100));
       const share = (k) => `${s.t('Biology', 'زیست‌شناسی')} ${pc(0)}٪ · ${s.t('Mathematics', 'ریاضی')} ${pc(1)}٪ · ${s.t('Computing', 'محاسبات')} ${pc(2)}٪`.replace(/٪/g, k);
@@ -322,33 +322,33 @@
     const erf = (q) => { const t = 1 / (1 + .3275911 * q); return 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-q * q); };
     const hun = (1 - erf(z / Math.SQRT2)) * 100, low = hun < 5;
     return A(low
-      ? `<b>Luck alone gives this gap about ${Math.round(hun) || 1} in 100.</b> You may report it, but write the number of donors beside it. If you ask the same question of many genes, read <a href="mathematics_fundamentals.html#many-tests">Ask 400 questions</a> first.`
-      : `<b>With this much scatter the gap means little: luck gives it about ${Math.round(hun)} in 100.</b> More measurements of the same two people will not help. Add donors, and see <a href="spatial-python.html#cells-or-animals">More cells or more animals</a> for how many.`,
+      ? `<b>Luck alone gives this gap about ${Math.round(hun) || 1} in 100.</b> You may report it, but write the number of donors beside it. If you ask the same question of many genes, read <a href="mathematics_fundamentals.html#many-tests">Ask 400 questions and luck answers some</a> first.`
+      : `<b>With this much scatter the gap means little: luck gives it about ${Math.round(hun)} in 100.</b> More measurements of the same two people will not help. Add donors, and see <a href="spatial-python.html#cells-or-animals">More cells, or more animals?</a> for how many.`,
       low
-      ? `<b>فقط شانس، این فاصله رو حدود ${s.n(Math.round(hun) || 1)} بار در ${s.n(100)} می‌سازه.</b> می‌تونی گزارشش کنی، ولی تعداد نمونه‌ها رو هم کنارش بنویس. اگه همین سوال رو از کلی ژن بپرسی، اول <a href="mathematics_fundamentals.html#many-tests">۴۰۰ تا سوال بپرس</a> رو بخون.`
-      : `<b>با این پراکندگی، فاصله هنوز چیزی رو ثابت نمی‌کنه: شانس حدود ${s.n(Math.round(hun))} بار در ${s.n(100)} همینو می‌ده.</b> اندازه‌گیری بیشتر از همین دو نفر کمکی نمی‌کنه؛ باید نمونه اضافه کنی. برای تعدادش <a href="spatial-python.html#cells-or-animals">سلول بیشتر یا حیوون بیشتر</a> رو ببین.`);
+      ? `<b>فقط شانس، این فاصله رو حدود ${s.n(Math.round(hun) || 1)} بار در ${s.n(100)} می‌سازه.</b> می‌تونی گزارشش کنی، ولی تعداد نمونه‌ها رو هم کنارش بنویس. اگه همین سوال رو از کلی ژن بپرسی، اول <a href="mathematics_fundamentals.html#many-tests">۴۰۰ سوال بپرس، شانس به چندتا جواب می‌ده</a> رو بخون.`
+      : `<b>با این پراکندگی، فاصله هنوز چیزی رو ثابت نمی‌کنه: شانس حدود ${s.n(Math.round(hun))} بار در ${s.n(100)} همینو می‌ده.</b> اندازه‌گیری بیشتر از همین دو نفر کمکی نمی‌کنه؛ باید نمونه اضافه کنی. برای تعدادش <a href="spatial-python.html#cells-or-animals">سلول بیشتر، یا حیوون بیشتر؟</a> رو ببین.`);
   };
 
   F_.many.advice = (s) => { // many tests, false alarms
     const n = Math.round(mix(20, 400, s.v)), hits = luck.slice(0, n).filter((q) => q < .05).length;
-    return A(`<b>${n} genes, nothing real in them, and ${hits} still look significant.</b> Before you believe a list, correct for the number of tests: control the false discovery rate, and say which method you used. Run it yourself from <a href="mathematics_fundamentals.html#code">the code of this lesson</a>.`,
+    return A(`<b>${n} genes, nothing real in them, and ${hits} still look significant.</b> Before you believe a list, correct for the number of tests: control the false discovery rate, and say which method you used. Run it yourself from <a href="mathematics_fundamentals.html#code">The code of this lesson</a>.`,
       `<b>${s.n(n)} ژن، هیچ اثر واقعی، و باز ${s.n(hits)} تاشون معنادار به نظر می‌رسن.</b> قبل از باور کردن یه فهرست، برای تعداد آزمون تصحیح کن (نرخ کشف غلط) و بنویس از چه روشی استفاده کردی. خودت از <a href="mathematics_fundamentals.html#code">کد این درس</a> اجراش کن.`);
   };
 
   F_.pca.advice = (s) => { // the widest view
     const wide = s.v > .72;
     return A(wide
-      ? `<b>This is close to the widest view: the first component.</b> Keep two or three of them, then give each one a name from the genes that make it. A picture you cannot name is not a result. The code is in <a href="mathematics_fundamentals.html#code">this lesson</a>.`
+      ? `<b>This is close to the widest view: the first component.</b> Keep two or three of them, then give each one a name from the genes that make it. A picture you cannot name is not a result. The code is in <a href="mathematics_fundamentals.html#code">The code of this lesson</a>.`
       : `<b>From this side the cells look flatter than they are.</b> Turn until the cloud is widest; that view is what a PCA finds for you. Then name the first two components before you trust any group you see.`,
       wide
-      ? `<b>این نزدیک پهن‌ترین نماست: همون مولفه اول.</b> دو سه تاشون رو نگه دار و بعد از روی ژن‌هایی که می‌سازنشون اسم‌گذاری کن. شکلی که نتونی اسمش رو بگی، نتیجه نیست. کدش توی <a href="mathematics_fundamentals.html#code">همین درس</a> هست.`
+      ? `<b>این نزدیک پهن‌ترین نماست: همون مولفه اول.</b> دو سه تاشون رو نگه دار و بعد از روی ژن‌هایی که می‌سازنشون اسم‌گذاری کن. شکلی که نتونی اسمش رو بگی، نتیجه نیست. کدش توی <a href="mathematics_fundamentals.html#code">کد این درس</a> هست.`
       : `<b>از این زاویه سلول‌ها تخت‌تر از چیزی که هستن دیده می‌شن.</b> بچرخون تا ابر پهن‌ترین حالتش بشه؛ همون کاری که PCA برات می‌کنه. بعد دو مولفه اول رو اسم بذار، بعد به گروه‌هایی که می‌بینی اعتماد کن.`);
   };
 
   F_.halve.advice = (s) => { // binary search
     const steps = Math.round(s.v * 10), left = Math.max(1, Math.round(1024 / 2 ** steps));
     return A(`<b>${steps} question${steps === 1 ? '' : 's'}, ${left} name${left === 1 ? '' : 's'} left of 1,024.</b> Ten questions are enough here, and twenty for a million. If your own search feels slow, your list is probably not sorted: sort it once, then search it often. See <a href="terminal.html#find-lines">Find the lines that matter</a>.`,
-      `<b>${s.n(steps)} سوال، ${s.n(left)} اسم از ${s.n(1024)} تا مونده.</b> اینجا ده سوال بسه و برای یه میلیون، بیست تا. اگه جستجوی خودت کند بود، احتمالا فهرستت مرتب نیست: یه بار مرتبش کن، بعد هزار بار بگرد. <a href="terminal.html#find-lines">پیدا کردن خطهای مهم</a> رو ببین.`);
+      `<b>${s.n(steps)} سوال، ${s.n(left)} اسم از ${s.n(1024)} تا مونده.</b> اینجا ده سوال بسه و برای یه میلیون، بیست تا. اگه جستجوی خودت کند بود، احتمالا فهرستت مرتب نیست: یه بار مرتبش کن، بعد هزار بار بگرد. <a href="terminal.html#find-lines">خط‌های مهم رو پیدا کن</a> رو ببین.`);
   };
 
   F_.pileup.advice = (s) => { // how deep is deep enough
@@ -362,20 +362,20 @@
   };
 
   F_.microbes.advice = () => A(
-    `<b>Only the shares moved; the real amounts of the first three never changed.</b> So never say “this microbe went down” from shares alone. Add a known amount to every sample (a spike-in), or compare ratios between microbes. More in <a href="omics-data.html#metagenomics">Who lives here?</a>`,
-    `<b>فقط سهم‌ها جابه‌جا شدن؛ مقدار واقعی سه تای اول اصلا عوض نشده.</b> پس هیچ‌وقت از روی سهم نگو «این میکروب کم شد». به هر نمونه یه مقدار معلوم اضافه کن (spike-in) یا نسبت میکروب‌ها رو با هم مقایسه کن. بیشترش توی <a href="omics-data.html#metagenomics">اینجا کی زندگی می‌کنه؟</a>`);
+    `<b>Only the shares moved; the real amounts of the first three never changed.</b> So never say “this microbe went down” from shares alone. Add a known amount to every sample (a spike-in), or compare ratios between microbes. More in <a href="omics-data.html#metagenomics">One grew. Did the others shrink?</a>`,
+    `<b>فقط سهم‌ها جابه‌جا شدن؛ مقدار واقعی سه تای اول اصلا عوض نشده.</b> پس هیچ‌وقت از روی سهم نگو «این میکروب کم شد». به هر نمونه یه مقدار معلوم اضافه کن (spike-in) یا نسبت میکروب‌ها رو با هم مقایسه کن. بیشترش توی <a href="omics-data.html#metagenomics">یکی زیاد شد. بقیه کم شدن؟</a>`);
 
   F_.workers.advice = (s) => { // how many cores to ask for
     const n = Math.max(1, Math.round(1 + s.v * 11)), hours = Math.ceil(24 / n) + 6;
-    return A(`<b>${n} worker${n === 1 ? '' : 's'}: about ${hours} hours.</b> The six hours of start and join never go away, so past about eight workers you pay for cores that wait. Ask for the number where the line stops falling, and write it in your job file. See <a href="integrated-platforms.html#high-performance-computing-hpc">Ask the cluster for what you need</a>.`,
-      `<b>${s.n(n)} کارگر: حدود ${s.n(hours)} ساعت.</b> اون شش ساعت شروع و جمع‌کردن هیچ‌وقت نمی‌ره، پس بعد از حدود هشت کارگر داری برای هسته‌هایی پول می‌دی که منتظر می‌مونن. همون عددی رو بخواه که نمودار صاف می‌شه و توی فایل کارت بنویسش. <a href="integrated-platforms.html#high-performance-computing-hpc">از کلاستر چی بخوایم</a> رو ببین.`);
+    return A(`<b>${n} worker${n === 1 ? '' : 's'}: about ${hours} hours.</b> The six hours of start and join never go away, so past about eight workers you pay for cores that wait. Ask for the number where the line stops falling, and write it in your job file. See <a href="integrated-platforms.html#high-performance-computing-hpc">Do twelve workers finish twelve times faster?</a>.`,
+      `<b>${s.n(n)} کارگر: حدود ${s.n(hours)} ساعت.</b> اون شش ساعت شروع و جمع‌کردن هیچ‌وقت نمی‌ره، پس بعد از حدود هشت کارگر داری برای هسته‌هایی پول می‌دی که منتظر می‌مونن. همون عددی رو بخواه که نمودار صاف می‌شه و توی فایل کارت بنویسش. <a href="integrated-platforms.html#high-performance-computing-hpc">دوازده کارگر دوازده برابر زودتر تموم می‌کنن؟</a> رو ببین.`);
   };
 
   F_.epidemic.advice = (s) => { // R0
     const R0 = mix(.7, 4, s.v), out = R0 < 1;
     return A(out
-      ? `<b>Each person infects ${R0.toFixed(1)}, which is under one, so the outbreak dies out by itself.</b> That number, not the shape of the curve, is what a measure has to change. Try the same model with your own numbers in <a href="modeling-simulation.html#code">the code of this lesson</a>.`
-      : `<b>Each person infects ${R0.toFixed(1)}.</b> Above one the curve always rises; cutting contacts moves the peak down and later, which is what hospitals need. Below one it stops on its own. Change the contacts in <a href="modeling-simulation.html#code">the code of this lesson</a> and watch the peak.`,
+      ? `<b>Each person infects ${R0.toFixed(1)}, which is under one, so the outbreak dies out by itself.</b> That number, not the shape of the curve, is what a measure has to change. Try the same model with your own numbers in <a href="modeling-simulation.html#code">The code of this lesson</a>.`
+      : `<b>Each person infects ${R0.toFixed(1)}.</b> Above one the curve always rises; cutting contacts moves the peak down and later, which is what hospitals need. Below one it stops on its own. Change the contacts in <a href="modeling-simulation.html#code">The code of this lesson</a> and watch the peak.`,
       out
       ? `<b>هر نفر ${s.n(R0.toFixed(1))} نفر رو مبتلا می‌کنه، یعنی زیر یک، پس همه‌گیری خودش می‌خوابه.</b> همین عدده که باید عوض بشه، نه شکل منحنی. با عددهای خودت توی <a href="modeling-simulation.html#code">کد این درس</a> امتحانش کن.`
       : `<b>هر نفر ${s.n(R0.toFixed(1))} نفر رو مبتلا می‌کنه.</b> بالای یک، منحنی همیشه بالا می‌ره؛ کم کردن تماس‌ها قله رو پایین‌تر و دیرتر می‌کنه، همون چیزی که بیمارستان لازم داره. زیر یک، خودش متوقف می‌شه. توی <a href="modeling-simulation.html#code">کد این درس</a> تماس‌ها رو عوض کن و قله رو ببین.`);
@@ -387,14 +387,14 @@
       ? `<b>Degree ${d}: the error on the points it saw keeps falling, and the error on new points rises.</b> The model is learning the noise. Keep points the model never sees, choose the degree by that error, and report it. <a href="research-directions.html#the-lazy-guess">Compare it with a lazy guess</a> as well.`
       : `<b>Degree ${d}: both errors are still close.</b> This is the useful region. Always keep a set of points the model never sees, and pick the simplest shape that fits them, not the one that fits the picture best.`,
       hard
-      ? `<b>درجه ${s.n(d)}: خطا روی نقطه‌های دیده‌شده پایین می‌ره و روی نقطه‌های تازه بالا.</b> مدل داره نویز رو حفظ می‌کنه. نقطه‌هایی رو کنار بذار که مدل هرگز نمی‌بینه، درجه رو با همون خطا انتخاب کن و گزارشش کن. <a href="research-directions.html#the-lazy-guess">با یه حدس تنبل هم مقایسه‌اش کن</a>.`
+      ? `<b>درجه ${s.n(d)}: خطا روی نقطه‌های دیده‌شده پایین می‌ره و روی نقطه‌های تازه بالا.</b> مدل داره نویز رو حفظ می‌کنه. نقطه‌هایی رو کنار بذار که مدل هرگز نمی‌بینه، درجه رو با همون خطا انتخاب کن و گزارشش کن. <a href="research-directions.html#the-lazy-guess">با یه حدس تنبل مقایسه‌اش کن</a>.`
       : `<b>درجه ${s.n(d)}: هر دو خطا هنوز نزدیکن.</b> همین‌جا ناحیه مفیده. همیشه یه دسته نقطه نگه دار که مدل نمی‌بینتشون و ساده‌ترین شکلی رو انتخاب کن که به اون‌ها می‌خوره، نه شکلی که روی تصویر قشنگ‌تره.`);
   };
 
   F_.rare.advice = (s) => {
     const sick = Math.round(mix(5, 300, s.v ** 1.6)), tp = Math.round(sick * .9), fp = Math.round((1000 - sick) * .05), right = Math.round(tp / (tp + fp) * 100);
-    return A(`<b>${sick} ill in 1,000, and a positive result is right ${right}% of the time.</b> The test did not change; only who you tested did. So screen a group that is already at risk, or confirm every positive with a second, different test, and give the patient this number, not the accuracy. More in <a href="specialized-topics.html#clinical-bioinformatics">Reading a test</a>.`,
-      `<b>${s.n(sick)} بیمار در ${s.n(1000)} نفر، و جواب مثبت ${s.n(right)}٪ مواقع درسته.</b> خود آزمایش عوض نشده؛ فقط آدم‌هایی که ازشون آزمایش گرفتی فرق کردن. پس یا از گروهی آزمایش بگیر که از قبل در معرض خطره، یا هر مثبت رو با یه آزمایش دوم و متفاوت تایید کن؛ و به بیمار همین عدد رو بگو، نه دقت آزمایش. بیشترش توی <a href="specialized-topics.html#clinical-bioinformatics">خوندن یه آزمایش</a>.`);
+    return A(`<b>${sick} ill in 1,000, and a positive result is right ${right}% of the time.</b> The test did not change; only who you tested did. So screen a group that is already at risk, or confirm every positive with a second, different test, and give the patient this number, not the accuracy. More in <a href="specialized-topics.html#clinical-bioinformatics">Your test is positive. Are you ill?</a>.`,
+      `<b>${s.n(sick)} بیمار در ${s.n(1000)} نفر، و جواب مثبت ${s.n(right)}٪ مواقع درسته.</b> خود آزمایش عوض نشده؛ فقط آدم‌هایی که ازشون آزمایش گرفتی فرق کردن. پس یا از گروهی آزمایش بگیر که از قبل در معرض خطره، یا هر مثبت رو با یه آزمایش دوم و متفاوت تایید کن؛ و به بیمار همین عدد رو بگو، نه دقت آزمایش. بیشترش توی <a href="specialized-topics.html#clinical-bioinformatics">جواب آزمایشت مثبته. بیماری؟</a>.`);
   };
 
   F_.radius.advice = (s) => {
@@ -408,8 +408,8 @@
   };
 
   F_.spot.advice = (s) => A(
-    `<b>One spot gives one answer for everything under it.</b> So a “cell type” from a spot is a mixture, not a cell. Either report mixtures, or take the mixture apart with single cells of the same tissue as a reference. See <a href="spatial-intro.html#resolution">How close can you look?</a>`,
-    `<b>یه نقطه، برای هرچی زیرش هست یه جواب می‌ده.</b> پس «نوع سلول» از یه نقطه، یه مخلوطه نه یه سلول. یا مخلوط بودنش رو گزارش کن، یا با سلول‌های تکی همون بافت به‌عنوان مرجع، مخلوط رو باز کن. <a href="spatial-intro.html#resolution">تا چقدر می‌شه نزدیک شد؟</a> رو ببین.`);
+    `<b>One spot gives one answer for everything under it.</b> So a “cell type” from a spot is a mixture, not a cell. Either report mixtures, or take the mixture apart with single cells of the same tissue as a reference. See <a href="spatial-intro.html#resolution">How small is one measurement?</a>`,
+    `<b>یه نقطه، برای هرچی زیرش هست یه جواب می‌ده.</b> پس «نوع سلول» از یه نقطه، یه مخلوطه نه یه سلول. یا مخلوط بودنش رو گزارش کن، یا با سلول‌های تکی همون بافت به‌عنوان مرجع، مخلوط رو باز کن. <a href="spatial-intro.html#resolution">هر اندازه‌گیری چقدر کوچیکه؟</a> رو ببین.`);
 
   F_.animals.advice = (s) => {
     const n = Math.round(10 ** (1 + 3 * s.v));

@@ -228,9 +228,9 @@ conda config --set channel_priority strict
 
 ## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
 
-[Every section above has its code here, ready to copy. It is written for the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18.]{lang=fa}
+[Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Conda 25.11.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Conda 25.11.]{lang=fa}
 
-[The same files live in [`lessons/conda-docker/`](https://github.com/arashabadi/patoq/tree/main/lessons/conda-docker) in the book's repository. To build the room for them, use `envs/bio.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/conda-docker/`](https://github.com/arashabadi/patoq/tree/main/lessons/conda-docker) هم هستن. برای ساختن محیطشون از `envs/bio.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+[The files are in [`lessons/conda-docker/`](https://github.com/arashabadi/patoq/tree/main/lessons/conda-docker).]{lang=en} [فایل‌ها توی [`lessons/conda-docker/`](https://github.com/arashabadi/patoq/tree/main/lessons/conda-docker) هستن.]{lang=fa}
 
 ### [Make a room.]{lang=en} [یه اتاق بساز.]{lang=fa}
 
@@ -324,6 +324,8 @@ dependencies:
 
 [Back to this section](#first-box){.back lang=en} [برگرد به همین بخش](#first-box){.back lang=fa}
 
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
+
 ```{.bash filename="lessons/conda-docker/first-box.sh"}
 # Needs Docker running, and internet
 docker run --rm hello-world         # --rm removes the container when it is done
@@ -334,6 +336,8 @@ docker ps -a                        # containers, also the finished ones
 ### [Borrow a tool.]{lang=en} [یه ابزار قرض بگیر.]{lang=fa}
 
 [Back to this section](#borrow-a-tool){.back lang=en} [برگرد به همین بخش](#borrow-a-tool){.back lang=fa}
+
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.bash filename="lessons/conda-docker/borrow-a-tool.sh"}
 IMAGE=quay.io/biocontainers/samtools:1.21--h50ea8bc_0
@@ -346,6 +350,8 @@ docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE"
 ### [The box cannot see your files.]{lang=en} [جعبه فایل‌هات رو نمی‌بینه.]{lang=fa}
 
 [Back to this section](#lend-a-folder){.back lang=en} [برگرد به همین بخش](#lend-a-folder){.back lang=fa}
+
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.bash filename="lessons/conda-docker/lend-a-folder.sh"}
 # A new practice folder with a small table and three small FASTQ files
@@ -386,6 +392,8 @@ ls data
 
 [Back to this section](#what-stays){.back lang=en} [برگرد به همین بخش](#what-stays){.back lang=fa}
 
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
+
 ```{.bash filename="lessons/conda-docker/what-stays.sh"}
 # A new practice folder with a small table and three small FASTQ files
 cd "$(mktemp -d)" && mkdir data
@@ -424,6 +432,8 @@ docker run --rm -v "$PWD/data":/data:ro ubuntu:24.04 touch /data/new.txt || echo
 ### [Build your own box.]{lang=en} [جعبه خودت رو بساز.]{lang=fa}
 
 [Back to this section](#build-a-box){.back lang=en} [برگرد به همین بخش](#build-a-box){.back lang=fa}
+
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.bash filename="lessons/conda-docker/build-a-box.sh"}
 # A new practice folder with a small table and three small FASTQ files

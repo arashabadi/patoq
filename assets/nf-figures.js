@@ -44,15 +44,15 @@
   // What to do about it
   const A3 = (en, fa) => `<p lang="en">${en}</p><p lang="fa">${fa}</p>`;
   window.FIGURES.restart.advice = (s) => { const n = Math.max(1, Math.round(1 + 8 * s.v));
-    return A3(`<b>It stopped after step ${n}: a plain script does those ${n} step${n === 1 ? '' : 's'} again, Nextflow goes on from there.</b> So when a run fails, fix the one step and start it again with <code>-resume</code>. Do it yourself in <a href="nextflow-run.html#resume">Start again, but only the rest</a>.`,
-      `<b>بعد از قدم ${s.n(n)} متوقف شد: یه اسکریپت ساده همون ${s.n(n)} قدم رو دوباره انجام می‌ده، نکست فلو از همون‌جا ادامه می‌ده.</b> پس وقتی اجرا خراب شد، همون یه قدم رو درست کن و با <code>-resume</code> دوباره اجرا کن. خودت توی <a href="nextflow-run.html#resume">دوباره شروع کن، ولی فقط بقیه‌اش</a> امتحانش کن.`);
+    return A3(`<b>It stopped after step ${n}: a plain script does those ${n} step${n === 1 ? '' : 's'} again, Nextflow goes on from there.</b> So when a run fails, fix the one step and start it again with <code>-resume</code>. Do it yourself in <a href="nextflow-run.html#resume">Add two, run two</a>.`,
+      `<b>بعد از قدم ${s.n(n)} متوقف شد: یه اسکریپت ساده همون ${s.n(n)} قدم رو دوباره انجام می‌ده، نکست فلو از همون‌جا ادامه می‌ده.</b> پس وقتی اجرا خراب شد، همون یه قدم رو درست کن و با <code>-resume</code> دوباره اجرا کن. خودت توی <a href="nextflow-run.html#resume">دوتا اضافه کن، دوتا اجرا بشه</a> امتحانش کن.`);
   };
   window.FIGURES.rooms.advice = (s) => { const apart = s.v > .5;
     return A3(apart
-      ? `<b>Two rooms: each project keeps its own versions.</b> That is what an environment file is for. Write one for your project today, with the versions in it, and keep it beside the code: <a href="conda-docker.html#write-the-recipe">Write the recipe</a>.`
+      ? `<b>Two rooms: each project keeps its own versions.</b> That is what an environment file is for. Write one for your project today, with the versions in it, and keep it beside the code: <a href="conda-docker.html#write-the-recipe">Write the recipe down</a>.`
       : `<b>One shelf: only one version of a package fits, so the newer project breaks the older one.</b> Never install into the base room. Make a room for each project: <a href="conda-docker.html#make-a-room">Make a room</a>.`,
       apart
-      ? `<b>دو اتاق: هر پروژه نسخه‌های خودش رو نگه می‌داره.</b> فایل محیط دقیقا برای همینه. همین امروز برای پروژه‌ات یکی بنویس، با نسخه‌ها، و کنار کدت نگهش دار: <a href="conda-docker.html#write-the-recipe">دستور پخت رو بنویس</a>.`
+      ? `<b>دو اتاق: هر پروژه نسخه‌های خودش رو نگه می‌داره.</b> فایل محیط دقیقا برای همینه. همین امروز برای پروژه‌ات یکی بنویس، با نسخه‌ها، و کنار کدت نگهش دار: <a href="conda-docker.html#write-the-recipe">دستور پختش رو بنویس</a>.`
       : `<b>یه قفسه: فقط یه نسخه از هر پکیج جا می‌شه، پس پروژه جدید، قدیمی رو خراب می‌کنه.</b> هیچ‌وقت توی محیط base نصب نکن. برای هر پروژه یه اتاق بساز: <a href="conda-docker.html#make-a-room">یه اتاق بساز</a>.`);
   };
 

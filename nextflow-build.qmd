@@ -273,9 +273,9 @@ Run the test and show me the result before you go on.
 
 ## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
 
-[Every section above has its code here, ready to copy. It is written for Nextflow, the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18 · Nextflow 26.10.9, nf-test 0.9.5, Java 17.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان، نکست فلو نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18 · نکست فلو 26.10.9، nf-test 0.9.5، جاوا 17.]{lang=fa}
+[Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Conda 25.11, Nextflow 26.10.9, Java 17.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Conda 25.11، Nextflow 26.10.9، Java 17.]{lang=fa}
 
-[The same files live in [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build) in the book's repository. To build the room for them, use `envs/bio.yml` and `envs/nextflow.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build) هم هستن. برای ساختن محیطشون از `envs/bio.yml` و `envs/nextflow.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+[The files are in [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build). To make the room for it, use `envs/nextflow.yml`.]{lang=en} [فایل‌ها توی [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build) هستن. محیطش رو با `envs/nextflow.yml` بساز.]{lang=fa}
 
 ### [Wrap a command.]{lang=en} [یه فرمان رو بسته‌بندی کن.]{lang=fa}
 
@@ -740,6 +740,8 @@ nextflow run main.nf
 // Or save this as nextflow.config, and leave out -with-docker
 docker.enabled = true
 ```
+
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/command-not-found.nf"}
 // Save as main.nf. Start Docker, then: nextflow run main.nf -with-docker

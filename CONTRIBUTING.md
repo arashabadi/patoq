@@ -14,11 +14,14 @@ Use the [suggestion page](https://arashabadi.github.io/patoq/learning-map.html#a
 4. Run `quarto render` before you send your work. It also builds the Markdown and PDF files.
 5. Open a pull request and say what changed for the reader.
 
+To run or change the code of the lessons, read [DEVELOPING.md](DEVELOPING.md).
+
 ## Where things are
 
 | You want to change | Open |
 | --- | --- |
 | The words of a lesson | the `.qmd` file with the same name |
+| The code of a lesson | `lessons/<page>/`, then run `python3 scripts/sync-code.py` |
 | A moving picture | `assets/figures.js`, `assets/nf-figures.js`, `assets/spatial-figures.js` |
 | What Mirza explains when you click | `assets/brief.js`, then run `node scripts/check-brief.cjs` |
 | The questions at the end of a lesson | `assets/quiz.js` |

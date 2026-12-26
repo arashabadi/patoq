@@ -283,9 +283,9 @@ npx skills add seqeralabs/nextflow-plugin
 
 ## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
 
-[Every section above has its code here, ready to copy. It is written for Nextflow, and we ran it with: Nextflow 26.10.9, nf-test 0.9.5, Java 17.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای نکست فلو نوشته شده و ما با این نسخه‌ها اجراش کردیم: نکست فلو 26.10.9، nf-test 0.9.5، جاوا 17.]{lang=fa}
+[Complete code for the sections above, ready to copy. We ran it with Nextflow 26.10.9, Java 17.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Nextflow 26.10.9، Java 17.]{lang=fa}
 
-[The same files live in [`lessons/nextflow-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-intro) in the book's repository. To build the room for them, use `envs/nextflow.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/nextflow-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-intro) هم هستن. برای ساختن محیطشون از `envs/nextflow.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+[The files are in [`lessons/nextflow-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-intro). To make the room for it, use `envs/nextflow.yml`.]{lang=en} [فایل‌ها توی [`lessons/nextflow-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-intro) هستن. محیطش رو با `envs/nextflow.yml` بساز.]{lang=fa}
 
 ### [First, a channel.]{lang=en} [اول، یه کانال.]{lang=fa}
 
@@ -404,6 +404,8 @@ profiles {
 ### [An agent as one step.]{lang=en} [یه عامل هوش مصنوعی، به عنوان یه قدم.]{lang=fa}
 
 [Back to this section](#agents){.back lang=en} [برگرد به همین بخش](#agents){.back lang=fa}
+
+[We have not run this one: it needs a model and its key.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون یه مدل و کلیدش می‌خواد.]{lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-intro/agents.nf"}
 // Preview since Nextflow 26.10, so the words may change. It needs a model and the key

@@ -43,69 +43,84 @@ page-layout: custom
 
 ## [How to help]{lang=en} [چطور کمک کنی؟]{lang=fa} {#join}
 
-[Pick the way that fits your day. A corrected word is as welcome as a new lesson.]{lang=en} [راهی رو انتخاب کن که به وقتت می‌خوره. یه کلمه درست‌شده هم به اندازه یه درس تازه ارزش داره.]{lang=fa}
+[A corrected word is as welcome as a new lesson.]{lang=en} [یه کلمه درست‌شده هم به اندازه یه درس تازه ارزش داره.]{lang=fa}
+
+### [Choose a way]{lang=en} [یه راه انتخاب کن]{lang=fa} {#ways}
 
 :::: {.ways}
 
 ::: {}
 
-### [Ask or report]{lang=en} [بپرس یا خبر بده]{lang=fa}
+#### [Ask or report]{lang=en} [بپرس یا خبر بده]{lang=fa}
 
 [2 minutes, no code]{lang=en} [۲ دقیقه، بدون کد]{lang=fa}
 
-[Something is wrong, missing or hard to understand? [Fill in the short form](learning-map.qmd#ask). It becomes an issue on GitHub, and we answer there.]{lang=en} [چیزی اشتباهه، کمه یا سخت فهمیده می‌شه؟ [فرم کوتاه رو پر کن](learning-map.qmd#ask). می‌شه یه issue توی گیت‌هاب و همون‌جا جواب می‌دیم.]{lang=fa}
+[Something is wrong, missing or hard to understand? Write it in the short form. We answer you on GitHub.]{lang=en} [چیزی اشتباهه، کمه یا سخت فهمیده می‌شه؟ توی فرم کوتاه بنویسش. توی گیت‌هاب جوابت رو می‌دیم.]{lang=fa}
+
+[[Open the form](learning-map.qmd#ask)]{lang=en} [[فرم رو باز کن](learning-map.qmd#ask)]{lang=fa} · [[First time on GitHub?](suggest.qmd)]{lang=en} [[اولین بارته توی گیت‌هاب؟](suggest.qmd)]{lang=fa}
 
 :::
 
 ::: {}
 
-### [Fix a sentence]{lang=en} [یه جمله رو درست کن]{lang=fa}
+#### [Fix a sentence]{lang=en} [یه جمله رو درست کن]{lang=fa}
 
 [10 minutes, in the browser]{lang=en} [۱۰ دقیقه، توی مرورگر]{lang=fa}
 
-[Go to the end of any page and press “Edit on GitHub”. Change the text, press “Commit changes”, then “Create pull request”. GitHub makes your own copy by itself, so you cannot break the book.]{lang=en} [برو ته هر صفحه و «ویرایش توی گیت‌هاب» رو بزن. متن رو عوض کن، بعد Commit changes و بعد Create pull request. گیت‌هاب خودش یه نسخه جدا برات می‌سازه، پس کتاب خراب نمی‌شه.]{lang=fa}
+[At the end of the page, press “Edit on GitHub”. Change the text, press “Commit changes”, then “Create pull request”. You work on your own copy, so you cannot break the book.]{lang=en} [ته همون صفحه «ویرایش توی گیت‌هاب» رو بزن. متن رو عوض کن، بعد Commit changes و بعد Create pull request. روی نسخه خودت کار می‌کنی، پس کتاب خراب نمی‌شه.]{lang=fa}
 
 :::
 
 ::: {}
 
-### [Write or draw something new]{lang=en} [یه چیز تازه بنویس یا بکش]{lang=fa}
+#### [Make something new]{lang=en} [یه چیز تازه بساز]{lang=fa}
 
 [An afternoon, on your computer]{lang=en} [یه بعدازظهر، روی کامپیوترت]{lang=fa}
 
-[A lesson, an exercise or an interactive picture. Tell us your idea in an issue first, so two people do not do the same work. Then follow the steps below.]{lang=en} [یه درس، یه تمرین یا یه شکل تعاملی. اول ایده‌ات رو توی یه issue بگو که دو نفر یه کار رو نکنن. بعد قدم‌های پایین رو برو.]{lang=fa}
+[A lesson, an exercise, a piece of code or an interactive picture. Tell us the idea first, so two people do not do the same work.]{lang=en} [یه درس، یه تمرین، یه تکه کد یا یه شکل تعاملی. اول ایده‌ات رو بگو که دو نفر یه کار رو نکنن.]{lang=fa}
+
+[[Tell us the idea](https://github.com/arashabadi/patoq/issues/new)]{lang=en} [[ایده‌ات رو بگو](https://github.com/arashabadi/patoq/issues/new)]{lang=fa} · [[See the steps](#own-computer)]{lang=en} [[قدم‌ها رو ببین](#own-computer)]{lang=fa}
 
 :::
 
 ::::
 
-### [On your own computer]{lang=en} [روی کامپیوتر خودت]{lang=fa}
+### [What we need most now]{lang=en} [الان چی بیشتر لازمه؟]{lang=fa} {#needed}
 
-1. [Install [Quarto](https://quarto.org/docs/get-started/), version 1.7.32 or newer. You need nothing else.]{lang=en} [[کوارتو (Quarto)](https://quarto.org/docs/get-started/) نسخه ۱٫۷٫۳۲ یا جدیدتر رو نصب کن. چیز دیگه‌ای لازم نیست.]{lang=fa}
-2. [Press “Fork” on [our GitHub page](https://github.com/arashabadi/patoq). Then download your copy and make a branch:]{lang=en} [توی [صفحه گیت‌هاب ما](https://github.com/arashabadi/patoq) دکمه Fork رو بزن. بعد نسخه خودت رو بگیر و یه شاخه بساز:]{lang=fa}
+- [**Persian text:** a sentence that sounds translated, and a better one.]{lang=en} [**متن فارسی:** جمله‌ای که بوی ترجمه می‌ده، با یه جمله بهتر.]{lang=fa}
+- [**Sources:** a newer or stronger paper for something we say.]{lang=en} [**منبع:** یه مقاله تازه‌تر یا محکم‌تر برای حرفی که زدیم.]{lang=fa}
+- [**Old phones:** a page that is slow or looks broken, and the name of the phone.]{lang=en} [**گوشی قدیمی:** صفحه‌ای که کنده یا به هم ریخته، با اسم گوشی.]{lang=fa}
 
-```bash
-git clone https://github.com/YOUR-NAME/patoq.git
-cd patoq
-git switch -c my-change
-quarto preview
-```
+### [On your own computer]{lang=en} [روی کامپیوتر خودت]{lang=fa} {#own-computer}
 
-3. [Each lesson is one `.qmd` file. Change it, and the browser shows the result. Write both languages. If you know only one, write that one and say so; we help with the other.]{lang=en} [هر درس یه فایل `.qmd` هست. عوضش کن تا مرورگر نتیجه رو نشون بده. هر دو زبان رو بنویس. اگه فقط یکی رو بلدی، همون رو بنویس و بگو، برای اون یکی کمکت می‌کنیم.]{lang=fa}
-4. [Run `quarto render`, send your branch, and open a pull request. Say what changes for the reader.]{lang=en} [دستور `quarto render` رو اجرا کن، شاخه‌ات رو بفرست و یه pull request باز کن. بگو برای خواننده چی عوض می‌شه.]{lang=fa}
+1. [**Get the book.** Install [Quarto](https://quarto.org/docs/get-started/) 1.7.32 or newer. Press “Fork” on [our GitHub page](https://github.com/arashabadi/patoq), then:]{lang=en} [**کتاب رو بگیر.** [کوارتو (Quarto)](https://quarto.org/docs/get-started/) نسخه ۱.۷.۳۲ یا جدیدتر رو نصب کن. توی [صفحه گیت‌هاب ما](https://github.com/arashabadi/patoq) دکمه Fork رو بزن، بعد:]{lang=fa}
 
-[Which file holds the pictures, the questions or the games? There is a small table in [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md).]{lang=en} [شکل‌ها، سوال‌ها و بازی‌ها توی کدوم فایلن؟ یه جدول کوچیک توی [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md) هست.]{lang=fa}
+    ```bash
+    git clone https://github.com/YOUR-NAME/patoq.git
+    cd patoq
+    git switch -c my-change
+    quarto preview
+    ```
 
-### [Before you send it]{lang=en} [قبل از فرستادن]{lang=fa}
+2. [**Change it.** Each lesson is one `.qmd` file, and its code is in `lessons/`. The browser shows the result while you write.]{lang=en} [**عوضش کن.** هر درس یه فایل `.qmd` هست و کدهاش توی پوشه `lessons/`. همین‌طور که می‌نویسی مرورگر نتیجه رو نشون می‌ده.]{lang=fa}
+3. [**Check it.** Run `quarto render`. If you changed code, [run that too](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md).]{lang=en} [**بررسیش کن.** دستور `quarto render` رو اجرا کن. اگه کدی رو عوض کردی، [اون رو هم اجرا کن](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md).]{lang=fa}
+4. [**Send it.** Push your branch, open a pull request, and say what changes for the reader.]{lang=en} [**بفرستش.** شاخه‌ات رو بفرست، یه pull request باز کن و بگو برای خواننده چی عوض می‌شه.]{lang=fa}
 
-- [Give a source for every fact, and link it where the reader needs it.]{lang=en} [برای هر حرف علمی منبع بده و لینکش رو همون‌جایی بذار که خواننده لازم داره.]{lang=fa}
-- [Do not copy text or pictures unless their licence allows it. Name the source and the licence.]{lang=en} [متن یا تصویر کسی رو کپی نکن، مگه مجوزش اجازه بده. منبع و مجوز رو هم بنویس.]{lang=fa}
-- [Leave out patient data, phone numbers and anything private. Everything here is public.]{lang=en} [داده بیمار، شماره تلفن و چیز خصوصی نذار. اینجا همه‌چیز عمومیه.]{lang=fa}
-- [Did an AI help you? Fine. Check every sentence yourself and tell us.]{lang=en} [هوش مصنوعی کمکت کرد؟ اشکالی نداره. جمله به جمله خودت بررسی کن و بهمون بگو.]{lang=fa}
+[Which file holds what? See the table in [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md).]{lang=en} [هر چیزی توی کدوم فایله؟ جدولش توی [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md) هست.]{lang=fa}
 
-### [What happens next]{lang=en} [بعدش چی می‌شه؟]{lang=fa}
+### [Before you send it]{lang=en} [قبل از فرستادن]{lang=fa} {#before}
 
-[We read your change and perhaps ask a question. When we accept it, the site builds itself again in a few minutes and your name appears among [the contributors on GitHub](https://github.com/arashabadi/patoq/graphs/contributors). What helps us most now: corrections to the Persian text, better sources, and tests on old phones.]{lang=en} [تغییرت رو می‌خونیم و شاید یه سوال بپرسیم. وقتی قبولش کنیم، سایت توی چند دقیقه دوباره ساخته می‌شه و اسمت بین [مشارکت‌کننده‌های گیت‌هاب](https://github.com/arashabadi/patoq/graphs/contributors) میاد. الان بیشتر از همه این‌ها کمکمون می‌کنه: اصلاح متن فارسی، منبع بهتر، و امتحان کردن کتاب روی گوشی‌های قدیمی.]{lang=fa}
+- [**Source:** every fact has one, linked where the reader needs it.]{lang=en} [**منبع:** هر حرف علمی منبع داره و لینکش همون‌جاست که خواننده لازم داره.]{lang=fa}
+- [**Licence:** no copied text or picture, unless its licence allows it. Then name both.]{lang=en} [**مجوز:** متن یا تصویر کسی رو کپی نکن، مگه مجوزش اجازه بده. اون‌وقت منبع و مجوز رو بنویس.]{lang=fa}
+- [**Privacy:** no patient data, no phone numbers, nothing private. Everything here is public.]{lang=en} [**حریم خصوصی:** داده بیمار، شماره تلفن و چیز خصوصی نذار. اینجا همه‌چیز عمومیه.]{lang=fa}
+- [**Languages:** English and Persian. If you know only one, write that one and say so; we help with the other.]{lang=en} [**زبان:** فارسی و انگلیسی. اگه فقط یکی رو بلدی، همون رو بنویس و بگو؛ برای اون یکی کمکت می‌کنیم.]{lang=fa}
+- [**AI:** welcome, if you check every sentence yourself and tell us.]{lang=en} [**هوش مصنوعی:** اشکالی نداره، به شرطی که جمله به جمله خودت بررسی کنی و بهمون بگی.]{lang=fa}
+
+### [What happens next]{lang=en} [بعدش چی می‌شه؟]{lang=fa} {#next}
+
+1. [We read your change and perhaps ask a question.]{lang=en} [تغییرت رو می‌خونیم و شاید یه سوال بپرسیم.]{lang=fa}
+2. [When we accept it, the site builds itself again in a few minutes.]{lang=en} [وقتی قبولش کنیم، سایت توی چند دقیقه خودش دوباره ساخته می‌شه.]{lang=fa}
+3. [Your name appears among [the contributors on GitHub](https://github.com/arashabadi/patoq/graphs/contributors).]{lang=en} [اسمت بین [مشارکت‌کننده‌های گیت‌هاب](https://github.com/arashabadi/patoq/graphs/contributors) میاد.]{lang=fa}
 
 :::::
 

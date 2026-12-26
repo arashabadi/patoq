@@ -165,9 +165,9 @@ page-layout: custom
 
 ## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
 
-[Every section above has its code here, ready to copy. It is written for Python, and we ran it with: Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+[Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
-[The same files live in [`lessons/specialized-topics/`](https://github.com/arashabadi/patoq/tree/main/lessons/specialized-topics) in the book's repository. To build the room for them, use `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/specialized-topics/`](https://github.com/arashabadi/patoq/tree/main/lessons/specialized-topics) هم هستن. برای ساختن محیطشون از `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+[The files are in [`lessons/specialized-topics/`](https://github.com/arashabadi/patoq/tree/main/lessons/specialized-topics). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/specialized-topics/`](https://github.com/arashabadi/patoq/tree/main/lessons/specialized-topics) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [An eagle, a lion and an idea.]{lang=en} [یه عقاب، یه شیر و یه فکر.]{lang=fa}
 

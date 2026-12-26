@@ -8,6 +8,12 @@ The version is one line in `assets/book-head.html`. The pages, the downloads and
 
 Add a few lines here with every new version.
 
+## 1.2.1, 26 December 2026
+
+- “How to help” is in clear groups: choose a way, what we need most now, on your own computer, before you send it, what happens next.
+- The code sections name only the versions that each lesson really uses, and they say which blocks we have not run ourselves because they need Docker, a cluster or a model key.
+- The answers under the figures call each lesson by its real title.
+
 ## 1.2.0, 26 December 2026
 
 - Every section of every lesson now has its complete code in the book, ready to copy: 136 files in `lessons/`, written into the pages by `scripts/sync-code.py`.

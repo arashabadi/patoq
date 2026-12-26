@@ -127,9 +127,9 @@ page-layout: custom
 
 ## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
 
-[Every section above has its code here, ready to copy. It is written for Python, the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18 · Python 3.12, NumPy 2.2, SciPy 1.15, pandas 2.2, Matplotlib 3.10, scikit-learn 1.6.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان، پایتون نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18 · پایتون 3.12، NumPy 2.2، SciPy 1.15، pandas 2.2، Matplotlib 3.10، scikit-learn 1.6.]{lang=fa}
+[Complete code for the sections above, ready to copy. We ran it with Python 3.12, Bash 3.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، Bash 3.2.]{lang=fa}
 
-[The same files live in [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms) in the book's repository. To build the room for them, use `envs/bio.yml` and `envs/python.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms) هم هستن. برای ساختن محیطشون از `envs/bio.yml` و `envs/python.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+[The files are in [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [Nobody rode the whole way.]{lang=en} [هیچ‌کس کل راه رو تنها نمی‌رفت.]{lang=fa}
 
@@ -176,6 +176,8 @@ print((folder / "report.txt").read_text())
 ### [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کنه!]{lang=fa}
 
 [Back to this section](#devops-for-bioinformatics){.back lang=en} [برگرد به همین بخش](#devops-for-bioinformatics){.back lang=fa}
+
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.dockerfile filename="lessons/integrated-platforms/Dockerfile"}
 # Save this as "Dockerfile" beside a file called analysis.py, then:
@@ -231,6 +233,8 @@ for workers in (1, 2, 4, 12, 24, 1_000_000):
     t = hours(workers)
     print(f"{workers:9,} workers: {t:5.1f} hours, {hours(1) / t:.2f} times faster")
 ```
+
+[We have not run this one: it needs a cluster.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون کلاستر می‌خواد.]{lang=fa}
 
 ```{.bash filename="lessons/integrated-platforms/high-performance-computing-hpc.sh"}
 #!/usr/bin/env bash

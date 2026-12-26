@@ -179,9 +179,9 @@ page-layout: custom
 
 ## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
 
-[Every section above has its code here, ready to copy. It is written for the terminal, and we ran it with: Bash 5, Git 2.51, and the tools samtools 1.21, bcftools 1.21, seqtk 1.4, FastQC 0.12.1, bwa 0.7.18.]{lang=en} [کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای خط فرمان نوشته شده و ما با این نسخه‌ها اجراش کردیم: بش ۵، گیت 2.51 و ابزارهای samtools 1.21، bcftools 1.21، seqtk 1.4، FastQC 0.12.1، bwa 0.7.18.]{lang=fa}
+[Complete code for the sections above, ready to copy. We ran it with Bash 3.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2.]{lang=fa}
 
-[The same files live in [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal) in the book's repository. To build the room for them, use `envs/bio.yml`, and `scripts/check-code.sh` runs them all.]{lang=en} [همین فایل‌ها توی [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal) هم هستن. برای ساختن محیطشون از `envs/bio.yml` استفاده کن؛ `scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{lang=fa}
+[The files are in [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal).]{lang=en} [فایل‌ها توی [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal) هستن.]{lang=fa}
 
 ### [Where am I?]{lang=en} [من کجام؟]{lang=fa}
 

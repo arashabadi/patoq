@@ -162,8 +162,12 @@ div.sourceCode, pre, code { background: var(--soft) !important; color: var(--tex
 #living-book.lesson .part { border-top: 3.4px solid var(--text); margin-top: 3rem; padding-bottom: 0; } #living-book.lesson .part .by a { color: var(--muted); font-size: 1rem; }
 
 /* First names and personal sites */
-/* Three ways to help */
-.ways { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin: 1.8rem 0 2.2rem; } .ways > * { background: var(--soft); border-radius: var(--radius); padding: 1.4rem 1.5rem 1.2rem; } #living-book .ways h3 { font-size: 1.3rem; margin: 0 0 .2rem; } #living-book .ways p { font-size: 1.08rem; } #living-book .ways p:first-of-type { color: var(--gold); font-size: 1rem; }
+/* How to help: the name of each group on one side, what to do on the other */
+#join > section.level3 { border-top: 1px solid var(--line); display: grid; column-gap: 3rem; grid-template-columns: 15rem minmax(0, 1fr); padding: 2rem 0; scroll-margin-top: var(--head); } #join > section.level3 > * { grid-column: 2; min-width: 0; }
+#living-book #join > section > h3 { font-size: 1.35rem; grid-column: 1; grid-row: 1 / span 9; line-height: 1.5; margin: 0; } #join > p { margin-bottom: 2rem; }
+#living-book #join :is(p, li) { font-size: 1.1rem; max-width: 62ch; } #living-book #join :is(ul, ol) { margin: 0; padding-inline-start: 1.3rem; } #join li + li { margin-top: .7rem; } html[lang='fa'] #join ol { list-style-type: persian; } #join li::marker { color: var(--gold); font-weight: 600; } #living-book #join li > p { margin: 0 0 .5rem; } #join section > ol + p { margin-top: 1.2rem; }
+.ways { display: grid; gap: 2rem; } #living-book .ways h4 { font-size: 1.25rem; font-weight: 700; margin: 0; } #living-book #join .ways p { margin: .35rem 0 0; } #living-book #join .ways h4 + p { color: var(--gold); font-size: 1rem; margin: 0; }
+@media (max-width: 899px) { #join > section.level3 { display: block; padding: 1.6rem 0; } #living-book #join > section > h3 { margin-bottom: 1rem; } }
 .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem; }
 .person { scroll-margin-top: var(--head); }
 #living-book .person h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); margin-bottom: .5rem; }

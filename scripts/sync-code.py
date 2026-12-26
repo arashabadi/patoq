@@ -17,25 +17,49 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 START, END = '<!-- code: written by scripts/sync-code.py -->', '<!-- code: end -->'
 LANG = {'.py': 'python', '.sh': 'bash', '.nf': 'nextflow', '.config': 'groovy',
         '.yml': 'yaml', '.yaml': 'yaml', '.Dockerfile': 'dockerfile', '.test': 'groovy'}
-# What each kind of file needs, in both languages
-ROOM = {
-    'python': ('envs/python.yml',
-               'Python {python}, NumPy {numpy}, SciPy {scipy}, pandas {pandas}, Matplotlib {matplotlib-base}, scikit-learn {scikit-learn}',
-               'پایتون {python}، NumPy {numpy}، SciPy {scipy}، pandas {pandas}، Matplotlib {matplotlib-base}، scikit-learn {scikit-learn}'),
-    'bash': ('envs/bio.yml',
-             'Bash 5, Git {git}, and the tools samtools {samtools}, bcftools {bcftools}, seqtk {seqtk}, FastQC {fastqc}, bwa {bwa}',
-             'بش ۵، گیت {git} و ابزارهای samtools {samtools}، bcftools {bcftools}، seqtk {seqtk}، FastQC {fastqc}، bwa {bwa}'),
-    'nextflow': ('envs/nextflow.yml',
-                 'Nextflow {nextflow}, nf-test {nf-test}, Java {openjdk}',
-                 'نکست فلو {nextflow}، nf-test {nf-test}، جاوا {openjdk}'),
-}
-ROOM['groovy'] = ROOM['nextflow']
-ROOM['yaml'] = ROOM['dockerfile'] = ROOM['bash']
-SAY = {
-    'python': ('Python', 'پایتون'), 'bash': ('the terminal', 'خط فرمان'),
-    'nextflow': ('Nextflow', 'نکست فلو'), 'groovy': ('Nextflow', 'نکست فلو'),
-    'yaml': ('the terminal', 'خط فرمان'), 'dockerfile': ('the terminal', 'خط فرمان'),
-}
+PACKAGES = {'numpy': ('NumPy', 'numpy'), 'scipy': ('SciPy', 'scipy'), 'pandas': ('pandas', 'pandas'),
+            'matplotlib': ('Matplotlib', 'matplotlib-base'), 'sklearn': ('scikit-learn', 'scikit-learn'), 'yaml': ('PyYAML', 'pyyaml')}
+# Bash, Git and Conda come from the computer, not from a room. These are the ones the code was last run with.
+OWN = {'Bash': '3.2', 'Git': '2.50', 'Conda': '25.11'}
+
+
+def tools(files, v):
+    """Only what the files of this lesson really use: (rooms, names with their versions)"""
+    rooms, names = [], []
+    text = {f: f.read_text() for f in files}
+    python = '\n'.join(t for f, t in text.items() if f.suffix == '.py')
+    shell = '\n'.join(t for f, t in text.items() if f.suffix == '.sh')
+    if python:
+        rooms.append('envs/python.yml')
+        names.append(f'Python {v["python"]}')
+        names += [f'{name} {v[key]}' for word, (name, key) in PACKAGES.items()
+                  if re.search(rf'^\s*(import|from) {word}\b', python, re.M)]
+    if shell:
+        names.append(f'Bash {OWN["Bash"]}')
+        names += [f'{name} {OWN[name]}' for name in ('Git', 'Conda') if re.search(rf'^\s*{name.lower()} ', shell, re.M)]
+    if any(f.suffix in ('.nf', '.config', '.test') for f in files):
+        rooms.append('envs/nextflow.yml')
+        names += [f'Nextflow {v["nextflow"]}', f'Java {v["openjdk"]}']
+        if any(f.suffix == '.test' for f in files):
+            names.append(f'nf-test {v["nf-test"]}')
+    return rooms, names
+
+
+def not_run(file):
+    """Why scripts/check-code.sh skips this file here, in both languages, or None"""
+    text = file.read_text()
+    order = file.parent / 'order.txt'
+    if order.exists() and re.search(rf'^dock\s+{re.escape(file.name)}\s*$', order.read_text(), re.M):
+        return 'Docker', 'داکر'
+    if file.suffix == '.Dockerfile' or (file.suffix == '.sh' and re.search('docker', text, re.I)):
+        return 'Docker', 'داکر'
+    if file.suffix == '.sh' and 'sbatch' in text.lower():
+        return 'a cluster', 'کلاستر'
+    if file.suffix == '.nf' and re.search(r'^agent ', text, re.M):
+        return 'a model and its key', 'یه مدل و کلیدش'
+    if file.suffix == '.nf' and 'container' in text:
+        return 'Docker', 'داکر'
+    return None
 
 
 def versions():
@@ -70,25 +94,15 @@ def block(page, text, v):
     for file in files:
         anchor = re.sub(r'-\d+$', '', file.name.split('.')[0])
         groups.setdefault(anchor, []).append(file)
-    kinds = {LANG.get(''.join(f.suffixes[-1:]), 'bash') for g in groups.values() for f in g}
-    rooms = sorted({ROOM[k][0] for k in kinds if k in ROOM})
-    tools = ' · '.join(sorted({ROOM[k][1].format(**v) for k in kinds if k in ROOM}))
-    tools_fa = ' · '.join(sorted({ROOM[k][2].format(**v) for k in kinds if k in ROOM}))
-    what_en = ', '.join(sorted({SAY[k][0] for k in kinds if k in SAY}))
-    what_fa = '، '.join(sorted({SAY[k][1] for k in kinds if k in SAY}))
-
+    rooms, names_used = tools(files, v)
+    folder = f'[`lessons/{page}/`](https://github.com/arashabadi/patoq/tree/main/lessons/{page})'
+    room_en = f' To make the room for it, use {" and ".join("`" + r + "`" for r in rooms)}.' if rooms else ''
+    room_fa = f' محیطش رو با {" و ".join("`" + r + "`" for r in rooms)} بساز.' if rooms else ''
     out = [START, '', '::::: {.plain .code-pack}', '',
            '## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}', '',
-           f'[Every section above has its code here, ready to copy. It is written for {what_en}, '
-           f'and we ran it with: {tools}.]{{lang=en}} '
-           f'[کد هر بخش این درس همین‌جاست، آماده کپی کردن. برای {what_fa} نوشته شده و '
-           f'ما با این نسخه‌ها اجراش کردیم: {tools_fa}.]{{lang=fa}}', '',
-           f'[The same files live in [`lessons/{page}/`](https://github.com/arashabadi/patoq/tree/main/lessons/{page}) '
-           f'in the book\'s repository. To build the room for them, use '
-           f'{" and ".join("`" + r + "`" for r in rooms)}, and `scripts/check-code.sh` runs them all.]{{lang=en}} '
-           f'[همین فایل‌ها توی [`lessons/{page}/`](https://github.com/arashabadi/patoq/tree/main/lessons/{page}) '
-           f'هم هستن. برای ساختن محیطشون از {" و ".join("`" + r + "`" for r in rooms)} استفاده کن؛ '
-           f'`scripts/check-code.sh` هم همه‌شون رو اجرا می‌کنه.]{{lang=fa}}', '']
+           f'[Complete code for the sections above, ready to copy. We ran it with {", ".join(names_used)}.]{{lang=en}} '
+           f'[کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: {"، ".join(names_used)}.]{{lang=fa}}', '',
+           f'[The files are in {folder}.{room_en}]{{lang=en}} [فایل‌ها توی {folder} هستن.{room_fa}]{{lang=fa}}', '']
 
     for anchor, group in sorted(groups.items(), key=lambda q: order.get(q[0], 99)):
         en, fa = names.get(anchor, (anchor, anchor))
@@ -98,6 +112,10 @@ def block(page, text, v):
         for file in group:
             lang = LANG.get(''.join(file.suffixes[-1:]), 'bash')
             name = file.name if not file.name.endswith('.Dockerfile') else 'Dockerfile'
+            why = not_run(file)
+            if why:
+                out += [f'[We have not run this one: it needs {why[0]}.]{{lang=en}} '
+                        f'[این یکی رو خودمون اجرا نکردیم، چون {why[1]} می‌خواد.]{{lang=fa}}', '']
             out += [f'```{{.{lang} filename="lessons/{page}/{name}"}}',
                     file.read_text().rstrip('\n'), '```', '']
     out += [':::::', '', END, '']

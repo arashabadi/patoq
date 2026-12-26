@@ -9,7 +9,6 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - git=2.51
   - samtools=1.21
   - bcftools=1.21
   - seqtk=1.4
