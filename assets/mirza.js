@@ -18,11 +18,13 @@ addEventListener('DOMContentLoaded', () => {
   const topics = [...book.querySelectorAll('.scene, .bench')].map((box) => ({ box, steps: [...box.querySelectorAll('.step')] })).filter((t) => t.steps.length);
   const idOf = (h) => h?.closest('section[id]')?.id || h?.id || ''; // Quarto puts the name on the section around the heading
   const parts = () => [...book.querySelectorAll('h2')].filter((h) => !h.closest('dialog, details') && h.getClientRects().length);
-  const lane = () => ground.offsetHeight - (ground.getBoundingClientRect().bottom - soil.getBoundingClientRect().top); // the height of his strip
-  let heads = [], W = 0, H = 0, floor = 0, long = 1, size = 46;
+  // Everything here is measured once and kept. Asking the browser for sizes in every frame makes fast scrolling stutter
+  let heads = [], title = '', lane = 0, W = 0, H = 0, floor = 0, long = 1, size = 46;
+  const nameOf = (h) => h?.innerText.replace(/\s*v?[\d۰-۹]+(\.[\d۰-۹]+){2}$/, '').trim() || '';
+  let sizes = null; // the size of his words, until they change
   function measure() {
-    W = document.documentElement.clientWidth; H = innerHeight; floor = soil.getBoundingClientRect().bottom - 2; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
-    heads = parts().map((h) => [clamp((h.getBoundingClientRect().top + scrollY - H * .6) / long), h]); let near = -1; const big = heads.filter(([, h]) => h.closest('.part')), show = big.length > 2 ? big : heads; marks.innerHTML = show.filter(([p]) => { if (p - near < .02 || p > .985) return false; near = p; return true; }).map(([p]) => `<s style="inset-inline-start:${(p * 100).toFixed(2)}%"></s>`).join('');
+    W = document.documentElement.clientWidth; H = innerHeight; { const s = soil.getBoundingClientRect(); floor = s.bottom - 2; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); } title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
+    heads = parts().map((h) => { const y = h.getBoundingClientRect().top + scrollY; return [clamp((y - H * .6) / long), h, nameOf(h), idOf(h), y]; }); let near = -1; const big = heads.filter(([, h]) => h.closest('.part')), show = big.length > 2 ? big : heads; marks.innerHTML = show.filter(([p]) => { if (p - near < .02 || p > .985) return false; near = p; return true; }).map(([p]) => `<s style="inset-inline-start:${(p * 100).toFixed(2)}%"></s>`).join('');
     wake();
   }
 
@@ -53,20 +55,30 @@ addEventListener('DOMContentLoaded', () => {
       if (ready && !still) { const go = to.x - me.x, most = Math.max(420, Math.abs(go) * 2.4) * dt; me.x += Math.max(-most, Math.min(most, go * (1 - Math.exp(-dt * 6)))); if (Math.abs(to.x - me.x) > .4) busy = true; else me.x = to.x; } else me.x = to.x;
       ready = true; speak();
     }
-    const dx = me.x - x0, air = !!me.fall || me.held; if (Math.abs(dx) > .3) me.face = Math.sign(dx); me.step += Math.abs(dx) * .075;
-    pose(Math.abs(dx) > .15, air); if (!say.hidden) place(); if (busy) wake();
+    const jog = run.contains('running') && !still, dx = me.x - x0, air = !!me.fall || me.held; if (jog) { busy = true; me.step += dt * 15; } if (Math.abs(dx) > .3) me.face = Math.sign(dx); me.step += Math.abs(dx) * .075;
+    pose(jog || Math.abs(dx) > .15, air); if (!say.hidden) place(); if (busy) wake();
   }
+  let shown = '', named = null;
   function bar() {
-    const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); wet.style.width = ((W < 900 ? p : rest(p)) * 100).toFixed(2) + '%'; soil.setAttribute('aria-valuenow', 100 - n);
-    left.textContent = n ? tr(`${n}% left`, `${num(n)}٪ مونده`) : tr('We made it!', 'رسیدیم!'); let h = null; for (const q of heads) if (q[0] <= p + .004) h = q[1]; const name = (h || book.querySelector('h1'))?.innerText.replace(/\s*v?[\d۰-۹]+(\.[\d۰-۹]+){2}$/, '').trim() || ''; if (where.textContent !== name) where.textContent = name;
+    const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); wet.style.transform = `scaleX(${(W < 900 ? p : rest(p)).toFixed(4)})`;
+    const text = n ? tr(`${n}% left`, `${num(n)}٪ مونده`) : tr('We made it!', 'رسیدیم!'); if (shown !== text) { shown = left.textContent = text; soil.setAttribute('aria-valuenow', 100 - n); }
+    let name = title; for (const q of heads) if (q[0] <= p + .004) name = q[2]; if (named !== name) named = where.textContent = name;
   }
+
+  /* ---------- Fast scrolling: he puts on his headband and runs, as in the running part of Arash's own site ---------- */
+  for (const b of document.querySelectorAll('.mz .body, .walker .body')) b.insertAdjacentHTML('beforeend', '<g class="band"><rect x="6.6" y="11" width="30.8" height="3"/><path d="M7 12.4Q2 11-4 13M7 12.8Q3 15-2 18"/></g>');
+  const run = document.documentElement.classList; let y0 = scrollY, t0 = 0, rested = 0;
+  addEventListener('scroll', () => { // only a class changes here, so it costs nothing while the page moves
+    const t = performance.now(), dt = t - t0; if (dt < 40) return; const speed = Math.abs(scrollY - y0) / dt * 1000; y0 = scrollY; t0 = t;
+    if (dt < 250 && speed > H * 2.2 && !me.game) { if (!run.contains('running')) run.add('running'); clearTimeout(rested); rested = setTimeout(() => run.remove('running'), 900); wake(); }
+  }, { passive: true });
 
   /* ---------- What he says ---------- */
   let told = '', timer = 0, at = null;
   const hide = () => { if (picks.children.length) return; say.classList.remove('on'); };
-  function tell(text, stay = 0) { clearTimeout(timer); at = null; say.classList.remove('quiz', 'brief', 'lane'); say.style.maxWidth = ''; words.textContent = text; picks.replaceChildren(); say.classList.toggle('on', !!text); place(); if (stay) timer = setTimeout(hide, stay); }
+  function tell(text, stay = 0) { clearTimeout(timer); at = null; say.classList.remove('quiz', 'brief', 'lane'); say.style.maxWidth = ''; sizes = null; words.textContent = text; picks.replaceChildren(); say.classList.toggle('on', !!text); place(); if (stay) timer = setTimeout(hide, stay); }
   // What he says while you read stays on his own strip of the ground, never on the text
-  const aside = (text) => { tell(text); say.classList.add('lane'); place(); };
+  const aside = (text) => { tell(text); say.classList.add('lane'); sizes = null; place(); };
   function speak() {
     if (picks.children.length || me.game) return;
     const p = scrollY / long, k = p < .004 ? 0 : p > .985 ? 2 : 1, jokes = window.JOKES?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, id = k === 1 ? section(jokes) : '', key = 'g' + k + id;
@@ -75,8 +87,9 @@ addEventListener('DOMContentLoaded', () => {
   }
   function place() {
     if (say.classList.contains('lane')) { // beside him, on the side with more room
-      const gap = size / 2 + 13, right = me.x < W / 2, room = Math.max(120, (right ? W - me.x : me.x) - gap - 12), y = soil.getBoundingClientRect().top; say.style.maxWidth = Math.min(room, 680) + 'px'; const w = say.offsetWidth, h = say.offsetHeight;
-      say.dataset.side = right ? 'right' : 'left'; say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${(y - 5 - h - Math.max(0, (lane() - 8 - h) / 2)).toFixed(1)}px,0)`; return;
+      const gap = size / 2 + 13, right = me.x < W / 2, room = Math.min(680, Math.round(Math.max(120, (right ? W - me.x : me.x) - gap - 12))), y = floor - 1;
+      if (!sizes || room < sizes.w || (room > sizes.room && sizes.h > 44)) { say.style.maxWidth = room + 'px'; sizes = { w: say.offsetWidth, h: say.offsetHeight, room }; } const { w, h } = sizes;
+      say.dataset.side = right ? 'right' : 'left'; say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${(y - 5 - h - Math.max(0, (lane - 8 - h) / 2)).toFixed(1)}px,0)`; return;
     }
     const r = at ? at() : { x: me.x, y: me.y }, w = say.offsetWidth, h = say.offsetHeight, gap = size / 2 + 13, room = [r.x + gap + w < W - 8, r.x - gap - w > 8], right = fa() ? !room[1] && room[0] : room[0] || !room[1]; let x = right ? r.x + gap : r.x - gap - w, y = r.y - Math.max(h + 6, size * .5 + h / 2); const over = !room[0] && !room[1];
     if (over) { x = clamp(r.x - w / 2, 8, W - w - 8); y = r.y - size * 1.2 - h - 8; } say.dataset.side = over ? 'over' : right ? 'right' : 'left'; say.style.transform = `translate3d(${x.toFixed(1)}px,${Math.max(8, y).toFixed(1)}px,0)`;
@@ -94,7 +107,7 @@ addEventListener('DOMContentLoaded', () => {
   ];
   /* ---------- A click: one trick, and the briefing of the section you are reading (brief.js) ---------- */
   function section(has) { // the last heading above the reading line that is in the list
-    let id = ''; for (const h of parts()) if (h.getBoundingClientRect().top < H * .72) { const q = idOf(h); if (!has || has[q]) id = q; } return id;
+    let id = ''; for (const [, , , q, y] of heads) if (y - scrollY < H * .72 && (!has || has[q])) id = q; return id;
   }
   function briefing() {
     const page = window.BRIEF?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, any = window.BRIEF?.any || {}; let id = '';

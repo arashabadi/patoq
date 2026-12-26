@@ -156,11 +156,15 @@ format:
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/optimal-transport/`](https://github.com/arashabadi/patoq/tree/main/lessons/optimal-transport). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/optimal-transport/`](https://github.com/arashabadi/patoq/tree/main/lessons/optimal-transport) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [Everything had to be carried.]{lang=en} [همه‌چیز رو باید از راه دور می‌آوردن.]{lang=fa}
 
-[Back to this section](#ot-start){.back lang=en} [برگرد به همین بخش](#ot-start){.back lang=fa}
+[Back to this section](#ot-start){.back lang=en} [برگرد به همین بخش](#ot-start){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-ot-start){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-ot-start){.back lang=fa}
 
 ```{.python filename="lessons/optimal-transport/ot-start.py"}
 # What is ready, what is needed, and how far. The distances are rough and only for practice
@@ -178,7 +182,7 @@ print("effort:", round(sum(load * road[way] for way, load in plan.items()), 1))
 
 ### [Same goods, less road.]{lang=en} [همون بار، راه کمتر.]{lang=fa}
 
-[Back to this section](#the-cheapest-plan){.back lang=en} [برگرد به همین بخش](#the-cheapest-plan){.back lang=fa}
+[Back to this section](#the-cheapest-plan){.back lang=en} [برگرد به همین بخش](#the-cheapest-plan){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-the-cheapest-plan){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-the-cheapest-plan){.back lang=fa}
 
 ```{.python filename="lessons/optimal-transport/the-cheapest-plan.py"}
 stores, sites = [0, 4, 8], [1, 5, 9]              # places on a line
@@ -211,7 +215,7 @@ print("cheapest:     ", total(best), best)
 
 ### [Now the goods are cells.]{lang=en} [حالا بارها سلول‌ان.]{lang=fa}
 
-[Back to this section](#cells-on-two-days){.back lang=en} [برگرد به همین بخش](#cells-on-two-days){.back lang=fa}
+[Back to this section](#cells-on-two-days){.back lang=en} [برگرد به همین بخش](#cells-on-two-days){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-cells-on-two-days){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-cells-on-two-days){.back lang=fa}
 
 ```{.python filename="lessons/optimal-transport/cells-on-two-days.py"}
 from itertools import permutations
@@ -237,7 +241,7 @@ print("right pairs:", sum(a == b for a, b in zip(best, truth)), "of 5")
 
 ### [One match, or many?]{lang=en} [یه جفت، یا چند جفت؟]{lang=fa}
 
-[Back to this section](#how-sure){.back lang=en} [برگرد به همین بخش](#how-sure){.back lang=fa}
+[Back to this section](#how-sure){.back lang=en} [برگرد به همین بخش](#how-sure){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-how-sure){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-how-sure){.back lang=fa}
 
 ```{.python filename="lessons/optimal-transport/how-sure.py"}
 import numpy as np
@@ -262,7 +266,7 @@ for spread in (0.3, 2, 50):
 
 ### [Cells do not keep still. They divide.]{lang=en} [سلول‌ها ثابت نمی‌مونن. تقسیم می‌شن.]{lang=fa}
 
-[Back to this section](#cells-divide){.back lang=en} [برگرد به همین بخش](#cells-divide){.back lang=fa}
+[Back to this section](#cells-divide){.back lang=en} [برگرد به همین بخش](#cells-divide){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-cells-divide){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/optimal-transport.ipynb#scrollTo=section-cells-divide){.back lang=fa}
 
 ```{.python filename="lessons/optimal-transport/cells-divide.py"}
 import numpy as np

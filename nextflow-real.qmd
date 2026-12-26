@@ -216,15 +216,25 @@ nf-test test
 
 [Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Nextflow 26.10.9, Java 17, nf-test 0.9.5.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Nextflow 26.10.9، Java 17، nf-test 0.9.5.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/nextflow-real/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-real). To make the room for it, use `envs/nextflow.yml`.]{lang=en} [فایل‌ها توی [`lessons/nextflow-real/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-real) هستن. محیطش رو با `envs/nextflow.yml` بساز.]{lang=fa}
 
 ### [Your samples go in a table.]{lang=en} [نمونه‌هات می‌رن توی یه جدول.]{lang=fa}
 
-[Back to this section](#samplesheet){.back lang=en} [برگرد به همین بخش](#samplesheet){.back lang=fa}
+[Back to this section](#samplesheet){.back lang=en} [برگرد به همین بخش](#samplesheet){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-samplesheet){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-samplesheet){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-real/samplesheet.sh"}
 # Write the table from the files in a folder, and check it before you run anything
 reads=${1:-fastq}                   # a folder with NAME_R1.fastq.gz and NAME_R2.fastq.gz
+
+# No such folder yet? Then make a small example, to see what the table looks like
+if [ ! -d "$reads" ]; then
+    mkdir -p "$reads"
+    touch "$reads"/mouse_1_R1.fastq.gz "$reads"/mouse_1_R2.fastq.gz "$reads"/mouse_2_R1.fastq.gz
+fi
 
 echo "sample,fastq_1,fastq_2" > samplesheet.csv
 for one in "$reads"/*_R1.fastq.gz; do
@@ -242,7 +252,7 @@ cut -d, -f1 samplesheet.csv | sort | uniq -d
 
 ### [First, their data. Then yours.]{lang=en} [اول داده خودشون، بعد داده تو.]{lang=fa}
 
-[Back to this section](#test-profile){.back lang=en} [برگرد به همین بخش](#test-profile){.back lang=fa}
+[Back to this section](#test-profile){.back lang=en} [برگرد به همین بخش](#test-profile){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-test-profile){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-test-profile){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
@@ -257,7 +267,7 @@ nextflow run nf-core/demo -r 1.2.0 -profile docker \
 
 ### [What did I get?]{lang=en} [چی دستم اومد؟]{lang=fa}
 
-[Back to this section](#results){.back lang=en} [برگرد به همین بخش](#results){.back lang=fa}
+[Back to this section](#results){.back lang=en} [برگرد به همین بخش](#results){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-results){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-results){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
@@ -270,7 +280,7 @@ ls demo-results/pipeline_info       # versions, times, memory: keep this folder 
 
 ### [One sample is too big.]{lang=en} [یه نمونه زیادی بزرگه.]{lang=fa}
 
-[Back to this section](#memory){.back lang=en} [برگرد به همین بخش](#memory){.back lang=fa}
+[Back to this section](#memory){.back lang=en} [برگرد به همین بخش](#memory){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-memory){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-memory){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-real/memory.nf"}
 // Save as main.nf, then: nextflow run main.nf
@@ -304,7 +314,7 @@ workflow {
 
 ### [Ask the cluster politely.]{lang=en} [از کلاستر درست بخواه.]{lang=fa}
 
-[Back to this section](#cluster){.back lang=en} [برگرد به همین بخش](#cluster){.back lang=fa}
+[Back to this section](#cluster){.back lang=en} [برگرد به همین بخش](#cluster){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-cluster){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-cluster){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-real/cluster.config"}
 // nextflow.config for a cluster with Slurm
@@ -321,25 +331,11 @@ process {
 }
 ```
 
-### [Can the model stay at home?]{lang=en} [می‌شه مدل توی خونه بمونه؟]{lang=fa}
+### [Ask a question you can answer.]{lang=en} [سوالی بپرس که جوابش رو بلدی.]{lang=fa}
 
-[Back to this section](#local-model){.back lang=en} [برگرد به همین بخش](#local-model){.back lang=fa}
+[Back to this section](#nf-test){.back lang=en} [برگرد به همین بخش](#nf-test){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-nf-test){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-nf-test){.back lang=fa}
 
-```{.groovy filename="lessons/nextflow-real/local-model.config"}
-// nextflow.config. The model on your computer must speak the same protocol as OpenAI's
-agent {
-    runner = 'langchain4j'
-    baseUrl = 'http://localhost:8000/v1'
-    apiKey = 'not-needed'           // many local servers accept any word here
-    requestTimeout = 120.s
-}
-```
-
-### [main]{lang=en} [main]{lang=fa}
-
-[Back to this section](#main){.back lang=en} [برگرد به همین بخش](#main){.back lang=fa}
-
-```{.groovy filename="lessons/nextflow-real/main.sayhello.nf.test"}
+```{.groovy filename="lessons/nextflow-real/nf-test.nf.test"}
 // Save as tests/main.sayhello.nf.test. main.nf is the file from "A queue of things"
 // Run it with: nf-test test tests/main.sayhello.nf.test
 nextflow_process {
@@ -364,7 +360,11 @@ nextflow_process {
 }
 ```
 
-```{.groovy filename="lessons/nextflow-real/main.snapshot.nf.test"}
+### [Take a photograph of the answer.]{lang=en} [از جواب عکس بگیر.]{lang=fa}
+
+[Back to this section](#snapshot){.back lang=en} [برگرد به همین بخش](#snapshot){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-snapshot){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-snapshot){.back lang=fa}
+
+```{.groovy filename="lessons/nextflow-real/snapshot.nf.test"}
 // Save as tests/main.sayhello.snapshot.nf.test
 // The first run writes the photograph, a file that ends with .snap. Read it, then commit it
 // You changed the output on purpose? nf-test test --update-snapshot
@@ -389,6 +389,20 @@ nextflow_process {
             )
         }
     }
+}
+```
+
+### [Can the model stay at home?]{lang=en} [می‌شه مدل توی خونه بمونه؟]{lang=fa}
+
+[Back to this section](#local-model){.back lang=en} [برگرد به همین بخش](#local-model){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-local-model){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-local-model){.back lang=fa}
+
+```{.groovy filename="lessons/nextflow-real/local-model.config"}
+// nextflow.config. The model on your computer must speak the same protocol as OpenAI's
+agent {
+    runner = 'langchain4j'
+    baseUrl = 'http://localhost:8000/v1'
+    apiKey = 'not-needed'           // many local servers accept any word here
+    requestTimeout = 120.s
 }
 ```
 

@@ -167,11 +167,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/specialized-topics/`](https://github.com/arashabadi/patoq/tree/main/lessons/specialized-topics). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/specialized-topics/`](https://github.com/arashabadi/patoq/tree/main/lessons/specialized-topics) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [An eagle, a lion and an idea.]{lang=en} [یه عقاب، یه شیر و یه فکر.]{lang=fa}
 
-[Back to this section](#synthetic-biology){.back lang=en} [برگرد به همین بخش](#synthetic-biology){.back lang=fa}
+[Back to this section](#synthetic-biology){.back lang=en} [برگرد به همین بخش](#synthetic-biology){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-synthetic-biology){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-synthetic-biology){.back lang=fa}
 
 ```{.python filename="lessons/specialized-topics/synthetic-biology.py"}
 # A switch made of two genes that silence each other. Every new gene also costs the cell something
@@ -198,7 +202,7 @@ for generation in range(1, 101):
 
 ### [Search and cut.]{lang=en} [جست‌وجو و برش.]{lang=fa}
 
-[Back to this section](#genetic-engineering){.back lang=en} [برگرد به همین بخش](#genetic-engineering){.back lang=fa}
+[Back to this section](#genetic-engineering){.back lang=en} [برگرد به همین بخش](#genetic-engineering){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-genetic-engineering){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-genetic-engineering){.back lang=fa}
 
 ```{.python filename="lessons/specialized-topics/genetic-engineering.py"}
 guide = "GACGTTACCA"                       # a real guide has 20 letters
@@ -224,7 +228,7 @@ print(f"different words of 20 letters: {4**20:,}")
 
 ### [The student who memorised the answers.]{lang=en} [شاگردی که جواب‌ها رو حفظ کرده بود.]{lang=fa}
 
-[Back to this section](#artificial-intelligence){.back lang=en} [برگرد به همین بخش](#artificial-intelligence){.back lang=fa}
+[Back to this section](#artificial-intelligence){.back lang=en} [برگرد به همین بخش](#artificial-intelligence){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-artificial-intelligence){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-artificial-intelligence){.back lang=fa}
 
 ```{.python filename="lessons/specialized-topics/artificial-intelligence.py"}
 import numpy as np
@@ -247,7 +251,7 @@ for knobs in (1, 3, 8):
 
 ### [Your test is positive. Are you ill?]{lang=en} [جواب آزمایشت مثبته. بیماری؟]{lang=fa}
 
-[Back to this section](#clinical-bioinformatics){.back lang=en} [برگرد به همین بخش](#clinical-bioinformatics){.back lang=fa}
+[Back to this section](#clinical-bioinformatics){.back lang=en} [برگرد به همین بخش](#clinical-bioinformatics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-clinical-bioinformatics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-clinical-bioinformatics){.back lang=fa}
 
 ```{.python filename="lessons/specialized-topics/clinical-bioinformatics.py"}
 def positive_means(ill, people=1000, sensitivity=0.90, specificity=0.95):
@@ -263,7 +267,7 @@ for ill in (10, 100, 300):
 
 ### [One pill, two bodies.]{lang=en} [یه قرص، دو بدن.]{lang=fa}
 
-[Back to this section](#personalized-medicine){.back lang=en} [برگرد به همین بخش](#personalized-medicine){.back lang=fa}
+[Back to this section](#personalized-medicine){.back lang=en} [برگرد به همین بخش](#personalized-medicine){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-personalized-medicine){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/specialized-topics.ipynb#scrollTo=section-personalized-medicine){.back lang=fa}
 
 ```{.python filename="lessons/specialized-topics/personalized-medicine.py"}
 import math
@@ -440,7 +444,7 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [PharmGKB](https://www.pharmgkb.org/) - Pharmacogenomics Knowledge Base
   - [CPIC](https://cpicpgx.org/) - Clinical Pharmacogenetics Implementation Consortium
   - [DGIdb](https://www.dgidb.org/) - Drug-Gene Interaction Database
-  - [MyCancerGenome](https://www.mycancergenome.org/) - Cancer Genomics
+  - [OncoKB](https://www.oncokb.org/) - Precision Oncology Knowledge Base
 
 - **Learning Resources**:
 
@@ -457,7 +461,7 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
 - **Tools and Software**:
   - [NCBI Pathogen Detection](https://www.ncbi.nlm.nih.gov/pathogens/) - Pathogen Analysis
   - [GISAID](https://www.gisaid.org/) - Global Initiative on Sharing All Influenza Data
-  - [ViPR](https://www.viprbrc.org/) - Virus Pathogen Resource
+  - [BV-BRC](https://www.bv-brc.org/) - Bacterial and Viral Bioinformatics Resource Center
   - [EpiCollect](https://five.epicollect.net/) - Field Data Collection
 
 - **Learning Resources**:
@@ -494,7 +498,6 @@ See [Research in the AI era](research-directions.qmd) for recent evidence, compe
   - [CRISPOR](http://crispor.tefor.net/) - CRISPR Design Tool
   - [CHOPCHOP](https://chopchop.cbu.uib.no/) - CRISPR Target Design
   - [GuideScan](https://guidescan.com/) - CRISPR Guide RNA Design
-  - [CRISPR-ERA](http://crispr-era.stanford.edu/) - CRISPR Editing Design
 
 - **Learning Resources**:
 

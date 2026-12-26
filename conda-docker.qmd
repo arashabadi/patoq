@@ -230,11 +230,15 @@ conda config --set channel_priority strict
 
 [Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Conda 25.11.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Conda 25.11.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/conda-docker/`](https://github.com/arashabadi/patoq/tree/main/lessons/conda-docker).]{lang=en} [فایل‌ها توی [`lessons/conda-docker/`](https://github.com/arashabadi/patoq/tree/main/lessons/conda-docker) هستن.]{lang=fa}
 
 ### [Make a room.]{lang=en} [یه اتاق بساز.]{lang=fa}
 
-[Back to this section](#make-a-room){.back lang=en} [برگرد به همین بخش](#make-a-room){.back lang=fa}
+[Back to this section](#make-a-room){.back lang=en} [برگرد به همین بخش](#make-a-room){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-make-a-room){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-make-a-room){.back lang=fa}
 
 ```{.bash filename="lessons/conda-docker/make-a-room.sh"}
 # Needs Conda with internet. Makes a new environment and changes nothing else
@@ -244,7 +248,7 @@ conda env list
 
 ### [Walk in, walk out.]{lang=en} [برو تو، بیا بیرون.]{lang=fa}
 
-[Back to this section](#walk-in){.back lang=en} [برگرد به همین بخش](#walk-in){.back lang=fa}
+[Back to this section](#walk-in){.back lang=en} [برگرد به همین بخش](#walk-in){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-walk-in){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-walk-in){.back lang=fa}
 
 ```{.bash filename="lessons/conda-docker/walk-in.sh"}
 # In a script, conda activate needs this line first. In your terminal, conda init did it
@@ -261,7 +265,7 @@ conda run -n align samtools --version | head -1
 
 ### [Two versions, two rooms.]{lang=en} [دو نسخه، دو اتاق.]{lang=fa}
 
-[Back to this section](#two-versions){.back lang=en} [برگرد به همین بخش](#two-versions){.back lang=fa}
+[Back to this section](#two-versions){.back lang=en} [برگرد به همین بخش](#two-versions){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-two-versions){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-two-versions){.back lang=fa}
 
 ```{.bash filename="lessons/conda-docker/two-versions.sh"}
 # pandas 1.5.3 was never built for Python 3.12, so this fails. Read the message
@@ -278,7 +282,7 @@ done
 
 ### [“Package not found.”]{lang=en} [«بسته پیدا نشد.»]{lang=fa}
 
-[Back to this section](#the-right-shelf){.back lang=en} [برگرد به همین بخش](#the-right-shelf){.back lang=fa}
+[Back to this section](#the-right-shelf){.back lang=en} [برگرد به همین بخش](#the-right-shelf){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-the-right-shelf){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-the-right-shelf){.back lang=fa}
 
 ```{.bash filename="lessons/conda-docker/the-right-shelf.sh"}
 # Do this once on each computer. The last one added is the first one asked
@@ -294,19 +298,7 @@ conda run -n qc fastqc --version
 
 ### [Write the recipe down.]{lang=en} [دستور پختش رو بنویس.]{lang=fa}
 
-[Back to this section](#write-the-recipe){.back lang=en} [برگرد به همین بخش](#write-the-recipe){.back lang=fa}
-
-```{.bash filename="lessons/conda-docker/write-the-recipe.sh"}
-# Build the room from the recipe
-conda env create -f environment.yml
-
-# Changed the recipe? Bring the room up to date
-conda env update -f environment.yml --prune
-
-# The other way: write the recipe of a room you already have
-conda env export -n align --from-history > environment-short.yml    # only what you asked for
-conda list -n align --explicit > align-exact.txt                    # every package, for this system only
-```
+[Back to this section](#write-the-recipe){.back lang=en} [برگرد به همین بخش](#write-the-recipe){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-write-the-recipe){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-write-the-recipe){.back lang=fa}
 
 ```{.yaml filename="lessons/conda-docker/write-the-recipe.yml"}
 # Save as environment.yml, and keep it in Git
@@ -320,9 +312,21 @@ dependencies:
   - bwa=0.7.18
 ```
 
+```{.bash filename="lessons/conda-docker/write-the-recipe.sh"}
+# Build the room from the recipe
+conda env create -f environment.yml
+
+# Changed the recipe? Bring the room up to date
+conda env update -f environment.yml --prune
+
+# The other way: write the recipe of a room you already have
+conda env export -n align --from-history > environment-short.yml    # only what you asked for
+conda list -n align --explicit > align-exact.txt                    # every package, for this system only
+```
+
 ### [The first box.]{lang=en} [اولین جعبه.]{lang=fa}
 
-[Back to this section](#first-box){.back lang=en} [برگرد به همین بخش](#first-box){.back lang=fa}
+[Back to this section](#first-box){.back lang=en} [برگرد به همین بخش](#first-box){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-first-box){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-first-box){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
@@ -335,7 +339,7 @@ docker ps -a                        # containers, also the finished ones
 
 ### [Borrow a tool.]{lang=en} [یه ابزار قرض بگیر.]{lang=fa}
 
-[Back to this section](#borrow-a-tool){.back lang=en} [برگرد به همین بخش](#borrow-a-tool){.back lang=fa}
+[Back to this section](#borrow-a-tool){.back lang=en} [برگرد به همین بخش](#borrow-a-tool){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-borrow-a-tool){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-borrow-a-tool){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
@@ -349,31 +353,17 @@ docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE"
 
 ### [The box cannot see your files.]{lang=en} [جعبه فایل‌هات رو نمی‌بینه.]{lang=fa}
 
-[Back to this section](#lend-a-folder){.back lang=en} [برگرد به همین بخش](#lend-a-folder){.back lang=fa}
+[Back to this section](#lend-a-folder){.back lang=en} [برگرد به همین بخش](#lend-a-folder){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-lend-a-folder){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-lend-a-folder){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.bash filename="lessons/conda-docker/lend-a-folder.sh"}
 # A new practice folder with a small table and three small FASTQ files
 cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
-printf 'Mouse 1 is well.
-Mouse 2 came late.
-' > notes.txt
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
 for i in 1 2 3; do
-    printf '@read1
-GCTATAAAGG
-+
-IIIIIIIIII
-@read2
-ACGTACGTAC
-+
-IIIIIIII##
-' > "data/mouse_$i.fastq"
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
 done
 
 # The box cannot see your folder
@@ -390,31 +380,17 @@ ls data
 
 ### [What stays in the box is lost.]{lang=en} [چیزی که توی جعبه بمونه می‌ره.]{lang=fa}
 
-[Back to this section](#what-stays){.back lang=en} [برگرد به همین بخش](#what-stays){.back lang=fa}
+[Back to this section](#what-stays){.back lang=en} [برگرد به همین بخش](#what-stays){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-what-stays){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-what-stays){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.bash filename="lessons/conda-docker/what-stays.sh"}
 # A new practice folder with a small table and three small FASTQ files
 cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
-printf 'Mouse 1 is well.
-Mouse 2 came late.
-' > notes.txt
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
 for i in 1 2 3; do
-    printf '@read1
-GCTATAAAGG
-+
-IIIIIIIIII
-@read2
-ACGTACGTAC
-+
-IIIIIIII##
-' > "data/mouse_$i.fastq"
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
 done
 
 # Written inside the box, lost with the box
@@ -431,31 +407,17 @@ docker run --rm -v "$PWD/data":/data:ro ubuntu:24.04 touch /data/new.txt || echo
 
 ### [Build your own box.]{lang=en} [جعبه خودت رو بساز.]{lang=fa}
 
-[Back to this section](#build-a-box){.back lang=en} [برگرد به همین بخش](#build-a-box){.back lang=fa}
+[Back to this section](#build-a-box){.back lang=en} [برگرد به همین بخش](#build-a-box){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-build-a-box){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-build-a-box){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.bash filename="lessons/conda-docker/build-a-box.sh"}
 # A new practice folder with a small table and three small FASTQ files
 cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
-printf 'Mouse 1 is well.
-Mouse 2 came late.
-' > notes.txt
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
 for i in 1 2 3; do
-    printf '@read1
-GCTATAAAGG
-+
-IIIIIIIIII
-@read2
-ACGTACGTAC
-+
-IIIIIIII##
-' > "data/mouse_$i.fastq"
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
 done
 
 cat > count.py <<'EOF'
@@ -473,9 +435,7 @@ RUN pip install --no-cache-dir pandas==2.2.3
 COPY count.py /app/count.py
 ENTRYPOINT ["python", "/app/count.py"]
 EOF
-printf 'data/
-.git/
-' > .dockerignore      # keep big folders out of the build
+printf 'data/\n.git/\n' > .dockerignore      # keep big folders out of the build
 
 docker build -t mice:1.0 .
 docker run --rm -v "$PWD":/work -w /work mice:1.0 samples.csv

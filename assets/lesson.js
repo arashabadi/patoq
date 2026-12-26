@@ -42,9 +42,7 @@
   window.readingStep = steps => {
     const line = window.readingLine();
     let current = 0;
-    steps.forEach((step, index) => {
-      if (step.firstElementChild.getBoundingClientRect().top < line) current = index;
-    });
+    for (let i = 0; i < steps.length; i++) { if (steps[i].firstElementChild.getBoundingClientRect().top >= line) break; current = i; } // the steps stand in order
     return current;
   };
 

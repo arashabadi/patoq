@@ -275,11 +275,15 @@ Run the test and show me the result before you go on.
 
 [Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Conda 25.11, Nextflow 26.10.9, Java 17.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Conda 25.11، Nextflow 26.10.9، Java 17.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build). To make the room for it, use `envs/nextflow.yml`.]{lang=en} [فایل‌ها توی [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build) هستن. محیطش رو با `envs/nextflow.yml` بساز.]{lang=fa}
 
 ### [Wrap a command.]{lang=en} [یه فرمان رو بسته‌بندی کن.]{lang=fa}
 
-[Back to this section](#a-process){.back lang=en} [برگرد به همین بخش](#a-process){.back lang=fa}
+[Back to this section](#a-process){.back lang=en} [برگرد به همین بخش](#a-process){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-process){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-process){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/a-process.nf"}
 // Save as main.nf, then: nextflow run main.nf
@@ -301,7 +305,7 @@ workflow {
 
 ### [Leave a gap for the input.]{lang=en} [جای ورودی رو خالی بذار.]{lang=fa}
 
-[Back to this section](#an-input){.back lang=en} [برگرد به همین بخش](#an-input){.back lang=fa}
+[Back to this section](#an-input){.back lang=en} [برگرد به همین بخش](#an-input){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-input){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-input){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/an-input.nf"}
 // nextflow run main.nf --input 'Salam!'
@@ -331,7 +335,7 @@ workflow {
 
 ### [Say what is worth keeping.]{lang=en} [بگو چی ارزش نگه داشتن داره.]{lang=fa}
 
-[Back to this section](#an-output){.back lang=en} [برگرد به همین بخش](#an-output){.back lang=fa}
+[Back to this section](#an-output){.back lang=en} [برگرد به همین بخش](#an-output){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-output){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-output){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/an-output.nf"}
 // nextflow run main.nf   The result is copied to results/hello_world
@@ -370,7 +374,7 @@ output {
 
 ### [A queue of things.]{lang=en} [صفی از چیزها.]{lang=fa}
 
-[Back to this section](#a-channel){.back lang=en} [برگرد به همین بخش](#a-channel){.back lang=fa}
+[Back to this section](#a-channel){.back lang=en} [برگرد به همین بخش](#a-channel){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-channel){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-channel){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/a-channel.nf"}
 process sayHello {
@@ -395,7 +399,7 @@ workflow {
 
 ### [A list is one packet.]{lang=en} [فهرست، یه بسته‌ست.]{lang=fa}
 
-[Back to this section](#open-the-packet){.back lang=en} [برگرد به همین بخش](#open-the-packet){.back lang=fa}
+[Back to this section](#open-the-packet){.back lang=en} [برگرد به همین بخش](#open-the-packet){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-open-the-packet){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-open-the-packet){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/open-the-packet.nf"}
 // No process here: only look at what travels in the channel
@@ -422,14 +426,11 @@ workflow {
 
 ### [Start from a table.]{lang=en} [از یه جدول شروع کن.]{lang=fa}
 
-[Back to this section](#from-a-table){.back lang=en} [برگرد به همین بخش](#from-a-table){.back lang=fa}
+[Back to this section](#from-a-table){.back lang=en} [برگرد به همین بخش](#from-a-table){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-from-a-table){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-from-a-table){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/from-a-table.nf"}
 // Make the table first:  mkdir -p data
-//   printf 'Hello,English,123
-Bonjour,French,456
-Hola,Spanish,789
-' > data/greetings.csv
+//   printf 'Hello,English,123\nBonjour,French,456\nHola,Spanish,789\n' > data/greetings.csv
 params {
     input: Path = 'data/greetings.csv'
 }
@@ -458,7 +459,7 @@ workflow {
 
 ### [Point to the last result.]{lang=en} [به نتیجه قبلی اشاره کن.]{lang=fa}
 
-[Back to this section](#next-step){.back lang=en} [برگرد به همین بخش](#next-step){.back lang=fa}
+[Back to this section](#next-step){.back lang=en} [برگرد به همین بخش](#next-step){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-next-step){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-next-step){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/next-step.nf"}
 params {
@@ -503,7 +504,7 @@ workflow {
 
 ### [Wait for everyone.]{lang=en} [منتظر همه بمون.]{lang=fa}
 
-[Back to this section](#wait-for-all){.back lang=en} [برگرد به همین بخش](#wait-for-all){.back lang=fa}
+[Back to this section](#wait-for-all){.back lang=en} [برگرد به همین بخش](#wait-for-all){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-wait-for-all){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-wait-for-all){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/wait-for-all.nf"}
 params {
@@ -562,7 +563,7 @@ workflow {
 
 ### [Two in, two out.]{lang=en} [دو ورودی، دو خروجی.]{lang=fa}
 
-[Back to this section](#two-outputs){.back lang=en} [برگرد به همین بخش](#two-outputs){.back lang=fa}
+[Back to this section](#two-outputs){.back lang=en} [برگرد به همین بخش](#two-outputs){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-two-outputs){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-two-outputs){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/two-outputs.nf"}
 params {
@@ -640,15 +641,12 @@ output {
 
 ### [Move it, do not copy it.]{lang=en} [جابه‌جاش کن، کپی نکن.]{lang=fa}
 
-[Back to this section](#one-file-each){.back lang=en} [برگرد به همین بخش](#one-file-each){.back lang=fa}
+[Back to this section](#one-file-each){.back lang=en} [برگرد به همین بخش](#one-file-each){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-one-file-each){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-one-file-each){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-build/one-file-each.sh"}
 # This writes the whole project: three modules, main.nf and the table
 mkdir -p hello-modules/modules hello-modules/data && cd hello-modules
-printf 'Hello,English,123
-Bonjour,French,456
-Hola,Spanish,789
-' > data/greetings.csv
+printf 'Hello,English,123\nBonjour,French,456\nHola,Spanish,789\n' > data/greetings.csv
 
 cat > modules/sayHello.nf <<'EOF'
 process sayHello {
@@ -734,7 +732,7 @@ nextflow run main.nf
 
 ### [Error 127.]{lang=en} [خطای ۱۲۷.]{lang=fa}
 
-[Back to this section](#command-not-found){.back lang=en} [برگرد به همین بخش](#command-not-found){.back lang=fa}
+[Back to this section](#command-not-found){.back lang=en} [برگرد به همین بخش](#command-not-found){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-command-not-found){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-command-not-found){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-build/command-not-found.config"}
 // Or save this as nextflow.config, and leave out -with-docker
@@ -770,7 +768,7 @@ workflow {
 
 ### [From laptop to cluster.]{lang=en} [از لپ‌تاپ به کلاستر.]{lang=fa}
 
-[Back to this section](#where-to-run){.back lang=en} [برگرد به همین بخش](#where-to-run){.back lang=fa}
+[Back to this section](#where-to-run){.back lang=en} [برگرد به همین بخش](#where-to-run){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-where-to-run){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-where-to-run){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-build/where-to-run.config"}
 // nextflow.config for a cluster with Slurm. For your laptop, write 'local'
@@ -797,7 +795,7 @@ executor {
 
 ### [Give each place a name.]{lang=en} [به هر جا یه اسم بده.]{lang=fa}
 
-[Back to this section](#profiles){.back lang=en} [برگرد به همین بخش](#profiles){.back lang=fa}
+[Back to this section](#profiles){.back lang=en} [برگرد به همین بخش](#profiles){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-profiles){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-profiles){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-build/profiles.config"}
 // nextflow.config, then: nextflow run main.nf -profile my_laptop,test
@@ -821,17 +819,13 @@ profiles {
 
 ### [Your script, inside a step.]{lang=en} [اسکریپت تو، داخل یه قدم.]{lang=fa}
 
-[Back to this section](#your-script){.back lang=en} [برگرد به همین بخش](#your-script){.back lang=fa}
+[Back to this section](#your-script){.back lang=en} [برگرد به همین بخش](#your-script){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-your-script){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-your-script){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-build/your-script.sh"}
 # The whole project: your script in bin, one module-like step, three small tables
 mkdir -p count-cells/bin count-cells/data && cd count-cells
 for i in 1 2 3; do
-    printf 'cell,cell_type
-c1,T
-c2,B
-c3,T
-' > "data/mouse_$i.csv"
+    printf 'cell,cell_type\nc1,T\nc2,B\nc3,T\n' > "data/mouse_$i.csv"
 done
 
 cat > bin/count_cells.py <<'EOF'

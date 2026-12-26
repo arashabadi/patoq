@@ -85,7 +85,7 @@ page-layout: custom
 
 ::: {.step v="0.3"}
 
-[[]{#cloud-computing-and-data-management}A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی رو یک‌جا بهت می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یه کار کوچیک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.]{lang=fa}
+[]{#cloud-computing-and-data-management}[A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی رو یک‌جا بهت می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یه کار کوچیک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.]{lang=fa}
 
 [On a cluster you do not run the work directly. You write how many cores, how much memory and how much time a task needs, and a scheduler such as Slurm finds it a place. Ask for too little memory and the task is killed; ask for far too much and you wait in the queue. One finished test task tells you the right numbers. In the cloud, remember that storing and moving data costs money too.]{lang=en} [روی کلاستر کار رو مستقیم اجرا نمی‌کنی. می‌نویسی هر کار چند هسته، چقدر حافظه و چقدر وقت لازم داره و یه زمان‌بند مثل Slurm براش جا پیدا می‌کنه. حافظه کم بخوای، کارت وسط راه قطع می‌شه؛ خیلی زیاد بخوای، توی صف می‌مونی. یه کار آزمایشی که تا آخر رفته باشه، عددهای درست رو بهت می‌گه. توی ابر هم یادت باشه نگه داشتن و جابه‌جا کردن داده پول می‌خواد.]{lang=fa}
 
@@ -129,11 +129,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, Bash 3.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، Bash 3.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [Nobody rode the whole way.]{lang=en} [هیچ‌کس کل راه رو تنها نمی‌رفت.]{lang=fa}
 
-[Back to this section](#workflow-management-systems){.back lang=en} [برگرد به همین بخش](#workflow-management-systems){.back lang=fa}
+[Back to this section](#workflow-management-systems){.back lang=en} [برگرد به همین بخش](#workflow-management-systems){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-workflow-management-systems){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-workflow-management-systems){.back lang=fa}
 
 ```{.python filename="lessons/integrated-platforms/workflow-management-systems.py"}
 # A tiny workflow manager: do a step only when its input or its text has changed
@@ -143,39 +147,36 @@ import pathlib
 import tempfile
 
 folder = pathlib.Path(tempfile.mkdtemp())
-(folder / "reads.txt").write_text("GATTACA
-GGNNCC
-TTTTAA
-")
+(folder / "reads.txt").write_text("GATTACA\nGGNNCC\nTTTTAA\n")
 diary = {}
 
 steps = [
-    ("check",  "reads.txt",  "clean.txt",  lambda t: "
-".join(r for r in t.split() if "N" not in r)),
-    ("count",  "clean.txt",  "counts.txt", lambda t: json.dumps({r: len(r) for r in t.split()})),
-    ("report", "counts.txt", "report.txt", lambda t: f"{len(json.loads(t))} good reads"),
+    ("check",  "reads.txt",  "clean.txt",  lambda t, v: "\n".join(r for r in t.split() if "N" not in r)),
+    ("count",  "clean.txt",  "counts.txt", lambda t, v: json.dumps({r: len(r) if v == 1 else r.count("G") + r.count("C") for r in t.split()})),
+    ("report", "counts.txt", "report.txt", lambda t, v: f"{len(json.loads(t))} good reads"),
 ]
 
 def run(versions):
     for name, source, target, work in steps:
         text = (folder / source).read_text()
-        mark = hashlib.sha256(f"{name}{versions.get(name, 1)}{text}".encode()).hexdigest()
+        version = versions.get(name, 1)
+        mark = hashlib.sha256(f"{name}{version}{text}".encode()).hexdigest()
         if diary.get(name) == mark:
             print(f"  {name}: already done")
             continue
-        (folder / target).write_text(work(text))
+        (folder / target).write_text(work(text, version))
         diary[name] = mark
         print(f"  {name}: running")
 
 print("first run");                      run({})
 print("again");                          run({})
-print("a new version of count");         run({"count": 2})
+print("count G and C instead");         run({"count": 2})
 print((folder / "report.txt").read_text())
 ```
 
 ### [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کنه!]{lang=fa}
 
-[Back to this section](#devops-for-bioinformatics){.back lang=en} [برگرد به همین بخش](#devops-for-bioinformatics){.back lang=fa}
+[Back to this section](#devops-for-bioinformatics){.back lang=en} [برگرد به همین بخش](#devops-for-bioinformatics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-devops-for-bioinformatics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-devops-for-bioinformatics){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
@@ -197,10 +198,7 @@ import platform
 import random
 from importlib import metadata
 
-data = "sample,count
-mouse_1,12
-mouse_2,7
-"
+data = "sample,count\nmouse_1,12\nmouse_2,7\n"
 seed = 42
 
 def version(tool):
@@ -222,7 +220,7 @@ print(json.dumps(record, indent=2))
 
 ### [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تموم می‌کنن؟]{lang=fa}
 
-[Back to this section](#high-performance-computing-hpc){.back lang=en} [برگرد به همین بخش](#high-performance-computing-hpc){.back lang=fa}
+[Back to this section](#high-performance-computing-hpc){.back lang=en} [برگرد به همین بخش](#high-performance-computing-hpc){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-high-performance-computing-hpc){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-high-performance-computing-hpc){.back lang=fa}
 
 ```{.python filename="lessons/integrated-platforms/high-performance-computing-hpc.py"}
 def hours(workers, alone=6, shared=24):
@@ -257,7 +255,7 @@ echo "$file,$(( $(gzip -dc "$file" | wc -l) / 4 ))" > "counts/${SLURM_ARRAY_TASK
 
 ### [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گه.]{lang=fa}
 
-[Back to this section](#data-visualization-techniques){.back lang=en} [برگرد به همین بخش](#data-visualization-techniques){.back lang=fa}
+[Back to this section](#data-visualization-techniques){.back lang=en} [برگرد به همین بخش](#data-visualization-techniques){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-data-visualization-techniques){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-data-visualization-techniques){.back lang=fa}
 
 ```{.python filename="lessons/integrated-platforms/data-visualization-techniques.py"}
 values = {"A": 96, "B": 98}
@@ -332,109 +330,8 @@ print(sum(close) / 5, sum(one_high) / 5)
 [This list is in English.]{lang=en} [این فهرست به انگلیسیه.]{lang=fa}
 
 ### Version Control: Git & GitHub
-<div style="text-align: center">
-![Source: Google Images](./images/git/git_finalfinal.jpg){.image width="700px"}
-</div>
 
-#### What is Version Control?
-
-Imagine you're writing a research paper. You make changes, save different versions, and sometimes want to go back to previous versions. Version control is like having a time machine for your files - it helps you track changes, collaborate with others, and maintain a history of your work.
-
-Git was made by Linus Torvalds, the same person who made Linux! It is like a super-powered save system. Instead of saving files with names like `paper_FINAL_final_UPDATED_NEW.docx` or `proj_NEW_LASTEST.R`, Git keeps track of all changes automatically.
-
-#### Basic Git Concepts & Commands
-
-- **Repository (Repo)**: Think of it as a project folder that Git watches. Like a photo album that keeps track of all your project's versions. **Local repo** is a copy of the remote repo on your computer. **Remote repo** can be the version stored on GitHub or GitLab.
-
-- **Commit**: Like taking a snapshot of your work. Each commit is a saved point you can return to. Like saving a checkpoint in a video game or giving your file a name/version.
-
-<div style="text-align: center">
-![Git in a nutshell - [Source](https://medium.com/@jaaeehoonkim/git-tutorial-1-31d0b1db1940)](./images/git/git-medium.png){.image width="600px"}
-</div>
-
-- **Branch**: Like creating a parallel universe for your work. You can experiment without affecting the main project. Like writing a draft of your paper without changing the original. Also can be used to collaborate with others, simultaneously working on the same project! You can **Merge** your changes back to the main branch after you are done. Master/Main branch is the main branch of the repo.
-
-<div style="text-align: center">
-![Git Branches - [Source](https://www.nobledesktop.com/learn/git/git-branches)](./images/git/git-branches-merge.png){.image width="500px"}
-</div>
-
-```bash
-# Start a new project (create a new repository)
-git init
-
-# Check the status of your files
-git status
-
-# Add files to be saved (staging)
-git add filename.txt    # Add specific file
-git add .              # Add all files
-
-# Save your changes (commit)
-git commit -m "Description of changes"
-
-# See your project history
-git log
-
-# Reset your branch to the latest commit. Careful: this deletes every change you have not committed
-git reset --hard
-```
-
-#### GitHub: Your Project's Home on the Internet
-
-![GitHub vs Bitbucket vs GitLab](./images/git/github.jpg)
-
-GitHub is like a social network for your code. It's where you can store your projects online, collaborate with others and share your work with the world. GitHub has **Repository Hosting** - a cloud storage specifically for code, **Issue Tracking** - a to-do list for your project and bug reporting, **Pull Requests** - suggesting changes to someone else's work or requesting changes to your own work, **Code Review** - peer review process for your code, and **CI/CD** features. 
-Common workflows in GitHub: **Fork a Repository**: Like making a copy of someone else's project. You can modify it without affecting the original. **Push Changes**: Like uploading your changes to GitHub. **Clone a Repository**: Like downloading a project to your computer.
-
-```bash
-# Clone a repository
-git clone https://github.com/username/repository.git
-
-# Get updates from remote repository
-git pull
-
-# Send your changes to remote repository
-git push
-
-```
-
-#### Common Scenarios and Best Practices
-
-When working with Git, follow these key practices: write short & clear commit messages to document changes, create feature branches for new work, keep your local copy updated regularly, and review changes before committing. For beginners, **start with basic commands and simple projects**, you can utilize visual tools like GitHub Desktop or VS Code's Git integration but I prefer to use the command line (more straightforward), learn from mistakes. Git maintains history so you can always revert!!
-
-What usually happens daily:
-
-1. **Starting a New Project**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   ```
-* **Note**: I prefer to initialize a new repository in GitHub with a README file and LICENSE, and then clone it to my local machine.
-
-2. **Updating Your Work**
-   ```bash
-   git pull
-   # Make changes
-   git add .
-   git commit -m "Description of changes"
-   git push
-   ```
-
-3. **Working with Branches**
-   ```bash
-   git checkout -b new-branch-name
-   # Make changes
-   git add .
-   git commit -m "Description of changes"
-   git push
-   git checkout main
-   git merge new-branch-name
-   ```
-
-<div style="text-align: center">
-![Git and B Cell Analogy!](./images/git/git-bcell-r.png){.image width="500px"}
-</div>
+The whole subject has [its own lesson](git-github.qmd).
 
 #### Learning resources 
 - [git - the simple guide - no deep shit!](https://rogerdudler.github.io/git-guide/)
@@ -444,11 +341,11 @@ What usually happens daily:
 - YouTube and ChatGPT are your best friends!
 
 <div style="text-align: center">
-![Git Cheat Sheet! [PDF](https://wizardzines.com/git-cheat-sheet.pdf)](./images/git/git-cheat-sheet.png){.image width="500px"}
+![Git Cheat Sheet! [PDF](https://wizardzines.com/git-cheat-sheet.pdf)](./images/git/git-cheat-sheet.png){.image fig-alt="A one-page sheet of common Git commands by Julia Evans" width="500px"}
 </div>
 
 ### DevOps for Bioinformatics
-> DevOps is a set of practices that combines software development (Dev) and operations (Ops) to improve collaboration and speed of delivery. Bioinformatitians need it to make their pipelines reproducible, scalable, and efficient.
+> DevOps is a set of practices that combines software development (Dev) and operations (Ops) to improve collaboration and speed of delivery. Bioinformaticians need it to make their pipelines reproducible, scalable, and efficient.
 
 #### Key Concepts
 - Continuous Integration/Continuous Deployment (CI/CD)
@@ -686,7 +583,7 @@ What usually happens daily:
   - [Galaxy Training Network](https://training.galaxyproject.org/)
   - [BaseSpace Learning Center](https://basespace.illumina.com/learn)
 
-### Cloud Computing and Data Management
+### Cloud Computing and Data Management {#cloud-list}
 
 #### Key Concepts
 - Cloud Infrastructure (AWS, GCP, Azure)

@@ -135,11 +135,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/mathematics_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/mathematics_fundamentals). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/mathematics_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/mathematics_fundamentals) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [Weigh it again.]{lang=en} [دوباره وزنش کن.]{lang=fa}
 
-[Back to this section](#uncertainty){.back lang=en} [برگرد به همین بخش](#uncertainty){.back lang=fa}
+[Back to this section](#uncertainty){.back lang=en} [برگرد به همین بخش](#uncertainty){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-uncertainty){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-uncertainty){.back lang=fa}
 
 ```{.python filename="lessons/mathematics_fundamentals/uncertainty.py"}
 import numpy as np
@@ -163,7 +167,7 @@ print("the same with a scale that adds 5 g:           ", hits(bias=5))
 
 ### [A real difference, or luck?]{lang=en} [تفاوت واقعی، یا شانس؟]{lang=fa}
 
-[Back to this section](#signal-and-noise){.back lang=en} [برگرد به همین بخش](#signal-and-noise){.back lang=fa}
+[Back to this section](#signal-and-noise){.back lang=en} [برگرد به همین بخش](#signal-and-noise){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-signal-and-noise){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-signal-and-noise){.back lang=fa}
 
 ```{.python filename="lessons/mathematics_fundamentals/signal-and-noise.py"}
 import numpy as np
@@ -188,7 +192,7 @@ for spread in (2, 8):
 
 ### [Ask 400 questions and luck answers some.]{lang=en} [۴۰۰ سوال بپرس، شانس به چندتا جواب می‌ده.]{lang=fa}
 
-[Back to this section](#many-tests){.back lang=en} [برگرد به همین بخش](#many-tests){.back lang=fa}
+[Back to this section](#many-tests){.back lang=en} [برگرد به همین بخش](#many-tests){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-many-tests){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-many-tests){.back lang=fa}
 
 ```{.python filename="lessons/mathematics_fundamentals/many-tests.py"}
 import numpy as np
@@ -219,7 +223,7 @@ for name, called in [("p < 0.05", p < 0.05),
 
 ### [Find the best side to look from.]{lang=en} [بهترین زاویه نگاه رو پیدا کن.]{lang=fa}
 
-[Back to this section](#pca){.back lang=en} [برگرد به همین بخش](#pca){.back lang=fa}
+[Back to this section](#pca){.back lang=en} [برگرد به همین بخش](#pca){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-pca){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-pca){.back lang=fa}
 
 ```{.python filename="lessons/mathematics_fundamentals/pca.py"}
 import numpy as np

@@ -13,3 +13,5 @@ dependencies:
   - matplotlib-base=3.10
   - scikit-learn=1.6
   - pyyaml=6.0
+  - nbclient=0.10                   # these two run the notebooks
+  - ipykernel=6.29

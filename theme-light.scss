@@ -1,5 +1,8 @@
 /*-- scss:defaults --*/
 
+// The base theme would fetch a font from Google and hold the page until it arrives
+$web-font-path: false;
+
 $body-bg: #f6f8f9;
 $body-color: #2b3742;
 $link-color: #087f8c;

@@ -224,20 +224,20 @@ git config --global init.defaultBranch main
 
 [Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Git 2.50.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Git 2.50.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/git-github.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/git-github.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/git-github/`](https://github.com/arashabadi/patoq/tree/main/lessons/git-github).]{lang=en} [فایل‌ها توی [`lessons/git-github/`](https://github.com/arashabadi/patoq/tree/main/lessons/git-github) هستن.]{lang=fa}
 
 ### [Start a diary.]{lang=en} [یه دفتر باز کن.]{lang=fa}
 
-[Back to this section](#start-a-diary){.back lang=en} [برگرد به همین بخش](#start-a-diary){.back lang=fa}
+[Back to this section](#start-a-diary){.back lang=en} [برگرد به همین بخش](#start-a-diary){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-start-a-diary){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-start-a-diary){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/start-a-diary.sh"}
 # A new practice folder with two files
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 
 git init -b main        # the diary is a hidden folder called .git
@@ -246,16 +246,12 @@ git status --short      # ?? means: Git sees it but does not remember it
 
 ### [Choose what goes into the picture.]{lang=en} [انتخاب کن چی توی عکس بیاد.]{lang=fa}
 
-[Back to this section](#choose){.back lang=en} [برگرد به همین بخش](#choose){.back lang=fa}
+[Back to this section](#choose){.back lang=en} [برگرد به همین بخش](#choose){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-choose){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-choose){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/choose.sh"}
 # A new practice folder with two files
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 
 git init -q -b main
@@ -269,16 +265,12 @@ git status --short                  # later you can use: git restore --staged no
 
 ### [Click. A commit.]{lang=en} [چیک! یه ثبت.]{lang=fa}
 
-[Back to this section](#take-the-photo){.back lang=en} [برگرد به همین بخش](#take-the-photo){.back lang=fa}
+[Back to this section](#take-the-photo){.back lang=en} [برگرد به همین بخش](#take-the-photo){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-the-photo){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-the-photo){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/take-the-photo.sh"}
 # A new practice folder with two files
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 
 git init -q -b main
@@ -292,16 +284,12 @@ git log --oneline
 
 ### [What did I change?]{lang=en} [چی رو عوض کردم؟]{lang=fa}
 
-[Back to this section](#see-the-change){.back lang=en} [برگرد به همین بخش](#see-the-change){.back lang=fa}
+[Back to this section](#see-the-change){.back lang=en} [برگرد به همین بخش](#see-the-change){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-see-the-change){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-see-the-change){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/see-the-change.sh"}
 # A new practice folder with one commit
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 git init -q -b main
 git config user.name "Mirza"
@@ -319,16 +307,12 @@ git show --stat
 
 ### [I broke it. Help!]{lang=en} [خرابش کردم. کمک!]{lang=fa}
 
-[Back to this section](#go-back){.back lang=en} [برگرد به همین بخش](#go-back){.back lang=fa}
+[Back to this section](#go-back){.back lang=en} [برگرد به همین بخش](#go-back){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-go-back){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-go-back){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/go-back.sh"}
 # A new practice folder with one commit
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 git init -q -b main
 git config user.name "Mirza"
@@ -346,16 +330,12 @@ ls
 
 ### [Not everything belongs in the diary.]{lang=en} [همه‌چیز توی دفتر جا نداره.]{lang=fa}
 
-[Back to this section](#leave-things-out){.back lang=en} [برگرد به همین بخش](#leave-things-out){.back lang=fa}
+[Back to this section](#leave-things-out){.back lang=en} [برگرد به همین بخش](#leave-things-out){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-leave-things-out){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-leave-things-out){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/leave-things-out.sh"}
 # A new practice folder with two files
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 
 git init -q -b main
@@ -382,16 +362,12 @@ git check-ignore -v data/mouse_1.fastq .env     # which rule keeps each one out?
 
 ### [Try an idea without fear.]{lang=en} [یه ایده رو بدون ترس امتحان کن.]{lang=fa}
 
-[Back to this section](#a-second-road){.back lang=en} [برگرد به همین بخش](#a-second-road){.back lang=fa}
+[Back to this section](#a-second-road){.back lang=en} [برگرد به همین بخش](#a-second-road){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-a-second-road){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-a-second-road){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/a-second-road.sh"}
 # A new practice folder with one commit
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 git init -q -b main
 git config user.name "Mirza"
@@ -409,16 +385,12 @@ git log --oneline --graph --all
 
 ### [Bring the idea home.]{lang=en} [ایده رو بیار خونه.]{lang=fa}
 
-[Back to this section](#join-the-roads){.back lang=en} [برگرد به همین بخش](#join-the-roads){.back lang=fa}
+[Back to this section](#join-the-roads){.back lang=en} [برگرد به همین بخش](#join-the-roads){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-join-the-roads){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-join-the-roads){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/join-the-roads.sh"}
 # A new practice folder with one commit
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 git init -q -b main
 git config user.name "Mirza"
@@ -440,16 +412,12 @@ git log --oneline --graph
 
 ### [Two people, one line.]{lang=en} [دو نفر، یه خط.]{lang=fa}
 
-[Back to this section](#two-stories){.back lang=en} [برگرد به همین بخش](#two-stories){.back lang=fa}
+[Back to this section](#two-stories){.back lang=en} [برگرد به همین بخش](#two-stories){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-two-stories){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-two-stories){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/two-stories.sh"}
 # A new practice folder with one commit
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 git init -q -b main
 git config user.name "Mirza"
@@ -476,16 +444,12 @@ git log --oneline --graph
 
 ### [Take back an old step.]{lang=en} [یه قدم قدیمی رو پس بگیر.]{lang=fa}
 
-[Back to this section](#take-it-back){.back lang=en} [برگرد به همین بخش](#take-it-back){.back lang=fa}
+[Back to this section](#take-it-back){.back lang=en} [برگرد به همین بخش](#take-it-back){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-it-back){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-it-back){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/take-it-back.sh"}
 # A new practice folder with one commit
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 git init -q -b main
 git config user.name "Mirza"
@@ -502,16 +466,12 @@ git log --oneline                   # nothing was rubbed out
 
 ### [A copy far from your coffee cup.]{lang=en} [یه نسخه، دور از لیوان چاییت.]{lang=fa}
 
-[Back to this section](#send-it){.back lang=en} [برگرد به همین بخش](#send-it){.back lang=fa}
+[Back to this section](#send-it){.back lang=en} [برگرد به همین بخش](#send-it){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-send-it){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-send-it){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/send-it.sh"}
 # A new practice folder with one commit
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 git init -q -b main
 git config user.name "Mirza"
@@ -532,16 +492,12 @@ git status -sb
 
 ### [New laptop, old diary.]{lang=en} [لپ‌تاپ تازه، دفتر قدیمی.]{lang=fa}
 
-[Back to this section](#get-it-back){.back lang=en} [برگرد به همین بخش](#get-it-back){.back lang=fa}
+[Back to this section](#get-it-back){.back lang=en} [برگرد به همین بخش](#get-it-back){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-get-it-back){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-get-it-back){.back lang=fa}
 
 ```{.bash filename="lessons/git-github/get-it-back.sh"}
 # A new practice folder with one commit
 mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count
-mouse_1,treated,12
-mouse_2,control,7
-mouse_3,treated,15
-' > samples.csv
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
 echo "Mouse 2 came late." > notes.txt
 git init -q -b main
 git config user.name "Mirza"

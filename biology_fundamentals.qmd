@@ -97,7 +97,7 @@ page-layout: custom
 
 [So a biologist asks more than “which genes are there?” The useful question is: which ones are in use, in which cell, and when?]{lang=en} [پس زیست‌شناس فقط نمی‌پرسه «چه ژن‌هایی هست؟» سوال مفیدتر اینه: کدوم‌ها در حال کارن، توی کدوم سلول، و چه وقت؟]{lang=fa}
 
-[This changes how you design a study. Suppose a piece of muscle shows more of a nerve gene after an injury. Did muscle cells switch the gene on, or did more nerve cells enter the piece? A measurement of the whole piece cannot tell these apart, because it mixes all cells into one number. Measuring cell by cell can. We do that in [the next lesson](omics-data.qmd).]{lang=en} [این نکته طراحی مطالعه رو عوض می‌کنه. فرض کن بعد از یه آسیب، توی یه تکه ماهیچه مقدار یه ژن عصبی بیشتر شده. سلول‌های ماهیچه اون ژن رو روشن کردن یا سلول‌های عصبی بیشتری وارد اون تکه شدن؟ اندازه‌گیری کل تکه جواب نمی‌ده، چون همه سلول‌ها رو توی یه عدد قاطی می‌کنه. اندازه‌گیری سلول به سلول می‌تونه جواب بده. توی [درس بعد](omics-data.qmd) همین کار رو می‌کنیم.]{lang=fa}
+[This changes how you design a study. Suppose a piece of muscle shows more of a nerve gene after an injury. Did muscle cells switch the gene on, or did more nerve cells enter the piece? A measurement of the whole piece cannot tell these apart, because it mixes all cells into one number. Measuring cell by cell can. We do that in [Counting molecules](omics-data.qmd).]{lang=en} [این نکته طراحی مطالعه رو عوض می‌کنه. فرض کن بعد از یه آسیب، توی یه تکه ماهیچه مقدار یه ژن عصبی بیشتر شده. سلول‌های ماهیچه اون ژن رو روشن کردن یا سلول‌های عصبی بیشتری وارد اون تکه شدن؟ اندازه‌گیری کل تکه جواب نمی‌ده، چون همه سلول‌ها رو توی یه عدد قاطی می‌کنه. اندازه‌گیری سلول به سلول می‌تونه جواب بده. توی [شمردن مولکول‌ها](omics-data.qmd) همین کار رو می‌کنیم.]{lang=fa}
 
 :::
 
@@ -111,11 +111,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/biology_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/biology_fundamentals). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/biology_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/biology_fundamentals) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [One seal, many copies.]{lang=en} [یه مهر، نسخه‌های زیاد.]{lang=fa}
 
-[Back to this section](#gene-expression){.back lang=en} [برگرد به همین بخش](#gene-expression){.back lang=fa}
+[Back to this section](#gene-expression){.back lang=en} [برگرد به همین بخش](#gene-expression){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb#scrollTo=section-gene-expression){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb#scrollTo=section-gene-expression){.back lang=fa}
 
 ```{.python filename="lessons/biology_fundamentals/gene-expression.py"}
 # Copies are made at a fixed speed and lost as a share of what is there
@@ -133,7 +137,7 @@ print("make 10, lose  5%:", settle(10, 0.05))
 
 ### [Three letters, one block.]{lang=en} [سه حرف، یه قطعه.]{lang=fa}
 
-[Back to this section](#from-letters-to-protein){.back lang=en} [برگرد به همین بخش](#from-letters-to-protein){.back lang=fa}
+[Back to this section](#from-letters-to-protein){.back lang=en} [برگرد به همین بخش](#from-letters-to-protein){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb#scrollTo=section-from-letters-to-protein){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb#scrollTo=section-from-letters-to-protein){.back lang=fa}
 
 ```{.python filename="lessons/biology_fundamentals/from-letters-to-protein.py"}
 # The standard genetic code, in the order T, C, A, G
@@ -165,7 +169,7 @@ print("words:", len(code), " stops:", blocks.count("*"))
 
 ### [One book, different pages.]{lang=en} [یه کتاب، صفحه‌های متفاوت.]{lang=fa}
 
-[Back to this section](#one-genome-many-cells){.back lang=en} [برگرد به همین بخش](#one-genome-many-cells){.back lang=fa}
+[Back to this section](#one-genome-many-cells){.back lang=en} [برگرد به همین بخش](#one-genome-many-cells){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb#scrollTo=section-one-genome-many-cells){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/biology_fundamentals.ipynb#scrollTo=section-one-genome-many-cells){.back lang=fa}
 
 ```{.python filename="lessons/biology_fundamentals/one-genome-many-cells.py"}
 # The same eight genes in two cells. The numbers are invented

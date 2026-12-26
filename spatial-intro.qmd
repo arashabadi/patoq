@@ -225,11 +225,15 @@ for reach in (10, 30):
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/spatial-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-intro). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/spatial-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-intro) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [The map we used to throw away.]{lang=en} [نقشه‌ای که قبلا دور می‌ریختیم.]{lang=fa}
 
-[Back to this section](#why-space){.back lang=en} [برگرد به همین بخش](#why-space){.back lang=fa}
+[Back to this section](#why-space){.back lang=en} [برگرد به همین بخش](#why-space){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-why-space){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-why-space){.back lang=fa}
 
 ```{.python filename="lessons/spatial-intro/why-space.py"}
 import numpy as np
@@ -255,7 +259,7 @@ for name, tissue in (("together", together), ("mixed", mixed)):
 
 ### [How small is one measurement?]{lang=en} [هر اندازه‌گیری چقدر کوچیکه؟]{lang=fa}
 
-[Back to this section](#resolution){.back lang=en} [برگرد به همین بخش](#resolution){.back lang=fa}
+[Back to this section](#resolution){.back lang=en} [برگرد به همین بخش](#resolution){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-resolution){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-resolution){.back lang=fa}
 
 ```{.python filename="lessons/spatial-intro/resolution.py"}
 import math
@@ -281,7 +285,7 @@ for width in (100, 50, 10):
 
 ### [One cell, three records.]{lang=en} [یه سلول، سه پرونده.]{lang=fa}
 
-[Back to this section](#three-records){.back lang=en} [برگرد به همین بخش](#three-records){.back lang=fa}
+[Back to this section](#three-records){.back lang=en} [برگرد به همین بخش](#three-records){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-three-records){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-three-records){.back lang=fa}
 
 ```{.python filename="lessons/spatial-intro/three-records.py"}
 import numpy as np
@@ -305,7 +309,7 @@ assert set(np.unique(picture)) - {0} == set(table) == set(place_um), "the record
 
 ### [What counts as dark?]{lang=en} [به چی می‌گیم تاریک؟]{lang=fa}
 
-[Back to this section](#intensity-scale){.back lang=en} [برگرد به همین بخش](#intensity-scale){.back lang=fa}
+[Back to this section](#intensity-scale){.back lang=en} [برگرد به همین بخش](#intensity-scale){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-intensity-scale){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-intensity-scale){.back lang=fa}
 
 ```{.python filename="lessons/spatial-intro/intensity-scale.py"}
 import numpy as np
@@ -325,7 +329,7 @@ print("with a lot of glass:", scale(tissue, np.concatenate([tissue, glass])).mea
 
 ### [A cell on the border.]{lang=en} [سلولی که لب مرزه.]{lang=fa}
 
-[Back to this section](#tile-borders){.back lang=en} [برگرد به همین بخش](#tile-borders){.back lang=fa}
+[Back to this section](#tile-borders){.back lang=en} [برگرد به همین بخش](#tile-borders){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-tile-borders){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-tile-borders){.back lang=fa}
 
 ```{.python filename="lessons/spatial-intro/tile-borders.py"}
 # Cells of 20 µm on a strip of 1,000 pixels, cut into tiles of 250. One pixel is 0.5 µm
@@ -343,6 +347,25 @@ print("real cells:", len(centres))
 print("seen by all tiles together:", len(seen))
 print("after the rule:", len(kept))
 assert [c for c, _ in kept] == centres
+```
+
+### [Your first spatial question in Python]{lang=en} [اولین سوال فضاییت با پایتون]{lang=fa}
+
+[Back to this section](#first-python){.back lang=en} [برگرد به همین بخش](#first-python){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-first-python){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-first-python){.back lang=fa}
+
+```{.python filename="lessons/spatial-intro/first-python.py"}
+import numpy as np
+
+# five cells: where they are (in micrometres) and what they are
+where = np.array([[10, 10], [18, 12], [25, 30], [60, 55], [66, 50]])
+kind = np.array(["T", "B", "B", "T", "B"])
+
+# the distance from every cell to every other cell
+gap = np.linalg.norm(where[:, None] - where[None, :], axis=2)
+
+for reach in (10, 30):
+    close = (gap <= reach) & (gap > 0)
+    print(reach, "µm:", close[kind == "T"][:, kind == "B"].sum(axis=1))
 ```
 
 :::::

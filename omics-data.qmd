@@ -125,7 +125,7 @@ page-layout: custom
 
 ::: {.step v="0.6"}
 
-[[]{#metabolomics}The same kind of machine can weigh sugars, fats and other small molecules. That field is called metabolomics.]{lang=en} [همین نوع دستگاه می‌تونه قندها، چربی‌ها و مولکول‌های کوچیک دیگه رو هم وزن کنه. اسم اون حوزه متابولومیکسه.]{lang=fa}
+[]{#metabolomics}[The same kind of machine can weigh sugars, fats and other small molecules. That field is called metabolomics.]{lang=en} [همین نوع دستگاه می‌تونه قندها، چربی‌ها و مولکول‌های کوچیک دیگه رو هم وزن کنه. اسم اون حوزه متابولومیکسه.]{lang=fa}
 
 [Metabolites sit closest to what the cell is doing this minute. Some change within seconds, so the way you freeze a sample can matter more than the way you measure it. Many peaks also stay without a name. When you read “we found 300 metabolites”, ask how many were identified with a pure standard and how many only by their weight.]{lang=en} [متابولیت‌ها از همه به کاری که سلول همین دقیقه می‌کنه نزدیک‌ترن. بعضی‌هاشون توی چند ثانیه عوض می‌شن، پس شاید روش منجمد کردن نمونه از روش اندازه‌گیری مهم‌تر باشه. خیلی از قله‌ها هم بی‌اسم می‌مونن. وقتی می‌خونی «۳۰۰ متابولیت پیدا کردیم»، بپرس چند تاش با نمونه خالص شناسایی شده و چند تاش فقط از روی وزن.]{lang=fa}
 
@@ -155,7 +155,7 @@ page-layout: custom
 
 [Sequencing usually gives shares, not amounts. So when a paper says a microbe went down, ask: down compared with what?]{lang=en} [توالی‌یابی معمولا سهم رو می‌ده، نه مقدار رو. پس وقتی مقاله‌ای می‌گه میکروبی کم شد، بپرس: کم نسبت به چی؟]{lang=fa}
 
-[Two ways out. First, compare ratios between microbes: the ratio of the quiet three stays 1 to 1 in both columns, and that is the truth. Methods based on log ratios do exactly this. Second, measure the total by another route, for example by counting cells or by adding a known amount of a foreign DNA. Without one of these, “it went down” only means “it went down as a share”.]{lang=en} [دو راه داری. اول، نسبت میکروب‌ها رو با هم مقایسه کن: نسبت اون سه تای آروم توی هر دو ستون یک به یک می‌مونه و حقیقت هم همینه. روش‌های لگاریتم نسبت دقیقا همین کار رو می‌کنن. دوم، کل رو از یه راه دیگه اندازه بگیر، مثلا با شمردن سلول‌ها یا اضافه کردن مقدار معلومی دی‌ان‌ای بیگانه. بدون این‌ها، «کم شد» فقط یعنی «سهمش کم شد».]{lang=fa}
+[Two ways out. First, compare ratios between microbes: the ratios between the quiet three are the same in both columns, and that is the truth. Methods based on log ratios do exactly this. Second, measure the total by another route, for example by counting cells or by adding a known amount of a foreign DNA. Without one of these, “it went down” only means “it went down as a share”.]{lang=en} [دو راه داری. اول، نسبت میکروب‌ها رو با هم مقایسه کن: نسبت اون سه تای آروم به هم توی هر دو ستون یکیه و حقیقت هم همینه. روش‌های لگاریتم نسبت دقیقا همین کار رو می‌کنن. دوم، کل رو از یه راه دیگه اندازه بگیر، مثلا با شمردن سلول‌ها یا اضافه کردن مقدار معلومی دی‌ان‌ای بیگانه. بدون این‌ها، «کم شد» فقط یعنی «سهمش کم شد».]{lang=fa}
 
 :::
 
@@ -197,11 +197,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/omics-data/`](https://github.com/arashabadi/patoq/tree/main/lessons/omics-data). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/omics-data/`](https://github.com/arashabadi/patoq/tree/main/lessons/omics-data) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [A palace that counted everything.]{lang=en} [کاخی که همه‌چیز رو می‌شمرد.]{lang=fa}
 
-[Back to this section](#transcriptomics){.back lang=en} [برگرد به همین بخش](#transcriptomics){.back lang=fa}
+[Back to this section](#transcriptomics){.back lang=en} [برگرد به همین بخش](#transcriptomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-transcriptomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-transcriptomics){.back lang=fa}
 
 ```{.python filename="lessons/omics-data/transcriptomics.py"}
 import numpy as np
@@ -223,7 +227,7 @@ for i, cell in enumerate(cells):
 
 ### [A mistake, or a real difference?]{lang=en} [اشتباهه، یا تفاوت واقعی؟]{lang=fa}
 
-[Back to this section](#genomics){.back lang=en} [برگرد به همین بخش](#genomics){.back lang=fa}
+[Back to this section](#genomics){.back lang=en} [برگرد به همین بخش](#genomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-genomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-genomics){.back lang=fa}
 
 ```{.python filename="lessons/omics-data/genomics.py"}
 from collections import Counter
@@ -249,7 +253,7 @@ print(f"by luck: {luck:.1e}")
 
 ### [Is the page open?]{lang=en} [صفحه بازه؟]{lang=fa}
 
-[Back to this section](#epigenomics){.back lang=en} [برگرد به همین بخش](#epigenomics){.back lang=fa}
+[Back to this section](#epigenomics){.back lang=en} [برگرد به همین بخش](#epigenomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-epigenomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-epigenomics){.back lang=fa}
 
 ```{.python filename="lessons/omics-data/epigenomics.py"}
 # Every number is the place of one ATAC-seq cut. The numbers are invented
@@ -269,7 +273,7 @@ for start in range(0, 800, window):
 
 ### [Weigh the pieces.]{lang=en} [تکه‌ها رو وزن کن.]{lang=fa}
 
-[Back to this section](#proteomics){.back lang=en} [برگرد به همین بخش](#proteomics){.back lang=fa}
+[Back to this section](#proteomics){.back lang=en} [برگرد به همین بخش](#proteomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-proteomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-proteomics){.back lang=fa}
 
 ```{.python filename="lessons/omics-data/proteomics.py"}
 import re
@@ -292,7 +296,7 @@ print(re.findall(r".*?(?:[KR](?!P)|$)", protein)[:-1])
 
 ### [One grew. Did the others shrink?]{lang=en} [یکی زیاد شد. بقیه کم شدن؟]{lang=fa}
 
-[Back to this section](#metagenomics){.back lang=en} [برگرد به همین بخش](#metagenomics){.back lang=fa}
+[Back to this section](#metagenomics){.back lang=en} [برگرد به همین بخش](#metagenomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-metagenomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-metagenomics){.back lang=fa}
 
 ```{.python filename="lessons/omics-data/metagenomics.py"}
 import numpy as np
@@ -315,7 +319,7 @@ print("real amounts:", np.round(seen[:-1] / seen[-1] * spike))
 
 ### [Who holds it together?]{lang=en} [کی همه رو به هم وصل کرده؟]{lang=fa}
 
-[Back to this section](#network-and-pathway-analysis){.back lang=en} [برگرد به همین بخش](#network-and-pathway-analysis){.back lang=fa}
+[Back to this section](#network-and-pathway-analysis){.back lang=en} [برگرد به همین بخش](#network-and-pathway-analysis){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-network-and-pathway-analysis){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-network-and-pathway-analysis){.back lang=fa}
 
 ```{.python filename="lessons/omics-data/network-and-pathway-analysis.py"}
 edges = [("hub", "a"), ("hub", "b"), ("hub", "c"), ("hub", "d"), ("hub", "e"),
@@ -468,14 +472,14 @@ print("without f:      ", pieces(neighbours(edges, gone={"f"})))
 
 #### Recommended Resources
 - **Tools and Software**:
-  - [MaxQuant](https://www.maxquant.org/) - Quantitative Proteomics
+  - [MaxQuant](https://maxquant.org/) - Quantitative Proteomics
   - [OpenMS](https://www.openms.de/) - Open Source Mass Spectrometry
-  - [Perseus](https://maxquant.net/perseus/) - Proteomics Data Analysis
+  - [Perseus](https://cox-labs.github.io/coxdocs/perseus_instructions.html) - Proteomics Data Analysis
   - [STRING](https://string-db.org/) - Protein-Protein Interaction Networks
 
 - **Learning Resources**:
 
-### Metabolomics
+### Metabolomics {#metabolomics-list}
 
 #### Key Concepts
 - Metabolite Identification
@@ -526,7 +530,7 @@ print("without f:      ", pieces(neighbours(edges, gone={"f"})))
   - [QIIME2](https://qiime2.org/) - Microbiome Analysis
   - [MetaPhlAn](https://huttenhower.sph.harvard.edu/metaphlan/) - Metagenomic Profiling
   - [Kraken2](https://ccb.jhu.edu/software/kraken2/) - Taxonomic Classification
-  - [MG-RAST](https://www.mg-rast.org/) - Metagenomics Analysis Server
+  - [MGnify](https://www.ebi.ac.uk/metagenomics) - Metagenomics Analysis at EMBL-EBI
 
 - **Learning Resources**:
   - [QIIME2 Tutorials](https://docs.qiime2.org/)

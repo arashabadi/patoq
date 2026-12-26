@@ -107,11 +107,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, Bash 3.2, Git 2.50.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، Bash 3.2، Git 2.50.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/computer_science_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/computer_science_fundamentals). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/computer_science_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/computer_science_fundamentals) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [A wall that tells you how to build it.]{lang=en} [دیواری که می‌گه چطور ساخته بشه.]{lang=fa}
 
-[Back to this section](#algorithm){.back lang=en} [برگرد به همین بخش](#algorithm){.back lang=fa}
+[Back to this section](#algorithm){.back lang=en} [برگرد به همین بخش](#algorithm){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-algorithm){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-algorithm){.back lang=fa}
 
 ```{.python filename="lessons/computer_science_fundamentals/algorithm.py"}
 # The wall: read the mark, place the brick, take the next one
@@ -138,7 +142,7 @@ for seq in ("GATTACA", "GGNNCC", ""):
 
 ### [Find one name among a thousand.]{lang=en} [یه اسم رو بین هزار اسم پیدا کن.]{lang=fa}
 
-[Back to this section](#search){.back lang=en} [برگرد به همین بخش](#search){.back lang=fa}
+[Back to this section](#search){.back lang=en} [برگرد به همین بخش](#search){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-search){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-search){.back lang=fa}
 
 ```{.python filename="lessons/computer_science_fundamentals/search.py"}
 def one_by_one(names, wanted):
@@ -165,7 +169,7 @@ for size in (1024, 1_000_000):
 
 ### [Save every step, not only the last.]{lang=en} [همه قدم‌ها رو ذخیره کن، نه فقط آخری رو.]{lang=fa}
 
-[Back to this section](#git){.back lang=en} [برگرد به همین بخش](#git){.back lang=fa}
+[Back to this section](#git){.back lang=en} [برگرد به همین بخش](#git){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-git){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-git){.back lang=fa}
 
 ```{.bash filename="lessons/computer_science_fundamentals/git.sh"}
 # A safe place: a new, empty folder
@@ -255,7 +259,6 @@ git show HEAD~1:settings.txt
 
 
 
-### Git and Github
 
 ### Git basic resources
 
@@ -274,7 +277,7 @@ git show HEAD~1:settings.txt
 #### Online courses
 - [Introduction to Git and GitHub](https://www.coursera.org/learn/introduction-git-github) on Coursera
 
-### Git persian reources
+### Git in Persian
 - [ دوره رایگان، جذاب و خیلییی کوتاه گیت جادی تو فرادرس](https://faradars.org/courses/fvgit9609-git-github-gitlab)  
 - [Milad Bahrami youtube playlist](https://www.youtube.com/playlist?list=PLhpS3tgUDZcpamFNTdjXyRKzFGaBAkcLq)  
 - [Ashkan Rahmani youtube playlist](https://www.youtube.com/playlist?list=PLG-hncsy5aQ4keIG-pNoGj-zzU7TpFNPR)  
@@ -286,7 +289,7 @@ git show HEAD~1:settings.txt
 
 ### Git fast tutorial
 <div style="text-align: center">
-![Source: Google Images](./images/git/git_finalfinal.jpg){.image width="700px"}
+![Source: Google Images](./images/git/git_finalfinal.jpg){.image fig-alt="A folder full of files called final, final 2 and really final" width="700px"}
 </div>
 
 #### What is Version Control?
@@ -302,13 +305,13 @@ Git was made by Linus Torvalds, the same person who made Linux! It is like a sup
 - **Commit**: Like taking a snapshot of your work. Each commit is a saved point you can return to. Like saving a checkpoint in a video game or giving your file a name/version.
 
 <div style="text-align: center">
-![Git in a nutshell - [Source](https://medium.com/@jaaeehoonkim/git-tutorial-1-31d0b1db1940)](./images/git/git-medium.png){.image width="600px"}
+![Git in a nutshell - [Source](https://medium.com/@jaaeehoonkim/git-tutorial-1-31d0b1db1940)](./images/git/git-medium.png){.image fig-alt="Files move from the working folder to the staging area, the local repository and the remote repository" width="600px"}
 </div>
 
 - **Branch**: Like creating a parallel universe for your work. You can experiment without affecting the main project. Like writing a draft of your paper without changing the original. Also can be used to collaborate with others, simultaneously working on the same project! You can **Merge** your changes back to the main branch after you are done. Master/Main branch is the main branch of the repo.
 
 <div style="text-align: center">
-![Git Branches - [Source](https://www.nobledesktop.com/learn/git/git-branches)](./images/git/git-branches-merge.png){.image width="500px"}
+![Git Branches - [Source](https://www.nobledesktop.com/learn/git/git-branches)](./images/git/git-branches-merge.png){.image fig-alt="A branch leaves the main line and is merged back into it" width="500px"}
 </div>
 
 ```bash
@@ -334,7 +337,7 @@ git reset --hard
 
 #### GitHub: Your Project's Home on the Internet
 
-![GitHub vs Bitbucket vs GitLab](./images/git/github.jpg)
+![GitHub vs Bitbucket vs GitLab](./images/git/github.jpg){fig-alt="The logos of GitHub, Bitbucket and GitLab"}
 
 GitHub is like a social network for your code. It's where you can store your projects online, collaborate with others and share your work with the world. GitHub has **Repository Hosting** - a cloud storage specifically for code, **Issue Tracking** - a to-do list for your project and bug reporting, **Pull Requests** - suggesting changes to someone else's work or requesting changes to your own work, **Code Review** - peer review process for your code, and **CI/CD** features. 
 Common workflows in GitHub: **Fork a Repository**: Like making a copy of someone else's project. You can modify it without affecting the original. **Push Changes**: Like uploading your changes to GitHub. **Clone a Repository**: Like downloading a project to your computer.
@@ -386,24 +389,16 @@ What usually happens daily:
    ```
 
 <div style="text-align: center">
-![Git and B Cell Analogy!](./images/git/git-bcell-r.png){.image width="500px"}
+![Git and B Cell Analogy!](./images/git/git-bcell-r.png){.image fig-alt="Versions in Git compared with B cells that change step by step" width="500px"}
 </div>
 
 
-### R
 
-
-
-
-
-
-
-### R persian reources  
+### R books and courses  
   - *R for Data Science* by Hadley Wickham
   - [R Programming](https://www.coursera.org/learn/r-programming) on Coursera  
 
 
-### Python
 
 ### Python basic resources
 #### Books

@@ -285,11 +285,15 @@ npx skills add seqeralabs/nextflow-plugin
 
 [Complete code for the sections above, ready to copy. We ran it with Nextflow 26.10.9, Java 17.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Nextflow 26.10.9، Java 17.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/nextflow-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-intro). To make the room for it, use `envs/nextflow.yml`.]{lang=en} [فایل‌ها توی [`lessons/nextflow-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-intro) هستن. محیطش رو با `envs/nextflow.yml` بساز.]{lang=fa}
 
 ### [First, a channel.]{lang=en} [اول، یه کانال.]{lang=fa}
 
-[Back to this section](#a-channel){.back lang=en} [برگرد به همین بخش](#a-channel){.back lang=fa}
+[Back to this section](#a-channel){.back lang=en} [برگرد به همین بخش](#a-channel){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-a-channel){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-a-channel){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-intro/a-channel.nf"}
 // Look inside the channel at every step: nextflow run main.nf
@@ -303,7 +307,7 @@ workflow {
 
 ### [Hour nine. It stops.]{lang=en} [ساعت نهم. متوقف می‌شه.]{lang=fa}
 
-[Back to this section](#the-old-pain){.back lang=en} [برگرد به همین بخش](#the-old-pain){.back lang=fa}
+[Back to this section](#the-old-pain){.back lang=en} [برگرد به همین بخش](#the-old-pain){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-the-old-pain){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-the-old-pain){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-intro/the-old-pain.nf"}
 // Save as main.nf and run it: step two fails on purpose.
@@ -348,7 +352,7 @@ workflow {
 
 ### [It does not play. It conducts.]{lang=en} [ساز نمی‌زنه. رهبری می‌کنه.]{lang=fa}
 
-[Back to this section](#orchestration){.back lang=en} [برگرد به همین بخش](#orchestration){.back lang=fa}
+[Back to this section](#orchestration){.back lang=en} [برگرد به همین بخش](#orchestration){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-orchestration){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-orchestration){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-intro/orchestration.nf"}
 // Ten samples, each waits one second. How long does the whole thing take?
@@ -374,7 +378,7 @@ workflow {
 
 ### [Same page, three machines.]{lang=en} [همون برگه، سه دستگاه.]{lang=fa}
 
-[Back to this section](#one-pipeline-many-places){.back lang=en} [برگرد به همین بخش](#one-pipeline-many-places){.back lang=fa}
+[Back to this section](#one-pipeline-many-places){.back lang=en} [برگرد به همین بخش](#one-pipeline-many-places){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-one-pipeline-many-places){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-one-pipeline-many-places){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-intro/one-pipeline-many-places.config"}
 // nextflow.config: main.nf stays the same, one word chooses the place
@@ -403,7 +407,7 @@ profiles {
 
 ### [An agent as one step.]{lang=en} [یه عامل هوش مصنوعی، به عنوان یه قدم.]{lang=fa}
 
-[Back to this section](#agents){.back lang=en} [برگرد به همین بخش](#agents){.back lang=fa}
+[Back to this section](#agents){.back lang=en} [برگرد به همین بخش](#agents){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-agents){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-intro.ipynb#scrollTo=section-agents){.back lang=fa}
 
 [We have not run this one: it needs a model and its key.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون یه مدل و کلیدش می‌خواد.]{lang=fa}
 

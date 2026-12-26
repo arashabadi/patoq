@@ -2,7 +2,7 @@
 //   Before:  quarto render, and have Playwright (npm install playwright). With no address it serves docs/ itself.
 //            To use the Chrome you already have: CHANNEL=chrome node _review/check-book.cjs
 //   Checks:  every page in both languages, on a desktop and on a phone. No script errors, nothing wider than the screen, no dead inner link,
-//            one Mirza at a time, and the reading rule: plain scrolling reaches the end and never opens a question or a game.
+//            the code on a page equals its file, one Mirza at a time, and the reading rule: plain scrolling reaches the end and never opens a question or a game.
 const { chromium } = require('playwright'), fs = require('node:fs'), path = require('node:path');
 const docs = path.join(__dirname, '..', 'docs'), pages = fs.readdirSync(docs).filter((f) => f.endsWith('.html')), faults = [];
 // Serve docs/ here, unless an address is given. One less thing to set up before the check.
@@ -20,7 +20,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function check(browser, lang, width, height) {
   const page = await browser.newPage({ viewport: { width, height } }), at = `${lang} ${width}`, ids = {}, links = []; let now = '';
-  page.on('pageerror', (e) => faults.push(`${at} ${now}: ${e.message}`)); await page.addInitScript((l) => localStorage.setItem('patoq-language', l), lang);
+  page.on('pageerror', (e) => faults.push(`${at} ${now}: ${e.message}`)); await page.addInitScript((l) => localStorage.setItem('patoq-lang', l), lang);
   for (now of pages) {
     await page.goto(base + now); await sleep(200); let y = -1;
     for (let i = 0; i < 200; i++) { const next = await page.evaluate((d) => { scrollBy(0, d); return scrollY; }, height * .9); await sleep(12); if (next === y) break; y = next; }
@@ -31,8 +31,17 @@ async function check(browser, lang, width, height) {
   await page.close();
 }
 
+// The code a reader copies must be the code of the file, letter by letter
+function code() {
+  const text = (t) => t.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').trimEnd(), root = path.join(docs, '..');
+  for (const f of pages) for (const [, name, body] of fs.readFileSync(path.join(docs, f), 'utf8').matchAll(/<strong>(lessons\/[^<]*)<\/strong>[\s\S]*?<pre[^>]*><code[^>]*>([\s\S]*?)<\/code>/g)) {
+    const file = path.join(root, name), found = fs.existsSync(file) ? file : path.join(path.dirname(file), fs.readdirSync(path.dirname(file)).find((q) => q.endsWith('.Dockerfile')) || '');
+    if (fs.readFileSync(file === found ? file : found, 'utf8').trimEnd() !== text(body)) faults.push(`${f}: the code differs from ${name}`);
+  }
+}
+
 (async () => {
-  if (!base) base = await serve();
+  code(); if (!base) base = await serve();
   const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();

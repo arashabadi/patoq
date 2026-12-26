@@ -322,11 +322,11 @@
     const erf = (q) => { const t = 1 / (1 + .3275911 * q); return 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-q * q); };
     const hun = (1 - erf(z / Math.SQRT2)) * 100, low = hun < 5;
     return A(low
-      ? `<b>Luck alone gives this gap about ${Math.round(hun) || 1} in 100.</b> You may report it, but write the number of donors beside it. If you ask the same question of many genes, read <a href="mathematics_fundamentals.html#many-tests">Ask 400 questions and luck answers some</a> first.`
-      : `<b>With this much scatter the gap means little: luck gives it about ${Math.round(hun)} in 100.</b> More measurements of the same two people will not help. Add donors, and see <a href="spatial-python.html#cells-or-animals">More cells, or more animals?</a> for how many.`,
+      ? `<b>Luck alone gives this gap about ${Math.round(hun) || 1} in 100.</b> You may report it, but write the number of mice beside it. If you ask the same question of many genes, read <a href="mathematics_fundamentals.html#many-tests">Ask 400 questions and luck answers some</a> first.`
+      : `<b>With this much scatter the gap means little: luck gives it about ${Math.round(hun)} in 100.</b> Reading the same mice again will not help. Add mice, and see <a href="spatial-python.html#cells-or-animals">More cells, or more animals?</a> for how many.`,
       low
-      ? `<b>فقط شانس، این فاصله رو حدود ${s.n(Math.round(hun) || 1)} بار در ${s.n(100)} می‌سازه.</b> می‌تونی گزارشش کنی، ولی تعداد نمونه‌ها رو هم کنارش بنویس. اگه همین سوال رو از کلی ژن بپرسی، اول <a href="mathematics_fundamentals.html#many-tests">۴۰۰ سوال بپرس، شانس به چندتا جواب می‌ده</a> رو بخون.`
-      : `<b>با این پراکندگی، فاصله هنوز چیزی رو ثابت نمی‌کنه: شانس حدود ${s.n(Math.round(hun))} بار در ${s.n(100)} همینو می‌ده.</b> اندازه‌گیری بیشتر از همین دو نفر کمکی نمی‌کنه؛ باید نمونه اضافه کنی. برای تعدادش <a href="spatial-python.html#cells-or-animals">سلول بیشتر، یا حیوون بیشتر؟</a> رو ببین.`);
+      ? `<b>فقط شانس، این فاصله رو حدود ${s.n(Math.round(hun) || 1)} بار در ${s.n(100)} می‌سازه.</b> می‌تونی گزارشش کنی، ولی تعداد موش‌ها رو هم کنارش بنویس. اگه همین سوال رو از کلی ژن بپرسی، اول <a href="mathematics_fundamentals.html#many-tests">۴۰۰ سوال بپرس، شانس به چندتا جواب می‌ده</a> رو بخون.`
+      : `<b>با این پراکندگی، فاصله هنوز چیزی رو ثابت نمی‌کنه: شانس حدود ${s.n(Math.round(hun))} بار در ${s.n(100)} همینو می‌ده.</b> اندازه‌گیری دوباره همین موش‌ها کمکی نمی‌کنه؛ باید موش اضافه کنی. برای تعدادش <a href="spatial-python.html#cells-or-animals">سلول بیشتر، یا حیوون بیشتر؟</a> رو ببین.`);
   };
 
   F_.many.advice = (s) => { // many tests, false alarms

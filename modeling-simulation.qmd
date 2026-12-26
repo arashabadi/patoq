@@ -197,11 +197,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/modeling-simulation/`](https://github.com/arashabadi/patoq/tree/main/lessons/modeling-simulation). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/modeling-simulation/`](https://github.com/arashabadi/patoq/tree/main/lessons/modeling-simulation) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [Water comes in, water goes out.]{lang=en} [آب میاد، آب می‌ره.]{lang=fa}
 
-[Back to this section](#steady-state){.back lang=en} [برگرد به همین بخش](#steady-state){.back lang=fa}
+[Back to this section](#steady-state){.back lang=en} [برگرد به همین بخش](#steady-state){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-steady-state){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-steady-state){.back lang=fa}
 
 ```{.python filename="lessons/modeling-simulation/steady-state.py"}
 def basin(inflow, k, level=0.0, hours=200, dt=0.1):
@@ -224,7 +228,7 @@ for inflow, k in [(10, 0.1), (50, 0.1), (10, 0.2)]:
 
 ### [What if the news arrives late?]{lang=en} [اگه خبر دیر برسه چی؟]{lang=fa}
 
-[Back to this section](#systems-biology){.back lang=en} [برگرد به همین بخش](#systems-biology){.back lang=fa}
+[Back to this section](#systems-biology){.back lang=en} [برگرد به همین بخش](#systems-biology){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-systems-biology){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-systems-biology){.back lang=fa}
 
 ```{.python filename="lessons/modeling-simulation/systems-biology.py"}
 # The cell makes less when it sees much product. But it sees the level of some time ago
@@ -245,7 +249,7 @@ for delay, steepness in [(0, 6), (3, 6), (3, 1)]:
 
 ### [Why does a chain fold?]{lang=en} [چرا زنجیر تا می‌خوره؟]{lang=fa}
 
-[Back to this section](#molecular-modeling-and-dynamics){.back lang=en} [برگرد به همین بخش](#molecular-modeling-and-dynamics){.back lang=fa}
+[Back to this section](#molecular-modeling-and-dynamics){.back lang=en} [برگرد به همین بخش](#molecular-modeling-and-dynamics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-molecular-modeling-and-dynamics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-molecular-modeling-and-dynamics){.back lang=fa}
 
 ```{.python filename="lessons/modeling-simulation/molecular-modeling-and-dynamics.py"}
 # A chain on a grid. O avoids water, w likes it. Two O side by side win one point
@@ -281,7 +285,7 @@ print("shapes of 100 blocks with 3 positions each:", f"{3**100:.0e}")
 
 ### [Close, but not too close.]{lang=en} [نزدیک، ولی نه زیادی نزدیک.]{lang=fa}
 
-[Back to this section](#computational-pharmacology-and-drug-design){.back lang=en} [برگرد به همین بخش](#computational-pharmacology-and-drug-design){.back lang=fa}
+[Back to this section](#computational-pharmacology-and-drug-design){.back lang=en} [برگرد به همین بخش](#computational-pharmacology-and-drug-design){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-pharmacology-and-drug-design){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-pharmacology-and-drug-design){.back lang=fa}
 
 ```{.python filename="lessons/modeling-simulation/computational-pharmacology-and-drug-design.py"}
 import numpy as np
@@ -305,7 +309,7 @@ for drug in (1, 10, 100, 1000):
 
 ### [Copies slowly drift apart.]{lang=en} [نسخه‌ها آروم از هم دور می‌شن.]{lang=fa}
 
-[Back to this section](#computational-ecology-evolution-and-phylogenetics){.back lang=en} [برگرد به همین بخش](#computational-ecology-evolution-and-phylogenetics){.back lang=fa}
+[Back to this section](#computational-ecology-evolution-and-phylogenetics){.back lang=en} [برگرد به همین بخش](#computational-ecology-evolution-and-phylogenetics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-ecology-evolution-and-phylogenetics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-ecology-evolution-and-phylogenetics){.back lang=fa}
 
 ```{.python filename="lessons/modeling-simulation/computational-ecology-evolution-and-phylogenetics.py"}
 import math
@@ -339,7 +343,7 @@ for n in (4, 10):
 
 ### [One number decides.]{lang=en} [یه عدد تعیین می‌کنه.]{lang=fa}
 
-[Back to this section](#mathematical-modeling-of-biological-systems){.back lang=en} [برگرد به همین بخش](#mathematical-modeling-of-biological-systems){.back lang=fa}
+[Back to this section](#mathematical-modeling-of-biological-systems){.back lang=en} [برگرد به همین بخش](#mathematical-modeling-of-biological-systems){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-mathematical-modeling-of-biological-systems){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-mathematical-modeling-of-biological-systems){.back lang=fa}
 
 ```{.python filename="lessons/modeling-simulation/mathematical-modeling-of-biological-systems.py"}
 def wave(r0, days_ill=5, people=10_000, days=400, dt=0.1):

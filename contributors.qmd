@@ -77,9 +77,9 @@ page-layout: custom
 
 [An afternoon, on your computer]{lang=en} [یه بعدازظهر، روی کامپیوترت]{lang=fa}
 
-[A lesson, an exercise, a piece of code or an interactive picture. Tell us the idea first, so two people do not do the same work.]{lang=en} [یه درس، یه تمرین، یه تکه کد یا یه شکل تعاملی. اول ایده‌ات رو بگو که دو نفر یه کار رو نکنن.]{lang=fa}
+[A piece of code, a lesson, an exercise or an interactive picture. Tell us the idea first, so two people do not do the same work.]{lang=en} [یه تکه کد، یه درس، یه تمرین یا یه شکل تعاملی. اول ایده‌ات رو بگو که دو نفر یه کار رو نکنن.]{lang=fa}
 
-[[Tell us the idea](https://github.com/arashabadi/patoq/issues/new)]{lang=en} [[ایده‌ات رو بگو](https://github.com/arashabadi/patoq/issues/new)]{lang=fa} · [[See the steps](#own-computer)]{lang=en} [[قدم‌ها رو ببین](#own-computer)]{lang=fa}
+[[Tell us the idea](https://github.com/arashabadi/patoq/issues/new)]{lang=en} [[ایده‌ات رو بگو](https://github.com/arashabadi/patoq/issues/new)]{lang=fa} · [[Code? Use a notebook](#notebooks)]{lang=en} [[کده؟ با نوت‌بوک بنویس](#notebooks)]{lang=fa} · [[Text or pictures? The steps](#own-computer)]{lang=en} [[متن یا شکله؟ قدم‌ها](#own-computer)]{lang=fa}
 
 :::
 
@@ -90,6 +90,37 @@ page-layout: custom
 - [**Persian text:** a sentence that sounds translated, and a better one.]{lang=en} [**متن فارسی:** جمله‌ای که بوی ترجمه می‌ده، با یه جمله بهتر.]{lang=fa}
 - [**Sources:** a newer or stronger paper for something we say.]{lang=en} [**منبع:** یه مقاله تازه‌تر یا محکم‌تر برای حرفی که زدیم.]{lang=fa}
 - [**Old phones:** a page that is slow or looks broken, and the name of the phone.]{lang=en} [**گوشی قدیمی:** صفحه‌ای که کنده یا به هم ریخته، با اسم گوشی.]{lang=fa}
+
+### [Write code as a notebook]{lang=en} [کد رو با نوت‌بوک بنویس]{lang=fa} {#notebooks}
+
+[All code in the book has one shape. Each lesson has a notebook in [`notebooks/`](https://github.com/arashabadi/patoq/tree/main/notebooks), an `.ipynb` file that opens in Google Colab. New code follows the same shape:]{lang=en} [همه کدهای کتاب یه الگو دارن. هر درس یه نوت‌بوک توی [`notebooks/`](https://github.com/arashabadi/patoq/tree/main/notebooks) داره، یه فایل `.ipynb` که توی گوگل کولب باز می‌شه. کد تازه هم باید طبق همین الگو باشه:]{lang=fa}
+
+- [**Place:** a cell stands under the heading of its section.]{lang=en} [**جا:** هر خونه کد زیر عنوان بخش خودشه.]{lang=fa}
+- [**Alone:** it makes its own small data and runs without the cells before it. No path from your computer.]{lang=en} [**مستقل:** داده کوچیک خودش رو می‌سازه و بدون خونه‌های قبلی اجرا می‌شه. آدرسی از کامپیوتر تو توش نیست.]{lang=fa}
+- [**Answer:** it prints something short that the reader can compare.]{lang=en} [**جواب:** یه چیز کوتاه چاپ می‌کنه که خواننده بتونه مقایسه کنه.]{lang=fa}
+- [**First line:** Python needs none. A terminal cell begins with `%%bash -e`, a Nextflow file with `%%writefile name.nf`.]{lang=en} [**خط اول:** پایتون چیزی نمی‌خواد. خونه ترمینال با `%%bash -e` شروع می‌شه و فایل نکست فلو با `%%writefile name.nf`.]{lang=fa}
+
+[Then send it as a pull request (PR):]{lang=en} [بعد با یه pull request (PR) بفرستش:]{lang=fa}
+
+1. [**Fork** [the repository](https://github.com/arashabadi/patoq), open the notebook of the lesson in Colab, and change or add a cell. Run all of it once.]{lang=en} [[مخزن](https://github.com/arashabadi/patoq) رو **Fork** کن، نوت‌بوک درس رو توی کولب باز کن و یه خونه رو عوض یا اضافه کن. یه بار همه‌اش رو اجرا کن.]{lang=fa}
+2. [**Save** it with File, “Save a copy in GitHub”. Choose your fork, a new branch, and the same path, for example `notebooks/terminal.ipynb`.]{lang=en} [از منوی File گزینه Save a copy in GitHub رو بزن و **ذخیره‌اش کن**. نسخه Fork خودت، یه شاخه تازه و همون آدرس رو انتخاب کن، مثلا `notebooks/terminal.ipynb`.]{lang=fa}
+3. [**Open the pull request** and say what the reader learns from it. GitHub then runs all notebooks by itself.]{lang=en} [**پول ریکوئست رو باز کن** و بگو خواننده چی ازش یاد می‌گیره. گیت‌هاب خودش همه نوت‌بوک‌ها رو اجرا می‌کنه.]{lang=fa}
+4. [**The page follows.** This line brings your cells into the lesson and cleans their results. If you cannot run it, send the notebook alone and we do it:]{lang=en} [**بعد نوبت صفحه‌ست.** این خط، خونه‌های تو رو به درس می‌بره و نتیجه‌های ذخیره‌شده رو پاک می‌کنه. اگه نمی‌تونی اجراش کنی، فقط نوت‌بوک رو بفرست، بقیه‌اش با ما:]{lang=fa}
+
+    ```bash
+    python3 scripts/sync-code.py --take terminal
+    ```
+
+### [How the repository is arranged]{lang=en} [مخزن چطور چیده شده؟]{lang=fa} {#folders}
+
+- [**`*.qmd`:** the lessons, one file for each, with both languages in it.]{lang=en} [**`*.qmd`:** درس‌ها، هرکدوم یه فایل با هر دو زبان.]{lang=fa}
+- [**`notebooks/`:** one notebook for each lesson, for Colab and Jupyter.]{lang=en} [**`notebooks/`:** برای هر درس یه نوت‌بوک، برای کولب و ژوپیتر.]{lang=fa}
+- [**`lessons/`:** the same code as plain files. A folder is a lesson, a file is a section. The pages and the notebooks are made from these.]{lang=en} [**`lessons/`:** همون کدها به شکل فایل ساده. هر پوشه یه درسه و هر فایل یه بخش. صفحه‌ها و نوت‌بوک‌ها از روی همین‌ها ساخته می‌شن.]{lang=fa}
+- [**`envs/`:** Conda recipes with the version of every tool.]{lang=en} [**`envs/`:** دستور ساخت محیط‌های کاندا، با نسخه هر ابزار.]{lang=fa}
+- [**`assets/`:** pictures, practice terminal, Mirza and styles. **`images/`** and **`content/`** hold photographs and longer texts.]{lang=en} [**`assets/`:** شکل‌ها، ترمینال تمرینی، میرزا و ظاهر کتاب. عکس‌ها توی **`images/`** و متن‌های بلندتر توی **`content/`** هستن.]{lang=fa}
+- [**`scripts/`** and **`_review/`:** build the downloads and check the code and the pages.]{lang=en} [**`scripts/`** و **`_review/`:** فایل‌های دانلود رو می‌سازن و کدها و صفحه‌ها رو بررسی می‌کنن.]{lang=fa}
+
+[The long version is in [DEVELOPING.md](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md).]{lang=en} [نسخه کاملش توی [DEVELOPING.md](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md) هست.]{lang=fa}
 
 ### [On your own computer]{lang=en} [روی کامپیوتر خودت]{lang=fa} {#own-computer}
 
@@ -102,8 +133,8 @@ page-layout: custom
     quarto preview
     ```
 
-2. [**Change it.** Each lesson is one `.qmd` file, and its code is in `lessons/`. The browser shows the result while you write.]{lang=en} [**عوضش کن.** هر درس یه فایل `.qmd` هست و کدهاش توی پوشه `lessons/`. همین‌طور که می‌نویسی مرورگر نتیجه رو نشون می‌ده.]{lang=fa}
-3. [**Check it.** Run `quarto render`. If you changed code, [run that too](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md).]{lang=en} [**بررسیش کن.** دستور `quarto render` رو اجرا کن. اگه کدی رو عوض کردی، [اون رو هم اجرا کن](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md).]{lang=fa}
+2. [**Change it.** The browser shows the result while you write.]{lang=en} [**عوضش کن.** همین‌طور که می‌نویسی مرورگر نتیجه رو نشون می‌ده.]{lang=fa}
+3. [**Check it.** Run `quarto render`. If you changed code, run its notebook too.]{lang=en} [**بررسیش کن.** دستور `quarto render` رو اجرا کن. اگه کدی رو عوض کردی، نوت‌بوکش رو هم اجرا کن.]{lang=fa}
 4. [**Send it.** Push your branch, open a pull request, and say what changes for the reader.]{lang=en} [**بفرستش.** شاخه‌ات رو بفرست، یه pull request باز کن و بگو برای خواننده چی عوض می‌شه.]{lang=fa}
 
 [Which file holds what? See the table in [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md).]{lang=en} [هر چیزی توی کدوم فایله؟ جدولش توی [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md) هست.]{lang=fa}

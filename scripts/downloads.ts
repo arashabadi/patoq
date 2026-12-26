@@ -146,6 +146,12 @@ await pool(LANGS.map((lang) => async () => {
 }));
 for (const lang of LANGS) { const more = await Promise.all(EXTRA.map(async (p) => sections(p, await page(p, lang)))); Deno.writeTextFileSync(`${OUT}/find-${lang}.json`, JSON.stringify([...find[lang], ...more].flat())); }
 const list = (lang) => whole[lang].map(({ p, first }) => `- [${p[lang]}](${SITE}downloads/${p.id}-${lang}.md): ${first.replace(/[\[\]]/g, '')}`).join('\n');
+// Short addresses that open the book in one language: /fa, /en and for example /fa/terminal.html
+for (const lang of LANGS) {
+  Deno.mkdirSync(`${OUT}/${lang}`, { recursive: true });
+  for (const { name } of Deno.readDirSync(OUT)) if (name.endsWith('.html')) Deno.writeTextFileSync(`${OUT}/${lang}/${name}`,
+    `<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8"><title>PATOQ</title><link rel="canonical" href="${SITE}${name}"><meta http-equiv="refresh" content="1; url=../${name}?lang=${lang}"><script>location.replace('../${name}?lang=${lang}' + location.hash)</script><a href="../${name}?lang=${lang}">PATOQ</a></html>`);
+}
 Deno.writeTextFileSync(`${OUT}/.nojekyll`, ''); // or GitHub Pages turns the .md files into web pages and their addresses break
 Deno.writeTextFileSync(`${OUT}/llms.txt`, `# PATOQ\n\n> A free, bilingual (English and Persian) and interactive book that teaches bioinformatics from zero. Version ${VERSION}, ${today}.\n\nEvery lesson is also plain Markdown and PDF. For the PDF, change .md to .pdf. The whole book: ${SITE}downloads/patoq-en.md and ${SITE}downloads/patoq-fa.md\nThe four Nextflow lessons are CC BY-NC-SA 4.0. The rest of the book is under the MIT License. Source: https://github.com/arashabadi/patoq\n\n## English\n\n${list('en')}\n\n## فارسی\n\n${list('fa')}\n`);
 console.log(`Downloads: ${PAGES.length} pages, 2 languages, version ${VERSION}`);

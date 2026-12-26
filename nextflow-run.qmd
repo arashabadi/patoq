@@ -272,11 +272,15 @@ cd training/nextflow-run
 
 [Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Nextflow 26.10.9, Java 17.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Nextflow 26.10.9، Java 17.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/nextflow-run/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-run). To make the room for it, use `envs/nextflow.yml`.]{lang=en} [فایل‌ها توی [`lessons/nextflow-run/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-run) هستن. محیطش رو با `envs/nextflow.yml` بساز.]{lang=fa}
 
 ### [One command.]{lang=en} [یه فرمان.]{lang=fa}
 
-[Back to this section](#hello){.back lang=en} [برگرد به همین بخش](#hello){.back lang=fa}
+[Back to this section](#hello){.back lang=en} [برگرد به همین بخش](#hello){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-hello){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-hello){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-run/hello.nf"}
 // Save as 1-hello.nf, then: nextflow run 1-hello.nf --input 'Hello World!'
@@ -315,7 +319,7 @@ output {
 
 ### [Every task has a room.]{lang=en} [هر کار یه اتاق داره.]{lang=fa}
 
-[Back to this section](#work-folder){.back lang=en} [برگرد به همین بخش](#work-folder){.back lang=fa}
+[Back to this section](#work-folder){.back lang=en} [برگرد به همین بخش](#work-folder){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-work-folder){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-work-folder){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-run/work-folder.sh"}
 nextflow run 1-hello.nf --input 'Hello World!'
@@ -333,7 +337,7 @@ nextflow log last -f name,status,exit,workdir
 
 ### [One becomes three.]{lang=en} [یکی می‌شه سه‌تا.]{lang=fa}
 
-[Back to this section](#many-inputs){.back lang=en} [برگرد به همین بخش](#many-inputs){.back lang=fa}
+[Back to this section](#many-inputs){.back lang=en} [برگرد به همین بخش](#many-inputs){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-many-inputs){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-many-inputs){.back lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-run/many-inputs.nf"}
 // Save as 2-inputs.nf, then: nextflow run 2-inputs.nf --input data/greetings.csv
@@ -376,10 +380,7 @@ output {
 ```{.bash filename="lessons/nextflow-run/many-inputs.sh"}
 # The table that the pipeline reads
 mkdir -p data
-printf 'Hello,English,123
-Bonjour,French,456
-Hola,Spanish,789
-' > data/greetings.csv
+printf 'Hello,English,123\nBonjour,French,456\nHola,Spanish,789\n' > data/greetings.csv
 
 nextflow run 2-inputs.nf --input data/greetings.csv
 ls results/2-inputs
@@ -387,14 +388,12 @@ ls results/2-inputs
 
 ### [Add two, run two.]{lang=en} [دوتا اضافه کن، دوتا اجرا بشه.]{lang=fa}
 
-[Back to this section](#resume){.back lang=en} [برگرد به همین بخش](#resume){.back lang=fa}
+[Back to this section](#resume){.back lang=en} [برگرد به همین بخش](#resume){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-resume){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-resume){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-run/resume.sh"}
 # Two more greetings. The first three lines are the same
 cp data/greetings.csv data/greetings-extended.csv
-printf 'Ciao,Italian,234
-Ola,Portuguese,567
-' >> data/greetings-extended.csv
+printf 'Ciao,Italian,234\nOla,Portuguese,567\n' >> data/greetings-extended.csv
 
 nextflow run 2-inputs.nf --input data/greetings.csv
 nextflow run 2-inputs.nf --input data/greetings-extended.csv -resume    # cached: 3
@@ -408,7 +407,7 @@ diff <(hashes one.log) <(hashes two.log) && echo "the same fingerprints, so noth
 
 ### [Four steps in a row.]{lang=en} [چهار قدم پشت سر هم.]{lang=fa}
 
-[Back to this section](#whole-pipeline){.back lang=en} [برگرد به همین بخش](#whole-pipeline){.back lang=fa}
+[Back to this section](#whole-pipeline){.back lang=en} [برگرد به همین بخش](#whole-pipeline){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-whole-pipeline){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-whole-pipeline){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
@@ -513,7 +512,7 @@ output {
 
 ### [The settings file.]{lang=en} [فایل تنظیمات.]{lang=fa}
 
-[Back to this section](#settings){.back lang=en} [برگرد به همین بخش](#settings){.back lang=fa}
+[Back to this section](#settings){.back lang=en} [برگرد به همین بخش](#settings){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-settings){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-settings){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-run/settings.config"}
 // Save as nextflow.config beside main.nf
@@ -534,7 +533,7 @@ nextflow run main.nf
 
 ### [Defaults save typing.]{lang=en} [پیش‌فرض، تایپ رو کم می‌کنه.]{lang=fa}
 
-[Back to this section](#defaults){.back lang=en} [برگرد به همین بخش](#defaults){.back lang=fa}
+[Back to this section](#defaults){.back lang=en} [برگرد به همین بخش](#defaults){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-defaults){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-defaults){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-run/defaults.config"}
 // nextflow.config with your own defaults. What you type after -- still wins
@@ -554,7 +553,7 @@ params {
 
 ### [One name for many settings.]{lang=en} [یه اسم برای چند تنظیم.]{lang=fa}
 
-[Back to this section](#profile){.back lang=en} [برگرد به همین بخش](#profile){.back lang=fa}
+[Back to this section](#profile){.back lang=en} [برگرد به همین بخش](#profile){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-profile){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-profile){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-run/profile.config"}
 // Add this to nextflow.config, then: nextflow run main.nf -profile test
@@ -569,7 +568,7 @@ profiles {
 
 ### [A machine without Docker.]{lang=en} [کامپیوتری بدون Docker.]{lang=fa}
 
-[Back to this section](#another-machine){.back lang=en} [برگرد به همین بخش](#another-machine){.back lang=fa}
+[Back to this section](#another-machine){.back lang=en} [برگرد به همین بخش](#another-machine){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-another-machine){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-another-machine){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-run/another-machine.config"}
 // Save as custom.config, then: nextflow run main.nf -c custom.config
@@ -586,7 +585,7 @@ process {
 
 ### [Send your exact values to a friend.]{lang=en} [مقدارهای دقیقت رو برای دوستت بفرست.]{lang=fa}
 
-[Back to this section](#share-settings){.back lang=en} [برگرد به همین بخش](#share-settings){.back lang=fa}
+[Back to this section](#share-settings){.back lang=en} [برگرد به همین بخش](#share-settings){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-share-settings){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-share-settings){.back lang=fa}
 
 ```{.yaml filename="lessons/nextflow-run/share-settings.yml"}
 # Save as test-params.yaml, then: nextflow run main.nf -params-file test-params.yaml
@@ -597,7 +596,7 @@ character: stegosaurus
 
 ### [A copy, or only a pointer?]{lang=en} [یه نسخه، یا فقط یه آدرس؟]{lang=fa}
 
-[Back to this section](#keep-results){.back lang=en} [برگرد به همین بخش](#keep-results){.back lang=fa}
+[Back to this section](#keep-results){.back lang=en} [برگرد به همین بخش](#keep-results){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-keep-results){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-keep-results){.back lang=fa}
 
 ```{.groovy filename="lessons/nextflow-run/keep-results.config"}
 // Add this to nextflow.config. It counts where the output block does not name a mode
@@ -607,7 +606,7 @@ workflow.output.mode = 'copy'
 
 ### [Where did the time go?]{lang=en} [زمان کجا رفت؟]{lang=fa}
 
-[Back to this section](#timeline){.back lang=en} [برگرد به همین بخش](#timeline){.back lang=fa}
+[Back to this section](#timeline){.back lang=en} [برگرد به همین بخش](#timeline){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-timeline){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-timeline){.back lang=fa}
 
 [We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
@@ -615,12 +614,12 @@ workflow.output.mode = 'copy'
 nextflow run main.nf -with-timeline timeline.html -with-report report.html -with-trace trace.txt
 
 # The slowest tasks, without opening a browser
-column -t -s "$(printf '	')" trace.txt | head
+column -t -s "$(printf '\t')" trace.txt | head
 ```
 
 ### [It keeps a diary.]{lang=en} [دفتر خاطرات داره.]{lang=fa}
 
-[Back to this section](#history){.back lang=en} [برگرد به همین بخش](#history){.back lang=fa}
+[Back to this section](#history){.back lang=en} [برگرد به همین بخش](#history){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-history){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-history){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-run/history.sh"}
 nextflow log                        # every run, with its name
@@ -630,7 +629,7 @@ nextflow log last -f name,status,duration,peak_rss
 
 ### [Rehearse before you delete.]{lang=en} [قبل از پاک کردن، تمرین کن.]{lang=fa}
 
-[Back to this section](#rehearse){.back lang=en} [برگرد به همین بخش](#rehearse){.back lang=fa}
+[Back to this section](#rehearse){.back lang=en} [برگرد به همین بخش](#rehearse){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-rehearse){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-rehearse){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-run/rehearse.sh"}
 nextflow log                        # choose a run name from this list
@@ -641,7 +640,7 @@ nextflow clean -before "$keep" -n   # -n only shows what would go
 
 ### [Now really delete.]{lang=en} [حالا واقعا پاک کن.]{lang=fa}
 
-[Back to this section](#clean-up){.back lang=en} [برگرد به همین بخش](#clean-up){.back lang=fa}
+[Back to this section](#clean-up){.back lang=en} [برگرد به همین بخش](#clean-up){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-clean-up){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-clean-up){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-run/clean-up.sh"}
 keep=$(nextflow log -q | tail -1)
@@ -654,7 +653,7 @@ du -sh work
 
 ### [No download button.]{lang=en} [دکمه دانلود لازم نیست.]{lang=fa}
 
-[Back to this section](#from-github){.back lang=en} [برگرد به همین بخش](#from-github){.back lang=fa}
+[Back to this section](#from-github){.back lang=en} [برگرد به همین بخش](#from-github){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-from-github){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-from-github){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-run/from-github.sh"}
 nextflow run nextflow-io/hello      # fetch from GitHub and run
@@ -664,7 +663,7 @@ nextflow info nextflow-io/hello     # where the copy is, and which versions exis
 
 ### [Say which version.]{lang=en} [بگو کدوم نسخه.]{lang=fa}
 
-[Back to this section](#pin-a-version){.back lang=en} [برگرد به همین بخش](#pin-a-version){.back lang=fa}
+[Back to this section](#pin-a-version){.back lang=en} [برگرد به همین بخش](#pin-a-version){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-pin-a-version){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-pin-a-version){.back lang=fa}
 
 ```{.bash filename="lessons/nextflow-run/pin-a-version.sh"}
 nextflow run nextflow-io/hello -r v1.3

@@ -201,11 +201,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/spatial-python/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-python). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/spatial-python/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-python) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [Near is not the same as together.]{lang=en} [نزدیک یعنی با هم؟ نه همیشه.]{lang=fa}
 
-[Back to this section](#near-is-not-contact){.back lang=en} [برگرد به همین بخش](#near-is-not-contact){.back lang=fa}
+[Back to this section](#near-is-not-contact){.back lang=en} [برگرد به همین بخش](#near-is-not-contact){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-near-is-not-contact){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-near-is-not-contact){.back lang=fa}
 
 ```{.python filename="lessons/spatial-python/near-is-not-contact.py"}
 # Seven people in a row. Near is a distance; together is something you must see
@@ -226,7 +230,7 @@ print("could talk:", [(i, j) for i, p in cells.items() for j, q in cells.items()
 
 ### [How far away is a neighbour?]{lang=en} [همسایه تا کجا همسایه‌ست؟]{lang=fa}
 
-[Back to this section](#lab){.back lang=en} [برگرد به همین بخش](#lab){.back lang=fa}
+[Back to this section](#lab){.back lang=en} [برگرد به همین بخش](#lab){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-lab){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-lab){.back lang=fa}
 
 ```{.python filename="lessons/spatial-python/lab.py"}
 import numpy as np
@@ -254,7 +258,7 @@ for reach in (15, 30, 60, 100):
 
 ### [Where does one cell end?]{lang=en} [یه سلول کجا تموم می‌شه؟]{lang=fa}
 
-[Back to this section](#spatial-foundation-labs){.back lang=en} [برگرد به همین بخش](#spatial-foundation-labs){.back lang=fa}
+[Back to this section](#spatial-foundation-labs){.back lang=en} [برگرد به همین بخش](#spatial-foundation-labs){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-spatial-foundation-labs){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-spatial-foundation-labs){.back lang=fa}
 
 ```{.python filename="lessons/spatial-python/spatial-foundation-labs.py"}
 # Each dot is one RNA molecule: its place on a line and its gene
@@ -276,7 +280,7 @@ for wall in (12, 17):
 
 ### [A slice has a top and a bottom.]{lang=en} [برش بافت، بالا و پایین داره.]{lang=fa}
 
-[Back to this section](#flat-pictures){.back lang=en} [برگرد به همین بخش](#flat-pictures){.back lang=fa}
+[Back to this section](#flat-pictures){.back lang=en} [برگرد به همین بخش](#flat-pictures){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-flat-pictures){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-flat-pictures){.back lang=fa}
 
 ```{.python filename="lessons/spatial-python/flat-pictures.py"}
 import math
@@ -295,7 +299,7 @@ print(f"in depth:  {real:.1f} µm apart ->", "they touch" if real <= touch else 
 
 ### [One spot, many cells.]{lang=en} [یه نقطه، چند سلول.]{lang=fa}
 
-[Back to this section](#mixed-spots){.back lang=en} [برگرد به همین بخش](#mixed-spots){.back lang=fa}
+[Back to this section](#mixed-spots){.back lang=en} [برگرد به همین بخش](#mixed-spots){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-mixed-spots){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-mixed-spots){.back lang=fa}
 
 ```{.python filename="lessons/spatial-python/mixed-spots.py"}
 import numpy as np
@@ -324,7 +328,7 @@ print("third kind missing:", shares.round(2), "largest miss", round(miss, 2))
 
 ### [Lay one slice over another.]{lang=en} [یه برش رو روی اون یکی بذار.]{lang=fa}
 
-[Back to this section](#line-up-two-slices){.back lang=en} [برگرد به همین بخش](#line-up-two-slices){.back lang=fa}
+[Back to this section](#line-up-two-slices){.back lang=en} [برگرد به همین بخش](#line-up-two-slices){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-line-up-two-slices){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-line-up-two-slices){.back lang=fa}
 
 ```{.python filename="lessons/spatial-python/line-up-two-slices.py"}
 import numpy as np
@@ -354,7 +358,7 @@ print("after, landmarks kept aside:", miss[keep].mean().round(2), "µm")
 
 ### [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوون بیشتر؟]{lang=fa}
 
-[Back to this section](#cells-or-animals){.back lang=en} [برگرد به همین بخش](#cells-or-animals){.back lang=fa}
+[Back to this section](#cells-or-animals){.back lang=en} [برگرد به همین بخش](#cells-or-animals){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-cells-or-animals){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-cells-or-animals){.back lang=fa}
 
 ```{.python filename="lessons/spatial-python/cells-or-animals.py"}
 import math
@@ -370,7 +374,7 @@ for mice in (3, 12):
 
 ### [The average looked fine.]{lang=en} [میانگین خوب بود.]{lang=fa}
 
-[Back to this section](#a-good-average){.back lang=en} [برگرد به همین بخش](#a-good-average){.back lang=fa}
+[Back to this section](#a-good-average){.back lang=en} [برگرد به همین بخش](#a-good-average){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-a-good-average){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-a-good-average){.back lang=fa}
 
 ```{.python filename="lessons/spatial-python/a-good-average.py"}
 import numpy as np

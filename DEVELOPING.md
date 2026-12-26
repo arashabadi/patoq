@@ -8,12 +8,14 @@ Everything you need to build the book, run its code and send a change. Nothing h
 | --- | --- |
 | `*.qmd` | One file for each lesson. Both languages live in the same file: `[English]{lang=en} [فارسی]{lang=fa}`. |
 | `assets/` | The book's own JavaScript and CSS: the header and search (`book.js`), the pictures (`figures.js`), the practice terminal (`shell*.js`), the Nextflow bench (`nextflow.js`, `nf-labs.js`), Mirza (`mirza.js`, `jokes.js`, `brief.js`). |
-| `lessons/<page>/` | The complete code of every section, one file for each, ready to copy and to run. `scripts/sync-code.py` writes these files into the pages. |
+| `lessons/<page>/` | The complete code of every section, one file for each. This is the source. |
+| `notebooks/<page>.ipynb` | The same code as a notebook, for Colab and Jupyter. `scripts/sync-code.py` makes the notebooks and the code sections of the pages from `lessons/`. |
 | `envs/*.yml` | Conda rooms for that code. |
-| `scripts/` | `downloads.ts` (Markdown, PDF and search index, run by Quarto), `sync-code.py`, `check-code.sh`, `check-brief.cjs`. |
+| `scripts/` | `downloads.ts` (Markdown, PDF and search index, run by Quarto), `sync-code.py`, `check-code.sh`, `check-notebooks.py`, `check-brief.cjs`. |
+| `.github/workflows/` | What GitHub does after a push: `render-book.yml` builds and publishes the site, `notebooks.yml` runs the notebooks. |
 | `_review/check-book.cjs` | Opens every page in a real browser and looks for faults. |
 | `content/`, `images/`, `references.bib` | Texts, pictures and the bibliography. |
-| `docs/` | The built site. Quarto writes it; GitHub Pages serves it. Do not edit by hand. |
+| `docs/` | The site as built on your computer. Git ignores it: GitHub Actions builds the public one after every push to `main`. |
 | `.dev/` | Your local rooms, downloads and test runs. Git ignores it. |
 
 ## Build the book
@@ -25,7 +27,7 @@ quarto preview            # a live copy in your browser
 quarto render             # write everything into docs/
 ```
 
-`quarto render` also runs `scripts/downloads.ts`, which writes `docs/downloads/` (Markdown and PDF for each lesson and for the whole book, in both languages), `docs/find-*.json` for the search box and `docs/llms.txt`. A render without `--no-execute` takes about half a minute.
+`quarto render` also runs `scripts/downloads.ts`, which writes `docs/downloads/` (Markdown and PDF for each lesson and for the whole book, in both languages), `docs/find-*.json` for the search box and `docs/llms.txt`. This takes about half a minute.
 
 The version of the book is one line in `assets/book-head.html`. The pages, the downloads and `llms.txt` read it from there, and `CHANGELOG.md` says what changed.
 
@@ -52,12 +54,24 @@ KEEP=1 scripts/check-code.sh git-github    # leave the working folders in .dev/r
 
 It runs each file in its own folder under `.dev/run/`, and it never touches your own Conda rooms or your `~/.condarc`. What needs Docker, a cluster or a model key is reported as skipped, not as a fault.
 
+### Run the notebooks
+
+```bash
+.dev/envs/patoq-python/bin/python scripts/check-notebooks.py             # all of them
+.dev/envs/patoq-python/bin/python scripts/check-notebooks.py terminal    # one
+```
+
+The copies in `.dev/run/notebooks/` keep their results. On GitHub the same script runs on Linux, as Colab does, after every change to the code.
+
+### Steps that build on each other
+
 A lesson folder may hold an `order.txt`. That lesson's steps build on each other, so they run one after another in one folder, as a reader would type them.
 
 ## After you change a lesson
 
 ```bash
-python3 scripts/sync-code.py          # code from lessons/ into the .qmd pages
+python3 scripts/sync-code.py          # code from lessons/ into the pages and the notebooks
+python3 scripts/sync-code.py --take terminal   # or the other way: from an edited notebook into lessons/
 python3 scripts/sync-code.py --check  # only say whether a page is out of date
 scripts/check-code.sh                 # the code still runs
 quarto render --no-execute --to html  # build

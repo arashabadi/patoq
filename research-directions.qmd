@@ -115,11 +115,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/research-directions/`](https://github.com/arashabadi/patoq/tree/main/lessons/research-directions). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/research-directions/`](https://github.com/arashabadi/patoq/tree/main/lessons/research-directions) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [A machine learns to read clay.]{lang=en} [ماشینی که خوندن گل رو یاد می‌گیره.]{lang=fa}
 
-[Back to this section](#ai-reads-tablets){.back lang=en} [برگرد به همین بخش](#ai-reads-tablets){.back lang=fa}
+[Back to this section](#ai-reads-tablets){.back lang=en} [برگرد به همین بخش](#ai-reads-tablets){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-ai-reads-tablets){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-ai-reads-tablets){.back lang=fa}
 
 ```{.python filename="lessons/research-directions/ai-reads-tablets.py"}
 import numpy as np
@@ -139,7 +143,7 @@ for limit in (0.0, 0.5, 0.8, 0.95):
 
 ### [Compare it with a lazy guess.]{lang=en} [با یه حدس تنبل مقایسه‌اش کن.]{lang=fa}
 
-[Back to this section](#the-lazy-guess){.back lang=en} [برگرد به همین بخش](#the-lazy-guess){.back lang=fa}
+[Back to this section](#the-lazy-guess){.back lang=en} [برگرد به همین بخش](#the-lazy-guess){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-the-lazy-guess){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-the-lazy-guess){.back lang=fa}
 
 ```{.python filename="lessons/research-directions/the-lazy-guess.py"}
 import numpy as np
@@ -163,7 +167,7 @@ for size in (0, 3):
 
 ### [Would you trust this AI answer?]{lang=en} [این جواب هوش مصنوعی رو قبول می‌کنی؟]{lang=fa}
 
-[Back to this section](#check-ai){.back lang=en} [برگرد به همین بخش](#check-ai){.back lang=fa}
+[Back to this section](#check-ai){.back lang=en} [برگرد به همین بخش](#check-ai){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-check-ai){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-check-ai){.back lang=fa}
 
 ```{.python filename="lessons/research-directions/check-ai.py"}
 # One row for each cell. The assistant counted rows, but the donors are the people

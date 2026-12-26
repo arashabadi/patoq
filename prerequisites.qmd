@@ -107,11 +107,15 @@ page-layout: custom
 
 [Complete code for the sections above, ready to copy. We ran it with Python 3.12.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12.]{lang=fa}
 
+[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb){.colab}]{lang=fa}
+
+[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+
 [The files are in [`lessons/prerequisites/`](https://github.com/arashabadi/patoq/tree/main/lessons/prerequisites). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/prerequisites/`](https://github.com/arashabadi/patoq/tree/main/lessons/prerequisites) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
 
 ### [Find the word that comes back.]{lang=en} [کدوم کلمه دوباره اومده؟]{lang=fa}
 
-[Back to this section](#first-pattern){.back lang=en} [برگرد به همین بخش](#first-pattern){.back lang=fa}
+[Back to this section](#first-pattern){.back lang=en} [برگرد به همین بخش](#first-pattern){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-first-pattern){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-first-pattern){.back lang=fa}
 
 ```{.python filename="lessons/prerequisites/first-pattern.py"}
 # Find the word that comes back, in the names of a royal inscription
@@ -127,7 +131,7 @@ print([w for w in words if "king" in w and w != "king"])
 
 ### [DNA is a long text too.]{lang=en} [دی‌ان‌ای (DNA) هم یه متن بلنده.]{lang=fa}
 
-[Back to this section](#pattern-in-dna){.back lang=en} [برگرد به همین بخش](#pattern-in-dna){.back lang=fa}
+[Back to this section](#pattern-in-dna){.back lang=en} [برگرد به همین بخش](#pattern-in-dna){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-pattern-in-dna){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-pattern-in-dna){.back lang=fa}
 
 ```{.python filename="lessons/prerequisites/pattern-in-dna.py"}
 import re

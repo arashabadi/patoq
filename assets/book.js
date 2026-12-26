@@ -16,7 +16,7 @@
     ['nextflow-build.html', 'Build it', 'خودت بساز', 'flow'],
     ['nextflow-real.html', 'Real data', 'با داده واقعی', 'flow'],
     ['omics-data.html', 'Counting molecules', 'شمردن مولکول‌ها', 'field'],
-    ['spatial-intro.html', 'The map', 'نقشه', 'field'],
+    ['spatial-intro.html', 'Spatial biology', 'زیست‌شناسی فضایی', 'field'],
     ['spatial-python.html', 'Inside a tissue', 'توی بافت', 'field'],
     ['modeling-simulation.html', 'Models', 'مدل‌ها', 'field'],
     ['specialized-topics.html', 'Designing life', 'طراحی زیستی', 'field'],
@@ -29,12 +29,16 @@
     ['suggest.html', 'First time on GitHub', 'اولین بار توی گیت‌هاب', 'maps'],
     ['contributors.html', 'Contributors', 'مشارکت‌کننده‌ها', 'maps'],
   ];
-  const GROUPS = { base: ['Start here', 'شروع'], work: ['Your workbench', 'میز کار'], flow: ['Nextflow', 'نکست فلو'], field: ['Fields', 'حوزه‌ها'], deep: ['Go deeper', 'عمیق‌تر'], maps: ['Find', 'پیدا کن'] }, GITHUB = 'https://github.com/arashabadi/patoq';
+  const GROUPS = { base: ['Start here', 'شروع'], work: ['Your workbench', 'میز کار'], flow: ['Nextflow', 'نکست فلو'], field: ['Fields', 'حوزه‌ها'], deep: ['Go deeper', 'عمیق‌تر'] }, GITHUB = 'https://github.com/arashabadi/patoq';
   const $ = (q, e = document) => e.querySelector(q), html = document.documentElement, book = $('#living-book'), atlas = $('#atlas'), plain = book?.classList.contains('lesson'); // a plain lesson takes its language and colours from here
   const here = location.pathname.split('/').pop() || 'index.html', page = PAGES.find((p) => p[0] === here), both = !!page || !!book;
   const get = (k, v) => { try { return localStorage.getItem(k) || v; } catch { return v; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } };
-  const asked = new URLSearchParams(location.search).get('lang'); let lang = ['en', 'fa'].includes(asked) ? asked : get('patoq-language', navigator.language.startsWith('fa') ? 'fa' : 'en') === 'fa' ? 'fa' : 'en', theme = get('patoq-theme', 'night') === 'day' ? 'day' : 'night';
+  // The language: the link says it (/fa, /en or ?lang=fa), or the reader chose it before with the button. Otherwise English
+  const asked = new URLSearchParams(location.search).get('lang'); let lang = ['en', 'fa'].includes(asked) ? asked : get('patoq-lang', 'en') === 'fa' ? 'fa' : 'en', theme = get('patoq-theme', 'night') === 'day' ? 'day' : 'night';
   const tr = (en, fa) => lang === 'fa' ? fa : en, name = (p) => p[lang === 'fa' ? 2 : 1], own = (what) => $(`#sp-${what}, #ot-${what}`);
+
+  const chosen = () => { put('patoq-lang', lang); if (!asked) return; const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u); }; // after the button, the link no longer decides
+  if (['en', 'fa'].includes(asked)) put('patoq-lang', lang);
 
   /* Header */
   const head = document.createElement('header'); head.className = 'bk-head'; document.body.prepend(head);
@@ -60,7 +64,7 @@
     const b = e.target.closest('button'); if (!b) return;
     if ('contents' in b.dataset) openContents(b); if ('find' in b.dataset) openContents(b, true);
     if ('themeSwitch' in b.dataset) { const mine = own('theme'); if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } $('[data-theme-switch]', head).focus({ preventScroll: true }); }
-    if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } $('[data-language]', head).focus({ preventScroll: true }); }
+    if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } chosen(); $('[data-language]', head).focus({ preventScroll: true }); }
   });
 
   /* Contents */
@@ -97,6 +101,7 @@
   }
   box.addEventListener('input', search);
   box.addEventListener('keydown', (e) => { // up and down walk through the results
+    if (e.key === 'Escape') { e.preventDefault(); box.close(); return; } // once is enough, also with a word in the field
     const links = [...box.querySelectorAll('.bk-found a')], i = links.indexOf(document.activeElement); if (!links.length) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); (links[i + 1] || links[0]).focus(); } if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (links[i - 1] || $('.bk-find input', box)).focus(); } if (e.key === 'Enter' && i < 0) links[0].click();
   });
@@ -125,12 +130,20 @@
     next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${['suggest.html', 'learning-map.html'].includes(here) ? '' : `<p><a href="learning-map.html?from=${here}#ask">${tr('Something wrong or missing? Tell us', 'چیزی اشتباهه یا کمه؟ بهمون بگو')}</a></p>`}${keep}`;
   }
 
+  /* Above the title: which part of the book this is, and the other lessons of that part */
+  const path = document.createElement('nav'), top = GROUPS[page?.[3]] && $('.opener, .plain.top, .plain', book || document); path.className = 'bk-path'; top?.prepend(path);
+  function where() {
+    if (!top) return; const keys = Object.keys(GROUPS), g = page[3], n = keys.indexOf(g) + 1;
+    path.lang = lang; path.dir = lang === 'fa' ? 'rtl' : 'ltr'; path.setAttribute('aria-label', tr('This part of the book', 'این بخش کتاب'));
+    path.innerHTML = `<b>${tr(`Part ${n}. ${GROUPS[g][0]}`, `بخش ${n.toLocaleString('fa-IR')}: ${GROUPS[g][1]}`)}</b>${PAGES.filter((p) => p[3] === g).map((p) => `<a href="${p[0]}"${p === page ? ' aria-current="page"' : ''}>${name(p)}</a>`).join('')}`;
+  }
+
   /* The lessons and the header always agree */
   function sync() {
     if (book && !plain && here !== 'index.html') { lang = book.lang === 'fa' ? 'fa' : 'en'; theme = book.dataset.theme === 'day' ? 'day' : 'night'; }
-    html.dataset.theme = theme; put('patoq-theme', theme); put('patoq-language', lang); if (both) { html.lang = lang; html.dir = lang === 'fa' ? 'rtl' : 'ltr'; if (book?.classList.contains('lesson') && book.lang !== lang) { book.lang = lang; book.dir = html.dir; } }
+    html.dataset.theme = theme; put('patoq-theme', theme); if (both) { html.lang = lang; html.dir = lang === 'fa' ? 'rtl' : 'ltr'; if (book?.classList.contains('lesson') && book.lang !== lang) { book.lang = lang; book.dir = html.dir; } }
     $('meta[name="theme-color"]')?.setAttribute('content', theme === 'day' ? '#e8e3d8' : '#0b0b0c');
-    drawHead(); around(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
+    drawHead(); where(); around(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
   }
   if (book && !plain && here !== 'index.html') new MutationObserver(sync).observe(book, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
   window.patoq = { PAGES, get lang() { return lang; }, get last() { return PAGES.find((p) => p[0] === get('patoq-last', '') && p[3] !== 'maps'); } };
