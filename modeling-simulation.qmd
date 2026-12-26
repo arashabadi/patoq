@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="basin"}
 
-# [Can you understand a thing by building a small copy of it?]{lang=en} [می‌شود با ساختن یک نمونهٔ کوچک، چیزی را فهمید؟]{lang=fa}
+# [Can you understand a thing by building a small copy of it?]{lang=en} [می‌شه با ساختن یک نمونه کوچک، چیزی رو فهمید؟]{lang=fa}
 
-[Often, yes. As long as you remember what you left out.]{lang=en} [اغلب بله. به شرطی که یادت بماند چه چیزی را کنار گذاشته‌ای.]{lang=fa}
+[Often, yes. As long as you remember what you left out.]{lang=en} [اغلب بله. به شرطی که یادت بماند چی رو کنار گذاشته‌ای.]{lang=fa}
 
 :::::
 
@@ -21,19 +21,19 @@ page-layout: custom
 
 ## [Water comes in, water goes out.]{lang=en} [آب می‌آید، آب می‌رود.]{lang=fa} {#steady-state}
 
-[In the garden of Cyrus at Pasargadae, narrow stone channels carried water, with a small square basin about every 14 metres. The first rule of any basin: water comes in and water goes out.]{lang=en} [در باغ کوروش در پاسارگاد، جوی‌های باریک سنگی آب را می‌بردند و تقریباً هر ۱۴ متر یک حوض کوچک چهارگوش بود. قانون اول هر حوض: آب می‌آید و آب می‌رود.]{lang=fa}
+[In the garden of Cyrus at Pasargadae, narrow stone channels carried water, with a small square basin about every 14 metres. The first rule of any basin: water comes in and water goes out.]{lang=en} [در باغ کوروش در پاسارگاد، جوی‌های باریک سنگی آب رو می‌بردند و تقریبا هر ۱۴ متر یک حوض کوچک چهارگوش بود. قانون اول هر حوض: آب می‌آید و آب می‌رود.]{lang=fa}
 
 :::
 
 ::: {.step v="0.85"}
 
-[Open the exit wider. The level falls, then stops at a new height, where in and out are equal again. This is a steady state.]{lang=en} [خروجی را بازتر کن. سطح آب پایین می‌آید و در ارتفاع تازه‌ای می‌ایستد، جایی که ورود و خروج دوباره برابرند. به این می‌گویند حالت پایا.]{lang=fa}
+[Open the exit wider. The level falls, then stops at a new height, where in and out are equal again. This is a steady state.]{lang=en} [خروجی رو بازتر کن. سطح آب پایین می‌آید و در ارتفاع تازه‌ای می‌ایستد، جایی که ورود و خروج دوباره برابرند. به این می‌گن حالت پایا.]{lang=fa}
 
 :::
 
 ::: {.step v="0.35"}
 
-[RNA in a cell behaves the same way. It is made and destroyed all the time. If the level goes up, either more is made or less is removed. One measurement cannot tell which.]{lang=en} [RNA در سلول هم همین‌طور است. مدام ساخته و حذف می‌شود. اگر سطحش بالا رفت، یا بیشتر ساخته شده یا کمتر حذف شده. یک اندازه‌گیری نمی‌تواند بگوید کدام.]{lang=fa}
+[RNA in a cell behaves the same way. It is made and destroyed all the time. If the level goes up, either more is made or less is removed. One measurement cannot tell which.]{lang=en} [آران‌ای (RNA) در سلول هم همین‌طور است. مدام ساخته و حذف می‌شه. اگه سطحش بالا رفت، یا بیشتر ساخته شده یا کمتر حذف شده. یک اندازه‌گیری نمی‌تونه بگوید کدام.]{lang=fa}
 
 :::
 
@@ -43,15 +43,15 @@ page-layout: custom
 
 ::: {.step v="0.04"}
 
-## [What if the news arrives late?]{lang=en} [اگر خبر دیر برسد چه؟]{lang=fa} {#systems-biology}
+## [What if the news arrives late?]{lang=en} [اگه خبر دیر برسد چه؟]{lang=fa} {#systems-biology}
 
-[Some genes slow themselves down: when there is enough product, they make less. If the news travels quickly, the level becomes steady.]{lang=en} [بعضی ژن‌ها سرعت خودشان را کم می‌کنند: وقتی محصول کافی باشد، کمتر می‌سازند. اگر خبر زود برسد، سطح آرام می‌شود.]{lang=fa}
+[Some genes slow themselves down: when there is enough product, they make less. If the news travels quickly, the level becomes steady.]{lang=en} [بعضی ژن‌ها سرعت خودشان رو کم می‌کنن: وقتی محصول کافی باشد، کمتر می‌سازند. اگه خبر زود برسد، سطح آرام می‌شه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.85"}
 
-[Now delay the news. The cell makes too much, then too little, then too much again. It is like a shower whose hot water arrives late.]{lang=en} [حالا خبر را عقب بینداز. سلول زیادی می‌سازد، بعد کم، بعد باز زیاد. مثل دوشی که آب گرمش دیر می‌رسد.]{lang=fa}
+[Now delay the news. The cell makes too much, then too little, then too much again. It is like a shower whose hot water arrives late.]{lang=en} [حالا خبر رو عقب بینداز. سلول زیادی می‌سازه، بعد کم، بعد باز زیاد. مثل دوشی که آب گرمش دیر می‌رسه.]{lang=fa}
 
 :::
 
@@ -69,19 +69,19 @@ page-layout: custom
 
 ## [Why does a chain fold?]{lang=en} [چرا زنجیر تا می‌خورد؟]{lang=fa} {#molecular-modeling-and-dynamics}
 
-[A protein begins as a chain. Some of its blocks like water and some avoid it, like oil. The orange ones avoid water.]{lang=en} [پروتئین اول یک زنجیر است. بعضی قطعه‌هایش آب را دوست دارند و بعضی مثل روغن از آن فرار می‌کنند. نارنجی‌ها از آب فرار می‌کنند.]{lang=fa}
+[A protein begins as a chain. Some of its blocks like water and some avoid it, like oil. The orange ones avoid water.]{lang=en} [پروتئین اول یک زنجیر است. بعضی قطعه‌هایش آب رو دوست دارند و بعضی مثل روغن از آن فرار می‌کنن. نارنجی‌ها از آب فرار می‌کنن.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Drag, and the chain folds. The orange ones meet in the middle, away from the water. The shape decides what the protein can do.]{lang=en} [بکش تا زنجیر تا بخورد. نارنجی‌ها در وسط، دور از آب، به هم می‌رسند. شکل پروتئین تعیین می‌کند چه کاری از آن برمی‌آید.]{lang=fa}
+[Drag, and the chain folds. The orange ones meet in the middle, away from the water. The shape decides what the protein can do.]{lang=en} [بکش تا زنجیر تا بخورد. نارنجی‌ها در وسط، دور از آب، به هم می‌رسند. شکل پروتئین تعیین می‌کنه چه کاری از آن برمی‌آید.]{lang=fa}
 
 :::
 
 ::: {.step v="0.7"}
 
-[This drawing is flat and simple. AlphaFold can now predict many real shapes from the sequence alone. It gives a still picture, while a real protein keeps moving.]{lang=en} [این طرح تخت و ساده است. امروز آلفافولد شکل خیلی از پروتئین‌های واقعی را فقط از روی توالی پیش‌بینی می‌کند. نتیجه‌اش یک عکس ثابت است، ولی پروتئین واقعی مدام حرکت می‌کند.]{lang=fa}
+[This drawing is flat and simple. [AlphaFold](https://doi.org/10.1038/s41586-021-03819-2) can now predict many real shapes from the sequence alone. It gives a still picture, while a real protein keeps moving.]{lang=en} [این طرح تخت و ساده است. امروز [آلفافولد](https://doi.org/10.1038/s41586-021-03819-2) شکل خیلی از پروتئین‌های واقعی رو فقط از روی توالی پیش‌بینی می‌کنه. نتیجه‌اش یک عکس ثابت است، ولی پروتئین واقعی مدام حرکت می‌کنه.]{lang=fa}
 
 :::
 
@@ -93,19 +93,19 @@ page-layout: custom
 
 ## [Close, but not too close.]{lang=en} [نزدیک، ولی نه زیادی نزدیک.]{lang=fa} {#computational-pharmacology-and-drug-design}
 
-[Many medicines work by sitting in a pocket of a protein. Far away, the two hardly feel each other. Bring the orange molecule closer.]{lang=en} [خیلی از داروها با نشستن در یک جای خالیِ پروتئین کار می‌کنند. از دور، این دو تقریباً یکدیگر را حس نمی‌کنند. مولکول نارنجی را نزدیک کن.]{lang=fa}
+[Many medicines work by sitting in a pocket of a protein. Far away, the two hardly feel each other. Bring the orange molecule closer.]{lang=en} [خیلی از داروها با نشستن در یک جای خالی پروتئین کار می‌کنن. از دور، این دو تقریبا یکدیگر رو حس نمی‌کنن. مولکول نارنجی رو نزدیک کن.]{lang=fa}
 
 :::
 
 ::: {.step v="0.87"}
 
-[At the right distance the energy is lowest, and the molecule likes to stay. Push further and the two repel each other.]{lang=en} [در فاصلهٔ مناسب، انرژی کمترین مقدار است و مولکول می‌خواهد بماند. اگر بیشتر فشار بدهی، دو تا یکدیگر را پس می‌زنند.]{lang=fa}
+[At the right distance the energy is lowest, and the molecule likes to stay. Push further and the two repel each other.]{lang=en} [در فاصله مناسب، انرژی کمترین مقدار است و مولکول می‌خواهد بماند. اگه بیشتر فشار بدهی، دو تا یکدیگر رو پس می‌زنند.]{lang=fa}
 
 :::
 
 ::: {.step v="0.8"}
 
-[Computers try millions of molecules in this way. A good fit on the screen is only a candidate. It still has to work in a cell, and be safe in a person.]{lang=en} [کامپیوتر میلیون‌ها مولکول را این‌طور امتحان می‌کند. جای‌گرفتن خوب روی صفحه فقط یک نامزد می‌سازد. هنوز باید در سلول کار کند و برای انسان بی‌خطر باشد.]{lang=fa}
+[Computers try millions of molecules in this way. A good fit on the screen is only a candidate. It still has to work in a cell, and be safe in a person.]{lang=en} [کامپیوتر میلیون‌ها مولکول رو این‌طور امتحان می‌کنه. جای‌گرفتن خوب روی صفحه فقط یک نامزد می‌سازه. هنوز باید در سلول کار کند و برای انسان بی‌خطر باشد.]{lang=fa}
 
 :::
 
@@ -115,21 +115,21 @@ page-layout: custom
 
 ::: {.step v="0.15"}
 
-## [Copies slowly drift apart.]{lang=en} [نسخه‌ها آرام از هم دور می‌شوند.]{lang=fa} {#computational-ecology-evolution-and-phylogenetics}
+## [Copies slowly drift apart.]{lang=en} [نسخه‌ها آرام از هم دور می‌شن.]{lang=fa} {#computational-ecology-evolution-and-phylogenetics}
 
-[One word is copied again and again. Drag to let time pass.]{lang=en} [یک واژه بارها رونویسی می‌شود. بکش تا زمان بگذرد.]{lang=fa}
-
-:::
-
-::: {.step v="1"}
-
-[Every line makes its own small mistakes and keeps them. Lines that separated recently still look alike.]{lang=en} [هر شاخه اشتباه‌های کوچک خودش را دارد و نگهشان می‌دارد. شاخه‌هایی که تازه جدا شده‌اند هنوز شبیه هم‌اند.]{lang=fa}
+[One word is copied again and again. Drag to let time pass.]{lang=en} [یک واژه بارها رونویسی می‌شه. بکش تا زمان بگذرد.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[In real life we only see the words at the end. From them we work backwards and draw the most likely tree. We do this for species, for viruses, and for the cells of a tumour.]{lang=en} [در واقعیت فقط واژه‌های آخر را می‌بینیم. از روی آن‌ها به عقب برمی‌گردیم و محتمل‌ترین درخت را می‌کشیم. این کار را برای گونه‌ها، ویروس‌ها و سلول‌های یک تومور انجام می‌دهیم.]{lang=fa}
+[Every line makes its own small mistakes and keeps them. Lines that separated recently still look alike.]{lang=en} [هر شاخه اشتباه‌های کوچک خودش رو دارد و نگهشان می‌دارد. شاخه‌هایی که تازه جدا شده‌اند هنوز شبیه هم‌اند.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[In real life we only see the words at the end. From them we work backwards and draw the [most likely tree](https://doi.org/10.1038/nrg3186). We do this for species, for viruses, and for the cells of a tumour.]{lang=en} [در واقعیت فقط واژه‌های آخر رو می‌بینیم. از روی اون‌ها به عقب برمی‌گردیم و [محتمل‌ترین درخت](https://doi.org/10.1038/nrg3186) رو می‌کشیم. این کار رو برای گونه‌ها، ویروس‌ها و سلول‌های یک تومور انجام می‌دهیم.]{lang=fa}
 
 :::
 
@@ -139,21 +139,21 @@ page-layout: custom
 
 ::: {.step v="0.05"}
 
-## [One number decides.]{lang=en} [یک عدد تعیین می‌کند.]{lang=fa} {#mathematical-modeling-of-biological-systems}
+## [One number decides.]{lang=en} [یک عدد تعیین می‌کنه.]{lang=fa} {#mathematical-modeling-of-biological-systems}
 
-[If each sick person infects fewer than one other person, the disease fades away by itself.]{lang=en} [اگر هر بیمار به‌طور میانگین کمتر از یک نفر را مبتلا کند، بیماری خودش خاموش می‌شود.]{lang=fa}
+[If each sick person infects fewer than one other person, the disease fades away by itself.]{lang=en} [اگه هر بیمار به‌طور میانگین کمتر از یک نفر رو مبتلا کند، بیماری خودش خاموش می‌شه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.7"}
 
-[Above one, it grows. A small change in contacts makes a large change in the height of the wave.]{lang=en} [بالاتر از یک، رشد می‌کند. تغییر کوچکی در تماس‌ها، ارتفاع موج را خیلی عوض می‌کند.]{lang=fa}
+[Above one, it grows. A small change in contacts makes a large change in the height of the wave.]{lang=en} [بالاتر از یک، رشد می‌کنه. تغییر کوچکی در تماس‌ها، ارتفاع موج رو خیلی عوض می‌کنه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.35"}
 
-[The model leaves out age, places and habits. It does not predict tomorrow. It shows which push matters.]{lang=en} [این مدل سن، مکان و عادت‌ها را کنار گذاشته است. فردا را پیش‌بینی نمی‌کند. نشان می‌دهد کدام فشار اثر دارد.]{lang=fa}
+[The model leaves out age, places and habits. It does not predict tomorrow. It shows which push matters.]{lang=en} [این مدل سن، مکان و عادت‌ها رو کنار گذاشته است. فردا رو پیش‌بینی نمی‌کنه. نشان می‌ده کدوم فشار اثر دارد.]{lang=fa}
 
 :::
 
@@ -163,59 +163,59 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[**Structure.** Find one protein in both the AlphaFold database and the PDB. Lay one over the other and look at where they disagree.]{lang=en} [**ساختار.** یک پروتئین را هم در پایگاه آلفافولد و هم در PDB پیدا کن. یکی را روی دیگری بگذار و ببین کجا فرق دارند.]{lang=fa}
+[**Structure.** Find one protein in both the [AlphaFold database](https://alphafold.ebi.ac.uk/) and the [PDB](https://www.rcsb.org/). Lay one over the other and look at where they disagree.]{lang=en} [**ساختار.** یک پروتئین رو هم در [پایگاه آلفافولد](https://alphafold.ebi.ac.uk/) و هم در [بانک داده پروتئین (PDB)](https://www.rcsb.org/) پیدا کن. یکی رو روی دیگری بذار و ببین کجا فرق دارند.]{lang=fa}
 
-[**A loop.** Write the delayed loop above in ten lines of code. Change one number and find where the waves begin.]{lang=en} [**حلقه.** همان حلقهٔ تأخیردار بالا را در ده خط کد بنویس. یک عدد را عوض کن و ببین موج‌ها از کجا شروع می‌شوند.]{lang=fa}
+[**A loop.** Write the delayed loop above in ten lines of code. Change one number and find where the waves begin.]{lang=en} [**حلقه.** همون حلقه تاخیردار بالا رو در ده خط کد بنویس. یک عدد رو عوض کن و ببین موج‌ها از کجا شروع می‌شن.]{lang=fa}
 
-[**A tree.** Build a small tree from a few sequences. Leave one out and see which branches move.]{lang=en} [**درخت.** با چند توالی یک درخت کوچک بساز. یکی را کنار بگذار و ببین کدام شاخه‌ها جابه‌جا می‌شوند.]{lang=fa}
+[**A tree.** Build a small tree from a few sequences. Leave one out and see which branches move.]{lang=en} [**درخت.** با چند توالی یک درخت کوچک بساز. یکی رو کنار بذار و ببین کدوم شاخه‌ها جابه‌جا می‌شن.]{lang=fa}
 
 :::::
 
 ::::: {.plain .papers}
 
-## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
 
 - [A synthetic oscillatory network of transcriptional regulators](https://doi.org/10.1038/35002125)
 
   [Elowitz, Leibler. Nature, 2000]{.by}
 
-  [The blinking bacteria.]{lang=en} [همان باکتری‌های چشمک‌زن.]{lang=fa}
+  [The blinking bacteria.]{lang=en} [همون باکتری‌های چشمک‌زن.]{lang=fa}
 
 - [Network motifs: theory and experimental approaches](https://doi.org/10.1038/nrg2102)
 
   [Alon. Nature Reviews Genetics, 2007]{.by}
 
-  [Small loops that appear again and again in living cells.]{lang=en} [حلقه‌های کوچکی که در سلول‌های زنده بارها تکرار می‌شوند.]{lang=fa}
+  [Small loops that appear again and again in living cells.]{lang=en} [حلقه‌های کوچکی که در سلول‌های زنده بارها تکرار می‌شن.]{lang=fa}
 
 - [The Protein-Folding Problem, 50 Years On](https://doi.org/10.1126/science.1219021)
 
   [Dill, MacCallum. Science, 2012]{.by}
 
-  [Why folding was such a hard question.]{lang=en} [چرا تاخوردن پروتئین سؤال سختی بود.]{lang=fa}
+  [Why folding was such a hard question.]{lang=en} [چرا تاخوردن پروتئین سوال سختی بود.]{lang=fa}
 
 - [Highly accurate protein structure prediction with AlphaFold](https://doi.org/10.1038/s41586-021-03819-2)
 
   [Jumper and others. Nature, 2021]{.by}
 
-  [The model that changed structural biology.]{lang=en} [مدلی که زیست‌شناسی ساختاری را عوض کرد.]{lang=fa}
+  [The model that changed structural biology.]{lang=en} [مدلی که زیست‌شناسی ساختاری رو عوض کرد.]{lang=fa}
 
 - [Molecular Dynamics Simulation for All](https://doi.org/10.1016/j.neuron.2018.08.011)
 
   [Hollingsworth, Dror. Neuron, 2018]{.by}
 
-  [How computers make proteins move, for readers without physics.]{lang=en} [کامپیوتر چطور پروتئین‌ها را به حرکت درمی‌آورد، برای کسی که فیزیک نخوانده.]{lang=fa}
+  [How computers make proteins move, for readers without physics.]{lang=en} [کامپیوتر چطور پروتئین‌ها رو به حرکت درمی‌آورد، برای کسی که فیزیک نخوانده.]{lang=fa}
 
 - [Molecular phylogenetics: principles and practice](https://doi.org/10.1038/nrg3186)
 
   [Yang, Rannala. Nature Reviews Genetics, 2012]{.by}
 
-  [How trees are built, and how they go wrong.]{lang=en} [درخت‌ها چطور ساخته می‌شوند و کجا اشتباه می‌کنند.]{lang=fa}
+  [How trees are built, and how they go wrong.]{lang=en} [درخت‌ها چطور ساخته می‌شن و کجا اشتباه می‌کنن.]{lang=fa}
 
 - [A contribution to the mathematical theory of epidemics](https://doi.org/10.1098/rspa.1927.0118)
 
   [Kermack, McKendrick. Proceedings of the Royal Society A, 1927]{.by}
 
-  [The original paper behind the epidemic curve above.]{lang=en} [مقالهٔ اصلی پشت منحنی همه‌گیریِ بالا.]{lang=fa}
+  [The original paper behind the epidemic curve above.]{lang=en} [مقاله اصلی پشت منحنی همه‌گیری بالا.]{lang=fa}
 
 :::::
 

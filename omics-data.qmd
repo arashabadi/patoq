@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="tablet"}
 
-# [What is a cell doing right now?]{lang=en} [سلول همین حالا مشغول چیست؟]{lang=fa}
+# [What is a cell doing right now?]{lang=en} [سلول الان داره چی کار می‌کنه؟]{lang=fa}
 
-[Count its molecules and put the numbers in a table. Every kind of molecule tells another part of the story.]{lang=en} [مولکول‌هایش را بشمار و عددها را در جدول بگذار. هر نوع مولکول بخش دیگری از داستان را می‌گوید.]{lang=fa}
+[Count its molecules and put the numbers in a table. Every kind of molecule tells another part of the story.]{lang=en} [مولکول‌هایش رو بشمار و عددها رو در جدول بگذار. هر نوع مولکول بخش دیگری از داستان رو می‌گه.]{lang=fa}
 
 :::::
 
@@ -19,27 +19,27 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [A palace that counted everything.]{lang=en} [کاخی که همه‌چیز را می‌شمرد.]{lang=fa} {#transcriptomics}
+## [A palace that counted everything.]{lang=en} [کاخی که همه‌چیز رو می‌شمرد.]{lang=fa} {#transcriptomics}
 
-[About 2,500 years ago, clerks at Persepolis wrote on clay who had received how much food. Thousands of these tablets have survived.]{lang=en} [حدود ۲۵۰۰ سال پیش، دبیران تخت‌جمشید روی گل می‌نوشتند چه کسی چقدر خوراک گرفته است. هزاران لوح از آن‌ها مانده است.]{lang=fa}
-
-:::
-
-::: {.step v="1"}
-
-[One tablet says very little. Put many in a table, one row for each group and one column for each food, and you can see how the place worked. These numbers are invented.]{lang=en} [یک لوح چیز زیادی نمی‌گوید. ولی اگر آن‌ها را در جدول بگذاری، هر گروه یک سطر و هر خوراک یک ستون، می‌بینی آنجا چطور کار می‌کرده. این عددها ساختگی‌اند.]{lang=fa}
+[Here’s a [collection of clay records](https://persepolistablets.blogspot.com/) from Persepolis in Iran. Some track food rations. Imagine sorting a stack of grocery receipts. How could we compare them at a glance?]{lang=en} [بیا به [گل‌نوشته‌های تخت‌جمشید](https://persepolistablets.blogspot.com/) نگاه کنیم. بعضی‌هاشون سهم خوراک آدم‌ها رو ثبت کردن. اگه یه دسته فاکتور خرید دستت بود، چطور با یه نگاه مقایسه‌شون می‌کردی؟]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[RNA sequencing gives the same kind of table. A row is a cell, a column is a gene, and each number counts copies of RNA. This field is called transcriptomics.]{lang=en} [توالی‌یابی RNA هم همین جدول را می‌دهد. هر سطر یک سلول، هر ستون یک ژن، و هر عدد تعداد نسخه‌های RNA است. اسم این حوزه ترنسکریپتومیکس است.]{lang=fa}
+[One tablet says very little. Put many in a table, one row for each group and one column for each food, and you can see how the place worked. These numbers are invented.]{lang=en} [یک لوح چیز زیادی نمی‌گه. ولی اگه اون‌ها رو در جدول بگذاری، هر گروه یک سطر و هر خوراک یک ستون، می‌بینی آنجا چطور کار می‌کرده. این عددها ساختگی‌اند.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Before you compare two rows, ask how much was counted in each one. If one cell was simply read more deeply, all its numbers are larger. Correcting for this is called normalization.]{lang=en} [پیش از مقایسهٔ دو سطر بپرس در هرکدام چقدر شمرده شده است. اگر یک سلول فقط عمیق‌تر خوانده شده باشد، همهٔ عددهایش بزرگ‌ترند. اصلاح این تفاوت نرمال‌سازی نام دارد.]{lang=fa}
+[Switch to our example of [single-cell RNA sequencing](https://doi.org/10.15252/msb.20188746). I put cells in rows and genes in columns. Each entry counts what we detected for that gene in that cell.]{lang=en} [حالا توی مثال [توالی‌یابی آران‌ای تک‌سلولی (scRNA-seq)](https://doi.org/10.15252/msb.20188746) من هر سلول رو توی یه ردیف و هر ژن رو توی یه ستون گذاشتم. هر عدد شمارش ثبت‌شده برای همون ژن توی همون سلوله.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Before you compare two rows, ask how much was counted in each one. If one cell was simply read more deeply, all its numbers are larger. Correcting for this is called normalization.]{lang=en} [پیش از مقایسه دو سطر بپرس در هرکدوم چقدر شمرده شده است. اگه یک سلول فقط عمیق‌تر خوانده شده باشد، همه عددهایش بزرگ‌ترند. اصلاح این تفاوت نرمال‌سازی نام دارد.]{lang=fa}
 
 :::
 
@@ -51,13 +51,13 @@ page-layout: custom
 
 ## [A mistake, or a real difference?]{lang=en} [اشتباه است، یا تفاوت واقعی؟]{lang=fa} {#genomics}
 
-[A sequencing machine reads DNA in short pieces and sometimes gets a letter wrong. The top row is the reference. Here is one read with a different letter. Would you believe it?]{lang=en} [دستگاه توالی‌یاب DNA را تکه‌تکه می‌خواند و گاهی یک حرف را اشتباه می‌خواند. ردیف بالا توالی مرجع است. اینجا یک خوانش حرف متفاوتی دارد. باورش می‌کنی؟]{lang=fa}
+[A sequencing machine reads DNA in short pieces and sometimes gets a letter wrong. The top row is the reference. Here is one read with a different letter. Would you believe it?]{lang=en} [دستگاه توالی‌یاب دی‌ان‌ای (DNA) رو تکه‌تکه می‌خونه و گاهی یک حرف رو اشتباه می‌خونه. ردیف بالا توالی مرجع است. اینجا یک خوانش حرف متفاوتی دارد. باورش می‌کنی؟]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Add more reads. Grey mistakes appear once, here and there. The orange letter keeps coming back in one place. About half the reads show it, as if it came from one parent.]{lang=en} [خوانش‌های بیشتری اضافه کن. اشتباه‌های خاکستری یک بار و پراکنده‌اند. حرف نارنجی مدام در یک جا برمی‌گردد. حدود نصف خوانش‌ها آن را دارند، انگار از یکی از والدین آمده باشد.]{lang=fa}
+[Add more reads. Grey mistakes appear once, here and there. The orange letter keeps coming back in one place. About half the reads show it, as if it came from one parent.]{lang=en} [خوانش‌های بیشتری اضافه کن. اشتباه‌های خاکستری یک بار و پراکنده‌اند. حرف نارنجی مدام در یک جا برمی‌گردد. حدود نصف خوانش‌ها اون رو دارند، انگار از یکی از والدین آمده باشد.]{lang=fa}
 
 :::
 
@@ -75,13 +75,13 @@ page-layout: custom
 
 ## [Is the page open?]{lang=en} [صفحه باز است؟]{lang=fa} {#epigenomics}
 
-[DNA is long, so the cell winds it around small spools made of protein. When it is packed tightly, the gene inside is hard to reach.]{lang=en} [DNA بلند است. سلول آن را دور قرقره‌های کوچک پروتئینی می‌پیچد. وقتی محکم بسته شده باشد، ژنِ داخلش در دسترس نیست.]{lang=fa}
+[DNA is long, so the cell winds it around small spools made of protein. When it is packed tightly, the gene inside is hard to reach.]{lang=en} [دی‌ان‌ای بلند است. سلول اون رو دور قرقره‌های کوچک پروتئینی می‌پیچد. وقتی محکم بسته شده باشد، ژن داخلش در دسترس نیست.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Pull it open. Now the machinery can reach the gene and make copies. Epigenomics maps the open places and the small chemical marks on DNA and its spools.]{lang=en} [بازش کن. حالا دستگاه رونویسی به ژن می‌رسد و نسخه می‌سازد. اپی‌ژنومیکس نقشهٔ جاهای باز و نشانه‌های شیمیایی کوچک روی DNA و قرقره‌هاست.]{lang=fa}
+[Pull it open. Now the machinery can reach the gene and make copies. Epigenomics maps the open places and the small chemical marks on DNA and its spools.]{lang=en} [بازش کن. حالا دستگاه رونویسی به ژن می‌رسه و نسخه می‌سازه. اپی‌ژنومیکس نقشه جاهای باز و نشانه‌های شیمیایی کوچک روی دی‌ان‌ای و قرقره‌هاست.]{lang=fa}
 
 :::
 
@@ -91,21 +91,21 @@ page-layout: custom
 
 ::: {.step v="0.02"}
 
-## [Weigh the pieces.]{lang=en} [تکه‌ها را وزن کن.]{lang=fa} {#proteomics}
+## [Weigh the pieces.]{lang=en} [تکه‌ها رو وزن کن.]{lang=fa} {#proteomics}
 
-[RNA is a plan. Proteins do most of the work. To find them, we cut proteins into short chains and weigh them in a mass spectrometer.]{lang=en} [RNA نقشه است. بیشترِ کار را پروتئین‌ها انجام می‌دهند. برای پیدا کردنشان، پروتئین را به زنجیرهای کوتاه می‌بُریم و با طیف‌سنج جرمی وزن می‌کنیم.]{lang=fa}
+[RNA is a plan. Proteins do most of the work. To find them, we cut proteins into short chains and weigh them in a mass spectrometer.]{lang=en} [آران‌ای نقشه است. بیشتر کار رو پروتئین‌ها انجام می‌دن. برای پیدا کردنشان، پروتئین رو به زنجیرهای کوتاه می‌بریم و با طیف‌سنج جرمی وزن می‌کنیم.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Each piece is a little longer than the one before. The step in weight tells which block was added: 87 is S, 71 is A, 99 is V, 129 is E. Read the steps and you have read the chain.]{lang=en} [هر تکه کمی از قبلی بلندتر است. پلهٔ وزن می‌گوید چه قطعه‌ای اضافه شده: ۸۷ یعنی S، ۷۱ یعنی A، ۹۹ یعنی V و ۱۲۹ یعنی E. پله‌ها را بخوان، زنجیر را خوانده‌ای.]{lang=fa}
+[Each piece is a little longer than the one before. The step in weight tells which block was added: 87 is S, 71 is A, 99 is V, 129 is E. Read the steps and you have read the chain.]{lang=en} [هر تکه کمی از قبلی بلندتر است. پله وزن می‌گه چه قطعه‌ای اضافه شده: ۸۷ یعنی S، ۷۱ یعنی A، ۹۹ یعنی V و ۱۲۹ یعنی E. پله‌ها رو بخون، زنجیر رو خوانده‌ای.]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[[]{#metabolomics}The same kind of machine can weigh sugars, fats and other small molecules. That field is called metabolomics.]{lang=en} [همین نوع دستگاه می‌تواند قندها، چربی‌ها و مولکول‌های کوچک دیگر را هم وزن کند. اسم آن حوزه متابولومیکس است.]{lang=fa}
+[[]{#metabolomics}The same kind of machine can weigh sugars, fats and other small molecules. That field is called metabolomics.]{lang=en} [همین نوع دستگاه می‌تونه قندها، چربی‌ها و مولکول‌های کوچک دیگر رو هم وزن کند. اسم آن حوزه متابولومیکس است.]{lang=fa}
 
 :::
 
@@ -117,7 +117,7 @@ page-layout: custom
 
 ## [One grew. Did the others shrink?]{lang=en} [یکی زیاد شد. بقیه کم شدند؟]{lang=fa} {#metagenomics}
 
-[Four kinds of microbes live in one sample. The left column shows the share of each. The right column shows the real amount.]{lang=en} [چهار نوع میکروب در یک نمونه زندگی می‌کنند. ستون چپ سهم هرکدام را نشان می‌دهد. ستون راست مقدار واقعی را.]{lang=fa}
+[Four kinds of microbes live in one sample. The left column shows the share of each. The right column shows the real amount.]{lang=en} [چهار نوع میکروب در یک نمونه زندگی می‌کنن. ستون چپ سهم هرکدوم رو نشان می‌ده. ستون راست مقدار واقعی را.]{lang=fa}
 
 :::
 
@@ -129,7 +129,7 @@ page-layout: custom
 
 ::: {.step v="0.6"}
 
-[Sequencing usually gives shares, not amounts. So when a paper says a microbe went down, ask: down compared with what?]{lang=en} [توالی‌یابی معمولاً سهم را می‌دهد، نه مقدار را. پس وقتی مقاله‌ای می‌گوید میکروبی کم شد، بپرس: کم نسبت به چه؟]{lang=fa}
+[Sequencing usually gives shares, not amounts. So when a paper says a microbe went down, ask: down compared with what?]{lang=en} [توالی‌یابی معمولا سهم رو می‌ده، نه مقدار را. پس وقتی مقاله‌ای می‌گه میکروبی کم شد، بپرس: کم نسبت به چه؟]{lang=fa}
 
 :::
 
@@ -139,15 +139,15 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Who holds it together?]{lang=en} [چه کسی همه را به هم وصل کرده؟]{lang=fa} {#network-and-pathway-analysis}
+## [Who holds it together?]{lang=en} [کی همه رو به هم وصل کرده؟]{lang=fa} {#network-and-pathway-analysis}
 
-[Genes and proteins work in groups. A line here means two of them work together. The orange one knows almost everybody.]{lang=en} [ژن‌ها و پروتئین‌ها گروهی کار می‌کنند. هر خط یعنی دو تا از آن‌ها با هم کار دارند. نارنجی تقریباً همه را می‌شناسد.]{lang=fa}
+[Genes and proteins work in groups. A line here means two of them work together. The orange one knows almost everybody.]{lang=en} [ژن‌ها و پروتئین‌ها گروهی کار می‌کنن. هر خط یعنی دو تا از اون‌ها با هم کار دارند. نارنجی تقریبا همه رو می‌شناسد.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Take it away and the network falls into pieces. Such a point is called a hub. A damaged hub can matter more than many damaged edges.]{lang=en} [آن را بردار، شبکه تکه‌تکه می‌شود. به چنین نقطه‌ای هاب می‌گویند. آسیب به یک هاب می‌تواند از آسیب به چند نقطهٔ کناری مهم‌تر باشد.]{lang=fa}
+[Take it away and the network falls into pieces. Such a point is called a hub. A damaged hub can matter more than many damaged edges.]{lang=en} [اون رو بردار، شبکه تکه‌تکه می‌شه. به چنین نقطه‌ای هاب می‌گن. آسیب به یک هاب می‌تونه از آسیب به چند نقطه کناری مهم‌تر باشد.]{lang=fa}
 
 :::
 
@@ -163,29 +163,29 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[**Genomes.** Open a small public example in IGV. Find one difference and look at the reads that support it. Would you still believe it with half of them?]{lang=en} [**ژنوم.** یک نمونهٔ کوچک عمومی را در IGV باز کن. یک تفاوت پیدا کن و خوانش‌های پشتیبانش را ببین. اگر نصف آن‌ها نبود، باز هم باورش می‌کردی؟]{lang=fa}
+[**Genomes.** Open a small public example in IGV. Find one difference and look at the reads that support it. Would you still believe it with half of them?]{lang=en} [**ژنوم.** یک نمونه کوچک عمومی رو در نمایشگر ژنوم (IGV) باز کن. یک تفاوت پیدا کن و خوانش‌های پشتیبانش رو ببین. اگه نصف اون‌ها نبود، باز هم باورش می‌کردی؟]{lang=fa}
 
-[**Expression.** Take one small public RNA study. Repeat a single comparison. Then leave one sample out and see whether the answer stays.]{lang=en} [**بیان ژن.** یک مطالعهٔ کوچک و عمومی RNA بردار. فقط یک مقایسه را تکرار کن. بعد یک نمونه را کنار بگذار و ببین جواب می‌ماند یا نه.]{lang=fa}
+[**Expression.** Take one small public RNA study. Repeat a single comparison. Then leave one sample out and see whether the answer stays.]{lang=en} [**بیان ژن.** یک مطالعه کوچک و عمومی آران‌ای بردار. فقط یک مقایسه رو تکرار کن. بعد یک نمونه رو کنار بذار و ببین جواب می‌مونه یا نه.]{lang=fa}
 
-[**Proteins.** Compare the amount of a few proteins in two conditions. Count how many values are missing before you compare the rest.]{lang=en} [**پروتئین.** مقدار چند پروتئین را در دو حالت مقایسه کن. پیش از مقایسه بشمار چند مقدار گم شده است.]{lang=fa}
+[**Proteins.** Compare the amount of a few proteins in two conditions. Count how many values are missing before you compare the rest.]{lang=en} [**پروتئین.** مقدار چند پروتئین رو در دو حالت مقایسه کن. پیش از مقایسه بشمار چند مقدار گم شده است.]{lang=fa}
 
 :::::
 
 ::::: {.plain .papers}
 
-## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
 
 - [Current best practices in single-cell RNA-seq analysis: a tutorial](https://doi.org/10.15252/msb.20188746)
 
   [Luecken, Theis. Molecular Systems Biology, 2019]{.by}
 
-  [The clearest first tutorial for single-cell data.]{lang=en} [روشن‌ترین آموزش برای شروع کار با دادهٔ تک‌سلول.]{lang=fa}
+  [The clearest first tutorial for single-cell data.]{lang=en} [روشن‌ترین آموزش برای شروع کار با داده تک‌سلول.]{lang=fa}
 
 - [Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2](https://doi.org/10.1186/s13059-014-0550-8)
 
   [Love, Huber, Anders. Genome Biology, 2014]{.by}
 
-  [How to compare gene counts when you only have a few samples.]{lang=en} [وقتی فقط چند نمونه داری، شمارش ژن‌ها را چطور مقایسه کنی.]{lang=fa}
+  [How to compare gene counts when you only have a few samples.]{lang=en} [وقتی فقط چند نمونه داری، شمارش ژن‌ها رو چطور مقایسه کنی.]{lang=fa}
 
 - [The complete sequence of a human genome](https://doi.org/10.1126/science.abj6987)
 

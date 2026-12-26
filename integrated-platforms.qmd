@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="road"}
 
-# [How do you finish a job that is too long for one computer?]{lang=en} [کاری را که برای یک کامپیوتر زیادی بزرگ است، چطور تمام می‌کنی؟]{lang=fa}
+# [How do you finish a job that is too long for one computer?]{lang=en} [کاری رو که برای یک کامپیوتر زیادی بزرگ است، چطور تمام می‌کنی؟]{lang=fa}
 
-[Split it into stations. Save the result at each one. Write down exactly how it was done.]{lang=en} [آن را به چند ایستگاه تقسیم کن. نتیجهٔ هر ایستگاه را ذخیره کن. دقیق بنویس چطور انجام شد.]{lang=fa}
+[Split it into stations. Save the result at each one. Write down exactly how it was done.]{lang=en} [اون رو به چند ایستگاه تقسیم کن. نتیجه هر ایستگاه رو ذخیره کن. دقیق بنویس چطور انجام شد.]{lang=fa}
 
 :::::
 
@@ -19,21 +19,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Nobody rode the whole way.]{lang=en} [هیچ‌کس همهٔ راه را نمی‌رفت.]{lang=fa} {#workflow-management-systems}
+## [Nobody rode the whole way.]{lang=en} [هیچ‌کس همه راه رو نمی‌رفت.]{lang=fa} {#workflow-management-systems}
 
-[The Royal Road joined Sardis to Susa, about 2,500 kilometres. There were stations along the way. Drag the rider.]{lang=en} [راه شاهی سارد را به شوش وصل می‌کرد، حدود ۲۵۰۰ کیلومتر. در طول راه ایستگاه‌هایی بود. سوار را بکش.]{lang=fa}
+[I’ll take you along the [Royal Road](https://www.livius.org/articles/concept/royal-road/) from Sardis in present-day Turkey to Susa in Iran. Imagine a relay race stretching some 1,550 miles. Drag the rider from one station to the next.]{lang=en} [بیا با هم از سارد تا شوش بریم. [راه شاهی](https://www.livius.org/articles/concept/royal-road/) این دو شهر رو به هم وصل می‌کرد. مسیر حدود ۲۵۰۰ کیلومتر بود. سوار رو تا ایستگاه بعدی بکش.]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[Herodotus wrote that royal messengers passed the letter from one rider to the next. Each rider had to know only one part of the road.]{lang=en} [هرودوت نوشته است پیک‌های شاهی نامه را دست‌به‌دست می‌رساندند. هر سوار فقط باید یک بخش از راه را می‌شناخت.]{lang=fa}
+[In [Herodotus’s account](https://lexundria.com/hdt/8.98/mcly), one rider hands the message to the next. The letter plays the part of a relay baton. What gets handed off in a data analysis?]{lang=en} [توی [روایت هرودوت](https://lexundria.com/hdt/8.98/mcly) هر پیک نامه رو به سوار بعدی می‌ده. به نظرت توی تحلیل داده، چی جای نامه رو می‌گیره؟]{lang=fa}
 
 :::
 
 ::: {.step v="0.8"}
 
-[A pipeline works in the same way: read, check, align, count, report. Every station saves its result. If one fails, you start again from there and not from the beginning.]{lang=en} [پایپ‌لاین هم همین‌طور کار می‌کند: خواندن، بررسی، هم‌ترازی، شمارش، گزارش. هر ایستگاه نتیجه‌اش را ذخیره می‌کند. اگر یکی خراب شد، از همان‌جا دوباره شروع می‌کنی، نه از اول.]{lang=fa}
+[A pipeline works in the same way: read, check, align, count, report. Every station saves its result. If one fails, you start again from there and not from the beginning.]{lang=en} [گردش کار هم همین‌طور کار می‌کنه: خواندن، بررسی، هم‌ترازی، شمارش، گزارش. هر ایستگاه نتیجه‌اش رو ذخیره می‌کنه. اگه یکی خراب شد، از همان‌جا دوباره شروع می‌کنی، نه از اول.]{lang=fa}
 
 :::
 
@@ -43,15 +43,15 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کند!]{lang=fa} {#devops-for-bioinformatics}
+## [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کنه!]{lang=fa} {#devops-for-bioinformatics}
 
-[The same data and the same code, but two different answers. The tools on the two computers have different versions.]{lang=en} [داده یکی است و کد هم یکی، ولی دو جواب متفاوت داریم. نسخهٔ ابزارها روی دو کامپیوتر فرق دارد.]{lang=fa}
+[The same data and the same code, but two different answers. The tools on the two computers have different versions.]{lang=en} [داده یکی است و کد هم یکی، ولی دو جواب متفاوت داریم. نسخه ابزارها روی دو کامپیوتر فرق دارد.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Put the tools in a box and send the box together with the code. The answers match. The box is called a container. Docker and Apptainer make them.]{lang=en} [ابزارها را داخل یک جعبه بگذار و جعبه را همراه کد بفرست. جواب‌ها یکی می‌شوند. اسم این جعبه کانتینر است. داکر و اپتینر آن را می‌سازند.]{lang=fa}
+[Put the tools in a box and send the box together with the code. The answers match. The box is called a [container](https://docs.docker.com/get-started/). [Docker](https://docs.docker.com/get-started/) and Apptainer make them.]{lang=en} [ابزارها رو داخل یک جعبه بذار و جعبه رو همراه کد بفرست. جواب‌ها یکی می‌شن. اسم این جعبه [کانتینر](https://docs.docker.com/get-started/) است. [داکر](https://docs.docker.com/get-started/) و اپتینر اون رو می‌سازند.]{lang=fa}
 
 :::
 
@@ -61,21 +61,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تمام می‌کنند؟]{lang=fa} {#high-performance-computing-hpc}
+## [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تمام می‌کنن؟]{lang=fa} {#high-performance-computing-hpc}
 
-[One worker has 24 small tasks. Each takes an hour. Starting and joining the results takes six more hours.]{lang=en} [یک کارگر ۲۴ کار کوچک دارد. هرکدام یک ساعت طول می‌کشد. شروع کردن و جمع کردن نتیجه‌ها هم شش ساعت دیگر می‌برد.]{lang=fa}
+[One worker has 24 small tasks. Each takes an hour. Starting and joining the results takes six more hours.]{lang=en} [یک کارگر ۲۴ کار کوچک دارد. هرکدوم یک ساعت طول می‌کشد. شروع کردن و جمع کردن نتیجه‌ها هم شش ساعت دیگر می‌برد.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[With twelve workers the middle becomes very short. The start and the end do not. So the whole job goes from 30 hours to 8, not to 2 and a half.]{lang=en} [با دوازده کارگر، بخش وسط خیلی کوتاه می‌شود. شروع و پایان نه. پس کل کار از ۳۰ ساعت به ۸ ساعت می‌رسد، نه به دو ساعت و نیم.]{lang=fa}
+[With twelve workers the middle becomes very short. The start and the end do not. So the whole job goes from 30 hours to 8, not to 2 and a half.]{lang=en} [با دوازده کارگر، بخش وسط خیلی کوتاه می‌شه. شروع و پایان نه. پس کل کار از ۳۰ ساعت به ۸ ساعت می‌رسه، نه به دو ساعت و نیم.]{lang=fa}
 
 :::
 
 ::: {.step v="0.3"}
 
-[[]{#cloud-computing-and-data-management}A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی را یک‌جا به تو می‌دهد. فضای ابری آن‌ها را ساعتی اجاره می‌دهد. اول یک کار کوچک را امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شوند.]{lang=fa}
+[[]{#cloud-computing-and-data-management}A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی رو یک‌جا به تو می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یک کار کوچک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.]{lang=fa}
 
 :::
 
@@ -85,21 +85,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گوید.]{lang=fa} {#data-visualization-techniques}
+## [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گه.]{lang=fa} {#data-visualization-techniques}
 
-[Two numbers: 96 and 98. The chart starts at zero, and the bars look almost the same. They are almost the same.]{lang=en} [دو عدد داریم: ۹۶ و ۹۸. نمودار از صفر شروع می‌شود و ستون‌ها تقریباً هم‌اندازه‌اند. واقعاً هم تقریباً برابرند.]{lang=fa}
+[Two numbers: 96 and 98. The chart starts at zero, and the bars look almost the same. They are almost the same.]{lang=en} [دو عدد داریم: ۹۶ و ۹۸. نمودار از صفر شروع می‌شه و ستون‌ها تقریبا هم‌اندازه‌اند. واقعا هم تقریبا برابرند.]{lang=fa}
 
 :::
 
 ::: {.step v="0.98"}
 
-[Move the start of the axis up. Not one number has changed, but the right bar now looks far taller.]{lang=en} [شروع محور را بالا ببر. هیچ عددی عوض نشده، ولی ستون راست حالا خیلی بلندتر دیده می‌شود.]{lang=fa}
+[Move the start of the axis up. Not one number has changed, but the right bar now looks far taller.]{lang=en} [شروع محور رو بالا ببر. هیچ عددی عوض نشده، ولی ستون راست حالا خیلی بلندتر دیده می‌شه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.3"}
 
-[When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.]{lang=en} [هر وقت ستون دیدی، اول پایین محور را نگاه کن. وقتی خودت می‌کشی، نقطه‌ها را هم نشان بده تا دیگران ببینند پشت ستون چیست.]{lang=fa}
+[When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.]{lang=en} [هر وقت ستون دیدی، اول پایین محور رو نگاه کن. وقتی خودت می‌کشی، نقطه‌ها رو هم نشان بده تا دیگران ببینند پشت ستون چیست.]{lang=fa}
 
 :::
 
@@ -109,27 +109,27 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Take one small analysis you did by hand. Write it as three steps, each reading one file and writing one file. Delete the last file and run it again.]{lang=en} [یک تحلیل کوچک را که دستی انجام داده‌ای بردار. آن را در سه قدم بنویس، هر قدم یک فایل بخواند و یک فایل بنویسد. فایل آخر را پاک کن و دوباره اجرا کن.]{lang=fa}
+[Take one small analysis you did by hand. Write it as three steps, each reading one file and writing one file. Delete the last file and run it again.]{lang=en} [یک تحلیل کوچک رو که دستی انجام داده‌ای بردار. اون رو در سه قدم بنویس، هر قدم یک فایل بخوند و یک فایل بنویسد. فایل آخر رو پاک کن و دوباره اجرا کن.]{lang=fa}
 
-[If it comes back the same, you have built your first pipeline.]{lang=en} [اگر همان برگشت، اولین پایپ‌لاینت را ساخته‌ای.]{lang=fa}
+[If it comes back the same, you have built your first pipeline.]{lang=en} [اگه همون برگشت، اولین گردش کارت رو ساخته‌ای.]{lang=fa}
 
 :::::
 
 ::::: {.plain .papers}
 
-## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
 
 - [Nextflow enables reproducible computational workflows](https://doi.org/10.1038/nbt.3820)
 
   [Di Tommaso and others. Nature Biotechnology, 2017]{.by}
 
-  [Pipelines that give the same answer on every computer.]{lang=en} [پایپ‌لاین‌هایی که روی هر کامپیوتر همان جواب را می‌دهند.]{lang=fa}
+  [Pipelines that give the same answer on every computer.]{lang=en} [گردش کارهایی که روی هر کامپیوتر همون جواب رو می‌دن.]{lang=fa}
 
 - [Sustainable data analysis with Snakemake](https://doi.org/10.12688/f1000research.29032.2)
 
   [Mölder and others. F1000Research, 2021]{.by}
 
-  [Another way to write pipelines, close to Python.]{lang=en} [راه دیگری برای نوشتن پایپ‌لاین، نزدیک به پایتون.]{lang=fa}
+  [Another way to write pipelines, close to Python.]{lang=en} [راه دیگری برای نوشتن گردش کار، نزدیک به پایتون.]{lang=fa}
 
 - [Bioconda: sustainable and comprehensive software distribution for the life sciences](https://doi.org/10.1038/s41592-018-0046-7)
 
@@ -141,13 +141,13 @@ page-layout: custom
 
   [Weissgerber and others. PLOS Biology, 2015]{.by}
 
-  [Why you should show the points behind the bars.]{lang=en} [چرا باید نقطه‌های پشت ستون‌ها را نشان بدهی.]{lang=fa}
+  [Why you should show the points behind the bars.]{lang=en} [چرا باید نقطه‌های پشت ستون‌ها رو نشان بدهی.]{lang=fa}
 
 - [The FAIR Guiding Principles](https://doi.org/10.1038/sdata.2016.18)
 
   [Wilkinson and others. Scientific Data, 2016]{.by}
 
-  [How to share data so that others can really use it.]{lang=en} [چطور داده را به اشتراک بگذاری که دیگران واقعاً بتوانند استفاده کنند.]{lang=fa}
+  [How to share data so that others can really use it.]{lang=en} [چطور داده رو به اشتراک بگذاری که دیگران واقعا بتوانند استفاده کنند.]{lang=fa}
 
 :::::
 

@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="reader"}
 
-# [If a machine can do the work, what is left for you?]{lang=en} [اگر ماشین کار را انجام می‌دهد، برای تو چه می‌ماند؟]{lang=fa}
+# [If a machine can do the work, what is left for you?]{lang=en} [اگه هوش مصنوعی کد رو بنویسه، چه کاری با تو می‌مونه؟]{lang=fa}
 
-[Choosing the question. And noticing when the answer is wrong.]{lang=en} [انتخاب سؤال. و فهمیدن اینکه جواب کِی اشتباه است.]{lang=fa}
+[Choosing the question. And noticing when the answer is wrong.]{lang=en} [انتخاب سوال. و فهمیدن اینکه جواب کی اشتباه است.]{lang=fa}
 
 :::::
 
@@ -19,21 +19,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [A machine learns to read clay.]{lang=en} [ماشینی که خواندن گِل را یاد می‌گیرد.]{lang=fa} {#ai-reads-tablets}
+## [A machine learns to read clay.]{lang=en} [ماشینی که خواندن گل رو یاد می‌گیره.]{lang=fa} {#ai-reads-tablets}
 
-[Researchers in Chicago taught a computer to recognise signs on tablets from Persepolis. In their test, the right sign was among its first five guesses about 80 times in 100.]{lang=en} [پژوهشگران در شیکاگو به کامپیوتر یاد دادند نشانه‌های لوح‌های تخت‌جمشید را بشناسد. در آزمون آن‌ها، نشانهٔ درست در حدود ۸۰ مورد از هر ۱۰۰ مورد بین پنج حدس اولش بود.]{lang=fa}
+[[Researchers in Chicago](https://arxiv.org/abs/2306.01268) taught a computer to recognise signs on tablets from Persepolis. In their test, the right sign was among its first five guesses about 80 times in 100.]{lang=en} [[پژوهشگران در شیکاگو](https://arxiv.org/abs/2306.01268) به کامپیوتر یاد دادند نشانه‌های لوح‌های تخت‌جمشید رو بشناسد. در آزمون اون‌ها، نشانه درست در حدود ۸۰ مورد از هر ۱۰۰ مورد بین پنج حدس اولش بود.]{lang=fa}
 
 :::
 
 ::: {.step v="0.02"}
 
-[Our small copy is invented. If you accept every guess, you also accept the mistakes, shown in orange.]{lang=en} [نمونهٔ کوچک ما ساختگی است. اگر همهٔ حدس‌ها را قبول کنی، اشتباه‌ها را هم قبول کرده‌ای. آن‌ها نارنجی‌اند.]{lang=fa}
+[Our small copy is invented. If you accept every guess, you also accept the mistakes, shown in orange.]{lang=en} [نمونه کوچک ما ساختگی است. اگه همه حدس‌ها رو قبول کنی، اشتباه‌ها رو هم قبول کرده‌ای. اون‌ها نارنجی‌اند.]{lang=fa}
 
 :::
 
 ::: {.step v="0.45"}
 
-[Ask for more certainty. Fewer signs are read, and fewer are wrong. The rest goes to a person who knows the language. You choose where that line is.]{lang=en} [اطمینان بیشتری بخواه. نشانه‌های کمتری خوانده می‌شود و اشتباه هم کمتر می‌شود. بقیه به کسی می‌رسد که زبان را بلد است. تو تعیین می‌کنی مرز کجا باشد.]{lang=fa}
+[Ask for more certainty. Fewer signs are read, and fewer are wrong. The rest goes to a person who knows the language. You choose where that line is.]{lang=en} [اطمینان بیشتری بخواه. نشانه‌های کمتری خوانده می‌شه و اشتباه هم کمتر می‌شه. بقیه به کسی می‌رسه که زبان رو بلد است. تو تعیین می‌کنی مرز کجا باشد.]{lang=fa}
 
 :::
 
@@ -45,19 +45,19 @@ page-layout: custom
 
 ## [Compare it with a lazy guess.]{lang=en} [با یک حدس تنبل مقایسه‌اش کن.]{lang=fa} {#the-lazy-guess}
 
-[A clever model predicts what happens when a gene is switched off. A lazy one always gives the average of all experiments. Here the clever one is clearly better.]{lang=en} [یک مدل باهوش پیش‌بینی می‌کند با خاموش شدن یک ژن چه می‌شود. یک مدل تنبل همیشه میانگین همهٔ آزمایش‌ها را می‌گوید. اینجا مدل باهوش آشکارا بهتر است.]{lang=fa}
+[A clever model predicts what happens when a gene is switched off. A lazy one always gives the average of all experiments. Here the clever one is clearly better.]{lang=en} [یک مدل باهوش پیش‌بینی می‌کنه با خاموش شدن یک ژن چه می‌شه. یک مدل تنبل همیشه میانگین همه آزمایش‌ها رو می‌گه. اینجا مدل باهوش آشکارا بهتر است.]{lang=fa}
 
 :::
 
 ::: {.step v="0.95"}
 
-[Now suppose all the experiments share the same stress. The lazy guess scores high too. A good score no longer means that the model understood anything.]{lang=en} [حالا فرض کن همهٔ آزمایش‌ها یک استرس مشترک دارند. حدس تنبل هم نمرهٔ بالا می‌گیرد. دیگر نمرهٔ خوب به این معنی نیست که مدل چیزی فهمیده است.]{lang=fa}
+[Now suppose all the experiments share the same stress. [The lazy guess scores high too](https://doi.org/10.1038/s41587-025-02777-8). A good score no longer means that the model understood anything.]{lang=en} [حالا فرض کن همه آزمایش‌ها یک استرس مشترک دارند. [حدس تنبل هم نمره بالا می‌گیره](https://doi.org/10.1038/s41587-025-02777-8). دیگر نمره خوب به این معنی نیست که مدل چیزی فهمیده است.]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[So whenever you see a high score, ask one short question: compared with what?]{lang=en} [پس هر وقت نمرهٔ بالایی دیدی، یک سؤال کوتاه بپرس: در مقایسه با چه؟]{lang=fa}
+[So whenever you see a high score, ask one short question: compared with what?]{lang=en} [پس هر وقت نمره بالایی دیدی، یک سوال کوتاه بپرس: در مقایسه با چه؟]{lang=fa}
 
 :::
 
@@ -67,29 +67,41 @@ page-layout: custom
 
 ## [Four habits that stay useful]{lang=en} [چهار عادت که همیشه به درد می‌خورند]{lang=fa} {#habits}
 
-[**Look.** What was really measured? In which tissue, at what time, with what tool?]{lang=en} [**ببین.** واقعاً چه چیزی اندازه گرفته شده؟ در کدام بافت، چه وقت، با چه ابزاری؟]{lang=fa}
+[**Look.** What was really measured? In which tissue, at what time, with what tool?]{lang=en} [**ببین.** واقعا چی اندازه گرفته شده؟ توی کدوم بافت، چه وقت، با چه ابزاری؟]{lang=fa}
 
-[**Doubt.** What else could explain it? Write that second explanation down.]{lang=en} [**شک کن.** چه چیز دیگری می‌تواند توضیحش بدهد؟ آن توضیح دوم را بنویس.]{lang=fa}
+[**Doubt.** What else could explain it? Write that second explanation down.]{lang=en} [**شک کن.** چه چیز دیگری می‌تونه توضیحش بدهد؟ آن توضیح دوم رو بنویس.]{lang=fa}
 
-[**Build.** Make the smallest test that could prove you wrong. Let AI help you write it, and check every step yourself.]{lang=en} [**بساز.** کوچک‌ترین آزمونی را بساز که بتواند نشان دهد اشتباه می‌کنی. بگذار هوش مصنوعی در نوشتنش کمک کند و هر قدم را خودت بررسی کن.]{lang=fa}
+[**Build.** Make the smallest test that could prove you wrong. Let AI help you write it, and check every step yourself.]{lang=en} [**بساز.** کوچک‌ترین آزمونی رو بساز که بتواند نشان دهد اشتباه می‌کنی. بذار هوش مصنوعی در نوشتنش کمک کند و هر قدم رو خودت بررسی کن.]{lang=fa}
 
-[**Change your mind.** Keep a note of what surprised you. That is where learning happens.]{lang=en} [**نظرت را عوض کن.** چیزی را که غافلگیرت کرد یادداشت کن. یادگیری همان‌جا اتفاق می‌افتد.]{lang=fa}
+[**Change your mind.** Keep a note of what surprised you. That is where learning happens.]{lang=en} [**نظرت رو عوض کن.** چیزی رو که غافلگیرت کرد یادداشت کن. یادگیری همان‌جا اتفاق می‌افتد.]{lang=fa}
 
 :::::
 
 ::::: {.plain}
 
+## [Would you trust this AI answer?]{lang=en} [این جواب هوش مصنوعی رو قبول می‌کنی؟]{lang=fa} {#check-ai}
+
+[Imagine you measured 100 cells from one donor and 900 from another. Your AI assistant says “We have 1,000 independent donors, so we can be very confident.” What would you check before you use its code?]{lang=en} [فرض کن از یه نفر ۱۰۰ سلول و از یه نفر دیگه ۹۰۰ سلول داری. دستیار هوش مصنوعی (AI) می‌گه «هزار اهداکننده مستقل داریم، پس خیال‌مون از نتیجه راحته». قبل از اینکه کدش رو به کار بگیری، کجای جواب رو بررسی می‌کنی؟]{lang=fa}
+
+<details class="more"><summary><span lang="fa">حدست رو با جواب میرزا مقایسه کن</span><span lang="en">Compare your guess with Mirza’s</span></summary>
+
+[There are two donors. A row represents a cell. Try asking your assistant to count distinct donor IDs, show the number of cells per donor and explain what happens if one row is copied twice. Your donor count should stay at two.]{lang=en} [فقط دو نفر داریم. هر ردیف جدول یه سلوله. از دستیار بخواه شناسه‌های متفاوت اهداکننده‌ها رو بشمره، تعداد سلول‌های هر نفر رو نشون بده و بگه اگه یه ردیف رو کپی کنی چی می‌شه. تعداد افراد باید همون دو نفر بمونه.]{lang=fa}
+
+[If you want to compare people, what happens when you pool all the cells? The second person gets nine times the weight of the first. [Try changing the number of cells](spatial-python.qmd#cells-or-animals).]{lang=en} [حالا اگه بخوای آدم‌ها رو مقایسه کنی و از همه سلول‌ها با هم میانگین بگیری چی؟ نفر دوم نه برابر نفر اول روی جواب اثر می‌ذاره. [تعداد سلول‌ها رو تغییر بده](spatial-python.qmd#cells-or-animals).]{lang=fa}
+
+</details>
+
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Before you ask an AI, write your own guess in one sentence. Then ask. Compare the two, and find out why they differ.]{lang=en} [پیش از آنکه از هوش مصنوعی بپرسی، حدس خودت را در یک جمله بنویس. بعد بپرس. دو جواب را مقایسه کن و ببین چرا فرق دارند.]{lang=fa}
+[Before you ask an AI, write your own guess in one sentence. Then ask. Compare the two, and find out why they differ.]{lang=en} [پیش از آنکه از هوش مصنوعی بپرسی، حدس خودت رو در یک جمله بنویس. بعد بپرس. دو جواب رو مقایسه کن و ببین چرا فرق دارند.]{lang=fa}
 
-[It takes one minute, and it keeps the thinking yours.]{lang=en} [یک دقیقه وقت می‌گیرد و فکر کردن را مال خودت نگه می‌دارد.]{lang=fa}
+[It takes one minute, and it keeps the thinking yours.]{lang=en} [یک دقیقه وقت می‌گیره و فکر کردن رو مال خودت نگه می‌دارد.]{lang=fa}
 
 :::::
 
 ::::: {.plain .papers}
 
-## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
 
 - [Rethinking bioinformatics expertise in the era of artificial intelligence](https://doi.org/10.1038/s41746-026-02777-1)
 
@@ -107,17 +119,17 @@ page-layout: custom
 
   [Viñas Torné and others. Nature Biotechnology, 2025]{.by}
 
-  [The lazy guess problem, shown with real data.]{lang=en} [همان مسئلهٔ حدس تنبل، با دادهٔ واقعی.]{lang=fa}
+  [The lazy guess problem, shown with real data.]{lang=en} [همون مساله حدس تنبل، با داده واقعی.]{lang=fa}
 
 - [DeepScribe: Localization and Classification of Elamite Cuneiform Signs Via Deep Learning](https://arxiv.org/abs/2306.01268)
 
   [Williams and others. arXiv, 2023]{.by}
 
-  [The machine that reads the tablets of Persepolis.]{lang=en} [ماشینی که لوح‌های تخت‌جمشید را می‌خواند.]{lang=fa}
+  [The machine that reads the tablets of Persepolis.]{lang=en} [ماشینی که لوح‌های تخت‌جمشید رو می‌خونه.]{lang=fa}
 
 :::::
 
-<details class="more"><summary><span lang="en">The longer reading guide, with dates and limits</span><span lang="fa">راهنمای بلندتر، همراه با تاریخ و محدودیت‌ها</span></summary>
+<details class="more"><summary><span lang="en">The longer reading guide, with dates and limits</span><span lang="fa">راهنمای کامل‌تر، همراه با تاریخ و محدودیت‌ها</span></summary>
 
 :::: {.keep}
 

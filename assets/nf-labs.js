@@ -16,7 +16,7 @@ ${hot === 2 ? '>' : ' '}    input = 'data/greetings.csv'
 ${hot === 2 ? '>' : ' '}    batch = 'batch'
 ${hot === 2 ? '>' : ' '}    character = '«who:turkey|tux|stegosaurus|cow»'
 ${hot === 2 ? '>' : ' '}}`;
-  const config = (q) => ({ procs: ALL, items: THREE, who: ['turkey', 'tux', 'stegosaurus', 'cow'][q.who], slots: q.cpus ? 1 : 2, box: 'docker', noTool: q.docker === 1, say: q.docker === 1 ? ['No box, no cowpy. The last step cannot find its tool.', 'جعبه نیست، پس cowpy هم نیست. قدم آخر ابزارش را پیدا نمی‌کند.'] : q.cpus ? ['Two processors for each task, so fewer tasks fit side by side.', 'هر کار دو پردازنده می‌گیرد، پس کارهای کمتری کنار هم جا می‌شوند.'] : ['Tap the last box in the picture to see who is talking.', 'روی آخرین جعبهٔ تصویر بزن تا ببینی چه کسی حرف می‌زند.'] });
+  const config = (q) => ({ procs: ALL, items: THREE, who: ['turkey', 'tux', 'stegosaurus', 'cow'][q.who], slots: q.cpus ? 1 : 2, box: 'docker', noTool: q.docker === 1, say: q.docker === 1 ? ['No box, no cowpy. The last step cannot find its tool.', 'جعبه نیست، پس cowpy هم نیست. قدم آخر ابزارش رو پیدا نمی‌کنه.'] : q.cpus ? ['Two processors for each task, so fewer tasks fit side by side.', 'هر کار دو پردازنده می‌گیره، پس کارهای کمتری کنار هم جا می‌شن.'] : ['Tap the last box in the picture to see who is talking.', 'روی آخرین جعبه تصویر بزن تا ببینی کی حرف می‌زند.'] });
   window.NF_LABS = {
     /* Run, part 1 */
     hello: { cmd: "nextflow run 1-hello.nf --input 'Hello World!'" },
@@ -32,7 +32,7 @@ ${hot === 2 ? '>' : ' '}}`;
      input = 'data/greetings.csv'
  }
  
->workflow.output.mode = '«mode:symlink|copy»'`, sim: (q) => ({ links: q.mode ? 'copy' : 'symlink', say: q.mode ? ['A real copy. Clean up as much as you like.', 'یک نسخهٔ واقعی. هرچقدر خواستی پاک‌سازی کن.'] : ['Only a pointer. Clean the work folder and the file is gone.', 'فقط یک نشانی. پوشهٔ work را که پاک کنی، فایل هم رفته است.'] }) },
+>workflow.output.mode = '«mode:symlink|copy»'`, sim: (q) => ({ links: q.mode ? 'copy' : 'symlink', say: q.mode ? ['A real copy. Clean up as much as you like.', 'یک نسخه واقعی. هرچقدر خواستی پاک‌سازی کن.'] : ['Only a pointer. Clean the work folder and the file is gone.', 'فقط یک نشانی. پوشه کار (`work`) رو که پاک کنی، فایل هم رفته است.'] }) },
     /* Run, part 3 */
     timeline: { cmd: 'nextflow run main.nf --input data/greetings.csv -with-timeline' },
     log: { seed: RUNS, view: 'work', cmd: 'nextflow log' }, dry: { seed: RUNS, view: 'work', cmd: 'nextflow clean -before elegant_panini -n' }, clean: { seed: [...RUNS, 'nextflow clean -before elegant_panini -n'], view: 'work', cmd: 'nextflow clean -before elegant_panini -f' },
@@ -54,7 +54,7 @@ ${hot === 2 ? '>' : ' '}}`;
  
  workflow {
 >    sayHello()
- }`, sim: (q) => ({ procs: ['sayHello'], items: [['Hello World!', 'Salam!', 'Hola!'][q.say]], sameName: true, say: ['You changed the script, and the result changed with it.', 'متن را عوض کردی، نتیجه هم عوض شد.'] }) },
+ }`, sim: (q) => ({ procs: ['sayHello'], items: [['Hello World!', 'Salam!', 'Hola!'][q.say]], sameName: true, say: ['You changed the script, and the result changed with it.', 'متن رو عوض کردی، نتیجه هم عوض شد.'] }) },
     input: { code: `
  params {
 >    input: String = '«say:Hola mundo!|Salam!|Hello!»'
@@ -75,7 +75,7 @@ ${hot === 2 ? '>' : ' '}}`;
  
  workflow {
 >    sayHello(params.input)
- }`, sim: (q) => ({ procs: ['sayHello'], items: [['Hola mundo!', 'Salam!', 'Hello!'][q.say]], sameName: true, say: ['The process did not change. Only its input did.', 'خودِ پردازه عوض نشد. فقط ورودی‌اش عوض شد.'] }) },
+ }`, sim: (q) => ({ procs: ['sayHello'], items: [['Hola mundo!', 'Salam!', 'Hello!'][q.say]], sameName: true, say: ['The process did not change. Only its input did.', 'خود پردازه عوض نشد. فقط ورودی‌اش عوض شد.'] }) },
     output: { code: `
  workflow {
      main:
@@ -90,7 +90,7 @@ ${hot === 2 ? '>' : ' '}}`;
 >        path 'hello_world'
 >        mode '«mode:copy|symlink»'
      }
- }`, sim: (q) => ({ links: q.mode ? 'symlink' : 'copy', say: q.mode ? ['A pointer saves space, until the work folder is cleaned.', 'نشانی جای کمتری می‌گیرد، تا وقتی پوشهٔ work پاک شود.'] : ['Copy the results you want to keep.', 'نتیجه‌هایی را که می‌خواهی نگه داری، کپی کن.'] }) },
+ }`, sim: (q) => ({ links: q.mode ? 'symlink' : 'copy', say: q.mode ? ['A pointer saves space, until the work folder is cleaned.', 'نشانی جای کمتری می‌گیره، تا وقتی پوشه کار (`work`) پاک شود.'] : ['Copy the results you want to keep.', 'نتیجه‌هایی رو که می‌خوای نگه داری، کپی کن.'] }) },
     /* Build, part 2 */
     channel: { code: `
  process sayHello {
@@ -105,7 +105,7 @@ ${hot === 2 ? '>' : ' '}}`;
  workflow {
 >    greeting_ch = channel.of(«items:'Hello', 'Bonjour', 'Hola'|'Hello'»)
 >    sayHello(greeting_ch)
- }`, sim: (q) => ({ procs: ['sayHello'], items: q.items ? ['Hello'] : THREE, sameName: !q.name, say: q.items ? ['One thing in the channel, one task.', 'یک چیز در کانال، یک کار.'] : q.name ? ['Three tasks, three files. Nobody writes over anybody.', 'سه کار، سه فایل. هیچ‌کس روی دیگری نمی‌نویسد.'] : ['Three results with one name. In the results folder, only one survives. Tap the file name.', 'سه نتیجه با یک اسم. در پوشهٔ نتیجه‌ها فقط یکی می‌ماند. روی اسم فایل بزن.'] }) },
+ }`, sim: (q) => ({ procs: ['sayHello'], items: q.items ? ['Hello'] : THREE, sameName: !q.name, say: q.items ? ['One thing in the channel, one task.', 'یک چیز در کانال، یک کار.'] : q.name ? ['Three tasks, three files. Nobody writes over anybody.', 'سه کار، سه فایل. هیچ‌کس روی دیگری نمی‌نویسه.'] : ['Three results with one name. In the results folder, only one survives. Tap the file name.', 'سه نتیجه با یک اسم. در پوشه نتیجه‌ها فقط یکی می‌مونه. روی اسم فایل بزن.'] }) },
     flatten: { code: `
  workflow {
      greetings_array = ['Hello', 'Bonjour', 'Hola']
@@ -125,7 +125,7 @@ ${hot === 2 ? '>' : ' '}}`;
  // data/greetings.csv
  // Hello,English,123
  // Bonjour,French,456
- // Hola,Spanish,789`, sim: (q) => q.cut ? { procs: ['sayHello'], items: ['greetings.csv'], packet: ['greetings.csv'], errText: 'File `data/greetings.csv-output.txt` is outside the scope\nof the process work directory', say: ['Only the name of the file went in. Nobody opened it.', 'فقط اسم فایل وارد شد. کسی بازش نکرد.'] } : q.map ? { procs: ['sayHello'], items: THREE.map((w, i) => [w, ['English', 'French', 'Spanish'][i], String(123 + i * 333)]), packet: ['Bonjour', 'French', '456'], say: ['Each row is still a packet of three. Take the first column.', 'هر سطر هنوز یک بستهٔ سه‌تایی است. ستون اول را بردار.'] } : { procs: ['sayHello'], items: THREE, say: ['Open the file, cut it into rows, take the first word.', 'فایل را باز کن، سطرسطرش کن، کلمهٔ اول را بردار.'] } },
+ // Hola,Spanish,789`, sim: (q) => q.cut ? { procs: ['sayHello'], items: ['greetings.csv'], packet: ['greetings.csv'], errText: 'File `data/greetings.csv-output.txt` is outside the scope\nof the process work directory', say: ['Only the name of the file went in. Nobody opened it.', 'فقط اسم فایل وارد شد. کسی بازش نکرد.'] } : q.map ? { procs: ['sayHello'], items: THREE.map((w, i) => [w, ['English', 'French', 'Spanish'][i], String(123 + i * 333)]), packet: ['Bonjour', 'French', '456'], say: ['Each row is still a packet of three. Take the first column.', 'هر سطر هنوز یک بسته سه‌تایی است. ستون اول رو بردار.'] } : { procs: ['sayHello'], items: THREE, say: ['Open the file, cut it into rows, take the first word.', 'فایل رو باز کن، سطرسطرش کن، کلمه اول رو بردار.'] } },
     /* Build, part 3 */
     chain: { code: `
  workflow {
@@ -135,13 +135,13 @@ ${hot === 2 ? '>' : ' '}}`;
  
      sayHello(greeting_ch)
 >    convertToUpper(sayHello.out)
- }`, sim: (q) => ({ procs: ['sayHello', 'convertToUpper'], items: q.file ? FIVE : THREE, slots: 2, say: ['Look: the second step starts before the first one has finished everything.', 'ببین: قدم دوم شروع می‌کند، پیش از آنکه قدم اول همه را تمام کرده باشد.'] }) },
+ }`, sim: (q) => ({ procs: ['sayHello', 'convertToUpper'], items: q.file ? FIVE : THREE, slots: 2, say: ['Look: the second step starts before the first one has finished everything.', 'ببین: قدم دوم شروع می‌کنه، پیش از آنکه قدم اول همه رو تمام کرده باشد.'] }) },
     collect: { code: `
  workflow {
      sayHello(greeting_ch)
      convertToUpper(sayHello.out)
 >    collectGreetings(convertToUpper.out«col:|.collect()»)
- }`, sim: (q) => ({ procs: ALL.slice(0, 3), items: THREE, splitCollect: !q.col, say: q.col ? ['Now it waits for everyone, then works once.', 'حالا صبر می‌کند تا همه برسند و بعد یک بار کار می‌کند.'] : ['It ran three times, one for each file. We wanted one. Tap the plus.', 'سه بار اجرا شد، برای هر فایل یک بار. ما یکی می‌خواستیم. روی + بزن.'] }) },
+ }`, sim: (q) => ({ procs: ALL.slice(0, 3), items: THREE, splitCollect: !q.col, say: q.col ? ['Now it waits for everyone, then works once.', 'حالا صبر می‌کنه تا همه برسند و بعد یک بار کار می‌کنه.'] : ['It ran three times, one for each file. We wanted one. Tap the plus.', 'سه بار اجرا شد، برای هر فایل یک بار. ما یکی می‌خواستیم. روی + بزن.'] }) },
     emit: { code: `
  process collectGreetings {
      input:
@@ -195,7 +195,7 @@ ${hot === 2 ? '>' : ' '}}`;
  }
  
  // nextflow.config
->docker.enabled = «docker:false|true»`, sim: (q) => ({ procs: ALL, items: THREE, box: 'docker', who: 'turkey', noTool: !q.docker, say: q.docker ? ['The tool came with its box. Tap the last task.', 'ابزار همراه جعبه‌اش آمد. روی آخرین کار بزن.'] : ['127 means: I cannot find this program. Scroll down in the code and turn Docker on.', '۱۲۷ یعنی: این برنامه را پیدا نمی‌کنم. در کد پایین برو و Docker را روشن کن.'] }) },
+>docker.enabled = «docker:false|true»`, sim: (q) => ({ procs: ALL, items: THREE, box: 'docker', who: 'turkey', noTool: !q.docker, say: q.docker ? ['The tool came with its box. Tap the last task.', 'ابزار همراه جعبه‌اش آمد. روی آخرین کار بزن.'] : ['127 means: I cannot find this program. Scroll down in the code and turn Docker on.', '۱۲۷ یعنی: این برنامه رو پیدا نمی‌کنم. در کد پایین برو و Docker رو روشن کن.'] }) },
     /* Build, part 6 */
     executor: { code: `
  process {
@@ -224,7 +224,7 @@ ${hot === 2 ? '>' : ' '}}`;
      }
  }
  
->// nextflow run main.nf -profile «p:my_laptop|univ_hpc|test»`, sim: (q) => ({ procs: ALL, items: q.p === 2 ? THREE : FIVE, batch: q.p === 2 ? 'test' : 'batch', who: q.p === 2 ? 'tux' : 'turkey', box: q.p === 1 ? 'conda' : 'docker', build: q.p === 1, slots: q.p === 1 ? 99 : 2, cloud: q.p === 1, say: [['On your own machine, with Docker.', 'روی کامپیوتر خودت، با Docker.'], ['On the cluster, with Conda. The pipeline is the same.', 'روی کلاستر، با Conda. پایپ‌لاین همان است.'], ['A small, quick check before the real run.', 'یک امتحان کوچک و سریع، پیش از اجرای اصلی.']][q.p] }) },
+>// nextflow run main.nf -profile «p:my_laptop|univ_hpc|test»`, sim: (q) => ({ procs: ALL, items: q.p === 2 ? THREE : FIVE, batch: q.p === 2 ? 'test' : 'batch', who: q.p === 2 ? 'tux' : 'turkey', box: q.p === 1 ? 'conda' : 'docker', build: q.p === 1, slots: q.p === 1 ? 99 : 2, cloud: q.p === 1, say: [['On your own machine, with Docker.', 'روی کامپیوتر خودت، با Docker.'], ['On the cluster, with Conda. The pipeline is the same.', 'روی کلاستر، با Conda. گردش کار همون است.'], ['A small, quick check before the real run.', 'یک امتحان کوچک و سریع، پیش از اجرای اصلی.']][q.p] }) },
     own: { code: `
  // modules/countCells.nf
  process countCells {
@@ -245,7 +245,7 @@ ${hot === 2 ? '>' : ' '}}`;
  // bin/count_cells.py  (your own script)
  #!/usr/bin/env python3
  import sys, pandas as pd
->print(pd.read_csv(sys.argv[1]).groupby('«by:cell_type|sample»').size().to_csv())`, sim: (q) => ({ procs: ['countCells'], items: ['mouse_1', 'mouse_2', 'mouse_3'], salt: 'own' + q.by, say: ['The same script, once for every mouse.', 'همان اسکریپت، یک بار برای هر موش.'] }) },
+>print(pd.read_csv(sys.argv[1]).groupby('«by:cell_type|sample»').size().to_csv())`, sim: (q) => ({ procs: ['countCells'], items: ['mouse_1', 'mouse_2', 'mouse_3'], salt: 'own' + q.by, say: ['The same script, once for every mouse.', 'همون اسکریپت، یک بار برای هر موش.'] }) },
     /* Intro: an agent as one step */
     agent: { code: `
 >// nextflow run main.nf «again:|-resume»
@@ -268,6 +268,6 @@ ${hot === 2 ? '>' : ' '}}`;
  
      prompt:
      "Is this sample good enough to keep? \${report}"
- }`, sim: (q) => ({ procs: ['qualityReport', 'reviewSample'], items: ['mouse_1', 'mouse_2', 'mouse_3'], again: !!q.again, say: q.again ? ['The old answers were kept. No new questions, no new cost.', 'جواب‌های قبلی نگه داشته شده بود. نه سؤال تازه، نه هزینهٔ تازه.'] : ['The report is made by a normal step. Only the judgement goes to the model.', 'گزارش را یک قدم معمولی می‌سازد. فقط قضاوت به مدل می‌رسد.'] }) },
+ }`, sim: (q) => ({ procs: ['qualityReport', 'reviewSample'], items: ['mouse_1', 'mouse_2', 'mouse_3'], again: !!q.again, say: q.again ? ['The old answers were kept. No new questions, no new cost.', 'جواب‌های قبلی نگه داشته شده بود. نه سوال تازه، نه هزینه تازه.'] : ['The report is made by a normal step. Only the judgement goes to the model.', 'گزارش رو یک قدم معمولی می‌سازه. فقط قضاوت به مدل می‌رسه.'] }) },
   };
 })();

@@ -1,5 +1,5 @@
 ---
-title: "Nextflow: run it | Nextflow را اجرا کن"
+title: "Nextflow: run it | نکست فلو رو اجرا کن"
 toc: false
 number-sections: false
 page-layout: custom
@@ -12,9 +12,9 @@ format:
 
 ::::: {.plain .top}
 
-# [Run your first pipeline]{lang=en} [اولین پایپ‌لاینت را اجرا کن]{lang=fa}
+# [Run your first pipeline]{lang=en} [اولین گردش کارت (Pipeline) رو با نکست فلو اجرا کن]{lang=fa}
 
-[You do not need to write code here. The screen below is a small safe copy: nothing is installed, nothing can break. Change a command and press Enter.]{lang=en} [اینجا لازم نیست کد بنویسی. صفحهٔ پایین یک نمونهٔ کوچک و امن است: چیزی نصب نمی‌شود و چیزی خراب نمی‌شود. فرمان را عوض کن و Enter بزن.]{lang=fa}
+[You do not need to write code here. The screen below is a small safe copy: nothing is installed, nothing can break. Change a command and press Enter.]{lang=en} [اینجا لازم نیست کد بنویسی. صفحه پایین یک نمونه کوچک و امن است: چیزی نصب نمی‌شه و چیزی خراب نمی‌شه. فرمان رو عوض کن و اینتر (Enter) بزن.]{lang=fa}
 
 :::::
 
@@ -22,7 +22,7 @@ format:
 
 ## [Part 1. Run it]{lang=en} [بخش ۱. اجرایش کن]{lang=fa} {#part-1}
 
-[Start, look inside, and do not repeat finished work.]{lang=en} [شروع کن، داخلش را ببین و کار تمام‌شده را تکرار نکن.]{lang=fa}
+[Start, look inside, and do not repeat finished work.]{lang=en} [شروع کن، داخلش رو ببین و کار تمام‌شده رو تکرار نکن.]{lang=fa}
 
 [[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/nextflow_run/01_run_nextflow/){.by}
 
@@ -34,9 +34,9 @@ format:
 
 ## [One command.]{lang=en} [یک فرمان.]{lang=fa} {#hello}
 
-[The file holds one step, sayHello. It writes your words into a file. Two dashes give something to the pipeline.]{lang=en} [این فایل یک قدم دارد: sayHello. کلمه‌های تو را در یک فایل می‌نویسد. دو خط تیره یعنی چیزی را به پایپ‌لاین می‌دهی.]{lang=fa}
+[The file holds one step, sayHello. It writes your words into a file. Two dashes give something to the pipeline.]{lang=en} [این فایل یک قدم دارد: sayHello. کلمه‌های تو رو در یک فایل می‌نویسه. دو خط تیره یعنی چیزی رو به گردش کار می‌دهی.]{lang=fa}
 
-[Change the words between the quotes and press Enter.]{lang=en} [کلمه‌های بین دو نقل‌قول را عوض کن و Enter بزن.]{lang=fa}
+[Change the words between the quotes and press Enter.]{lang=en} [کلمه‌های بین دو نقل‌قول رو عوض کن و اینتر بزن.]{lang=fa}
 
 :::
 
@@ -44,17 +44,17 @@ format:
 
 ## [Every task has a room.]{lang=en} [هر کار یک اتاق دارد.]{lang=fa} {#work-folder}
 
-[The code in brackets, like 6d/740edd, is an address. There you find the exact command that ran, its messages, and its result.]{lang=en} [کد داخل کروشه، مثل 6d/740edd، یک نشانی است. آنجا همان فرمانی که اجرا شد، پیام‌هایش و نتیجه‌اش را پیدا می‌کنی.]{lang=fa}
+[The code in brackets, like 6d/740edd, is an address. There you find the exact command that ran, its messages, and its result.]{lang=en} [کد داخل کروشه، مثل 6d/740edd، یک نشانی است. آنجا همون فرمانی که اجرا شد، پیام‌هایش و نتیجه‌اش رو پیدا می‌کنی.]{lang=fa}
 
-[When something fails, look here first.]{lang=en} [وقتی چیزی خراب شد، اول اینجا را نگاه کن.]{lang=fa}
+[When something fails, look here first.]{lang=en} [وقتی چیزی خراب شد، اول اینجا رو نگاه کن.]{lang=fa}
 
 :::
 
 ::: {.step do="inputs"}
 
-## [One becomes three.]{lang=en} [یکی می‌شود سه‌تا.]{lang=fa} {#many-inputs}
+## [One becomes three.]{lang=en} [یکی می‌شه سه‌تا.]{lang=fa} {#many-inputs}
 
-[A small table holds three greetings. The same step runs three times, side by side. You did not write a loop.]{lang=en} [یک جدول کوچک سه سلام دارد. همان قدم سه بار، کنار هم اجرا می‌شود. تو هیچ حلقه‌ای ننوشتی.]{lang=fa}
+[A small table holds three greetings. The same step runs three times, side by side. You did not write a loop.]{lang=en} [یک جدول کوچک سه سلام دارد. همون قدم سه بار، کنار هم اجرا می‌شه. تو هیچ حلقه‌ای ننوشتی.]{lang=fa}
 
 :::
 
@@ -62,9 +62,9 @@ format:
 
 ## [Add two, run two.]{lang=en} [دوتا اضافه کن، دوتا اجرا شود.]{lang=fa} {#resume}
 
-[The new table has five greetings. Three were done before. With `-resume`, only the two new ones run. The gold frames are the ones it remembered.]{lang=en} [جدول تازه پنج سلام دارد. سه‌تایش قبلاً انجام شده بود. با `-resume` فقط دوتای تازه اجرا می‌شوند. آن‌هایی که قاب طلایی دارند، به یاد مانده بودند.]{lang=fa}
+[The new table has five greetings. Three were done before. With `-resume`, only the two new ones run. The gold frames are the ones it remembered.]{lang=en} [جدول تازه پنج سلام دارد. سه‌تایش قبلا انجام شده بود. با `-resume` فقط دوتای تازه اجرا می‌شن. اون‌هایی که قاب طلایی دارند، به یاد مانده بودند.]{lang=fa}
 
-[Delete `-resume` and run again. Watch what it costs.]{lang=en} [`-resume` را پاک کن و دوباره اجرا کن. ببین چقدر خرج برمی‌دارد.]{lang=fa}
+[Delete `-resume` and run again. Watch what it costs.]{lang=en} [`-resume` رو پاک کن و دوباره اجرا کن. ببین چقدر خرج برمی‌دارد.]{lang=fa}
 
 :::
 
@@ -72,9 +72,9 @@ format:
 
 ## [Four steps in a row.]{lang=en} [چهار قدم پشت سر هم.]{lang=fa} {#whole-pipeline}
 
-[Write each greeting, turn it into capitals, collect them in one file, and let a small animal say it.]{lang=en} [هر سلام را بنویس، حروفش را بزرگ کن، همه را در یک فایل جمع کن و بگذار یک حیوان کوچک آن را بگوید.]{lang=fa}
+[Write each greeting, turn it into capitals, collect them in one file, and let a small animal say it.]{lang=en} [هر سلام رو بنویس، حروفش رو بزرگ کن، همه رو در یک فایل جمع کن و بذار یک حیوان کوچک اون رو بگوید.]{lang=fa}
 
-[The first two steps run once for each greeting. The last two wait for everyone. Add `--character tux` and run it again.]{lang=en} [دو قدم اول برای هر سلام یک بار اجرا می‌شوند. دو قدم آخر منتظر همه می‌مانند. `--character tux` را اضافه کن و دوباره اجرا کن.]{lang=fa}
+[The first two steps run once for each greeting. The last two wait for everyone. Add `--character tux` and run it again.]{lang=en} [دو قدم اول برای هر سلام یک بار اجرا می‌شن. دو قدم آخر منتظر همه می‌مونن. `--character tux` رو اضافه کن و دوباره اجرا کن.]{lang=fa}
 
 :::
 
@@ -84,7 +84,7 @@ format:
 
 ## [Part 2. Set it up your way]{lang=en} [بخش ۲. به دلخواه خودت تنظیمش کن]{lang=fa} {#part-2}
 
-[Settings live in their own file, so nobody has to touch the pipeline.]{lang=en} [تنظیمات فایل خودش را دارد، پس لازم نیست کسی به پایپ‌لاین دست بزند.]{lang=fa}
+[Settings live in their own file, so nobody has to touch the pipeline.]{lang=en} [تنظیمات فایل خودش رو دارد، پس لازم نیست کسی به گردش کار دست بزند.]{lang=fa}
 
 [[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/nextflow_run/02_configure_pipeline/){.by}
 
@@ -96,17 +96,17 @@ format:
 
 ## [The settings file.]{lang=en} [فایل تنظیمات.]{lang=fa} {#settings}
 
-[Nextflow reads nextflow.config by itself. The first lines say which box of tools to use and how much room each task gets.]{lang=en} [Nextflow خودش nextflow.config را می‌خواند. خط‌های اول می‌گویند از کدام جعبهٔ ابزار استفاده شود و هر کار چقدر جا بگیرد.]{lang=fa}
+[Nextflow reads nextflow.config by itself. The first lines say which box of tools to use and how much room each task gets.]{lang=en} [نکست فلو خودش nextflow.config رو می‌خونه. خط‌های اول می‌گن از کدوم جعبه ابزار استفاده شود و هر کار چقدر جا بگیرد.]{lang=fa}
 
-[The underlined words can be tapped. Turn Docker off and see what happens.]{lang=en} [روی کلمه‌هایی که زیرشان خط دارد می‌توانی بزنی. Docker را خاموش کن و ببین چه می‌شود.]{lang=fa}
+[The underlined words can be tapped. Turn [Docker](https://docs.docker.com/get-started/) off and see what happens.]{lang=en} [روی کلمه‌هایی که زیرشان خط دارد می‌تونی بزنی. [داکر (Docker)](https://docs.docker.com/get-started/) رو خاموش کن و ببین چه می‌شه.]{lang=fa}
 
 :::
 
 ::: {.step do="params"}
 
-## [Defaults save typing.]{lang=en} [پیش‌فرض، تایپ را کم می‌کند.]{lang=fa} {#defaults}
+## [Defaults save typing.]{lang=en} [پیش‌فرض، تایپ رو کم می‌کنه.]{lang=fa} {#defaults}
 
-[These values are used when you do not say anything else. Choose another animal.]{lang=en} [وقتی چیز دیگری نگویی، همین‌ها استفاده می‌شوند. یک حیوان دیگر انتخاب کن.]{lang=fa}
+[These values are used when you do not say anything else. Choose another animal.]{lang=en} [وقتی چیز دیگری نگویی، همین‌ها استفاده می‌شن. یک حیوان دیگر انتخاب کن.]{lang=fa}
 
 :::
 
@@ -114,7 +114,7 @@ format:
 
 ## [One name for many settings.]{lang=en} [یک اسم برای چند تنظیم.]{lang=fa} {#profile}
 
-[A profile is a bundle of settings. Most pipelines have one called test, with small data. Always run it first.]{lang=en} [پروفایل یک بسته از تنظیمات است. بیشتر پایپ‌لاین‌ها یکی به اسم test دارند با دادهٔ کوچک. همیشه اول همان را اجرا کن.]{lang=fa}
+[A profile is a bundle of settings. Most pipelines have one called test, with small data. Always run it first.]{lang=en} [پروفایل یک بسته از تنظیمات است. بیشتر گردش کارها یکی به اسم test دارند با داده کوچک. همیشه اول همون رو اجرا کن.]{lang=fa}
 
 :::
 
@@ -122,15 +122,15 @@ format:
 
 ## [A machine without Docker.]{lang=en} [کامپیوتری بدون Docker.]{lang=fa} {#another-machine}
 
-[A second settings file changes only what is different there. This one switches to Conda and gives each task more memory. Pass it with `-c`.]{lang=en} [یک فایل تنظیمات دوم فقط چیزهایی را عوض می‌کند که آنجا فرق دارند. این یکی به Conda می‌رود و به هر کار حافظهٔ بیشتری می‌دهد. با `-c` معرفی‌اش کن.]{lang=fa}
+[A second settings file changes only what is different there. This one switches to Conda and gives each task more memory. Pass it with `-c`.]{lang=en} [یک فایل تنظیمات دوم فقط چیزهایی رو عوض می‌کنه که آنجا فرق دارند. این یکی به کوندا (Conda) می‌رود و به هر کار حافظه بیشتری می‌ده. با `-c` معرفی‌اش کن.]{lang=fa}
 
 :::
 
 ::: {.step do="yaml"}
 
-## [Send your exact values to a friend.]{lang=en} [مقدارهای دقیقت را برای دوستت بفرست.]{lang=fa} {#share-settings}
+## [Send your exact values to a friend.]{lang=en} [مقدارهای دقیقت رو برای دوستت بفرست.]{lang=fa} {#share-settings}
 
-[Put the inputs in a small file and pass it with `-params-file`. Your friend gets the same run, without a long command.]{lang=en} [ورودی‌ها را در یک فایل کوچک بگذار و با `-params-file` بده. دوستت همان اجرا را می‌گیرد، بدون یک فرمان دراز.]{lang=fa}
+[Put the inputs in a small file and pass it with `-params-file`. Your friend gets the same run, without a long command.]{lang=en} [ورودی‌ها رو در یک فایل کوچک بذار و با `-params-file` بده. دوستت همون اجرا رو می‌گیره، بدون یک فرمان دراز.]{lang=fa}
 
 :::
 
@@ -138,7 +138,7 @@ format:
 
 ## [A copy, or only a pointer?]{lang=en} [یک نسخه، یا فقط یک نشانی؟]{lang=fa} {#keep-results}
 
-[By default the results folder holds pointers to the work folder. That saves space, but if you clean the work folder, the results are gone.]{lang=en} [در حالت عادی، پوشهٔ نتیجه‌ها فقط به پوشهٔ work اشاره می‌کند. جا کمتر می‌گیرد، ولی اگر work را پاک کنی، نتیجه‌ها هم رفته‌اند.]{lang=fa}
+[By default the results folder holds pointers to the work folder. That saves space, but if you clean the work folder, the results are gone.]{lang=en} [در حالت عادی، پوشه نتیجه‌ها فقط به پوشه کار (`work`) اشاره می‌کنه. جا کمتر می‌گیره، ولی اگه work رو پاک کنی، نتیجه‌ها هم رفته‌اند.]{lang=fa}
 
 [Tap symlink to change it to copy.]{lang=en} [روی symlink بزن تا به copy عوض شود.]{lang=fa}
 
@@ -150,7 +150,7 @@ format:
 
 ## [Part 3. Look after your runs]{lang=en} [بخش ۳. از اجراهایت مراقبت کن]{lang=fa} {#part-3}
 
-[See where the time went, find old runs, and clean up safely.]{lang=en} [ببین زمان کجا رفته، اجراهای قدیمی را پیدا کن و بی‌خطر پاک‌سازی کن.]{lang=fa}
+[See where the time went, find old runs, and clean up safely.]{lang=en} [ببین زمان کجا رفته، اجراهای قدیمی رو پیدا کن و بی‌خطر پاک‌سازی کن.]{lang=fa}
 
 [[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/nextflow_run/03_manage_executions/){.by}
 
@@ -162,7 +162,7 @@ format:
 
 ## [Where did the time go?]{lang=en} [زمان کجا رفت؟]{lang=fa} {#timeline}
 
-[Add `-with-timeline` and Nextflow draws every task as a bar. A long lonely bar is where to look first. With `-with-report` you also see memory and errors.]{lang=en} [`-with-timeline` را اضافه کن تا Nextflow هر کار را یک نوار بکشد. اول سراغ نوار بلند و تنها برو. با `-with-report` حافظه و خطاها را هم می‌بینی.]{lang=fa}
+[Add `-with-timeline` and Nextflow draws every task as a bar. A long lonely bar is where to look first. With `-with-report` you also see memory and errors.]{lang=en} [`-with-timeline` رو اضافه کن تا نکست فلو هر کار رو یک نوار بکشد. اول سراغ نوار بلند و تنها برو. با `-with-report` حافظه و خطاها رو هم می‌بینی.]{lang=fa}
 
 :::
 
@@ -170,7 +170,7 @@ format:
 
 ## [It keeps a diary.]{lang=en} [دفتر خاطرات دارد.]{lang=fa} {#history}
 
-[nextflow log lists every run, with a name. The folders in the picture are what each run left behind. The last one used `-resume`, so it left nothing new.]{lang=en} [nextflow log همهٔ اجراها را با اسم نشان می‌دهد. پوشه‌های تصویر، چیزهایی است که هر اجرا به جا گذاشته. آخری از `-resume` استفاده کرده، پس چیز تازه‌ای ندارد.]{lang=fa}
+[nextflow log lists every run, with a name. The folders in the picture are what each run left behind. The last one used `-resume`, so it left nothing new.]{lang=en} [nextflow log همه اجراها رو با اسم نشان می‌ده. پوشه‌های تصویر، چیزهایی است که هر اجرا به جا گذاشته. آخری از `-resume` استفاده کرده، پس چیز تازه‌ای ندارد.]{lang=fa}
 
 :::
 
@@ -178,15 +178,15 @@ format:
 
 ## [Rehearse before you delete.]{lang=en} [پیش از پاک کردن، تمرین کن.]{lang=fa} {#rehearse}
 
-[Old work folders fill the disk. With `-n`, Nextflow only shows what it would remove. Nothing happens yet.]{lang=en} [پوشه‌های قدیمی دیسک را پر می‌کنند. با `-n` فقط نشان می‌دهد چه چیزهایی را پاک خواهد کرد. هنوز اتفاقی نمی‌افتد.]{lang=fa}
+[Old work folders fill the disk. With `-n`, Nextflow only shows what it would remove. Nothing happens yet.]{lang=en} [پوشه‌های قدیمی دیسک رو پر می‌کنن. با `-n` فقط نشان می‌ده چه چیزهایی رو پاک خواهد کرد. هنوز اتفاقی نمی‌افتد.]{lang=fa}
 
 :::
 
 ::: {.step do="clean"}
 
-## [Now really delete.]{lang=en} [حالا واقعاً پاک کن.]{lang=fa} {#clean-up}
+## [Now really delete.]{lang=en} [حالا واقعا پاک کن.]{lang=fa} {#clean-up}
 
-[Change `-n` to `-f`. The orange folders go. You cannot resume those runs any more, and results that were only pointers are lost with them.]{lang=en} [`-n` را به `-f` تغییر بده. پوشه‌های نارنجی می‌روند. آن اجراها را دیگر نمی‌شود ادامه داد و نتیجه‌هایی که فقط نشانی بودند هم با آن‌ها از دست می‌روند.]{lang=fa}
+[Change `-n` to `-f`. The orange folders go. You cannot resume those runs any more, and results that were only pointers are lost with them.]{lang=en} [`-n` رو به `-f` تغییر بده. پوشه‌های نارنجی می‌رن. آن اجراها رو دیگر نمی‌شه ادامه داد و نتیجه‌هایی که فقط نشانی بودند هم با اون‌ها از دست می‌رن.]{lang=fa}
 
 :::
 
@@ -194,9 +194,9 @@ format:
 
 ::::: {.plain .part}
 
-## [Part 4. Run somebody else’s pipeline]{lang=en} [بخش ۴. پایپ‌لاین یک نفر دیگر را اجرا کن]{lang=fa} {#part-4}
+## [Part 4. Run somebody else’s pipeline]{lang=en} [بخش ۴. گردش کار یک نفر دیگر رو اجرا کن]{lang=fa} {#part-4}
 
-[Many tested pipelines are on GitHub, ready to use.]{lang=en} [پایپ‌لاین‌های آزموده‌شدهٔ زیادی روی GitHub آماده‌اند.]{lang=fa}
+[Many tested pipelines are on [GitHub](https://github.com/), ready to use.]{lang=en} [گردش کارهای آزموده‌شده زیادی روی [گیت‌هاب (GitHub)](https://github.com/) آماده‌اند.]{lang=fa}
 
 [[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/nextflow_run/04_remote_repositories/){.by}
 
@@ -206,19 +206,19 @@ format:
 
 ::: {.step do="remote"}
 
-## [No download button.]{lang=en} [دکمهٔ دانلود لازم نیست.]{lang=fa} {#from-github}
+## [No download button.]{lang=en} [دکمه دانلود لازم نیست.]{lang=fa} {#from-github}
 
-[Give the address of a repository instead of a file. Nextflow fetches it, keeps a copy, and runs it.]{lang=en} [به جای فایل، نشانی یک مخزن را بده. Nextflow آن را می‌آورد، یک نسخه نگه می‌دارد و اجرا می‌کند.]{lang=fa}
+[Give the address of a repository instead of a file. Nextflow fetches it, keeps a copy, and runs it.]{lang=en} [به جای فایل، نشانی یک مخزن رو بده. نکست فلو اون رو می‌آورد، یک نسخه نگه می‌دارد و اجرا می‌کنه.]{lang=fa}
 
 :::
 
 ::: {.step do="pin"}
 
-## [Say which version.]{lang=en} [بگو کدام نسخه.]{lang=fa} {#pin-a-version}
+## [Say which version.]{lang=en} [بگو کدوم نسخه.]{lang=fa} {#pin-a-version}
 
-[Without `-r` you get whatever is newest today. With `-r v1.3` you get the same code next year too. Write it in your paper.]{lang=en} [بدون `-r` هر چیزی را که امروز تازه‌تر است می‌گیری. با `-r v1.3` سال بعد هم همان کد را می‌گیری. آن را در مقاله‌ات بنویس.]{lang=fa}
+[Without `-r` you get whatever is newest today. With `-r v1.3` you get the same code next year too. Write it in your paper.]{lang=en} [بدون `-r` هر چیزی رو که امروز تازه‌تر است می‌گیری. با `-r v1.3` سال بعد هم همون کد رو می‌گیری. اون رو در مقاله‌ات بنویس.]{lang=fa}
 
-[It counts for this one run only. Next time, say it again.]{lang=en} [فقط برای همین یک اجرا حساب است. دفعهٔ بعد دوباره بگو.]{lang=fa}
+[It counts for this one run only. Next time, say it again.]{lang=en} [فقط برای همین یک اجرا حساب است. دفعه بعد دوباره بگو.]{lang=fa}
 
 :::
 
@@ -228,7 +228,7 @@ format:
 
 ## [Now on your own computer]{lang=en} [حالا روی کامپیوتر خودت]{lang=fa} {#your-computer}
 
-[You need Bash and Java 17 or newer, on macOS or Linux. On Windows, use WSL. For the last step you also need Docker or Conda. Then type:]{lang=en} [به Bash و جاوای ۱۷ یا جدیدتر روی macOS یا Linux نیاز داری. در ویندوز از WSL استفاده کن. برای قدم آخر Docker یا Conda هم لازم است. بعد بنویس:]{lang=fa}
+[You need Bash and [Java 17](https://dev.java/) or newer, on macOS or Linux. On Windows, use WSL. For the last step you also need Docker or [Conda](https://docs.conda.io/). Then type:]{lang=en} [به بش (Bash) و [جاوای ۱۷](https://dev.java/) یا جدیدتر روی مک‌او‌اس (macOS) یا لینوکس (Linux) نیاز داری. در ویندوز از زیرسیستم لینوکس ویندوز (WSL) استفاده کن. برای قدم آخر داکر یا [کوندا](https://docs.conda.io/) هم لازم است. بعد بنویس:]{lang=fa}
 
 ```bash
 curl -s https://get.nextflow.io | bash
@@ -240,9 +240,9 @@ cd training/nextflow-run
 ../../nextflow run 1-hello.nf --input 'Hello World!'
 ```
 
-[If you do not want to install anything, the [official training](https://training.nextflow.io/3.8.2/nextflow_run/) opens a ready computer in your browser. The first real one to try after this is [nf-core/demo](https://nf-co.re/demo).]{lang=en} [اگر نمی‌خواهی چیزی نصب کنی، [آموزش رسمی](https://training.nextflow.io/3.8.2/nextflow_run/) یک کامپیوتر آماده در مرورگرت باز می‌کند. اولین پایپ‌لاین واقعی برای بعد از این، [nf-core/demo](https://nf-co.re/demo) است.]{lang=fa}
+[If you do not want to install anything, the [official training](https://training.nextflow.io/3.8.2/nextflow_run/) opens a ready computer in your browser. The first real one to try after this is [nf-core/demo](https://nf-co.re/demo).]{lang=en} [اگه نمی‌خوای چیزی نصب کنی، [آموزش رسمی](https://training.nextflow.io/3.8.2/nextflow_run/) یک کامپیوتر آماده در مرورگرت باز می‌کنه. اولین گردش کار واقعی برای بعد از این، [nf-core/demo](https://nf-co.re/demo) است.]{lang=fa}
 
-[Ready to make your own? [Build a pipeline](nextflow-build.qmd).]{lang=en} [آماده‌ای خودت بسازی؟ [یک پایپ‌لاین بساز](nextflow-build.qmd).]{lang=fa}
+[Ready to make your own? [Build a pipeline](nextflow-build.qmd).]{lang=en} [آماده‌ای خودت بسازی؟ [یک گردش کار بساز](nextflow-build.qmd).]{lang=fa}
 
 :::::
 
@@ -250,9 +250,9 @@ cd training/nextflow-run
 
 ## [Where this comes from]{lang=en} [این درس از کجا آمده]{lang=fa} {#credit}
 
-[The order of the lessons and the greeting example come from [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) and [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/), version 3.8.2, by the Nextflow community. We shortened them, wrote them in our own words, translated them into Persian and made them interactive. Nextflow and Seqera did not check or approve this version.]{lang=en} [ترتیب درس‌ها و مثالِ سلام از [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) و [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/) نسخهٔ 3.8.2 از جامعهٔ Nextflow آمده است. ما آن‌ها را کوتاه کردیم، به زبان خودمان نوشتیم، به فارسی برگرداندیم و تعاملی کردیم. Nextflow و Seqera این نسخه را بررسی یا تأیید نکرده‌اند.]{lang=fa}
+[The order of the lessons and the greeting example come from [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) and [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/), version 3.8.2, by the Nextflow community. We shortened them, wrote them in our own words, translated them into Persian and made them interactive. Nextflow and Seqera did not check or approve this version.]{lang=en} [ترتیب درس‌ها و مثال سلام از [اجرای نکست فلو (Nextflow Run)](https://training.nextflow.io/3.8.2/nextflow_run/) و [سلام نکست فلو (Hello Nextflow)](https://training.nextflow.io/3.8.2/hello_nextflow/) نسخه 3.8.2 از جامعه نکست فلو آمده است. ما اون‌ها رو کوتاه کردیم، به زبان خودمان نوشتیم، به فارسی برگرداندیم و تعاملی کردیم. نکست فلو و سکویرا (Seqera) این نسخه رو بررسی یا تایید نکرده‌اند.]{lang=fa}
 
-[These three Nextflow pages are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.]{lang=en} [این سه صفحهٔ Nextflow با مجوز [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) منتشر می‌شوند، همان مجوز نسخهٔ اصلی. می‌توانی آن‌ها را برای کار غیرتجاری به اشتراک بگذاری و تغییر بدهی، به شرط ذکر منبع و همین مجوز. بقیهٔ کتاب مجوز خودش را دارد.]{lang=fa}
+[These three Nextflow pages are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.]{lang=en} [این سه صفحه نکست فلو با مجوز [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) منتشر می‌شن، همون مجوز نسخه اصلی. می‌تونی اون‌ها رو برای کار غیرتجاری به اشتراک بگذاری و تغییر بدهی، به شرط ذکر منبع و همین مجوز. بقیه کتاب مجوز خودش رو دارد.]{lang=fa}
 
 :::::
 

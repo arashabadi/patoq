@@ -1,4 +1,4 @@
-// First page: the line, the garden, Mirza, and the short readings that open from it.
+// First page: the line, the gathering, Mirza, and the short readings that open from it.
 addEventListener('DOMContentLoaded', () => { // the shared script runs first
   'use strict';
   const root = document.querySelector('#home'); if (!root) return;
@@ -17,29 +17,23 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
     said = -1; measure();
   }
 
-  /* The garden: the tomb of Cyrus at Pasargadae, simplified. Six steps, a small stone house, a rosette above its door */
-  const tree = (x, h, w) => `<g class="tree"><path fill="var(--tree-1)" d="M${x} ${420 - h}C${x + w * .9} ${420 - h * .62} ${x + w} ${420 - h * .2} ${x + w * .35} 404H${x - w * .35}C${x - w} ${420 - h * .2} ${x - w * .9} ${420 - h * .62} ${x} ${420 - h}Z"/><path fill="var(--tree-2)" d="M${x} ${420 - h}C${x + w * .9} ${420 - h * .62} ${x + w} ${420 - h * .2} ${x + w * .35} 404H${x}Z"/><path fill="var(--stone-3)" d="M${x - 3} 404h6v16h-6z"/></g>`;
-  let y = 420; const tiers = [[330, 38], [290, 25], [254, 25], [222, 14], [200, 14], [178, 14]].map(([w, h]) => { y -= h; return `<path fill="var(--stone-2)" d="M${400 - w / 2} ${y}h${w}v${h}H${400 - w / 2}z"/><path fill="var(--stone-1)" d="M${400 - w / 2} ${y}h${w}v4H${400 - w / 2}z"/><path fill="var(--stone-3)" d="M${400 + w / 2 - w * .16} ${y + 4}h${w * .16}v${h - 4}h-${w * .16}z"/>`; }).join('');
-  const petal = Array.from({ length: 12 }, (_, i) => `<ellipse cx="400" cy="${y - 104 - 7.2}" rx="2.3" ry="5" transform="rotate(${i * 30} 400 ${y - 104})"/>`).join('');
-  $('.garden').innerHTML = `${tree(70, 250, 26)}${tree(150, 330, 31)}${tree(214, 214, 23)}<g>${tiers}<path fill="var(--stone-1)" d="M340 ${y - 72}h120v72H340z"/><path fill="var(--stone-2)" d="M438 ${y - 72}h22v72h-22z"/><path fill="var(--stone-2)" d="M334 ${y - 79}h132v8H334z"/><path fill="var(--stone-1)" d="M336 ${y - 79}L400 ${y - 134}L464 ${y - 79}z"/><path fill="var(--stone-2)" d="M400 ${y - 134}L464 ${y - 79}H438L396 ${y - 131}z"/><path fill="#0d0d0f" d="M389 ${y - 36}h22v36h-22z"/><g fill="var(--gold)">${petal}<circle cx="400" cy="${y - 104}" r="2.4"/></g></g>${tree(600, 236, 25)}${tree(668, 350, 32)}${tree(742, 270, 27)}`;
-
   /* The way: down one side, across, down the other. Horizontal stretches are where he talks */
-  const HELLO = ['I am Mirza. Come, I know the way.', 'من میرزا هستم. بیا، راه را بلدم.'], SAYS = [
+  const HELLO = ['Scroll down with me!', 'با من بیا، اسکرول کن!'], SAYS = [
     ['Let’s grow together.', 'همگی در کنار هم رشد کنیم.'],
-    ['Not sure where to go? Start with a question.', 'نمی‌دانی کجا بروی؟ با یک سؤال شروع کن.'],
+    ['Not sure where to go? Start with a question.', 'نمی‌دونی از کجا شروع کنی؟ یه سوال انتخاب کن.'],
   ];
   const main = $('main'), svg = $('.channel'), way = $('.way'), water = $('.channel > .water'), wet = $('#wet path'), flow = $('.flow'), hero = $('.walker'), speech = $('.speech'), legs = $$('.legs path', hero), lip = $('.lip', hero);
   let W = 0, keys = [], runs = [], corners = [], total = 1, at = 0, want = 0, said = -1, jump = 0, vy = 0, phase = 0, face = 1, then = 0, near = false;
   function measure() {
     const box = main.getBoundingClientRect(), rtl = root.dir === 'rtl', edge = parseFloat(getComputedStyle(root).getPropertyValue('--edge')) || 5, m = Math.max(11, innerWidth * edge / 100 / 2); W = box.width;
     const stops = []; for (const e of $$('.run, .thing')) { const b = e.getBoundingClientRect().bottom - box.top; if (!stops.some((q) => Math.abs(q[0] - b) < 4)) stops.push([b, SAYS[e.dataset.say]]); }
-    const ys = [$('.open').offsetTop + $('.open').offsetHeight * (innerWidth <= 680 ? .66 : .73), ...stops.map((q) => q[0])], side = (right) => right !== rtl ? W - m : m;
+    const ys = [$('.gather').getBoundingClientRect().bottom - box.top, ...stops.map((q) => q[0])], side = (right) => right !== rtl ? W - m : m;
     corners = []; runs = []; let len = 0, x0 = rtl ? W : 0; keys = [];
     const go = (x, yy) => { const p = corners.at(-1); if (p) len += Math.abs(x - p[0]) + Math.abs(yy - p[1]); corners.push([x, yy, len]); };
     go(x0, ys[0]); ys.forEach((yy, i) => { if (i) go(corners.at(-1)[0], yy); const a = len, last = i === ys.length - 1; go(last ? W / 2 : side(i % 2 === 0), yy); runs.push({ y: yy, a: i ? a : 0, b: len, say: i ? stops[i - 1][1] : HELLO }); });
     total = len; const d = 'M' + corners.map((c) => c[0].toFixed(1) + ' ' + c[1].toFixed(1)).join('L'); svg.setAttribute('viewBox', `0 0 ${W} ${main.offsetHeight}`); for (const p of [way, water, wet, flow]) p.setAttribute('d', d);
     // each stretch takes some scrolling, in the middle of the screen
-    const top = box.top + scrollY, max = document.documentElement.scrollHeight - innerHeight, start = Math.min(W * .3, innerWidth <= 680 ? 46 : innerWidth * edge / 100 + 40);
+    const top = box.top + scrollY, max = document.documentElement.scrollHeight - innerHeight, start = Math.min(W * .3, innerWidth <= 680 ? 38 : innerWidth * edge / 100 + 40);
     keys = [[0, start]]; runs.forEach((r, i) => { const c = r.y + top - innerHeight * .58; if (!i) keys.push([Math.max(60, innerHeight * .3), r.b]); else { const s = Math.max(keys.at(-1)[0] + 40, c - innerHeight * .2); keys.push([s, r.a + 34], [s + innerHeight * .42, r.b - 34]); } });
     const over = keys.at(-1)[0]; if (over > max) { const k = keys.length; keys[k - 1][0] = Math.max(1, max); for (let i = k - 2; i > 0; i--) keys[i][0] = Math.min(keys[i][0], keys[i + 1][0] - 30); }
     if (!then) at = target(); if (still) step(0);
@@ -64,4 +58,34 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   new IntersectionObserver((e) => { near = e[0].isIntersecting; }).observe(main);
   if (still) addEventListener('scroll', () => step(0), { passive: true }); speak(); if (!still) requestAnimationFrame((ms) => { then = ms; at = target(); near = true; requestAnimationFrame(loop); });
 
+});
+
+addEventListener('DOMContentLoaded', () => {
+  const root = document.querySelector('#home');
+  if (!root) return;
+  const dialog = root.querySelector('.media-view');
+  const story = root.querySelector('.story');
+  const film = dialog.querySelector('.film');
+  function showMedia(video) {
+    const fa = root.lang === 'fa';
+    dialog.classList.toggle('playing', video);
+    dialog.setAttribute('aria-label', video ? (fa ? 'تخت جمشید' : 'Persepolis') : (fa ? 'دورهمی' : 'Gathering'));
+    if (video) {
+      const frame = document.createElement('iframe');
+      frame.title = dialog.getAttribute('aria-label');
+      frame.src = 'https://www.youtube-nocookie.com/embed/DYM3PSwpELw?autoplay=1';
+      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      film.replaceChildren(frame);
+    }
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('form button').focus();
+  }
+  root.querySelector('.art').onclick = () => showMedia(false);
+  root.querySelectorAll('.watch').forEach(button => button.onclick = () => showMedia(true));
+  root.querySelector('.about').onclick = () => story.showModal();
+  dialog.onclose = () => film.replaceChildren();
+  for (const modal of [dialog, story]) {
+    modal.onclick = event => { if (event.target === modal) modal.close(); };
+  }
 });

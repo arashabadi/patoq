@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="weight"}
 
-# [You measured twice and got two answers. Which one is right?]{lang=en} [دو بار اندازه گرفتی و دو جواب شد. کدام درست است؟]{lang=fa}
+# [You measured twice and got two answers. Which one is right?]{lang=en} [دو بار اندازه گرفتی، دو تا جواب گرفتی. کدوم درسته؟]{lang=fa}
 
-[Perhaps neither. Mathematics tells you how close you probably are.]{lang=en} [شاید هیچ‌کدام. ریاضی می‌گوید احتمالاً چقدر به جواب نزدیکی.]{lang=fa}
+[Perhaps neither. Mathematics tells you how close you probably are.]{lang=en} [شاید هیچ‌کدوم دقیقا درست نباشه. بیا ببینیم چقدر به جواب نزدیکیم.]{lang=fa}
 
 :::::
 
@@ -21,19 +21,19 @@ page-layout: custom
 
 ## [Weigh it again.]{lang=en} [دوباره وزنش کن.]{lang=fa} {#uncertainty}
 
-[Darius had official stone weights made, marked in karsha, the unit of the time. Let us say the true weight of this one is 100. One dot is one weighing.]{lang=en} [داریوش وزنه‌های سنگی رسمی داشت که با واحد آن زمان، کَرشه، نشانه‌گذاری شده بودند. فرض کنیم وزن واقعی این یکی ۱۰۰ است. هر نقطه یک بار وزن‌کردن است.]{lang=fa}
+[Try a kitchen scale with a 100 g test weight. In this simulation each reading has some random error. Each dot is one reading, rounded to the nearest gram.]{lang=en} [یه وزنه صد گرمی بذار روی ترازوی آشپزخونه. توی این شبیه‌سازی هر بار یکم خطای تصادفی داریم. هر نقطه یه اندازه‌گیریه که به نزدیک‌ترین گرم گرد شده.]{lang=fa}
 
 :::
 
 ::: {.step v="0.5"}
 
-[No scale is perfect. Some answers are too high and some are too low. Drag to weigh the stone more times.]{lang=en} [هیچ ترازویی کامل نیست. بعضی جواب‌ها زیادند و بعضی کم. بکش تا سنگ بیشتر وزن شود.]{lang=fa}
+[Drag the gold handle. Watch the orange mean move relative to the dashed line at 100 g. We use the original readings to calculate the mean.]{lang=en} [دسته طلایی رو بکش. ببین میانگین نارنجی چطور نسبت به خط‌چین صد گرم جابه‌جا می‌شه. برای حساب کردن میانگین از عددهای اصلی استفاده کردیم.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[The average settles near the truth. The orange band shows where the true weight could reasonably be. It gets narrower, but slowly: half the width costs four times the work.]{lang=en} [میانگین نزدیک مقدار واقعی آرام می‌گیرد. نوار نارنجی نشان می‌دهد وزن واقعی معقول است کجا باشد. نوار باریک‌تر می‌شود، ولی آهسته: برای نصف شدنش باید چهار برابر کار کنی.]{lang=fa}
+[The orange bar is a [95% confidence interval](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm). Here we simulate independent, normally distributed errors with a known standard deviation of 6 g and no bias. Four times as many readings halve the width. What if the scale always adds 5 g?]{lang=en} [نوار نارنجی [بازه اطمینان ۹۵ درصدی (Confidence interval)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm) رو نشون می‌ده. اینجا خطاها مستقل و نرمال هستن و انحراف معیارشون ۶ گرمه. ترازو هم خطای ثابت نداره. با چهار برابر کردن تعداد اندازه‌گیری‌ها پهنای بازه نصف می‌شه. حالا اگه ترازو همیشه ۵ گرم بیشتر نشون بده چی؟]{lang=fa}
 
 :::
 
@@ -45,19 +45,19 @@ page-layout: custom
 
 ## [A real difference, or luck?]{lang=en} [تفاوت واقعی، یا شانس؟]{lang=fa} {#signal-and-noise}
 
-[Two groups of mice. The orange group got a medicine. The dots in each group are close together, so the difference is easy to believe.]{lang=en} [دو گروه موش داریم. گروه نارنجی دارو گرفته است. نقطه‌های هر گروه به هم نزدیک‌اند، پس تفاوت را راحت باور می‌کنیم.]{lang=fa}
+[Two groups of mice. The orange group got a medicine. The dots in each group are close together, so the difference is easy to believe.]{lang=en} [دو گروه موش داریم. گروه نارنجی دارو گرفته است. نقطه‌های هر گروه به هم نزدیک‌اند، پس تفاوت رو راحت باور می‌کنیم.]{lang=fa}
 
 :::
 
 ::: {.step v="0.97"}
 
-[Now spread the dots. The two averages have not moved. But a gap like this would now often appear even if the medicine did nothing.]{lang=en} [حالا نقطه‌ها را پخش کن. دو میانگین جابه‌جا نشده‌اند. ولی چنین فاصله‌ای حالا زیاد پیش می‌آید، حتی اگر دارو هیچ اثری نداشته باشد.]{lang=fa}
+[Now spread the dots. The two averages have not moved. But a gap like this would now often appear even if the medicine did nothing.]{lang=en} [حالا نقطه‌ها رو پخش کن. دو میانگین جابه‌جا نشده‌اند. ولی چنین فاصله‌ای حالا زیاد پیش می‌آید، حتی اگه دارو هیچ اثری نداشته باشد.]{lang=fa}
 
 :::
 
 ::: {.step v="0.5"}
 
-[The number below is the p value. It says how often luck alone would give a gap this big. It does not say how large or how useful the effect is.]{lang=en} [عددی که پایین می‌بینی مقدار p است. می‌گوید شانسِ تنها هر چند وقت یک بار چنین فاصله‌ای می‌سازد. نمی‌گوید اثر چقدر بزرگ یا مفید است.]{lang=fa}
+[Imagine the two groups have the same true mean. Under the model, how often would you see a difference at least this extreme in either direction? That’s the idea behind the approximate [p-value](https://doi.org/10.1080/00031305.2016.1154108) here.]{lang=en} [فرض کن میانگین واقعی دو گروه یکیه. با فرض‌های این مدل، چند وقت یه بار ممکنه اختلافی به این بزرگی یا بزرگ‌تر توی هر کدوم از دو جهت ببینی؟ این ایده پشت [مقدار احتمال تقریبی (p-value)](https://doi.org/10.1080/00031305.2016.1154108) توی شکله.]{lang=fa}
 
 :::
 
@@ -67,15 +67,15 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Ask 400 questions and luck answers some.]{lang=en} [۴۰۰ سؤال بپرس، شانس به چندتا جواب می‌دهد.]{lang=fa} {#many-tests}
+## [Ask 400 questions and luck answers some.]{lang=en} [۴۰۰ سوال بپرس، شانس به چندتا جواب می‌ده.]{lang=fa} {#many-tests}
 
-[Here are 20 genes, and nothing real is happening in any of them. An orange dot is a false alarm: luck that looks like a discovery.]{lang=en} [این‌ها ۲۰ ژن‌اند و در هیچ‌کدام اتفاق واقعی نیفتاده است. نقطهٔ نارنجی یک هشدار اشتباه است: شانسی که شبیه کشف به نظر می‌رسد.]{lang=fa}
+[I made up data for 20 genes with no real differences between the groups. Every orange dot is a false alarm. How many can you spot?]{lang=en} [من برای ۲۰ ژن داده ساختم و بین گروه‌ها هیچ تفاوت واقعی نذاشتم. هر نقطه نارنجی یه هشدار اشتباهه. چند تا می‌بینی؟]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Test more genes and the false alarms grow too. One study can test 20,000 genes. That is why we correct for the number of questions. A common way is called FDR.]{lang=en} [ژن‌های بیشتری را بیازما، هشدارهای اشتباه هم بیشتر می‌شوند. یک مطالعه ممکن است ۲۰٬۰۰۰ ژن را بیازماید. برای همین، نتیجه را بر اساس تعداد سؤال‌ها اصلاح می‌کنیم. یکی از راه‌های رایج FDR نام دارد.]{lang=fa}
+[Test more genes and the false alarms grow too. One study can test 20,000 genes. That is why we correct for the number of questions. One approach controls the [false discovery rate (FDR)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x).]{lang=en} [تعداد ژن‌ها رو بیشتر کن. تعداد هشدارهای اشتباه چه تغییری کرد؟ توی یه مطالعه ممکنه ۲۰٬۰۰۰ ژن رو بررسی کنیم. یه راه برای در نظر گرفتن این همه آزمون، کنترل [نرخ کشف کاذب (FDR)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) هست.]{lang=fa}
 
 :::
 
@@ -85,21 +85,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Find the best side to look from.]{lang=en} [بهترین زاویهٔ نگاه را پیدا کن.]{lang=fa} {#pca}
+## [Find the best side to look from.]{lang=en} [بهترین زاویه نگاه رو پیدا کن.]{lang=fa} {#pca}
 
-[Each dot is a cell. From here they look like one cloud. Drag to walk around it.]{lang=en} [هر نقطه یک سلول است. از اینجا شبیه یک ابر دیده می‌شوند. بکش تا دورشان بچرخی.]{lang=fa}
+[Each dot is a cell. From here they look like one cloud. Drag to walk around it.]{lang=en} [هر نقطه یک سلول است. از اینجا شبیه یک ابر دیده می‌شن. بکش تا دورشان بچرخی.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[From the other side, three groups appear. The computer looks for the side where the dots are most spread out. This is called PCA.]{lang=en} [از سمت دیگر سه گروه پیدا می‌شود. کامپیوتر دنبال زاویه‌ای می‌گردد که نقطه‌ها در آن بیشتر پخش باشند. اسم این کار PCA است.]{lang=fa}
+[From the other side, three groups appear. The computer looks for the side where the dots are most spread out. This is called [PCA](https://doi.org/10.1038/nbt0308-303).]{lang=en} [از سمت دیگر سه گروه پیدا می‌شه. کامپیوتر دنبال زاویه‌ای می‌گردد که نقطه‌ها در آن بیشتر پخش باشند. اسم این کار [تحلیل مولفه‌های اصلی (PCA)](https://doi.org/10.1038/nbt0308-303) است.]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[The picture is only a shadow. Real cells are measured in thousands of directions. Always ask what the shadow might hide.]{lang=en} [این تصویر فقط یک سایه است. سلول‌های واقعی هزاران جهت دارند. همیشه بپرس سایه چه چیزی را پنهان کرده است.]{lang=fa}
+[The picture is only a shadow. Real cells are measured in thousands of directions. Always ask what the shadow might hide.]{lang=en} [این تصویر فقط یک سایه است. سلول‌های واقعی هزاران جهت دارند. همیشه بپرس سایه چی رو پنهان کرده است.]{lang=fa}
 
 :::
 
@@ -109,21 +109,21 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Measure one small thing ten times: your pulse, or the length of a table with a short ruler. Draw the ten answers as dots.]{lang=en} [یک چیز کوچک را ده بار اندازه بگیر: نبضت، یا طول میز با یک خط‌کش کوتاه. ده جواب را به شکل نقطه بکش.]{lang=fa}
+[Measure one small thing ten times: your pulse, or the length of a table with a short ruler. Draw the ten answers as dots.]{lang=en} [یک چیز کوچک رو ده بار اندازه بگیر: نبضت، یا طول میز با یک خط‌کش کوتاه. ده جواب رو به شکل نقطه بکش.]{lang=fa}
 
-[Then ask: if I did it an eleventh time, where would the dot fall?]{lang=en} [بعد بپرس: اگر بار یازدهم اندازه بگیرم، نقطه کجا می‌افتد؟]{lang=fa}
+[Then ask: if I did it an eleventh time, where would the dot fall?]{lang=en} [بعد بپرس: اگه بار یازدهم اندازه بگیرم، نقطه کجا می‌افتد؟]{lang=fa}
 
 :::::
 
 ::::: {.plain .papers}
 
-## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
 
 - [Importance of being uncertain](https://doi.org/10.1038/nmeth.2613)
 
   [Krzywinski, Altman. Nature Methods, 2013]{.by}
 
-  [Two pages on why a measurement needs its uncertainty.]{lang=en} [دو صفحه دربارهٔ اینکه چرا هر اندازه‌گیری باید عدم‌قطعیتش را هم نشان بدهد.]{lang=fa}
+  [Two pages on why a measurement needs its uncertainty.]{lang=en} [دو صفحه درباره اینکه چرا هر اندازه‌گیری باید عدم‌قطعیتش رو هم نشان بدهد.]{lang=fa}
 
 - [The ASA Statement on p-Values](https://doi.org/10.1080/00031305.2016.1154108)
 
@@ -135,19 +135,19 @@ page-layout: custom
 
   [Benjamini, Hochberg. Journal of the Royal Statistical Society B, 1995]{.by}
 
-  [The idea behind FDR, used in almost every gene study.]{lang=en} [ایدهٔ پشت FDR که تقریباً در همهٔ مطالعه‌های ژنی به کار می‌رود.]{lang=fa}
+  [The idea behind FDR, used in almost every gene study.]{lang=en} [ایده پشت نرخ کشف کاذب که تقریبا در همه مطالعه‌های ژنی به کار می‌رود.]{lang=fa}
 
 - [What is principal component analysis?](https://doi.org/10.1038/nbt0308-303)
 
   [Ringnér. Nature Biotechnology, 2008]{.by}
 
-  [A two page introduction to PCA for biologists.]{lang=en} [معرفی دوصفحه‌ای PCA برای زیست‌شناس‌ها.]{lang=fa}
+  [A two page introduction to PCA for biologists.]{lang=en} [معرفی دوصفحه‌ای تحلیل مولفه‌های اصلی برای زیست‌شناس‌ها.]{lang=fa}
 
 - [Why Most Published Research Findings Are False](https://doi.org/10.1371/journal.pmed.0020124)
 
   [Ioannidis. PLOS Medicine, 2005]{.by}
 
-  [A famous and much debated essay about luck, small studies and trust.]{lang=en} [مقاله‌ای مشهور و بحث‌برانگیز دربارهٔ شانس، مطالعه‌های کوچک و اعتماد.]{lang=fa}
+  [A famous and much debated essay about luck, small studies and trust.]{lang=en} [مقاله‌ای مشهور و بحث‌برانگیز درباره شانس، مطالعه‌های کوچک و اعتماد.]{lang=fa}
 
 :::::
 

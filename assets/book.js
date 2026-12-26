@@ -12,23 +12,23 @@
     ['modeling-simulation.html', 'Models', 'مدل‌ها', 'fields'],
     ['integrated-platforms.html', 'Working at scale', 'کار در مقیاس بزرگ', 'fields'],
     ['specialized-topics.html', 'Designing life', 'طراحی زیستی', 'fields'],
-    ['nextflow-intro.html', 'Nextflow: what it is', 'Nextflow چیست', 'flow'],
-    ['nextflow-run.html', 'Nextflow: run it', 'Nextflow را اجرا کن', 'flow'],
-    ['nextflow-build.html', 'Nextflow: build it', 'Nextflow را بساز', 'flow'],
+    ['nextflow-intro.html', 'Nextflow: what it is', 'نکست فلو چیه؟', 'flow'],
+    ['nextflow-run.html', 'Nextflow: run it', 'نکست فلو رو اجرا کن', 'flow'],
+    ['nextflow-build.html', 'Nextflow: build it', 'با نکست فلو بساز', 'flow'],
     ['spatial-python.html', 'Inside a tissue', 'درون بافت', 'labs'],
     ['optimal-transport.html', 'Optimal transport', 'انتقال بهینه', 'labs'],
     ['research-directions.html', 'Research with AI', 'پژوهش با هوش مصنوعی', 'labs'],
-    ['learning-map.html', 'Questions', 'سؤال‌ها', 'maps'],
+    ['learning-map.html', 'Questions', 'سوال‌ها', 'maps'],
     ['atlas.html', 'Words', 'واژه‌ها', 'maps'],
     ['additional-resources.html', 'Library', 'کتابخانه', 'maps'],
-    ['contributors.html', 'Contributors', 'مشارکت‌کننده‌ها', 'maps'],
     ['suggest.html', 'Suggest a change', 'پیشنهاد و اصلاح', 'maps'],
+    ['contributors.html', 'Contributors', 'مشارکت‌کننده‌ها', 'maps'],
   ];
-  const GROUPS = { base: ['Start here', 'شروع'], fields: ['Fields', 'حوزه‌ها'], flow: ['Nextflow', 'Nextflow'], labs: ['Go deeper', 'عمیق‌تر'], maps: ['Find', 'پیدا کن'] };
+  const GROUPS = { base: ['Start here', 'شروع'], fields: ['Fields', 'حوزه‌ها'], flow: ['Nextflow', 'نکست فلو'], labs: ['Go deeper', 'عمیق‌تر'], maps: ['Find', 'پیدا کن'] };
   const $ = (q, e = document) => e.querySelector(q), html = document.documentElement, book = $('#living-book'), atlas = $('#atlas'), plain = book?.classList.contains('lesson'); // a plain lesson takes its language and colours from here
   const here = location.pathname.split('/').pop() || 'index.html', page = PAGES.find((p) => p[0] === here), both = !!page || !!book;
   const get = (k, v) => { try { return localStorage.getItem(k) || v; } catch { return v; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } };
-  const asked = new URLSearchParams(location.search).get('lang'); let lang = ['en', 'fa'].includes(asked) ? asked : get('patoq-language', 'en') === 'fa' ? 'fa' : 'en', theme = get('patoq-theme', 'night') === 'day' ? 'day' : 'night';
+  const asked = new URLSearchParams(location.search).get('lang'); let lang = ['en', 'fa'].includes(asked) ? asked : get('patoq-language', navigator.language.startsWith('fa') ? 'fa' : 'en') === 'fa' ? 'fa' : 'en', theme = get('patoq-theme', 'night') === 'day' ? 'day' : 'night';
   const tr = (en, fa) => lang === 'fa' ? fa : en, name = (p) => p[lang === 'fa' ? 2 : 1], own = (what) => $(`#sp-${what}, #ot-${what}`);
 
   /* Header */
@@ -42,8 +42,8 @@
     const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`;
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr';
     head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خانه')}"><b lang="fa">پاتوق</b><span>PATOQ</span></a>
-<nav class="bk-links" aria-label="${tr('Book', 'کتاب')}">${link('index.html#foundations', tr('Start', 'شروع'), page?.[3] === 'base')}${link('index.html#fields', tr('Fields', 'حوزه‌ها'), page?.[3] === 'fields')}${link('index.html#nextflow', 'Nextflow', page?.[3] === 'flow')}${link('index.html#lessons', tr('Deeper', 'عمیق‌تر'), page?.[3] === 'labs')}<button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button></nav>
-<div class="bk-tools"><a class="bk-site" href="contributors.html">${tr('Contributors', 'مشارکت‌کننده‌ها')}</a><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-git" href="https://github.com/arashabadi/patoq" aria-label="GitHub">${ICON.git}</a><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button></div>`;
+<nav class="bk-links" aria-label="${tr('Book', 'کتاب')}">${link('index.html#foundations', tr('Start here', 'شروع'), page?.[3] === 'base')}${link('learning-map.html', tr('Questions', 'سوال‌ها'), here === 'learning-map.html')}${link('additional-resources.html', tr('Library', 'کتابخانه'), here === 'additional-resources.html')}<button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button></nav>
+<div class="bk-tools"><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-git" href="https://github.com/arashabadi/patoq" aria-label="GitHub">${ICON.git}</a><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button></div>`;
   }
   head.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -79,7 +79,7 @@
   ($('.nav-footer .nav-footer-center') && !book && !atlas ? $('.nav-footer .nav-footer-center') : $('#living-book footer, #atlas .at-footer'))?.append(signs);
   function around() {
     if (!next.isConnected) return; const i = PAGES.indexOf(page), a = PAGES[i - 1], b = PAGES[(i + 1) % PAGES.length];
-    next.lang = lang; next.dir = lang === 'fa' ? 'rtl' : 'ltr'; next.setAttribute('aria-label', tr('Next page', 'صفحهٔ بعد'));
+    next.lang = lang; next.dir = lang === 'fa' ? 'rtl' : 'ltr'; next.setAttribute('aria-label', tr('Next page', 'صفحه بعد'));
     next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${here === 'suggest.html' ? '' : `<p><a href="suggest.html?from=${here}">${tr('Something wrong or missing? Tell us', 'چیزی اشتباه است یا کم است؟ به ما بگو')}</a></p>`}`;
   }
 
@@ -91,9 +91,6 @@
     drawHead(); around(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
   }
   if (book && !plain && here !== 'index.html') new MutationObserver(sync).observe(book, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
-  let queued = false; const read = () => { queued = false; head.style.setProperty('--read', here === 'index.html' ? 0 : Math.min(1, scrollY / Math.max(1, html.scrollHeight - innerHeight)).toFixed(4)); };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
-
   window.patoq = { PAGES, get lang() { return lang; }, get last() { return PAGES.find((p) => p[0] === get('patoq-last', '') && p[3] !== 'maps'); } };
-  sync(); read();
+  sync();
 })();

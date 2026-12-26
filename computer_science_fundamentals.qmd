@@ -9,7 +9,7 @@ page-layout: custom
 
 ::::: {.opener symbol="bricks"}
 
-# [How do you explain a job to a machine that knows nothing?]{lang=en} [به ماشینی که هیچ‌چیز نمی‌داند، چطور کاری را توضیح می‌دهی؟]{lang=fa}
+# [How do you explain a job to a machine that knows nothing?]{lang=en} [به ماشینی که هیچ‌چیز نمی‌داند، چطور کاری رو توضیح می‌دی؟]{lang=fa}
 
 [In small steps, each so clear that it cannot be misunderstood.]{lang=en} [با قدم‌های کوچک. هر قدم آن‌قدر روشن که نشود اشتباه فهمید.]{lang=fa}
 
@@ -19,21 +19,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [A wall that tells you how to build it.]{lang=en} [دیواری که می‌گوید چطور ساخته شود.]{lang=fa} {#algorithm}
+## [A wall that tells you how to build it.]{lang=en} [دیواری که می‌گه چطور ساخته شود.]{lang=fa} {#algorithm}
 
-[Builders in Achaemenid Iran made pictures from glazed bricks. At Tol-e Ajori, close to Persepolis, the bricks carry small marks on their upper faces, where nobody would see them later.]{lang=en} [سازندگان ایرانِ هخامنشی با آجر لعاب‌دار تصویر می‌ساختند. در تُل آجری، نزدیک تخت‌جمشید، روی سطح بالایی آجرها نشانه‌های کوچکی هست. بعد از ساخت، کسی آن‌ها را نمی‌دید.]{lang=fa}
+[Imagine making a mural from glazed bricks like the ones you’d see in an ancient Persian palace. I’ve numbered the pieces, like the bags in a furniture kit. Can you put them in order?]{lang=en} [فرض کن می‌خوای با آجرهای لعاب‌دار یه نقش ایرانی بسازی. من توی این مثال روی هر آجر یه نشونه گذاشتم، مثل شماره تکه‌های یه پازل. می‌تونی مرتبشون کنی؟]{lang=fa}
 
 :::
 
 ::: {.step v="0.5"}
 
-[The marks helped the workers put each brick in its place. Nobody had to know the whole picture. Read the mark, place the brick, take the next one.]{lang=en} [نشانه‌ها کمک می‌کردند هر آجر سر جایش برود. لازم نبود کسی کل تصویر را بداند. نشانه را بخوان، آجر را بگذار، بعدی را بردار.]{lang=fa}
+[Here’s my rule. Read the mark, place the brick, then pick up the next one. You can follow the rule before you know what the whole wall looks like.]{lang=en} [من این کار رو تکرار می‌کنم. نشونه رو می‌خونم، آجر رو می‌چینم و بعدی رو برمی‌دارم. حتی اگه شکل آخر رو ندونم، می‌تونم کار رو شروع کنم.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[A list of clear steps like this is an algorithm. A program is an algorithm written in a language a computer can follow, such as Python or R.]{lang=en} [به چنین فهرستی از قدم‌های روشن، الگوریتم می‌گویند. برنامه همان الگوریتم است که به زبانی مثل پایتون یا R نوشته شده تا کامپیوتر اجرایش کند.]{lang=fa}
+[A list of clear steps like this is an algorithm. A program is an algorithm written in a language a computer can follow, such as [Python](https://www.python.org/) or [R](https://www.r-project.org/).]{lang=en} [به چنین فهرستی از قدم‌های روشن، الگوریتم می‌گن. برنامه همون الگوریتم است که به زبانی مثل [پایتون](https://www.python.org/) یا [آر (R)](https://www.r-project.org/) نوشته شده تا کامپیوتر اجرایش کند.]{lang=fa}
 
 :::
 
@@ -43,21 +43,21 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Find one name among a thousand.]{lang=en} [یک نام را بین هزار نام پیدا کن.]{lang=fa} {#search}
+## [Find one name among a thousand.]{lang=en} [یک نام رو بین هزار نام پیدا کن.]{lang=fa} {#search}
 
-[You have a list of 1,024 names in alphabetical order. You could check them one by one. In the worst case that is 1,024 looks.]{lang=en} [فهرستی از ۱٬۰۲۴ نام به ترتیب الفبا داری. می‌توانی یکی‌یکی نگاه کنی. در بدترین حالت، ۱٬۰۲۴ بار.]{lang=fa}
+[You have a list of 1,024 names in alphabetical order. You could check them one by one. In the worst case that is 1,024 looks.]{lang=en} [فهرستی از ۱٬۰۲۴ نام به ترتیب الفبا داری. می‌تونی یکی‌یکی نگاه کنی. در بدترین حالت، ۱٬۰۲۴ بار.]{lang=fa}
 
 :::
 
 ::: {.step v="0.4"}
 
-[Or open the list in the middle and ask: before or after? One question removes half of the names.]{lang=en} [یا فهرست را از وسط باز کن و بپرس: قبل از این یا بعد از این؟ یک سؤال، نصف نام‌ها را کنار می‌گذارد.]{lang=fa}
+[Or open the list in the middle and ask: before or after? One question removes half of the names.]{lang=en} [یا فهرست رو از وسط باز کن و بپرس: قبل از این یا بعد از این؟ یک سوال، نصف نام‌ها رو کنار می‌گذارد.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[Ten questions are enough. For a million names, twenty. A better method often helps more than a faster computer.]{lang=en} [ده سؤال کافی است. برای یک میلیون نام، بیست سؤال. روش بهتر اغلب بیشتر از کامپیوتر سریع‌تر کمک می‌کند.]{lang=fa}
+[Ten questions are enough. For a million names, twenty. A better method often helps more than a faster computer.]{lang=en} [ده سوال کافی است. برای یک میلیون نام، بیست سوال. روش بهتر اغلب بیشتر از کامپیوتر سریع‌تر کمک می‌کنه.]{lang=fa}
 
 :::
 
@@ -67,21 +67,21 @@ page-layout: custom
 
 ::: {.step v="0.25"}
 
-## [Save every step, not only the last.]{lang=en} [همهٔ قدم‌ها را ذخیره کن، نه فقط آخری را.]{lang=fa} {#git}
+## [Save every step, not only the last.]{lang=en} [همه قدم‌ها رو ذخیره کن، نه فقط آخری را.]{lang=fa} {#git}
 
-[You change a file, and the next day you are sorry. Git keeps every version you save. Drag to move back and forth in time.]{lang=en} [فایلی را عوض می‌کنی و فردا پشیمان می‌شوی. گیت هر نسخه‌ای را که ذخیره کنی نگه می‌دارد. بکش تا در زمان عقب و جلو بروی.]{lang=fa}
+[I changed a file yesterday and now I want my old version back. [Git](https://git-scm.com/book/en/v2) remembers the versions I committed. Drag the handle to travel back in time.]{lang=en} [دیروز یه فایل رو عوض کردم و حالا نسخه قبلیش رو می‌خوام. [گیت (Git)](https://git-scm.com/book/en/v2) نسخه‌هایی رو که ثبت کردم نگه می‌داره. دسته رو بکش تا برگردیم عقب.]{lang=fa}
 
 :::
 
 ::: {.step v="0.75"}
 
-[A branch is a safe side road. Try your idea there. The main road stays as it was.]{lang=en} [شاخه یک راه فرعی امن است. فکر تازه را آنجا امتحان کن. راه اصلی همان‌طور که بود می‌ماند.]{lang=fa}
+[I try new ideas on a [branch](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell). I can come back to the main version whenever I need it.]{lang=en} [من ایده‌های تازه رو روی یه [شاخه (Branch)](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell) امتحان می‌کنم. هر وقت لازم باشه می‌تونم به نسخه اصلی برگردم.]{lang=fa}
 
 :::
 
 ::: {.step v="1"}
 
-[If the idea works, join the two roads. If not, leave it. In six months this history will tell you what you did and why.]{lang=en} [اگر فکرت جواب داد، دو راه را یکی کن. اگر نه، رهایش کن. شش ماه بعد، همین تاریخچه به تو می‌گوید چه کردی و چرا.]{lang=fa}
+[If the idea works, join the two roads. If not, leave it. In six months this history will tell you what you did and why.]{lang=en} [اگه فکرت جواب داد، دو راه رو یکی کن. اگه نه، رهایش کن. شش ماه بعد، همین تاریخچه به تو می‌گه چه کردی و چرا.]{lang=fa}
 
 :::
 
@@ -91,39 +91,39 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Write the steps for making tea so that a person who has never seen a kitchen could follow them. Give the list to a friend and watch where they get stuck.]{lang=en} [قدم‌های دم‌کردن چای را طوری بنویس که کسی که هرگز آشپزخانه ندیده هم بتواند انجامش بدهد. فهرست را به دوستت بده و ببین کجا گیر می‌کند.]{lang=fa}
+[Write the steps for making tea so that a person who has never seen a kitchen could follow them. Give the list to a friend and watch where they get stuck.]{lang=en} [قدم‌های دم‌کردن چای رو طوری بنویس که کسی که هرگز آشپزخانه ندیده هم بتواند انجامش بدهد. فهرست رو به دوستت بده و ببین کجا گیر می‌کنه.]{lang=fa}
 
-[That is what debugging feels like.]{lang=en} [رفع اشکالِ برنامه همین حس را دارد.]{lang=fa}
+[That is what debugging feels like.]{lang=en} [رفع اشکال برنامه همین حس رو دارد.]{lang=fa}
 
 :::::
 
 ::::: {.plain .papers}
 
-## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
 
 - [Basic local alignment search tool](https://doi.org/10.1016/S0022-2836(05)80360-2)
 
   [Altschul and others. Journal of Molecular Biology, 1990]{.by}
 
-  [BLAST. A clever search that made it possible to compare a sequence with a whole library.]{lang=en} [BLAST. جست‌وجوی هوشمندانه‌ای که مقایسهٔ یک توالی با یک کتابخانهٔ کامل را ممکن کرد.]{lang=fa}
+  [BLAST. A clever search that made it possible to compare a sequence with a whole library.]{lang=en} [BLAST. جست‌وجوی هوشمندانه‌ای که مقایسه یک توالی با یک کتابخانه کامل رو ممکن کرد.]{lang=fa}
 
 - [Ten Simple Rules for Taking Advantage of Git and GitHub](https://doi.org/10.1371/journal.pcbi.1004947)
 
   [Perez-Riverol and others. PLOS Computational Biology, 2016]{.by}
 
-  [How scientists use Git, step by step.]{lang=en} [دانشمندان چطور از گیت استفاده می‌کنند، قدم‌به‌قدم.]{lang=fa}
+  [How scientists use Git, step by step.]{lang=en} [دانشمندان چطور از گیت استفاده می‌کنن، قدم‌به‌قدم.]{lang=fa}
 
 - [Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510)
 
   [Wilson and others. PLOS Computational Biology, 2017]{.by}
 
-  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده را شروع کرده است.]{lang=fa}
+  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده رو شروع کرده است.]{lang=fa}
 
 - [Array programming with NumPy](https://doi.org/10.1038/s41586-020-2649-2)
 
   [Harris and others. Nature, 2020]{.by}
 
-  [The library under most scientific work in Python.]{lang=en} [کتابخانه‌ای که زیرِ بیشتر کارهای علمی در پایتون است.]{lang=fa}
+  [The library under most scientific work in Python.]{lang=en} [کتابخانه‌ای که زیر بیشتر کارهای علمی در پایتون است.]{lang=fa}
 
 :::::
 

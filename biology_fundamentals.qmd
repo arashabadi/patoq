@@ -9,9 +9,9 @@ page-layout: custom
 
 ::::: {.opener symbol="seal"}
 
-# [How can the same DNA make an eye and a hand?]{lang=en} [چطور یک DNA یکسان هم چشم می‌سازد، هم دست؟]{lang=fa}
+# [How can the same DNA make an eye and a hand?]{lang=en} [چطور با یه دی‌ان‌ای (DNA) مشترک هم چشم داریم هم دست؟]{lang=fa}
 
-[Every cell keeps the whole book, but copies only the pages it needs.]{lang=en} [هر سلول کل کتاب را نگه می‌دارد، ولی فقط از صفحه‌هایی که لازم دارد نسخه برمی‌دارد.]{lang=fa}
+[Most cells in your body share the same book. Each copies the pages it needs.]{lang=en} [بیشتر سلول‌های بدنت یه کتاب مشترک دارن. هر کدوم از صفحه‌هایی که لازم داره رونویسی می‌کنه.]{lang=fa}
 
 :::::
 
@@ -19,21 +19,21 @@ page-layout: custom
 
 ::: {.step v="0.25"}
 
-## [One seal, many copies.]{lang=en} [یک مُهر، نسخه‌های زیاد.]{lang=fa} {#gene-expression}
+## [One seal, many copies.]{lang=en} [یک مهر، نسخه‌های زیاد.]{lang=fa} {#gene-expression}
 
-[In ancient Iran an official rolled a small carved stone over wet clay. The stone stayed the same, and the picture could be printed again and again. Drag the seal.]{lang=en} [در ایران باستان مأمور دولت یک سنگ کوچک کنده‌کاری‌شده را روی گل نرم می‌غلتاند. سنگ تغییری نمی‌کرد و نقش بارها چاپ می‌شد. مُهر را بکش.]{lang=fa}
+[Imagine a rolling stamp. In ancient Iran, people rolled [carved seals](https://persepolistablets.blogspot.com/) over soft clay. Try dragging mine. How many marks can you make with one seal?]{lang=en} [تا حالا با مهر روی خمیر بازی نقش زدی؟ توی ایران باستان از [مهرهای نقش‌دار](https://persepolistablets.blogspot.com/) روی گل نرم استفاده می‌کردن. مهر من رو بکش. با یه مهر چند بار می‌تونی نقش بزنی؟]{lang=fa}
 
 :::
 
 ::: {.step v="0.6"}
 
-[Your DNA works in a similar way. The cell does not use it up. It makes copies of one part at a time.]{lang=en} [DNA تو هم شبیه همین کار می‌کند. سلول آن را مصرف نمی‌کند. هر بار از یک بخشش نسخه برمی‌دارد.]{lang=fa}
+[That’s what I want you to notice about [DNA](https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid). A cell can copy a stretch of it over and over. The template stays put.]{lang=en} [نکته‌ای که می‌خوام توی [دی‌ان‌ای (DNA)](https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid) ببینی همینه. سلول می‌تونه از یه بخش بارها رونویسی کنه و الگوی اصلی هم سر جاش بمونه.]{lang=fa}
 
 :::
 
 ::: {.step v="0.97"}
 
-[The copies are called RNA. A busy gene gives many copies, a quiet one gives few or none. Counting them shows what a cell is doing now.]{lang=en} [به این نسخه‌ها RNA می‌گویند. ژن پرکار نسخهٔ زیاد می‌دهد و ژن ساکت کم یا هیچ. با شمردن آن‌ها می‌فهمیم سلول الان مشغول چیست.]{lang=fa}
+[Those copies are [RNA](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid). How many we find depends both on how fast they’re made and how long they last.]{lang=en} [اون نسخه‌ها [آران‌ای (RNA)](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) هستن. به نظرت چرا تعدادشون فرق می‌کنه؟ هم سرعت ساخت مهمه، هم اینکه هر نسخه چقدر دوام میاره.]{lang=fa}
 
 :::
 
@@ -45,19 +45,19 @@ page-layout: custom
 
 ## [Three letters, one block.]{lang=en} [سه حرف، یک قطعه.]{lang=fa} {#from-letters-to-protein}
 
-[A small machine called the ribosome moves along the RNA and reads three letters at a time. Each group of three adds one block to a chain. The finished chain is a protein.]{lang=en} [ماشین کوچکی به نام ریبوزوم روی RNA حرکت می‌کند و حرف‌ها را سه‌تا سه‌تا می‌خواند. هر سه حرف یک قطعه به زنجیر اضافه می‌کند. زنجیر کامل، پروتئین است.]{lang=fa}
+[A small machine called the [ribosome](https://www.genome.gov/genetics-glossary/Ribosome) moves along the RNA and reads three letters at a time. Each group of three adds one block to a chain. The finished chain is a protein.]{lang=en} [ماشین کوچکی به نام [ریبوزوم](https://www.genome.gov/genetics-glossary/Ribosome) روی آران‌ای حرکت می‌کنه و حرف‌ها رو سه‌تا سه‌تا می‌خونه. هر سه حرف یک قطعه به زنجیر اضافه می‌کنه. زنجیر کامل، پروتئین است.]{lang=fa}
 
 :::
 
 ::: {.step v="0.99"}
 
-[These seven blocks are real. They begin the beta chain of haemoglobin, the protein that carries oxygen in your blood.]{lang=en} [این هفت قطعه واقعی‌اند. آغازِ زنجیرهٔ بتای هموگلوبین هستند، پروتئینی که اکسیژن را در خون تو می‌برد.]{lang=fa}
+[These seven blocks are real. They begin the beta chain of [haemoglobin](https://doi.org/10.1038/180326a0), the protein that carries oxygen in your blood.]{lang=en} [این هفت قطعه واقعی‌اند. آغاز زنجیره بتای [هموگلوبین](https://doi.org/10.1038/180326a0) هستن، پروتئینی که اکسیژن رو در خون تو می‌برد.]{lang=fa}
 
 :::
 
 ::: {.step v="0.99"}
 
-[Now one letter is different: GAG has become GUG. The sixth block changes from Glu to Val. A child who receives this change from both parents has sickle cell disease.]{lang=en} [حالا فقط یک حرف فرق دارد: GAG شده GUG. قطعهٔ ششم از Glu به Val تغییر می‌کند. کودکی که این تغییر را از هر دو والد بگیرد، به کم‌خونی داسی‌شکل مبتلا می‌شود.]{lang=fa}
+[Now one letter is different: GAG has become GUG. The sixth block changes from Glu to Val. A child who receives this change from both parents has sickle cell disease.]{lang=en} [حالا فقط یک حرف فرق دارد: GAG شده GUG. قطعه ششم از Glu به Val تغییر می‌کنه. کودکی که این تغییر رو از هر دو والد بگیرد، به کم‌خونی داسی‌شکل مبتلا می‌شه.]{lang=fa}
 
 :::
 
@@ -69,7 +69,7 @@ page-layout: custom
 
 ## [One book, different pages.]{lang=en} [یک کتاب، صفحه‌های متفاوت.]{lang=fa} {#one-genome-many-cells}
 
-[This is a nerve cell. The eight bars are eight genes, and a tall bar means a busy gene. Drag slowly to the other side.]{lang=en} [این یک سلول عصبی است. هشت ستون، هشت ژن هستند و ستون بلند یعنی ژن پرکار. آرام به آن طرف بکش.]{lang=fa}
+[This is a nerve cell. The eight bars are eight genes, and a tall bar means a busy gene. Drag slowly to the other side.]{lang=en} [این یک سلول عصبی است. هشت ستون، هشت ژن هستن و ستون بلند یعنی ژن پرکار. آرام به آن طرف بکش.]{lang=fa}
 
 :::
 
@@ -81,7 +81,7 @@ page-layout: custom
 
 ::: {.step v="0.5"}
 
-[So a biologist asks more than “which genes are there?” The useful question is: which ones are in use, in which cell, and when?]{lang=en} [پس زیست‌شناس فقط نمی‌پرسد «چه ژن‌هایی هست؟» سؤال مفیدتر این است: کدام‌ها در حال کارند، در کدام سلول، و چه وقت؟]{lang=fa}
+[So a biologist asks more than “which genes are there?” The useful question is: which ones are in use, in which cell, and when?]{lang=en} [پس زیست‌شناس فقط نمی‌پرسد «چه ژن‌هایی هست؟» سوال مفیدتر این است: کدوم‌ها در حال کارند، توی کدوم سلول، و چه وقت؟]{lang=fa}
 
 :::
 
@@ -91,39 +91,39 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Take one picture from any biology paper. Write three short lines: what was measured, what it was compared with, and one other way to explain the same picture.]{lang=en} [یک شکل از هر مقالهٔ زیست‌شناسی بردار. سه خط کوتاه بنویس: چه چیزی اندازه گرفته شد، با چه چیزی مقایسه شد، و چه توضیح دیگری برای همان شکل ممکن است.]{lang=fa}
+[Take one picture from any biology paper. Write three short lines: what was measured, what it was compared with, and one other way to explain the same picture.]{lang=en} [یک شکل از هر مقاله زیست‌شناسی بردار. سه خط کوتاه بنویس: چی اندازه گرفته شد، با چی مقایسه شد، و چه توضیح دیگری برای همون شکل ممکن است.]{lang=fa}
 
-[If you can write the third line, you are already thinking like a scientist.]{lang=en} [اگر توانستی خط سوم را بنویسی، از همین حالا مثل یک دانشمند فکر می‌کنی.]{lang=fa}
+[If you can write the third line, you are already thinking like a scientist.]{lang=en} [اگه توانستی خط سوم رو بنویسی، از همین حالا مثل یک دانشمند فکر می‌کنی.]{lang=fa}
 
 :::::
 
 ::::: {.plain .papers}
 
-## [Read the source]{lang=en} [خود مقاله را بخوان]{lang=fa} {#papers}
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
 
 - [Central Dogma of Molecular Biology](https://doi.org/10.1038/227561a0)
 
   [Crick. Nature, 1970]{.by}
 
-  [Crick explains in his own words how information moves from DNA to RNA to protein.]{lang=en} [کریک با زبان خودش توضیح می‌دهد اطلاعات چطور از DNA به RNA و پروتئین می‌رود.]{lang=fa}
+  [Crick explains in his own words how information moves from DNA to RNA to protein.]{lang=en} [کریک با زبان خودش توضیح می‌ده اطلاعات چطور از دی‌ان‌ای به آران‌ای و پروتئین می‌رود.]{lang=fa}
 
 - [Gene Mutations in Human Haemoglobin](https://doi.org/10.1038/180326a0)
 
   [Ingram. Nature, 1957]{.by}
 
-  [The study that found the single changed block in sickle cell haemoglobin.]{lang=en} [مطالعه‌ای که همان یک قطعهٔ عوض‌شده را در هموگلوبین داسی‌شکل پیدا کرد.]{lang=fa}
+  [The study that found the single changed block in sickle cell haemoglobin.]{lang=en} [مطالعه‌ای که همون یک قطعه عوض‌شده رو در هموگلوبین داسی‌شکل پیدا کرد.]{lang=fa}
 
 - [Molecular Structure of Nucleic Acids](https://doi.org/10.1038/171737a0)
 
   [Watson, Crick. Nature, 1953]{.by}
 
-  [One page that described the shape of DNA. It is short enough to read today.]{lang=en} [یک صفحه که شکل DNA را توضیح داد. آن‌قدر کوتاه است که همین امروز بخوانی.]{lang=fa}
+  [One page that described the shape of DNA. It is short enough to read today.]{lang=en} [یک صفحه که شکل دی‌ان‌ای رو توضیح داد. آن‌قدر کوتاه است که همین امروز بخونی.]{lang=fa}
 
 - [The Human Cell Atlas](https://doi.org/10.7554/eLife.27041)
 
   [Regev and others. eLife, 2017]{.by}
 
-  [A plan to describe every kind of cell in the human body.]{lang=en} [طرحی برای شناختن همهٔ انواع سلول در بدن انسان.]{lang=fa}
+  [A plan to describe every kind of cell in the human body.]{lang=en} [طرحی برای شناختن همه انواع سلول در بدن انسان.]{lang=fa}
 
 :::::
 
