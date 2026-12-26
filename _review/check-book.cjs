@@ -1,10 +1,21 @@
 // Checks the built book in a real browser: node _review/check-book.cjs [address]
-//   Before:  quarto render, serve docs/ on a local address, and have Playwright (npm install playwright)
+//   Before:  quarto render, and have Playwright (npm install playwright). With no address it serves docs/ itself.
 //            To use the Chrome you already have: CHANNEL=chrome node _review/check-book.cjs
 //   Checks:  every page in both languages, on a desktop and on a phone. No script errors, nothing wider than the screen, no dead inner link,
 //            one Mirza at a time, and the reading rule: plain scrolling reaches the end and never opens a question or a game.
 const { chromium } = require('playwright'), fs = require('node:fs'), path = require('node:path');
-const base = process.argv[2] || 'http://127.0.0.1:4873/', docs = path.join(__dirname, '..', 'docs'), pages = fs.readdirSync(docs).filter((f) => f.endsWith('.html')), faults = [];
+const docs = path.join(__dirname, '..', 'docs'), pages = fs.readdirSync(docs).filter((f) => f.endsWith('.html')), faults = [];
+// Serve docs/ here, unless an address is given. One less thing to set up before the check.
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.pdf': 'application/pdf', '.md': 'text/markdown', '.txt': 'text/plain' };
+let server = null, base = process.argv[2] || process.env.BOOK_URL || '';
+const serve = () => new Promise((done) => {
+  server = require('node:http').createServer((req, res) => {
+    const name = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html';
+    const file = path.join(docs, name), inside = file.startsWith(docs + path.sep) || file === docs;
+    if (!inside || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404).end('no'); return; }
+    res.writeHead(200, { 'content-type': TYPE[path.extname(file)] || 'application/octet-stream' }); fs.createReadStream(file).pipe(res);
+  }).listen(0, '127.0.0.1', () => done(`http://127.0.0.1:${server.address().port}/`));
+});
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function check(browser, lang, width, height) {
@@ -21,6 +32,7 @@ async function check(browser, lang, width, height) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800)]); await browser.close();
+  if (!base) base = await serve();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();

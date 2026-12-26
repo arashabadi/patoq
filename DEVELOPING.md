@@ -65,7 +65,7 @@ node scripts/check-brief.cjs          # Mirza's briefings are complete
 CHANNEL=chrome node _review/check-book.cjs   # every page in a real browser
 ```
 
-The last one needs [Playwright](https://playwright.dev/) with Chrome. Set `NODE_PATH` to where your `playwright` lives if Node cannot find it.
+The last one needs [Playwright](https://playwright.dev/) with Chrome. It serves `docs/` itself, so nothing has to run first; give it an address to check a copy somewhere else. Set `NODE_PATH` to where your `playwright` lives if Node cannot find it.
 
 ## Add or change a lesson
 

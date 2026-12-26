@@ -56,6 +56,8 @@
     let advice = null;
     if (fig.advice) {
       advice = document.createElement('div'); advice.className = 'advice'; advice.setAttribute('aria-live', 'polite');
+      // wide: beside the picture. narrow: at the end of the reading, where the figure's story ends.
+      // It stays in one place: a box that moves between the steps pushes the text about while you scroll.
       const narrow = matchMedia('(max-width: 899px)'), place = () => (narrow.matches ? box : pic).append(advice);
       place(); narrow.addEventListener('change', place);
     }
