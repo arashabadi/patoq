@@ -23,6 +23,8 @@ page-layout: custom
 
 [[Researchers in Chicago](https://arxiv.org/abs/2306.01268) taught a computer to recognise signs on tablets from Persepolis. In their test, the right sign was among its first five guesses about 80 times in 100.]{lang=en} [[پژوهشگران توی شیکاگو](https://arxiv.org/abs/2306.01268) به کامپیوتر یاد دادن نشونه‌های لوح‌های تخت‌جمشید رو بشناسه. توی آزمون اون‌ها، نشونه درست توی حدود ۸۰ مورد از هر ۱۰۰ مورد بین پنج حدس اولش بود.]{lang=fa}
 
+[“Among the first five guesses” is called top-5 accuracy. It is a generous measure. The first guess alone is right less often. That is still useful when a person makes the final choice from a short list, and not enough when nobody looks. Whenever you read a score, ask which decision it was made for.]{lang=en} [به «بین پنج حدس اول» می‌گن دقت پنج‌تای اول (top-5). معیار دست‌ودل‌بازیه. حدس اول به‌تنهایی کمتر درست درمیاد. اگه آدمی از یه فهرست کوتاه انتخاب نهایی رو بکنه، باز هم به درد می‌خوره، ولی اگه کسی نگاه نکنه کافی نیست. هر وقت امتیازی دیدی، بپرس برای چه تصمیمی ساخته شده.]{lang=fa}
+
 :::
 
 ::: {.step v="0.02"}
@@ -34,6 +36,8 @@ page-layout: custom
 ::: {.step v="0.45"}
 
 [Ask for more certainty. Fewer signs are read, and fewer are wrong. The rest goes to a person who knows the language. You choose where that line is.]{lang=en} [اطمینان بیشتری بخواه. نشونه‌های کمتری خونده می‌شه و اشتباه هم کمتر می‌شه. بقیه به کسی می‌رسه که زبان رو بلده. تو تعیین می‌کنی مرز کجا باشه.]{lang=fa}
+
+[Two measures pull against each other. Precision: of the signs it read, how many are right? Recall: of all the signs, how many did it read? Raise the limit and precision goes up while recall goes down. There is no best limit in general. For a first search of thousands of tablets you want recall. For a text you will publish you want precision. Also check that “80% sure” really means right 80 times in 100. Many models are too proud.]{lang=en} [دو معیار همدیگه رو می‌کشن. دقت (precision): از نشونه‌هایی که خونده چند تا درسته؟ پوشش (recall): از همه نشونه‌ها چند تا رو خونده؟ حد رو بالا ببری، دقت زیاد و پوشش کم می‌شه. حد بهتر برای همه کارها نداریم. برای جستجوی اول بین هزاران لوح پوشش می‌خوای. برای متنی که چاپ می‌کنی دقت می‌خوای. این رو هم ببین که «۸۰ درصد مطمئنم» واقعا یعنی ۸۰ بار درست از ۱۰۰ بار. خیلی از مدل‌ها زیادی مغرورن.]{lang=fa}
 
 :::
 
@@ -53,11 +57,15 @@ page-layout: custom
 
 [Now suppose all the experiments share the same stress. [The lazy guess scores high too](https://doi.org/10.1038/s41587-025-02777-8). A good score no longer means that the model understood anything.]{lang=en} [حالا فرض کن همه آزمایش‌ها یه استرس مشترک دارن. [حدس تنبل هم نمره بالا می‌گیره](https://doi.org/10.1038/s41587-025-02777-8). دیگه نمره خوب به این معنی نیست که مدل چیزی فهمیده.]{lang=fa}
 
+[How can that happen? If you stress every cell in the experiment, the same few hundred genes move each time. Predict that shared answer and you are nearly right for every gene, without knowing anything about the one you switched off. To see real understanding, take the shared part away first and score only what is special to each experiment.]{lang=en} [چطور همچین چیزی می‌شه؟ اگه آزمایش به همه سلول‌ها فشار بیاره، هر بار همون چند صد ژن جابه‌جا می‌شن. همون جواب مشترک رو پیش‌بینی کن، تقریبا برای هر ژنی درست گفتی، بدون اینکه درباره ژن خاموش‌شده چیزی بدونی. برای دیدن فهم واقعی، اول بخش مشترک رو کم کن و فقط به چیزی امتیاز بده که مخصوص هر آزمایشه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.6"}
 
 [So whenever you see a high score, ask one short question: compared with what?]{lang=en} [پس هر وقت نمره بالایی دیدی، یه سوال کوتاه بپرس: در مقایسه با چی؟]{lang=fa}
+
+[Keep three lazy rivals ready. The average of everything. The nearest example already seen. And a simple straight-line model. They take minutes to build. If a large network beats them only slightly, or only on data similar to its training data, say so in the first paragraph. That sentence protects your readers and you.]{lang=en} [سه رقیب تنبل همیشه آماده داشته باش. میانگین همه‌چیز. نزدیک‌ترین نمونه‌ای که قبلا دیده شده. و یه مدل خطی ساده. ساختنشون چند دقیقه طول می‌کشه. اگه یه شبکه بزرگ فقط یه ذره بهتر از این‌ها بود، یا فقط روی داده‌ای شبیه داده آموزش، همون پاراگراف اول بگو. این جمله هم خواننده‌هات رو حفظ می‌کنه هم خودت رو.]{lang=fa}
 
 :::
 

@@ -48,6 +48,8 @@ format:
 
 [When something fails, look here first.]{lang=en} [وقتی چیزی خراب شد، اول اینجا رو نگاه کن.]{lang=fa}
 
+[Learn these names, because they answer most questions. `.command.sh` is the exact command after all the gaps were filled. `.command.err` holds the complaints, `.command.out` the normal messages, `.command.log` both together. `.exitcode` holds one number: 0 is fine, 1 a general error, 127 a tool that is not there, and 137 usually a task killed for using too much memory. You can go into the folder and run `bash .command.run` to repeat just this one task.]{lang=en} [این اسم‌ها رو یاد بگیر، چون جواب بیشتر سوال‌ها همین‌جاست. `.command.sh` همون فرمان دقیقه، بعد از پر شدن همه جاهای خالی. `.command.err` شکایت‌ها، `.command.out` پیام‌های معمولی و `.command.log` هر دو با هم. `.exitcode` یه عدد داره: ۰ یعنی خوبه، ۱ یه خطای کلی، ۱۲۷ یعنی ابزار نیست، و ۱۳۷ معمولا یعنی کار به خاطر حافظه زیاد کشته شده. می‌تونی بری توی پوشه و با `bash .command.run` فقط همون یه کار رو تکرار کنی.]{lang=fa}
+
 :::
 
 ::: {.step do="inputs"}
@@ -65,6 +67,8 @@ format:
 [The new table has five greetings. Three were done before. With `-resume`, only the two new ones run. The gold frames are the ones it remembered.]{lang=en} [جدول تازه پنج سلام داره. سه‌تایش قبلا انجام شده بود. با `-resume` فقط دوتای تازه اجرا می‌شن. اون‌هایی که قاب طلایی دارن، به یاد مونده بودن.]{lang=fa}
 
 [Delete `-resume` and run again. Watch what it costs.]{lang=en} [`-resume` رو پاک کن و دوباره اجرا کن. ببین چقدر خرج برمی‌داره.]{lang=fa}
+
+[When it runs again although you changed nothing, look for these: the input file was touched, so its time changed; the work folder was cleaned; you started from another folder, where the diary `.nextflow` is not; or the tool image has a new tag. On some shared disks the times are unreliable. There `process.cache = 'lenient'` compares only path and size. To find the culprit, run twice with `-dump-hashes` and compare the two logs.]{lang=en} [وقتی چیزی رو عوض نکردی ولی دوباره اجرا می‌شه، دنبال این‌ها بگرد: به فایل ورودی دست خورده و زمانش عوض شده؛ پوشه work پاک شده؛ از یه پوشه دیگه شروع کردی که دفتر `.nextflow` اونجا نیست؛ یا ایمیج ابزار برچسب تازه داره. روی بعضی دیسک‌های مشترک زمان‌ها قابل اعتماد نیستن. اونجا `process.cache = 'lenient'` فقط آدرس و اندازه رو مقایسه می‌کنه. برای پیدا کردن مقصر، دو بار با `-dump-hashes` اجرا کن و دو گزارش رو کنار هم بذار.]{lang=fa}
 
 :::
 
@@ -99,6 +103,8 @@ format:
 [Nextflow reads nextflow.config by itself. The first lines say which box of tools to use and how much room each task gets.]{lang=en} [نکست فلو خودش nextflow.config رو می‌خونه. خط‌های اول می‌گن از کدوم جعبه ابزار استفاده بشه و هر کار چقدر جا بگیره.]{lang=fa}
 
 [The underlined words can be tapped. Turn [Docker](https://docs.docker.com/get-started/) off and see what happens.]{lang=en} [روی کلمه‌هایی که زیرشون خط داره می‌تونی بزنی. [داکر (Docker)](https://docs.docker.com/get-started/) رو خاموش کن و ببین چی می‌شه.]{lang=fa}
+
+[Settings can come from several places, and the closer one wins. From weak to strong: `~/.nextflow/config` for all your runs, `nextflow.config` beside the pipeline, `nextflow.config` in the folder where you start, a file given with `-c`, and last what you type on the command line with two dashes. If a value surprises you, `nextflow config` prints the final mixture before anything runs.]{lang=en} [تنظیم‌ها از چند جا میان و نزدیک‌تر برنده‌ست. از ضعیف به قوی: `~/.nextflow/config` برای همه اجراهات، `nextflow.config` کنار گردش کار، `nextflow.config` توی پوشه‌ای که از اونجا شروع می‌کنی، فایلی که با `-c` می‌دی، و آخر از همه چیزی که با دو خط تیره توی فرمان می‌نویسی. اگه مقداری غافلگیرت کرد، `nextflow config` قبل از هر اجرایی مخلوط نهایی رو نشون می‌ده.]{lang=fa}
 
 :::
 

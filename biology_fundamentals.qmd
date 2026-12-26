@@ -29,11 +29,15 @@ page-layout: custom
 
 [That’s what I want you to notice about [DNA](https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid). A cell can copy a stretch of it over and over. The template stays put.]{lang=en} [نکته‌ای که می‌خوام توی [دی‌ان‌ای (DNA)](https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid) ببینی همینه. سلول می‌تونه از یه بخش بارها رونویسی کنه و الگوی اصلی هم سر جاش بمونه.]{lang=fa}
 
+[The copying is called transcription. An enzyme, RNA polymerase, opens the two strands and builds an RNA from one of them, very roughly two thousand letters a minute. In our cells this first copy is still raw. The cell cuts out some pieces, called introns, joins the rest, and protects both ends. By joining different pieces, one gene can give several different RNAs.]{lang=en} [اسم این نسخه‌برداری رونویسی (transcription) هست. آنزیمی به اسم آران‌ای پلیمراز دو رشته رو باز می‌کنه و از روی یکیشون آران‌ای می‌سازه، خیلی تقریبی حدود دو هزار حرف توی دقیقه. توی سلول‌های ما این نسخه اول هنوز خامه. سلول تکه‌هایی به اسم اینترون رو می‌بره، بقیه رو به هم می‌چسبونه و دو سرش رو محکم می‌کنه. با چسبوندن تکه‌های مختلف، یه ژن می‌تونه چند آران‌ای متفاوت بده.]{lang=fa}
+
 :::
 
 ::: {.step v="0.97"}
 
 [Those copies are [RNA](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid). How many we find depends both on how fast they’re made and how long they last.]{lang=en} [اون نسخه‌ها [آران‌ای (RNA)](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) هستن. به نظرت چرا تعدادشون فرق می‌کنه؟ هم سرعت ساخت مهمه، هم اینکه هر نسخه چقدر دوام میاره.]{lang=fa}
+
+[In a steady cell the number of copies is the speed of making divided by the rate of loss. Suppose a cell makes 10 copies an hour and loses 10% of them each hour. It settles near 100. Make 20 an hour, or lose only 5%, and both ways you reach 200. So a table of RNA counts cannot tell you which one happened. Some RNAs live for minutes, others for more than a day.]{lang=en} [توی یه سلول پایدار، تعداد نسخه‌ها می‌شه سرعت ساخت تقسیم بر سرعت از بین رفتن. فرض کن سلولی ساعتی ۱۰ نسخه می‌سازه و هر ساعت ۱۰ درصدشون از بین می‌رن. تعدادش نزدیک ۱۰۰ می‌مونه. حالا اگه ساعتی ۲۰ تا بسازه، یا فقط ۵ درصد از دست بده، هر دو به ۲۰۰ می‌رسن. پس جدول شمارش آران‌ای نمی‌گه کدوم اتفاق افتاده. بعضی آران‌ای‌ها چند دقیقه عمر می‌کنن و بعضی بیشتر از یه روز.]{lang=fa}
 
 :::
 
@@ -47,17 +51,23 @@ page-layout: custom
 
 [A small machine called the [ribosome](https://www.genome.gov/genetics-glossary/Ribosome) moves along the RNA and reads three letters at a time. Each group of three adds one block to a chain. The finished chain is a protein.]{lang=en} [ماشین کوچیکی به اسم [ریبوزوم](https://www.genome.gov/genetics-glossary/Ribosome) روی آران‌ای حرکت می‌کنه و حرف‌ها رو سه‌تا سه‌تا می‌خونه. هر سه حرف یه قطعه به زنجیر اضافه می‌کنه. زنجیر کامل، پروتئینه.]{lang=fa}
 
+[Four letters in groups of three give 4 × 4 × 4 = 64 words. Three of them mean “stop”, and 61 stand for only 20 building blocks, called amino acids. So most blocks have several spellings, and some changes of a letter change nothing in the protein. The starting point matters too: move it by one letter and every word after it is different. That is a shift of the reading frame.]{lang=en} [چهار حرف توی گروه‌های سه‌تایی می‌شه ۴×۴×۴ یعنی ۶۴ کلمه. سه تاشون یعنی «تموم» و ۶۱ تای بقیه فقط ۲۰ قطعه رو صدا می‌زنن که بهشون آمینواسید می‌گن. پس بیشتر قطعه‌ها چند املا دارن و بعضی وقت‌ها عوض شدن یه حرف هیچ چیزی رو توی پروتئین عوض نمی‌کنه. جای شروع هم مهمه: اگه یه حرف جابه‌جا بشه، همه کلمه‌های بعدش عوض می‌شن. به این می‌گن جابه‌جا شدن چارچوب خوانش (reading frame).]{lang=fa}
+
 :::
 
 ::: {.step v="0.99"}
 
 [These seven blocks are real. They begin the beta chain of [haemoglobin](https://doi.org/10.1038/180326a0), the protein that carries oxygen in your blood.]{lang=en} [این هفت قطعه واقعی‌ان. اول زنجیره بتای [هموگلوبین](https://doi.org/10.1038/180326a0) هستن، پروتئینی که اکسیژن رو توی خون تو می‌بره.]{lang=fa}
 
+[The blocks are valine, histidine, leucine, threonine, proline, glutamate, glutamate. The ribosome really starts one word earlier, with ATG for methionine, but the cell cuts that first block off. This is why the same position has two numbers in papers: sixth in the finished protein, seventh when you count from ATG. Always check which count a paper uses.]{lang=en} [این قطعه‌ها به ترتیب والین، هیستیدین، لوسین، ترئونین، پرولین، گلوتامات و گلوتامات هستن. ریبوزوم در واقع یه کلمه زودتر شروع می‌کنه، از ATG یعنی متیونین، ولی سلول اون قطعه اول رو می‌بره. برای همین یه جا توی مقاله‌ها دو شماره داره: ششم توی پروتئین آماده، هفتم اگه از ATG بشمری. همیشه ببین مقاله از کجا شمرده.]{lang=fa}
+
 :::
 
 ::: {.step v="0.99"}
 
 [Now one letter is different: GAG has become GUG. The sixth block changes from Glu to Val. A child who receives this change from both parents has sickle cell disease.]{lang=en} [حالا فقط یه حرف فرق داره: GAG شده GUG. قطعه ششم از Glu به Val تغییر می‌کنه. بچه‌ای که این تغییر رو از هر دو والد بگیره، به کم‌خونی داسی‌شکل مبتلا می‌شه.]{lang=fa}
+
+[Why does one block matter so much? Glutamate carries a negative charge and likes water. Valine is oily. On the surface of haemoglobin that oily patch fits into a pocket of the next haemoglobin when oxygen is low. The proteins line up into stiff fibres and bend the red cell into a sickle. People with one changed copy are usually well, and are partly protected from severe malaria. That is one reason the change stayed common where malaria is common.]{lang=en} [چرا یه قطعه این‌قدر مهمه؟ گلوتامات بار منفی داره و با آب کنار میاد. والین چربه. این لکه چرب روی سطح هموگلوبین، وقتی اکسیژن کمه، توی یه فرورفتگی از هموگلوبین بغلی جا می‌افته. پروتئین‌ها پشت سر هم رشته‌های سفت می‌سازن و گلبول قرمز رو شکل داس خم می‌کنن. کسی که فقط یه نسخه تغییرکرده داره معمولا سالمه و تا حدی هم در برابر مالاریای شدید محافظت می‌شه. یه دلیل زیاد موندن این تغییر توی جاهای مالاریاخیز همینه.]{lang=fa}
 
 :::
 
@@ -71,17 +81,23 @@ page-layout: custom
 
 [This is a nerve cell. The eight bars are eight genes, and a tall bar means a busy gene. Drag slowly to the other side.]{lang=en} [این یه سلول عصبیه. هشت ستون، هشت ژن هستن و ستون بلند یعنی ژن پرکار. آروم به اون طرف بکش.]{lang=fa}
 
+[Who decides which page to open? Proteins called transcription factors sit on short DNA words, like the ones you searched for in the last lesson. Some sit beside the gene, others far away on switches called enhancers, and the DNA loops to bring them together. A few of these proteins in the right mix can push a cell towards becoming a nerve cell or a muscle cell.]{lang=en} [کی تصمیم می‌گیره کدوم صفحه باز بشه؟ پروتئین‌هایی به اسم فاکتور رونویسی (transcription factor) روی کلمه‌های کوتاه دی‌ان‌ای می‌شینن، مثل همون‌هایی که توی درس قبل گشتی. بعضی‌هاشون کنار ژنن و بعضی دورتر، روی کلیدهایی به اسم انهنسر (enhancer)، و دی‌ان‌ای حلقه می‌زنه تا به هم برسن. چند تا از این پروتئین‌ها با ترکیب درست می‌تونن یه سلول رو به سمت عصب شدن یا ماهیچه شدن هل بدن.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [Now it is a muscle cell. No gene was added and none was removed. Only the amounts changed.]{lang=en} [حالا سلول ماهیچه شد. هیچ ژنی اضافه یا کم نشد. فقط مقدارها عوض شد.]{lang=fa}
 
+[Humans have about 20,000 genes that code for proteins. A typical cell uses very roughly half of them, and many of those are the same everywhere: genes for energy, repair and building. The difference between cell types is often in how much, not only in yes or no. There are true exceptions to “same DNA”. Ripe red blood cells have lost theirs, and some immune cells cut and rejoin a small part to make new antibodies.]{lang=en} [انسان حدود ۲۰ هزار ژن داره که پروتئین می‌سازن. یه سلول معمولی خیلی تقریبی نصفشون رو به کار می‌بره و خیلی از این‌ها توی همه سلول‌ها مشترکن: ژن‌های انرژی، تعمیر و ساخت‌وساز. فرق سلول‌ها بیشتر وقت‌ها توی «چقدر» هست، نه فقط «هست یا نیست». «دی‌ان‌ای یکسان» استثنای واقعی هم داره. گلبول قرمز بالغ دی‌ان‌ای خودش رو از دست داده و بعضی سلول‌های ایمنی تکه کوچیکی رو می‌برن و دوباره می‌چسبونن تا پادتن تازه بسازن.]{lang=fa}
+
 :::
 
 ::: {.step v="0.5"}
 
 [So a biologist asks more than “which genes are there?” The useful question is: which ones are in use, in which cell, and when?]{lang=en} [پس زیست‌شناس فقط نمی‌پرسه «چه ژن‌هایی هست؟» سوال مفیدتر اینه: کدوم‌ها در حال کارن، توی کدوم سلول، و چه وقت؟]{lang=fa}
+
+[This changes how you design a study. Suppose a piece of muscle shows more of a nerve gene after an injury. Did muscle cells switch the gene on, or did more nerve cells enter the piece? A measurement of the whole piece cannot tell these apart, because it mixes all cells into one number. Measuring cell by cell can. We do that in [the next lesson](omics-data.qmd).]{lang=en} [این نکته طراحی مطالعه رو عوض می‌کنه. فرض کن بعد از یه آسیب، توی یه تکه ماهیچه مقدار یه ژن عصبی بیشتر شده. سلول‌های ماهیچه اون ژن رو روشن کردن یا سلول‌های عصبی بیشتری وارد اون تکه شدن؟ اندازه‌گیری کل تکه جواب نمی‌ده، چون همه سلول‌ها رو توی یه عدد قاطی می‌کنه. اندازه‌گیری سلول به سلول می‌تونه جواب بده. توی [درس بعد](omics-data.qmd) همین کار رو می‌کنیم.]{lang=fa}
 
 :::
 

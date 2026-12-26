@@ -54,6 +54,10 @@ page-layout: custom
 
 - [[What is an algorithm?]{lang=en} [الگوریتم چیه؟]{lang=fa}](computer_science_fundamentals.qmd)
 - [[How do I stop losing old versions of my work?]{lang=en} [چطور نسخه‌های قبلی کارم رو گم نکنم؟]{lang=fa}](computer_science_fundamentals.qmd#git)
+- [[I have never used a terminal. Where do I begin?]{lang=en} [تا حالا با ترمینال کار نکردم. از کجا شروع کنم؟]{lang=fa}](terminal.qmd)
+- [[I broke my file. How do I go back?]{lang=en} [فایلم رو خراب کردم. چطور برگردم؟]{lang=fa}](git-github.qmd#go-back)
+- [[What is a pull request?]{lang=en} [پول ریکوئست چیه؟]{lang=fa}](git-github.qmd#pull-requests)
+- [[Conda or Docker?]{lang=en} [کاندا یا داکر؟]{lang=fa}](conda-docker.qmd#which-one)
 - [[Why does it work on your computer and not on mine?]{lang=en} [چرا روی کامپیوتر تو کار می‌کنه و روی مال من نه؟]{lang=fa}](integrated-platforms.qmd#devops-for-bioinformatics)
 - [[Do more computers finish faster?]{lang=en} [کامپیوتر بیشتر یعنی زودتر تموم شدن؟]{lang=fa}](integrated-platforms.qmd#high-performance-computing-hpc)
 - [[How do I manage a very long analysis?]{lang=en} [یه تحلیل خیلی طولانی رو چطور مدیریت کنم؟]{lang=fa}](integrated-platforms.qmd)

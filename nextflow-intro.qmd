@@ -38,6 +38,8 @@ format:
 
 [I’d use the nearest shaft. Now look at Nextflow. Each step passes its output through a [channel](https://docs.seqera.io/nextflow/channel). The channel carries data. The access points are my way of picturing where to look when something breaks.]{lang=en} [من از نزدیک‌ترین چاه می‌رم پایین. حالا بیا سراغ نکست فلو. خروجی هر مرحله از راه یه [کانال (Channel)](https://docs.seqera.io/nextflow/channel) به مرحله بعد می‌رسه. چاه‌ها رو برای این کشیدم که ببینیم کجای مسیر باید دنبال مشکل بگردیم.]{lang=fa}
 
+[A channel is a queue. Things enter one by one, and the next step takes each of them as soon as it arrives. So sample 7 may be finished with step three while sample 2 is still in step one. Nobody waits without a reason. There is also a second kind that holds one single value, such as the path of a genome, and can be read again and again without being used up.]{lang=en} [کانال یه صفه. چیزها یکی‌یکی وارد می‌شن و قدم بعدی هر کدوم رو همین که رسید برمی‌داره. پس نمونه ۷ شاید قدم سوم رو هم تموم کرده باشه، وقتی نمونه ۲ هنوز توی قدم اوله. کسی بی‌دلیل منتظر نمی‌مونه. یه نوع دیگه هم هست که فقط یه مقدار نگه می‌داره، مثلا آدرس ژنوم، و هر چند بار خونده بشه تموم نمی‌شه.]{lang=fa}
+
 :::
 
 :::::
@@ -55,6 +57,8 @@ format:
 ::: {.step v="1"}
 
 [After fixing the error, I use [`-resume`](https://www.nextflow.io/docs/latest/cache-and-resume.html). Nextflow can reuse a matching cached task if its required outputs are still there.]{lang=en} [بعد از رفع خطا از [ادامه اجرا](https://www.nextflow.io/docs/latest/cache-and-resume.html) با `-resume` استفاده می‌کنم. اگه مشخصات کار با نسخه ذخیره‌شده بخونه و خروجی‌هاش هنوز موجود باشن، نکست فلو می‌تونه از همون نتیجه استفاده کنه.]{lang=fa}
+
+[How does it know what is finished? For every task Nextflow computes a fingerprint, a hash, from the script, the inputs and the box of tools. For an input file it looks at the full path, the size and the time of the last change. If the same fingerprint exists and the results are still in the work folder, the task is skipped. Change one letter in the script and that step runs again, with everything after it that receives new results. [The official page](https://docs.seqera.io/nextflow/cache-and-resume) lists every ingredient.]{lang=en} [از کجا می‌فهمه چی تموم شده؟ نکست فلو برای هر کار یه اثر انگشت (hash) حساب می‌کنه، از روی اسکریپت، ورودی‌ها و جعبه ابزار. برای فایل ورودی، آدرس کامل، اندازه و زمان آخرین تغییرش رو نگاه می‌کنه. اگه همون اثر انگشت وجود داشت و نتیجه‌ها هنوز توی پوشه work بودن، از کار رد می‌شه. یه حرف از اسکریپت رو عوض کنی، همون قدم دوباره اجرا می‌شه، و هر چیزی بعدش که نتیجه تازه بگیره. [صفحه رسمی](https://docs.seqera.io/nextflow/cache-and-resume) همه این‌ها رو فهرست کرده.]{lang=fa}
 
 :::
 
@@ -97,6 +101,8 @@ format:
 ::: {.step v="1"}
 
 [Its job is orchestration: who starts first, who waits, what can run together, and what to do when something fails. Pull the samples up to a thousand.]{lang=en} [کارش هماهنگیه: کی اول شروع کنه، کی صبر کنه، چه چیزهایی با هم اجرا بشن و اگه چیزی خراب شد چی کار کنیم. نمونه‌ها رو تا هزار بالا ببر.]{lang=fa}
+
+[You never write “do these at the same time”. You only say that one step needs what another makes. From that Nextflow sees which tasks do not depend on each other and starts as many as your machine can carry. This is why the order of the lines on the screen changes from run to run. If your result depends on that order, the pipeline has a bug.]{lang=en} [هیچ‌وقت نمی‌نویسی «این‌ها رو هم‌زمان انجام بده». فقط می‌گی یه قدم به نتیجه قدم دیگه نیاز داره. نکست فلو از همین می‌فهمه کدوم کارها به هم وابسته نیستن و هر چند تا که کامپیوترت بکشه شروع می‌کنه. برای همین ترتیب خط‌ها روی صفحه هر بار عوض می‌شه. اگه نتیجه‌ات به این ترتیب بستگی داره، گردش کارت یه ایراد داره.]{lang=fa}
 
 :::
 
@@ -185,6 +191,8 @@ format:
 ::: {.step v="0.98"}
 
 [**Docker** goes further and packs the whole room into a [box you can send](integrated-platforms.qmd#devops-for-bioinformatics). **Git** [remembers every version](computer_science_fundamentals.qmd#git) of your code. **GitHub** keeps a copy online, so others can use it.]{lang=en} [**داکر** یه قدم جلوتر می‌ره و کل اتاق رو توی [جعبه‌ای قابل ارسال](integrated-platforms.qmd#devops-for-bioinformatics) می‌ذاره. **گیت (Git)** [همه نسخه‌های کدت رو به یاد داره](computer_science_fundamentals.qmd#git). **گیت‌هاب (GitHub)** یه نسخه آنلاین نگه می‌داره تا بقیه هم استفاده کنن.]{lang=fa}
+
+[Each of these four has its own place in this book now: [the terminal](terminal.qmd), [Git and GitHub](git-github.qmd), and [Conda and Docker](conda-docker.qmd). If a word on this page feels new, spend half an hour there first. Nextflow stands on all of them.]{lang=en} [این چهار تا حالا توی همین کتاب درس خودشون رو دارن: [خط فرمان](terminal.qmd)، [گیت و گیت‌هاب](git-github.qmd)، و [کاندا و داکر](conda-docker.qmd). اگه کلمه‌ای توی این صفحه برات تازه‌ست، اول نیم ساعت اونجا بمون. نکست فلو روی شونه همه این‌ها وایساده.]{lang=fa}
 
 :::
 

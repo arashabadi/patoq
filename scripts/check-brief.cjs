@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'); global.window = {}; eval(fs.readFileSync(path.join(root, 'assets/brief.js'), 'utf8'));
 const { any, ...pages } = window.BRIEF; let count = 0, faults = 0; const fault = (...a) => { faults++; console.log(...a); };
 // words that end in -ing but are nouns, or names such as “coding agent” and the variable “greeting”
-const NOT_VERBS = /^(meaning|warning|coding|greeting|during|string|thing|nothing|something|anything|everything|bring|ring|spring|sequencing|following)$/i;
+const NOT_VERBS = /^(meaning|warning|coding|greeting|during|string|thing|nothing|something|anything|everything|bring|ring|spring|sequencing|following|spelling|staging)$/i;
 for (const [page, parts] of [['any', any], ...Object.entries(pages)]) for (const [id, [en, fa]] of Object.entries(parts)) {
   count++; const place = `${page}#${id}:`; if (en.length !== 3 || fa.length !== 3) fault(place, 'needs three lines in each language');
   en.forEach((line, i) => { for (const s of line.split(/(?<=[.?!])\s+(?=[A-Z“-])/)) { const words = s.split(/\s+/).length, limit = i === 1 ? 20 : 25; if (words > limit) fault(place, words, 'words:', s); }

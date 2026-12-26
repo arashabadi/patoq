@@ -6,6 +6,21 @@ window.QUIZ = {
     ['first-pattern', 'You cannot read a script yet. What do you look for first?', ['A word that comes back', 'The longest line', 'The prettiest sign'], 'هنوز خط رو بلد نیستی. اول دنبال چی می‌گردی؟', ['کلمه‌ای که تکرار می‌شه', 'بلندترین خط', 'قشنگ‌ترین نشونه']],
     ['pattern-in-dna', 'A short DNA word comes back three times. What is that?', ['A clue, not a proof', 'Proof of a gene', 'Always a machine error'], 'یه کلمه کوتاه دی‌ان‌ای سه بار تکرار شده. این یعنی چی؟', ['یه سرنخ، نه اثبات', 'حتما یه ژن اونجاست', 'همیشه خطای دستگاهه']],
     ['your-place', 'Where does one hour of reading help you most?', ['The corner farthest from you', 'The corner you already know', 'It makes no difference'], 'یه ساعت خوندن کجا بیشتر از همه کمکت می‌کنه؟', ['گوشه‌ای که ازت دورتره', 'گوشه‌ای که بلدی', 'فرقی نداره']]],
+  terminal: [
+    ["look-inside", "A FASTQ file has 400 lines. How many reads is that?", ["100", "400", "200"], "یه فایل FASTQ چهارصد خط داره. چند تا خوانش می‌شه؟", ["۱۰۰", "۴۰۰", "۲۰۰"]],
+    ["keep-the-answer", "You type: echo hi > notes.txt. What happens to the old notes?", ["They are gone", "They stay, hi comes after them", "The shell asks you first"], "می‌نویسی echo hi > notes.txt. سر یادداشت‌های قبلی چی میاد؟", ["پاک می‌شن", "می‌مونن و hi بعدشون میاد", "شل اول می‌پرسه"]],
+    ["join-tools", "Why does sort stand before uniq -c?", ["uniq only compares neighbours", "sort makes it faster", "uniq cannot read files"], "چرا قبل از uniq -c یه sort می‌ذاریم؟", ["uniq فقط همسایه‌ها رو مقایسه می‌کنه", "sort سریع‌ترش می‌کنه", "uniq فایل نمی‌خونه"]],
+  ],
+  'git-github': [
+    ["go-back", "You wrote for an hour, saved nothing in Git, then typed git restore. Where is the text?", ["Gone for good", "In git log", "On GitHub"], "یه ساعت نوشتی، توی گیت ثبت نکردی، بعد git restore زدی. متن کجاست؟", ["برای همیشه رفت", "توی git log", "توی گیت‌هاب"]],
+    ["leave-things-out", "You committed a password, then deleted the file. Is it safe now?", ["No, it is still in the history", "Yes, the file is gone", "Yes, after git push"], "رمز رو ثبت کردی و بعد فایل رو پاک کردی. حالا امنه؟", ["نه، هنوز توی تاریخچه‌ست", "آره، فایل رفته", "آره، بعد از git push"]],
+    ["two-stories", "Git reports a conflict. What is your job?", ["Write the correct text and remove the marks", "Delete the repository", "Push with --force"], "گیت می‌گه تداخل داریم. کار تو چیه؟", ["متن درست رو بنویسی و علامت‌ها رو پاک کنی", "مخزن رو پاک کنی", "با --force بفرستی"]],
+  ],
+  'conda-docker': [
+    ["walk-in", "You installed samtools in the room align. The terminal says command not found. Why?", ["The room is not active", "samtools is broken", "You need Docker"], "samtools رو توی اتاق align نصب کردی ولی ترمینال می‌گه پیدا نشد. چرا؟", ["اتاق فعال نیست", "samtools خرابه", "داکر لازمه"]],
+    ["first-box", "What is the difference between an image and a container?", ["The image is stored, the container runs", "They are the same", "The container is stored, the image runs"], "فرق ایمیج و کانتینر چیه؟", ["ایمیج انبار شده، کانتینر در حال اجراست", "هیچ فرقی ندارن", "کانتینر انبار شده، ایمیج در حال اجراست"]],
+    ["lend-a-folder", "A container cannot find your file. What did you forget?", ["To lend it the folder with -v", "To restart the computer", "To rename the file"], "کانتینر فایلت رو پیدا نمی‌کنه. چی یادت رفته؟", ["پوشه رو با -v بهش قرض بدی", "کامپیوتر رو دوباره روشن کنی", "اسم فایل رو عوض کنی"]],
+  ],
   biology_fundamentals: [
     ['gene-expression', 'The cell makes many RNA copies of a gene. What happens to the DNA there?', ['It stays as it was', 'It is used up', 'It turns into protein'], 'سلول از یه ژن کلی نسخه آران‌ای می‌سازه. سر دی‌ان‌ای اونجا چی میاد؟', ['همون‌طور می‌مونه', 'مصرف می‌شه', 'به پروتئین تبدیل می‌شه']],
     ['from-letters-to-protein', 'How many RNA letters choose one block of a protein?', ['Three', 'One', 'Twenty'], 'چند حرف آران‌ای یه بلوک پروتئین رو انتخاب می‌کنن؟', ['سه تا', 'یکی', 'بیست تا']],

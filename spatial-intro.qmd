@@ -34,6 +34,8 @@ format:
 
 [Spatial methods measure the genes while the cells are still in their places.]{lang=en} [روش‌های فضایی ژن‌ها رو وقتی اندازه می‌گیرن که سلول‌ها هنوز سر جاشونن.]{lang=fa}
 
+[Pulling a tissue apart does more harm than losing the map. Enzymes and warmth switch on stress genes within minutes, and fragile cells, such as neurons and fat cells, often do not survive. So the list of cells you get is not only without addresses, it is also a little biased. Many studies now use both: single cells for depth, and a slice of the same tissue for place.]{lang=en} [جدا کردن بافت فقط نقشه رو از بین نمی‌بره. آنزیم و گرما توی چند دقیقه ژن‌های استرس رو روشن می‌کنن و سلول‌های حساس، مثل نورون و سلول چربی، خیلی وقت‌ها زنده نمی‌مونن. پس فهرست سلول‌هات هم بی‌آدرسه، هم یه کم کجه. خیلی از مطالعه‌ها حالا هر دو رو انجام می‌دن: تک‌سلول برای عمق، و یه برش از همون بافت برای جا.]{lang=fa}
+
 :::
 
 :::::
@@ -46,6 +48,8 @@ format:
 
 [Think of a mosaic floor. From far away you see only a colour. Here each square gives one answer for everything inside it. A spot in [Visium](https://www.10xgenomics.com/platforms/visium), one well-known method, is about 55 micrometres wide, so several cells share it.]{lang=en} [یه کف کاشی‌کاری رو تصور کن. از دور فقط رنگ کلیش رو می‌بینی. اینجا هر خونه برای همه چیزهای توش فقط یه جواب می‌ده. هر نقطه توی [ویزیوم (Visium)](https://www.10xgenomics.com/platforms/visium)، یکی از روش‌های معروف، حدود ۵۵ میکرون عرض داره. پس چند سلول توش شریکن.]{lang=fa}
 
+[Do the sum. A round spot 55 micrometres wide covers about 2,400 square micrometres. A cell 10 micrometres wide covers about 80. In a tightly packed tissue some thirty cells could lie under one spot; in practice it is often between one and ten, because tissue has gaps and a slice cuts many cells. The centres of the spots are 100 micrometres apart, so the space between them is not measured at all.]{lang=en} [حسابش کن. یه نقطه گرد با قطر ۵۵ میکرومتر حدود ۲۴۰۰ میکرومتر مربعه. سلولی با قطر ۱۰ میکرومتر حدود ۸۰ تاست. توی یه بافت خیلی فشرده تا سی سلول زیر یه نقطه جا می‌شه؛ توی عمل معمولا بین یک تا ده تاست، چون بافت فاصله داره و برش از وسط خیلی از سلول‌ها رد می‌شه. مرکز نقطه‌ها هم ۱۰۰ میکرومتر از هم دورن، پس فضای بینشون اصلا اندازه گرفته نمی‌شه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.72"}
@@ -57,6 +61,8 @@ format:
 ::: {.step v="1"}
 
 [Smaller still, and one cell covers many squares. More detail, but a new job: which squares belong to the same cell?]{lang=en} [باز هم کوچیک‌تر. حالا یه سلول چند خونه رو می‌گیره. جزئیات بیشتر شد، ولی یه کار تازه هم اضافه شد: کدوم خونه‌ها مال یه سلولن؟]{lang=fa}
+
+[Small squares have a price: each one catches few molecules, so a single square is mostly zeros. Molecules also drift a little before they are caught, so some land in the neighbour’s square. People therefore join squares again, either in blocks of a fixed size or along the drawn edges of cells. Resolution on the box of the machine and resolution of your answer are two different numbers.]{lang=en} [خونه کوچیک یه هزینه داره: هر کدوم مولکول کمی می‌گیره و بیشترش صفره. مولکول‌ها هم قبل از گیر افتادن یه کم جابه‌جا می‌شن و بعضی‌هاشون توی خونه همسایه می‌افتن. برای همین خونه‌ها رو دوباره با هم جمع می‌کنن، یا توی بلوک‌های هم‌اندازه یا روی مرزی که برای سلول کشیده شده. دقتی که روی جعبه دستگاه نوشته با دقت جواب تو یکی نیست.]{lang=fa}
 
 :::
 
@@ -72,6 +78,8 @@ format:
 
 [Neither is better. If you do not know which genes matter, start wide. If you already know, and the place matters most, go close. Proteins can be photographed too, for example with [COMET](https://lunaphore.com/products/comet/).]{lang=en} [هیچ‌کدوم بهتر از اون یکی نیست. اگه هنوز نمی‌دونی کدوم ژن‌ها مهمن، از دید باز شروع کن. اگه می‌دونی و جای دقیق برات مهم‌تره، نزدیک شو. از پروتئین‌ها هم می‌شه عکس گرفت، مثلا با [کامت (COMET)](https://lunaphore.com/products/comet/).]{lang=fa}
 
+[How does a photograph name a gene? Each molecule is lit up and washed in several rounds, and each gene has its own pattern of light and dark over those rounds, a barcode in time. With 16 rounds and carefully spaced codes, a few hundred to thousands of genes can be told apart, and a single wrong flash can still be recognised as an error. The limit is crowding: when too many molecules glow in one place, their dots melt together.]{lang=en} [عکس چطور اسم ژن رو می‌فهمه؟ هر مولکول چند دور روشن و شسته می‌شه و هر ژن الگوی روشن و خاموش خودش رو توی این دورها داره، یه بارکد در زمان. با ۱۶ دور و کدهایی که با دقت از هم فاصله دارن، می‌شه چند صد تا چند هزار ژن رو از هم جدا کرد و حتی یه چشمک اشتباه رو هم شناخت. محدودیتش شلوغیه: وقتی مولکول‌های زیادی یه جا روشن بشن، نقطه‌هاشون توی هم می‌ره.]{lang=fa}
+
 :::::
 
 ::::: {.scene fig="linked"}
@@ -81,6 +89,8 @@ format:
 ## [One cell, three records.]{lang=en} [یه سلول، سه پرونده.]{lang=fa} {#three-records}
 
 [A spatial dataset keeps a picture, a table of counts, and the coordinates. The number of the cell ties them together, like a student number on an exam, a photo and a seating plan.]{lang=en} [داده فضایی سه چیز رو کنار هم نگه می‌داره: عکس، جدول شمارش و مختصات. شماره سلول این‌ها رو به هم وصل می‌کنه، مثل شماره دانشجویی روی برگه امتحان، عکس و نقشه صندلی‌ها.]{lang=fa}
+
+[Two coordinate systems cause most of the trouble. The picture counts in pixels, usually from the top left corner with y going down. The biology is in micrometres, often with y going up. A number called pixel size joins them, for example 0.5 micrometres per pixel. Write the unit in the name of the column, `x_um` or `x_px`, and half of the classic mistakes disappear.]{lang=en} [بیشتر دردسرها از دو دستگاه مختصات میاد. عکس با پیکسل می‌شمره، معمولا از گوشه بالا چپ و y رو به پایین. زیست‌شناسی با میکرومتره و خیلی وقت‌ها y رو به بالا. عددی به اسم اندازه پیکسل این دو رو به هم وصل می‌کنه، مثلا ۰٫۵ میکرومتر برای هر پیکسل. واحد رو توی اسم ستون بنویس، `x_um` یا `x_px`، نصف اشتباه‌های معروف از بین می‌ره.]{lang=fa}
 
 :::
 
@@ -118,6 +128,8 @@ format:
 
 [So write down which pixels set the scale. Only then can two slides be compared.]{lang=en} [پس بنویس مقیاس رو از روی کدوم پیکسل‌ها گرفتی. تازه اون‌وقت می‌شه دو تا لام رو مقایسه کرد.]{lang=fa}
 
+[A common choice is to map the 1st percentile of the pixels to black and the 99th to white. If half of the picture is empty glass, those percentiles describe glass, not tissue. Compute them on tissue only, or use one fixed scale for all slides of a study. And keep the raw picture. The stretched one is for the eye and for the model, never for measuring how much protein there was.]{lang=en} [یه انتخاب رایج اینه که صدک اول پیکسل‌ها سیاه و صدک نودونهم سفید بشه. اگه نصف عکس شیشه خالی باشه، این صدک‌ها دارن شیشه رو توصیف می‌کنن، نه بافت رو. فقط روی بافت حسابشون کن، یا برای همه لام‌های مطالعه یه مقیاس ثابت بذار. عکس خام رو هم نگه دار. عکس کشیده‌شده برای چشم و مدله، نه برای اندازه گرفتن مقدار پروتئین.]{lang=fa}
+
 :::
 
 :::::
@@ -129,6 +141,8 @@ format:
 ## [A cell on the border.]{lang=en} [سلولی که لب مرزه.]{lang=fa} {#tile-borders}
 
 [A whole slide is too big for one go, so we cut it into tiles. Each tile looks a little past its edge, or it would see half a cell. But now two tiles see the same cell.]{lang=en} [یه لام کامل برای یه بار زیادی بزرگه، پس کاشی‌کاشیش می‌کنیم. هر کاشی یه‌کم اون‌طرف مرزش رو هم می‌بینه، وگرنه سلول رو نصفه می‌دید. ولی حالا دو تا کاشی یه سلول رو می‌بینن.]{lang=fa}
+
+[How far should a tile look past its edge? At least as far as the largest cell is wide, and better a little more, because the model also uses what is around a cell. For cells of 20 micrometres and pixels of 0.5, that is 40 pixels at the very least; people often take 60 to 100. A quick check afterwards: draw the density of cells along the slide. A stripe that repeats at the tile size is a seam, not biology.]{lang=en} [هر کاشی چقدر باید اون طرف لبه‌اش رو ببینه؟ دست‌کم به اندازه پهنای بزرگ‌ترین سلول، و بهتره یه کم بیشتر، چون مدل از اطراف سلول هم استفاده می‌کنه. برای سلول ۲۰ میکرومتری و پیکسل ۰٫۵، می‌شه حداقل ۴۰ پیکسل؛ معمولا ۶۰ تا ۱۰۰ می‌گیرن. بعدش یه بررسی سریع: تراکم سلول‌ها رو در طول لام بکش. اگه نواری دیدی که به اندازه کاشی تکرار می‌شه، درزه، نه زیست‌شناسی.]{lang=fa}
 
 :::
 

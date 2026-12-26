@@ -36,6 +36,8 @@ format:
 
 [The three quotes hold a normal terminal command. Around it you say what file will come out. The workflow at the bottom calls the step.]{lang=en} [داخل سه نقل‌قول، یه فرمان معمولی ترمیناله. دورش می‌گی چه فایلی بیرون میاد. workflow توی پایین، قدم رو صدا می‌زنه.]{lang=fa}
 
+[A process has a fixed shape: first directives such as `cpus 4` or `container '…'`, then `input:`, `output:` and `script:`. The script is normal Bash unless its first line says otherwise, for example `#!/usr/bin/env python3`. The output is a promise. If the file does not exist when the command ends, Nextflow stops with “Missing output file(s)”, even if the tool itself was happy.]{lang=en} [هر پروسس (process) شکل ثابتی داره: اول تنظیم‌هایی مثل `cpus 4` یا `container '…'`، بعد `input:` و `output:` و `script:`. اسکریپت همون بش معمولیه، مگه خط اولش چیز دیگه‌ای بگه، مثلا `#!/usr/bin/env python3`. خروجی یه قوله. اگه بعد از تموم شدن فرمان اون فایل نباشه، نکست فلو با «Missing output file(s)» وایمیسته، حتی اگه خود ابزار راضی بوده.]{lang=fa}
+
 :::
 
 ::: {.step do="input"}
@@ -43,6 +45,8 @@ format:
 ## [Leave a gap for the input.]{lang=en} [جای ورودی رو خالی بذار.]{lang=fa} {#an-input}
 
 [Write greeting where the words were. Its value comes from params, which you can change in the terminal with `--input`.]{lang=en} [به جای کلمه‌ها بنویس greeting. مقدارش از params میاد و توی ترمینال با `--input` عوض می‌شه.]{lang=fa}
+
+[Two kinds of gaps look alike in the script. `${greeting}` belongs to Nextflow and is filled before the command starts. A variable of Bash itself must be protected with a backslash: `\${HOME}`. When a script says “No such variable”, this is almost always the reason.]{lang=en} [دو جور جای خالی توی اسکریپت شبیه هم دیده می‌شن. `${greeting}` مال نکست فلو هست و قبل از شروع فرمان پر می‌شه. متغیر خود بش رو باید با یه بک‌اسلش محافظت کنی: `\${HOME}`. وقتی پیام «No such variable» دیدی، تقریبا همیشه دلیلش همینه.]{lang=fa}
 
 :::
 
@@ -84,6 +88,8 @@ format:
 
 [This is a mistake everybody makes. A whole list goes in as one thing. An operator changes what is in the channel: flatten opens the packet.]{lang=en} [همه این اشتباه رو می‌کنن. کل فهرست مثل یه چیز وارد می‌شه. عملگرها محتوای کانال رو عوض می‌کنن: flatten بسته رو باز می‌کنه.]{lang=fa}
 
+[Six operators carry you very far. `map` changes each item. `filter` keeps some. `flatten` opens a packet and `collect` closes one. `join` brings two channels together by a shared name, such as the sample. `groupTuple` gathers everything that has the same name. Put `.view()` between any two of them and you see exactly what travels there.]{lang=en} [با شش تا عملگر خیلی جلو می‌ری. `map` هر چیز رو عوض می‌کنه. `filter` بعضی‌ها رو نگه می‌داره. `flatten` بسته رو باز می‌کنه و `collect` می‌بنده. `join` دو کانال رو با یه اسم مشترک، مثلا اسم نمونه، کنار هم می‌ذاره. `groupTuple` همه چیزهای هم‌اسم رو جمع می‌کنه. بین هر دو تاشون `.view()` بذار تا دقیقا ببینی چی داره رد می‌شه.]{lang=fa}
+
 :::
 
 ::: {.step do="csv"}
@@ -93,6 +99,8 @@ format:
 [Real work begins with a sample sheet. Open the file, cut it into rows, pick a column. Turn each line off and see why you need it.]{lang=en} [کار واقعی با جدول نمونه‌ها شروع می‌شه. فایل رو باز کن، سطرسطرش کن، یه ستون رو بردار. هر خط رو خاموش کن تا ببینی چرا لازمه.]{lang=fa}
 
 [If you are lost, add .view() at the end. It prints what is in the channel.]{lang=en} [اگه گم شدی، آخرش .view() بذار. محتوای کانال رو چاپ می‌کنه.]{lang=fa}
+
+[In real pipelines a name travels with its files, so that they are never mixed up. You will see this everywhere: `tuple val(meta), path(reads)`. Here `meta` is a small card, for example `[id: 'mouse_1', single_end: false]`, and `reads` are the files. Newer code can write the same with records and types, `record(id: String, reads: Path)`, which became stable in version 26.10. Both say: the card and the files stay together.]{lang=en} [توی گردش کارهای واقعی، اسم همراه فایل‌هاش سفر می‌کنه تا هیچ‌وقت قاطی نشن. این رو همه‌جا می‌بینی: `tuple val(meta), path(reads)`. اینجا `meta` یه کارت کوچیکه، مثلا `[id: 'mouse_1', single_end: false]`، و `reads` فایل‌هان. کدهای جدیدتر همین رو با رکورد و نوع می‌نویسن، `record(id: String, reads: Path)`، که از نسخه 26.10 پایدار شده. حرف هر دو یکیه: کارت و فایل‌ها از هم جدا نمی‌شن.]{lang=fa}
 
 :::
 
@@ -156,6 +164,8 @@ format:
 
 [Many modules are already written. Look in [nf-core](https://nf-co.re/modules) before you write a new one.]{lang=en} [ماژول‌های زیادی از قبل نوشته شدن. قبل از نوشتن یکی تازه، [ان‌اف کور (nf-core)](https://nf-co.re/modules) رو نگاه کن.]{lang=fa}
 
+[Since version 26.04 you can also fetch ready modules from a registry: `nextflow module search bwa` looks for them and `nextflow module install nf-core/bwa/mem` puts one into your project. Then you write `include { BWA_MEM } from 'nf-core/bwa/mem'`. Read its small description first: which files it expects, which it gives back, and which version of the tool is inside.]{lang=en} [از نسخه 26.04 می‌تونی ماژول آماده رو هم از یه مخزن بگیری: `nextflow module search bwa` دنبالش می‌گرده و `nextflow module install nf-core/bwa/mem` می‌ذارتش توی پروژه‌ات. بعد می‌نویسی `include { BWA_MEM } from 'nf-core/bwa/mem'`. اول توضیح کوتاهش رو بخون: چه فایل‌هایی می‌خواد، چی پس می‌ده و کدوم نسخه ابزار توشه.]{lang=fa}
+
 :::
 
 :::::
@@ -203,6 +213,8 @@ format:
 [Change local to slurm. Nextflow now writes the job files for the cluster and sends them. Compare how the five greetings move.]{lang=en} [local رو به slurm عوض کن. حالا نکست فلو فایل‌های کار رو برای کلاستر می‌نویسه و می‌فرسته. ببین پنج سلام چطور فرق می‌کنن.]{lang=fa}
 
 [Ask for enough memory, not for all of it. Run once with `-with-report` and read what was really used.]{lang=en} [حافظه کافی بخواه، نه همه‌اش رو. یه بار با `-with-report` اجرا کن و ببین واقعا چقدر مصرف شده.]{lang=fa}
+
+[Three lines on a process keep a cluster happy: `cpus 4`, `memory '8 GB'`, `time '2h'`. Use the number in the script as well, `bwa mem -t ${task.cpus}`, or the tool will use one core while you pay for four. To set them for many steps at once, give steps a label and write `withLabel: heavy { memory = '32 GB' }` in the settings file.]{lang=en} [سه خط روی هر پروسس، کلاستر رو راضی نگه می‌داره: `cpus 4`، `memory '8 GB'` و `time '2h'`. عدد رو توی خود اسکریپت هم به کار ببر، `bwa mem -t ${task.cpus}`، وگرنه ابزار با یه هسته کار می‌کنه و تو پول چهار تا رو می‌دی. برای تنظیم چند قدم با هم، بهشون برچسب بزن و توی فایل تنظیمات بنویس `withLabel: heavy { memory = '32 GB' }`.]{lang=fa}
 
 :::
 

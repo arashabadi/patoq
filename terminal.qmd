@@ -1,0 +1,220 @@
+---
+title: "The terminal | خط فرمان"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="bricks"}
+
+# [Why would anybody type to a computer today?]{lang=en} [توی این دوره کی برای کامپیوتر تایپ می‌کنه؟]{lang=fa}
+
+[Because a click works once, and a sentence works on a thousand files. The screen on this page is a safe copy. Type anything; nothing can break.]{lang=en} [چون کلیک یه بار کار می‌کنه، ولی یه جمله روی هزار تا فایل. صفحه این درس یه نمونه امنه. هر چی خواستی بنویس، هیچی خراب نمی‌شه.]{lang=fa}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="where"}
+
+## [Where am I?]{lang=en} [من کجام؟]{lang=fa} {#where-am-i}
+
+[A terminal is a window for typing. The program that reads your words is called the shell, usually Bash or Zsh. It always stands in one folder, and `pwd` prints that place.]{lang=en} [ترمینال یه پنجره برای نوشتنه. برنامه‌ای که حرفت رو می‌خونه شل (shell) اسم داره، معمولا بش (Bash) یا زی‌شل (Zsh). شل همیشه توی یه پوشه وایساده و `pwd` می‌گه کجاست.]{lang=fa}
+
+[A path is an address. One that starts with `/` is complete, like a postal address. One without it starts from where you stand, like “two doors on”. `~` is your home, `.` is here and `..` is one folder up. Most errors of beginners are a correct command in the wrong place.]{lang=en} [مسیر (path) یعنی آدرس. اگه با `/` شروع بشه کامله، مثل آدرس پستی. اگه نه، از جایی که وایسادی حساب می‌شه، مثل «دو تا در اون‌ورتر». `~` خونه توئه، `.` یعنی همین‌جا و `..` یعنی یه پوشه بالاتر. بیشتر خطاهای اول کار، فرمان درست توی جای اشتباهه.]{lang=fa}
+
+:::
+
+::: {.step do="look"}
+
+## [Look inside, but not at all of it.]{lang=en} [یه نگاه بنداز، نه به همه‌ش.]{lang=fa} {#look-inside}
+
+[A command has three parts: a name, options that begin with a dash, and what to work on. Here `head -4` shows the first four lines of a [FASTQ file](https://doi.org/10.1093/nar/gkp1137).]{lang=en} [هر فرمان سه بخش داره: اسم، گزینه‌هایی که با خط تیره شروع می‌شن، و چیزی که روش کار می‌کنه. اینجا `head -4` چهار خط اول یه [فایل FASTQ](https://doi.org/10.1093/nar/gkp1137) رو نشون می‌ده.]{lang=fa}
+
+[Those four lines are one read: its name after `@`, the letters, a line with `+`, and one quality sign for each letter. The sign is a number in disguise: take its place in the ASCII table and subtract 33. `I` is 40, one mistake in 10,000. `#` is 2, almost a guess. To count reads, divide the lines by four. Do not count `@`, because a quality line may also begin with it.]{lang=en} [این چهار خط یه خوانشه: اسمش بعد از `@`، حرف‌ها، یه خط با `+`، و برای هر حرف یه نشونه کیفیت. نشونه در واقع یه عدده: جاش رو توی جدول ASCII پیدا کن و ۳۳ تا ازش کم کن. `I` یعنی ۴۰، یه اشتباه توی ۱۰ هزار تا. `#` یعنی ۲، تقریبا حدس. برای شمردن خوانش‌ها، تعداد خط‌ها رو تقسیم بر چهار کن. `@` رو نشمر، چون خط کیفیت هم ممکنه با همون شروع بشه.]{lang=fa}
+
+:::
+
+::: {.step do="find"}
+
+## [Find the lines that matter.]{lang=en} [خط‌های مهم رو پیدا کن.]{lang=fa} {#find-lines}
+
+[`grep` prints every line that holds a pattern. With `-c` it counts them, with `-v` it prints all the others, with `-i` it ignores capitals, and with `-n` it adds the line number.]{lang=en} [`grep` هر خطی رو که یه الگو داره چاپ می‌کنه. با `-c` می‌شمرتشون، با `-v` بقیه خط‌ها رو می‌ده، با `-i` به بزرگی و کوچیکی حرف کاری نداره و با `-n` شماره خط رو هم می‌گه.]{lang=fa}
+
+[A pattern can say more than a word: `^` is the start of a line, `$` its end, and a dot is any sign. So `grep -c '^>' genes.fasta` counts the sequences in a FASTA file. Keep the quotation marks. Without them the shell reads `>` as “write into this file” and your FASTA becomes empty.]{lang=en} [الگو می‌تونه بیشتر از یه کلمه بگه: `^` یعنی اول خط، `$` یعنی آخرش و نقطه یعنی هر نشونه‌ای. پس `grep -c '^>' genes.fasta` تعداد توالی‌های یه فایل FASTA رو می‌شمره. علامت نقل قول رو فراموش نکن. بدون اون، شل `>` رو «توی این فایل بنویس» می‌خونه و فایلت خالی می‌شه.]{lang=fa}
+
+:::
+
+::: {.step do="pipe"}
+
+## [Join small tools with a pipe.]{lang=en} [ابزارهای کوچیک رو با لوله وصل کن.]{lang=fa} {#join-tools}
+
+[The sign `|` sends the output of one tool into the next. How many mice are in each group? Take the second column, sort it, and count equal neighbours. Watch the number of lines at each station.]{lang=en} [نشونه `|` خروجی یه ابزار رو می‌فرسته توی بعدی. توی هر گروه چند تا موش داریم؟ ستون دوم رو بردار، مرتبش کن و همسایه‌های یکسان رو بشمر. تعداد خط‌ها رو توی هر ایستگاه ببین.]{lang=fa}
+
+[The data flows through without being stored, so this works on a file of 50 GB with little memory. `sort` is needed because `uniq` compares only a line with the one before it. For cutting columns of tables with tabs, `cut -f2` is enough. When you need to calculate on columns, look at `awk`, or go to Python or R.]{lang=en} [داده از لوله رد می‌شه و جایی انبار نمی‌شه، پس روی فایل ۵۰ گیگی هم با حافظه کم کار می‌کنه. `sort` لازمه، چون `uniq` هر خط رو فقط با خط قبلیش مقایسه می‌کنه. برای جدولی که با تب جدا شده `cut -f2` کافیه. وقتی خواستی روی ستون‌ها حساب کنی، سراغ `awk` برو، یا پایتون و آر.]{lang=fa}
+
+:::
+
+::: {.step do="save"}
+
+## [Keep the answer in a file.]{lang=en} [جواب رو توی فایل نگه دار.]{lang=fa} {#keep-the-answer}
+
+[One arrow `>` writes the output into a file. Two arrows `>>` add it at the end. Try both, and see what the third button does.]{lang=en} [یه پیکان `>` خروجی رو توی فایل می‌نویسه. دو تا پیکان `>>` به آخرش اضافه می‌کنه. هر دو رو امتحان کن و ببین دکمه آخر چی کار می‌کنه.]{lang=fa}
+
+[One arrow empties the file first and does not ask. Never write into the file you are reading from: `sort a.txt > a.txt` gives you an empty file. Error messages travel on a second road; catch them with `2> errors.txt`. Keeping results and complaints apart is the reason a table of numbers does not end in “warning”.]{lang=en} [یه پیکان اول فایل رو خالی می‌کنه و اجازه هم نمی‌گیره. هیچ‌وقت توی همون فایلی که داری می‌خونی ننویس: `sort a.txt > a.txt` یه فایل خالی بهت می‌ده. پیام‌های خطا از یه راه دیگه میان؛ با `2> errors.txt` بگیرشون. چون نتیجه و شکایت از هم جدان، جدول عددت آخرش به «warning» ختم نمی‌شه.]{lang=fa}
+
+:::
+
+::: {.step do="loop"}
+
+## [One sentence for many files.]{lang=en} [یه جمله برای کلی فایل.]{lang=fa} {#many-files}
+
+[The star in `data/*.fastq` stands for “anything”. A loop takes each file in turn, puts its name into `f`, and runs what stands between `do` and `done`.]{lang=en} [ستاره توی `data/*.fastq` یعنی «هر چیزی». حلقه فایل‌ها رو یکی‌یکی برمی‌داره، اسمش رو می‌ذاره توی `f` و هر چی بین `do` و `done` باشه رو اجرا می‌کنه.]{lang=fa}
+
+[Rehearse first: put `echo` before the dangerous command and read what it would do. Write `"$f"` with quotation marks, because a name with a space would otherwise become two names. Better still, never put spaces in file names. A loop does one file after the other. When you have hundreds of samples and many steps, that is the moment for [Nextflow](nextflow-intro.qmd).]{lang=en} [اول تمرین کن: قبل از فرمان خطرناک `echo` بذار و بخون قراره چی کار کنه. `"$f"` رو با علامت نقل قول بنویس، وگرنه اسمی که فاصله داره دو تا اسم حساب می‌شه. از اون بهتر، توی اسم فایل اصلا فاصله نذار. حلقه فایل‌ها رو یکی بعد از دیگری انجام می‌ده. وقتی صدها نمونه و چند قدم داری، وقت [نکست فلو](nextflow-intro.qmd) رسیده.]{lang=fa}
+
+:::
+
+::: {.step do="move"}
+
+## [Copy, move, remove. Slowly.]{lang=en} [کپی، جابه‌جا، پاک. آروم.]{lang=fa} {#move-and-remove}
+
+[`mkdir` makes a folder, `cp` copies, `mv` moves or renames, `rm` removes. `&&` means: do the second only if the first went well.]{lang=en} [`mkdir` پوشه می‌سازه، `cp` کپی می‌کنه، `mv` جابه‌جا می‌کنه یا اسم رو عوض می‌کنه و `rm` پاک می‌کنه. `&&` یعنی دومی رو فقط وقتی انجام بده که اولی درست تموم شد.]{lang=fa}
+
+[`rm` has no bin and no undo. `rm -r` takes a whole folder with everything in it. Before you use it with a star, run `ls` with the same words and look. Keep raw data in its own folder and take away the right to write: `chmod a-w data/*`. Then a tired evening cannot destroy a year of sequencing.]{lang=en} [`rm` نه سطل زباله داره نه برگشت. `rm -r` کل یه پوشه رو با هر چی توشه می‌بره. قبل از اینکه با ستاره به کارش ببری، همون کلمه‌ها رو با `ls` اجرا کن و نگاه کن. داده خام رو توی پوشه خودش نگه دار و اجازه نوشتن رو ازش بگیر: `chmod a-w data/*`. اون‌وقت یه شب خستگی نمی‌تونه یک سال توالی‌یابی رو نابود کنه.]{lang=fa}
+
+:::
+
+::: {.step do="zip"}
+
+## [Leave big files packed.]{lang=en} [فایل بزرگ رو فشرده نگه دار.]{lang=fa} {#packed-files}
+
+[Sequencing data arrives as `.fastq.gz`. Packed text is several times smaller, and most tools read it as it is.]{lang=en} [داده توالی‌یابی با پسوند `.fastq.gz` می‌رسه. متن فشرده چند برابر کوچیک‌تره و بیشتر ابزارها همین‌جوری می‌خوننش.]{lang=fa}
+
+[To look inside, unpack into a pipe: `zcat file.gz | head`. On a Mac write `gzcat`, or `gunzip -c`, which works everywhere. After a big download, compare the fingerprint of the file with the one the laboratory sent, with `md5sum` (on a Mac `md5`). If one letter differs, download again. Half a file often looks quite normal.]{lang=en} [برای دیدن توش، توی لوله بازش کن: `zcat file.gz | head`. روی مک بنویس `gzcat`، یا `gunzip -c` که همه‌جا کار می‌کنه. بعد از یه دانلود بزرگ، اثر انگشت فایل رو با `md5sum` (روی مک `md5`) حساب کن و با چیزی که آزمایشگاه فرستاده مقایسه کن. حتی اگه یه حرفش فرق داشت، دوباره دانلود کن. فایل نصفه خیلی وقت‌ها کاملا عادی به نظر میاد.]{lang=fa}
+
+:::
+
+::: {.step do="script"}
+
+## [Turn it into your own command.]{lang=en} [فرمان خودت رو بساز.]{lang=fa} {#your-own-command}
+
+[A script is a text file with commands, one on each line. It may run only after you allow it with `chmod +x`. Why `./`? Because the shell does not look for commands in the folder you stand in, unless you say so.]{lang=en} [اسکریپت یه فایل متنیه که توی هر خطش یه فرمانه. فقط وقتی اجرا می‌شه که با `chmod +x` بهش اجازه بدی. چرا `./`؟ چون شل توی پوشه‌ای که وایسادی دنبال فرمان نمی‌گرده، مگه خودت بگی.]{lang=fa}
+
+[Begin every script with two lines. `#!/usr/bin/env bash` says who should read it. `set -euo pipefail` makes it careful: stop at the first error, complain about an empty variable, and notice an error in the middle of a pipe. Without the second line a script can fail at step 2 and still print “done” at step 9.]{lang=en} [هر اسکریپت رو با دو خط شروع کن. `#!/usr/bin/env bash` می‌گه کی باید بخوندش. `set -euo pipefail` محتاطش می‌کنه: با اولین خطا وایسا، از متغیر خالی شکایت کن و خطای وسط لوله رو هم ببین. بدون خط دوم، اسکریپت می‌تونه توی قدم ۲ خراب بشه و باز هم توی قدم ۹ بنویسه «تموم شد».]{lang=fa}
+
+:::
+
+::: {.step do="missing"}
+
+## [“Command not found.”]{lang=en} [«فرمان پیدا نشد.»]{lang=fa} {#read-the-error}
+
+[The shell keeps a list of folders called `PATH`. It looks for a tool in each of them, in order. If it is in none, you see this message.]{lang=en} [شل فهرستی از پوشه‌ها داره به اسم `PATH`. ابزار رو به ترتیب توی همه‌شون می‌گرده. اگه توی هیچ‌کدوم نبود، این پیام رو می‌بینی.]{lang=fa}
+
+[Three messages cover most bad days. “command not found”: a typing mistake, or the tool is not installed here. “No such file or directory”: the path is wrong; run `pwd` and `ls`. “Permission denied”: you may not read, write or run that file. For the first one we need a clean way to install tools: [Conda and Docker](conda-docker.qmd).]{lang=en} [سه پیام بیشتر روزهای بد رو پوشش می‌ده. «command not found»: غلط تایپی، یا ابزار اینجا نصب نیست. «No such file or directory»: آدرس غلطه؛ `pwd` و `ls` رو اجرا کن. «Permission denied»: اجازه خوندن، نوشتن یا اجرای اون فایل رو نداری. برای اولی یه راه تمیز برای نصب ابزار لازم داریم: [کاندا و داکر](conda-docker.qmd).]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [On your own computer]{lang=en} [روی کامپیوتر خودت]{lang=fa} {#your-computer}
+
+[**Mac.** Open the program Terminal. **Linux.** You surely know it already. **Windows.** Install [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), a real Linux inside Windows: open PowerShell as administrator, type `wsl --install`, and restart. Most tools of bioinformatics expect Linux, so do not lose a week with the old Windows command line.]{lang=en} [**مک.** برنامه Terminal رو باز کن. **لینوکس.** حتما خودت بلدی. **ویندوز.** [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) رو نصب کن که یه لینوکس واقعی توی ویندوزه: PowerShell رو با دسترسی مدیر باز کن، بنویس `wsl --install` و کامپیوتر رو دوباره روشن کن. بیشتر ابزارهای بیوانفورماتیک لینوکس می‌خوان، پس یه هفته رو با خط فرمان قدیمی ویندوز هدر نده.]{lang=fa}
+
+[Four keys save hours: **Tab** completes a name, **the up arrow** brings back old commands, **Ctrl+R** searches them, and **Ctrl+C** stops whatever is running. If the screen fills with a text and will not let you go, press `q`.]{lang=en} [چهار تا کلید ساعت‌ها وقتت رو نجات می‌ده: **Tab** اسم رو کامل می‌کنه، **فلش بالا** فرمان‌های قبلی رو میاره، **Ctrl+R** توشون می‌گرده و **Ctrl+C** هر چی در حال اجراست رو متوقف می‌کنه. اگه صفحه پر از متن شد و ولت نکرد، `q` رو بزن.]{lang=fa}
+
+[**A computer far away.** `ssh name@cluster.university.edu` opens a terminal on another machine, and `rsync -avP results/ name@cluster.university.edu:project/` copies a folder there and continues after a break. The machine you land on is shared by everybody, so do not run heavy work on it. Send it to the queue; we do that in [Real data](nextflow-real.qmd#cluster).]{lang=en} [**کامپیوتری که دوره.** `ssh name@cluster.university.edu` یه ترمینال روی یه کامپیوتر دیگه باز می‌کنه و `rsync -avP results/ name@cluster.university.edu:project/` یه پوشه رو می‌فرسته اونجا و اگه قطع شد ادامه می‌ده. اون کامپیوتری که بهش وصل می‌شی مال همه‌ست، پس کار سنگین روش اجرا نکن. بفرستش توی صف؛ توی [با داده واقعی](nextflow-real.qmd#cluster) این کار رو می‌کنیم.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Keep this sheet]{lang=en} [این برگه رو نگه دار]{lang=fa} {#sheet}
+
+::: {.sheet}
+
+- `pwd · ls -lh · cd folder`
+
+  [Where am I, what is here, go there.]{lang=en} [کجام، اینجا چی هست، برو اونجا.]{lang=fa}
+
+- `head -n 4 · tail · less`
+
+  [Look at the start, the end, or page by page.]{lang=en} [اولش، آخرش، یا صفحه به صفحه.]{lang=fa}
+
+- `wc -l · grep -c`
+
+  [Count lines, count matches.]{lang=en} [خط‌ها رو بشمر، پیداشده‌ها رو بشمر.]{lang=fa}
+
+- `cut -f2 · sort · uniq -c`
+
+  [One column, in order, counted.]{lang=en} [یه ستون، مرتب، شمرده‌شده.]{lang=fa}
+
+- `command > file · >> · 2>`
+
+  [Write, add, catch the errors.]{lang=en} [بنویس، اضافه کن، خطاها رو بگیر.]{lang=fa}
+
+- `mkdir -p · cp -r · mv · rm`
+
+  [Make, copy, move, remove for ever.]{lang=en} [بساز، کپی کن، جابه‌جا کن، برای همیشه پاک کن.]{lang=fa}
+
+- `du -sh * · df -h`
+
+  [How big are my folders, how full is the disk.]{lang=en} [پوشه‌هام چقدرن، دیسک چقدر پره.]{lang=fa}
+
+- `man tool · tool --help`
+
+  [Ask the tool itself.]{lang=en} [از خود ابزار بپرس.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Go back to the first screen on this page. Find out, with one line, how many reads all three mouse files hold together. Then write that number into a file called `total.txt`.]{lang=en} [برگرد به اولین صفحه همین درس. فقط با یه خط پیدا کن هر سه فایل موش روی هم چند خوانش دارن. بعد اون عدد رو توی فایلی به اسم `total.txt` بنویس.]{lang=fa}
+
+[A hint: `cat data/*.fastq` gives you all the lines, one file after the other. And 60 lines are not 60 reads.]{lang=en} [یه سرنخ: `cat data/*.fastq` همه خط‌ها رو پشت سر هم می‌ده. ۶۰ خط هم ۶۰ خوانش نیست.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [The Unix Shell](https://swcarpentry.github.io/shell-novice/)
+
+  [Software Carpentry]{.by}
+
+  [The best first course, half a day, free.]{lang=en} [بهترین دوره برای شروع، نصف روز، رایگان.]{lang=fa}
+
+- [The Linux Command Line](https://linuxcommand.org/tlcl.php)
+
+  [William Shotts]{.by}
+
+  [A whole friendly book, free to download.]{lang=en} [یه کتاب کامل و دوستانه، دانلودش رایگانه.]{lang=fa}
+
+- [Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
+
+  [GNU]{.by}
+
+  [The official word, when two answers disagree.]{lang=en} [حرف رسمی، وقتی دو تا جواب با هم نمی‌خونن.]{lang=fa}
+
+- [A Quick Guide to Organizing Computational Biology Projects](https://doi.org/10.1371/journal.pcbi.1000424)
+
+  [Noble. PLOS Computational Biology, 2009]{.by}
+
+  [Where to put data, code and results, so that you find them next year.]{lang=en} [داده، کد و نتیجه رو کجا بذاری که سال بعد هم پیداشون کنی.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/shell-core.js" defer></script><script src="assets/shell-labs.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/shell.js" defer></script>
+```

@@ -35,6 +35,8 @@ page-layout: custom
 
 [Synthetic biology joins parts of genes: one that senses, one that switches, one that makes something. In a living cell the parts disturb each other, so every design has to be tested.]{lang=en} [زیست‌شناسی مصنوعی قطعه‌های ژنی رو به هم وصل می‌کنه: یکی حس می‌کنه، یکی مثل کلیده، یکی چیزی می‌سازه. توی سلول زنده، قطعه‌ها روی هم اثر می‌ذارن. پس هر طرحی رو باید آزمایش کرد.]{lang=fa}
 
+[Why do parts disturb each other? They share one kitchen. Every new gene uses the ribosomes and energy that the cell needs for itself, so the cell grows more slowly, and cells that lose your circuit take over. A switch may also behave differently beside another neighbour. Engineers therefore work in a circle: design, build, test, learn. A model tells them which of a thousand variants to build first.]{lang=en} [چرا قطعه‌ها مزاحم هم می‌شن؟ چون یه آشپزخونه مشترک دارن. هر ژن تازه از ریبوزوم و انرژی خود سلول مصرف می‌کنه، پس سلول کندتر رشد می‌کنه و سلول‌هایی که مدارت رو از دست دادن جا رو می‌گیرن. یه کلید هم ممکنه کنار یه همسایه دیگه جور دیگه‌ای رفتار کنه. برای همین مهندس‌ها توی یه چرخه کار می‌کنن: طراحی، ساخت، آزمایش، یادگیری. مدل بهشون می‌گه از هزار حالت، اول کدوم رو بسازن.]{lang=fa}
+
 :::
 
 :::::
@@ -53,11 +55,15 @@ page-layout: custom
 
 [All the letters match, and the letters GG sit right beside it. Both are needed. Then the protein Cas9 cuts here.]{lang=en} [همه حرف‌ها جور شدن و حرف‌های GG هم درست کنارش هستن. هر دو لازمه. اون‌وقت پروتئین Cas9 همین‌جا رو می‌بره.]{lang=fa}
 
+[Those two letters are part of the PAM, written NGG: any letter, then G, G. Cas9 first looks for a PAM, then opens the DNA and compares. It cuts both strands three letters before it. What happens next is the work of the cell. It usually glues the ends together in a hurry and loses or adds a few letters, which breaks the gene. If you supply a template, some cells copy it and make an exact change, but fewer of them.]{lang=en} [این دو حرف بخشی از PAM هستن که می‌نویسنش NGG: هر حرفی، بعد G و G. کس۹ (Cas9) اول دنبال PAM می‌گرده، بعد دی‌ان‌ای رو باز می‌کنه و مقایسه می‌کنه. سه حرف قبل از اون، هر دو رشته رو می‌بره. بعدش کار خود سلوله. معمولا با عجله دو سر رو می‌چسبونه و چند حرف کم یا زیاد می‌کنه و ژن خراب می‌شه. اگه یه الگو بهش بدی، بعضی سلول‌ها از روش کپی می‌کنن و تغییر دقیق می‌سازن، ولی تعدادشون کمتره.]{lang=fa}
+
 :::
 
 ::: {.step v="0.4"}
 
 [A genome has three billion letters. Another place can match almost as well, and may also be cut. Finding such places is a job for a computer.]{lang=en} [ژنوم انسان سه میلیارد حرف داره. ممکنه جای دیگه‌ای هم تقریبا جور باشه و اون هم بریده بشه. پیدا کردن همچین جاهایی کار کامپیوتره.]{lang=fa}
+
+[A sequence of 20 letters is long enough to be rare: 4 multiplied by itself 20 times is about a trillion, far more than the genome. The danger is not the exact copy, it is the near one. Cas9 often accepts one or a few wrong letters, above all at the end far from the PAM. A program lists such places, but its list is a prediction. The laboratory must then read the DNA of the edited cells and look.]{lang=en} [یه توالی ۲۰ حرفی به اندازه کافی کمیابه: ۴ که بیست بار در خودش ضرب بشه حدود یک تریلیونه، خیلی بیشتر از ژنوم. خطر از کپی کامل نیست، از شبیه‌هاست. کس۹ خیلی وقت‌ها یکی دو حرف اشتباه یا بیشتر رو هم قبول می‌کنه، بیشتر از همه توی سری که از PAM دورتره. برنامه فهرست این جاها رو می‌ده، ولی این فهرست پیش‌بینیه. بعدش آزمایشگاه باید دی‌ان‌ای سلول‌های ویرایش‌شده رو بخونه و ببینه.]{lang=fa}
 
 :::
 
@@ -71,17 +77,23 @@ page-layout: custom
 
 [The full dots are examples the model has seen. The curve is what it learned. A stiff curve misses the shape.]{lang=en} [نقطه‌های پر، مثال‌هایی‌ان که مدل دیده. منحنی چیزیه که یاد گرفته. منحنی خیلی خشک، شکل داده رو از دست می‌ده.]{lang=fa}
 
+[Learning here means turning knobs. The model has numbers inside, called parameters. It makes a guess, measures how wrong it was, and turns every knob a little in the direction that makes the mistake smaller. After many rounds the curve bends towards the dots. A stiff curve has few knobs. A deep network may have millions.]{lang=en} [یاد گرفتن اینجا یعنی چرخوندن پیچ‌ها. مدل عددهایی توی خودش داره که بهشون پارامتر می‌گن. یه حدس می‌زنه، اندازه می‌گیره چقدر اشتباه کرده و هر پیچ رو یه ذره توی جهتی می‌چرخونه که اشتباه کمتر بشه. بعد از دورهای زیاد، منحنی به سمت نقطه‌ها خم می‌شه. منحنی سفت پیچ‌های کمی داره. یه شبکه عمیق می‌تونه میلیون‌ها پیچ داشته باشه.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [Give it more freedom and it touches every dot. But look at the empty dots, which it has never seen. There it does much worse. It memorised instead of learning. This is called [overfitting](https://scikit-learn.org/stable/modules/cross_validation.html).]{lang=en} [یه‌کم آزادترش بذار، از همه نقطه‌ها رد می‌شه. ولی نقطه‌های توخالی رو ببین که هیچ‌وقت ندیده. اونجا خیلی بدتر شده. به جای یاد گرفتن، حفظ کرده. اسمش [بیش‌برازش](https://scikit-learn.org/stable/modules/cross_validation.html) هست.]{lang=fa}
 
+[The dots contain the pattern and also noise, the small accidents of measuring. A curve that is free enough learns both. You see it when the error on the training dots keeps falling while the error on hidden dots begins to rise. That turning point is where to stop. Other cures are more data, a simpler model, or a penalty on extreme knobs, which is called regularisation.]{lang=en} [نقطه‌ها هم الگو دارن هم سروصدا، یعنی اتفاق‌های کوچیک اندازه‌گیری. منحنی‌ای که زیادی آزاده هر دو رو یاد می‌گیره. وقتی خطا روی نقطه‌های آموزش هنوز پایین میاد ولی روی نقطه‌های پنهون شروع به بالا رفتن می‌کنه، می‌فهمی. باید همون‌جا وایسی. درمان‌های دیگه: داده بیشتر، مدل ساده‌تر، یا جریمه برای پیچ‌هایی که زیادی چرخیدن، که بهش منظم‌سازی (regularisation) می‌گن.]{lang=fa}
+
 :::
 
 ::: {.step v="0.3"}
 
 [So keep some data hidden and test on it at the end. In biology, hide whole patients or whole experiments, not just a few cells.]{lang=en} [پس بخشی از داده رو کنار بذار و آخر کار با اون امتحان کن. توی زیست‌شناسی، یه بیمار یا یه آزمایش کامل رو کنار بذار، نه فقط چند سلول رو.]{lang=fa}
+
+[Hiding data is easy to do wrong. If you split the cells of one patient between training and test, the model can recognise the patient instead of the disease. If you choose the best genes on all the data and split afterwards, the answer has already leaked. The rule is simple: everything that learns, including the choice of genes and the scaling, sees the training part only. The test set is opened once.]{lang=en} [پنهون کردن داده رو راحت می‌شه اشتباه انجام داد. اگه سلول‌های یه بیمار رو بین آموزش و آزمون تقسیم کنی، مدل می‌تونه به‌جای بیماری، خود بیمار رو بشناسه. اگه بهترین ژن‌ها رو از روی کل داده انتخاب کنی و بعد تقسیم کنی، جواب از قبل لو رفته. قانونش ساده‌ست: هر چیزی که یاد می‌گیره، حتی انتخاب ژن‌ها و مقیاس کردن، فقط بخش آموزش رو می‌بینه. داده آزمون فقط یه بار باز می‌شه.]{lang=fa}
 
 :::
 
@@ -95,17 +107,23 @@ page-layout: custom
 
 [A thousand people take a test. It finds 90 of every 100 ill people, and it is wrong for only 5 of every 100 healthy people. That sounds good.]{lang=en} [هزار نفر آزمایش می‌دن. آزمایش از هر ۱۰۰ بیمار ۹۰ نفر رو پیدا می‌کنه و از هر ۱۰۰ آدم سالم فقط درباره ۵ نفر اشتباه می‌کنه. خوب به نظر می‌رسه.]{lang=fa}
 
+[These two numbers have names. Sensitivity is the share of ill people that the test finds, here 90%. Specificity is the share of healthy people it leaves alone, here 95%. Both belong to the test. Neither answers the question of the person who holds the paper: “I am positive. How likely is it that I am ill?” That answer is the positive predictive value.]{lang=en} [این دو عدد اسم دارن. حساسیت (sensitivity) سهم بیمارهاییه که آزمایش پیدا می‌کنه، اینجا ۹۰ درصد. ویژگی (specificity) سهم آدم‌های سالمیه که کاری بهشون نداره، اینجا ۹۵ درصد. هر دو مال خود آزمایشن. هیچ‌کدوم جواب کسی رو نمی‌ده که برگه توی دستشه: «جوابم مثبته. چقدر احتمال داره بیمار باشم؟» جواب اون سوال ارزش اخباری مثبت (positive predictive value) هست.]{lang=fa}
+
 :::
 
 ::: {.step v="0.02"}
 
 [But the disease is rare. Five healthy people in every hundred make many more gold dots than orange ones. Most positive results are false.]{lang=en} [ولی بیماری کم‌یابه. پنج نفر از هر صد آدم سالم، نقطه‌های طلایی خیلی بیشتری از نارنجی می‌سازه. بیشتر جواب‌های مثبت اشتباه‌ان.]{lang=fa}
 
+[Count people, not percentages. Suppose 10 of 1,000 are ill. The test finds 9 of them. Of the 990 healthy people it wrongly marks 5%, about 50. So 59 people hold a positive result and 9 are ill: about 15%. That is why a first positive test is followed by a second, different one, and why testing everybody for a rare disease can do harm.]{lang=en} [آدم بشمر، نه درصد. فرض کن از ۱۰۰۰ نفر ۱۰ نفر بیمارن. آزمایش ۹ تاشون رو پیدا می‌کنه. از ۹۹۰ آدم سالم هم ۵ درصد رو اشتباهی علامت می‌زنه، حدود ۵۰ نفر. پس ۵۹ نفر جواب مثبت دارن و ۹ نفرشون بیمارن: حدود ۱۵ درصد. برای همین بعد از اولین جواب مثبت، یه آزمایش دوم و متفاوت می‌گیرن، و برای همین آزمایش گرفتن از همه برای یه بیماری کمیاب می‌تونه ضرر داشته باشه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.8"}
 
 [Make the disease more common. The test is exactly the same, but now a positive result means much more. Always ask: how common is it?]{lang=en} [بیماری رو رایج‌تر کن. آزمایش دقیقا همونه، ولی حالا جواب مثبت معنای بیشتری داره. همیشه بپرس: این بیماری چقدر رایجه؟]{lang=fa}
+
+[Now let 300 of 1,000 be ill. The test finds 270 and wrongly marks 35 of the 700 healthy people. A positive result now means illness in 270 of 305 people, about 89%. Same tube, same chemistry. This is Bayes’ rule in plain clothes: what you believed before, updated by what you saw. The same sum tells you how far to trust a program that searches a genome for rare mutations.]{lang=en} [حالا بذار از ۱۰۰۰ نفر ۳۰۰ نفر بیمار باشن. آزمایش ۲۷۰ نفر رو پیدا می‌کنه و از ۷۰۰ آدم سالم ۳۵ نفر رو اشتباهی علامت می‌زنه. حالا جواب مثبت توی ۲۷۰ نفر از ۳۰۵ نفر یعنی بیماری، حدود ۸۹ درصد. همون لوله، همون ماده. این قانون بیزه با لباس خونه: باوری که قبلا داشتی، با چیزی که دیدی به‌روز می‌شه. همین حساب می‌گه به برنامه‌ای که توی ژنوم دنبال جهش کمیاب می‌گرده چقدر اعتماد کنی.]{lang=fa}
 
 :::
 
@@ -119,17 +137,23 @@ page-layout: custom
 
 [The same pill, every twelve hours. In this body the medicine stays in the helpful range.]{lang=en} [همون قرص، هر دوازده ساعت. توی این بدن، مقدار دارو توی بازه مفید می‌مونه.]{lang=fa}
 
+[Each dose lifts the level and the body brings it down by a fixed share per hour, so we speak of a half-life. After about five half-lives of regular doses, what comes in equals what goes out. It is the basin from the lesson on models once more. The helpful range has two edges: below it the drug does too little, above it the harm begins.]{lang=en} [هر دوز سطح دارو رو بالا می‌بره و بدن هر ساعت سهم ثابتی ازش رو کم می‌کنه، برای همین از نیمه‌عمر حرف می‌زنیم. بعد از حدود پنج نیمه‌عمر دوز منظم، ورودی و خروجی برابر می‌شن. همون حوض درس مدل‌هاست. بازه مفید دو لبه داره: پایین‌تر از اون دارو کم اثر می‌کنه و بالاتر از اون ضرر شروع می‌شه.]{lang=fa}
+
 :::
 
 ::: {.step v="0"}
 
 [Some people carry a gene version that clears the drug slowly. It builds up and can harm them.]{lang=en} [بعضی‌ها نسخه‌ای از یه ژن دارن که دارو رو آهسته پاک می‌کنه. دارو روی هم جمع می‌شه و می‌تونه آسیب بزنه.]{lang=fa}
 
+[Many drugs are cleared by liver enzymes called cytochrome P450. The gene CYP2D6 comes in versions that do not work at all, and some people carry extra copies of the working one. If the clearance is half, the steady level is about double with the same pill. That is a dose problem, not a wrong drug.]{lang=en} [خیلی از داروها رو آنزیم‌های کبدی به اسم سیتوکروم P450 از بدن پاک می‌کنن. ژن CYP2D6 نسخه‌هایی داره که اصلا کار نمی‌کنن و بعضی آدم‌ها هم چند نسخه اضافه از نوع سالمش دارن. اگه سرعت پاک شدن نصف بشه، سطح پایدار با همون قرص حدود دو برابر می‌شه. این مشکل دوزه، نه اشتباه بودن دارو.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [Others clear it so fast that it hardly works. For some drugs, a genetic test already helps doctors choose the dose.]{lang=en} [بعضی‌ها هم اون‌قدر زود پاکش می‌کنن که تقریبا اثر نداره. برای بعضی داروها، همین حالا هم آزمایش ژنتیک به پزشک کمک می‌کنه دوز رو انتخاب کنه.]{lang=fa}
+
+[Sometimes the story is reversed. Codeine does little by itself; CYP2D6 turns it into morphine. A person with a silent gene gets no relief, and one with extra copies can get a dangerous amount from a normal dose. So “fast” and “slow” are good or bad only for a particular drug. Genes are also one part of the answer. Age, kidneys, other drugs and even grapefruit juice count too. Never change a dose on your own.]{lang=en} [بعضی وقت‌ها قصه برعکسه. کدئین خودش اثر کمی داره؛ CYP2D6 اون رو به مورفین تبدیل می‌کنه. کسی که ژنش خاموشه دردش آروم نمی‌شه و کسی که چند نسخه اضافه داره ممکنه از یه دوز معمولی مقدار خطرناکی بگیره. پس «تند» و «کند» فقط برای یه داروی مشخص خوب یا بد هستن. ژن هم فقط یه بخش جوابه. سن، کلیه، داروهای دیگه و حتی آب گریپ‌فروت هم مهمن. هیچ‌وقت خودسرانه دوز رو عوض نکن.]{lang=fa}
 
 :::
 

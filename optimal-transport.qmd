@@ -50,6 +50,8 @@ format:
 
 [Drag to change the plan. Everybody still gets the right amount, and the distance falls. The cheapest plan is called optimal transport.]{lang=en} [بکش تا نقشه عوض بشه. همه همون مقدار رو می‌گیرن و مسافت کم می‌شه. به کم‌هزینه‌ترین نقشه انتقال بهینه می‌گن.]{lang=fa}
 
+[The total is simple: for every road, multiply the loads by the length, then add. A plan is allowed only if each store sends out exactly what it holds and each site receives exactly what it needs. Among all allowed plans the computer finds the one with the smallest total. In the best plan two roads never cross in a wasteful way: if swapping two deliveries made it shorter, the plan was not the best one yet.]{lang=en} [حساب کل ساده‌ست: برای هر راه، بار رو در طولش ضرب کن و همه رو جمع بزن. نقشه فقط وقتی مجازه که هر انبار دقیقا همون‌قدر که داره بفرسته و هر محل دقیقا همون‌قدر که می‌خواد بگیره. بین همه نقشه‌های مجاز، کامپیوتر اونی رو پیدا می‌کنه که جمعش کمتره. توی بهترین نقشه دو راه بیهوده از هم رد نمی‌شن: اگه عوض کردن دو تحویل راه رو کوتاه‌تر کنه، هنوز بهترین نقشه نبوده.]{lang=fa}
+
 :::
 
 ::: {.step v="0.8"}
@@ -74,11 +76,15 @@ format:
 
 [[Optimal transport](https://doi.org/10.1016/j.cell.2019.01.006) joins the two days at the lowest total change. Each line says: these two are alike enough to be connected.]{lang=en} [[انتقال بهینه](https://doi.org/10.1016/j.cell.2019.01.006) دو روز رو با کمترین تغییر کل به هم وصل می‌کنه. هر خط می‌گه: این دو اون‌قدر شبیه‌ان که بشه وصلشون کرد.]{lang=fa}
 
+[The “road” here is not a distance in the body. It is how different two cells are in their genes, usually measured after PCA. This choice decides the answer. If the cell cycle is the strongest pattern in your data, the plan will happily pair dividing cells with dividing cells and ignore the change you care about. Look at the plan with another cost before you believe it.]{lang=en} [«راه» اینجا فاصله توی بدن نیست. یعنی دو سلول از نظر ژن‌هاشون چقدر فرق دارن، که معمولا بعد از PCA اندازه می‌گیرن. همین انتخاب جواب رو تعیین می‌کنه. اگه چرخه سلولی قوی‌ترین الگوی داده‌ات باشه، نقشه با خوشحالی سلول‌های در حال تقسیم رو به هم وصل می‌کنه و تغییری رو که برات مهمه نمی‌بینه. قبل از باور کردن، نقشه رو با یه هزینه دیگه هم ببین.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [Remember what it is: a sensible guess. Nobody watched these cells move. If the cells took a strange road, this method cannot know.]{lang=en} [یادت باشه این فقط یه حدس معقوله. هیچ‌کس حرکت این سلول‌ها رو ندیده. اگه سلول‌ها از راه عجیبی رفته باشن، این روش خبر نداره.]{lang=fa}
+
+[How can we check such a guess? Hide a day. Measure Monday, Wednesday and Friday, build the plan from Monday to Friday only, and ask where the cells should be on Wednesday. Then compare with the real Wednesday. Better still, mark the cells with a heritable barcode, so that relatives can be recognised later. A plan that agrees with real family trees has earned some trust.]{lang=en} [همچین حدسی رو چطور بررسی کنیم؟ یه روز رو قایم کن. دوشنبه، چهارشنبه و جمعه رو اندازه بگیر، نقشه رو فقط از دوشنبه به جمعه بساز و بپرس سلول‌ها چهارشنبه باید کجا باشن. بعد با چهارشنبه واقعی مقایسه کن. از اون بهتر، سلول‌ها رو با یه بارکد ارثی نشونه بذار تا فامیل‌ها بعدا شناخته بشن. نقشه‌ای که با شجره‌نامه واقعی جور دربیاد، یه کم اعتماد رو به دست آورده.]{lang=fa}
 
 :::
 
@@ -97,6 +103,8 @@ format:
 ::: {.step v="0.55"}
 
 [Drag to let the plan spread. Now each cell has several possible partners. This is faster to compute, and often more honest. The method is called Sinkhorn.]{lang=en} [بکش تا نقشه پخش بشه. حالا هر سلول چند جفت ممکن داره. حسابش سریع‌تره و خیلی وقت‌ها صادقانه‌تر. اسم این روش سینک‌هورنه.]{lang=fa}
+
+[Sinkhorn works like two people straightening a table. One corrects every row so that it adds up to what the stores hold, the other corrects every column to what the sites need. Each spoils the other’s work a little, but less and less, and after enough rounds both are right. These steps are plain multiplications, so a graphics card does them very fast, even for tens of thousands of cells.]{lang=en} [سینک‌هورن مثل دو نفره که دارن یه جدول رو صاف می‌کنن. یکی هر سطر رو درست می‌کنه تا جمعش با موجودی انبار یکی بشه، اون یکی هر ستون رو با نیاز محل‌ها. هر کدوم یه کم کار اون یکی رو خراب می‌کنه، ولی کمتر و کمتر، و بعد از چند دور هر دو درستن. این قدم‌ها فقط ضربن، پس کارت گرافیک خیلی سریع انجامشون می‌ده، حتی برای ده‌ها هزار سلول.]{lang=fa}
 
 :::
 
@@ -121,6 +129,8 @@ format:
 ::: {.step v="1"}
 
 [Allow growth, and the false road disappears. Before you believe a map of cell fates, ask how it treats birth and death.]{lang=en} [رشد رو مجاز کن، راه اشتباه ناپدید می‌شه. قبل از باور کردن نقشه سرنوشت سلول‌ها بپرس با تولد و مرگ سلول‌ها چی کار کرده.]{lang=fa}
+
+[In practice you give each cell a growth weight: how many descendants you expect until the second day. It can come from genes of division and death, or better from counting cells in the dish. Another way lets the sums be a little wrong for a price, called unbalanced transport. Be honest about the weak point: the two snapshots alone cannot separate “these cells divided” from “those cells turned into them”.]{lang=en} [توی عمل به هر سلول یه وزن رشد می‌دی: تا روز دوم انتظار چند تا نواده داری. می‌تونه از ژن‌های تقسیم و مرگ بیاد، یا بهتر، از شمردن سلول‌ها توی ظرف. راه دیگه اجازه می‌ده جمع‌ها با یه جریمه کمی غلط باشن که بهش انتقال نامتوازن می‌گن. نقطه ضعفش رو صادقانه بگو: خود این دو عکس نمی‌تونن «این‌ها تقسیم شدن» رو از «اون‌ها تبدیل به این شدن» جدا کنن.]{lang=fa}
 
 :::
 

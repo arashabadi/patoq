@@ -1,0 +1,275 @@
+---
+title: "Conda and Docker | کاندا و داکر"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="bricks"}
+
+# [Why does it run on your computer and not on mine?]{lang=en} [چرا روی کامپیوتر تو اجرا می‌شه، روی مال من نه؟]{lang=fa}
+
+[Because your tools are different. Conda gives each project its own room with its own tools. Docker packs the whole room into a box you can send. Learn the first this week and the second when you need it.]{lang=en} [چون ابزارهاتون فرق داره. کاندا (Conda) به هر پروژه یه اتاق با ابزارهای خودش می‌ده. داکر (Docker) کل اتاق رو توی یه جعبه می‌ذاره که می‌شه فرستادش. اولی رو همین هفته یاد بگیر و دومی رو وقتی لازمت شد.]{lang=fa}
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 1. Conda, a room for each project]{lang=en} [بخش ۱. کاندا، یه اتاق برای هر پروژه]{lang=fa} {#part-1}
+
+[Install tools without fear, keep two versions side by side, and write down what you used.]{lang=en} [ابزار رو بدون ترس نصب کن، دو نسخه رو کنار هم نگه دار و بنویس چی استفاده کردی.]{lang=fa}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="conda-create"}
+
+## [Make a room.]{lang=en} [یه اتاق بساز.]{lang=fa} {#make-a-room}
+
+[`conda create -n align` makes an environment called align. After it come the tools. `-c` names the shelves, called channels, where Conda looks. Biology tools live on [Bioconda](https://bioconda.github.io/).]{lang=en} [`conda create -n align` یه محیط (environment) به اسم align می‌سازه. بعدش اسم ابزارها میاد. `-c` می‌گه کاندا کدوم قفسه‌ها، یعنی کانال‌ها (channel)، رو بگرده. ابزارهای زیستی توی [بایوکاندا (Bioconda)](https://bioconda.github.io/) هستن.]{lang=fa}
+
+[Conda brings ready programs, not source code, for Python, R, C and everything else. It also brings what those programs need. Before it installs anything, a solver searches for one set of versions in which everybody agrees. Give it all your tools in one command; it then finds a better answer than if you add them one by one.]{lang=en} [کاندا برنامه آماده میاره، نه کد خام، برای پایتون، آر، سی و هر چیز دیگه. هر چی هم اون برنامه‌ها لازم داشته باشن با خودش میاره. قبل از نصب، یه حل‌کننده دنبال مجموعه‌ای از نسخه‌ها می‌گرده که همه با هم بسازن. همه ابزارها رو توی یه فرمان بگو؛ جواب بهتری پیدا می‌کنه تا اینکه یکی‌یکی اضافه کنی.]{lang=fa}
+
+:::
+
+::: {.step do="conda-activate"}
+
+## [Walk in, walk out.]{lang=en} [برو تو، بیا بیرون.]{lang=fa} {#walk-in}
+
+[A tool answers only while you are in its room. `conda activate align` takes you in and `conda deactivate` takes you out.]{lang=en} [ابزار فقط وقتی جواب می‌ده که توی اتاقش باشی. `conda activate align` می‌بردت تو و `conda deactivate` میاردت بیرون.]{lang=fa}
+
+[There is no magic in it. Activating puts the folder of this room at the front of `PATH`, the list from [the lesson on the terminal](terminal.qmd#read-the-error), so its tools are found first. `which samtools` proves it. Leave the first room, `base`, empty: when `base` breaks, Conda itself breaks.]{lang=en} [جادویی در کار نیست. فعال کردن فقط پوشه این اتاق رو می‌ذاره اول `PATH`، همون فهرست [درس خط فرمان](terminal.qmd#read-the-error)، پس ابزارهاش زودتر پیدا می‌شن. `which samtools` ثابتش می‌کنه. اتاق اول، یعنی `base`، رو خالی بذار: وقتی `base` خراب بشه، خود کاندا هم خراب می‌شه.]{lang=fa}
+
+:::
+
+::: {.step do="conda-fight"}
+
+## [Two versions, two rooms.]{lang=en} [دو نسخه، دو اتاق.]{lang=fa} {#two-versions}
+
+[An old script wants pandas 1.5.3. That version was never built for Python 3.12. Read the message: it says who asks for what.]{lang=en} [یه اسکریپت قدیمی pandas نسخه 1.5.3 رو می‌خواد. این نسخه هیچ‌وقت برای پایتون 3.12 ساخته نشده. پیام رو بخون: می‌گه کی چی می‌خواد.]{lang=fa}
+
+[When the solver says no, loosen one demand: drop an exact version, or give the quarrelling tool its own room. Do not mix `pip` and `conda` freely. If something exists only on PyPI, install all Conda packages first, then use `pip` inside the activated room, and do not go back to `conda install` afterwards.]{lang=en} [وقتی حل‌کننده می‌گه نه، یکی از خواسته‌ها رو شل کن: نسخه دقیق رو بردار، یا به ابزاری که دعوا داره اتاق خودش رو بده. `pip` و `conda` رو همین‌جوری قاطی نکن. اگه چیزی فقط توی PyPI هست، اول همه بسته‌های کاندا رو نصب کن، بعد توی همون اتاق فعال از `pip` استفاده کن و دیگه برنگرد سراغ `conda install`.]{lang=fa}
+
+:::
+
+::: {.step do="conda-channel"}
+
+## [“Package not found.”]{lang=en} [«بسته پیدا نشد.»]{lang=fa} {#the-right-shelf}
+
+[The tool exists, Conda looked on the wrong shelf. Set the shelves once, in this order, and you can forget `-c`.]{lang=en} [ابزار وجود داره، کاندا قفسه اشتباهی رو گشته. یه بار قفسه‌ها رو با همین ترتیب تنظیم کن و دیگه `-c` لازم نیست.]{lang=fa}
+
+[The [official advice of Bioconda](https://bioconda.github.io/): conda-forge first, bioconda second, and strict priority, so that parts from different shelves are not mixed. The channel you add last stands first in line. Bioconda builds for Linux and macOS, not for plain Windows; there you work inside WSL.]{lang=en} [[توصیه رسمی بایوکاندا](https://bioconda.github.io/): اول conda-forge، دوم bioconda، و اولویت سخت (strict) تا تکه‌های قفسه‌های مختلف قاطی نشن. کانالی که آخر اضافه می‌کنی اول صف وایمیسته. بایوکاندا برای لینوکس و مک ساخته می‌شه، نه برای خود ویندوز؛ اونجا باید توی WSL کار کنی.]{lang=fa}
+
+:::
+
+::: {.step do="conda-export"}
+
+## [Write the recipe down.]{lang=en} [دستور پختش رو بنویس.]{lang=fa} {#write-the-recipe}
+
+[`conda export` writes the room into `environment.yml`. Put that file in [Git](git-github.qmd) beside your code. Then tear the room down and build it again. That is the test.]{lang=en} [`conda export` اتاق رو توی `environment.yml` می‌نویسه. اون فایل رو کنار کدت بذار توی [گیت](git-github.qmd). بعد اتاق رو خراب کن و دوباره بساز. امتحانش همینه.]{lang=fa}
+
+[There are two kinds of recipe. A short one, with `--from-history`, lists only what you asked for; it travels well between Mac and Linux, but may give newer helpers next year. A full one lists every package with its exact build; it gives the same room again, but only on the same system. Keep the short one for people and the full one for the paper. A room is cheap: when it feels dirty, delete it and build it from the file.]{lang=en} [دو جور دستور داریم. کوتاهش با `--from-history` فقط چیزهایی رو می‌نویسه که خودت خواستی؛ بین مک و لینوکس راحت جابه‌جا می‌شه، ولی شاید سال بعد وسایل جانبی تازه‌تری بیاره. کاملش هر بسته رو با ساخت دقیقش می‌نویسه؛ همون اتاق رو دوباره می‌ده، ولی فقط روی همون سیستم. کوتاهه برای آدم‌ها و کامله برای مقاله. اتاق ارزونه: وقتی به هم ریخت، پاکش کن و از روی فایل دوباره بساز.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 2. Docker, a room in a box]{lang=en} [بخش ۲. داکر، اتاقی توی جعبه]{lang=fa} {#part-2}
+
+[Run a tool without installing it, lend it your folder, and build a box of your own.]{lang=en} [ابزار رو بدون نصب اجرا کن، پوشه‌ات رو بهش قرض بده و جعبه خودت رو بساز.]{lang=fa}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="docker-hello"}
+
+## [The first box.]{lang=en} [اولین جعبه.]{lang=fa} {#first-box}
+
+[Two words to keep apart. An **image** is the packed box on the shelf; it never changes. A **container** is one running copy of it. You can start many containers from one image.]{lang=en} [دو تا کلمه رو قاطی نکن. **ایمیج (image)** جعبه بسته‌بندی‌شده روی قفسه‌ست و هیچ‌وقت عوض نمی‌شه. **کانتینر (container)** یه نسخه در حال اجرا از همونه. از یه ایمیج می‌تونی کلی کانتینر راه بندازی.]{lang=fa}
+
+[How is it different from Conda? Conda brings tools and uses the rest of your system. A container also brings its own small Linux: libraries, folders, everything except the kernel, the heart of the system, which it borrows from your machine. That is why it starts in a second and a virtual machine does not. When the command inside ends, the container stops.]{lang=en} [با کاندا چه فرقی داره؟ کاندا ابزار رو میاره و از بقیه سیستم خودت استفاده می‌کنه. کانتینر لینوکس کوچیک خودش رو هم میاره: کتابخونه‌ها، پوشه‌ها، همه‌چیز جز هسته (kernel)، یعنی قلب سیستم، که از کامپیوتر تو قرض می‌گیره. برای همین توی یه ثانیه شروع می‌شه و ماشین مجازی نه. وقتی فرمان داخلش تموم بشه، کانتینر هم وایمیسته.]{lang=fa}
+
+:::
+
+::: {.step do="docker-tool"}
+
+## [Borrow a tool.]{lang=en} [یه ابزار قرض بگیر.]{lang=fa} {#borrow-a-tool}
+
+[The words after the image name are the command that runs inside. Nearly every Bioconda tool also exists as a ready box, made automatically by [BioContainers](https://biocontainers.pro/).]{lang=en} [کلمه‌های بعد از اسم ایمیج، فرمانیه که داخلش اجرا می‌شه. تقریبا هر ابزار بایوکاندا یه جعبه آماده هم داره که [بایوکانتینرز (BioContainers)](https://biocontainers.pro/) خودکار می‌سازه.]{lang=fa}
+
+[Read the name from left to right: `quay.io` is the shop, `biocontainers/samtools` the product, `1.21` the version and `h50ea8bc_0` the build. Without a tag you get `latest`, and that is only a word: tomorrow it may point to something else. For full certainty use the digest, `@sha256:…`, a fingerprint of the content. A box from a stranger can hold anything, so prefer known makers.]{lang=en} [اسم رو از چپ به راست بخون: `quay.io` مغازه‌ست، `biocontainers/samtools` جنس، `1.21` نسخه و `h50ea8bc_0` شماره ساخت. اگه برچسب ندی، `latest` رو می‌گیری که فقط یه کلمه‌ست: فردا شاید به چیز دیگه‌ای اشاره کنه. برای اطمینان کامل از digest استفاده کن، `@sha256:…`، که اثر انگشت محتواست. توی جعبه یه غریبه هر چیزی می‌تونه باشه، پس سراغ سازنده‌های شناخته‌شده برو.]{lang=fa}
+
+:::
+
+::: {.step do="docker-mount"}
+
+## [The box cannot see your files.]{lang=en} [جعبه فایل‌هات رو نمی‌بینه.]{lang=fa} {#lend-a-folder}
+
+[A container has its own file system. To let it work on your data you open a window: `-v $PWD:/work` shows this folder inside as `/work`, and `-w /work` starts there.]{lang=en} [کانتینر سیستم فایل خودش رو داره. برای کار روی داده تو باید یه پنجره باز کنی: `-v $PWD:/work` همین پوشه رو اون تو با اسم `/work` نشون می‌ده و `-w /work` از همون‌جا شروع می‌کنه.]{lang=fa}
+
+[Left of the colon is your side, right of it is the side of the box. So the command must use the path inside, never `/Users/…`. “No such file or directory” from a container almost always means this. Such a window is called a [bind mount](https://docs.docker.com/engine/storage/bind-mounts/), and by default the box may also write and delete there.]{lang=en} [چپ دونقطه طرف توئه و راستش طرف جعبه. پس توی فرمان باید آدرس داخل رو بنویسی، نه `/Users/…`. پیام «No such file or directory» از یه کانتینر تقریبا همیشه یعنی همین. به این پنجره می‌گن [bind mount](https://docs.docker.com/engine/storage/bind-mounts/) و اگه چیزی نگی، جعبه می‌تونه اونجا بنویسه و پاک هم بکنه.]{lang=fa}
+
+:::
+
+::: {.step do="docker-lost"}
+
+## [What stays in the box is lost.]{lang=en} [چیزی که توی جعبه بمونه می‌ره.]{lang=fa} {#what-stays}
+
+[A container that writes only inside itself takes the result with it when it is removed. Write into the lent folder, and it stays with you.]{lang=en} [کانتینری که فقط توی خودش می‌نویسه، وقتی پاک بشه نتیجه رو هم با خودش می‌بره. توی پوشه قرضی بنویس تا پیش خودت بمونه.]{lang=fa}
+
+[This is a gift, not a fault. Every run starts from the same clean box, so nothing old can disturb it. For raw data add `:ro`, read only. On Linux the new files may belong to the user root; `-u $(id -u):$(id -g)` makes them yours.]{lang=en} [این هدیه‌ست، نه ایراد. هر اجرا از همون جعبه تمیز شروع می‌شه، پس هیچ چیز قدیمی مزاحمش نیست. برای داده خام `:ro` رو اضافه کن، یعنی فقط خوندن. روی لینوکس شاید فایل‌های تازه مال کاربر root بشن؛ `-u $(id -u):$(id -g)` اون‌ها رو مال خودت می‌کنه.]{lang=fa}
+
+:::
+
+::: {.step do="docker-build"}
+
+## [Build your own box.]{lang=en} [جعبه خودت رو بساز.]{lang=fa} {#build-a-box}
+
+[A `Dockerfile` is a recipe in plain text. `FROM` names the box to start with, `RUN` does something while building, and `COPY` puts your file inside.]{lang=en} [`Dockerfile` یه دستور پخت متنیه. `FROM` می‌گه از کدوم جعبه شروع کن، `RUN` موقع ساختن یه کاری انجام می‌ده و `COPY` فایل تو رو می‌ذاره توش.]{lang=fa}
+
+[Each line makes a layer, and layers are remembered. If a line and everything above it are unchanged, the old layer is used. So put slow things that rarely change at the top, and your script, which changes daily, at the bottom. Name exact versions. Never copy passwords or patient data into an image: a later line that deletes them does not remove them from the earlier layer.]{lang=en} [هر خط یه لایه می‌سازه و لایه‌ها یادش می‌مونن. اگه یه خط و همه خط‌های بالاش عوض نشده باشن، از لایه قبلی استفاده می‌کنه. پس کارهای کند و کم‌تغییر رو بالا بذار و اسکریپتت رو که هر روز عوض می‌شه پایین. نسخه دقیق بنویس. هیچ‌وقت رمز یا داده بیمار رو توی ایمیج کپی نکن: خطی که بعدا پاکش می‌کنه، از لایه قبلی حذفش نمی‌کنه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Which one do I need?]{lang=en} [کدوم رو لازم دارم؟]{lang=fa} {#which-one}
+
+[**Conda** when you explore, write notebooks and install a tool this afternoon. **Docker** when the work must run on other machines, or again in three years, exactly the same. Often both: a Dockerfile that builds the Conda room.]{lang=en} [**کاندا** وقتی داری می‌گردی، نوت‌بوک می‌نویسی و همین بعدازظهر یه ابزار لازم داری. **داکر** وقتی کار باید روی کامپیوترهای دیگه، یا سه سال بعد، دقیقا همون‌جوری اجرا بشه. خیلی وقت‌ها هر دو: Dockerfile ای که اتاق کاندا رو می‌سازه.]{lang=fa}
+
+[**On a university cluster** Docker is usually forbidden, because whoever controls it controls the machine. There you use [Apptainer](https://apptainer.org/), which was called Singularity. It opens the same images as a normal user: `apptainer exec docker://quay.io/biocontainers/samtools:1.21--h50ea8bc_0 samtools --version`. The box becomes one file ending in `.sif`.]{lang=en} [**روی کلاستر دانشگاه** معمولا داکر ممنوعه، چون هر کی کنترلش رو داشته باشه کنترل کل کامپیوتر رو داره. اونجا از [اپتینر (Apptainer)](https://apptainer.org/) استفاده می‌کنی که قبلا اسمش سینگولاریتی بود. همون ایمیج‌ها رو با کاربر معمولی باز می‌کنه: `apptainer exec docker://quay.io/biocontainers/samtools:1.21--h50ea8bc_0 samtools --version`. جعبه می‌شه یه فایل با پسوند `.sif`.]{lang=fa}
+
+[**In Nextflow** you hardly type any of this. A step says `container '…'` or `conda '…'`, the settings switch one of them on, and Nextflow fetches the box, opens the window to your files and closes it again. [See it happen](nextflow-build.qmd#command-not-found).]{lang=en} [**توی نکست فلو** تقریبا هیچ‌کدوم از این‌ها رو تایپ نمی‌کنی. هر قدم می‌گه `container '…'` یا `conda '…'`، تنظیمات یکیشون رو روشن می‌کنه و نکست فلو خودش جعبه رو میاره، پنجره رو به فایل‌هات باز می‌کنه و بعد می‌بندتش. [اینجا ببینش](nextflow-build.qmd#command-not-found).]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [On your own computer]{lang=en} [روی کامپیوتر خودت]{lang=fa} {#your-computer}
+
+[**Conda.** Install [Miniforge](https://github.com/conda-forge/miniforge). It is small, free, and uses conda-forge from the start. The big Anaconda installer takes its packages from another channel whose terms ask larger organisations to pay, so read them before you use it at work.]{lang=en} [**کاندا.** [مینی‌فورج (Miniforge)](https://github.com/conda-forge/miniforge) رو نصب کن. کوچیکه، رایگانه و از اول از conda-forge استفاده می‌کنه. نصب‌کننده بزرگ آناکوندا بسته‌هاش رو از کانال دیگه‌ای میاره که شرایطش از سازمان‌های بزرگ پول می‌خواد، پس قبل از استفاده توی محل کار بخونشون.]{lang=fa}
+
+```bash
+curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+bash Miniforge3-$(uname)-$(uname -m).sh
+```
+
+[Open a new terminal, then set the shelves once:]{lang=en} [یه ترمینال تازه باز کن و یه بار قفسه‌ها رو تنظیم کن:]{lang=fa}
+
+```bash
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+```
+
+[**Docker.** On Mac and Windows install [Docker Desktop](https://docs.docker.com/get-started/get-docker/), start it, and wait until it says it is running. It is free for personal use, teaching and small companies; larger ones need a licence. On Linux install Docker Engine. Then `docker run hello-world` tells you whether all is well.]{lang=en} [**داکر.** روی مک و ویندوز [Docker Desktop](https://docs.docker.com/get-started/get-docker/) رو نصب کن، بازش کن و صبر کن تا بگه در حال اجراست. برای استفاده شخصی، آموزش و شرکت‌های کوچیک رایگانه؛ بزرگ‌ترها مجوز لازم دارن. روی لینوکس Docker Engine رو نصب کن. بعد `docker run hello-world` بهت می‌گه همه‌چیز خوبه یا نه.]{lang=fa}
+
+[**A Mac with an Apple chip.** Many older boxes were built for Intel only. Add `--platform linux/amd64` and Docker imitates the other chip. It works, slowly.]{lang=en} [**مک با چیپ اپل.** خیلی از جعبه‌های قدیمی فقط برای اینتل ساخته شدن. `--platform linux/amd64` رو اضافه کن تا داکر ادای اون یکی چیپ رو دربیاره. کار می‌کنه، ولی کند.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Keep this sheet]{lang=en} [این برگه رو نگه دار]{lang=fa} {#sheet}
+
+::: {.sheet}
+
+- `conda create -n NAME tool=1.2`
+
+  [A new room with this tool.]{lang=en} [یه اتاق تازه با این ابزار.]{lang=fa}
+
+- `conda activate NAME`
+
+  [Go in. Out with conda deactivate.]{lang=en} [برو تو. بیرون با conda deactivate.]{lang=fa}
+
+- `conda env list · conda list`
+
+  [Which rooms, and what is in this one.]{lang=en} [کدوم اتاق‌ها، و توی این یکی چی هست.]{lang=fa}
+
+- `conda export --from-history > environment.yml`
+
+  [Write the short recipe.]{lang=en} [دستور کوتاه رو بنویس.]{lang=fa}
+
+- `conda env create -f environment.yml`
+
+  [Build the room from the recipe.]{lang=en} [اتاق رو از روی دستور بساز.]{lang=fa}
+
+- `docker run --rm -v $PWD:/work -w /work IMAGE command`
+
+  [One tool, your folder, no rubbish left.]{lang=en} [یه ابزار، پوشه تو، بدون آشغال.]{lang=fa}
+
+- `docker run -it IMAGE bash`
+
+  [Go inside and look around. Leave with exit.]{lang=en} [برو توش و نگاه کن. با exit بیا بیرون.]{lang=fa}
+
+- `docker ps -a · docker images`
+
+  [What is running or stopped, what is stored.]{lang=en} [چی در حال اجرا یا خاموشه، چی انبار شده.]{lang=fa}
+
+- `docker system prune`
+
+  [Free the disk: stopped containers and loose layers go.]{lang=en} [دیسک رو خالی کن: کانتینرهای خاموش و لایه‌های بی‌صاحب می‌رن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Make a room with FastQC, run it on one small FASTQ file, and open the report. Then run the same version from its box, with your folder lent to it. Are the two reports the same?]{lang=en} [یه اتاق با FastQC بساز، روی یه فایل FASTQ کوچیک اجراش کن و گزارش رو باز کن. بعد همون نسخه رو از جعبه‌اش اجرا کن و پوشه‌ات رو بهش قرض بده. دو گزارش یکی‌ان؟]{lang=fa}
+
+[Now send `environment.yml` to a friend. If they get the same report without calling you, you have learned it.]{lang=en} [حالا `environment.yml` رو برای یه دوست بفرست. اگه بدون زنگ زدن به تو به همون گزارش رسید، یاد گرفتی.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [Managing environments](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)
+
+  [Conda documentation]{.by}
+
+  [Create, export, clone and lock, with every option.]{lang=en} [ساختن، نوشتن، کپی و قفل کردن محیط، با همه گزینه‌ها.]{lang=fa}
+
+- [Bioconda: sustainable and comprehensive software distribution for the life sciences](https://doi.org/10.1038/s41592-018-0046-7)
+
+  [Grüning and others. Nature Methods, 2018]{.by}
+
+  [How thousands of biology tools became one command away.]{lang=en} [چطور هزاران ابزار زیستی با یه فرمان در دسترس شدن.]{lang=fa}
+
+- [BioContainers: an open-source and community-driven framework for software standardization](https://doi.org/10.1093/bioinformatics/btx192)
+
+  [da Veiga Leprevost and others. Bioinformatics, 2017]{.by}
+
+  [The idea behind the ready boxes.]{lang=en} [ایده پشت جعبه‌های آماده.]{lang=fa}
+
+- [Building best practices](https://docs.docker.com/build/building/best-practices/)
+
+  [Docker documentation]{.by}
+
+  [Layers, cache, tags and digests, explained by the makers.]{lang=en} [لایه‌ها، حافظه، برچسب و digest، از زبون سازنده‌ها.]{lang=fa}
+
+- [Singularity: Scientific containers for mobility of compute](https://doi.org/10.1371/journal.pone.0177459)
+
+  [Kurtzer, Sochat, Bauer. PLOS ONE, 2017]{.by}
+
+  [Why clusters needed another kind of box.]{lang=en} [چرا کلاسترها یه جور جعبه دیگه لازم داشتن.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/shell-core.js" defer></script><script src="assets/shell-labs.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/shell.js" defer></script>
+```

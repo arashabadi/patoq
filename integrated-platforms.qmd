@@ -29,11 +29,15 @@ page-layout: custom
 
 [In [Herodotus’s account](https://lexundria.com/hdt/8.98/mcly), one rider hands the message to the next. The letter plays the part of a relay baton. What gets handed off in a data analysis?]{lang=en} [توی [روایت هرودوت](https://lexundria.com/hdt/8.98/mcly) هر پیک نامه رو به سوار بعدی می‌ده. به نظرت توی تحلیل داده، چی جای نامه رو می‌گیره؟]{lang=fa}
 
+[What we hand on is a file with an agreed shape. FASTQ holds reads and their quality, BAM says where each read belongs on the genome, and a count table has genes on one side and samples on the other. Because the shapes are agreed, you can replace one rider by a better one and the rest of the road does not notice.]{lang=en} [چیزی که دست به دست می‌شه یه فایله با شکل توافق‌شده. FASTQ خوانش‌ها و کیفیتشون رو نگه می‌داره، BAM می‌گه هر خوانش مال کجای ژنومه، و جدول شمارش یه طرفش ژن‌هاست و یه طرفش نمونه‌ها. چون شکل‌ها توافق‌شده‌ان، می‌تونی یه سوار رو با یه سوار بهتر عوض کنی و بقیه جاده اصلا متوجه نشه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.8"}
 
 [A pipeline works in the same way: read, check, align, count, report. Every station saves its result. If one fails, you start again from there and not from the beginning.]{lang=en} [گردش کار هم همین‌طور کار می‌کنه: خوندن، بررسی، هم‌ترازی، شمارش، گزارش. هر ایستگاه نتیجه‌ش رو ذخیره می‌کنه. اگه یکی خراب شد، از همون‌جا دوباره شروع می‌کنی، نه از اول.]{lang=fa}
+
+[A workflow manager such as Nextflow or Snakemake keeps the plan as a graph: which step needs which file. From that graph it knows what can run at the same time, what must wait, and what is already done. Change the counting step and it repeats counting and the report, but not the alignment that took all night. You will build one yourself in [the Nextflow lessons](nextflow-intro.qmd).]{lang=en} [یه مدیر گردش کار مثل نکست فلو (Nextflow) یا اسنیک‌میک (Snakemake) نقشه رو به شکل یه گراف نگه می‌داره: کدوم قدم به کدوم فایل نیاز داره. از روی همین گراف می‌فهمه چی می‌تونه هم‌زمان اجرا بشه، چی باید صبر کنه و چی قبلا انجام شده. اگه قدم شمارش رو عوض کنی، شمارش و گزارش رو تکرار می‌کنه، نه هم‌ترازی رو که کل شب طول کشیده بود. توی [درس‌های نکست فلو](nextflow-intro.qmd) خودت یکی می‌سازی.]{lang=fa}
 
 :::
 
@@ -47,11 +51,15 @@ page-layout: custom
 
 [The same data and the same code, but two different answers. The tools on the two computers have different versions.]{lang=en} [داده یکیه و کد هم یکی، ولی دو جواب متفاوت داریم. نسخه ابزارها روی دو کامپیوتر فرق داره.]{lang=fa}
 
+[A new version may change a default, repair a mistake, or round numbers in another way. A gene list can then gain or lose a few names although you did nothing wrong. This is why a methods section that says “we used the standard pipeline” cannot be repeated. Write the name, the version and the settings that you changed.]{lang=en} [نسخه تازه شاید یه تنظیم پیش‌فرض رو عوض کنه، اشتباهی رو درست کنه یا عددها رو جور دیگه‌ای گرد کنه. اون‌وقت فهرست ژن‌هات چند اسم کم یا زیاد می‌شه، بدون اینکه تو کار اشتباهی کرده باشی. برای همین بخش روشی که می‌گه «از روش استاندارد استفاده کردیم» تکرارشدنی نیست. اسم ابزار، نسخه و تنظیم‌هایی رو که عوض کردی بنویس.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [Put the tools in a box and send the box together with the code. The answers match. The box is called a [container](https://docs.docker.com/get-started/). [Docker](https://docs.docker.com/get-started/) and Apptainer make them.]{lang=en} [ابزارها رو داخل یه جعبه بذار و جعبه رو همراه کد بفرست. جواب‌ها یکی می‌شن. اسم این جعبه [کانتینر](https://docs.docker.com/get-started/) هست. [داکر](https://docs.docker.com/get-started/) و اپتینر همچین جعبه‌ای می‌سازن.]{lang=fa}
+
+[The recipe for the box is a short text file, and the finished box is called an image. A tag such as `latest` can point to a different image tomorrow, so name an exact version, or better the digest, a code made from the contents. The box carries the tools, not your data. It also does not fix randomness: a method that starts from random numbers still needs a fixed seed. Build a box yourself in [Conda and Docker](conda-docker.qmd).]{lang=en} [دستور ساخت جعبه یه فایل متنی کوتاهه و به جعبه آماده می‌گن ایمیج (image). برچسبی مثل `latest` فردا می‌تونه به یه ایمیج دیگه اشاره کنه، پس نسخه دقیق رو بنویس، یا بهتر از اون digest رو که کدیه از روی محتوا. جعبه ابزارها رو می‌بره، نه داده‌هات رو. شانس رو هم درست نمی‌کنه: روشی که از عددهای تصادفی شروع می‌کنه هنوز یه عدد شروع ثابت (seed) لازم داره. توی [کاندا و داکر](conda-docker.qmd) خودت یه جعبه بساز.]{lang=fa}
 
 :::
 
@@ -71,11 +79,15 @@ page-layout: custom
 
 [With twelve workers the middle becomes very short. The start and the end do not. So the whole job goes from 30 hours to 8, not to 2 and a half.]{lang=en} [با دوازده کارگر، بخش وسط خیلی کوتاه می‌شه. شروع و پایان نه. پس کل کار از ۳۰ ساعت به ۸ ساعت می‌رسه، نه به دو ساعت و نیم.]{lang=fa}
 
+[This limit is Amdahl’s law. Total time = the part that cannot be shared + the shared part ÷ workers. Here it is 6 + 24 ÷ 12 = 8 hours. Even with a million workers you never go below 6, so the job is at most five times faster. Before you ask for more machines, look for the six hours.]{lang=en} [اسم این محدودیت قانون امدال (Amdahl’s law) هست. زمان کل = بخشی که تقسیم نمی‌شه + بخش تقسیم‌شدنی تقسیم بر تعداد کارگرها. اینجا ۶ + ۲۴ ÷ ۱۲ می‌شه ۸ ساعت. حتی با یه میلیون کارگر هم از ۶ ساعت کمتر نمی‌شه، پس کار حداکثر پنج برابر سریع‌تر می‌شه. قبل از اینکه کامپیوتر بیشتری بخوای، دنبال همون شش ساعت بگرد.]{lang=fa}
+
 :::
 
 ::: {.step v="0.3"}
 
 [[]{#cloud-computing-and-data-management}A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی رو یک‌جا بهت می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یه کار کوچیک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.]{lang=fa}
+
+[On a cluster you do not run the work directly. You write how many cores, how much memory and how much time a task needs, and a scheduler such as Slurm finds it a place. Ask for too little memory and the task is killed; ask for far too much and you wait in the queue. One finished test task tells you the right numbers. In the cloud, remember that storing and moving data costs money too.]{lang=en} [روی کلاستر کار رو مستقیم اجرا نمی‌کنی. می‌نویسی هر کار چند هسته، چقدر حافظه و چقدر وقت لازم داره و یه زمان‌بند مثل Slurm براش جا پیدا می‌کنه. حافظه کم بخوای، کارت وسط راه قطع می‌شه؛ خیلی زیاد بخوای، توی صف می‌مونی. یه کار آزمایشی که تا آخر رفته باشه، عددهای درست رو بهت می‌گه. توی ابر هم یادت باشه نگه داشتن و جابه‌جا کردن داده پول می‌خواد.]{lang=fa}
 
 :::
 
@@ -95,11 +107,15 @@ page-layout: custom
 
 [Move the start of the axis up. Not one number has changed, but the right bar now looks far taller.]{lang=en} [شروع محور رو بالا ببر. هیچ عددی عوض نشده، ولی ستون راست حالا خیلی بلندتر دیده می‌شه.]{lang=fa}
 
+[Do the arithmetic. From 96 to 98 is about 2% more. If the axis starts at 95, the first bar has height 1 and the second height 3, so your eye reads “three times”. We compare bars by their length, so a bar must start at zero. Dots and lines are read by position, and there a cut axis can be honest, as long as you say so.]{lang=en} [حسابش کن. از ۹۶ تا ۹۸ حدود ۲ درصد بیشتره. اگه محور از ۹۵ شروع بشه، ارتفاع ستون اول ۱ و دومی ۳ می‌شه و چشمت می‌خونه «سه برابر». ما ستون‌ها رو با طولشون مقایسه می‌کنیم، پس ستون باید از صفر شروع بشه. نقطه و خط رو با جاشون می‌خونیم و اونجا بریدن محور می‌تونه صادقانه باشه، به شرطی که بگی.]{lang=fa}
+
 :::
 
 ::: {.step v="0.3"}
 
 [When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.]{lang=en} [هر وقت ستون دیدی، اول پایین محور رو نگاه کن. وقتی خودت می‌کشی، نقطه‌ها رو هم نشون بده تا بقیه ببینن پشت ستون چیه.]{lang=fa}
+
+[Two groups can have the same bar and look nothing alike: five points close together, or four low ones and a single very high one. Show the points when there are few, say what the thin line on the bar means (standard deviation, standard error or interval), and write how many independent samples there are. Choose colours that a colour-blind reader can tell apart. Red against green is the worst pair.]{lang=en} [دو گروه می‌تونن ستون یکسان داشته باشن و اصلا شبیه هم نباشن: پنج نقطه نزدیک به هم، یا چهار تا پایین و یکی خیلی بالا. وقتی نقطه‌ها کمن نشونشون بده، بگو خط باریک روی ستون یعنی چی (انحراف معیار، خطای معیار یا بازه) و بنویس چند نمونه مستقل داری. رنگ‌هایی انتخاب کن که یه خواننده کوررنگ هم از هم جداشون کنه. قرمز کنار سبز بدترین جفته.]{lang=fa}
 
 :::
 

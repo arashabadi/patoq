@@ -35,6 +35,8 @@ page-layout: custom
 
 [Cells are the same. A map of a tissue shows who is near whom. To say that two cells talk, you need more: a signal, a receiver, and an experiment.]{lang=en} [سلول‌ها هم همین‌جورن. نقشه بافت نشون می‌ده کی نزدیک کیه. برای گفتن اینکه دو سلول حرف می‌زنن، چیز بیشتری لازمه: یه پیام، یه گیرنده و یه آزمایش.]{lang=fa}
 
+[Signals travel different distances. Some need the two membranes to touch, as when a T cell reads another cell. Others are small proteins that spread a few cell widths before they are caught. So “near” should follow the signal you have in mind. And finding the gene for a signal in one cell and its receiver in the next is still only a possibility: RNA is not protein, and a protein may never be sent out.]{lang=en} [پیام‌ها فاصله‌های متفاوتی می‌رن. بعضی‌هاشون باید غشای دو سلول به هم بچسبه، مثل وقتی سلول T یه سلول دیگه رو می‌خونه. بعضی دیگه پروتئین‌های کوچیکی‌ان که چند سلول اون‌طرف‌تر می‌رن. پس «نزدیک» باید با پیامی که توی ذهنته جور باشه. پیدا کردن ژن پیام توی یکی و گیرنده توی اون یکی هم هنوز فقط یه احتماله: آران‌ای پروتئین نیست و شاید پروتئین هیچ‌وقت بیرون فرستاده نشه.]{lang=fa}
+
 :::
 
 :::::
@@ -58,6 +60,8 @@ page-layout: custom
 ::: {.step v="0.5"}
 
 [So choose the distance before you look, for a reason from biology. Then try a few other distances and say honestly whether the answer survives.]{lang=en} [پس فاصله رو قبل از نگاه کردن و با یه دلیل زیستی انتخاب کن. بعد چند فاصله دیگه رو هم امتحان کن و صادقانه بگو جواب می‌مونه یا نه.]{lang=fa}
+
+[A number of neighbours means nothing without a comparison. If 60% of all cells are B cells, then 60% of anybody’s neighbours are B cells by luck. So shuffle the labels, keep the positions, and count again, a thousand times. If the real count is higher than in almost all shuffles, the two types meet more often than luck allows. Shuffle inside each region of the tissue, or you only rediscover that a tissue has regions.]{lang=en} [تعداد همسایه بدون مقایسه معنی نداره. اگه ۶۰ درصد همه سلول‌ها B باشن، ۶۰ درصد همسایه‌های هر کسی هم از روی شانس B هستن. پس برچسب‌ها رو قاطی کن، جاها رو نگه دار و دوباره بشمر، هزار بار. اگه عدد واقعی از تقریبا همه قاطی‌ها بیشتر بود، این دو نوع بیشتر از شانس به هم می‌رسن. قاطی کردن رو داخل هر ناحیه بافت انجام بده، وگرنه فقط دوباره کشف می‌کنی که بافت ناحیه داره!]{lang=fa}
 
 :::
 
@@ -83,6 +87,8 @@ page-layout: custom
 
 [Drawing these walls is called segmentation. When a cell shows two identities at once, check the wall before you announce a new kind of cell.]{lang=en} [کشیدن این دیوارها تفکیک سلول‌ها اسم داره. وقتی سلولی دو هویت رو با هم نشون می‌ده، قبل از اعلام یه نوع سلول تازه، دیوار رو بررسی کن.]{lang=fa}
 
+[Here is a test you can do on any dataset. List pairs of genes that should never share a cell, for example CD3E of T cells and MS4A1 of B cells. Count how many cells show both. In well separated single-cell data that share is small. If your spatial data shows many more, the walls are leaking. You can shrink the outlines a little and see whether the strange cells disappear.]{lang=en} [یه آزمایش که روی هر داده‌ای می‌شه انجام داد: جفت ژن‌هایی رو بنویس که نباید توی یه سلول باشن، مثلا CD3E مال سلول T و MS4A1 مال سلول B. بشمر چند سلول هر دو رو دارن. توی داده تک‌سلولی خوب این سهم کمه. اگه توی داده فضاییت خیلی بیشتر بود، دیوارها نشتی دارن. می‌تونی مرزها رو یه کم کوچیک‌تر کنی و ببینی سلول‌های عجیب ناپدید می‌شن یا نه.]{lang=fa}
+
 :::
 
 :::::
@@ -100,6 +106,8 @@ page-layout: custom
 ::: {.step v="0.9"}
 
 [Drag to look from the side. One is near the top of the slice and the other near the bottom. A flat picture hides the depth.]{lang=en} [بکش تا از پهلو ببینی. یکی بالای برشه و اون یکی پایین. عکس تخت، عمق رو پنهان می‌کنه.]{lang=fa}
+
+[A slice is typically 5 to 10 micrometres thick, about as thick as a small cell is wide. So most cells you see are cut, and some of their molecules went to the next slice. Two cells can overlap in the picture without touching. Thicker slices and microscopes that focus at several depths help. For thin slices, say “close in the picture”, and do not say “in contact”.]{lang=en} [ضخامت یه برش معمولا ۵ تا ۱۰ میکرومتره، تقریبا به اندازه پهنای یه سلول کوچیک. پس بیشتر سلول‌هایی که می‌بینی بریده شدن و بخشی از مولکول‌هاشون رفته توی برش بعدی. دو سلول هم می‌تونن توی عکس روی هم بیفتن و به هم نچسبیده باشن. برش ضخیم‌تر و میکروسکوپی که توی چند عمق فوکوس می‌کنه کمک می‌کنن. برای برش نازک بگو «توی تصویر نزدیک»، نگو «در تماس».]{lang=fa}
 
 :::
 
@@ -119,6 +127,8 @@ page-layout: custom
 
 [The colour below is the mix that the machine reports. Two very different neighbourhoods can give nearly the same colour.]{lang=en} [رنگ پایین همون مخلوطیه که دستگاه گزارش می‌کنه. دو محله کاملا متفاوت می‌تونن تقریبا یه رنگ بدن.]{lang=fa}
 
+[Can the mix be taken apart again? Partly. If you know from single-cell data what each pure type looks like, a program searches for the shares that together give the measured spot. That is called deconvolution. It fails quietly when a type is missing from your reference, because its signal is then handed to the most similar type. So always check one share against a marker that you can see in the picture.]{lang=en} [می‌شه این مخلوط رو دوباره جدا کرد؟ تا حدی. اگه از داده تک‌سلولی بدونی هر نوع خالص چه شکلیه، برنامه دنبال سهم‌هایی می‌گرده که با هم همون نقطه رو بسازن. به این می‌گن واپیچش (deconvolution). وقتی یه نوع سلول توی مرجعت نباشه بی‌سروصدا خراب می‌شه، چون سهمش رو می‌ده به شبیه‌ترین نوع. پس همیشه یکی از سهم‌ها رو با نشونگری مقایسه کن که توی عکس می‌بینی.]{lang=fa}
+
 :::
 
 :::::
@@ -136,6 +146,8 @@ page-layout: custom
 ::: {.step v="0.7"}
 
 [Drag until the rings fall on the dots. A miss of ten micrometres is about one cell, enough to give a signal to the wrong neighbour.]{lang=en} [بکش تا حلقه‌ها روی نقطه‌ها بیفتن. ده میکرون خطا تقریبا به اندازه یه سلوله و کافیه تا یه سیگنال به همسایه اشتباه برسه.]{lang=fa}
+
+[Laying slices over each other is called registration. First turn and shift the whole slice, then, if needed, stretch it gently, because tissue shrinks and folds. More freedom always gives a prettier match, so do not judge it with the same points you used for the fit. Keep a few landmarks aside, such as the corner of a vessel, and report how far apart they are after the fit, in micrometres.]{lang=en} [به روی هم انداختن برش‌ها هم‌ترازی (registration) می‌گن. اول کل برش رو بچرخون و جابه‌جا کن، بعد اگه لازم بود آروم بکشش، چون بافت جمع می‌شه و چین می‌خوره. آزادی بیشتر همیشه جفت قشنگ‌تری می‌ده، پس با همون نقطه‌هایی که برای تنظیم استفاده کردی قضاوت نکن. چند نشونه رو کنار بذار، مثلا گوشه یه رگ، و بگو بعد از تنظیم چند میکرومتر از هم دورن.]{lang=fa}
 
 :::
 
@@ -155,6 +167,8 @@ page-layout: custom
 
 [Measure ten thousand cells from every mouse. After a while the bar stops shrinking, because [three mice are still only three mice](https://doi.org/10.1038/s41467-021-25960-2).]{lang=en} [از هر موش ده هزار سلول اندازه بگیر. از جایی به بعد نوار کوتاه‌تر نمی‌شه، چون [سه موش هنوز فقط سه موشه](https://doi.org/10.1038/s41467-021-25960-2).]{lang=fa}
 
+[Cells of one mouse are alike because they share a mouse. The spread has two parts: between mice, and inside a mouse. More cells shrink only the second part. With 3 mice, a spread between mice of 2 and inside them of 8, the uncertainty is the square root of 2² ÷ 3 + 8² ÷ (all cells). With 100 cells per mouse it is 1.24. With 10,000 it is 1.16. With 12 mice and only 100 cells each it is 0.62.]{lang=en} [سلول‌های یه موش شبیه همن چون موششون یکیه. پراکندگی دو بخش داره: بین موش‌ها و داخل هر موش. سلول بیشتر فقط بخش دوم رو کم می‌کنه. با ۳ موش، پراکندگی ۲ بین موش‌ها و ۸ داخلشون، تردید می‌شه جذر ۲² ÷ ۳ + ۸² ÷ (تعداد همه سلول‌ها). با ۱۰۰ سلول از هر موش ۱٫۲۴، با ۱۰ هزار تا ۱٫۱۶. ولی با ۱۲ موش و فقط ۱۰۰ سلول از هر کدوم، ۰٫۶۲.]{lang=fa}
+
 :::
 
 :::::
@@ -172,6 +186,8 @@ page-layout: custom
 ::: {.step v="1"}
 
 [Open the average and look at each gene. One of them failed completely. If that gene is the one you need, the model is useless to you.]{lang=en} [میانگین رو باز کن و ژن‌ها رو یکی‌یکی ببین. یکی کاملا خرابه. اگه همون ژن رو لازم داری، این مدل به دردت نمی‌خوره.]{lang=fa}
+
+[Compare with the lazy guess too. Many genes simply follow how many cells are in a place, and a crowded place looks dark in the picture. A model can score well by counting nuclei and knowing no biology. So report the score of every gene, name the simple rival, and test on patients and hospitals the model has never seen, because staining differs from one laboratory to the next.]{lang=en} [با حدس تنبل هم مقایسه کن. خیلی از ژن‌ها فقط دنبال تعداد سلول‌های اون جا می‌رن و جای شلوغ توی عکس تیره‌تره. مدل می‌تونه فقط با شمردن هسته‌ها، بدون هیچ زیست‌شناسی، امتیاز خوبی بگیره. پس امتیاز تک‌تک ژن‌ها رو بگو، اسم رقیب ساده رو بیار و روی بیمارها و بیمارستان‌هایی امتحان کن که مدل ندیده، چون رنگ‌آمیزی از آزمایشگاهی به آزمایشگاه دیگه فرق داره.]{lang=fa}
 
 :::
 

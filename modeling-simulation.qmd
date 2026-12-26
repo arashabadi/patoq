@@ -29,11 +29,15 @@ page-layout: custom
 
 [Open the exit wider. The level falls, then stops at a new height, where in and out are equal again. This is a steady state.]{lang=en} [خروجی رو بازتر کن. سطح آب پایین میاد و توی ارتفاع تازه‌ای وایمیسته، جایی که ورود و خروج دوباره برابرن. به این می‌گن حالت پایا.]{lang=fa}
 
+[Write it as one line: change = inflow − k × level, where k says how open the exit is. When nothing changes, level = inflow ÷ k. With an inflow of 10 and k = 0.1 the water stands at 100. Double k and it settles at 50. The speed of settling depends only on k: a wide exit brings the basin to its new level sooner, whatever the inflow.]{lang=en} [توی یه خط بنویسش: تغییر = ورودی منهای k ضربدر سطح، که k می‌گه خروجی چقدر بازه. وقتی چیزی عوض نمی‌شه، سطح می‌شه ورودی تقسیم بر k. با ورودی ۱۰ و k برابر ۰٫۱ آب روی ۱۰۰ وایمیسته. k رو دو برابر کن، می‌رسه به ۵۰. سرعت رسیدن فقط به k بستگی داره: خروجی گشادتر حوض رو زودتر به سطح تازه می‌رسونه، ورودی هر چی باشه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.35"}
 
 [RNA in a cell behaves the same way. It is made and destroyed all the time. If the level goes up, either more is made or less is removed. One measurement cannot tell which.]{lang=en} [آران‌ای (RNA) توی سلول هم همین‌طوره. مدام ساخته و حذف می‌شه. اگه سطحش بالا رفت، یا بیشتر ساخته شده یا کمتر حذف شده. یه اندازه‌گیری نمی‌تونه بگه کدوم.]{lang=fa}
+
+[Two experiments can separate the two causes. Stop the inflow with a drug that blocks transcription and watch how fast the level falls: that gives the loss. Or feed the cell a marked letter for a short time and count how much new RNA carries the mark: that gives the making. In single cells, comparing raw and finished RNA gives a rough hint of the direction. This is the idea behind RNA velocity.]{lang=en} [دو آزمایش می‌تونن این دو علت رو از هم جدا کنن. با دارویی که رونویسی رو می‌بنده ورودی رو قطع کن و ببین سطح با چه سرعتی پایین میاد: این سرعت از بین رفتن رو می‌ده. یا برای مدت کوتاهی یه حرف نشون‌دار به سلول بده و بشمر چقدر آران‌ای تازه نشونه داره: این سرعت ساخت رو می‌ده. توی تک‌سلول، مقایسه آران‌ای خام و آماده یه سرنخ تقریبی از جهت تغییر می‌ده. ایده سرعت آران‌ای (RNA velocity) همینه.]{lang=fa}
 
 :::
 
@@ -47,17 +51,23 @@ page-layout: custom
 
 [Some genes slow themselves down: when there is enough product, they make less. If the news travels quickly, the level becomes steady.]{lang=en} [بعضی ژن‌ها سرعت خودشون رو کم می‌کنن: وقتی محصول کافی باشه، کمتر می‌سازن. اگه خبر زود برسه، سطح آروم می‌شه.]{lang=fa}
 
+[This is negative feedback, and it is everywhere: body temperature, blood sugar, the number of ribosomes. Besides keeping a level, it makes the answer faster. A gene that slows itself can start with full power and brake near the goal, while a gene without feedback must creep up slowly to reach the same level.]{lang=en} [به این می‌گن بازخورد منفی و همه‌جا هست: دمای بدن، قند خون، تعداد ریبوزوم‌ها. جز نگه داشتن سطح، جواب رو هم سریع‌تر می‌کنه. ژنی که خودش رو کند می‌کنه می‌تونه با تموم قدرت شروع کنه و نزدیک هدف ترمز بگیره، ولی ژن بدون بازخورد باید آروم‌آروم خودش رو به همون سطح برسونه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.85"}
 
 [Now delay the news. The cell makes too much, then too little, then too much again. It is like a shower whose hot water arrives late.]{lang=en} [حالا خبر رو عقب بنداز. سلول زیادی می‌سازه، بعد کم، بعد باز زیاد. مثل دوشی که آب گرمش دیر می‌رسه.]{lang=fa}
 
+[Why is there a delay at all? The gene must be copied, the RNA finished and carried out, the protein built, folded and brought back to the gene. In our cells that takes from many minutes to hours. Waves need two things: a delay that is long enough and a reaction that is steep enough. Weaken either one in the picture and the waves die away.]{lang=en} [اصلا چرا تاخیر داریم؟ ژن باید رونویسی بشه، آران‌ای آماده بشه و بیرون بره، پروتئین ساخته بشه، تا بخوره و برگرده سر ژن. توی سلول‌های ما این کار از چند ده دقیقه تا چند ساعت طول می‌کشه. موج دو چیز لازم داره: تاخیری که به اندازه کافی بلند باشه و واکنشی که به اندازه کافی تند باشه. توی شکل هر کدوم رو ضعیف کنی، موج‌ها خاموش می‌شن.]{lang=fa}
+
 :::
 
 ::: {.step v="0.6"}
 
 [Nobody put a clock inside. The rhythm comes from the loop. In 2000, two scientists built a loop like this in bacteria, and the cells began to blink.]{lang=en} [هیچ‌کس ساعتی اون داخل نگذاشته. ریتم از خود حلقه میاد. در سال ۲۰۰۰ دو دانشمند همچین حلقه‌ای توی باکتری ساختن و سلول‌ها شروع به چشمک‌زدن کردن.]{lang=fa}
+
+[That circuit is called the repressilator: three genes in a ring, each one silencing the next. Its waves lasted for hours, longer than the life of one bacterium, so the rhythm passed from mother to daughter. It was also irregular, because small numbers of molecules bring luck into the cell. The clock that makes you sleepy at night works on the same principle, a delayed loop, with many more parts.]{lang=en} [اسم اون مدار رپرسیلاتوره (repressilator): سه ژن توی یه حلقه که هر کدوم بعدی رو ساکت می‌کنه. موج‌هاش چند ساعت طول می‌کشید، بیشتر از عمر یه باکتری، پس ریتم از مادر به دختر می‌رسید. نامنظم هم بود، چون وقتی تعداد مولکول‌ها کمه، شانس هم وارد بازی می‌شه. ساعتی که شب‌ها خوابت رو میاره با همین اصل کار می‌کنه، یه حلقه با تاخیر، فقط با قطعه‌های خیلی بیشتر.]{lang=fa}
 
 :::
 
@@ -71,17 +81,23 @@ page-layout: custom
 
 [A protein begins as a chain. Some of its blocks like water and some avoid it, like oil. The orange ones avoid water.]{lang=en} [پروتئین اول یه زنجیره. بعضی قطعه‌هاش آب رو دوست دارن و بعضی مثل روغن از اون فرار می‌کنن. نارنجی‌ها از آب فرار می‌کنن.]{lang=fa}
 
+[Oil does not really hate water. Water molecules hold on to each other, and around an oily block they must arrange themselves in an orderly way, which costs freedom. When the oily blocks come together, fewer water molecules are held in order. So much of the push to fold comes from the water, not from the chain. Hydrogen bonds and charges then fix the details.]{lang=en} [چربی واقعا از آب بدش نمیاد. مولکول‌های آب همدیگه رو نگه می‌دارن و دور یه قطعه چرب باید مرتب بشینن، که یعنی آزادیشون کم می‌شه. وقتی قطعه‌های چرب کنار هم میان، آب کمتری توی این نظم گیر می‌کنه. پس بخش بزرگی از هل تا خوردن از طرف آبه، نه خود زنجیر. بعد پیوندهای هیدروژنی و بارها جزئیات رو محکم می‌کنن.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [Drag, and the chain folds. The orange ones meet in the middle, away from the water. The shape decides what the protein can do.]{lang=en} [بکش تا زنجیر تا بخوره. نارنجی‌ها توی وسط، دور از آب، به هم می‌رسن. شکل پروتئین تعیین می‌کنه چه کاری از اون برمیاد.]{lang=fa}
 
+[How does the chain find its shape so quickly? If 100 blocks each had only 3 positions, there would be 3 multiplied by itself 100 times possible shapes, more than it could try in the age of the universe. Yet many proteins fold in less than a second. They do not search blindly. Each small step downhill in energy makes the next one easier, like water that finds a valley.]{lang=en} [زنجیر چطور این‌قدر زود شکلش رو پیدا می‌کنه؟ اگه ۱۰۰ قطعه هر کدوم فقط ۳ حالت داشته باشن، تعداد شکل‌های ممکن می‌شه ۳ که صد بار در خودش ضرب شده؛ بیشتر از چیزی که توی عمر جهان بشه امتحان کرد. با این حال خیلی از پروتئین‌ها توی کمتر از یه ثانیه تا می‌خورن. کورکورانه نمی‌گردن. هر قدم کوچیک رو به پایین انرژی، قدم بعدی رو آسون‌تر می‌کنه، مثل آبی که دره رو پیدا می‌کنه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.7"}
 
 [This drawing is flat and simple. [AlphaFold](https://doi.org/10.1038/s41586-021-03819-2) can now predict many real shapes from the sequence alone. It gives a still picture, while a real protein keeps moving.]{lang=en} [این طرح تخت و ساده‌ست. امروز [آلفافولد](https://doi.org/10.1038/s41586-021-03819-2) شکل خیلی از پروتئین‌های واقعی رو فقط از روی توالی پیش‌بینی می‌کنه. نتیجه‌ش یه عکس ثابته، ولی پروتئین واقعی مدام حرکت می‌کنه.]{lang=fa}
+
+[AlphaFold learned mainly from evolution. If two blocks touch, a change in one is often answered by a change in the other, so related sequences carry a hidden map of contacts. It gives each block a confidence from 0 to 100, called pLDDT. Below about 50, treat the drawing as unknown; such parts are often loose in real life. High confidence still does not tell you what one mutation does, or which shape appears when a drug binds.]{lang=en} [آلفافولد بیشتر از تکامل یاد گرفته. اگه دو قطعه به هم چسبیده باشن، تغییر یکی خیلی وقت‌ها با تغییر اون یکی جواب داده می‌شه، پس توالی‌های خویشاوند نقشه پنهونی از تماس‌ها دارن. به هر قطعه یه نمره اطمینان از ۰ تا ۱۰۰ می‌ده به اسم pLDDT. زیر حدود ۵۰، شکل رو نامعلوم حساب کن؛ این بخش‌ها خیلی وقت‌ها توی واقعیت هم شل و بی‌شکلن. نمره بالا هم نمی‌گه یه جهش چی کار می‌کنه یا وقتی دارو می‌چسبه کدوم شکل ظاهر می‌شه.]{lang=fa}
 
 :::
 
@@ -101,11 +117,15 @@ page-layout: custom
 
 [At the right distance the energy is lowest, and the molecule likes to stay. Push further and the two repel each other.]{lang=en} [توی فاصله مناسب، انرژی کمترین مقداره و مولکول می‌خواد بمونه. اگه بیشتر فشار بدی، دو تا همدیگه رو پس می‌زنن.]{lang=fa}
 
+[The curve has two parts. The pull comes from small, changing charges and grows as the molecules approach. The push appears when their electron clouds begin to overlap, and it rises like a wall. Charges, hydrogen bonds and water add to this. How tightly a drug sits is written as Kd: the concentration at which half of the pockets are full. Smaller is tighter: 1 nM is a thousand times tighter than 1 µM.]{lang=en} [این منحنی دو بخش داره. کشش از بارهای کوچیک و متغیر میاد و با نزدیک شدن بیشتر می‌شه. هل دادن وقتی شروع می‌شه که ابرهای الکترونی روی هم می‌افتن و مثل دیوار بالا می‌ره. بارها، پیوندهای هیدروژنی و آب هم بهش اضافه می‌شن. محکم نشستن دارو رو با Kd می‌نویسن: غلظتی که نصف فرورفتگی‌ها پر می‌شن. هر چی کوچیک‌تر، محکم‌تر: ۱ نانومولار هزار برابر محکم‌تر از ۱ میکرومولاره.]{lang=fa}
+
 :::
 
 ::: {.step v="0.8"}
 
 [Computers try millions of molecules in this way. A good fit on the screen is only a candidate. It still has to work in a cell, and be safe in a person.]{lang=en} [کامپیوتر میلیون‌ها مولکول رو این‌جوری امتحان می‌کنه. جای‌گرفتن خوب روی صفحه فقط یه نامزد می‌سازه. هنوز باید توی سلول کار کنه و برای انسان بی‌خطر باشه.]{lang=fa}
+
+[The scores are rough. They often treat the protein as stiff and the water as an average, so they are better at throwing away bad molecules than at ranking good ones. And binding is only the first gate. The molecule must dissolve, pass into the cell, survive the liver and leave other proteins alone. Of the drugs that enter human trials, only about one in ten is finally approved.]{lang=en} [این امتیازها تقریبی‌ان. خیلی وقت‌ها پروتئین رو سفت و آب رو یه میانگین فرض می‌کنن، پس برای کنار گذاشتن مولکول‌های بد بهترن تا مرتب کردن خوب‌ها. چسبیدن هم فقط دروازه اوله. مولکول باید حل بشه، وارد سلول بشه، از کبد جون سالم به در ببره و کاری به پروتئین‌های دیگه نداشته باشه. از داروهایی که وارد آزمایش انسانی می‌شن، آخرش فقط حدود یکی از هر ده تا تایید می‌شه.]{lang=fa}
 
 :::
 
@@ -125,11 +145,15 @@ page-layout: custom
 
 [Every line makes its own small mistakes and keeps them. Lines that separated recently still look alike.]{lang=en} [هر شاخه اشتباه‌های کوچیک خودش رو داره و نگهشان می‌داره. شاخه‌هایی که تازه جدا شدن هنوز شبیه همن.]{lang=fa}
 
+[Counting differences sounds easy: 3 changes in 100 letters, 6 in 100. But the same place can change twice, and even change back, so distant relatives look closer than they are. A model of change corrects for this. If you also know one date, for example from a fossil or from the day a virus sample was taken, differences can be turned into time. That is the molecular clock, and it does not tick equally fast in every branch.]{lang=en} [شمردن تفاوت‌ها آسون به نظر میاد: ۳ تغییر توی ۱۰۰ حرف، یا ۶ تا. ولی یه جا می‌تونه دو بار عوض بشه، حتی به حالت اول برگرده، پس فامیل‌های دور نزدیک‌تر از واقعیت دیده می‌شن. یه مدل تغییر این رو اصلاح می‌کنه. اگه یه تاریخ هم بدونی، مثلا از یه فسیل یا روز گرفتن نمونه ویروس، می‌تونی تفاوت رو به زمان تبدیل کنی. به این می‌گن ساعت مولکولی و توی همه شاخه‌ها با یه سرعت کار نمی‌کنه.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [In real life we only see the words at the end. From them we work backwards and draw the [most likely tree](https://doi.org/10.1038/nrg3186). We do this for species, for viruses, and for the cells of a tumour.]{lang=en} [در واقعیت فقط واژه‌های آخر رو می‌بینیم. از روی اون‌ها به عقب برمی‌گردیم و [محتمل‌ترین درخت](https://doi.org/10.1038/nrg3186) رو می‌کشیم. این کار رو برای گونه‌ها، ویروس‌ها و سلول‌های یه تومور انجام می‌دیم.]{lang=fa}
+
+[The number of possible trees explodes: 3 for four species, 2,027,025 for ten. No program tries them all for a large set. It climbs step by step to better trees and can stop on a hill that is not the highest. So we repeat the work on reshuffled data and write on each branch how often it came back. A branch with 95 of 100 is solid. One with 40 is a guess, however beautiful the drawing.]{lang=en} [تعداد درخت‌های ممکن منفجر می‌شه: ۳ تا برای چهار گونه و ۲٬۰۲۷٬۰۲۵ تا برای ده گونه. برای داده بزرگ هیچ برنامه‌ای همه رو امتحان نمی‌کنه. قدم به قدم به سمت درخت بهتر بالا می‌ره و ممکنه روی تپه‌ای وایسه که بلندترین نیست. برای همین کار رو روی داده قاطی‌شده تکرار می‌کنیم و روی هر شاخه می‌نویسیم چند بار دوباره دیده شده. شاخه‌ای با ۹۵ از ۱۰۰ محکمه. با ۴۰ یه حدسه، نقاشیش هر چقدر هم قشنگ باشه.]{lang=fa}
 
 :::
 
@@ -143,17 +167,23 @@ page-layout: custom
 
 [If each sick person infects fewer than one other person, the disease fades away by itself.]{lang=en} [اگه هر بیمار به‌طور میانگین کمتر از یه نفر رو مبتلا کنه، بیماری خودش خاموش می‌شه.]{lang=fa}
 
+[The simplest model has three boxes: people who can catch it, people who are ill, and people who are over it. Two speeds move people between the boxes: how fast it spreads and how fast people recover. Their ratio is R0, the number of new cases from one case when nobody is immune. With 0.8, a hundred cases give 80, then 64, then 51, and the outbreak burns out.]{lang=en} [ساده‌ترین مدل سه تا جعبه داره: کسایی که ممکنه بگیرن، کسایی که مریضن و کسایی که خوب شدن. دو سرعت آدم‌ها رو بین جعبه‌ها جابه‌جا می‌کنه: سرعت پخش و سرعت خوب شدن. نسبتشون R0 هست، یعنی وقتی هیچ‌کس ایمن نیست هر بیمار چند نفر دیگه رو مریض می‌کنه. با ۰٫۸، صد بیمار می‌شن ۸۰، بعد ۶۴، بعد ۵۱ و همه‌گیری خاموش می‌شه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.7"}
 
 [Above one, it grows. A small change in contacts makes a large change in the height of the wave.]{lang=en} [بالاتر از یه، رشد می‌کنه. تغییر کوچیکی توی تماس‌ها، ارتفاع موج رو خیلی عوض می‌کنه.]{lang=fa}
 
+[With 2, a hundred become 200, 400, 800. The wave turns when enough people are immune, and that share is 1 − 1 ÷ R0. For 2 it is half of the people, for 4 three quarters, and for measles, with values often given as 12 to 18, well above 90%. This is why one disease disappears with moderate vaccination and another comes back as soon as a few people skip it.]{lang=en} [با ۲، صد نفر می‌شن ۲۰۰، ۴۰۰، ۸۰۰. موج وقتی برمی‌گرده که به اندازه کافی آدم ایمن داشته باشیم و این سهم می‌شه ۱ منهای ۱ تقسیم بر R0. برای ۲ نصف مردمه، برای ۴ سه‌چهارم، و برای سرخک که عددش رو معمولا ۱۲ تا ۱۸ می‌گن، خیلی بالاتر از ۹۰ درصد. برای همین یه بیماری با واکسن زدن متوسط از بین می‌ره و یکی دیگه تا چند نفر واکسن نزنن برمی‌گرده.]{lang=fa}
+
 :::
 
 ::: {.step v="0.35"}
 
 [The model leaves out age, places and habits. It does not predict tomorrow. It shows which push matters.]{lang=en} [این مدل سن، مکان و عادت‌ها رو کنار گذاشته. فردا رو پیش‌بینی نمی‌کنه. نشون می‌ده کدوم فشار اثر داره.]{lang=fa}
+
+[Use such a model to compare, not to foretell. Run it twice, once with 20% fewer contacts, and look at the difference between the two waves. Then change the numbers you are least sure of and see whether your conclusion survives. If it flips, you have learned which thing to measure next. That is often the best result a model can give.]{lang=en} [از همچین مدلی برای مقایسه استفاده کن، نه پیشگویی. دو بار اجراش کن، یه بار با ۲۰ درصد تماس کمتر، و فرق دو موج رو ببین. بعد عددهایی رو عوض کن که کمتر از بقیه ازشون مطمئنی و ببین نتیجه‌ات می‌مونه یا نه. اگه برعکس شد، فهمیدی بعد از این چی رو باید اندازه بگیری. خیلی وقت‌ها این بهترین جوابیه که یه مدل می‌تونه بده.]{lang=fa}
 
 :::
 

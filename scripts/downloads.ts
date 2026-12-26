@@ -2,7 +2,7 @@
 //
 //   When:    Quarto runs this after a full render (project.post-render in _quarto.yml). By hand: quarto run scripts/downloads.ts
 //   Needs:   nothing but Quarto. Deno, Pandoc and Typst come with it.
-//   Reads:   the .qmd files, the pictures in assets/*figures.js, the Nextflow examples in assets/nf-labs.js, the texts in content/*.json
+//   Reads:   the .qmd files, the pictures in assets/*figures.js, the examples in assets/nf-labs.js and assets/shell-labs.js, the texts in content/*.json
 //   Writes:  docs/find-<en|fa>.json (what the search box reads: page, section, title, text),
 //            docs/downloads/<page>-<en|fa>.md and .pdf, docs/downloads/patoq-<en|fa>.md and .pdf, docs/downloads/figures/*.svg, docs/llms.txt
 //   Version: the one line "patoq-version" in assets/book-head.html
@@ -19,7 +19,7 @@ const VERSION = read('assets/book-head.html').match(/patoq-version" content="([^
 /* ---------- The lessons' own scripts, run without a browser ---------- */
 const window = { PRINTED: true, matchMedia: () => ({ matches: true }) }; // PRINTED: figures leave out the slider
 const run = (file) => new Function('window', 'document', 'matchMedia', read(file))(window, { documentElement: { lang: 'en' }, querySelector: () => null, querySelectorAll: () => [] }, window.matchMedia);
-for (const file of ['ltr', 'figures', 'tips', 'nf-figures', 'spatial-figures', 'nf-labs', 'brief']) run(`assets/${file}.js`);
+for (const file of ['ltr', 'figures', 'tips', 'nf-figures', 'spatial-figures', 'nf-labs', 'shell-labs', 'brief']) run(`assets/${file}.js`);
 const book = read('assets/book.js'), PAGES = [...book.slice(book.indexOf('const PAGES'), book.indexOf('const GROUPS')).matchAll(/\['([\w-]+)\.html', '([^']+)', '([^']+)'/g)].map(([, id, en, fa]) => ({ id, en, fa })).filter((p) => !['index', 'suggest', 'contributors'].includes(p.id));
 
 /* ---------- Pictures: the colours of the day theme, without CSS variables ---------- */
@@ -60,7 +60,7 @@ function lab(id, lang) {
   const q = window.NF_LABS?.[id]; if (!q) return []; const out = [];
   if (q.code) { const { plain, words } = code(q.code), lines = plain.split('\n').filter((s, i) => i || s.trim()).map((s) => s.replace(/^[ >]/, '')); out.push({ t: 'CodeBlock', c: [['', ['groovy'], []], lines.join('\n').trimEnd()] });
     if (words.length) out.push({ t: 'Para', c: [text(lang === 'fa' ? 'این‌ها رو هم امتحان کن: ' : 'Also try: '), ...words.flatMap(([a, rest], i) => [...(i ? [text('; ')] : []), { t: 'Code', c: [['', [], []], a] }, text(' → '), { t: 'Code', c: [['', [], []], rest.join(' | ')] }])] }); }
-  if (q.cmd) out.push({ t: 'CodeBlock', c: [['', ['bash'], []], [q.cmd].flat().join('\n')] }); return out;
+  if (q.cmd) out.push({ t: 'CodeBlock', c: [['', ['bash'], []], [q.cmd, ...(q.tries || []).map((z) => z[0])].flat().join('\n')] }); return out;
 }
 async function page(p, lang) {
   const tree = p.tree, drawn = []; let open = false;

@@ -38,6 +38,8 @@ format:
 
 [If a sample was sequenced from one side only, leave the last column empty.]{lang=en} [اگه نمونه فقط از یه طرف خونده شده، ستون آخر رو خالی بذار.]{lang=fa}
 
+[What do the two files hold? A sequencer can read a DNA piece from both ends, so `R1` is the first end and `R2` the second. Read number 500 in one file belongs to number 500 in the other. If one file is sorted or cut without its partner, the pairs are wrong and few tools will tell you. Use full paths, no spaces, and one name style for all samples.]{lang=en} [این دو فایل چی دارن؟ دستگاه می‌تونه یه تکه دی‌ان‌ای رو از دو سر بخونه، پس `R1` سر اوله و `R2` سر دوم. خوانش شماره ۵۰۰ توی یکی، جفت شماره ۵۰۰ توی اون یکیه. اگه یکیشون بدون جفتش مرتب یا بریده بشه، جفت‌ها غلط می‌شن و کمتر ابزاری بهت می‌گه. آدرس کامل بنویس، بدون فاصله، و با یه سبک اسم‌گذاری برای همه نمونه‌ها.]{lang=fa}
+
 :::
 
 ::: {.step do="demo"}
@@ -92,6 +94,8 @@ format:
 [Two samples finish, the huge one is killed. You could give everyone more memory, but then the small ones waste it.]{lang=en} [دو تا نمونه تموم می‌شن و اون بزرگه وسط راه بسته می‌شه. می‌تونی به همه حافظه بیشتری بدی، ولی کوچیک‌ها هدرش می‌دن.]{lang=fa}
 
 [`task.attempt` is the number of the try. Multiply by it, and only the one that failed asks for more.]{lang=en} [`task.attempt` شماره دفعه‌ست. حافظه رو در اون ضرب کن تا فقط همونی که خراب شد بیشتر بخواد.]{lang=fa}
+
+[The full recipe has three lines. `errorStrategy` says what to do: `'retry'` tries again, `'finish'` lets running tasks end and then stops, `'ignore'` goes on without this sample. `maxRetries 3` sets the limit. And `memory { 8.GB * task.attempt }` asks for 8, then 16, then 24. Retry only when the reason can change, such as memory. A typing mistake fails three times just as well as once.]{lang=en} [نسخه کاملش سه خطه. `errorStrategy` می‌گه چی کار کنه: `'retry'` دوباره امتحان می‌کنه، `'finish'` می‌ذاره کارهای در حال اجرا تموم بشن و بعد وایمیسته، `'ignore'` بدون این نمونه ادامه می‌ده. `maxRetries 3` سقفشه. و `memory { 8.GB * task.attempt }` اول ۸، بعد ۱۶، بعد ۲۴ گیگ می‌خواد. فقط وقتی تکرار کن که دلیلش بتونه عوض بشه، مثل حافظه. غلط تایپی سه بار هم همون‌قدر خراب می‌شه که یه بار.]{lang=fa}
 
 :::
 

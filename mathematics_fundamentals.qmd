@@ -23,17 +23,23 @@ page-layout: custom
 
 [Try a kitchen scale with a 100 g test weight. In this simulation each reading has some random error. Each dot is one reading, rounded to the nearest gram.]{lang=en} [یه وزنه صد گرمی بذار روی ترازوی آشپزخونه. توی این شبیه‌سازی هر بار یکم خطای تصادفی داریم. هر نقطه یه اندازه‌گیریه که به نزدیک‌ترین گرم گرد شده.]{lang=fa}
 
+[Two different things can go wrong. Random error pushes a reading up or down by chance, so many readings cancel it out. Bias pushes every reading the same way, and no number of repeats removes it. In the lab, random error is your hand on the pipette. Bias is a pipette that always gives a little too much.]{lang=en} [دو جور اشتباه داریم. خطای تصادفی هر بار اتفاقی عدد رو بالا یا پایین می‌بره، پس با تکرار زیاد اثرش کم می‌شه. خطای ثابت یا سوگیری (bias) همه عددها رو به یه سمت می‌بره و هیچ تعدادی از تکرار درستش نمی‌کنه. توی آزمایشگاه، خطای تصادفی دست خودته روی سمپلر. خطای ثابت سمپلریه که همیشه یه کم زیادتر می‌ریزه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.5"}
 
 [Drag the gold handle. Watch the orange mean move relative to the dashed line at 100 g. We use the original readings to calculate the mean.]{lang=en} [دسته طلایی رو بکش. ببین میانگین نارنجی چطور نسبت به خط‌چین صد گرم جابه‌جا می‌شه. برای حساب کردن میانگین از عددهای اصلی استفاده کردیم.]{lang=fa}
 
+[Do not mix up two spreads. The standard deviation says how far single readings fall from each other. Here it is 6 g and it stays about 6 g however long you go on. The standard error says how far the mean would move if you repeated the whole experiment. It is 6 divided by the square root of the number of readings: 3 g for 4 readings, 1.5 g for 16.]{lang=en} [دو جور پراکندگی رو با هم قاطی نکن. انحراف معیار (standard deviation) می‌گه تک‌تک عددها چقدر از هم دورن. اینجا ۶ گرمه و هر چقدر ادامه بدی حدود همون ۶ می‌مونه. خطای معیار (standard error) می‌گه اگه کل آزمایش رو تکرار کنی، میانگین چقدر جابه‌جا می‌شه. می‌شه ۶ تقسیم بر جذر تعداد: برای ۴ اندازه‌گیری ۳ گرم و برای ۱۶ تا ۱٫۵ گرم.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [The orange bar is a [95% confidence interval](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm). Here we simulate independent, normally distributed errors with a known standard deviation of 6 g and no bias. Four times as many readings halve the width. What if the scale always adds 5 g?]{lang=en} [نوار نارنجی [بازه اطمینان ۹۵ درصدی (Confidence interval)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm) رو نشون می‌ده. اینجا خطاها مستقل و نرمال هستن و انحراف معیارشون ۶ گرمه. ترازو هم خطای ثابت نداره. با چهار برابر کردن تعداد اندازه‌گیری‌ها پهنای بازه نصف می‌شه. حالا اگه ترازو همیشه ۵ گرم بیشتر نشون بده چی؟]{lang=fa}
+
+[The bar is the mean plus and minus 1.96 standard errors. With 16 readings that is about ±2.9 g, with 64 about ±1.5 g. What does 95% promise? If a thousand people did this experiment and each drew a bar, about 950 bars would contain the true weight. It does not say that your own bar has a 95% chance. And with a scale that always adds 5 g, more readings give you a narrow bar around the wrong answer.]{lang=en} [نوار یعنی میانگین به‌علاوه و منهای ۱٫۹۶ برابر خطای معیار. با ۱۶ اندازه‌گیری حدود ۲٫۹ گرم از هر طرف و با ۶۴ تا حدود ۱٫۵ گرم. ۹۵ درصد چه قولی می‌ده؟ اگه هزار نفر این آزمایش رو انجام بدن و هر کدوم یه نوار بکشن، حدود ۹۵۰ نوار وزن واقعی رو در بر می‌گیره. نمی‌گه نوار خود تو ۹۵ درصد احتمال داره. و اگه ترازو همیشه ۵ گرم اضافه کنه، تکرار بیشتر فقط یه نوار باریک دور جواب غلط بهت می‌ده.]{lang=fa}
 
 :::
 
@@ -47,17 +53,23 @@ page-layout: custom
 
 [Two groups of mice. The orange group got a medicine. The dots in each group are close together, so the difference is easy to believe.]{lang=en} [دو گروه موش داریم. گروه نارنجی دارو گرفته. نقطه‌های هر گروه به هم نزدیک‌ان، پس تفاوت رو راحت باور می‌کنیم.]{lang=fa}
 
+[A test compares two things: the gap between the averages, and the gap you would expect from noise alone. Take a gap of 4 with 10 mice in each group. If the mice spread by 2, noise gives about 0.9, so the gap is 4.5 times larger. Few people would call that luck. This ratio is the heart of the t-test.]{lang=en} [آزمون آماری دو چیز رو مقایسه می‌کنه: فاصله دو میانگین، و فاصله‌ای که فقط از سروصدا انتظار داری. فرض کن فاصله ۴ هست و توی هر گروه ۱۰ موش داریم. اگه پراکندگی موش‌ها ۲ باشه، سهم سروصدا حدود ۰٫۹ می‌شه و فاصله ۴٫۵ برابر اونه. کمتر کسی به این می‌گه شانس. قلب آزمون تی (t-test) همین نسبته.]{lang=fa}
+
 :::
 
 ::: {.step v="0.97"}
 
 [Now spread the dots. The two averages have not moved. But a gap like this would now often appear even if the medicine did nothing.]{lang=en} [حالا نقطه‌ها رو پخش کن. دو میانگین جابه‌جا نشدن. ولی همچین فاصله‌ای حالا زیاد پیش میاد، حتی اگه دارو هیچ اثری نداشته باشه.]{lang=fa}
 
+[Now let the same mice spread by 8. Noise alone gives about 3.6, and the gap of 4 is hardly larger. The medicine may still work, but this experiment cannot show it. What helps? More animals, a cleaner measurement, or a stronger design such as measuring each mouse before and after. Measuring the same mouse a hundred times does not count as more animals.]{lang=en} [حالا بذار همون موش‌ها ۸ تا پراکنده باشن. سروصدا به‌تنهایی حدود ۳٫۶ می‌ده و فاصله ۴ به‌زور ازش بیشتره. شاید دارو هنوز اثر داشته باشه، ولی این آزمایش نمی‌تونه نشونش بده. چی کمک می‌کنه؟ حیوون بیشتر، اندازه‌گیری تمیزتر، یا طراحی قوی‌تر، مثلا اندازه گرفتن هر موش قبل و بعد. صد بار اندازه گرفتن یه موش، حیوون بیشتر حساب نمی‌شه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.5"}
 
 [Imagine the two groups have the same true mean. Under the model, how often would you see a difference at least this extreme in either direction? That’s the idea behind the approximate [p-value](https://doi.org/10.1080/00031305.2016.1154108) here.]{lang=en} [فرض کن میانگین واقعی دو گروه یکیه. با فرض‌های این مدل، چند وقت یه بار ممکنه اختلافی به این بزرگی یا بزرگ‌تر توی هر کدوم از دو جهت ببینی؟ این ایده پشت [مقدار احتمال تقریبی (p-value)](https://doi.org/10.1080/00031305.2016.1154108) توی شکله.]{lang=fa}
+
+[A p-value of 0.03 does not mean a 3% chance that the medicine does nothing. It means that a medicine that does nothing would still give a gap like this in about 3 of 100 such experiments. It also says nothing about size. With enough mice, a useless difference of 0.1 can have a tiny p-value. So report the gap itself, with its interval, and let the reader judge whether it matters.]{lang=en} [مقدار p برابر ۰٫۰۳ یعنی ۳ درصد احتمال داره دارو بی‌اثر باشه؟ نه. یعنی یه داروی کاملا بی‌اثر هم توی حدود ۳ تا از هر ۱۰۰ آزمایش مثل این، همچین فاصله‌ای می‌ده. درباره بزرگی اثر هم چیزی نمی‌گه. با موش کافی، یه تفاوت بی‌فایده ۰٫۱ هم می‌تونه p خیلی کوچیکی داشته باشه. پس خود فاصله رو با بازه‌اش گزارش کن و بذار خواننده قضاوت کنه مهمه یا نه.]{lang=fa}
 
 :::
 
@@ -71,11 +83,15 @@ page-layout: custom
 
 [I made up data for 20 genes with no real differences between the groups. Every orange dot is a false alarm. How many can you spot?]{lang=en} [من برای ۲۰ ژن داده ساختم و بین گروه‌ها هیچ تفاوت واقعی نذاشتم. هر نقطه نارنجی یه هشدار اشتباهه. چند تا می‌بینی؟]{lang=fa}
 
+[Each gene is one question, and at the usual limit of 0.05 we accept one false alarm in twenty. With 20 genes and nothing real, you expect one false alarm. The chance of at least one is about 64%. Nobody cheated. We simply asked many questions and looked only at the answers that shone.]{lang=en} [هر ژن یه سواله و با حد معمول ۰٫۰۵ قبول کردیم از هر بیست تا، یکی هشدار اشتباه باشه. با ۲۰ ژن و بدون هیچ تفاوت واقعی، انتظار یه هشدار اشتباه داری. احتمال اینکه دست‌کم یکی ببینی حدود ۶۴ درصده. کسی تقلب نکرده. فقط سوال زیاد پرسیدیم و به جواب‌هایی نگاه کردیم که برق می‌زدن.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [Test more genes and the false alarms grow too. One study can test 20,000 genes. That is why we correct for the number of questions. One approach controls the [false discovery rate (FDR)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x).]{lang=en} [تعداد ژن‌ها رو بیشتر کن. تعداد هشدارهای اشتباه چه تغییری کرد؟ توی یه مطالعه ممکنه ۲۰٬۰۰۰ ژن رو بررسی کنیم. یه راه برای در نظر گرفتن این همه آزمون، کنترل [نرخ کشف کاذب (FDR)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) هست.]{lang=fa}
+
+[For 20,000 genes, 0.05 lets in about 1,000 false alarms. A strict answer is to divide the limit by the number of questions: 0.05 / 20,000 = 0.0000025. That is Bonferroni, and it misses many true changes. FDR makes a different promise. If you call 200 genes at an FDR of 5%, you expect about 10 of those 200 to be false. You know roughly how much dirt is in the basket, but not which pieces.]{lang=en} [برای ۲۰ هزار ژن، حد ۰٫۰۵ حدود ۱۰۰۰ هشدار اشتباه راه می‌ده. جواب سخت‌گیرانه اینه که حد رو بر تعداد سوال‌ها تقسیم کنی: ۰٫۰۵ تقسیم بر ۲۰ هزار می‌شه ۰٫۰۰۰۰۰۲۵. به این می‌گن بونفرونی (Bonferroni) و خیلی از تغییرهای واقعی رو از دست می‌ده. FDR یه قول دیگه می‌ده. اگه با FDR پنج درصد ۲۰۰ ژن انتخاب کنی، انتظار داری حدود ۱۰ تا از همون ۲۰۰ تا اشتباه باشن. می‌دونی تقریبا چقدر آشغال توی سبده، ولی نمی‌دونی کدوم‌هان.]{lang=fa}
 
 :::
 
@@ -89,17 +105,23 @@ page-layout: custom
 
 [Each dot is a cell. From here they look like one cloud. Drag to walk around it.]{lang=en} [هر نقطه یه سلوله. از اینجا شبیه یه ابر دیده می‌شن. بکش تا دورشون بچرخی.]{lang=fa}
 
+[A cell measured for 2,000 genes is a point with 2,000 coordinates. Nobody can draw that. But genes do not move alone. Those that work together rise and fall together, so a few directions carry most of the pattern. PCA looks for those directions. Each one is a recipe: a little of this gene, a lot of that one, some with a minus sign.]{lang=en} [سلولی که ۲۰۰۰ ژنش اندازه گرفته شده، نقطه‌ایه با ۲۰۰۰ مختصات. کسی نمی‌تونه بکشدش. ولی ژن‌ها تنها حرکت نمی‌کنن. اون‌هایی که با هم کار می‌کنن با هم بالا و پایین می‌رن، پس چند جهت بیشتر الگو رو توی خودشون دارن. PCA دنبال همون جهت‌هاست. هر جهت یه دستور پخته: یه کم از این ژن، زیاد از اون یکی، بعضی‌ها هم با علامت منفی.]{lang=fa}
+
 :::
 
 ::: {.step v="1"}
 
 [From the other side, three groups appear. The computer looks for the side where the dots are most spread out. This is called [PCA](https://doi.org/10.1038/nbt0308-303).]{lang=en} [از سمت دیگه سه گروه پیدا می‌شه. کامپیوتر دنبال زاویه‌ای می‌گرده که نقطه‌ها توش بیشتر پخش باشن. اسم این کار [تحلیل مولفه‌های اصلی (PCA)](https://doi.org/10.1038/nbt0308-303) هست.]{lang=fa}
 
+[The first direction, PC1, is the one along which the points spread the most. PC2 is the widest one left at a right angle to it, and so on. Each comes with a share of the total spread, for example 32% and 11%. Those two numbers belong on the axes of every PCA plot. Before you start, bring the genes to a similar scale, or the busiest gene will decide everything.]{lang=en} [جهت اول، PC1، همونیه که نقطه‌ها در طولش از همه پخش‌ترن. PC2 پهن‌ترین جهت باقی‌مونده‌ست که بهش عموده، و همین‌طور تا آخر. هر کدوم سهمی از کل پراکندگی رو دارن، مثلا ۳۲ و ۱۱ درصد. این دو عدد باید روی محورهای هر نمودار PCA نوشته بشن. قبل از شروع، ژن‌ها رو به مقیاس نزدیک هم برسون، وگرنه پرکارترین ژن همه تصمیم‌ها رو می‌گیره.]{lang=fa}
+
 :::
 
 ::: {.step v="0.6"}
 
 [The picture is only a shadow. Real cells are measured in thousands of directions. Always ask what the shadow might hide.]{lang=en} [این تصویر فقط یه سایه‌ست. سلول‌های واقعی هزاران جهت دارن. همیشه بپرس این سایه چی رو پنهان کرده.]{lang=fa}
+
+[The widest direction is not always the interesting one. Very often PC1 separates Monday’s samples from Tuesday’s. That is a batch effect, and colouring the dots by date shows it at once. The curved maps you see in papers, UMAP and t-SNE, go further and keep mostly the close neighbours. On such a map the distance between two far islands means little. Never measure it with a ruler.]{lang=en} [پهن‌ترین جهت همیشه جالب‌ترین جهت نیست. خیلی وقت‌ها PC1 نمونه‌های دوشنبه رو از سه‌شنبه جدا می‌کنه. به این می‌گن اثر سری (batch effect) و اگه نقطه‌ها رو با تاریخ رنگ کنی، فوری معلوم می‌شه. نقشه‌هایی که توی مقاله‌ها می‌بینی، یعنی UMAP و t-SNE، جلوتر می‌رن و بیشتر همسایه‌های نزدیک رو نگه می‌دارن. روی اون‌ها فاصله دو جزیره دور معنی زیادی نداره. هیچ‌وقت با خط‌کش اندازه‌اش نگیر.]{lang=fa}
 
 :::
 

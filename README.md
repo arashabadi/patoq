@@ -4,7 +4,7 @@ Please visit https://arashabadi.github.io/patoq/.
 
 Read it offline: the whole book as PDF in [English](https://arashabadi.github.io/patoq/downloads/patoq-en.pdf) and [Persian](https://arashabadi.github.io/patoq/downloads/patoq-fa.pdf), or as Markdown. Each lesson has its own files too. For AI agents: [llms.txt](https://arashabadi.github.io/patoq/llms.txt). What is new: [CHANGELOG.md](CHANGELOG.md).
 
-You are welcome to [contribute](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md) to PATOQ! New to GitHub? [Suggest a change](https://arashabadi.github.io/patoq/suggest.html) in English or Persian.
+You are welcome to [contribute](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md) to PATOQ! New to GitHub? [Suggest a change](https://arashabadi.github.io/patoq/learning-map.html#ask) in English or Persian.
 
 ## Licence
 

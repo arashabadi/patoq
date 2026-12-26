@@ -4,7 +4,7 @@ Thank you. Small corrections are as welcome as new lessons. You can write in Eng
 
 ## The easy way, without code
 
-Use the [suggestion page](https://arashabadi.github.io/patoq/suggest.html), or open an [issue](https://github.com/arashabadi/patoq/issues). Tell us the page, what is wrong or missing, and a source if you have one.
+Use the [suggestion page](https://arashabadi.github.io/patoq/learning-map.html#ask), or open an [issue](https://github.com/arashabadi/patoq/issues). Tell us the page, what is wrong or missing, and a source if you have one.
 
 ## The other way, with code
 
@@ -24,6 +24,8 @@ Use the [suggestion page](https://arashabadi.github.io/patoq/suggest.html), or o
 | The questions at the end of a lesson | `assets/quiz.js` |
 | The games | `assets/games.js` |
 | The Nextflow examples | `assets/nf-labs.js` |
+| The practice terminal | `assets/shell-labs.js` for the steps, `assets/shell-core.js` for the commands it knows |
+| What Mirza says while you read | `assets/jokes.js` |
 | The Contents and the order of pages | `assets/book.js` and `_quarto.yml` |
 | The Markdown and PDF files | `scripts/downloads.ts` |
 | The version | `assets/book-head.html`, and write it in `CHANGELOG.md` |

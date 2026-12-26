@@ -28,7 +28,9 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Where he belongs: always on the ground, as far along as you have read ---------- */
   // On a phone he waits at the start of the line, so that his words have room beside him
-  const spot = () => { const p = W < 900 ? 0 : clamp(scrollY / long); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
+  // Beside every mark on the line he slows down for a moment, then walks on to the next one
+  const rest = (p) => { let a = 0, b = 1; for (const [q] of heads) { if (q <= p) a = Math.max(a, q); else b = Math.min(b, q); } const t = (p - a) / Math.max(.0001, b - a); return b - a < .012 ? p : a + (b - a) * (.2 * t + .8 * t * t * t * (t * (6 * t - 15) + 10)); };
+  const spot = () => { const p = W < 900 ? 0 : rest(clamp(scrollY / long)); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
   // The step of a picture that is on the screen now, for his briefing
   function reading() {
     const head = parseFloat(getComputedStyle(document.body).paddingTop) || 70;
@@ -48,14 +50,14 @@ addEventListener('DOMContentLoaded', () => {
     else if (me.fall) { const v = me.fall; v.y += 2300 * dt; me.x = clamp(me.x + v.x * dt, size / 2, W - size / 2); if (me.x <= size / 2 || me.x >= W - size / 2) v.x *= -.7; me.y += v.y * dt; busy = true; if (me.y >= floor) { me.y = floor; if (v.y > 260) { v.y *= -.45; v.x *= .7; } else { me.fall = null; } } }
     else {
       me.y = floor;
-      if (ready && !still) { me.x += (to.x - me.x) * (1 - Math.exp(-dt * 9)); if (Math.abs(to.x - me.x) > .4) busy = true; else me.x = to.x; } else me.x = to.x;
+      if (ready && !still) { const go = to.x - me.x, most = Math.max(420, Math.abs(go) * 2.4) * dt; me.x += Math.max(-most, Math.min(most, go * (1 - Math.exp(-dt * 6)))); if (Math.abs(to.x - me.x) > .4) busy = true; else me.x = to.x; } else me.x = to.x;
       ready = true; speak();
     }
     const dx = me.x - x0, air = !!me.fall || me.held; if (Math.abs(dx) > .3) me.face = Math.sign(dx); me.step += Math.abs(dx) * .075;
     pose(Math.abs(dx) > .15, air); if (!say.hidden) place(); if (busy) wake();
   }
   function bar() {
-    const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); wet.style.width = (p * 100).toFixed(2) + '%'; soil.setAttribute('aria-valuenow', 100 - n);
+    const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); wet.style.width = ((W < 900 ? p : rest(p)) * 100).toFixed(2) + '%'; soil.setAttribute('aria-valuenow', 100 - n);
     left.textContent = n ? tr(`${n}% left`, `${num(n)}٪ مونده`) : tr('We made it!', 'رسیدیم!'); let h = null; for (const q of heads) if (q[0] <= p + .004) h = q[1]; const name = (h || book.querySelector('h1'))?.innerText.trim() || ''; if (where.textContent !== name) where.textContent = name;
   }
 
