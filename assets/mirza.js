@@ -23,7 +23,7 @@ addEventListener('DOMContentLoaded', () => {
   const nameOf = (h) => h?.innerText.replace(/\s*v?[\d۰-۹]+(\.[\d۰-۹]+){2}$/, '').trim() || '';
   let sizes = null; // the size of his words, until they change
   function measure() {
-    W = document.documentElement.clientWidth; H = innerHeight; { const s = soil.getBoundingClientRect(); floor = s.bottom - 2; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); } title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
+    W = document.documentElement.clientWidth; H = innerHeight; { const s = soil.getBoundingClientRect(); floor = s.bottom - 2; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); } title = nameOf(book.querySelector('h1')); sizes = null; lay(); long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
     heads = parts().map((h) => { const y = h.getBoundingClientRect().top + scrollY; return [clamp((y - H * .6) / long), h, nameOf(h), idOf(h), y]; }); let near = -1; const big = heads.filter(([, h]) => h.closest('.part')), show = big.length > 2 ? big : heads; marks.innerHTML = show.filter(([p]) => { if (p - near < .02 || p > .985) return false; near = p; return true; }).map(([p]) => `<s style="inset-inline-start:${(p * 100).toFixed(2)}%"></s>`).join('');
     wake();
   }
@@ -73,6 +73,27 @@ addEventListener('DOMContentLoaded', () => {
     if (dt < 250 && speed > H * 2.2 && !me.game) { if (!run.contains('running')) run.add('running'); clearTimeout(rested); rested = setTimeout(() => run.remove('running'), 900); wake(); }
   }, { passive: true });
 
+  /* ---------- The code of the lesson, line by line, in everyday Persian ---------- */
+  // The words are in assets/explain/<page>.json and shared.json: the line of code, then what it does. scripts/check-explain.py checks them
+  const pack = book.querySelector('.code-pack'); let rows = null, lines = [], lit = null, picked = null, clickedAt = 0;
+  async function learn() { // only a Persian reader who comes near the code needs the words
+    if (rows || !pack || !fa()) return; rows = []; const page = (location.pathname.split('/').pop() || '').replace('.html', '');
+    const [ours, shared] = await Promise.all([page, 'shared'].map((n) => fetch(`assets/explain/${n}.json`).then((r) => r.ok ? r.json() : {}).catch(() => ({})))), known = { ...shared, ...ours };
+    let text = ''; for (const e of pack.querySelectorAll('pre code > span[id]')) { text = known[e.textContent.trim()] || text; if (text) rows.push([e, text]); }
+    lay(); wake();
+  }
+  function lay() { lines = fa() && rows ? rows.map(([e, text]) => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY, text, e]; }) : []; if (!lines.length) light(null); }
+  function light(e) { if (lit === e) return; lit?.classList.remove('mz-line'); lit = e; lit?.classList.add('mz-line'); }
+  // The line in the upper middle of the screen, or the one you clicked
+  function codeLine() {
+    if (!lines.length) return null; const y = scrollY + H * .42; if (y < lines[0][0] || y > lines.at(-1)[1] + 40) return null;
+    if (picked) return picked; let a = 0, b = lines.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (lines[m][0] <= y) a = m; else b = m - 1; } return y - lines[a][1] < 40 ? lines[a] : null;
+  }
+  if (pack) {
+    new IntersectionObserver((e, me_) => { if (e[0].isIntersecting && fa()) { me_.disconnect(); learn(); } }, { rootMargin: '1200px' }).observe(pack);
+    pack.addEventListener('click', (e) => { const row = e.target.closest('code > span[id]'), hit = row && lines.find((l) => l[3] === row); if (!hit || String(getSelection())) return; picked = hit; clickedAt = scrollY; wake(); });
+  }
+
   /* ---------- What he says ---------- */
   let told = '', timer = 0, at = null;
   const hide = () => { if (picks.children.length) return; say.classList.remove('on'); };
@@ -81,6 +102,8 @@ addEventListener('DOMContentLoaded', () => {
   const aside = (text) => { tell(text); say.classList.add('lane'); sizes = null; place(); };
   function speak() {
     if (picks.children.length || me.game) return;
+    if (picked && Math.abs(scrollY - clickedAt) > 24) picked = null;
+    const now = codeLine(); if (now) { light(now[3]); if (!run.contains('running') && told !== now[2]) { told = now[2]; aside(window.keepLatin ? window.keepLatin(now[2]) : now[2]); } return; } light(null);
     const p = scrollY / long, k = p < .004 ? 0 : p > .985 ? 2 : 1, jokes = window.JOKES?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, id = k === 1 ? section(jokes) : '', key = 'g' + k + id;
     const line = k === 0 ? (jokes.hello || window.JOKES?.any?.hello)?.[fa() ? 1 : 0] : k === 2 ? (jokes.end || window.JOKES?.any?.end)?.[fa() ? 1 : 0] : jokes[id]?.[fa() ? 1 : 0];
     if (told !== key) { told = key; if (k === 2) finished(); if (line) aside(line); else hide(); }
@@ -135,7 +158,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- The games live in games.js and borrow his body and his voice ---------- */
   const { finished, hunt, odd } = window.patoqGames({ me, hero, say, words, picks, home, still, tr, fa, num, any, clamp, mix, spin, pose, wake, calm, hide, place, room: () => ({ W, H, floor, size }), tell: (text, stay, from) => { tell(text, stay); at = from || null; told = '?'; } });
 
-  function change() { hero.setAttribute('aria-label', tr('Play with Mirza', 'بازی با میرزا')); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; } picks.replaceChildren(); say.classList.remove('on'); told = ''; ready = false; measure(); }
+  function change() { hero.setAttribute('aria-label', tr('Play with Mirza', 'بازی با میرزا')); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; } picks.replaceChildren(); say.classList.remove('on'); told = ''; ready = false; measure(); if (pack && fa()) { const r = pack.getBoundingClientRect(); if (r.top < H * 3 && r.bottom > -H) learn(); } }
   // Reading always wins: a bubble with buttons closes by itself when the reader scrolls on
   let since = scrollY; new MutationObserver(() => { since = scrollY; }).observe(picks, { childList: true });
   addEventListener('scroll', () => { if (!me.game && picks.children.length && Math.abs(scrollY - since) > H * .3) { picks.replaceChildren(); hide(); } calm(); wake(); }, { passive: true }); addEventListener('resize', measure); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();

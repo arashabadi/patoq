@@ -11,7 +11,7 @@ Everything you need to build the book, run its code and send a change. Nothing h
 | `lessons/<page>/` | The complete code of every section, one file for each. This is the source. |
 | `notebooks/<page>.ipynb` | The same code as a notebook, for Colab and Jupyter. `scripts/sync-code.py` makes the notebooks and the code sections of the pages from `lessons/`. |
 | `envs/*.yml` | Conda rooms for that code. |
-| `scripts/` | `downloads.ts` (Markdown, PDF and search index, run by Quarto), `sync-code.py`, `check-code.sh`, `check-notebooks.py`, `check-brief.cjs`. |
+| `scripts/` | `downloads.ts` (Markdown, PDF and search index, run by Quarto), `sync-code.py`, `check-code.sh`, `check-notebooks.py`, `check-explain.py` (Mirza's Persian sentence for each line of code), `check-brief.cjs`. |
 | `.github/workflows/` | What GitHub does after a push: `render-book.yml` builds and publishes the site, `notebooks.yml` runs the notebooks. |
 | `_review/check-book.cjs` | Opens every page in a real browser and looks for faults. |
 | `content/`, `images/`, `references.bib` | Texts, pictures and the bibliography. |
@@ -63,6 +63,8 @@ It runs each file in its own folder under `.dev/run/`, and it never touches your
 
 The copies in `.dev/run/notebooks/` keep their results. On GitHub the same script runs on Linux, as Colab does, after every change to the code.
 
+With `CI=1` before the command nothing is prepared: each notebook installs its own tools, as in Colab. Use an empty `HOME` for that, or it finds what you already have.
+
 ### Steps that build on each other
 
 A lesson folder may hold an `order.txt`. That lesson's steps build on each other, so they run one after another in one folder, as a reader would type them.
@@ -73,6 +75,7 @@ A lesson folder may hold an `order.txt`. That lesson's steps build on each other
 python3 scripts/sync-code.py          # code from lessons/ into the pages and the notebooks
 python3 scripts/sync-code.py --take terminal   # or the other way: from an edited notebook into lessons/
 python3 scripts/sync-code.py --check  # only say whether a page is out of date
+python3 scripts/check-explain.py      # Mirza has a Persian sentence for every line
 scripts/check-code.sh                 # the code still runs
 quarto render --no-execute --to html  # build
 node scripts/check-brief.cjs          # Mirza's briefings are complete

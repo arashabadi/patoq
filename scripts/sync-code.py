@@ -112,7 +112,8 @@ def block(page, text, v):
     out = [START, '', '::::: {.plain .code-pack}', '',
            '## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}', '',
            f'[Complete code for the sections above, ready to copy. We ran it with {", ".join(names_used)}.]{{lang=en}} '
-           f'[کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: {"، ".join(names_used)}.]{{lang=fa}}', '',
+           f'[کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: {"، ".join(names_used)}. '
+           f'آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{{lang=fa}}', '',
            f'[[Run all of it in Google Colab]({COLAB}/{page}.ipynb){{.colab}}]{{lang=en}} '
            f'[[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن]({COLAB}/{page}.ipynb){{.colab}}]{{lang=fa}}', '',
            f'[Colab is a free notebook in your browser. You need a Google account and no installation. The same '
@@ -207,7 +208,6 @@ def code_cells(file, group):
     if why:
         lang = LANG.get(file.suffix, 'bash')
         return [cell('markdown', name, f'This one does not run here, because it needs {why[0]}. Copy it to a computer that has it.\n\n'
-                     f'<div dir="rtl">این یکی اینجا اجرا نمی‌شه، چون {why[1]} می‌خواد. روی کامپیوتری که داردش اجراش کن.</div>\n\n'
                      f'```{lang}\n{code}\n```')]
     if file.suffix == '.py':
         return [cell('code', name, code)]
@@ -228,17 +228,16 @@ def code_cells(file, group):
 
 
 def notebook(page, text, v):
-    """notebooks/<page>.ipynb: the same files as the page, in the same order"""
+    """notebooks/<page>.ipynb: the same files as the page, in the same order. All of it is in English, for both languages of the book"""
     names, groups = headings(text), {}
     for file in lesson_files(page):
         groups.setdefault(re.sub(r'-\d+$', '', file.name.split('.')[0]), []).append(file)
     files = [f for g in groups.values() for f in g]
     title = re.search(r'^# \[([^\]]*)\]\{lang=en\} \[([^\]]*)\]\{lang=fa\}', text, re.M)
     used = ', '.join(tools(files, v)[1])
-    out = [cell('markdown', 'top', f'# {title[1]}\n\n<div dir="rtl"><h1>{title[2]}</h1></div>\n\n'
+    out = [cell('markdown', 'top', f'# {title[1]}\n\n'
                 f'[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)]({COLAB}/{page}.ipynb)\n\n'
-                f'The code of [this lesson of PATOQ]({SITE}/{page}.html). Run the cells from top to bottom. We wrote it with {used}.\n\n'
-                f'<div dir="rtl">کد <a href="{SITE}/{page}.html">این درس پاتوق</a>. خونه‌ها رو از بالا به پایین اجرا کن.</div>')]
+                f'The code of [this lesson of PATOQ]({SITE}/{page}.html). Run the cells from top to bottom. We wrote it with {used}.')]
     whole = '\n'.join(f.read_text() for f in files if not not_run(f))
     flow = any(f.suffix in ('.nf', '.config', '.test') for f in files)
     if flow or re.search(r'^conda ', whole, re.M):
@@ -251,8 +250,7 @@ def notebook(page, text, v):
         out.append(cell('code', 'main-to-test', f'%%writefile main.nf\n// The pipeline that the tests below look at, from "A queue of things"\n{main}'))
     order = {a: i for i, a in enumerate(names)}
     for anchor, group in sorted(groups.items(), key=lambda q: order.get(q[0], 99)):
-        en, fa = names[anchor]
-        out.append(cell('markdown', 'section-' + anchor, f'## [{en}]({SITE}/{page}.html#{anchor})\n\n<div dir="rtl"><b>{fa}</b></div>'))
+        out.append(cell('markdown', 'section-' + anchor, f'## [{names[anchor][0]}]({SITE}/{page}.html#{anchor})'))
         for file in group:
             out += code_cells(file, group)
     return json.dumps({'cells': out, 'metadata': {

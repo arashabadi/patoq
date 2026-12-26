@@ -1,4 +1,5 @@
-# Build the room from the recipe
+# Tear the old room down, then build it from the recipe. That is the test
+conda env remove -y -n align || true
 conda env create -f environment.yml
 
 # Changed the recipe? Bring the room up to date

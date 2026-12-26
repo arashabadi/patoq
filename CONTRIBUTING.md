@@ -22,6 +22,7 @@ A good cell
 - makes its own small data and runs without the cells before it,
 - prints something short that a reader can compare,
 - has no path, name or data from your computer,
+- is in English, with its comments, for both languages of the book,
 - is Python with no first line, a terminal cell that begins with `%%bash -e`, or a Nextflow file that begins with `%%writefile name.nf`.
 
 Code that needs Docker, a cluster or a model key stands in a text cell, with a sentence that says so.
@@ -38,6 +39,17 @@ Code that needs Docker, a cluster or a model key stands in a text cell, with a s
    ```
 
    This also removes the saved results from the notebook, because they can hold paths and names from your computer.
+
+### Mirza's sentences
+
+In the Persian book Mirza says what each line of code does. The sentences are in `assets/explain/<lesson>.json`: the line, then one short sentence in everyday Persian. For a new line:
+
+```bash
+python3 scripts/check-explain.py --add     # writes the new lines there, with an empty sentence for you to fill
+python3 scripts/check-explain.py           # nothing missing, nothing too long
+```
+
+If you do not write Persian, leave this step to us.
 
 ## On your own computer
 

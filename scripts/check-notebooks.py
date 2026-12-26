@@ -18,20 +18,21 @@ from nbclient import NotebookClient
 from nbclient.exceptions import CellExecutionError
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+BARE = bool(os.environ.get('CI'))  # with CI=1 nothing is prepared: every notebook installs what it needs, as in Colab
 RUN, ENVS = ROOT / '.dev' / 'run' / 'notebooks', ROOT / '.dev' / 'envs'
 
 
 def surroundings():
     """The rooms in .dev, if you have them. Without them each notebook installs what it needs, as in Colab"""
     room = ENVS / 'patoq-nextflow'
-    if (room / 'bin' / 'nextflow').exists():
+    if not BARE and (room / 'bin' / 'nextflow').exists():
         os.environ['JAVA_HOME'] = f'{room}/lib/jvm'
         os.environ['PATH'] = f'{room}/lib/jvm/bin:{room}/bin:' + os.environ['PATH']
         os.environ['NXF_HOME'] = f'{ROOT}/.dev/nextflow'
     for name in [n for n in os.environ if n.startswith('CONDA_') and n != 'CONDA_EXE'] + ['CLAUDECODE']:
         os.environ.pop(name, None)  # start clean, not inside a room that happens to be open here
     conda = shutil.which('conda') or os.environ.get('CONDA_EXE')
-    if conda and not os.environ.get('CI'):  # never touch your own rooms and settings
+    if conda and not BARE:  # never touch your own rooms and settings
         os.environ['PATH'] += ':' + str(pathlib.Path(conda).parent)
         settings = RUN / 'condarc'
         settings.write_text('channels:\n  - conda-forge\ndefault_channels: []\n')
@@ -61,10 +62,15 @@ def main():
     surroundings()
     wanted = [pathlib.Path(w).stem for w in sys.argv[1:]]
     books = [b for b in sorted((ROOT / 'notebooks').glob('*.ipynb')) if not wanted or b.stem in wanted]
+    # Notebooks that install their own tools go one after the other: they share one Miniforge
+    alone = [b for b in books if BARE and '"id": "setup"' in b.read_text()]
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        failed = [(name, text) for name, text in pool.map(run, books) if text]
+        results = list(pool.map(run, [b for b in books if b not in alone])) + [run(b) for b in alone]
+    failed = [(name, text) for name, text in results if text]
     for name, text in failed:
         print(f'\n===== {name}\n{text[-2500:]}')
+        if os.environ.get('GITHUB_ACTIONS'):  # so that the reason stands on the page of the run
+            print(f'::error title={name}::' + text[-1500:].replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
     print(f'\n{len(books)} notebooks, {len(failed)} failed')
     return 1 if failed or not books else 0
 

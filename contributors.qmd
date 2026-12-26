@@ -98,6 +98,7 @@ page-layout: custom
 - [**Place:** a cell stands under the heading of its section.]{lang=en} [**جا:** هر خونه کد زیر عنوان بخش خودشه.]{lang=fa}
 - [**Alone:** it makes its own small data and runs without the cells before it. No path from your computer.]{lang=en} [**مستقل:** داده کوچیک خودش رو می‌سازه و بدون خونه‌های قبلی اجرا می‌شه. آدرسی از کامپیوتر تو توش نیست.]{lang=fa}
 - [**Answer:** it prints something short that the reader can compare.]{lang=en} [**جواب:** یه چیز کوتاه چاپ می‌کنه که خواننده بتونه مقایسه کنه.]{lang=fa}
+- [**English:** the code, its comments and the notebook, for both languages of the book. In the Persian pages Mirza explains each line; those sentences are in `assets/explain/`.]{lang=en} [**انگلیسی:** کد، کامنت‌هاش و خود نوت‌بوک، برای هر دو زبان کتاب. توی صفحه‌های فارسی میرزا هر خط رو توضیح می‌ده؛ جمله‌هاش توی `assets/explain/` هستن.]{lang=fa}
 - [**First line:** Python needs none. A terminal cell begins with `%%bash -e`, a Nextflow file with `%%writefile name.nf`.]{lang=en} [**خط اول:** پایتون چیزی نمی‌خواد. خونه ترمینال با `%%bash -e` شروع می‌شه و فایل نکست فلو با `%%writefile name.nf`.]{lang=fa}
 
 [Then send it as a pull request (PR):]{lang=en} [بعد با یه pull request (PR) بفرستش:]{lang=fa}
@@ -224,7 +225,19 @@ node scripts/check-brief.cjs
 
 ::: {.entry}
 
-[**version 1.2.2**]{lang=en} [**نسخه ۱.۲.۲**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.2.3**]{lang=en} [**نسخه ۱.۲.۳**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 26 December 2026]{lang=en} [تاریخ: ۵ دی ۱۴۰۵]{lang=fa}
+
+- [In the Persian book, Mirza explains the code line by line.]{lang=en} [میرزا کدها رو خط به خط به زبون آدمیزاد توضیح می‌ده.]{lang=fa}
+- [One set of notebooks, all in English.]{lang=en} [فقط یه مجموعه نوت‌بوک داریم، کاملا انگلیسی.]{lang=fa}
+- [A PDF or Markdown file shows the version and the day you took it.]{lang=en} [روی هر PDF و مارک‌داون، نسخه کتاب و تاریخ گرفتن خروجی نوشته شده.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.2.2**]{lang=en} [**نسخه ۱.۲.۲**]{lang=fa}
 
 [Date: 26 December 2026]{lang=en} [تاریخ: ۵ دی ۱۴۰۵]{lang=fa}
 

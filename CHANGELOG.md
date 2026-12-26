@@ -2,6 +2,13 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.2.3, 26 December 2026
+
+- In the Persian book Mirza explains the code line by line, in everyday words, while you scroll or when you press a line. The 1,367 sentences are in `assets/explain/`, and `scripts/check-explain.py` finds a line without one.
+- There is one set of notebooks, and all of it is in English.
+- A PDF or Markdown file from the book shows the version and the day you took it, inside the file and in its name.
+- The notebook of the Conda lesson builds its room again from the recipe. Before this it stopped there on a new computer such as Colab.
+
 ## 1.2.2, 26 December 2026
 
 - The book shows its own history, at the end of the contributors page. The version at the foot of each page leads there.

@@ -179,7 +179,7 @@ page-layout: custom
 
 ## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
 
-[Complete code for the sections above, ready to copy. We ran it with Bash 3.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2.]{lang=fa}
+[Complete code for the sections above, ready to copy. We ran it with Bash 3.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
 
 [[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb){.colab}]{lang=fa}
 

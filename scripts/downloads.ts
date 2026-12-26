@@ -103,10 +103,12 @@ async function transport(lang) { // the deeper part of the transport lesson keep
 
 /* ---------- The printed page ---------- */
 const T = (lang, en, fa) => lang === 'fa' ? fa : en, quote = (s) => JSON.stringify(s);
+// The day of the export. Typst leaves an empty box here, stamp() writes the date into it, and the browser changes the date on download
+const DATE = '#link("patoq:date")[#box(width: 44pt, height: 7pt)]';
 const style = (lang, title, whole) => `
 #let horizontalrule = line(length: 100%, stroke: .5pt + luma(180))
 #set document(title: ${quote(title)}, author: "PATOQ")
-#set page(paper: "a4", margin: (x: 2.4cm, top: 2.4cm, bottom: 2.2cm), footer: context { set text(8.5pt, fill: luma(110)); grid(columns: (1fr, auto), ${quote(`PATOQ ${VERSION} · ${title}`)}, counter(page).display()) })
+#set page(paper: "a4", margin: (x: 2.4cm, top: 2.4cm, bottom: 2.2cm), footer: context { set text(8.5pt, fill: luma(110)); grid(columns: (1fr, auto, 2.4em), ${quote(`PATOQ ${VERSION} · ${title}`)}, [${T(lang, 'Exported', 'تاریخ خروجی:')} ${DATE}], align(end, counter(page).display())) })
 #set text(font: (${lang === 'fa' ? '"Vazirmatn", "Source Sans 3", "Noto Sans OldPersian"' : '"Source Sans 3", "Vazirmatn", "Noto Sans OldPersian"'}), size: ${lang === 'fa' ? 10.5 : 11}pt, lang: "${lang}", dir: ${lang === 'fa' ? 'rtl' : 'ltr'}, fill: rgb("#15171a"))
 #set par(leading: ${lang === 'fa' ? '1em' : '.72em'}, spacing: 1.25em)
 #show heading: set block(above: 1.7em, below: .9em, sticky: true)
@@ -118,9 +120,23 @@ const style = (lang, title, whole) => `
 #show image: it => align(center, it)
 ${whole ? '#show heading.where(level: 1): it => { pagebreak(weak: true); it }' : ''}
 `;
-const head = (p, lang) => T(lang, `PATOQ ${VERSION}, ${today}. The interactive page: ${SITE}${p.id}.html`, `پاتوق، نسخه ${VERSION}، ${today}. صفحه تعاملی: ${SITE}${p.id}.html`);
-const print = async (body, title, lang, file, whole = '') => { const source = `${DIR}/${file}.typ`; Deno.writeTextFileSync(source, style(lang, title, !!whole) + whole + body); await tool(['typst', 'compile', '--root', DIR, '--font-path', 'assets/fonts', source, `${DIR}/${file}.pdf`]); Deno.removeSync(source); };
-const cover = (lang) => `#align(center + horizon)[#text(54pt, weight: 700)[${T(lang, 'PATOQ', 'پاتوق')}]\\ #v(.6em) #text(15pt)[${T(lang, 'Bioinformatics from zero', 'بیوانفورماتیک از صفر')}]\\ #v(2em) #text(10pt, fill: luma(110))[${T(lang, `Version ${VERSION}, ${today}`, `نسخه ${VERSION}، ${today}`)}\\ #link("${SITE}")]]\n#pagebreak()\n#outline(depth: 1, title: ${quote(T(lang, 'Contents', 'فهرست'))})\n`;
+const head = (p, lang) => T(lang, `PATOQ, version ${VERSION}. The interactive page: ${SITE}${p.id}.html`, `پاتوق، نسخه ${VERSION}. صفحه تعاملی: ${SITE}${p.id}.html`);
+const note = (lang, link) => T(lang, `> PATOQ, version ${VERSION}. Exported ${today}. The interactive page: <${link}>`, `> پاتوق، نسخه ${VERSION}. تاریخ خروجی: ${today}. صفحه تعاملی: <${link}>`);
+const print = async (body, title, lang, file, whole = '') => { const source = `${DIR}/${file}.typ`; Deno.writeTextFileSync(source, style(lang, title, !!whole) + whole + body); await tool(['typst', 'compile', '--root', DIR, '--font-path', 'assets/fonts', source, `${DIR}/${file}.pdf`]); Deno.removeSync(source); stamp(`${DIR}/${file}.pdf`); };
+// Adds the date to a finished PDF as plain bytes at its end (an incremental update), so that assets/book.js can replace the ten signs of the date
+function stamp(file) {
+  const bytes = Deno.readFileSync(file), old = new TextDecoder('latin1').decode(bytes), size = +old.match(/\/Size (\d+)/g).at(-1).slice(6), back = old.match(/startxref\s+(\d+)/g).at(-1).match(/\d+/)[0], root = old.match(/\/Root \d+ 0 R/g).at(-1), info = old.match(/\/Info \d+ 0 R/g)?.at(-1) || '';
+  const draw = `BT /F 8.5 Tf 0.43 g 0 0.6 Td %PATOQ-DATE\n(${today}) Tj ET`, form = size, objects = [[form, `<< /Type /XObject /Subtype /Form /BBox [0 0 44 7] /Resources << /Font << /F << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> /Length ${draw.length} >>\nstream\n${draw}\nendstream`]];
+  for (let at = old.indexOf('(patoq:date)'); at > 0; at = old.indexOf('(patoq:date)', at + 1)) { // the empty box is a link of its own: it becomes a small picture of the date
+    const start = old.lastIndexOf(' 0 obj', at), id = +old.slice(start - 12, start).match(/\d+$/)[0], [x, y1, x2, y2] = old.slice(start, at).match(/\/Rect \[([^\]]+)\]/)[1].split(' ').map(Number);
+    objects.push([id, `<< /Type /Annot /Subtype /Stamp /Rect [${x} ${Math.min(y1, y2)} ${x2} ${Math.max(y1, y2)}] /F 196 /Contents (Date) /AP << /N ${form} 0 R >> >>`]);
+  }
+  if (objects.length < 2) throw new Error(`no place for the date in ${file}`);
+  let out = '\n', at = {}; for (const [id, body] of objects) { at[id] = bytes.length + out.length; out += `${id} 0 obj\n${body}\nendobj\n`; }
+  const table = bytes.length + out.length; out += 'xref\n' + objects.map(([id]) => `${id} 1\n${String(at[id]).padStart(10, '0')} 00000 n \n`).join('') + `trailer\n<< /Size ${size + 1} ${root} ${info} /Prev ${back} >>\nstartxref\n${table}\n%%EOF\n`;
+  const all = new Uint8Array(bytes.length + out.length); all.set(bytes); for (let i = 0; i < out.length; i++) all[bytes.length + i] = out.charCodeAt(i); Deno.writeFileSync(file, all);
+}
+const cover = (lang) => `#align(center + horizon)[#text(54pt, weight: 700)[${T(lang, 'PATOQ', 'پاتوق')}]\\ #v(.6em) #text(15pt)[${T(lang, 'Bioinformatics from zero', 'بیوانفورماتیک از صفر')}]\\ #v(2em) #text(10pt, fill: luma(110))[${T(lang, `Version ${VERSION}`, `نسخه ${VERSION}`)}\\ ${T(lang, 'Exported', 'تاریخ خروجی:')} ${DATE}\\ #link("${SITE}")]]\n#pagebreak()\n#outline(depth: 1, title: ${quote(T(lang, 'Contents', 'فهرست'))})\n`;
 
 /* ---------- The index for the search box: one entry for each section ---------- */
 const plain = (n) => Array.isArray(n) ? n.map(plain).join('') : !n || typeof n !== 'object' ? '' : n.t === 'Str' ? n.c : ['Space', 'SoftBreak', 'LineBreak'].includes(n.t) ? ' ' : n.t === 'Code' || n.t === 'CodeBlock' || n.t === 'Math' ? n.c[1] : n.t === 'Link' || n.t === 'Span' ? plain(n.c[1]) : n.t === 'Image' || n.t === 'RawInline' || n.t === 'RawBlock' ? '' : n.t === 'Header' ? plain(n.c[2]) : n.t === 'Table' ? n.c[4].map((b) => b[3].map((r) => r[1].map((c) => plain(c[4])).join(' ')).join(' ')).join(' ') : plain(n.c) + (['Para', 'Plain'].includes(n.t) ? ' ' : '');
@@ -136,11 +152,11 @@ const whole = { en: [], fa: [] }, find = { en: [], fa: [] }, EXTRA = [{ id: 'con
 await pool(EXTRA.map((p) => async () => { p.tree = await parse(read(p.id + '.qmd'), 'markdown'); }));
 await pool(PAGES.flatMap((p, i) => LANGS.map((lang) => async () => {
   const blocks = await page(p, lang); find[lang][i] = sections(p, blocks); const api = p.tree['pandoc-api-version'], [md, typ] = await Promise.all([write(blocks, 'gfm', api), write(blocks, 'typst', api)]), first = md.match(/^# (.*)$/m)?.[1] || p[lang];
-  Deno.writeTextFileSync(`${DIR}/${p.id}-${lang}.md`, `---\ntitle: ${quote(p[lang])}\nlang: ${lang}\nversion: ${VERSION}\ndate: ${today}\nsource: ${SITE}${p.id}.html\n---\n\n${md}`); whole[lang][i] = { md, typ, p, first };
+  Deno.writeTextFileSync(`${DIR}/${p.id}-${lang}.md`, `---\ntitle: ${quote(p[lang])}\nlang: ${lang}\nversion: ${VERSION}\nexported: ${today}\nsource: ${SITE}${p.id}.html\n---\n\n${note(lang, SITE + p.id + '.html')}\n\n${md}`); whole[lang][i] = { md, typ, p, first };
   await print(`#text(8.5pt, fill: luma(110))[${head(p, lang).replace(SITE + p.id + '.html', `#link("${SITE}${p.id}.html")`)}]\n\n${typ}`, p[lang], lang, `${p.id}-${lang}`);
 })));
 await pool(LANGS.map((lang) => async () => {
-  Deno.writeTextFileSync(`${DIR}/patoq-${lang}.md`, `---\ntitle: ${T(lang, 'PATOQ', 'پاتوق')}\nlang: ${lang}\nversion: ${VERSION}\ndate: ${today}\nsource: ${SITE}\n---\n\n${whole[lang].map((q) => q.md).join('\n\n')}`);
+  Deno.writeTextFileSync(`${DIR}/patoq-${lang}.md`, `---\ntitle: ${T(lang, 'PATOQ', 'پاتوق')}\nlang: ${lang}\nversion: ${VERSION}\nexported: ${today}\nsource: ${SITE}\n---\n\n${note(lang, SITE)}\n\n${whole[lang].map((q) => q.md).join('\n\n')}`);
   // two pages may use the same name for a part, so each page gets its own prefix
   await print(whole[lang].map((q) => q.typ.replace(/^<([\w-]+)>$/gm, `<${q.p.id}-$1>`)).join('\n\n'), T(lang, 'PATOQ', 'پاتوق'), lang, `patoq-${lang}`, cover(lang));
 }));

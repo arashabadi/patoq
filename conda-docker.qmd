@@ -228,7 +228,7 @@ conda config --set channel_priority strict
 
 ## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
 
-[Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Conda 25.11.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Conda 25.11.]{lang=fa}
+[Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Conda 25.11.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Conda 25.11. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
 
 [[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb){.colab}]{lang=fa}
 
@@ -313,7 +313,8 @@ dependencies:
 ```
 
 ```{.bash filename="lessons/conda-docker/write-the-recipe.sh"}
-# Build the room from the recipe
+# Tear the old room down, then build it from the recipe. That is the test
+conda env remove -y -n align || true
 conda env create -f environment.yml
 
 # Changed the recipe? Bring the room up to date

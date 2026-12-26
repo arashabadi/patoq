@@ -138,6 +138,18 @@
     path.innerHTML = `<b>${tr(`Part ${n}. ${GROUPS[g][0]}`, `بخش ${n.toLocaleString('fa-IR')}: ${GROUPS[g][1]}`)}</b>${PAGES.filter((p) => p[3] === g).map((p) => `<a href="${p[0]}"${p === page ? ' aria-current="page"' : ''}>${name(p)}</a>`).join('')}`;
   }
 
+  /* A download carries the day it was taken, inside the file and in its name. The files are made by scripts/downloads.ts */
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest?.('a[href*="downloads/"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || !/\/downloads\/[\w-]+\.(pdf|md)$/.test(a.pathname) || a.origin !== location.origin) return;
+    e.preventDefault(); const now = new Date(), day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-'), [, file, type] = a.pathname.match(/([\w-]+)\.(\w+)$/);
+    try {
+      const reply = await fetch(a.href); if (!reply.ok) throw 0; let data;
+      if (type === 'md') data = (await reply.text()).replace(/^exported: .*$/m, `exported: ${day}`).replace(/(Exported |تاریخ خروجی: )\d{4}-\d\d-\d\d/, `$1${day}`);
+      else { data = new Uint8Array(await reply.arrayBuffer()); const mark = [...'%PATOQ-DATE\n('].map((c) => c.charCodeAt(0)); let i = data.length - mark.length; while (i >= 0 && !mark.every((c, k) => data[i + k] === c)) i--; if (i >= 0) [...day].forEach((c, k) => { data[i + mark.length + k] = c.charCodeAt(0); }); }
+      const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([data], { type: type === 'md' ? 'text/markdown' : 'application/pdf' })); link.download = `${file.startsWith('patoq') ? '' : 'patoq-'}${file}-v${VERSION}-${day}.${type}`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    } catch { location.href = a.href; } // no luck: the plain file, with the day it was made
+  });
+
   /* The lessons and the header always agree */
   function sync() {
     if (book && !plain && here !== 'index.html') { lang = book.lang === 'fa' ? 'fa' : 'en'; theme = book.dataset.theme === 'day' ? 'day' : 'night'; }
