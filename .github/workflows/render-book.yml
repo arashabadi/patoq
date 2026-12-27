@@ -29,3 +29,4 @@ jobs:
         with:
           folder: .build/docs
           branch: gh-pages
+          single-commit: true # the branch holds only the site of today. The history of the book is in main
