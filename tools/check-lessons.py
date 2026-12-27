@@ -12,6 +12,7 @@ It reads only text, so it takes a second and needs nothing but Python. It finds
   - text in only one language, and Persian with vowel marks,
   - a path, an address or a key from somebody's computer, and a link to a channel that is not in the list of PRIVACY.md.
 """
+import os
 import re
 import subprocess
 import sys
@@ -107,7 +108,10 @@ for name in tracked:
     file = ROOT / name
     if not name or not file.is_file() or file.suffix.lower() in ('.png', '.jpg', '.ttf', '.woff2'):
         continue
-    text = file.read_text()
+    try:
+        text = file.read_text()
+    except UnicodeDecodeError:  # not a text
+        continue
     where = file.relative_to(ROOT)
     if MARKS.search(text):
         fault(where, f'Persian with vowel marks: …{text[max(0, MARKS.search(text).start() - 12):][:24]}…')
@@ -117,5 +121,8 @@ for name in tracked:
         if link.rstrip('./') not in ALLOWED:
             fault(where, f'{link} is not in the list of PRIVACY.md')
 
+if os.environ.get('GITHUB_ACTIONS'):  # so that the reason stands on the page of the run
+    for line in faults[:10]:
+        print('::error::' + line)
 print('\n'.join(faults) if faults else f'{len(L.LESSONS)} lessons, {len(L.PAGES)} pages, no faults')
 sys.exit(1 if faults else 0)

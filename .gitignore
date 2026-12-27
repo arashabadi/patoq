@@ -4,6 +4,7 @@
 /.build/
 # Small things that nobody keeps: test scripts, screen pictures, outputs
 /tmp/
+__pycache__/
 **/*.quarto_ipynb
 
 # Private notes and local copies
