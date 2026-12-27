@@ -37,10 +37,12 @@
   const VIEW = { files, git, rooms, boxes };
 
   /* ---------- The bench ---------- */
-  for (const box of benches) {
-    const steps = [...box.querySelectorAll('.step')], view = document.createElement('div'); view.className = 'bench-view shell';
-    view.innerHTML = `<svg viewBox="0 0 640 300" role="img"></svg><div class="screen" dir="ltr"><div class="term"><div class="lines" tabindex="0" role="log" aria-live="off"></div><div class="tries"></div><form><label><span>$</span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Command"></label><button type="submit" aria-label="Run">↵</button></form></div></div>`; box.prepend(view);
-    const $ = (q) => view.querySelector(q), svg = $('svg'), out = $('.lines'), input = $('input'), tries = $('.tries'), guide = window.mirzaGuide(null); svg.after(guide.row); let sh = null, lab = null, st = -1, type = null, was = null, back = -1;
+  // One bench beside all the steps, or on a small screen (FLOW) one for each step, right under its words
+  let live = null; const build = () => { live?.abort(); live = new AbortController(); for (const box of benches) { box.querySelectorAll('.bench-view').forEach((e) => e.remove()); const steps = [...box.querySelectorAll('.step')]; if (window.FLOW.matches) steps.forEach((e) => { if (LABS[e.dataset.do]) bench(e, [e], true, live.signal); }); else bench(box, steps, false, live.signal); } };
+  function bench(box, steps, flow, signal) {
+    const view = document.createElement('div'); view.className = 'bench-view shell';
+    view.innerHTML = `<svg viewBox="0 0 640 300" role="img"></svg><div class="screen" dir="ltr"><div class="term"><div class="lines" tabindex="0" role="log" aria-live="off"></div><div class="tries"></div><form><label><span>$</span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Command"></label><button type="submit" aria-label="Run">↵</button></form></div></div>`; box[flow ? 'append' : 'prepend'](view);
+    const $ = (q) => view.querySelector(q), svg = $('svg'), out = $('.lines'), input = $('input'), tries = $('.tries'), guide = window.mirzaGuide(null); (flow ? view.lastChild : svg).after(guide.row); let sh = null, lab = null, st = -1, type = null, was = null, back = -1;
     const draw = () => { if (sh && lab) svg.innerHTML = (VIEW[lab.view] || files)(sh, was); };
     const enter = (raw) => {
       if (!sh || !raw.trim()) return; was = { ...sh.fs }; const res = sh.run(raw), add = (k, q) => { const e = document.createElement('div'); e.className = k; e.textContent = q === '' ? '\u00a0' : q; out.append(e); }; if (res.clear) out.replaceChildren(); else { add('cmd', '$ ' + raw); for (const q of (res.out || '').replace(/\n$/, '').split('\n')) if (res.out) add(/^(CONFLICT|<<<<<<<|=======|>>>>>>>|-(?!-))/.test(q) && lab.view === 'git' ? 'bad' : /^\+/.test(q) && lab.view === 'git' ? 'ok' : '', q); if (res.err) for (const q of res.err.split('\n')) add('bad', q); }
@@ -54,7 +56,8 @@
       tries.replaceChildren(...[[lab.cmd], ...(lab.tries || [])].map(([q]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => { clearInterval(type); input.value = ''; enter(q); }; return b; }));
       const mine = lab; if (still) { enter(lab.cmd); return; } let n = 0; input.value = ''; type = setInterval(() => { n += 2; input.value = mine.cmd.slice(0, n); input.scrollLeft = 9999; if (n >= mine.cmd.length) { clearInterval(type); setTimeout(() => { if (lab === mine && input.value === mine.cmd) { enter(mine.cmd); input.value = ''; } }, 300); } }, 24);
     };
-    let queued = false; const follow = () => { queued = false; const q = box.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) return; const i = window.readingStep(steps); if (i !== st) { st = i; steps.forEach((e, n) => e.classList.toggle('now', n === i)); show(i); } }, soon = () => { if (!queued) { queued = true; requestAnimationFrame(follow); } };
-    addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('patoq:change', () => { soon(); draw(); }); follow();
+    let queued = false; const follow = () => { queued = false; const q = (flow ? view : box).getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight * (flow ? .7 : 1)) return; const i = window.readingStep(steps); if (i !== st) { st = i; steps.forEach((e, n) => e.classList.toggle('now', n === i)); show(i); } }, soon = () => { if (!queued) { queued = true; requestAnimationFrame(follow); } };
+    addEventListener('scroll', soon, { passive: true, signal }); addEventListener('resize', soon, { signal }); addEventListener('patoq:change', () => { soon(); draw(); }, { signal }); follow();
   }
+  build(); window.FLOW.addEventListener('change', build);
 })();

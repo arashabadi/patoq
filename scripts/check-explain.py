@@ -26,7 +26,7 @@ def read(name):
 faults, used, shared = 0, set(), read('shared')
 for folder in sorted((ROOT / 'lessons').iterdir()):
     words, missing = read(folder.name), []
-    here = {line.strip() for f in folder.glob('*.*') if f.name != 'order.txt' for line in f.read_text().splitlines()}
+    here = {line.strip() for f in folder.glob('*.*') if f.name != 'order.txt' and f.suffix != '.json' for line in f.read_text().splitlines()}
     for line in sorted(here):
         if line and not PLAIN.match(line) and not (words.get(line) or shared.get(line)):
             missing.append(line)

@@ -27,6 +27,52 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of where-am-i: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/where-am-i.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+pwd                 # where am I?
+ls                  # what is here?
+ls -l data          # sizes and rights
+cd data && pwd      # walk in
+cd .. && pwd        # one folder up
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+/tmp/tmp.7dwzb1RSqY
+data
+notes.txt
+samples.csv
+total 12
+-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_1.fastq
+-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_2.fastq
+-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_3.fastq
+/tmp/tmp.7dwzb1RSqY/data
+/tmp/tmp.7dwzb1RSqY
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-where-am-i){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-where-am-i){.back lang=fa}
+
+:::::
+
+<!-- code of where-am-i: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="look"}
 
 ## [Look inside, but not at all of it.]{lang=en} [یه نگاه بنداز، نه به همه‌ش.]{lang=fa} {#look-inside}
@@ -36,6 +82,56 @@ page-layout: custom
 [Those four lines are one read: its name after `@`, the letters, a line with `+`, and one quality sign for each letter. The sign is a number in disguise: take its place in the ASCII table and subtract 33. `I` is 40, one mistake in 10,000. `#` is 2, almost a guess. To count reads, divide the lines by four. Do not count `@`, because a quality line may also begin with it.]{lang=en} [این چهار خط یه خوانشه: اسمش بعد از `@`، حرف‌ها، یه خط با `+`، و برای هر حرف یه نشونه کیفیت. نشونه در واقع یه عدده: جاش رو توی جدول ASCII پیدا کن و ۳۳ تا ازش کم کن. `I` یعنی ۴۰، یه اشتباه توی ۱۰ هزار تا. `#` یعنی ۲، تقریبا حدس. برای شمردن خوانش‌ها، تعداد خط‌ها رو تقسیم بر چهار کن. `@` رو نشمر، چون خط کیفیت هم ممکنه با همون شروع بشه.]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of look-inside: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/look-inside.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+head -4 data/mouse_1.fastq        # the first read
+tail -4 data/mouse_1.fastq        # the last one
+
+# Four lines are one read
+lines=$(wc -l < data/mouse_1.fastq)
+echo "$((lines / 4)) reads"
+
+# What does the quality sign I mean? Its place in the ASCII table minus 33
+echo "I is Q$(( $(printf '%d' "'I") - 33 ))"
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+@read1
+GCTATAAAGG
++
+IIIIIIIIII
+@read2
+ACGTACGTAC
++
+IIIIIIII##
+2 reads
+I is Q40
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-look-inside){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-look-inside){.back lang=fa}
+
+:::::
+
+<!-- code of look-inside: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="find"}
 
@@ -47,6 +143,51 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of find-lines: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/find-lines.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+grep treated samples.csv            # every line with this word
+grep -c treated samples.csv         # how many
+grep -v treated samples.csv         # all the others
+grep -n late notes.txt              # with the line number
+
+printf '>gene_1\nATGGCC\n>gene_2\nATGTTT\n' > genes.fasta
+grep -c '^>' genes.fasta            # sequences in a FASTA file. Keep the quotes!
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+mouse_1,treated,12
+mouse_3,treated,15
+2
+sample,group,count
+mouse_2,control,7
+2:Mouse 2 came late.
+2
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-find-lines){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-find-lines){.back lang=fa}
+
+:::::
+
+<!-- code of find-lines: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="pipe"}
 
 ## [Join small tools with a pipe.]{lang=en} [ابزارهای کوچیک رو با لوله وصل کن.]{lang=fa} {#join-tools}
@@ -56,6 +197,47 @@ page-layout: custom
 [The data flows through without being stored, so this works on a file of 50 GB with little memory. `sort` is needed because `uniq` compares only a line with the one before it. For cutting columns of tables with tabs, `cut -f2` is enough. When you need to calculate on columns, look at `awk`, or go to Python or R.]{lang=en} [داده از لوله رد می‌شه و جایی انبار نمی‌شه، پس روی فایل ۵۰ گیگی هم با حافظه کم کار می‌کنه. `sort` لازمه، چون `uniq` هر خط رو فقط با خط قبلیش مقایسه می‌کنه. برای جدولی که با تب جدا شده `cut -f2` کافیه. وقتی خواستی روی ستون‌ها حساب کنی، سراغ `awk` برو، یا پایتون و آر.]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of join-tools: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/join-tools.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+# How many mice are in each group? Leave out the header, take column 2, sort, count
+tail -n +2 samples.csv | cut -d, -f2 | sort | uniq -c
+
+# Without sort, uniq only sees neighbours
+tail -n +2 samples.csv | cut -d, -f2 | uniq -c
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+      1 control
+      2 treated
+      1 treated
+      1 control
+      1 treated
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-join-tools){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-join-tools){.back lang=fa}
+
+:::::
+
+<!-- code of join-tools: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="save"}
 
@@ -67,6 +249,48 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of keep-the-answer: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/keep-the-answer.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+grep treated samples.csv > treated.csv      # one arrow: a new file, the old text is lost
+echo "checked" >> treated.csv               # two arrows: add at the end
+cat treated.csv
+
+# Errors take another road. 2> sends them to their own file
+ls no_such_file.txt > list.txt 2> errors.txt || true
+cat errors.txt
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+mouse_1,treated,12
+mouse_3,treated,15
+checked
+ls: cannot access 'no_such_file.txt': No such file or directory
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-keep-the-answer){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-keep-the-answer){.back lang=fa}
+
+:::::
+
+<!-- code of keep-the-answer: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="loop"}
 
 ## [One sentence for many files.]{lang=en} [یه جمله برای کلی فایل.]{lang=fa} {#many-files}
@@ -76,6 +300,55 @@ page-layout: custom
 [Rehearse first: put `echo` before the dangerous command and read what it would do. Write `"$f"` with quotation marks, because a name with a space would otherwise become two names. Better still, never put spaces in file names. A loop does one file after the other. When you have hundreds of samples and many steps, that is the moment for [Nextflow](nextflow-intro.qmd).]{lang=en} [اول تمرین کن: قبل از فرمان خطرناک `echo` بذار و بخون قراره چی کار کنه. `"$f"` رو با علامت نقل قول بنویس، وگرنه اسمی که فاصله داره دو تا اسم حساب می‌شه. از اون بهتر، توی اسم فایل اصلا فاصله نذار. حلقه فایل‌ها رو یکی بعد از دیگری انجام می‌ده. وقتی صدها نمونه و چند قدم داری، وقت [نکست فلو](nextflow-intro.qmd) رسیده.]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of many-files: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/many-files.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+# First a rehearsal: echo prints the command and does nothing
+for f in data/*.fastq; do
+    echo gzip "$f"
+done
+
+# Then for real: one line for each file
+for f in data/*.fastq; do
+    name=$(basename "$f" .fastq)
+    reads=$(( $(wc -l < "$f") / 4 ))
+    echo "$name,$reads"
+done > reads.csv
+cat reads.csv
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+gzip data/mouse_1.fastq
+gzip data/mouse_2.fastq
+gzip data/mouse_3.fastq
+mouse_1,2
+mouse_2,2
+mouse_3,2
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-many-files){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-many-files){.back lang=fa}
+
+:::::
+
+<!-- code of many-files: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="move"}
 
@@ -87,6 +360,47 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of move-and-remove: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/move-and-remove.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+mkdir -p results
+cp samples.csv results/             # a copy, the old one stays
+mv notes.txt results/notes_2026.txt # move and rename
+ls results
+
+rm -i results/samples.csv < <(echo y)   # -i asks first. There is no bin
+rmdir results 2> /dev/null || echo "the folder is not empty, so it stays"
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+notes_2026.txt
+samples.csv
+rm: remove regular file 'results/samples.csv'? the folder is not empty, so it stays
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-move-and-remove){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-move-and-remove){.back lang=fa}
+
+:::::
+
+<!-- code of move-and-remove: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="zip"}
 
 ## [Leave big files packed.]{lang=en} [فایل بزرگ رو فشرده نگه دار.]{lang=fa} {#packed-files}
@@ -97,6 +411,51 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of packed-files: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/packed-files.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+gzip data/mouse_1.fastq
+ls data
+
+# Unpack into the pipe, not on the disk
+gzip -dc data/mouse_1.fastq.gz | head -4
+echo "$(( $(gzip -dc data/mouse_1.fastq.gz | wc -l) / 4 )) reads"
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+mouse_1.fastq.gz
+mouse_2.fastq
+mouse_3.fastq
+@read1
+GCTATAAAGG
++
+IIIIIIIIII
+2 reads
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-packed-files){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-packed-files){.back lang=fa}
+
+:::::
+
+<!-- code of packed-files: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="script"}
 
 ## [Turn it into your own command.]{lang=en} [فرمان خودت رو بساز.]{lang=fa} {#your-own-command}
@@ -106,6 +465,52 @@ page-layout: custom
 [Begin every script with two lines. `#!/usr/bin/env bash` says who should read it. `set -euo pipefail` makes it careful: stop at the first error, complain about an empty variable, and notice an error in the middle of a pipe. Without the second line a script can fail at step 2 and still print “done” at step 9.]{lang=en} [هر اسکریپت رو با دو خط شروع کن. `#!/usr/bin/env bash` می‌گه کی باید بخوندش. `set -euo pipefail` محتاطش می‌کنه: با اولین خطا وایسا، از متغیر خالی شکایت کن و خطای وسط لوله رو هم ببین. بدون خط دوم، اسکریپت می‌تونه توی قدم ۲ خراب بشه و باز هم توی قدم ۹ بنویسه «تموم شد».]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of your-own-command: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/your-own-command.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+cat > count.sh <<'EOF'
+#!/usr/bin/env bash
+# Counts the reads that hold a word.  Usage: ./count.sh file.fastq WORD
+set -euo pipefail
+file=$1
+word=${2:-TATAAA}
+found=$(awk -v word="$word" 'NR % 4 == 2 && index($0, word) { n++ } END { print n + 0 }' "$file")
+echo "$file,$word,$found"
+EOF
+
+chmod +x count.sh                   # now it may run
+for f in data/*.fastq; do ./count.sh "$f" TATAAA; done
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+data/mouse_1.fastq,TATAAA,1
+data/mouse_2.fastq,TATAAA,1
+data/mouse_3.fastq,TATAAA,1
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-your-own-command){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-your-own-command){.back lang=fa}
+
+:::::
+
+<!-- code of your-own-command: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="missing"}
 
@@ -118,6 +523,53 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of read-the-error: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/terminal/read-the-error.sh"}
+# A new practice folder with a small table and three small FASTQ files
+cd "$(mktemp -d)" && mkdir data
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
+for i in 1 2 3; do
+    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
+done
+
+# 1. Is it the tool? Ask where it lives
+for tool in grep samtools; do
+    command -v "$tool" || echo "$tool: not installed here"
+done
+
+# 2. Is it the path? Look before you use it
+file=data/mouse_9.fastq
+[ -f "$file" ] || { echo "no $file. I have:"; ls data; }
+
+# 3. Every command leaves a number. 0 is fine, 127 is "command not found"
+set +e
+no_such_tool 2> /dev/null
+echo "exit code: $?"
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+/usr/bin/grep
+samtools: not installed here
+no data/mouse_9.fastq. I have:
+mouse_1.fastq
+mouse_2.fastq
+mouse_3.fastq
+exit code: 127
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-read-the-error){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-read-the-error){.back lang=fa}
+
+:::::
+
+<!-- code of read-the-error: end -->
+
 
 ::::: {.plain}
 
@@ -177,248 +629,45 @@ page-layout: custom
 
 ::::: {.plain .code-pack}
 
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
 
-[Complete code for the sections above, ready to copy. We ran it with Bash 3.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
 
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb){.colab}]{lang=fa}
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb){.colab}]{lang=fa}
 
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/terminal.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/terminal.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
 
-[The files are in [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal).]{lang=en} [فایل‌ها توی [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal) هستن.]{lang=fa}
+:::: {.tries-list}
 
-### [Where am I?]{lang=en} [من کجام؟]{lang=fa}
+- [**Take column 3, sort it as numbers and keep only the last line.**]{lang=en} [**ستون ۳ رو بردار، عددی مرتبش کن و فقط خط آخر رو نگه دار.**]{lang=fa}
 
-[Back to this section](#where-am-i){.back lang=en} [برگرد به همین بخش](#where-am-i){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-where-am-i){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-where-am-i){.back lang=fa}
+  ```{.default filename="join-tools.sh"}
+  - -f2 | sort | uniq -c
+  - 
+  - 
+  + -f3 | sort -n | tail -1
+  + 
+  + 
+  ```
 
-```{.bash filename="lessons/terminal/where-am-i.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
+  [You get 15, the largest count in the table.]{lang=en} [می‌شه ۱۵، بزرگ‌ترین شمارش جدول.]{lang=fa}
 
-pwd                 # where am I?
-ls                  # what is here?
-ls -l data          # sizes and rights
-cd data && pwd      # walk in
-cd .. && pwd        # one folder up
-```
+  [Small tools in a new order answer a new question. If you can read such a line, you can also check one that an agent wrote.]{.why lang=en} [ابزارهای کوچیک با ترتیب تازه به سوال تازه جواب می‌دن. اگه بتونی چنین خطی رو بخونی، خطی رو هم که ایجنت نوشته می‌تونی بررسی کنی.]{.why lang=fa}
 
-### [Look inside, but not at all of it.]{lang=en} [یه نگاه بنداز، نه به همه‌ش.]{lang=fa}
+- [**Ask for the sign # instead of I.**]{lang=en} [**به‌جای نشونه I، نشونه # رو بپرس.**]{lang=fa}
 
-[Back to this section](#look-inside){.back lang=en} [برگرد به همین بخش](#look-inside){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-look-inside){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-look-inside){.back lang=fa}
+  ```{.default filename="look-inside.sh"}
+  - "'I"
+  + "'#"
+  ```
 
-```{.bash filename="lessons/terminal/look-inside.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
+  [It prints Q2: a letter that is almost a guess. I was Q40.]{lang=en} [Q2 چاپ می‌کنه: حرفی که تقریبا حدسه. I می‌شد Q40.]{lang=fa}
 
-head -4 data/mouse_1.fastq        # the first read
-tail -4 data/mouse_1.fastq        # the last one
+  [You can now read the quality of a sequence with your own eyes, before any tool sums it up.]{.why lang=en} [حالا کیفیت یه توالی رو با چشم خودت می‌خونی، قبل از اینکه ابزاری خلاصه‌اش کنه.]{.why lang=fa}
 
-# Four lines are one read
-lines=$(wc -l < data/mouse_1.fastq)
-echo "$((lines / 4)) reads"
+::::
 
-# What does the quality sign I mean? Its place in the ASCII table minus 33
-echo "I is Q$(( $(printf '%d' "'I") - 33 ))"
-```
-
-### [Find the lines that matter.]{lang=en} [خط‌های مهم رو پیدا کن.]{lang=fa}
-
-[Back to this section](#find-lines){.back lang=en} [برگرد به همین بخش](#find-lines){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-find-lines){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-find-lines){.back lang=fa}
-
-```{.bash filename="lessons/terminal/find-lines.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
-
-grep treated samples.csv            # every line with this word
-grep -c treated samples.csv         # how many
-grep -v treated samples.csv         # all the others
-grep -n late notes.txt              # with the line number
-
-printf '>gene_1\nATGGCC\n>gene_2\nATGTTT\n' > genes.fasta
-grep -c '^>' genes.fasta            # sequences in a FASTA file. Keep the quotes!
-```
-
-### [Join small tools with a pipe.]{lang=en} [ابزارهای کوچیک رو با لوله وصل کن.]{lang=fa}
-
-[Back to this section](#join-tools){.back lang=en} [برگرد به همین بخش](#join-tools){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-join-tools){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-join-tools){.back lang=fa}
-
-```{.bash filename="lessons/terminal/join-tools.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
-
-# How many mice are in each group? Leave out the header, take column 2, sort, count
-tail -n +2 samples.csv | cut -d, -f2 | sort | uniq -c
-
-# Without sort, uniq only sees neighbours
-tail -n +2 samples.csv | cut -d, -f2 | uniq -c
-```
-
-### [Keep the answer in a file.]{lang=en} [جواب رو توی فایل نگه دار.]{lang=fa}
-
-[Back to this section](#keep-the-answer){.back lang=en} [برگرد به همین بخش](#keep-the-answer){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-keep-the-answer){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-keep-the-answer){.back lang=fa}
-
-```{.bash filename="lessons/terminal/keep-the-answer.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
-
-grep treated samples.csv > treated.csv      # one arrow: a new file, the old text is lost
-echo "checked" >> treated.csv               # two arrows: add at the end
-cat treated.csv
-
-# Errors take another road. 2> sends them to their own file
-ls no_such_file.txt > list.txt 2> errors.txt || true
-cat errors.txt
-```
-
-### [One sentence for many files.]{lang=en} [یه جمله برای کلی فایل.]{lang=fa}
-
-[Back to this section](#many-files){.back lang=en} [برگرد به همین بخش](#many-files){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-many-files){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-many-files){.back lang=fa}
-
-```{.bash filename="lessons/terminal/many-files.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
-
-# First a rehearsal: echo prints the command and does nothing
-for f in data/*.fastq; do
-    echo gzip "$f"
-done
-
-# Then for real: one line for each file
-for f in data/*.fastq; do
-    name=$(basename "$f" .fastq)
-    reads=$(( $(wc -l < "$f") / 4 ))
-    echo "$name,$reads"
-done > reads.csv
-cat reads.csv
-```
-
-### [Copy, move, remove. Slowly.]{lang=en} [کپی، جابه‌جا، پاک. آروم.]{lang=fa}
-
-[Back to this section](#move-and-remove){.back lang=en} [برگرد به همین بخش](#move-and-remove){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-move-and-remove){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-move-and-remove){.back lang=fa}
-
-```{.bash filename="lessons/terminal/move-and-remove.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
-
-mkdir -p results
-cp samples.csv results/             # a copy, the old one stays
-mv notes.txt results/notes_2026.txt # move and rename
-ls results
-
-rm -i results/samples.csv < <(echo y)   # -i asks first. There is no bin
-rmdir results 2> /dev/null || echo "the folder is not empty, so it stays"
-```
-
-### [Leave big files packed.]{lang=en} [فایل بزرگ رو فشرده نگه دار.]{lang=fa}
-
-[Back to this section](#packed-files){.back lang=en} [برگرد به همین بخش](#packed-files){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-packed-files){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-packed-files){.back lang=fa}
-
-```{.bash filename="lessons/terminal/packed-files.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
-
-gzip data/mouse_1.fastq
-ls data
-
-# Unpack into the pipe, not on the disk
-gzip -dc data/mouse_1.fastq.gz | head -4
-echo "$(( $(gzip -dc data/mouse_1.fastq.gz | wc -l) / 4 )) reads"
-```
-
-### [Turn it into your own command.]{lang=en} [فرمان خودت رو بساز.]{lang=fa}
-
-[Back to this section](#your-own-command){.back lang=en} [برگرد به همین بخش](#your-own-command){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-your-own-command){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-your-own-command){.back lang=fa}
-
-```{.bash filename="lessons/terminal/your-own-command.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
-
-cat > count.sh <<'EOF'
-#!/usr/bin/env bash
-# Counts the reads that hold a word.  Usage: ./count.sh file.fastq WORD
-set -euo pipefail
-file=$1
-word=${2:-TATAAA}
-found=$(awk -v word="$word" 'NR % 4 == 2 && index($0, word) { n++ } END { print n + 0 }' "$file")
-echo "$file,$word,$found"
-EOF
-
-chmod +x count.sh                   # now it may run
-for f in data/*.fastq; do ./count.sh "$f" TATAAA; done
-```
-
-### [“Command not found.”]{lang=en} [«فرمان پیدا نشد.»]{lang=fa}
-
-[Back to this section](#read-the-error){.back lang=en} [برگرد به همین بخش](#read-the-error){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-read-the-error){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-read-the-error){.back lang=fa}
-
-```{.bash filename="lessons/terminal/read-the-error.sh"}
-# A new practice folder with a small table and three small FASTQ files
-cd "$(mktemp -d)" && mkdir data
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-printf 'Mouse 1 is well.\nMouse 2 came late.\n' > notes.txt
-for i in 1 2 3; do
-    printf '@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n' > "data/mouse_$i.fastq"
-done
-
-# 1. Is it the tool? Ask where it lives
-for tool in grep samtools; do
-    command -v "$tool" || echo "$tool: not installed here"
-done
-
-# 2. Is it the path? Look before you use it
-file=data/mouse_9.fastq
-[ -f "$file" ] || { echo "no $file. I have:"; ls data; }
-
-# 3. Every command leaves a number. 0 is fine, 127 is "command not found"
-set +e
-no_such_tool 2> /dev/null
-echo "exit code: $?"
-```
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/terminal.ipynb) also runs in Jupyter. The files are in [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal). We ran them with Bash 3.2.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/terminal.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/terminal/`](https://github.com/arashabadi/patoq/tree/main/lessons/terminal) هستن. با این نسخه‌ها اجراشون کردیم: Bash 3.2.]{lang=fa}
 
 :::::
 

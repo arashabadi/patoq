@@ -1,0 +1,6 @@
+{
+ "uncertainty-py": "  4 readings: mean  100.3  ± 5.9 g\n 16 readings: mean  100.2  ± 2.9 g\n 64 readings: mean   99.2  ± 1.5 g\nbars of 1,000 people that hold the true weight: 954\nthe same with a scale that adds 5 g:            88",
+ "signal-and-noise-py": "spread 2: noise 0.9  gap/noise 4.5  p = 0.0010\nspread 8: noise 3.6  gap/noise 1.1  p = 0.2794",
+ "many-tests-py": "chance of a false alarm in 20 questions: 0.64\np < 0.05    called  1921  false  972  real changes missed   51\nBonferroni  called   590  false    1  real changes missed  411\nFDR < 5%    called   881  false   50  real changes missed  169",
+ "pca-py": "share of the spread: ['PC1 20%', 'PC2 20%', 'PC3 2%', 'PC4 2%']\nkind 0 stands at [-8.3  7.5]\nkind 1 stands at [ -2.4 -10.8]\nkind 2 stands at [10.6  3.3]"
+}

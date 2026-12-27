@@ -27,6 +27,39 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of start-a-diary: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/start-a-diary.sh"}
+# A new practice folder with two files
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+
+git init -b main        # the diary is a hidden folder called .git
+git status --short      # ?? means: Git sees it but does not remember it
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+Initialized empty Git repository in /tmp/tmp.oNsVPihSdx/mice/.git/
+?? notes.txt
+?? samples.csv
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-start-a-diary){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-start-a-diary){.back lang=fa}
+
+:::::
+
+<!-- code of start-a-diary: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="add"}
 
 ## [Choose what goes into the picture.]{lang=en} [انتخاب کن چی توی عکس بیاد.]{lang=fa} {#choose}
@@ -36,6 +69,45 @@ page-layout: custom
 [Why this extra step? Because you often did two things at once: repaired a mistake and tried a new colour. Stage the repair, commit it, then stage the colour. Later somebody can take back one without losing the other. Avoid `git add .` until you have read `git status`.]{lang=en} [این قدم اضافه برای چیه؟ چون خیلی وقت‌ها دو تا کار رو با هم کردی: یه اشتباه رو درست کردی و یه رنگ تازه رو هم امتحان کردی. اول اصلاح رو آماده و ثبت کن، بعد رنگ رو. بعدا می‌شه یکی رو پس گرفت بدون اینکه اون یکی از دست بره. تا `git status` رو نخوندی، `git add .` نزن.]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of choose: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/choose.sh"}
+# A new practice folder with two files
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+
+git init -q -b main
+
+git add samples.csv notes.txt
+git status --short                  # A: ready for the next picture
+
+git rm -q --cached notes.txt        # before the first commit, this takes it out again
+git status --short                  # later you can use: git restore --staged notes.txt
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+A  notes.txt
+A  samples.csv
+A  samples.csv
+?? notes.txt
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-choose){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-choose){.back lang=fa}
+
+:::::
+
+<!-- code of choose: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="commit"}
 
@@ -47,6 +119,46 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of take-the-photo: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/take-the-photo.sh"}
+# A new practice folder with two files
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+
+git init -q -b main
+git config user.name "Mirza"                # only for this folder
+git config user.email "mirza@example.com"
+
+git add samples.csv notes.txt
+git commit -m "Add sample table"
+git log --oneline
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+[main (root-commit) aef9a41] Add sample table
+ 2 files changed, 5 insertions(+)
+ create mode 100644 notes.txt
+ create mode 100644 samples.csv
+aef9a41 Add sample table
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-the-photo){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-the-photo){.back lang=fa}
+
+:::::
+
+<!-- code of take-the-photo: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="diff"}
 
 ## [What did I change?]{lang=en} [چی رو عوض کردم؟]{lang=fa} {#see-the-change}
@@ -56,6 +168,71 @@ page-layout: custom
 [Git compares text by lines. That is perfect for code, tables and notes, and useless for Word files, pictures and Excel sheets, where it can only say “something is different”. So keep what you want to follow as text: `.csv`, `.md`, `.py`, `.R`. A Jupyter notebook is text too, but its outputs fill the diff; clear them before you commit.]{lang=en} [گیت متن رو خط به خط مقایسه می‌کنه. این برای کد، جدول و یادداشت عالیه و برای فایل ورد، عکس و اکسل بی‌فایده، چون فقط می‌تونه بگه «یه چیزی فرق کرده». پس چیزی رو که می‌خوای دنبال کنی به شکل متن نگه دار: `.csv`، `.md`، `.py`، `.R`. نوت‌بوک ژوپیتر هم متنه، ولی خروجی‌هاش diff رو پر می‌کنن؛ قبل از ثبت پاکشون کن.]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of see-the-change: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/see-the-change.sh"}
+# A new practice folder with one commit
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+git add . && git commit -qm "Add sample table"
+
+echo "mouse_4,control,9" >> samples.csv
+git diff                            # changed, not yet chosen
+
+git add samples.csv
+git diff --staged                   # what the next commit will hold
+git commit -qm "Add mouse 4"
+git show --stat
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+diff --git a/samples.csv b/samples.csv
+index fb34b98..b738d49 100644
+--- a/samples.csv
++++ b/samples.csv
+@@ -2,3 +2,4 @@ sample,group,count
+ mouse_1,treated,12
+ mouse_2,control,7
+ mouse_3,treated,15
++mouse_4,control,9
+diff --git a/samples.csv b/samples.csv
+index fb34b98..b738d49 100644
+--- a/samples.csv
++++ b/samples.csv
+@@ -2,3 +2,4 @@ sample,group,count
+ mouse_1,treated,12
+ mouse_2,control,7
+ mouse_3,treated,15
++mouse_4,control,9
+commit 87132b012509594eebaab255d053e3f0cabe8551
+Author: Mirza <mirza@example.com>
+Date:   Sun Dec 27 19:15:12 2026 +0000
+
+    Add mouse 4
+
+ samples.csv | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-see-the-change){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-see-the-change){.back lang=fa}
+
+:::::
+
+<!-- code of see-the-change: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="undo"}
 
@@ -67,6 +244,51 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of go-back: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/go-back.sh"}
+# A new practice folder with one commit
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+git add . && git commit -qm "Add sample table"
+
+echo "oops" > samples.csv           # I broke it
+git restore samples.csv             # back to the last commit. The unsaved text is lost
+cat samples.csv
+
+rm notes.txt                        # I deleted it
+git restore notes.txt
+ls
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+notes.txt
+samples.csv
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-go-back){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-go-back){.back lang=fa}
+
+:::::
+
+<!-- code of go-back: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="ignore"}
 
 ## [Not everything belongs in the diary.]{lang=en} [همه‌چیز توی دفتر جا نداره.]{lang=fa} {#leave-things-out}
@@ -76,6 +298,59 @@ page-layout: custom
 [Leave out: raw data, results you can make again, the `work/` folder of Nextflow, and above all passwords, keys and patient data. A secret that was committed once stays in the history even after you delete the file, so treat it as public and change it. GitHub warns above 50 MiB for one file and [refuses above 100 MiB](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github). Sequencing data belongs in an archive such as GEO or SRA, with the address in your README.]{lang=en} [این‌ها رو بیرون بذار: داده خام، نتیجه‌هایی که دوباره می‌شه ساخت، پوشه `work/` نکست فلو، و از همه مهم‌تر رمز، کلید و داده بیمار. رازی که یه بار ثبت شد، حتی بعد از پاک کردن فایل توی تاریخچه می‌مونه؛ پس لو رفته حسابش کن و عوضش کن. گیت‌هاب برای فایل بالای ۵۰ مگابایت هشدار می‌ده و [بالای ۱۰۰ مگابایت رو قبول نمی‌کنه](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github). جای داده توالی‌یابی توی آرشیوهایی مثل GEO یا SRA هست و آدرسش توی README تو.]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of leave-things-out: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/leave-things-out.sh"}
+# A new practice folder with two files
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+
+git init -q -b main
+git config user.name "Mirza"                # only for this folder
+git config user.email "mirza@example.com"
+mkdir data && echo "raw reads" > data/mouse_1.fastq
+echo "secret=123" > .env
+
+cat > .gitignore <<'EOF'
+# Big or private files stay out of Git
+data/
+*.bam
+*.fastq.gz
+.env
+work/
+.nextflow*
+EOF
+
+git add .
+git status --short                  # no data, no .env
+git commit -qm "Add table and the list of files to leave out"
+git check-ignore -v data/mouse_1.fastq .env     # which rule keeps each one out?
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+A  .gitignore
+A  notes.txt
+A  samples.csv
+.gitignore:2:data/	data/mouse_1.fastq
+.gitignore:5:.env	.env
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-leave-things-out){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-leave-things-out){.back lang=fa}
+
+:::::
+
+<!-- code of leave-things-out: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="branch"}
 
@@ -87,6 +362,50 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of a-second-road: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/a-second-road.sh"}
+# A new practice folder with one commit
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+git add . && git commit -qm "Add sample table"
+
+git switch -c try-filter            # make a branch and walk on it
+echo "Leave out mouse 2." >> notes.txt
+git commit -qam "Leave out mouse 2"
+
+git switch main                     # the folder itself changes
+cat notes.txt                       # without the new line
+git log --oneline --graph --all
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+Switched to a new branch 'try-filter'
+Switched to branch 'main'
+Mouse 2 came late.
+* 44e48a7 Leave out mouse 2
+* aef9a41 Add sample table
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-a-second-road){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-a-second-road){.back lang=fa}
+
+:::::
+
+<!-- code of a-second-road: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="merge"}
 
 ## [Bring the idea home.]{lang=en} [ایده رو بیار خونه.]{lang=fa} {#join-the-roads}
@@ -96,6 +415,59 @@ page-layout: custom
 [How does it know? It looks for the last commit both roads share, and compares each side with it. A line changed on one side only is taken from that side. If `main` has not moved at all, there is nothing to join; Git just slides the name tag forward. That is called a fast-forward.]{lang=en} [از کجا می‌فهمه؟ آخرین ثبت مشترک دو راه رو پیدا می‌کنه و هر طرف رو با اون مقایسه می‌کنه. خطی که فقط یه طرف عوضش کرده، از همون طرف برداشته می‌شه. اگه `main` اصلا تکون نخورده باشه، چیزی برای وصل کردن نیست؛ گیت فقط برچسب رو جلو می‌بره. به این می‌گن fast-forward.]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of join-the-roads: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/join-the-roads.sh"}
+# A new practice folder with one commit
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+git add . && git commit -qm "Add sample table"
+
+git switch -qc try-filter
+echo "Leave out mouse 2." >> notes.txt
+git commit -qam "Leave out mouse 2"
+
+git switch -q main
+echo "mouse_4,control,9" >> samples.csv
+git commit -qam "Add mouse 4"
+
+git merge --no-edit try-filter      # two files on two roads: Git joins them alone
+git branch -d try-filter
+git log --oneline --graph
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+Merge made by the 'ort' strategy.
+ notes.txt | 1 +
+ 1 file changed, 1 insertion(+)
+Deleted branch try-filter (was daed8c0).
+*   b5dcef5 Merge branch 'try-filter'
+|\
+| * daed8c0 Leave out mouse 2
+* | a986b1b Add mouse 4
+|/
+* aa72fff Add sample table
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-join-the-roads){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-join-the-roads){.back lang=fa}
+
+:::::
+
+<!-- code of join-the-roads: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="conflict"}
 
@@ -107,6 +479,68 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of two-stories: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/two-stories.sh"}
+# A new practice folder with one commit
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+git add . && git commit -qm "Add sample table"
+
+git switch -qc lab
+echo "Mouse 2 is fine." > notes.txt
+git commit -qam "Mouse 2 is fine"
+
+git switch -q main
+echo "Mouse 2 is ill." > notes.txt
+git commit -qam "Mouse 2 is ill"
+
+git merge lab || true               # the same line, two stories. Git stops
+cat notes.txt                       # yours is above =======, theirs is below
+# Changed your mind? git merge --abort
+
+echo "Mouse 2 recovered." > notes.txt   # write the true text, without the marks
+git add notes.txt
+git commit -qm "Settle mouse 2"
+git log --oneline --graph
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+Auto-merging notes.txt
+CONFLICT (content): Merge conflict in notes.txt
+Automatic merge failed; fix conflicts and then commit the result.
+<<<<<<< HEAD
+Mouse 2 is ill.
+=======
+Mouse 2 is fine.
+>>>>>>> lab
+*   d7acd97 Settle mouse 2
+|\
+| * a65a8a2 Mouse 2 is fine
+* | 208306f Mouse 2 is ill
+|/
+* aa72fff Add sample table
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-two-stories){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-two-stories){.back lang=fa}
+
+:::::
+
+<!-- code of two-stories: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="revert"}
 
 ## [Take back an old step.]{lang=en} [یه قدم قدیمی رو پس بگیر.]{lang=fa} {#take-it-back}
@@ -117,6 +551,54 @@ page-layout: custom
 
 :::
 
+:::::
+
+<!-- code of take-it-back: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/take-it-back.sh"}
+# A new practice folder with one commit
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+git add . && git commit -qm "Add sample table"
+
+echo "mouse_1,treated,12" > samples.csv
+git commit -qam "Tidy table"        # a mistake, and already committed
+
+git revert --no-edit HEAD           # a new commit that undoes the last one
+cat samples.csv
+git log --oneline                   # nothing was rubbed out
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+[main 9d7bbbd] Revert "Tidy table"
+ Date: Sun Dec 27 19:15:13 2026 +0000
+ 1 file changed, 3 insertions(+)
+sample,group,count
+mouse_1,treated,12
+mouse_2,control,7
+mouse_3,treated,15
+9d7bbbd Revert "Tidy table"
+be50471 Tidy table
+aa72fff Add sample table
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-it-back){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-it-back){.back lang=fa}
+
+:::::
+
+<!-- code of take-it-back: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="push"}
 
 ## [A copy far from your coffee cup.]{lang=en} [یه نسخه، دور از لیوان چاییت.]{lang=fa} {#send-it}
@@ -126,6 +608,54 @@ page-layout: custom
 [Only commits travel. What you did not commit, GitHub does not know. If somebody else pushed before you, Git refuses and asks you to `git pull` first: fetch their work, join it with yours, and push again. Do not answer with `--force`. It means “delete what they did”.]{lang=en} [فقط ثبت‌ها سفر می‌کنن. چیزی رو که ثبت نکردی، گیت‌هاب خبر نداره. اگه یکی دیگه قبل از تو فرستاده باشه، گیت قبول نمی‌کنه و می‌گه اول `git pull`: کارشون رو بگیر، با کار خودت وصل کن و دوباره بفرست. با `--force` جواب نده. یعنی «کار اون‌ها رو پاک کن».]{lang=fa}
 
 :::
+
+:::::
+
+<!-- code of send-it: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/send-it.sh"}
+# A new practice folder with one commit
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+git add . && git commit -qm "Add sample table"
+
+# A folder plays the part of GitHub, so you can practise without an account
+git init -q --bare -b main ../practice-github.git
+git remote add origin ../practice-github.git
+# In real life: git remote add origin git@github.com:YOUR-NAME/mice.git
+
+git push -u origin main             # the first time
+echo "Checked." >> notes.txt
+git commit -qam "Note the check"
+git push                            # after that, this is enough
+git status -sb
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+To ../practice-github.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+To ../practice-github.git
+   aa72fff..ce0c2aa  main -> main
+## main...origin/main
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-send-it){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-send-it){.back lang=fa}
+
+:::::
+
+<!-- code of send-it: end -->
+
+
+::::: {.bench}
 
 ::: {.step do="clone"}
 
@@ -138,6 +668,46 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of get-it-back: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/git-github/get-it-back.sh"}
+# A new practice folder with one commit
+mkdir -p "$(mktemp -d)/mice" && cd "$_"
+printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
+echo "Mouse 2 came late." > notes.txt
+git init -q -b main
+git config user.name "Mirza"
+git config user.email "mirza@example.com"
+git add . && git commit -qm "Add sample table"
+
+git init -q --bare -b main ../practice-github.git
+git remote add origin ../practice-github.git
+git push -qu origin main
+
+cd ..                               # a new laptop
+git clone -q practice-github.git mice-again
+cd mice-again
+# In real life: git clone git@github.com:YOUR-NAME/mice.git
+git log --oneline                   # the whole diary came back
+git pull                            # ask for news before you start work
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+aa72fff Add sample table
+Already up to date.
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-get-it-back){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-get-it-back){.back lang=fa}
+
+:::::
+
+<!-- code of get-it-back: end -->
+
 
 ::::: {.plain}
 
@@ -220,301 +790,44 @@ git config --global init.defaultBranch main
 
 ::::: {.plain .code-pack}
 
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
 
-[Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Git 2.50.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Git 2.50. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
 
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb){.colab}]{lang=fa}
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb){.colab}]{lang=fa}
 
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/git-github.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/git-github.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
 
-[The files are in [`lessons/git-github/`](https://github.com/arashabadi/patoq/tree/main/lessons/git-github).]{lang=en} [فایل‌ها توی [`lessons/git-github/`](https://github.com/arashabadi/patoq/tree/main/lessons/git-github) هستن.]{lang=fa}
+:::: {.tries-list}
 
-### [Start a diary.]{lang=en} [یه دفتر باز کن.]{lang=fa}
+- [**Use reset instead of revert.**]{lang=en} [**به‌جای revert از reset استفاده کن.**]{lang=fa}
 
-[Back to this section](#start-a-diary){.back lang=en} [برگرد به همین بخش](#start-a-diary){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-start-a-diary){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-start-a-diary){.back lang=fa}
+  ```{.default filename="take-it-back.sh"}
+  - git revert --no-edit HEAD 
+  + git reset -q --hard HEAD~1 
+  ```
 
-```{.bash filename="lessons/git-github/start-a-diary.sh"}
-# A new practice folder with two files
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
+  [The table is back, but the diary has only one line. The mistake and its repair are both gone.]{lang=en} [جدول برگشته، ولی دفتر خاطرات فقط یه خط داره. اشتباه و تعمیرش هر دو پاک شدن.]{lang=fa}
 
-git init -b main        # the diary is a hidden folder called .git
-git status --short      # ?? means: Git sees it but does not remember it
-```
+  [Two commands, the same file, a different history. An agent may suggest either one, and only you know whether others already have your commits.]{.why lang=en} [دو فرمان، یه فایل، دو تاریخچه متفاوت. ایجنت ممکنه هرکدوم رو پیشنهاد بده و فقط تو می‌دونی بقیه کامیت‌هات رو دارن یا نه.]{.why lang=fa}
 
-### [Choose what goes into the picture.]{lang=en} [انتخاب کن چی توی عکس بیاد.]{lang=fa}
+- [**Delete the line .env from the list.**]{lang=en} [**خط .env رو از فهرست پاک کن.**]{lang=fa}
 
-[Back to this section](#choose){.back lang=en} [برگرد به همین بخش](#choose){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-choose){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-choose){.back lang=fa}
+  ```{.default filename="leave-things-out.sh"}
+  - *.fastq.gz
+  - .env
+  - 
+  + *.fastq.gz
+  + 
+  ```
 
-```{.bash filename="lessons/git-github/choose.sh"}
-# A new practice folder with two files
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
+  [Git is now ready to save the secret file: “A  .env”.]{lang=en} [گیت حالا آماده‌ست فایل رمز رو ذخیره کنه: «A  .env».]{lang=fa}
 
-git init -q -b main
+  [One missing line can publish a password. Read git status before every commit, above all when an agent did the work.]{.why lang=en} [یه خط جاافتاده می‌تونه رمزت رو منتشر کنه. قبل از هر کامیت git status رو بخون، مخصوصا وقتی ایجنت کار رو کرده.]{.why lang=fa}
 
-git add samples.csv notes.txt
-git status --short                  # A: ready for the next picture
+::::
 
-git rm -q --cached notes.txt        # before the first commit, this takes it out again
-git status --short                  # later you can use: git restore --staged notes.txt
-```
-
-### [Click. A commit.]{lang=en} [چیک! یه ثبت.]{lang=fa}
-
-[Back to this section](#take-the-photo){.back lang=en} [برگرد به همین بخش](#take-the-photo){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-the-photo){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-the-photo){.back lang=fa}
-
-```{.bash filename="lessons/git-github/take-the-photo.sh"}
-# A new practice folder with two files
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-
-git init -q -b main
-git config user.name "Mirza"                # only for this folder
-git config user.email "mirza@example.com"
-
-git add samples.csv notes.txt
-git commit -m "Add sample table"
-git log --oneline
-```
-
-### [What did I change?]{lang=en} [چی رو عوض کردم؟]{lang=fa}
-
-[Back to this section](#see-the-change){.back lang=en} [برگرد به همین بخش](#see-the-change){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-see-the-change){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-see-the-change){.back lang=fa}
-
-```{.bash filename="lessons/git-github/see-the-change.sh"}
-# A new practice folder with one commit
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-git init -q -b main
-git config user.name "Mirza"
-git config user.email "mirza@example.com"
-git add . && git commit -qm "Add sample table"
-
-echo "mouse_4,control,9" >> samples.csv
-git diff                            # changed, not yet chosen
-
-git add samples.csv
-git diff --staged                   # what the next commit will hold
-git commit -qm "Add mouse 4"
-git show --stat
-```
-
-### [I broke it. Help!]{lang=en} [خرابش کردم. کمک!]{lang=fa}
-
-[Back to this section](#go-back){.back lang=en} [برگرد به همین بخش](#go-back){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-go-back){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-go-back){.back lang=fa}
-
-```{.bash filename="lessons/git-github/go-back.sh"}
-# A new practice folder with one commit
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-git init -q -b main
-git config user.name "Mirza"
-git config user.email "mirza@example.com"
-git add . && git commit -qm "Add sample table"
-
-echo "oops" > samples.csv           # I broke it
-git restore samples.csv             # back to the last commit. The unsaved text is lost
-cat samples.csv
-
-rm notes.txt                        # I deleted it
-git restore notes.txt
-ls
-```
-
-### [Not everything belongs in the diary.]{lang=en} [همه‌چیز توی دفتر جا نداره.]{lang=fa}
-
-[Back to this section](#leave-things-out){.back lang=en} [برگرد به همین بخش](#leave-things-out){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-leave-things-out){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-leave-things-out){.back lang=fa}
-
-```{.bash filename="lessons/git-github/leave-things-out.sh"}
-# A new practice folder with two files
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-
-git init -q -b main
-git config user.name "Mirza"                # only for this folder
-git config user.email "mirza@example.com"
-mkdir data && echo "raw reads" > data/mouse_1.fastq
-echo "secret=123" > .env
-
-cat > .gitignore <<'EOF'
-# Big or private files stay out of Git
-data/
-*.bam
-*.fastq.gz
-.env
-work/
-.nextflow*
-EOF
-
-git add .
-git status --short                  # no data, no .env
-git commit -qm "Add table and the list of files to leave out"
-git check-ignore -v data/mouse_1.fastq .env     # which rule keeps each one out?
-```
-
-### [Try an idea without fear.]{lang=en} [یه ایده رو بدون ترس امتحان کن.]{lang=fa}
-
-[Back to this section](#a-second-road){.back lang=en} [برگرد به همین بخش](#a-second-road){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-a-second-road){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-a-second-road){.back lang=fa}
-
-```{.bash filename="lessons/git-github/a-second-road.sh"}
-# A new practice folder with one commit
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-git init -q -b main
-git config user.name "Mirza"
-git config user.email "mirza@example.com"
-git add . && git commit -qm "Add sample table"
-
-git switch -c try-filter            # make a branch and walk on it
-echo "Leave out mouse 2." >> notes.txt
-git commit -qam "Leave out mouse 2"
-
-git switch main                     # the folder itself changes
-cat notes.txt                       # without the new line
-git log --oneline --graph --all
-```
-
-### [Bring the idea home.]{lang=en} [ایده رو بیار خونه.]{lang=fa}
-
-[Back to this section](#join-the-roads){.back lang=en} [برگرد به همین بخش](#join-the-roads){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-join-the-roads){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-join-the-roads){.back lang=fa}
-
-```{.bash filename="lessons/git-github/join-the-roads.sh"}
-# A new practice folder with one commit
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-git init -q -b main
-git config user.name "Mirza"
-git config user.email "mirza@example.com"
-git add . && git commit -qm "Add sample table"
-
-git switch -qc try-filter
-echo "Leave out mouse 2." >> notes.txt
-git commit -qam "Leave out mouse 2"
-
-git switch -q main
-echo "mouse_4,control,9" >> samples.csv
-git commit -qam "Add mouse 4"
-
-git merge --no-edit try-filter      # two files on two roads: Git joins them alone
-git branch -d try-filter
-git log --oneline --graph
-```
-
-### [Two people, one line.]{lang=en} [دو نفر، یه خط.]{lang=fa}
-
-[Back to this section](#two-stories){.back lang=en} [برگرد به همین بخش](#two-stories){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-two-stories){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-two-stories){.back lang=fa}
-
-```{.bash filename="lessons/git-github/two-stories.sh"}
-# A new practice folder with one commit
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-git init -q -b main
-git config user.name "Mirza"
-git config user.email "mirza@example.com"
-git add . && git commit -qm "Add sample table"
-
-git switch -qc lab
-echo "Mouse 2 is fine." > notes.txt
-git commit -qam "Mouse 2 is fine"
-
-git switch -q main
-echo "Mouse 2 is ill." > notes.txt
-git commit -qam "Mouse 2 is ill"
-
-git merge lab || true               # the same line, two stories. Git stops
-cat notes.txt                       # yours is above =======, theirs is below
-# Changed your mind? git merge --abort
-
-echo "Mouse 2 recovered." > notes.txt   # write the true text, without the marks
-git add notes.txt
-git commit -qm "Settle mouse 2"
-git log --oneline --graph
-```
-
-### [Take back an old step.]{lang=en} [یه قدم قدیمی رو پس بگیر.]{lang=fa}
-
-[Back to this section](#take-it-back){.back lang=en} [برگرد به همین بخش](#take-it-back){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-it-back){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-it-back){.back lang=fa}
-
-```{.bash filename="lessons/git-github/take-it-back.sh"}
-# A new practice folder with one commit
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-git init -q -b main
-git config user.name "Mirza"
-git config user.email "mirza@example.com"
-git add . && git commit -qm "Add sample table"
-
-echo "mouse_1,treated,12" > samples.csv
-git commit -qam "Tidy table"        # a mistake, and already committed
-
-git revert --no-edit HEAD           # a new commit that undoes the last one
-cat samples.csv
-git log --oneline                   # nothing was rubbed out
-```
-
-### [A copy far from your coffee cup.]{lang=en} [یه نسخه، دور از لیوان چاییت.]{lang=fa}
-
-[Back to this section](#send-it){.back lang=en} [برگرد به همین بخش](#send-it){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-send-it){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-send-it){.back lang=fa}
-
-```{.bash filename="lessons/git-github/send-it.sh"}
-# A new practice folder with one commit
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-git init -q -b main
-git config user.name "Mirza"
-git config user.email "mirza@example.com"
-git add . && git commit -qm "Add sample table"
-
-# A folder plays the part of GitHub, so you can practise without an account
-git init -q --bare -b main ../practice-github.git
-git remote add origin ../practice-github.git
-# In real life: git remote add origin git@github.com:YOUR-NAME/mice.git
-
-git push -u origin main             # the first time
-echo "Checked." >> notes.txt
-git commit -qam "Note the check"
-git push                            # after that, this is enough
-git status -sb
-```
-
-### [New laptop, old diary.]{lang=en} [لپ‌تاپ تازه، دفتر قدیمی.]{lang=fa}
-
-[Back to this section](#get-it-back){.back lang=en} [برگرد به همین بخش](#get-it-back){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-get-it-back){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-get-it-back){.back lang=fa}
-
-```{.bash filename="lessons/git-github/get-it-back.sh"}
-# A new practice folder with one commit
-mkdir -p "$(mktemp -d)/mice" && cd "$_"
-printf 'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n' > samples.csv
-echo "Mouse 2 came late." > notes.txt
-git init -q -b main
-git config user.name "Mirza"
-git config user.email "mirza@example.com"
-git add . && git commit -qm "Add sample table"
-
-git init -q --bare -b main ../practice-github.git
-git remote add origin ../practice-github.git
-git push -qu origin main
-
-cd ..                               # a new laptop
-git clone -q practice-github.git mice-again
-cd mice-again
-# In real life: git clone git@github.com:YOUR-NAME/mice.git
-git log --oneline                   # the whole diary came back
-git pull                            # ask for news before you start work
-```
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/git-github.ipynb) also runs in Jupyter. The files are in [`lessons/git-github/`](https://github.com/arashabadi/patoq/tree/main/lessons/git-github). We ran them with Bash 3.2, Git 2.50.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/git-github.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/git-github/`](https://github.com/arashabadi/patoq/tree/main/lessons/git-github) هستن. با این نسخه‌ها اجراشون کردیم: Bash 3.2، Git 2.50.]{lang=fa}
 
 :::::
 

@@ -4,6 +4,7 @@
 //   Needs:   nothing but Quarto. Deno, Pandoc and Typst come with it.
 //   Reads:   the .qmd files, the pictures in assets/*figures.js, the examples in assets/nf-labs.js and assets/shell-labs.js, the texts in content/*.json
 //   Writes:  docs/find-<en|fa>.json (what the search box reads: page, section, title, text),
+//            docs/words.json (the words of the atlas),
 //            docs/en/*.html and docs/fa/*.html (the pages, one folder for each language; docs/*.html only lead to docs/en/),
 //            docs/downloads/<page>-<en|fa>.md and .pdf, docs/downloads/patoq-<en|fa>.md and .pdf, docs/downloads/figures/*.svg, docs/llms.txt
 //   Version: the one line "patoq-version" in assets/book-head.html
@@ -162,6 +163,8 @@ await pool(LANGS.map((lang) => async () => {
   await print(whole[lang].map((q) => q.typ.replace(/^<([\w-]+)>$/gm, `<${q.p.id}-$1>`)).join('\n\n'), T(lang, 'PATOQ', 'پاتوق'), lang, `patoq-${lang}`, cover(lang));
 }));
 for (const lang of LANGS) { const more = await Promise.all(EXTRA.map(async (p) => sections(p, await page(p, lang)))); Deno.writeTextFileSync(`${OUT}/find-${lang}.json`, JSON.stringify([...find[lang], ...more].flat())); }
+// The words of the atlas, for Mirza's page of words (assets/mirza.js)
+Deno.writeTextFileSync(`${OUT}/words.json`, JSON.stringify([...read('atlas.qmd').matchAll(/^- \[\*\*\[([^\]]+)\]\{lang=en\} \[([^\]]+)\]\{lang=fa\}\*\*\][^\n]*\n\s*\n\s+\[([^\]]+)\]\{lang=en\} \[([^\]]+)\]\{lang=fa\}/gm)].map(([, en, fa, enSays, faSays]) => ({ en, fa, enSays, faSays }))));
 const list = (lang) => whole[lang].map(({ p, first }) => `- [${p[lang]}](${SITE}downloads/${p.id}-${lang}.md): ${first.replace(/[\[\]]/g, '')}`).join('\n');
 // The language is in the address: /en/terminal.html and /fa/terminal.html are the pages. An address without a language opens the English one
 const HERE = '<!-- opens in a language -->', pages = [...Deno.readDirSync(OUT)].map((f) => f.name).filter((n) => n.endsWith('.html')), beside = [...Deno.readDirSync(OUT)].map((f) => f.name).filter((n) => !n.endsWith('.html') && !LANGS.includes(n)).map((n) => n.replace(/\./g, '\\.')).join('|');

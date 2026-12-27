@@ -1,0 +1,19 @@
+name: An idea, a new section or a lesson · ایده، بخش یا درس تازه
+description: Tell us before you build it, so two people do not do the same work. · قبل از ساختن بگو تا دو نفر یه کار رو نکنن.
+body:
+  - type: textarea
+    id: reader
+    attributes: { label: "What will the reader be able to do afterwards? · خواننده بعدش چه کاری بلد می‌شه؟" }
+    validations: { required: true }
+  - type: input
+    id: place
+    attributes: { label: "Where in the book? · کجای کتاب؟" }
+    validations: { required: true }
+  - type: textarea
+    id: shape
+    attributes: { label: "The picture and the code, in one sentence each · عکس و کدش، هرکدوم توی یه جمله", description: "Every section has: idea, picture, code, output. · هر بخش: ایده، عکس، کد، خروجی." }
+  - type: checkboxes
+    id: who
+    attributes:
+      label: "Who builds it? · کی می‌سازدش؟"
+      options: [ { label: "I would like to try · خودم می‌خوام امتحان کنم" } ]

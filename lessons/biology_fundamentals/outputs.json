@@ -1,0 +1,5 @@
+{
+ "gene-expression-py": "make 10, lose 10%: 100\nmake 20, lose 10%: 200\nmake 10, lose  5%: 200",
+ "from-letters-to-protein-py": "MVHLTPEE\nMVHLTPVE\nE became V: place 6 without the first M, 7 with it\nwords: 64  stops: 3",
+ "one-genome-many-cells-py": "SNAP25  nerve  90  muscle   1  busy in: nerve\nSYT1    nerve  75  muscle   0  busy in: nerve\nNEFL    nerve  60  muscle   2  busy in: nerve\nACTB    nerve  50  muscle  55  busy in: both\nGAPDH   nerve  55  muscle  70  busy in: both\nMYH1    nerve   0  muscle  85  busy in: muscle\nACTA1   nerve   1  muscle  95  busy in: muscle\nCKM     nerve   2  muscle  80  busy in: muscle\n2% nerve cells in the piece: SNAP25 = 2.8\n10% nerve cells in the piece: SNAP25 = 9.9"
+}

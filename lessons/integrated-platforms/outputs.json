@@ -1,0 +1,6 @@
+{
+ "workflow-management-systems-py": "first run\n  check: running\n  count: running\n  report: running\nagain\n  check: already done\n  count: already done\n  report: already done\ncount G and C instead\n  check: already done\n  count: running\n  report: running\n2 good reads",
+ "devops-for-bioinformatics-py": "{\n  \"python\": \"3.12.16\",\n  \"tools\": {\n    \"numpy\": \"2.2.6\",\n    \"pandas\": \"2.2.3\"\n  },\n  \"data\": \"3938dab50ee1\",\n  \"seed\": 42,\n  \"answer\": -0.1441\n}",
+ "high-performance-computing-hpc-py": "        1 workers:  30.0 hours, 1.00 times faster\n        2 workers:  18.0 hours, 1.67 times faster\n        4 workers:  12.0 hours, 2.50 times faster\n       12 workers:   8.0 hours, 3.75 times faster\n       24 workers:   7.0 hours, 4.29 times faster\n1,000,000 workers:   6.0 hours, 5.00 times faster",
+ "data-visualization-techniques-py": "axis from 0: B looks 1.02 times as tall as A\n   A #######################################\n   B ########################################\naxis from 95: B looks 3.00 times as tall as A\n   A #############\n   B ########################################\n50.0 50.0"
+}

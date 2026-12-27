@@ -1,0 +1,20 @@
+[
+ {
+  "file": "pattern-in-dna.py",
+  "swap": [
+   "motif = \"TATAAA\"",
+   "motif = \"TATAGA\""
+  ],
+  "expect": "this strand:  []",
+  "en": [
+   "Change one letter of the word you search for.",
+   "The list is empty. One letter was enough to lose all three places.",
+   "Living things tolerate small differences and an exact search does not. When a tool finds nothing, ask what it was allowed to find."
+  ],
+  "fa": [
+   "یه حرف از کلمه‌ای که دنبالشی رو عوض کن.",
+   "فهرست خالی می‌شه. یه حرف کافی بود تا هر سه جا گم بشن.",
+   "طبیعت با فرق‌های کوچیک کنار میاد، جستجوی دقیق نه. وقتی ابزاری چیزی پیدا نکرد، بپرس اصلا اجازه داشت چی رو پیدا کنه."
+  ]
+ }
+]

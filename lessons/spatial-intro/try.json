@@ -1,0 +1,38 @@
+[
+ {
+  "file": "first-python.py",
+  "swap": [
+   "(10, 30)",
+   "(10, 60)"
+  ],
+  "expect": "60 µm: [2 2]",
+  "en": [
+   "Look 60 micrometres around each T cell instead of 30.",
+   "The second T cell now has two B neighbours, like the first. The difference between them is gone.",
+   "You chose the distance, so you also chose the answer. Say it, and say why."
+  ],
+  "fa": [
+   "دور هر سلول T به‌جای ۳۰، ۶۰ میکرومتر رو نگاه کن.",
+   "سلول T دوم هم حالا دو همسایه B داره، مثل اولی. فرقشون از بین رفت.",
+   "فاصله رو تو انتخاب کردی، پس جواب رو هم تو انتخاب کردی. بگو چند گذاشتی و چرا."
+  ]
+ },
+ {
+  "file": "intensity-scale.py",
+  "swap": [
+   "40_000)",
+   "100)"
+  ],
+  "expect": "with a lot of glass: 0.61",
+  "en": [
+   "Leave only 100 pixels of glass in the picture.",
+   "The mean of the tissue is 0.61 instead of 0.70. We did not touch one cell.",
+   "If a slide has more empty glass, its cells look brighter. Check what set the scale before you compare two slides."
+  ],
+  "fa": [
+   "فقط ۱۰۰ پیکسل شیشه توی عکس بذار.",
+   "میانگین بافت می‌شه ۰٫۶۱ به‌جای ۰٫۷۰. به یه سلول هم دست نزدیم.",
+   "اسلایدی که شیشه خالی بیشتری داره، سلول‌هاش روشن‌تر دیده می‌شن. قبل از مقایسه دو اسلاید ببین مقیاس رو چی تعیین کرده."
+  ]
+ }
+]

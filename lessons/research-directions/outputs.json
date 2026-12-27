@@ -1,0 +1,5 @@
+{
+ "ai-reads-tablets-py": "accept above 0.00: reads 1000 signs, 61% of them right,    0 go to a person\naccept above 0.50: reads  623 signs, 77% of them right,  377 go to a person\naccept above 0.80: reads  249 signs, 90% of them right,  751 go to a person\naccept above 0.95: reads   66 signs, 94% of them right,  934 go to a person",
+ "the-lazy-guess-py": "shared stress 0: clever 0.71  lazy 0.00  clever without the shared part 0.71\nshared stress 3: clever 0.95  lazy 0.94  clever without the shared part 0.71",
+ "check-ai-py": "rows: 1000  donors: 2 {'donor_1': 100, 'donor_2': 900}\nrows: 1001  donors: 2  different cells: 1000\npooled mean: 19.0\nmean of the two people: 15.0"
+}

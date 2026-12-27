@@ -1,0 +1,14 @@
+{
+ "start-a-diary-sh": "Initialized empty Git repository in /tmp/tmp.oNsVPihSdx/mice/.git/\n?? notes.txt\n?? samples.csv",
+ "choose-sh": "A  notes.txt\nA  samples.csv\nA  samples.csv\n?? notes.txt",
+ "take-the-photo-sh": "[main (root-commit) aef9a41] Add sample table\n 2 files changed, 5 insertions(+)\n create mode 100644 notes.txt\n create mode 100644 samples.csv\naef9a41 Add sample table",
+ "see-the-change-sh": "diff --git a/samples.csv b/samples.csv\nindex fb34b98..b738d49 100644\n--- a/samples.csv\n+++ b/samples.csv\n@@ -2,3 +2,4 @@ sample,group,count\n mouse_1,treated,12\n mouse_2,control,7\n mouse_3,treated,15\n+mouse_4,control,9\ndiff --git a/samples.csv b/samples.csv\nindex fb34b98..b738d49 100644\n--- a/samples.csv\n+++ b/samples.csv\n@@ -2,3 +2,4 @@ sample,group,count\n mouse_1,treated,12\n mouse_2,control,7\n mouse_3,treated,15\n+mouse_4,control,9\ncommit 87132b012509594eebaab255d053e3f0cabe8551\nAuthor: Mirza <mirza@example.com>\nDate:   Sun Dec 27 19:15:12 2026 +0000\n\n    Add mouse 4\n\n samples.csv | 1 +\n 1 file changed, 1 insertion(+)",
+ "go-back-sh": "sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\nnotes.txt\nsamples.csv",
+ "leave-things-out-sh": "A  .gitignore\nA  notes.txt\nA  samples.csv\n.gitignore:2:data/\tdata/mouse_1.fastq\n.gitignore:5:.env\t.env",
+ "a-second-road-sh": "Switched to a new branch 'try-filter'\nSwitched to branch 'main'\nMouse 2 came late.\n* 44e48a7 Leave out mouse 2\n* aef9a41 Add sample table",
+ "join-the-roads-sh": "Merge made by the 'ort' strategy.\n notes.txt | 1 +\n 1 file changed, 1 insertion(+)\nDeleted branch try-filter (was daed8c0).\n*   b5dcef5 Merge branch 'try-filter'\n|\\\n| * daed8c0 Leave out mouse 2\n* | a986b1b Add mouse 4\n|/\n* aa72fff Add sample table",
+ "two-stories-sh": "Auto-merging notes.txt\nCONFLICT (content): Merge conflict in notes.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n<<<<<<< HEAD\nMouse 2 is ill.\n=======\nMouse 2 is fine.\n>>>>>>> lab\n*   d7acd97 Settle mouse 2\n|\\\n| * a65a8a2 Mouse 2 is fine\n* | 208306f Mouse 2 is ill\n|/\n* aa72fff Add sample table",
+ "take-it-back-sh": "[main 9d7bbbd] Revert \"Tidy table\"\n Date: Sun Dec 27 19:15:13 2026 +0000\n 1 file changed, 3 insertions(+)\nsample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n9d7bbbd Revert \"Tidy table\"\nbe50471 Tidy table\naa72fff Add sample table",
+ "send-it-sh": "To ../practice-github.git\n * [new branch]      main -> main\nbranch 'main' set up to track 'origin/main'.\nTo ../practice-github.git\n   aa72fff..ce0c2aa  main -> main\n## main...origin/main",
+ "get-it-back-sh": "aa72fff Add sample table\nAlready up to date."
+}

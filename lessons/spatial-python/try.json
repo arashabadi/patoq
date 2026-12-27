@@ -1,0 +1,56 @@
+[
+ {
+  "file": "cells-or-animals.py",
+  "swap": [
+   "between=2, inside=8",
+   "between=0.2, inside=8"
+  ],
+  "expect": "3 mice, 10,000 cells from each: ± 0.12",
+  "en": [
+   "Let the mice be almost the same: a spread of 0.2 between them.",
+   "Now more cells do help: from 1.47 with 10 cells to 0.12 with 10,000. Before, three mice stopped at 1.16.",
+   "What limits you decides what to buy. Find the largest spread first, then spend your money there."
+  ],
+  "fa": [
+   "بذار موش‌ها تقریبا عین هم باشن: پراکندگی ۰٫۲ بینشون.",
+   "حالا سلول بیشتر واقعا کمک می‌کنه: از ۱٫۴۷ با ۱۰ سلول تا ۰٫۱۲ با ۱۰ هزار تا. قبلا سه موش روی ۱٫۱۶ گیر می‌کردن.",
+   "چیزی که محدودت کرده تعیین می‌کنه پول رو کجا خرج کنی. اول بزرگ‌ترین پراکندگی رو پیدا کن."
+  ]
+ },
+ {
+  "file": "spatial-foundation-labs.py",
+  "swap": [
+   "(12, 17)",
+   "(12, 9)"
+  ],
+  "expect": "two identities at once: ['right']",
+  "en": [
+   "Move the wall to the left instead of the right.",
+   "Now the right cell has two identities. One molecule in the wrong cell was enough.",
+   "A strange new cell type may be a wall in the wrong place. Look at the picture before you give it a name."
+  ],
+  "fa": [
+   "دیوار رو به‌جای راست، ببر سمت چپ.",
+   "حالا سلول راست دو تا هویت داره. یه مولکول توی سلول اشتباه کافی بود.",
+   "یه نوع سلول عجیب و تازه شاید فقط دیواری باشه که جاش غلطه. قبل از اسم گذاشتن، عکس رو نگاه کن."
+  ]
+ },
+ {
+  "file": "a-good-average.py",
+  "swap": [
+   "for i in range(1, 8)}",
+   "for i in range(1, 40)}"
+  ],
+  "expect": "average score 0.89",
+  "en": [
+   "Add many more easy genes to the test.",
+   "The average rises from 0.78 to 0.89. The gene you need fails exactly as before, and the lazy guess is still a little better.",
+   "An average can be improved without improving anything. Ask for the score of the thing you care about."
+  ],
+  "fa": [
+   "ژن‌های آسون بیشتری به آزمون اضافه کن.",
+   "میانگین از ۰٫۷۸ می‌ره به ۰٫۸۹. ژنی که لازم داری درست مثل قبل خراب می‌شه و حدس تنبل هنوز یه کم بهتره.",
+   "می‌شه میانگین رو بهتر کرد بدون اینکه چیزی بهتر شده باشه. نمره همون چیزی رو بخواه که برات مهمه."
+  ]
+ }
+]

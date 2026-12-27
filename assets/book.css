@@ -23,7 +23,7 @@ body, body.quarto-dark, body.quarto-light {
 }
 
 /* Page */
-html { background: var(--bg); font-size: 17px; scroll-behavior: auto; scroll-padding-top: 6rem; }
+html { background: var(--bg); font-size: 17px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: auto; scroll-padding-top: 6rem; }
 body { background: var(--bg) !important; color: var(--text) !important; font-family: var(--font); font-size: 1.06rem; line-height: 1.7; margin: 0; overflow-x: clip; padding-top: var(--head) !important; }
 html[lang='fa'] body { line-height: 2; }
 #living-book *, .bk-head *, dialog * { box-sizing: border-box; }
@@ -141,11 +141,7 @@ div.sourceCode, pre, code { background: var(--soft) !important; color: var(--tex
 .lesson .plain { max-width: 80rem; padding-block: 2.5rem; } #living-book .plain h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); margin: 0 0 1.3rem; } #living-book .plain p { font-size: 1.16rem; margin: 0 0 .9rem; max-width: 62ch; }
 #living-book .papers ul { list-style: none; margin: 0; max-width: 60rem; padding: 0; } #living-book .papers li { border-top: 1px solid var(--line); margin: 0; max-width: none; padding: 1.2rem 0; } #living-book .papers li p { font-size: 1.08rem; margin: 0; } #living-book .papers li p:first-child a { color: var(--text); font-size: 1.25rem; font-weight: 600; text-decoration-color: var(--mirza); text-decoration-thickness: 2px; text-underline-offset: .3em; } #living-book .papers li a:hover { color: var(--gold); } .papers li p:is(:first-child, :nth-child(2)) { direction: ltr; unicode-bidi: isolate; } html[lang='fa'] .papers li p:is(:first-child, :nth-child(2)) { text-align: right; } .by { color: var(--muted); }
 #living-book .more { margin-block: 1.5rem 3rem; max-width: 80rem; } .keep { max-width: 54rem; } .keep:not([lang]) :is(h2, h3, h4, li) { direction: ltr; text-align: left; } #living-book .keep :is(h2, h3) { font-size: 1.45rem; margin: 2rem 0 .7rem; } #living-book .keep h4 { font-size: 1.1rem; margin: 1.1rem 0 .4rem; } #living-book .keep p { margin: .5rem 0; padding: 0; } .keep img { height: auto; max-width: 100%; }
-@media (max-width: 899px) {
-  .scene { display: block; } .scene-pic { background: var(--bg); height: 45svh; padding-bottom: .2rem; z-index: 3; } .scene-pic::after { background: linear-gradient(var(--bg), transparent); content: ''; height: 1.4rem; inset: 100% 0 auto; pointer-events: none; position: absolute; }
-  .step { min-height: 48svh; padding-block: max(1.5rem, 8svh); } .step:last-child { margin-bottom: 10svh; } #living-book .step p { font-size: 1.12rem; }
-  .stand { min-height: 13rem; } .object svg { height: 10rem; max-width: 54vw; }
-}
+@media (max-width: 899px) { .stand { min-height: 13rem; } .object svg { height: 10rem; max-width: 54vw; } }
 .object p { color: var(--muted); font-size: 1rem !important; margin: 0 0 .8rem !important; max-width: 15rem !important; position: absolute; bottom: 100%; } .stand > .mirza + * { margin: 0; }
 
 .scene-pic .knob { transform-box: fill-box; transform-origin: center; } .scene:not(.touched) .knob { animation: knob 1.7s ease-in-out infinite; } @keyframes knob { 50% { transform: scale(1.22); } }
@@ -202,7 +198,6 @@ div.sourceCode, pre, code { background: var(--soft) !important; color: var(--tex
   .screen { font-size: .94rem; margin-top: .3rem; } .term input { font-size: 16px; } .code .row, .term .lines { padding-inline: .8rem; } .term label { padding-inline-start: .8rem; } .peek { inset: .4rem 0 auto; width: auto; }
   #living-book .words li { grid-template-columns: 1fr; }
 }
-@media (max-height: 520px) and (max-width: 899px) { .scene-pic, .bench-view { height: auto; position: relative; top: 0; min-height: 16rem; } }
 
 
 /* Mirza, his line, and the ground that always shows how much is left. See assets/mirza.js */
@@ -211,7 +206,6 @@ body { padding-bottom: var(--ground); } html { scroll-padding-bottom: calc(var(-
 .advice:empty { border: 0; padding: 0; }
 .advice p { margin: 0; } .advice b { color: var(--text); } .advice a { font-weight: 600; }
 html[lang='fa'] .advice { direction: rtl; line-height: 1.95; }
-@media (max-width: 899px) { .advice { border-top: 0; font-size: .97rem; margin: 0 0 1.4rem; max-width: none; padding: .9rem 1rem; background: var(--soft, rgba(255,255,255,.04)); border-radius: 12px; } }
 
 .guide { align-items: center; color: var(--text); display: flex; font: 600 1.08rem/1.5 var(--font); justify-content: center; min-height: 4.4rem; padding: .3rem 1rem; text-align: center; text-wrap: balance; } .guide span { max-width: 34rem; } html[lang='fa'] .guide { direction: rtl; line-height: 1.8; }
 .ground { background: var(--bg); bottom: 0; font: 500 .92rem/1.3 var(--font); height: var(--ground); inset-inline: 0; position: fixed; z-index: 980; }
@@ -232,8 +226,6 @@ html[lang='fa'] .advice { direction: rtl; line-height: 1.95; }
 .hunt .plate { background: var(--panel); border-radius: var(--radius); cursor: auto; inset-inline: 0; margin: 0 auto; max-width: min(33rem, 90vw); padding: 1.6rem 1.8rem 1.8rem; position: absolute; top: 24%; z-index: 2; } .hunt .plate h2 { border: 0; font-size: 1.6rem; line-height: 1.4; margin: 0; padding: 0; } .hunt .plate p { font-size: 1.15rem; line-height: 1.8; margin: .5rem 0 1.1rem; } .hunt .plate a { color: var(--gold); } .hunt .plate button { font-size: 1.15rem; } .hunt .plate.ask div { align-items: flex-start; display: flex; flex-direction: column; gap: .5rem; } .hunt .plate.ask div button { border-color: var(--line); padding: .35rem 0; text-align: start; } .hunt .plate button.right { border-color: var(--water); color: var(--water); } .hunt .plate button.wrong { opacity: .5; text-decoration: line-through; } .hunt .plate .main { margin-top: 1.1rem; }
 .hunt i, .ladder b { align-items: center; border-radius: .6rem; color: #101012; display: flex; font: 700 1.35rem/1 ui-monospace, Menlo, monospace; height: 42px; justify-content: center; width: 42px; } .hunt i { left: 0; position: absolute; top: 0; } [data-b='A'] { background: #dfb25c; } [data-b='T'] { background: #4fa9a3; } [data-b='G'] { background: #ff5a1f; } [data-b='C'] { background: #7fa3e0; } [data-b='U'] { background: #6fc0ba; } .hunt i[data-b='sun'] { background: #fff3c4; border-radius: 50%; box-shadow: 0 0 0 4px #ffb020, 0 0 24px #ffb020; } .hunt i[data-b='repair'] { background: #f4efe6; border-radius: 50%; box-shadow: 0 0 0 3px var(--water); } .ladder { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 var(--edge); } .ladder b { font-size: 1rem; height: 26px; width: 26px; }
 html.hunting { overflow: hidden; } .mz.playing { pointer-events: none; z-index: 1003; } .mz.playing::before { background: var(--text); border-radius: .5rem; bottom: calc(100% + 6px); color: var(--bg); content: attr(data-base); font: 700 1.25rem/2rem ui-monospace, Menlo, monospace; left: 50%; margin-left: -1rem; position: absolute; text-align: center; width: 2rem; }
-@media (max-width: 899px) { .mz { height: 45px; width: 40px; } .guide { font-size: 1rem; line-height: 1.4; min-height: 3.4rem; padding: .2rem .8rem; } html[lang='fa'] .guide { line-height: 1.6; } .mz-say { font-size: .97rem; line-height: 1.35; } .mz-say.lane, .mz-say.lane[dir='rtl'] { font-size: .88rem; line-height: 1.4; padding: .35rem .7rem; } .mz-say[dir='rtl'] { line-height: 1.6; } }
-@media (max-width: 899px) { .scene-pic { height: 47svh; } .bench-view { height: 57svh; } }
 @media print { .ground, .mz, .mz-say, .hunt { display: none !important; } }
 
 /* Code blocks keep one dark panel in both themes, because the syntax colours are made for it */
@@ -245,14 +237,26 @@ html.hunting { overflow: hidden; } .mz.playing { pointer-events: none; z-index: 
 .mz-say.brief p { display: grid; gap: .45rem; } .mz-say.brief p b { color: var(--mirza); display: block; font-size: .86em; }
 
 /* The practice terminal: ready commands to tap, and the sheets at the end of a lesson */
-.bench-view.shell { grid-template-rows: minmax(0, .8fr) auto minmax(0, 1.25fr); } @media (max-width: 899px) { .bench-view.shell { grid-template-rows: minmax(0, .75fr) auto minmax(0, 1.2fr); } }
+.bench-view.shell { grid-template-rows: minmax(0, .8fr) auto minmax(0, 1.25fr); }
 #living-book .shell .tries { border-top: 1px solid rgba(255, 255, 255, .09); display: flex; flex-wrap: wrap; gap: .4rem; max-height: 6.6rem; overflow: auto; padding: .55rem .8rem; } #living-book .shell .tries button { background: rgba(255, 255, 255, .08); border: 0; border-radius: .45rem; color: #f4efe6; cursor: pointer; font: 500 .84rem/1.35 ui-monospace, Menlo, monospace; max-width: 100%; min-height: 2rem; overflow-wrap: anywhere; padding: .3rem .65rem; text-align: left; } #living-book .shell .tries button:hover { background: rgba(255, 90, 31, .32); } #living-book .shell .tries button:first-child { box-shadow: inset 0 0 0 1.5px #dfb25c; }
 #living-book .sheet ul { list-style: none; margin: 0; max-width: 60rem; padding: 0; } #living-book .sheet li { align-items: baseline; border-top: 1px solid var(--line); display: grid; gap: .2rem 2rem; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); margin: 0; max-width: none; padding: .75rem 0; } #living-book .sheet li p { margin: 0; } #living-book .sheet code { direction: ltr; overflow-wrap: anywhere; unicode-bidi: isolate; }
 @media (max-width: 899px) { #living-book .shell .tries { flex-wrap: nowrap; } #living-book .shell .tries button { flex: none; max-width: none; white-space: nowrap; } #living-book .sheet li { grid-template-columns: 1fr; } }
 /* On a narrow screen the version sits under the name, so the header does not get wider */
 @media (max-width: 1000px) { .bk-head .bk-brand { position: relative; } .bk-head .bk-version { font-size: .66rem; inset: auto auto -.75rem 0; line-height: 1; position: absolute; } .bk-head[lang='fa'] .bk-version { inset: auto 0 -.75rem auto; } }
 
-/* The complete code of a lesson, and its notebook */
+/* The code of a section stands right after its words and its picture, with what it printed */
+.lesson .code-here { padding-block: 0 4.5rem; } #living-book .code-here .back { color: var(--gold); font-size: 1.02rem; font-weight: 600; } #living-book .code-here p:has(.ran) { color: var(--muted); font-size: 1rem; margin: 1rem 0 .4rem; } #living-book .code-here pre { font-size: .95rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; } #living-book .code-here .code-with-filename pre code { white-space: pre-wrap; }
+#living-book .code-here div.sourceCode:has(> .printed) { background: none !important; margin: 0; max-width: none; } #living-book .code-here pre.printed { background: none !important; border: 1px solid var(--line); border-inline-start: 4px solid var(--water); color: var(--text); direction: ltr; margin: 0 0 1.4rem; max-height: 26rem; max-width: none; overflow: auto; text-align: left; white-space: pre; } #living-book .code-here pre.printed code { color: inherit; }
+#living-book .code-here .code-with-filename { margin: 0 0 1rem; max-width: none; } #living-book .code-here .code-with-filename-file pre { font-size: .88rem; }
+.talk { display: none; } #living-book[lang='fa'] .explained > pre.whole, #living-book[lang='fa'] .explained > .code-copy-button { display: none; } #living-book[lang='fa'] .explained > .talk { display: block; position: relative; }
+#living-book .code-here .explained { background: none !important; } .talk .piece { column-gap: 2.2rem; display: grid; grid-template-columns: minmax(0, 1fr) 21rem; } .talk .piece > pre { grid-column: 1; grid-row: 1; } #living-book .talk .piece > pre { border-radius: 0; margin: 0; padding: .55rem 1.3rem; } #living-book .talk .piece:first-child > pre { border-radius: var(--radius) var(--radius) 0 0; padding-top: 1.1rem; } #living-book .talk .piece:last-child > pre { border-radius: 0 0 var(--radius) var(--radius); padding-bottom: 1.1rem; } #living-book .talk .piece:first-child:last-child > pre { border-radius: var(--radius); }
+#living-book .talk .tell { display: block; border-inline-start: 3px solid var(--mirza); font-size: 1.02rem; grid-column: 2; line-height: 1.9; margin: .55rem 0; max-width: none; padding-inline-start: 1rem; } html[lang='fa'] .talk .piece { direction: ltr; } .talk code > span, .tell > span { cursor: pointer; } #living-book .tell > span { display: inline; } .talk .lit { background: color-mix(in srgb, var(--gold) 26%, transparent); border-radius: .2rem; }
+#living-book .code-with-filename-file { align-items: center; display: flex; gap: 1rem; justify-content: space-between; direction: ltr; } #living-book .copy { background: none; border: 0; color: var(--muted); cursor: pointer; flex: none; font: 500 .98rem/1 var(--persian); min-height: 2.75rem; padding: 0 .3rem; } #living-book .copy:hover { color: var(--text); }
+@media (max-width: 1099px) { .talk .piece { display: block; } #living-book .talk .tell { border-inline-start-width: 4px; margin: 1.1rem 0 .5rem; } #living-book .talk .piece > pre, #living-book .talk .piece:nth-child(n) > pre { border-radius: .7rem; padding: .8rem 1rem; } }
+@media (max-width: 899px), (max-height: 560px) { .lesson > .code-here { max-width: 46rem; } #living-book .code-here pre { font-size: .88rem; } .lesson .code-here { padding-bottom: 3rem; } }
+
+/* The end of the lesson: its notebook, and what to change in it */
+.tries-list > ul { counter-reset: t; list-style: none; margin: 0; max-width: 60rem; padding: 0; } #living-book .tries-list li { border-top: 1px solid var(--line); margin: 0; max-width: none; padding: 1.4rem 0; } #living-book .tries-list li p { font-size: 1.1rem; margin: 0 0 .5rem; } #living-book .tries-list pre { direction: ltr; font-size: .95rem; margin: .5rem 0 .8rem; text-align: left; white-space: pre-wrap; } .tries-list .why { color: var(--gold); }
 #living-book .code-pack .colab { background: var(--gold); border-radius: .6rem; color: var(--on-gold); display: inline-block; font-weight: 600; margin: .3rem 0 .5rem; padding: .65rem 1.3rem; text-decoration: none; } #living-book .code-pack .colab:hover { filter: brightness(1.08); }
 #living-book .code-pack h3 { font-size: 1.35rem; margin: 2.6rem 0 .3rem; } #living-book .code-pack .back { color: var(--muted); font-size: 1rem; margin-inline-end: 1.2rem; text-decoration-color: var(--line); } #living-book .code-pack .back:hover { color: var(--text); }
 /* The name of the file above its code: one quiet line, as wide as the code */
@@ -264,5 +268,49 @@ html.hunting { overflow: hidden; } .mz.playing { pointer-events: none; z-index: 
 .gitlog { font-family: ui-monospace, Menlo, 'Vazirmatn', monospace; max-width: 60rem; } .gitlog .entry { border-inline-start: 2px solid var(--water); margin-inline-start: .45rem; padding-block: 0 2.2rem; padding-inline-start: 1.7rem; position: relative; } .gitlog .entry:last-child { border-color: transparent; padding-bottom: 0; }
 .gitlog .entry::before { background: var(--mirza); border-radius: 50%; content: ''; height: .85rem; inset-inline-start: calc(-.425rem - 1px); position: absolute; top: .45rem; width: .85rem; } .gitlog .entry:last-child::before { background: var(--gold); }
 #living-book .gitlog :is(p, li) { font-family: inherit; font-size: 1.02rem; line-height: 1.75; margin: 0; max-width: 66ch; } #living-book[lang='fa'] .gitlog :is(p, li) { line-height: 2; } #living-book .gitlog p:first-child { color: var(--gold); } .gitlog .head { color: var(--water); direction: ltr; unicode-bidi: isolate; } #living-book .gitlog p:nth-child(2) { color: var(--muted); margin-bottom: .8rem; } #living-book .gitlog ul { margin: 0; padding-inline-start: 1.1rem; }
-/* The line of code that Mirza explains now */
-.mz-line { background: color-mix(in srgb, var(--gold) 17%, transparent); border-radius: .2rem; box-shadow: -4px 0 0 var(--gold); } html[lang='fa'] .code-pack code > span[id] { cursor: help; }
+
+/* The size of the text, chosen in the header. Everything in the book is measured in rem, so the terminals and the games follow */
+html[data-size='small'] { font-size: 15px; } html[data-size='large'] { font-size: 20.5px; }
+.bk-size { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; display: flex; gap: .3rem; inset-inline-end: var(--edge); padding: .45rem; position: absolute; top: calc(100% - .4rem); } .bk-size[hidden] { display: none; }
+.bk-head .bk-size button { border-radius: .55rem; flex-direction: column; font-size: 15px; gap: .3rem; justify-content: center; min-height: 64px; min-width: 76px; padding: 6px 8px; } .bk-head .bk-size b { font-weight: 600; line-height: 1.1; } .bk-size button:nth-child(1) b { font-size: 17px; } .bk-size button:nth-child(2) b { font-size: 23px; } .bk-size button:nth-child(3) b { font-size: 30px; } .bk-head .bk-size button[aria-pressed='true'] { background: var(--gold); color: var(--on-gold); }
+.bk-tools .bk-aa { font: 600 1.15rem/1 var(--font) !important; justify-content: center; min-width: 2.2rem; }
+
+/* Mirza's note under a hard passage: one plain sentence, and an example to open. On a wide screen the example is open */
+#living-book .mz-note { background: var(--soft); border-radius: var(--radius); display: grid; gap: .2rem 1rem; grid-template-columns: 2.4rem minmax(0, 1fr); margin: 1.6rem 0 0; padding: 1rem 1.2rem 1.1rem; } .mz-note > svg { margin-top: .35rem; width: 2.4rem; } .mz-note > * { min-width: 0; }
+#living-book .mz-note p { font-size: 1.12rem; line-height: 1.65; margin: 0; } #living-book[lang='fa'] .mz-note p { line-height: 2; } #living-book .mz-note p.plainly { font-weight: 600; }
+#living-book .mz-note details { grid-column: 2; margin: 0; max-width: none; } #living-book .mz-note details p { padding: 0; } #living-book .mz-note summary { color: var(--gold); display: inline-flex; align-items: center; font-weight: 600; list-style: none; min-height: 2.75rem; cursor: pointer; } .mz-note summary::-webkit-details-marker { display: none; } .mz-note details[open] > summary .more, .mz-note details:not([open]) > summary .less { display: none; }
+
+/* What he shows when you press him: three or four pages, one at a time */
+.mz-say.brief { font-weight: 500; max-width: min(27rem, calc(100vw - 5.4rem)); padding: .9rem 1.1rem 1rem; width: 27rem; } .mz-say .tabs { display: flex; flex-wrap: nowrap; gap: .35rem; } .mz-say .tabs button { flex: 1 1 auto; white-space: nowrap; border: 1.5px solid color-mix(in srgb, var(--bg) 35%, transparent); border-radius: .6rem; font-weight: 600; min-height: 2.75rem; padding: .2rem .5rem; } .mz-say .tabs button[aria-pressed='true'] { background: var(--bg); color: var(--text); } .mz-say.brief .shut { border: 0; font-size: 1.6rem; inset-inline-end: .5rem; line-height: 1; min-height: 2.75rem; min-width: 2.75rem; position: absolute; top: .3rem; } .mz-say.brief > p { padding-inline-end: 2.4rem; } .mz-say.brief > div { display: block; } .mz-say.brief .tabs { margin: .9rem 0 0; }
+.mz-say.brief p { max-height: min(46svh, 22rem); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; } .mz-say.brief p > span { display: block; }
+
+/* Small screens: a phone, a tablet held upright, a phone on its side. Nothing is pinned over the text. assets/ltr.js has the same query (FLOW) */
+@media (max-width: 899px), (max-height: 560px) {
+  :root { --lane: 0rem; --ground: calc(3.5rem + env(safe-area-inset-bottom)); }
+  .scene, .bench { display: block; } .lesson > :is(.scene, .bench) { max-width: 46rem; }
+  .step { min-height: 0; opacity: 1; padding-block: 1.5rem; } .step:last-child { margin-bottom: 2.5rem; } #living-book .step p { font-size: 1.16rem; }
+  .scene-pic { display: block; height: auto; margin: 0 calc(var(--edge) * -1 + .3rem) 1.3rem; position: relative; top: 0; } .scene-pic > svg { aspect-ratio: 4 / 3; height: auto; }
+  .pic-foot { align-items: center; display: flex; gap: .8rem; justify-content: space-between; min-height: 2.9rem; padding-inline: var(--edge); } .pic-foot .guide { justify-content: flex-start; padding: .2rem 0; text-align: start; }
+  .larger { background: none; border: 1px solid var(--line); border-radius: .6rem; color: var(--text); flex: none; font-size: 1.3rem; height: 2.75rem; line-height: 1; margin-inline-start: auto; padding: 0; width: 2.75rem; }
+  .scene-pic.big { background: var(--bg); height: auto; inset: 0; margin: 0; position: fixed; z-index: 1010; } .big .guide { display: none; } .big .larger { background: var(--panel); font-size: 1.9rem; inset-inline-end: .7rem; position: absolute; top: calc(.6rem + env(safe-area-inset-top)); z-index: 2; } .scene-pic.big > svg { aspect-ratio: auto; height: 100%; padding: 1rem; touch-action: none; } html.zoomed { overflow: hidden; }
+  .guide { font-size: 1.04rem; min-height: 0; padding: .5rem 1rem 0; } .guide:empty { display: none; } html[lang='fa'] .guide { line-height: 1.75; }
+  .bench-view, .bench-view.shell { display: block; height: auto; margin-top: 1.3rem; padding: 0; position: relative; top: 0; } .bench-view > svg { aspect-ratio: 640 / 300; height: auto; } .bench-view .screen { height: 17rem; } .bench-view .guide { min-height: 5.6rem; }
+  .advice { background: var(--soft); border-radius: var(--radius); border-top: 0; margin: 0 0 1.4rem; max-width: none; padding: .9rem 1rem; } .advice:empty { display: none; }
+  .term input { font-size: max(16px, 1rem); } #living-book .shell .tries button { font-size: .92rem; min-height: 2.75rem; }
+
+  /* The bar at the foot: where you are, how much is left, and Mirza at your thumb */
+  .soil::after { display: none; } .ground p { height: 3.3rem; padding-right: 9.6rem; } .ground::before { display: none; }
+  .mz { cursor: pointer; height: 45px; pointer-events: none; touch-action: manipulation; width: 40px; } .mz.playing { height: 52px; width: 46px; }
+  .ground .mz-ask { align-items: center; border: 1.5px solid var(--mirza); border-radius: .7rem; bottom: calc(.35rem + env(safe-area-inset-bottom)); color: var(--text); display: flex; font-weight: 600; font-size: 1rem; height: 2.6rem; justify-content: flex-end; overflow: visible; padding-inline: .7rem 3.2rem; direction: ltr; position: absolute; right: .6rem; width: 8.7rem; }
+  .mz-say, .mz-say.brief { bottom: calc(var(--ground) + .6rem); font-size: 1.06rem; left: .6rem; margin-inline: auto; max-width: 34rem; right: .6rem; top: auto; transform: none !important; width: auto; visibility: hidden; } .mz-say.on { visibility: visible; } .mz-say::after { display: none; } .mz-say.brief { box-shadow: 0 0 0 100vmax rgba(5, 5, 6, .55); }
+  html:has(.term input:focus) :is(.ground, .mz) { display: none; } html:has(#home) .mz-ask { display: none; } html:has(#home) .ground p { padding-right: 1rem; }
+  .mz-joke { align-items: center; color: var(--muted); display: flex; gap: .7rem; margin-top: 1.5rem; } .mz-joke svg { flex: none; width: 1.7rem; } #living-book .mz-joke p { font-size: 1.04rem; margin: 0; }
+}
+@media (orientation: portrait) and (max-width: 899px) { .scene-pic.big > svg { height: 100vw; left: 50%; max-width: none; padding: .8rem 3.6rem .8rem .8rem; position: absolute; top: 50%; transform: translate(-50%, -50%) rotate(90deg); width: 100svh; } }
+@media (min-width: 900px) and (min-height: 561px) { .mz-ask, .mz-joke { display: none; } }
+/* The header keeps its own size, so the button for the size of the text is always there, at every width and every size */
+.bk-head { gap: clamp(12px, 2.3vw, 34px); --head: 78px; } :root { --head: 78px; } .bk-head a, .bk-head button { font-size: 17px; min-height: 46px; } .bk-head .bk-brand { font-size: 23px; gap: 9px; } .bk-head .bk-brand b { font-size: 22px; } .bk-head .bk-version { font-size: 13px; } .bk-links { gap: 26px; } .bk-tools { gap: 16px; } .bk-tools .bk-icon { width: 38px; } .bk-tools svg { height: 21px; width: 21px; } .bk-tools .bk-aa { font-size: 20px !important; min-width: 38px; }
+@media (max-width: 1040px) { .bk-links a { display: none; } .bk-tools { gap: 8px; } .bk-head .bk-version { font-size: 11px; } }
+@media (max-width: 810px) { :root { --head: 66px; } .bk-tools :is(.bk-people, .bk-github) { display: none !important; } .bk-head a, .bk-head button { font-size: 15.5px; } .bk-tools { gap: 2px; } .bk-tools .bk-icon, .bk-tools .bk-aa { min-width: 40px; width: 40px; } }
+@media (max-width: 370px) { .bk-head { gap: 10px; padding-inline: 12px; } .bk-head .bk-brand { font-size: 19px; } .bk-head .bk-brand b { font-size: 19px; } .bk-head a, .bk-head button { font-size: 14.5px; } .bk-tools .bk-icon, .bk-tools .bk-aa { min-width: 34px; width: 34px; } }
+@media (max-height: 560px) { :root { --head: 54px; } .scene-pic:not(.big) > svg { aspect-ratio: auto; height: calc(100svh - var(--head) - var(--ground) - 1rem); min-height: 13rem; } }

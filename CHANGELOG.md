@@ -2,6 +2,15 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.3.0, 27 December 2026
+
+- **Phones.** Nothing is pinned over the text any more. Each picture and each terminal stands in the text, beside the words it belongs to. A button shows a picture on the whole screen. The bar at the foot is one line, with Mirza and “Explain”.
+- **Code where it is taught.** The complete code of a section stands right after its picture, followed by what it printed when we ran it. In Persian, Mirza explains it piece by piece, beside the code or above it. The end of a lesson no longer repeats the code.
+- **Experiments.** The end of each lesson, and of its notebook, says what to change, what you will see, and why it matters even when an AI agent writes the code. There are 38, and `check-notebooks.py --try` runs all of them.
+- **Mirza’s notes.** 50 hard passages have a sentence from daily life and an example. Press him for the plain version, a checklist, the words of the section, or a game.
+- **Size of the text:** small, medium or large, in the header.
+- **Rules.** CONTRIBUTING.md is new, AGENTS.md is for AI agents, issues and pull requests have forms, and `scripts/check.sh` runs all the checks.
+
 ## 1.2.4, 26 December 2026
 
 - The address says the language: `/en/` or `/fa/`, on every page. The language button changes the address and keeps your place. An address without a language opens the English page, and old links still work.

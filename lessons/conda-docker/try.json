@@ -1,0 +1,20 @@
+[
+ {
+  "file": "walk-in.sh",
+  "swap": [
+   "conda deactivate\n",
+   "conda deactivate\nwhich samtools || echo \"no samtools out here\"\n"
+  ],
+  "expect": "no samtools out here",
+  "en": [
+   "After you leave the room, ask for the tool again.",
+   "It answers “no samtools out here”. The tool lives only in its room.",
+   "Most “it works on my computer” stories begin here. Know which room you stand in before you repair anything."
+  ],
+  "fa": [
+   "بعد از بیرون اومدن از اتاق، دوباره سراغ ابزار رو بگیر.",
+   "می‌گه «no samtools out here». ابزار فقط توی اتاق خودشه.",
+   "بیشتر داستان‌های «روی کامپیوتر من کار می‌کنه» از همین‌جا شروع می‌شن. قبل از تعمیر، ببین توی کدوم اتاقی."
+  ]
+ }
+]

@@ -43,6 +43,46 @@ page-layout: custom
 
 :::::
 
+<!-- code of steady-state: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/modeling-simulation/steady-state.py"}
+def basin(inflow, k, level=0.0, hours=200, dt=0.1):
+    """change = inflow - k * level"""
+    path = [level]
+    for _ in range(int(hours / dt)):
+        level += (inflow - k * level) * dt
+        path.append(level)
+    return path
+
+print("k = 0.1 settles at", round(basin(10, 0.1)[-1], 1))
+print("k = 0.2 settles at", round(basin(10, 0.2)[-1], 1))
+
+# How long until half of the way? Only k decides
+for inflow, k in [(10, 0.1), (50, 0.1), (10, 0.2)]:
+    path = basin(inflow, k)
+    half = next(i for i, x in enumerate(path) if x >= path[-1] / 2) * 0.1
+    print(f"inflow {inflow}, k {k}: half way after {half:.1f} hours")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+k = 0.1 settles at 100.0
+k = 0.2 settles at 50.0
+inflow 10, k 0.1: half way after 6.9 hours
+inflow 50, k 0.1: half way after 6.9 hours
+inflow 10, k 0.2: half way after 3.5 hours
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-steady-state){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-steady-state){.back lang=fa}
+
+:::::
+
+<!-- code of steady-state: end -->
+
+
 ::::: {.scene fig="feedback"}
 
 ::: {.step v="0.04"}
@@ -72,6 +112,42 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of systems-biology: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/modeling-simulation/systems-biology.py"}
+# The cell makes less when it sees much product. But it sees the level of some time ago
+def loop(delay, steepness=6, hours=120, dt=0.05):
+    level = [0.2]
+    for i in range(int(hours / dt)):
+        old = level[max(0, i - int(delay / dt))]
+        made = 2 / (1 + old**steepness)
+        level.append(level[-1] + (made - level[-1]) * dt)
+    return level
+
+for delay, steepness in [(0, 6), (3, 6), (3, 1)]:
+    end = loop(delay, steepness)[-800:]           # the last 40 hours
+    wave = max(end) - min(end)
+    print(f"delay {delay} h, steepness {steepness}: level {min(end):.2f} to {max(end):.2f}",
+          "-> waves" if wave > 0.05 else "-> steady")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+delay 0 h, steepness 6: level 1.00 to 1.00 -> steady
+delay 3 h, steepness 6: level 0.13 to 1.93 -> waves
+delay 3 h, steepness 1: level 1.00 to 1.00 -> steady
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-systems-biology){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-systems-biology){.back lang=fa}
+
+:::::
+
+<!-- code of systems-biology: end -->
+
 
 ::::: {.scene fig="fold"}
 
@@ -103,153 +179,9 @@ page-layout: custom
 
 :::::
 
-::::: {.scene fig="dock"}
+<!-- code of molecular-modeling-and-dynamics: written by scripts/sync-code.py -->
 
-::: {.step v="0.1"}
-
-## [Close, but not too close.]{lang=en} [نزدیک، ولی نه زیادی نزدیک.]{lang=fa} {#computational-pharmacology-and-drug-design}
-
-[Many medicines work by sitting in a pocket of a protein. Far away, the two hardly feel each other. Bring the orange molecule closer.]{lang=en} [خیلی از داروها با نشستن توی یه جای خالی پروتئین کار می‌کنن. از دور، این دو تقریبا همدیگه رو حس نمی‌کنن. مولکول نارنجی رو نزدیک کن.]{lang=fa}
-
-:::
-
-::: {.step v="0.87"}
-
-[At the right distance the energy is lowest, and the molecule likes to stay. Push further and the two repel each other.]{lang=en} [توی فاصله مناسب، انرژی کمترین مقداره و مولکول می‌خواد بمونه. اگه بیشتر فشار بدی، دو تا همدیگه رو پس می‌زنن.]{lang=fa}
-
-[The curve has two parts. The pull comes from small, changing charges and grows as the molecules approach. The push appears when their electron clouds begin to overlap, and it rises like a wall. Charges, hydrogen bonds and water add to this. How tightly a drug sits is written as Kd: the concentration at which half of the pockets are full. Smaller is tighter: 1 nM is a thousand times tighter than 1 µM.]{lang=en} [این منحنی دو بخش داره. کشش از بارهای کوچیک و متغیر میاد و با نزدیک شدن بیشتر می‌شه. هل دادن وقتی شروع می‌شه که ابرهای الکترونی روی هم می‌افتن و مثل دیوار بالا می‌ره. بارها، پیوندهای هیدروژنی و آب هم بهش اضافه می‌شن. محکم نشستن دارو رو با Kd می‌نویسن: غلظتی که نصف فرورفتگی‌ها پر می‌شن. هر چی کوچیک‌تر، محکم‌تر: ۱ نانومولار هزار برابر محکم‌تر از ۱ میکرومولاره.]{lang=fa}
-
-:::
-
-::: {.step v="0.8"}
-
-[Computers try millions of molecules in this way. A good fit on the screen is only a candidate. It still has to work in a cell, and be safe in a person.]{lang=en} [کامپیوتر میلیون‌ها مولکول رو این‌جوری امتحان می‌کنه. جای‌گرفتن خوب روی صفحه فقط یه نامزد می‌سازه. هنوز باید توی سلول کار کنه و برای انسان بی‌خطر باشه.]{lang=fa}
-
-[The scores are rough. They often treat the protein as stiff and the water as an average, so they are better at throwing away bad molecules than at ranking good ones. And binding is only the first gate. The molecule must dissolve, pass into the cell, survive the liver and leave other proteins alone. Of the drugs that enter human trials, only about one in ten is finally approved.]{lang=en} [این امتیازها تقریبی‌ان. خیلی وقت‌ها پروتئین رو سفت و آب رو یه میانگین فرض می‌کنن، پس برای کنار گذاشتن مولکول‌های بد بهترن تا مرتب کردن خوب‌ها. چسبیدن هم فقط دروازه اوله. مولکول باید حل بشه، وارد سلول بشه، از کبد جون سالم به در ببره و کاری به پروتئین‌های دیگه نداشته باشه. از داروهایی که وارد آزمایش انسانی می‌شن، آخرش فقط حدود یکی از هر ده تا تایید می‌شه.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.scene fig="tree"}
-
-::: {.step v="0.15"}
-
-## [Copies slowly drift apart.]{lang=en} [نسخه‌ها آروم از هم دور می‌شن.]{lang=fa} {#computational-ecology-evolution-and-phylogenetics}
-
-[One word is copied again and again. Drag to let time pass.]{lang=en} [یه واژه بارها رونویسی می‌شه. بکش تا زمان بگذره.]{lang=fa}
-
-:::
-
-::: {.step v="1"}
-
-[Every line makes its own small mistakes and keeps them. Lines that separated recently still look alike.]{lang=en} [هر شاخه اشتباه‌های کوچیک خودش رو داره و نگهشان می‌داره. شاخه‌هایی که تازه جدا شدن هنوز شبیه همن.]{lang=fa}
-
-[Counting differences sounds easy: 3 changes in 100 letters, 6 in 100. But the same place can change twice, and even change back, so distant relatives look closer than they are. A model of change corrects for this. If you also know one date, for example from a fossil or from the day a virus sample was taken, differences can be turned into time. That is the molecular clock, and it does not tick equally fast in every branch.]{lang=en} [شمردن تفاوت‌ها آسون به نظر میاد: ۳ تغییر توی ۱۰۰ حرف، یا ۶ تا. ولی یه جا می‌تونه دو بار عوض بشه، حتی به حالت اول برگرده، پس فامیل‌های دور نزدیک‌تر از واقعیت دیده می‌شن. یه مدل تغییر این رو اصلاح می‌کنه. اگه یه تاریخ هم بدونی، مثلا از یه فسیل یا روز گرفتن نمونه ویروس، می‌تونی تفاوت رو به زمان تبدیل کنی. به این می‌گن ساعت مولکولی و توی همه شاخه‌ها با یه سرعت کار نمی‌کنه.]{lang=fa}
-
-:::
-
-::: {.step v="1"}
-
-[In real life we only see the words at the end. From them we work backwards and draw the [most likely tree](https://doi.org/10.1038/nrg3186). We do this for species, for viruses, and for the cells of a tumour.]{lang=en} [در واقعیت فقط واژه‌های آخر رو می‌بینیم. از روی اون‌ها به عقب برمی‌گردیم و [محتمل‌ترین درخت](https://doi.org/10.1038/nrg3186) رو می‌کشیم. این کار رو برای گونه‌ها، ویروس‌ها و سلول‌های یه تومور انجام می‌دیم.]{lang=fa}
-
-[The number of possible trees explodes: 3 for four species, 2,027,025 for ten. No program tries them all for a large set. It climbs step by step to better trees and can stop on a hill that is not the highest. So we repeat the work on reshuffled data and write on each branch how often it came back. A branch with 95 of 100 is solid. One with 40 is a guess, however beautiful the drawing.]{lang=en} [تعداد درخت‌های ممکن منفجر می‌شه: ۳ تا برای چهار گونه و ۲٬۰۲۷٬۰۲۵ تا برای ده گونه. برای داده بزرگ هیچ برنامه‌ای همه رو امتحان نمی‌کنه. قدم به قدم به سمت درخت بهتر بالا می‌ره و ممکنه روی تپه‌ای وایسه که بلندترین نیست. برای همین کار رو روی داده قاطی‌شده تکرار می‌کنیم و روی هر شاخه می‌نویسیم چند بار دوباره دیده شده. شاخه‌ای با ۹۵ از ۱۰۰ محکمه. با ۴۰ یه حدسه، نقاشیش هر چقدر هم قشنگ باشه.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.scene fig="epidemic"}
-
-::: {.step v="0.05"}
-
-## [One number decides.]{lang=en} [یه عدد تعیین می‌کنه.]{lang=fa} {#mathematical-modeling-of-biological-systems}
-
-[If each sick person infects fewer than one other person, the disease fades away by itself.]{lang=en} [اگه هر بیمار به‌طور میانگین کمتر از یه نفر رو مبتلا کنه، بیماری خودش خاموش می‌شه.]{lang=fa}
-
-[The simplest model has three boxes: people who can catch it, people who are ill, and people who are over it. Two speeds move people between the boxes: how fast it spreads and how fast people recover. Their ratio is R0, the number of new cases from one case when nobody is immune. With 0.8, a hundred cases give 80, then 64, then 51, and the outbreak burns out.]{lang=en} [ساده‌ترین مدل سه تا جعبه داره: کسایی که ممکنه بگیرن، کسایی که مریضن و کسایی که خوب شدن. دو سرعت آدم‌ها رو بین جعبه‌ها جابه‌جا می‌کنه: سرعت پخش و سرعت خوب شدن. نسبتشون R0 هست، یعنی وقتی هیچ‌کس ایمن نیست هر بیمار چند نفر دیگه رو مریض می‌کنه. با ۰٫۸، صد بیمار می‌شن ۸۰، بعد ۶۴، بعد ۵۱ و همه‌گیری خاموش می‌شه.]{lang=fa}
-
-:::
-
-::: {.step v="0.7"}
-
-[Above one, it grows. A small change in contacts makes a large change in the height of the wave.]{lang=en} [بالاتر از یه، رشد می‌کنه. تغییر کوچیکی توی تماس‌ها، ارتفاع موج رو خیلی عوض می‌کنه.]{lang=fa}
-
-[With 2, a hundred become 200, 400, 800. The wave turns when enough people are immune, and that share is 1 − 1 ÷ R0. For 2 it is half of the people, for 4 three quarters, and for measles, with values often given as 12 to 18, well above 90%. This is why one disease disappears with moderate vaccination and another comes back as soon as a few people skip it.]{lang=en} [با ۲، صد نفر می‌شن ۲۰۰، ۴۰۰، ۸۰۰. موج وقتی برمی‌گرده که به اندازه کافی آدم ایمن داشته باشیم و این سهم می‌شه ۱ منهای ۱ تقسیم بر R0. برای ۲ نصف مردمه، برای ۴ سه‌چهارم، و برای سرخک که عددش رو معمولا ۱۲ تا ۱۸ می‌گن، خیلی بالاتر از ۹۰ درصد. برای همین یه بیماری با واکسن زدن متوسط از بین می‌ره و یکی دیگه تا چند نفر واکسن نزنن برمی‌گرده.]{lang=fa}
-
-:::
-
-::: {.step v="0.35"}
-
-[The model leaves out age, places and habits. It does not predict tomorrow. It shows which push matters.]{lang=en} [این مدل سن، مکان و عادت‌ها رو کنار گذاشته. فردا رو پیش‌بینی نمی‌کنه. نشون می‌ده کدوم فشار اثر داره.]{lang=fa}
-
-[Use such a model to compare, not to foretell. Run it twice, once with 20% fewer contacts, and look at the difference between the two waves. Then change the numbers you are least sure of and see whether your conclusion survives. If it flips, you have learned which thing to measure next. That is often the best result a model can give.]{lang=en} [از همچین مدلی برای مقایسه استفاده کن، نه پیشگویی. دو بار اجراش کن، یه بار با ۲۰ درصد تماس کمتر، و فرق دو موج رو ببین. بعد عددهایی رو عوض کن که کمتر از بقیه ازشون مطمئنی و ببین نتیجه‌ات می‌مونه یا نه. اگه برعکس شد، فهمیدی بعد از این چی رو باید اندازه بگیری. خیلی وقت‌ها این بهترین جوابیه که یه مدل می‌تونه بده.]{lang=fa}
-
-:::
-
-:::::
-
-<!-- code: written by scripts/sync-code.py -->
-
-::::: {.plain .code-pack}
-
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
-
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
-
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb){.colab}]{lang=fa}
-
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
-
-[The files are in [`lessons/modeling-simulation/`](https://github.com/arashabadi/patoq/tree/main/lessons/modeling-simulation). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/modeling-simulation/`](https://github.com/arashabadi/patoq/tree/main/lessons/modeling-simulation) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
-
-### [Water comes in, water goes out.]{lang=en} [آب میاد، آب می‌ره.]{lang=fa}
-
-[Back to this section](#steady-state){.back lang=en} [برگرد به همین بخش](#steady-state){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-steady-state){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-steady-state){.back lang=fa}
-
-```{.python filename="lessons/modeling-simulation/steady-state.py"}
-def basin(inflow, k, level=0.0, hours=200, dt=0.1):
-    """change = inflow - k * level"""
-    path = [level]
-    for _ in range(int(hours / dt)):
-        level += (inflow - k * level) * dt
-        path.append(level)
-    return path
-
-print("k = 0.1 settles at", round(basin(10, 0.1)[-1], 1))
-print("k = 0.2 settles at", round(basin(10, 0.2)[-1], 1))
-
-# How long until half of the way? Only k decides
-for inflow, k in [(10, 0.1), (50, 0.1), (10, 0.2)]:
-    path = basin(inflow, k)
-    half = next(i for i, x in enumerate(path) if x >= path[-1] / 2) * 0.1
-    print(f"inflow {inflow}, k {k}: half way after {half:.1f} hours")
-```
-
-### [What if the news arrives late?]{lang=en} [اگه خبر دیر برسه چی؟]{lang=fa}
-
-[Back to this section](#systems-biology){.back lang=en} [برگرد به همین بخش](#systems-biology){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-systems-biology){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-systems-biology){.back lang=fa}
-
-```{.python filename="lessons/modeling-simulation/systems-biology.py"}
-# The cell makes less when it sees much product. But it sees the level of some time ago
-def loop(delay, steepness=6, hours=120, dt=0.05):
-    level = [0.2]
-    for i in range(int(hours / dt)):
-        old = level[max(0, i - int(delay / dt))]
-        made = 2 / (1 + old**steepness)
-        level.append(level[-1] + (made - level[-1]) * dt)
-    return level
-
-for delay, steepness in [(0, 6), (3, 6), (3, 1)]:
-    end = loop(delay, steepness)[-800:]           # the last 40 hours
-    wave = max(end) - min(end)
-    print(f"delay {delay} h, steepness {steepness}: level {min(end):.2f} to {max(end):.2f}",
-          "-> waves" if wave > 0.05 else "-> steady")
-```
-
-### [Why does a chain fold?]{lang=en} [چرا زنجیر تا می‌خوره؟]{lang=fa}
-
-[Back to this section](#molecular-modeling-and-dynamics){.back lang=en} [برگرد به همین بخش](#molecular-modeling-and-dynamics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-molecular-modeling-and-dynamics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-molecular-modeling-and-dynamics){.back lang=fa}
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/modeling-simulation/molecular-modeling-and-dynamics.py"}
 # A chain on a grid. O avoids water, w likes it. Two O side by side win one point
@@ -283,9 +215,54 @@ for y in range(max(q[1] for q in best), min(q[1] for q in best) - 1, -1):
 print("shapes of 100 blocks with 3 positions each:", f"{3**100:.0e}")
 ```
 
-### [Close, but not too close.]{lang=en} [نزدیک، ولی نه زیادی نزدیک.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#computational-pharmacology-and-drug-design){.back lang=en} [برگرد به همین بخش](#computational-pharmacology-and-drug-design){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-pharmacology-and-drug-design){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-pharmacology-and-drug-design){.back lang=fa}
+```{.default .printed}
+543 possible shapes, straight chain: 0 best: 3
+w O w
+O O w
+O w .
+shapes of 100 blocks with 3 positions each: 5e+47
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-molecular-modeling-and-dynamics){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-molecular-modeling-and-dynamics){.back lang=fa}
+
+:::::
+
+<!-- code of molecular-modeling-and-dynamics: end -->
+
+
+::::: {.scene fig="dock"}
+
+::: {.step v="0.1"}
+
+## [Close, but not too close.]{lang=en} [نزدیک، ولی نه زیادی نزدیک.]{lang=fa} {#computational-pharmacology-and-drug-design}
+
+[Many medicines work by sitting in a pocket of a protein. Far away, the two hardly feel each other. Bring the orange molecule closer.]{lang=en} [خیلی از داروها با نشستن توی یه جای خالی پروتئین کار می‌کنن. از دور، این دو تقریبا همدیگه رو حس نمی‌کنن. مولکول نارنجی رو نزدیک کن.]{lang=fa}
+
+:::
+
+::: {.step v="0.87"}
+
+[At the right distance the energy is lowest, and the molecule likes to stay. Push further and the two repel each other.]{lang=en} [توی فاصله مناسب، انرژی کمترین مقداره و مولکول می‌خواد بمونه. اگه بیشتر فشار بدی، دو تا همدیگه رو پس می‌زنن.]{lang=fa}
+
+[The curve has two parts. The pull comes from small, changing charges and grows as the molecules approach. The push appears when their electron clouds begin to overlap, and it rises like a wall. Charges, hydrogen bonds and water add to this. How tightly a drug sits is written as Kd: the concentration at which half of the pockets are full. Smaller is tighter: 1 nM is a thousand times tighter than 1 µM.]{lang=en} [این منحنی دو بخش داره. کشش از بارهای کوچیک و متغیر میاد و با نزدیک شدن بیشتر می‌شه. هل دادن وقتی شروع می‌شه که ابرهای الکترونی روی هم می‌افتن و مثل دیوار بالا می‌ره. بارها، پیوندهای هیدروژنی و آب هم بهش اضافه می‌شن. محکم نشستن دارو رو با Kd می‌نویسن: غلظتی که نصف فرورفتگی‌ها پر می‌شن. هر چی کوچیک‌تر، محکم‌تر: ۱ نانومولار هزار برابر محکم‌تر از ۱ میکرومولاره.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[Computers try millions of molecules in this way. A good fit on the screen is only a candidate. It still has to work in a cell, and be safe in a person.]{lang=en} [کامپیوتر میلیون‌ها مولکول رو این‌جوری امتحان می‌کنه. جای‌گرفتن خوب روی صفحه فقط یه نامزد می‌سازه. هنوز باید توی سلول کار کنه و برای انسان بی‌خطر باشه.]{lang=fa}
+
+[The scores are rough. They often treat the protein as stiff and the water as an average, so they are better at throwing away bad molecules than at ranking good ones. And binding is only the first gate. The molecule must dissolve, pass into the cell, survive the liver and leave other proteins alone. Of the drugs that enter human trials, only about one in ten is finally approved.]{lang=en} [این امتیازها تقریبی‌ان. خیلی وقت‌ها پروتئین رو سفت و آب رو یه میانگین فرض می‌کنن، پس برای کنار گذاشتن مولکول‌های بد بهترن تا مرتب کردن خوب‌ها. چسبیدن هم فقط دروازه اوله. مولکول باید حل بشه، وارد سلول بشه، از کبد جون سالم به در ببره و کاری به پروتئین‌های دیگه نداشته باشه. از داروهایی که وارد آزمایش انسانی می‌شن، آخرش فقط حدود یکی از هر ده تا تایید می‌شه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of computational-pharmacology-and-drug-design: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/modeling-simulation/computational-pharmacology-and-drug-design.py"}
 import numpy as np
@@ -307,9 +284,59 @@ for drug in (1, 10, 100, 1000):
     print(f"{drug:4} nM: {drug / (drug + kd):.0%} of the pockets are full")
 ```
 
-### [Copies slowly drift apart.]{lang=en} [نسخه‌ها آروم از هم دور می‌شن.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#computational-ecology-evolution-and-phylogenetics){.back lang=en} [برگرد به همین بخش](#computational-ecology-evolution-and-phylogenetics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-ecology-evolution-and-phylogenetics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-ecology-evolution-and-phylogenetics){.back lang=fa}
+```{.default .printed}
+3.2 Å:   2.52
+3.4 Å:   0.00
+3.8 Å:  -1.00
+5.0 Å:  -0.36
+8.0 Å:  -0.02
+best distance: 3.82 Å
+   1 nM: 9% of the pockets are full
+  10 nM: 50% of the pockets are full
+ 100 nM: 91% of the pockets are full
+1000 nM: 99% of the pockets are full
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-pharmacology-and-drug-design){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-pharmacology-and-drug-design){.back lang=fa}
+
+:::::
+
+<!-- code of computational-pharmacology-and-drug-design: end -->
+
+
+::::: {.scene fig="tree"}
+
+::: {.step v="0.15"}
+
+## [Copies slowly drift apart.]{lang=en} [نسخه‌ها آروم از هم دور می‌شن.]{lang=fa} {#computational-ecology-evolution-and-phylogenetics}
+
+[One word is copied again and again. Drag to let time pass.]{lang=en} [یه واژه بارها رونویسی می‌شه. بکش تا زمان بگذره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Every line makes its own small mistakes and keeps them. Lines that separated recently still look alike.]{lang=en} [هر شاخه اشتباه‌های کوچیک خودش رو داره و نگهشان می‌داره. شاخه‌هایی که تازه جدا شدن هنوز شبیه همن.]{lang=fa}
+
+[Counting differences sounds easy: 3 changes in 100 letters, 6 in 100. But the same place can change twice, and even change back, so distant relatives look closer than they are. A model of change corrects for this. If you also know one date, for example from a fossil or from the day a virus sample was taken, differences can be turned into time. That is the molecular clock, and it does not tick equally fast in every branch.]{lang=en} [شمردن تفاوت‌ها آسون به نظر میاد: ۳ تغییر توی ۱۰۰ حرف، یا ۶ تا. ولی یه جا می‌تونه دو بار عوض بشه، حتی به حالت اول برگرده، پس فامیل‌های دور نزدیک‌تر از واقعیت دیده می‌شن. یه مدل تغییر این رو اصلاح می‌کنه. اگه یه تاریخ هم بدونی، مثلا از یه فسیل یا روز گرفتن نمونه ویروس، می‌تونی تفاوت رو به زمان تبدیل کنی. به این می‌گن ساعت مولکولی و توی همه شاخه‌ها با یه سرعت کار نمی‌کنه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[In real life we only see the words at the end. From them we work backwards and draw the [most likely tree](https://doi.org/10.1038/nrg3186). We do this for species, for viruses, and for the cells of a tumour.]{lang=en} [در واقعیت فقط واژه‌های آخر رو می‌بینیم. از روی اون‌ها به عقب برمی‌گردیم و [محتمل‌ترین درخت](https://doi.org/10.1038/nrg3186) رو می‌کشیم. این کار رو برای گونه‌ها، ویروس‌ها و سلول‌های یه تومور انجام می‌دیم.]{lang=fa}
+
+[The number of possible trees explodes: 3 for four species, 2,027,025 for ten. No program tries them all for a large set. It climbs step by step to better trees and can stop on a hill that is not the highest. So we repeat the work on reshuffled data and write on each branch how often it came back. A branch with 95 of 100 is solid. One with 40 is a guess, however beautiful the drawing.]{lang=en} [تعداد درخت‌های ممکن منفجر می‌شه: ۳ تا برای چهار گونه و ۲٬۰۲۷٬۰۲۵ تا برای ده گونه. برای داده بزرگ هیچ برنامه‌ای همه رو امتحان نمی‌کنه. قدم به قدم به سمت درخت بهتر بالا می‌ره و ممکنه روی تپه‌ای وایسه که بلندترین نیست. برای همین کار رو روی داده قاطی‌شده تکرار می‌کنیم و روی هر شاخه می‌نویسیم چند بار دوباره دیده شده. شاخه‌ای با ۹۵ از ۱۰۰ محکمه. با ۴۰ یه حدسه، نقاشیش هر چقدر هم قشنگ باشه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of computational-ecology-evolution-and-phylogenetics: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/modeling-simulation/computational-ecology-evolution-and-phylogenetics.py"}
 import math
@@ -341,9 +368,57 @@ for n in (4, 10):
     print(n, "species:", math.prod(range(1, 2 * n - 4, 2)), "trees")
 ```
 
-### [One number decides.]{lang=en} [یه عدد تعیین می‌کنه.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#mathematical-modeling-of-biological-systems){.back lang=en} [برگرد به همین بخش](#mathematical-modeling-of-biological-systems){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-mathematical-modeling-of-biological-systems){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-mathematical-modeling-of-biological-systems){.back lang=fa}
+```{.default .printed}
+join mirza and sara at 0.049
+join omid and roya at 0.049
+join (mirza,sara) and (omid,roya) at 0.221
+tree: ((mirza,sara),(omid,roya))
+4 species: 3 trees
+10 species: 2027025 trees
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-ecology-evolution-and-phylogenetics){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-computational-ecology-evolution-and-phylogenetics){.back lang=fa}
+
+:::::
+
+<!-- code of computational-ecology-evolution-and-phylogenetics: end -->
+
+
+::::: {.scene fig="epidemic"}
+
+::: {.step v="0.05"}
+
+## [One number decides.]{lang=en} [یه عدد تعیین می‌کنه.]{lang=fa} {#mathematical-modeling-of-biological-systems}
+
+[If each sick person infects fewer than one other person, the disease fades away by itself.]{lang=en} [اگه هر بیمار به‌طور میانگین کمتر از یه نفر رو مبتلا کنه، بیماری خودش خاموش می‌شه.]{lang=fa}
+
+[The simplest model has three boxes: people who can catch it, people who are ill, and people who are over it. Two speeds move people between the boxes: how fast it spreads and how fast people recover. Their ratio is R0, the number of new cases from one case when nobody is immune. With 0.8, a hundred cases give 80, then 64, then 51, and the outbreak burns out.]{lang=en} [ساده‌ترین مدل سه تا جعبه داره: کسایی که ممکنه بگیرن، کسایی که مریضن و کسایی که خوب شدن. دو سرعت آدم‌ها رو بین جعبه‌ها جابه‌جا می‌کنه: سرعت پخش و سرعت خوب شدن. نسبتشون R0 هست، یعنی وقتی هیچ‌کس ایمن نیست هر بیمار چند نفر دیگه رو مریض می‌کنه. با ۰٫۸، صد بیمار می‌شن ۸۰، بعد ۶۴، بعد ۵۱ و همه‌گیری خاموش می‌شه.]{lang=fa}
+
+:::
+
+::: {.step v="0.7"}
+
+[Above one, it grows. A small change in contacts makes a large change in the height of the wave.]{lang=en} [بالاتر از یه، رشد می‌کنه. تغییر کوچیکی توی تماس‌ها، ارتفاع موج رو خیلی عوض می‌کنه.]{lang=fa}
+
+[With 2, a hundred become 200, 400, 800. The wave turns when enough people are immune, and that share is 1 − 1 ÷ R0. For 2 it is half of the people, for 4 three quarters, and for measles, with values often given as 12 to 18, well above 90%. This is why one disease disappears with moderate vaccination and another comes back as soon as a few people skip it.]{lang=en} [با ۲، صد نفر می‌شن ۲۰۰، ۴۰۰، ۸۰۰. موج وقتی برمی‌گرده که به اندازه کافی آدم ایمن داشته باشیم و این سهم می‌شه ۱ منهای ۱ تقسیم بر R0. برای ۲ نصف مردمه، برای ۴ سه‌چهارم، و برای سرخک که عددش رو معمولا ۱۲ تا ۱۸ می‌گن، خیلی بالاتر از ۹۰ درصد. برای همین یه بیماری با واکسن زدن متوسط از بین می‌ره و یکی دیگه تا چند نفر واکسن نزنن برمی‌گرده.]{lang=fa}
+
+:::
+
+::: {.step v="0.35"}
+
+[The model leaves out age, places and habits. It does not predict tomorrow. It shows which push matters.]{lang=en} [این مدل سن، مکان و عادت‌ها رو کنار گذاشته. فردا رو پیش‌بینی نمی‌کنه. نشون می‌ده کدوم فشار اثر داره.]{lang=fa}
+
+[Use such a model to compare, not to foretell. Run it twice, once with 20% fewer contacts, and look at the difference between the two waves. Then change the numbers you are least sure of and see whether your conclusion survives. If it flips, you have learned which thing to measure next. That is often the best result a model can give.]{lang=en} [از همچین مدلی برای مقایسه استفاده کن، نه پیشگویی. دو بار اجراش کن، یه بار با ۲۰ درصد تماس کمتر، و فرق دو موج رو ببین. بعد عددهایی رو عوض کن که کمتر از بقیه ازشون مطمئنی و ببین نتیجه‌ات می‌مونه یا نه. اگه برعکس شد، فهمیدی بعد از این چی رو باید اندازه بگیری. خیلی وقت‌ها این بهترین جوابیه که یه مدل می‌تونه بده.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of mathematical-modeling-of-biological-systems: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/modeling-simulation/mathematical-modeling-of-biological-systems.py"}
 def wave(r0, days_ill=5, people=10_000, days=400, dt=0.1):
@@ -364,6 +439,74 @@ for r0 in (0.8, 1.5, 2.0, 4.0):
 # The question the model is good for: what do 20% fewer contacts change?
 print("R0 2.0 with 20% fewer contacts:", wave(2.0 * 0.8))
 ```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+R0 0.8: at most    10 ill at once,    49 in all, immune share needed: none
+R0 1.5: at most   639 ill at once,  5845 in all, immune share needed: 33%
+R0 2.0: at most  1547 ill at once,  7983 in all, immune share needed: 50%
+R0 4.0: at most  4077 ill at once,  9811 in all, immune share needed: 75%
+R0 2.0 with 20% fewer contacts: (821, 6436)
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-mathematical-modeling-of-biological-systems){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb#scrollTo=section-mathematical-modeling-of-biological-systems){.back lang=fa}
+
+:::::
+
+<!-- code of mathematical-modeling-of-biological-systems: end -->
+
+
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
+
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
+
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb){.colab}]{lang=fa}
+
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
+
+:::: {.tries-list}
+
+- [**Shorten the delay from 3 hours to 1.**]{lang=en} [**تاخیر رو از ۳ ساعت به ۱ ساعت کم کن.**]{lang=fa}
+
+  ```{.default filename="systems-biology.py"}
+  - (3, 6), (3, 1)]
+  + (1, 6), (3, 1)]
+  ```
+
+  [The waves are still there, but smaller: from 0.59 to 1.47 instead of 0.13 to 1.93.]{lang=en} [موج‌ها هنوز هستن ولی کوچیک‌تر: از ۰٫۵۹ تا ۱٫۴۷ به‌جای ۰٫۱۳ تا ۱٫۹۳.]{lang=fa}
+
+  [Before you change a number, say what you expect. A model teaches you most in the moment when it disagrees with you.]{.why lang=en} [قبل از عوض کردن یه عدد بگو منتظر چی هستی. مدل وقتی بیشتر یادت می‌ده که با حدست جور درنیاد.]{.why lang=fa}
+
+- [**Try 20% fewer contacts for a weaker disease, with R0 of 1.2.**]{lang=en} [**۲۰٪ تماس کمتر رو روی یه بیماری ضعیف‌تر با R0 برابر ۱٫۲ امتحان کن.**]{lang=fa}
+
+  ```{.default filename="mathematical-modeling-of-biological-systems.py"}
+  - wave(2.0 * 0.8)
+  + wave(1.2 * 0.8)
+  ```
+
+  [There is no wave: never more than 10 ill at once and 198 in all. With R0 of 2 the same rule still left 6,436 ill.]{lang=en} [موجی در کار نیست: هیچ‌وقت بیشتر از ۱۰ بیمار هم‌زمان نداری و کلا ۱۹۸ نفر. با R0 برابر ۲، همین کار هنوز ۶۴۳۶ بیمار می‌ذاشت.]{lang=fa}
+
+  [The same action can be enough or nearly useless. It depends on which side of one you land.]{.why lang=en} [یه کار یکسان می‌تونه کافی باشه یا تقریبا بی‌فایده. بستگی داره کدوم طرف عدد یک بیفتی.]{.why lang=fa}
+
+- [**Make every block one that likes water.**]{lang=en} [**همه قطعه‌ها رو آب‌دوست کن.**]{lang=fa}
+
+  ```{.default filename="molecular-modeling-and-dynamics.py"}
+  - chain = "OwOwwOwO"
+  + chain = "wwwwwwww"
+  ```
+
+  [The best shape wins 0 points, so the straight chain is as good as any other. Nothing pulls it together.]{lang=en} [بهترین شکل ۰ امتیاز می‌گیره، پس زنجیر صاف هم به خوبی بقیه‌ست. چیزی جمعش نمی‌کنه.]{lang=fa}
+
+  [The rule was there, but the sequence decides whether it matters. A model shows you which part does the work.]{.why lang=en} [قانون سر جاش بود، ولی این توالیه که تعیین می‌کنه به کار بیاد یا نه. مدل نشونت می‌ده کار رو کی انجام می‌ده.]{.why lang=fa}
+
+::::
+
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb) also runs in Jupyter. The files are in [`lessons/modeling-simulation/`](https://github.com/arashabadi/patoq/tree/main/lessons/modeling-simulation). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12, NumPy 2.2.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/modeling-simulation.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/modeling-simulation/`](https://github.com/arashabadi/patoq/tree/main/lessons/modeling-simulation) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
 :::::
 

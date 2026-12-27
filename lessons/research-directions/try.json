@@ -1,0 +1,38 @@
+[
+ {
+  "file": "ai-reads-tablets.py",
+  "swap": [
+   "rng.uniform(size=1000) < sure",
+   "rng.uniform(size=1000) < sure * 0.7"
+  ],
+  "expect": "249 signs, 63% of them right",
+  "en": [
+   "Make the machine too proud: it is right less often than it says.",
+   "Above 0.80 only 63% are right, not 90%. The machine sounds exactly as sure as before.",
+   "An AI that sounds certain is not a measurement of certainty. Test its confidence on answers you know."
+  ],
+  "fa": [
+   "ماشین رو زیادی مغرور کن: کمتر از چیزی که می‌گه درست بگه.",
+   "بالای ۰٫۸۰ فقط ۶۳٪ درسته، نه ۹۰٪. لحنش درست به همون مطمئنی قبله.",
+   "اینکه هوش مصنوعی مطمئن حرف بزنه، اندازه‌گیری اطمینان نیست. اعتمادش رو با جواب‌هایی که می‌دونی امتحان کن."
+  ]
+ },
+ {
+  "file": "check-ai.py",
+  "swap": [
+   "cells + [cells[0]]",
+   "cells + cells[:100]"
+  ],
+  "expect": "rows: 1100  donors: 2",
+  "en": [
+   "Copy a whole donor twice, not just one row.",
+   "There are 1,100 rows, but still 2 donors and 1,000 different cells.",
+   "Counting rows is the easiest mistake, for people and for agents. Ask for the number of independent things."
+  ],
+  "fa": [
+   "به‌جای یه ردیف، یه اهداکننده رو کامل دو بار کپی کن.",
+   "۱۱۰۰ ردیف داری، ولی هنوز ۲ اهداکننده و ۱۰۰۰ سلول متفاوت.",
+   "شمردن ردیف‌ها راحت‌ترین اشتباهه، هم برای آدم هم برای ایجنت. تعداد چیزهای مستقل رو بپرس."
+  ]
+ }
+]

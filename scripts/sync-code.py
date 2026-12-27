@@ -8,7 +8,9 @@
 
 Every file in lessons/<page>/ belongs to the section of the same name: the file
 lessons/terminal/find-lines.sh goes under the heading that ends with {#find-lines}.
-The block between the two markers below is written by this script; do not edit it by hand.
+The code stands right after the picture or the terminal of its section. What it printed comes from outputs.json,
+and the experiments at the end of the lesson and of the notebook from try.json, in the same folder.
+The blocks between the markers are written by this script; do not edit them by hand.
 Run scripts/check-code.sh to run the same files.
 """
 import json
@@ -91,54 +93,104 @@ def headings(text):
 
 def lesson_files(page):
     """Every file of a lesson. A shell script comes last, because it uses the others"""
-    files = [f for f in (ROOT / 'lessons' / page).glob('*.*') if f.name != 'order.txt']
+    files = [f for f in (ROOT / 'lessons' / page).glob('*.*') if f.name != 'order.txt' and f.suffix != '.json']
     return sorted(files, key=lambda f: (f.suffix == '.sh', f.name))
 
 
+def shown(page, file):
+    """What the file printed when we ran its notebook: lessons/<page>/outputs.json, written by check-notebooks.py --save"""
+    saved = ROOT / 'lessons' / page / 'outputs.json'
+    all_ = json.loads(saved.read_text()) if saved.exists() else {}
+    name = re.sub(r'[^\w-]+', '-', file.name)
+    return all_.get(name + '-run') or all_.get(name) or ''
+
+
+def section(page, anchor, group):
+    """The code of one section, with what it printed. It stands right after the words and the picture of that section"""
+    out = [f'<!-- code of {anchor}: written by scripts/sync-code.py -->', '', '::::: {.plain .code-here}', '']
+    for file in group:
+        lang = LANG.get(''.join(file.suffixes[-1:]), 'bash')
+        name = file.name if not file.name.endswith('.Dockerfile') else 'Dockerfile'
+        out += [f'```{{.{lang} filename="lessons/{page}/{name}"}}', file.read_text().rstrip('\n'), '```', '']
+        why, text = not_run(file), shown(page, file)
+        if why:
+            out += [f'[We have not run this one: it needs {why[0]}.]{{lang=en}} '
+                    f'[این یکی رو خودمون اجرا نکردیم، چون {why[1]} می‌خواد.]{{lang=fa}}', '']
+        elif text:
+            out += ['[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}', '',
+                    '```{.default .printed}', text, '```', '']
+    out += [f'[Run it in Colab]({COLAB}/{page}.ipynb#scrollTo=section-{anchor}){{.back lang=en}} '
+            f'[توی کولب اجراش کن]({COLAB}/{page}.ipynb#scrollTo=section-{anchor}){{.back lang=fa}}', '',
+            ':::::', '', f'<!-- code of {anchor}: end -->', '']
+    return out
+
+
+def experiments(page):
+    """lessons/<page>/try.json: what to change in the notebook, what you will see, and why it matters. check-notebooks.py --try tests them"""
+    file = ROOT / 'lessons' / page / 'try.json'
+    return json.loads(file.read_text()) if file.exists() else []
+
+
+def place(page, text):
+    """Puts the code of every section behind the picture or the terminal of that section"""
+    text = re.sub(r'\n<!-- code of ([\w-]+): written by scripts/sync-code\.py -->.*?<!-- code of \1: end -->\n\n?', '', text, flags=re.S)
+    groups = {}
+    for file in lesson_files(page):
+        groups.setdefault(re.sub(r'-\d+$', '', file.name.split('.')[0]), []).append(file)
+    lines, out, stack, code, waiting = text.split('\n'), [], [], False, None  # stack: the open ::: blocks
+    for line in lines:
+        if line.startswith('```'):
+            code = not code
+        head = None if code else re.match(r'^(#{2,3}) .*\{#([\w-]+)\}\s*$', line)
+        closing = not code and re.match(r'^:{3,}\s*$', line)
+        if waiting and waiting[1] is None and (head or (closing and len(stack) == waiting[2])):  # a section without a picture ends here
+            out += [''] + section(page, waiting[0], groups[waiting[0]]); waiting = None
+        out.append(line)
+        if code:
+            continue
+        if re.match(r'^:{3,}\s*(\{.*\}|\w+)\s*$', line):
+            stack.append(line)
+        elif closing and stack:
+            stack.pop()
+            if waiting and waiting[1] is not None and len(stack) == waiting[1]:
+                out += [''] + section(page, waiting[0], groups[waiting[0]]); waiting = None
+        if head and head[2] in groups:
+            deep = next((i for i, q in enumerate(stack) if re.search(r'\.(scene|bench)', q)), None)
+            waiting = (head[2], deep, len(stack))
+    return '\n'.join(out), [a for a in groups if f'<!-- code of {a}: end -->' not in '\n'.join(out)]
+
+
 def block(page, text, v):
-    names = headings(text)
+    """The end of the lesson: its notebook, and what to change in it"""
     files = lesson_files(page)
     if not files:
         return None
-    order = {a: i for i, a in enumerate(names)}
-    groups = {}
-    for file in files:
-        anchor = re.sub(r'-\d+$', '', file.name.split('.')[0])
-        groups.setdefault(anchor, []).append(file)
     rooms, names_used = tools(files, v)
     folder = f'[`lessons/{page}/`](https://github.com/arashabadi/patoq/tree/main/lessons/{page})'
     room_en = f' To make the room for it, use {" and ".join("`" + r + "`" for r in rooms)}.' if rooms else ''
     room_fa = f' محیطش رو با {" و ".join("`" + r + "`" for r in rooms)} بساز.' if rooms else ''
     out = [START, '', '::::: {.plain .code-pack}', '',
-           '## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}', '',
-           f'[Complete code for the sections above, ready to copy. We ran it with {", ".join(names_used)}.]{{lang=en}} '
-           f'[کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: {"، ".join(names_used)}. '
-           f'آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{{lang=fa}}', '',
-           f'[[Run all of it in Google Colab]({COLAB}/{page}.ipynb){{.colab}}]{{lang=en}} '
-           f'[[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن]({COLAB}/{page}.ipynb){{.colab}}]{{lang=fa}}', '',
-           f'[Colab is a free notebook in your browser. You need a Google account and no installation. The same '
-           f'[notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/{page}.ipynb) also runs in Jupyter.]{{lang=en}} '
-           f'[کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین '
-           f'[نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/{page}.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{{lang=fa}}', '',
-           f'[The files are in {folder}.{room_en}]{{lang=en}} [فایل‌ها توی {folder} هستن.{room_fa}]{{lang=fa}}', '']
-
-    for anchor, group in sorted(groups.items(), key=lambda q: order.get(q[0], 99)):
-        en, fa = names.get(anchor, (anchor, anchor))
-        out += [f'### [{en}]{{lang=en}} [{fa}]{{lang=fa}}', '',
-                f'[Back to this section](#{anchor}){{.back lang=en}} '
-                f'[برگرد به همین بخش](#{anchor}){{.back lang=fa}} '
-                f'[Run in Colab]({COLAB}/{page}.ipynb#scrollTo=section-{anchor}){{.back lang=en}} '
-                f'[اجرا توی کولب]({COLAB}/{page}.ipynb#scrollTo=section-{anchor}){{.back lang=fa}}', '']
-        for file in group:
-            lang = LANG.get(''.join(file.suffixes[-1:]), 'bash')
-            name = file.name if not file.name.endswith('.Dockerfile') else 'Dockerfile'
-            why = not_run(file)
-            if why:
-                out += [f'[We have not run this one: it needs {why[0]}.]{{lang=en}} '
-                        f'[این یکی رو خودمون اجرا نکردیم، چون {why[1]} می‌خواد.]{{lang=fa}}', '']
-            out += [f'```{{.{lang} filename="lessons/{page}/{name}"}}',
-                    file.read_text().rstrip('\n'), '```', '']
-    out += [':::::', '', END, '']
+           '## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}', '',
+           '[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} '
+           '[همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}', '',
+           f'[[Open the notebook in Colab]({COLAB}/{page}.ipynb){{.colab}}]{{lang=en}} '
+           f'[[نوت‌بوک رو توی کولب باز کن]({COLAB}/{page}.ipynb){{.colab}}]{{lang=fa}}', '']
+    tries = experiments(page)
+    if tries:
+        out += ['[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} '
+                '[اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}', '', ':::: {.tries-list}', '']
+        for q in tries:
+            old, new = q['swap']
+            out += [f'- [**{q["en"][0]}**]{{lang=en}} [**{q["fa"][0]}**]{{lang=fa}}', '',
+                    f'  ```{{.default filename="{q["file"]}"}}', *('  - ' + l for l in old.split('\n')), *('  + ' + l for l in new.split('\n')), '  ```', '',
+                    f'  [{q["en"][1]}]{{lang=en}} [{q["fa"][1]}]{{lang=fa}}', '',
+                    f'  [{q["en"][2]}]{{.why lang=en}} [{q["fa"][2]}]{{.why lang=fa}}', '']
+        out += ['::::', '']
+    out += [f'[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/{page}.ipynb) '
+            f'also runs in Jupyter. The files are in {folder}.{room_en} We ran them with {", ".join(names_used)}.]{{lang=en}} '
+            f'[کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/{page}.ipynb) '
+            f'توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی {folder} هستن.{room_fa} با این نسخه‌ها اجراشون کردیم: {"، ".join(names_used)}.]{{lang=fa}}', '',
+            ':::::', '', END, '']
     return '\n'.join(out)
 
 
@@ -253,6 +305,15 @@ def notebook(page, text, v):
         out.append(cell('markdown', 'section-' + anchor, f'## [{names[anchor][0]}]({SITE}/{page}.html#{anchor})'))
         for file in group:
             out += code_cells(file, group)
+    tries = experiments(page)
+    if tries:
+        out.append(cell('markdown', 'change-it', '## Now change it yourself\n\nFirst guess what will happen. Then make the change in the cell above, run it, and compare. '
+                        'A wrong guess teaches the most.\n\n**Why, if an AI agent can write this code?** An agent gives you an answer. You must still see whether the answer can be true. '
+                        'These small experiments build that sense.'))
+        for i, q in enumerate(tries, 1):
+            old, new = q['swap']
+            out.append(cell('markdown', f'try-{i}', f'**{i}. {q["en"][0]}**\n\nIn the cell of `{q["file"]}`:\n\n```diff\n' + '\n'.join('- ' + l for l in old.split('\n')) + '\n' + '\n'.join('+ ' + l for l in new.split('\n'))
+                            + f'\n```\n\n<details><summary>What you should see</summary>\n\n{q["en"][1]}\n\n{q["en"][2]}\n\n</details>'))
     return json.dumps({'cells': out, 'metadata': {
         'colab': {'name': f'{page}.ipynb', 'provenance': []},
         'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
@@ -263,7 +324,7 @@ def take(page):
     """Bring the cells of an edited notebook back into lessons/<page>/"""
     book = json.loads((ROOT / 'notebooks' / f'{page}.ipynb').read_text())
     folder, section, changed = ROOT / 'lessons' / page, None, []
-    known = {re.sub(r'[^\w-]+', '-', f.name): f for f in folder.glob('*.*') if f.name != 'order.txt'}
+    known = {re.sub(r'[^\w-]+', '-', f.name): f for f in folder.glob('*.*') if f.name != 'order.txt' and f.suffix != '.json'}
     for c in book['cells']:
         name, source = c.get('id') or c['metadata'].get('id', ''), ''.join(c['source']).rstrip('\n')
         head = re.search(rf'{re.escape(page)}\.html#([\w-]+)\)', source) if c['cell_type'] == 'markdown' else None
@@ -312,6 +373,9 @@ def main():
                     break
             else:
                 continue
+        new, lost = place(page, new)
+        if lost:
+            print(f'{page}: no section for {lost}')
         if new != text:
             stale.append(page)
             if not check:

@@ -1,4 +1,4 @@
-// The reading engine. Text scrolls, the picture stays and follows it. Dragging the picture is the only control.
+// The reading engine. On a wide screen the text scrolls and the picture stays beside it. On a small one each picture stands in the text.
 // A scene in a page:  ::: {.scene fig="name"}  with steps  :::: {.step v="0.4"}.  The pictures live in figures.js.
 (() => {
   'use strict';
@@ -46,26 +46,41 @@
     return current;
   };
 
-  for (const box of document.querySelectorAll('.scene')) {
-    const fig = FIG[box.dataset.fig]; if (!fig) continue;
-    const pic = document.createElement('div'), steps = [...box.querySelectorAll('.step')]; pic.className = 'scene-pic';
-    pic.innerHTML = '<svg viewBox="0 0 640 480" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100"></svg>'; box.prepend(pic); const guide = window.mirzaGuide(tip(box.dataset.fig, 0)); pic.append(guide.row);
-    // what to do about where you stand: beside the picture on a wide screen, under the reading on a narrow one
-    let advice = null;
-    if (fig.advice) {
-      advice = document.createElement('div'); advice.className = 'advice'; advice.setAttribute('aria-live', 'polite');
-      // wide: beside the picture. narrow: at the end of the reading, where the figure's story ends.
-      // It stays in one place: a box that moves between the steps pushes the text about while you scroll.
-      const narrow = matchMedia('(max-width: 899px)'), place = () => (narrow.matches ? box : pic).append(advice);
-      place(); narrow.addEventListener('change', place);
+  // On a wide screen one picture stays beside the whole passage and follows it.
+  // On a small screen (FLOW) nothing is pinned: every step that changes the picture has its own, in the text, right where it is explained.
+  const FLOW = window.FLOW;
+  function build() {
+    scenes.length = 0; document.querySelectorAll('.scene > .scene-pic, .step > .scene-pic, .scene > .advice').forEach((e) => e.remove());
+    for (const box of document.querySelectorAll('.scene')) {
+      const fig = FIG[box.dataset.fig], steps = [...box.querySelectorAll('.step')]; if (!fig) continue; if (!FLOW.matches) { view(box, fig, steps, 0, true); continue; }
+      const v = (i) => +(steps[i].dataset.v ?? .3), look = (i) => fig.draw(window.figureState(v(i), i)), starts = steps.map((_, i) => i).filter((i) => !i || look(i) !== look(i - 1));
+      starts.forEach((i, n) => view(box, fig, steps, i, n === starts.length - 1));
     }
-    const svg = pic.firstChild, s = Object.assign(window.figureState(+(steps[0]?.dataset.v ?? .3), 0), { box, svg, fig, steps, guide, advice, vel: 0, goal: null, dirty: true, seen: false, held: false });
+  }
+  function view(box, fig, steps, first, end) {
+    const pic = document.createElement('div'), flow = FLOW.matches, v = (i) => +(steps[i]?.dataset.v ?? .3), q = window.TIPS?.[box.dataset.fig]; pic.className = 'scene-pic';
+    pic.innerHTML = '<svg viewBox="0 0 640 480" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100"></svg>'; const h = flow && steps[first].querySelector(':scope > h2'); if (h) h.after(pic); else (flow ? steps[first] : box).prepend(pic);
+    const guide = window.mirzaGuide(!flow || !first || typeof q?.[0] !== 'string' ? tip(box.dataset.fig, first) : null); pic.append(guide.row);
+    let advice = null; // what to do about where you stand: under the picture, after its last step
+    if (fig.advice && end) { advice = document.createElement('div'); advice.className = 'advice'; advice.setAttribute('aria-live', 'polite'); (flow ? box : pic).append(advice); }
+    // in the text a picture begins as the one before it looked, and changes in front of the reader
+    const svg = pic.firstChild, s = Object.assign(window.figureState(v(flow ? Math.max(0, first - 1) : first), flow ? Math.max(0, first - 1) : 0), { box, pic, svg, fig, steps, first, flow, guide, advice, vel: 0, goal: null, dirty: true, seen: false, held: false });
     scenes.push(s);
-    const point = (e) => { const r = svg.getBoundingClientRect(), z = Math.min(r.width / 640, r.height / 480); return [(e.clientX - r.left - (r.width - 640 * z) / 2) / z, (e.clientY - r.top - (r.height - 480 * z) / 2) / z]; };
-    const move = (e) => { const [x, y] = point(e); s.goal = null; s.vel = 0; box.classList.add('touched'); if (fig.grab && y < 415) fig.grab(s, x, y); else s.v = clamp((x - 70) / 500); wake(s); };
-    svg.addEventListener('pointerdown', (e) => { if (e.button) return; s.held = true; svg.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') { e.preventDefault(); svg.focus({ preventScroll: true }); } move(e); });
-    svg.addEventListener('pointermove', (e) => { if (s.held) move(e); }); for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { s.held = false; });
+    const point = (e) => { const r = svg.getBoundingClientRect(), turned = pic.classList.contains('big') && innerHeight > innerWidth, w = turned ? r.height : r.width, t = turned ? r.width : r.height, a = turned ? e.clientY - r.top : e.clientX - r.left, b = turned ? r.right - e.clientX : e.clientY - r.top, z = Math.min(w / 640, t / 480); return [(a - (w - 640 * z) / 2) / z, (b - (t - 480 * z) / 2) / z]; };
+    const move = (e) => { const [x, y] = point(e); s.goal = null; s.vel = 0; s.ready = true; box.classList.add('touched'); if (fig.grab && y < 415) fig.grab(s, x, y); else s.v = clamp((x - 70) / 500); wake(s); };
+    // A finger that only scrolls past must not move the picture: it counts after a clear pull to the side, or as a tap
+    let from = null;
+    svg.addEventListener('pointerdown', (e) => { if (e.button) return; if (e.pointerType === 'touch' && !pic.classList.contains('big')) { from = [e.clientX, e.clientY]; return; } s.held = true; svg.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') { e.preventDefault(); svg.focus({ preventScroll: true }); } move(e); });
+    svg.addEventListener('pointermove', (e) => { if (from && Math.abs(e.clientX - from[0]) > 7) { from = null; s.held = true; svg.setPointerCapture(e.pointerId); } if (s.held) move(e); });
+    svg.addEventListener('pointerup', (e) => { if (from) move(e); from = null; s.held = false; }); svg.addEventListener('pointercancel', () => { from = null; s.held = false; });
     svg.addEventListener('keydown', (e) => { const d = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05 }[e.key]; if (!d) return; e.preventDefault(); s.goal = null; s.vel = 0; s.v = clamp(s.v + d); s.pos = null; wake(s); });
+    if (!flow) return;
+    // The whole screen for one picture. Held upright, the picture lies on its side, so it is about twice as large
+    const large = document.createElement('button'); large.type = 'button'; large.className = 'larger'; let hole = null;
+    const label = () => { const on = !!hole; large.textContent = on ? '×' : '⤢'; large.setAttribute('aria-label', on ? (fa() ? 'بستن' : 'Close') : (fa() ? 'بزرگ کردن عکس' : 'Make the picture larger')); }; label(); const foot = document.createElement('div'); foot.className = 'pic-foot'; foot.append(guide.row, large); pic.append(foot); large.addEventListener('focus', label);
+    const shut = () => { if (!hole) return; hole.remove(); hole = null; pic.classList.remove('big'); document.documentElement.classList.remove('zoomed'); label(); };
+    large.onclick = () => { if (hole) { shut(); return; } hole = document.createElement('div'); hole.style.height = pic.offsetHeight + 'px'; pic.before(hole); pic.classList.add('big'); document.documentElement.classList.add('zoomed'); label(); };
+    pic.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   }
   function draw(s) {
     s.svg.innerHTML = s.fig.draw(s); s.dirty = false;
@@ -85,11 +100,12 @@
   function wake(s) { s.dirty = true; if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
   function follow() {
     for (const s of scenes) {
-      const r = s.box.getBoundingClientRect(); s.seen = r.bottom > -200 && r.top < innerHeight + 200; if (!s.seen) continue;
+      const r = (s.flow ? s.pic : s.box).getBoundingClientRect(); s.seen = r.bottom > -200 && r.top < innerHeight + 200; if (!s.seen) continue;
+      if (s.flow) { if (!s.ready && (still || r.top + r.height * .6 < innerHeight)) { s.ready = true; s.st = s.first; const v = +(s.steps[s.first].dataset.v ?? .3); if (still) { s.v = v; s.k = s.st; } else s.goal = v; wake(s); } else if (s.dirty) wake(s); continue; }
       const i = window.readingStep(s.steps);
       if (i !== s.st || !s.ready) { s.st = i; s.guide.tell(tip(s.box.dataset.fig, i)); s.steps.forEach((e, n) => e.classList.toggle('now', n === i)); const v = s.steps[i]?.dataset.v; if (v !== undefined && !s.held) { s.pos = null; if (still || !s.ready) s.v = +v; else s.goal = +v; } if (still || !s.ready) s.k = i; s.ready = true; wake(s); } else if (s.dirty) wake(s);
     }
   }
   let queued = false; const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; follow(); }); } };
-  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('patoq:change', () => { scenes.forEach((s) => { s.dirty = true; }); soon(); }); follow();
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('patoq:change', () => { scenes.forEach((s) => { s.dirty = true; }); soon(); }); build(); follow(); FLOW.addEventListener('change', () => { build(); follow(); });
 })();

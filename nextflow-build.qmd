@@ -40,250 +40,11 @@ format:
 
 :::
 
-::: {.step do="input"}
-
-## [Leave a gap for the input.]{lang=en} [جای ورودی رو خالی بذار.]{lang=fa} {#an-input}
-
-[Write greeting where the words were. Its value comes from params, which you can change in the terminal with `--input`.]{lang=en} [به جای کلمه‌ها بنویس greeting. مقدارش از params میاد و توی ترمینال با `--input` عوض می‌شه.]{lang=fa}
-
-[Two kinds of gaps look alike in the script. `${greeting}` belongs to Nextflow and is filled before the command starts. A variable of Bash itself must be protected with a backslash: `\${HOME}`. When a script says “No such variable”, this is almost always the reason.]{lang=en} [دو جور جای خالی توی اسکریپت شبیه هم دیده می‌شن. `${greeting}` مال نکست فلو هست و قبل از شروع فرمان پر می‌شه. متغیر خود بش رو باید با یه بک‌اسلش محافظت کنی: `\${HOME}`. وقتی پیام «No such variable» دیدی، تقریبا همیشه دلیلش همینه.]{lang=fa}
-
-:::
-
-::: {.step do="output"}
-
-## [Say what is worth keeping.]{lang=en} [بگو چی ارزش نگه داشتن داره.]{lang=fa} {#an-output}
-
-[publish names a result. output says where it goes. Everything else stays in the work folder.]{lang=en} [publish به یه نتیجه اسم می‌ده. output می‌گه کجا بره. بقیه توی پوشه کار (`work`) می‌مونه.]{lang=fa}
-
-:::
-
 :::::
 
-::::: {.plain .part}
+<!-- code of a-process: written by scripts/sync-code.py -->
 
-## [Part 2. Channels]{lang=en} [بخش ۲. کانال‌ها]{lang=fa} {#part-2}
-
-[How many things travel, and in what packets.]{lang=en} [چند چیز راه می‌افته و توی چه بسته‌هایی.]{lang=fa}
-
-[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/02_hello_channels/){.by}
-
-:::::
-
-::::: {.bench}
-
-::: {.step do="channel"}
-
-## [A queue of things.]{lang=en} [صفی از چیزها.]{lang=fa} {#a-channel}
-
-[Put three things in a [channel](https://docs.seqera.io/nextflow/channel) and the step runs three times. The order is not promised, because they run together.]{lang=en} [سه چیز [توی کانال](https://docs.seqera.io/nextflow/channel) بذار و قدم سه بار اجرا می‌شه. ترتیبشون قول داده نمی‌شه، چون با هم اجرا می‌شن.]{lang=fa}
-
-[Give each result its own name, or they will cover each other.]{lang=en} [به هر نتیجه اسم خودش رو بده، وگرنه روی هم می‌افتن.]{lang=fa}
-
-:::
-
-::: {.step do="flatten"}
-
-## [A list is one packet.]{lang=en} [فهرست، یه بسته‌ست.]{lang=fa} {#open-the-packet}
-
-[This is a mistake everybody makes. A whole list goes in as one thing. An operator changes what is in the channel: flatten opens the packet.]{lang=en} [همه این اشتباه رو می‌کنن. کل فهرست مثل یه چیز وارد می‌شه. عملگرها محتوای کانال رو عوض می‌کنن: flatten بسته رو باز می‌کنه.]{lang=fa}
-
-[Six operators carry you very far. `map` changes each item. `filter` keeps some. `flatten` opens a packet and `collect` closes one. `join` brings two channels together by a shared name, such as the sample. `groupTuple` gathers everything that has the same name. Put `.view()` between any two of them and you see exactly what travels there.]{lang=en} [با شش تا عملگر خیلی جلو می‌ری. `map` هر چیز رو عوض می‌کنه. `filter` بعضی‌ها رو نگه می‌داره. `flatten` بسته رو باز می‌کنه و `collect` می‌بنده. `join` دو کانال رو با یه اسم مشترک، مثلا اسم نمونه، کنار هم می‌ذاره. `groupTuple` همه چیزهای هم‌اسم رو جمع می‌کنه. بین هر دو تاشون `.view()` بذار تا دقیقا ببینی چی داره رد می‌شه.]{lang=fa}
-
-:::
-
-::: {.step do="csv"}
-
-## [Start from a table.]{lang=en} [از یه جدول شروع کن.]{lang=fa} {#from-a-table}
-
-[Real work begins with a sample sheet. Open the file, cut it into rows, pick a column. Turn each line off and see why you need it.]{lang=en} [کار واقعی با جدول نمونه‌ها شروع می‌شه. فایل رو باز کن، سطرسطرش کن، یه ستون رو بردار. هر خط رو خاموش کن تا ببینی چرا لازمه.]{lang=fa}
-
-[If you are lost, add .view() at the end. It prints what is in the channel.]{lang=en} [اگه گم شدی، آخرش .view() بذار. محتوای کانال رو چاپ می‌کنه.]{lang=fa}
-
-[In real pipelines a name travels with its files, so that they are never mixed up. You will see this everywhere: `tuple val(meta), path(reads)`. Here `meta` is a small card, for example `[id: 'mouse_1', single_end: false]`, and `reads` are the files. Newer code can write the same with records and types, `record(id: String, reads: Path)`, which became stable in version 26.10. Both say: the card and the files stay together.]{lang=en} [توی گردش کارهای واقعی، اسم همراه فایل‌هاش سفر می‌کنه تا هیچ‌وقت قاطی نشن. این رو همه‌جا می‌بینی: `tuple val(meta), path(reads)`. اینجا `meta` یه کارت کوچیکه، مثلا `[id: 'mouse_1', single_end: false]`، و `reads` فایل‌هان. کدهای جدیدتر همین رو با رکورد و نوع می‌نویسن، `record(id: String, reads: Path)`، که از نسخه 26.10 پایدار شده. حرف هر دو یکیه: کارت و فایل‌ها از هم جدا نمی‌شن.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.plain .part}
-
-## [Part 3. Join the steps]{lang=en} [بخش ۳. قدم‌ها رو وصل کن]{lang=fa} {#part-3}
-
-[The result of one is the input of the next.]{lang=en} [نتیجه یکی، ورودی بعدیه.]{lang=fa}
-
-[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/03_hello_workflow/){.by}
-
-:::::
-
-::::: {.bench}
-
-::: {.step do="chain"}
-
-## [Point to the last result.]{lang=en} [به نتیجه قبلی اشاره کن.]{lang=fa} {#next-step}
-
-[sayHello.out means: whatever comes out of sayHello. Give it to the next step and they are joined. You never say when to start.]{lang=en} [sayHello.out یعنی هر چیزی که از sayHello بیرون بیاد. اون رو به قدم بعدی بده و وصل شدن. هیچ‌وقت نمی‌گی کی شروع کنه.]{lang=fa}
-
-:::
-
-::: {.step do="collect"}
-
-## [Wait for everyone.]{lang=en} [منتظر همه بمون.]{lang=fa} {#wait-for-all}
-
-[Some steps need all the results at once, like an average. collect() gathers them into one packet.]{lang=en} [بعضی قدم‌ها همه نتیجه‌ها رو با هم می‌خوان، مثل گرفتن میانگین. collect() همه رو توی یه بسته جمع می‌کنه.]{lang=fa}
-
-:::
-
-::: {.step do="emit"}
-
-## [Two in, two out.]{lang=en} [دو ورودی، دو خروجی.]{lang=fa} {#two-outputs}
-
-[A step may take several inputs, in the same order as you call them. Use emit to give each output a name, then pick it: collectGreetings.out.report.]{lang=en} [یه قدم می‌تونه چند ورودی بگیره، به همون ترتیبی که صداش می‌زنی. با emit به هر خروجی اسم بده و بعد انتخابش کن: collectGreetings.out.report]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.plain .part}
-
-## [Part 4. Modules]{lang=en} [بخش ۴. ماژول‌ها]{lang=fa} {#part-4}
-
-[One step, one file.]{lang=en} [هر قدم، یه فایل.]{lang=fa}
-
-[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/04_hello_modules/){.by}
-
-:::::
-
-::::: {.bench}
-
-::: {.step do="module"}
-
-## [Move it, do not copy it.]{lang=en} [جابه‌جاش کن، کپی نکن.]{lang=fa} {#one-file-each}
-
-[Put each step in its own file and bring it back with include. Your next pipeline can use the same file. Repair it once, and it is repaired everywhere.]{lang=en} [هر قدم رو توی فایل خودش بذار و با include برش گردون. گردش کار بعدی‌ات هم می‌تونه از همون فایل استفاده کنه. یه بار درستش کن، همه‌جا درست می‌شه.]{lang=fa}
-
-[Many modules are already written. Look in [nf-core](https://nf-co.re/modules) before you write a new one.]{lang=en} [ماژول‌های زیادی از قبل نوشته شدن. قبل از نوشتن یکی تازه، [ان‌اف کور (nf-core)](https://nf-co.re/modules) رو نگاه کن.]{lang=fa}
-
-[Since version 26.04 you can also fetch ready modules from a registry: `nextflow module search bwa` looks for them and `nextflow module install nf-core/bwa/mem` puts one into your project. Then you write `include { BWA_MEM } from 'nf-core/bwa/mem'`. Read its small description first: which files it expects, which it gives back, and which version of the tool is inside.]{lang=en} [از نسخه 26.04 می‌تونی ماژول آماده رو هم از یه مخزن بگیری: `nextflow module search bwa` دنبالش می‌گرده و `nextflow module install nf-core/bwa/mem` می‌ذارتش توی پروژه‌ات. بعد می‌نویسی `include { BWA_MEM } from 'nf-core/bwa/mem'`. اول توضیح کوتاهش رو بخون: چه فایل‌هایی می‌خواد، چی پس می‌ده و کدوم نسخه ابزار توشه.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.plain .part}
-
-## [Part 5. Containers]{lang=en} [بخش ۵. کانتینرها]{lang=fa} {#part-5}
-
-[Bring the tool with the step.]{lang=en} [ابزار رو همراه قدم بیاور.]{lang=fa}
-
-[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/05_hello_containers/){.by}
-
-:::::
-
-::::: {.bench}
-
-::: {.step do="container"}
-
-## [Error 127.]{lang=en} [خطای ۱۲۷.]{lang=fa} {#command-not-found}
-
-[The pipeline works for its author, and fails for you. The tool cowpy is not on this computer.]{lang=en} [گردش کار برای نویسنده‌اش کار می‌کنه و برای تو نه. ابزار cowpy روی این کامپیوتر نیست.]{lang=fa}
-
-[One line in the [module](https://docs.seqera.io/nextflow/module) names a box that already has it. One line in the settings lets Nextflow use boxes. It fetches the box, puts your files in, runs the step and leaves.]{lang=en} [یه خط توی [ماژول](https://docs.seqera.io/nextflow/module)، جعبه‌ای رو اسم می‌بره که این ابزار رو داره. یه خط توی تنظیمات به نکست فلو اجازه استفاده از جعبه می‌ده. جعبه رو میاره، فایل‌هات رو داخلش می‌ذاره، قدم رو اجرا می‌کنه و می‌ره.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.plain .part}
-
-## [Part 6. Settings for every place]{lang=en} [بخش ۶. تنظیمات برای هر جا]{lang=fa} {#part-6}
-
-[The pipeline stays. The place changes.]{lang=en} [گردش کار می‌مونه. جا عوض می‌شه.]{lang=fa}
-
-[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/06_hello_config/){.by}
-
-:::::
-
-::::: {.bench}
-
-::: {.step do="executor"}
-
-## [From laptop to cluster.]{lang=en} [از لپ‌تاپ به کلاستر.]{lang=fa} {#where-to-run}
-
-[Change local to slurm. Nextflow now writes the job files for the cluster and sends them. Compare how the five greetings move.]{lang=en} [local رو به slurm عوض کن. حالا نکست فلو فایل‌های کار رو برای کلاستر می‌نویسه و می‌فرسته. ببین پنج سلام چطور فرق می‌کنن.]{lang=fa}
-
-[Ask for enough memory, not for all of it. Run once with `-with-report` and read what was really used.]{lang=en} [حافظه کافی بخواه، نه همه‌اش رو. یه بار با `-with-report` اجرا کن و ببین واقعا چقدر مصرف شده.]{lang=fa}
-
-[Three lines on a process keep a cluster happy: `cpus 4`, `memory '8 GB'`, `time '2h'`. Use the number in the script as well, `bwa mem -t ${task.cpus}`, or the tool will use one core while you pay for four. To set them for many steps at once, give steps a label and write `withLabel: heavy { memory = '32 GB' }` in the settings file.]{lang=en} [سه خط روی هر پروسس، کلاستر رو راضی نگه می‌داره: `cpus 4`، `memory '8 GB'` و `time '2h'`. عدد رو توی خود اسکریپت هم به کار ببر، `bwa mem -t ${task.cpus}`، وگرنه ابزار با یه هسته کار می‌کنه و تو پول چهار تا رو می‌دی. برای تنظیم چند قدم با هم، بهشون برچسب بزن و توی فایل تنظیمات بنویس `withLabel: heavy { memory = '32 GB' }`.]{lang=fa}
-
-:::
-
-::: {.step do="profiles"}
-
-## [Give each place a name.]{lang=en} [به هر جا یه اسم بده.]{lang=fa} {#profiles}
-
-[Now the whole choice is one word. Tap it and go through the three.]{lang=en} [حالا کل انتخاب، یه کلمه‌ست. روش بزن و هر سه رو ببین.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.plain .part}
-
-## [Now yours]{lang=en} [حالا مال خودت]{lang=fa} {#yours}
-
-[Take one thing you do again and again, and make it a step.]{lang=en} [یه کار تکراری‌ات رو بردار و به یه قدم تبدیل کن.]{lang=fa}
-
-:::::
-
-::::: {.bench}
-
-::: {.step do="own"}
-
-## [Your script, inside a step.]{lang=en} [اسکریپت تو، داخل یه قدم.]{lang=fa} {#your-script}
-
-[Keep your [Python](https://www.python.org/) or R script in a folder called bin, beside main.nf, and make it executable. Every step can then call it by name.]{lang=en} [اسکریپت [پایتون](https://www.python.org/) (Python) یا آر (R) خودت رو توی پوشه‌ای به اسم bin کنار main.nf بذار و قابل اجراش کن. بعد هر قدم می‌تونه با اسم صداش بزنه.]{lang=fa}
-
-[The conda line gives this step its own tools. Your notebook can stay for looking and drawing.]{lang=en} [خط conda ابزارهای این قدم رو فراهم می‌کنه. نوت‌بوکت می‌تونه برای نگاه کردن و کشیدن شکل بمونه.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.plain}
-
-## [With a coding agent beside you]{lang=en} [با یه دستیار کدنویس کنارت]{lang=fa} {#with-an-agent}
-
-[If you use an agent, [give it the Nextflow skills](nextflow-intro.qmd#skills) first. Then ask for small things, one at a time:]{lang=en} [اگه از دستیار استفاده می‌کنی، اول [مهارت‌های نکست فلو رو به اون بده](nextflow-intro.qmd#skills). بعد چیزهای کوچیک بخواه، یکی‌یکی:]{lang=fa}
-
-```text
-Turn count_cells.py into one Nextflow module.
-Input: a CSV file. Output: a CSV of counts.
-Give it a conda line, a small test, and nothing else.
-Run the test and show me the result before you go on.
-```
-
-[Read what it wrote. Run it on three samples that you know well. Commit it to [Git](https://git-scm.com/book/en/v2). Then ask for the next step.]{lang=en} [چیزی رو که نوشته بخون. روی سه نمونه‌ای که خوب می‌شناسی اجراش کن. توی [گیت](https://git-scm.com/book/en/v2) (Git) ثبتش کن. بعد قدم بعدی رو بخواه.]{lang=fa}
-
-:::::
-
-<!-- code: written by scripts/sync-code.py -->
-
-::::: {.plain .code-pack}
-
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
-
-[Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Conda 25.11, Nextflow 26.10.9, Java 17.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Conda 25.11، Nextflow 26.10.9، Java 17. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
-
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb){.colab}]{lang=fa}
-
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
-
-[The files are in [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build). To make the room for it, use `envs/nextflow.yml`.]{lang=en} [فایل‌ها توی [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build) هستن. محیطش رو با `envs/nextflow.yml` بساز.]{lang=fa}
-
-### [Wrap a command.]{lang=en} [یه فرمان رو بسته‌بندی کن.]{lang=fa}
-
-[Back to this section](#a-process){.back lang=en} [برگرد به همین بخش](#a-process){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-process){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-process){.back lang=fa}
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/a-process.nf"}
 // Save as main.nf, then: nextflow run main.nf
@@ -303,9 +64,39 @@ workflow {
 }
 ```
 
-### [Leave a gap for the input.]{lang=en} [جای ورودی رو خالی بذار.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#an-input){.back lang=en} [برگرد به همین بخش](#an-input){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-input){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-input){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `a-process.nf` [elegant_sinoussi] - revision: efa4d618f2
+[cf/0bed87] Submitted process > sayHello
+written: ~/nextflow-build/work/cf/0bed87bd63b0cbb3cf4f3742f71a2b/output.txt
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-process){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-process){.back lang=fa}
+
+:::::
+
+<!-- code of a-process: end -->
+
+
+::::: {.bench}
+
+::: {.step do="input"}
+
+## [Leave a gap for the input.]{lang=en} [جای ورودی رو خالی بذار.]{lang=fa} {#an-input}
+
+[Write greeting where the words were. Its value comes from params, which you can change in the terminal with `--input`.]{lang=en} [به جای کلمه‌ها بنویس greeting. مقدارش از params میاد و توی ترمینال با `--input` عوض می‌شه.]{lang=fa}
+
+[Two kinds of gaps look alike in the script. `${greeting}` belongs to Nextflow and is filled before the command starts. A variable of Bash itself must be protected with a backslash: `\${HOME}`. When a script says “No such variable”, this is almost always the reason.]{lang=en} [دو جور جای خالی توی اسکریپت شبیه هم دیده می‌شن. `${greeting}` مال نکست فلو هست و قبل از شروع فرمان پر می‌شه. متغیر خود بش رو باید با یه بک‌اسلش محافظت کنی: `\${HOME}`. وقتی پیام «No such variable» دیدی، تقریبا همیشه دلیلش همینه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of an-input: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/an-input.nf"}
 // nextflow run main.nf --input 'Salam!'
@@ -333,9 +124,37 @@ workflow {
 }
 ```
 
-### [Say what is worth keeping.]{lang=en} [بگو چی ارزش نگه داشتن داره.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#an-output){.back lang=en} [برگرد به همین بخش](#an-output){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-output){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-output){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `an-input.nf` [admiring_faggin] - revision: 7c37589fa5
+[7f/19013f] Submitted process > sayHello
+Hola mundo!
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-input){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-input){.back lang=fa}
+
+:::::
+
+<!-- code of an-input: end -->
+
+
+::::: {.bench}
+
+::: {.step do="output"}
+
+## [Say what is worth keeping.]{lang=en} [بگو چی ارزش نگه داشتن داره.]{lang=fa} {#an-output}
+
+[publish names a result. output says where it goes. Everything else stays in the work folder.]{lang=en} [publish به یه نتیجه اسم می‌ده. output می‌گه کجا بره. بقیه توی پوشه کار (`work`) می‌مونه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of an-output: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/an-output.nf"}
 // nextflow run main.nf   The result is copied to results/hello_world
@@ -372,9 +191,54 @@ output {
 }
 ```
 
-### [A queue of things.]{lang=en} [صفی از چیزها.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#a-channel){.back lang=en} [برگرد به همین بخش](#a-channel){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-channel){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-channel){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `an-output.nf` [extravagant_banach] - revision: 2a8aac6357
+[52/ee2ac4] Submitted process > sayHello
+
+Outputs:
+
+  ~/nextflow-build/results
+
+  first_output: hello_world/output.txt
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-output){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-an-output){.back lang=fa}
+
+:::::
+
+<!-- code of an-output: end -->
+
+
+::::: {.plain .part}
+
+## [Part 2. Channels]{lang=en} [بخش ۲. کانال‌ها]{lang=fa} {#part-2}
+
+[How many things travel, and in what packets.]{lang=en} [چند چیز راه می‌افته و توی چه بسته‌هایی.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/02_hello_channels/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="channel"}
+
+## [A queue of things.]{lang=en} [صفی از چیزها.]{lang=fa} {#a-channel}
+
+[Put three things in a [channel](https://docs.seqera.io/nextflow/channel) and the step runs three times. The order is not promised, because they run together.]{lang=en} [سه چیز [توی کانال](https://docs.seqera.io/nextflow/channel) بذار و قدم سه بار اجرا می‌شه. ترتیبشون قول داده نمی‌شه، چون با هم اجرا می‌شن.]{lang=fa}
+
+[Give each result its own name, or they will cover each other.]{lang=en} [به هر نتیجه اسم خودش رو بده، وگرنه روی هم می‌افتن.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of a-channel: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/a-channel.nf"}
 process sayHello {
@@ -397,9 +261,43 @@ workflow {
 }
 ```
 
-### [A list is one packet.]{lang=en} [فهرست، یه بسته‌ست.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#open-the-packet){.back lang=en} [برگرد به همین بخش](#open-the-packet){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-open-the-packet){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-open-the-packet){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `a-channel.nf` [serene_miescher] - revision: 19edcc6f10
+[c0/f8df08] Submitted process > sayHello (1)
+[93/fb96c0] Submitted process > sayHello (3)
+[46/5c67f1] Submitted process > sayHello (2)
+Bonjour-output.txt
+Hello-output.txt
+Hola-output.txt
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-channel){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-a-channel){.back lang=fa}
+
+:::::
+
+<!-- code of a-channel: end -->
+
+
+::::: {.bench}
+
+::: {.step do="flatten"}
+
+## [A list is one packet.]{lang=en} [فهرست، یه بسته‌ست.]{lang=fa} {#open-the-packet}
+
+[This is a mistake everybody makes. A whole list goes in as one thing. An operator changes what is in the channel: flatten opens the packet.]{lang=en} [همه این اشتباه رو می‌کنن. کل فهرست مثل یه چیز وارد می‌شه. عملگرها محتوای کانال رو عوض می‌کنن: flatten بسته رو باز می‌کنه.]{lang=fa}
+
+[Six operators carry you very far. `map` changes each item. `filter` keeps some. `flatten` opens a packet and `collect` closes one. `join` brings two channels together by a shared name, such as the sample. `groupTuple` gathers everything that has the same name. Put `.view()` between any two of them and you see exactly what travels there.]{lang=en} [با شش تا عملگر خیلی جلو می‌ری. `map` هر چیز رو عوض می‌کنه. `filter` بعضی‌ها رو نگه می‌داره. `flatten` بسته رو باز می‌کنه و `collect` می‌بنده. `join` دو کانال رو با یه اسم مشترک، مثلا اسم نمونه، کنار هم می‌ذاره. `groupTuple` همه چیزهای هم‌اسم رو جمع می‌کنه. بین هر دو تاشون `.view()` بذار تا دقیقا ببینی چی داره رد می‌شه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of open-the-packet: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/open-the-packet.nf"}
 // No process here: only look at what travels in the channel
@@ -424,9 +322,50 @@ workflow {
 }
 ```
 
-### [Start from a table.]{lang=en} [از یه جدول شروع کن.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#from-a-table){.back lang=en} [برگرد به همین بخش](#from-a-table){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-from-a-table){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-from-a-table){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `open-the-packet.nf` [grave_austin] - revision: 249688d17f
+one packet: [Hello, Bonjour, Hola]
+opened: Hello
+opened: Bonjour
+opened: Hola
+filter: [mouse_1, 12]
+filter: [mouse_1, 15]
+map, then collect: [24, 14, 30]
+join: [mouse_1, [12, 15], treated]
+join: [mouse_2, [7], control]
+groupTuple: [mouse_1, [12, 15]]
+groupTuple: [mouse_2, [7]]
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-open-the-packet){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-open-the-packet){.back lang=fa}
+
+:::::
+
+<!-- code of open-the-packet: end -->
+
+
+::::: {.bench}
+
+::: {.step do="csv"}
+
+## [Start from a table.]{lang=en} [از یه جدول شروع کن.]{lang=fa} {#from-a-table}
+
+[Real work begins with a sample sheet. Open the file, cut it into rows, pick a column. Turn each line off and see why you need it.]{lang=en} [کار واقعی با جدول نمونه‌ها شروع می‌شه. فایل رو باز کن، سطرسطرش کن، یه ستون رو بردار. هر خط رو خاموش کن تا ببینی چرا لازمه.]{lang=fa}
+
+[If you are lost, add .view() at the end. It prints what is in the channel.]{lang=en} [اگه گم شدی، آخرش .view() بذار. محتوای کانال رو چاپ می‌کنه.]{lang=fa}
+
+[In real pipelines a name travels with its files, so that they are never mixed up. You will see this everywhere: `tuple val(meta), path(reads)`. Here `meta` is a small card, for example `[id: 'mouse_1', single_end: false]`, and `reads` are the files. Newer code can write the same with records and types, `record(id: String, reads: Path)`, which became stable in version 26.10. Both say: the card and the files stay together.]{lang=en} [توی گردش کارهای واقعی، اسم همراه فایل‌هاش سفر می‌کنه تا هیچ‌وقت قاطی نشن. این رو همه‌جا می‌بینی: `tuple val(meta), path(reads)`. اینجا `meta` یه کارت کوچیکه، مثلا `[id: 'mouse_1', single_end: false]`، و `reads` فایل‌هان. کدهای جدیدتر همین رو با رکورد و نوع می‌نویسن، `record(id: String, reads: Path)`، که از نسخه 26.10 پایدار شده. حرف هر دو یکیه: کارت و فایل‌ها از هم جدا نمی‌شن.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of from-a-table: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/from-a-table.nf"}
 // Make the table first:  mkdir -p data
@@ -457,9 +396,51 @@ workflow {
 }
 ```
 
-### [Point to the last result.]{lang=en} [به نتیجه قبلی اشاره کن.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#next-step){.back lang=en} [برگرد به همین بخش](#next-step){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-next-step){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-next-step){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `from-a-table.nf` [nostalgic_gates] - revision: 085d11452a
+[80/41a98e] Submitted process > sayHello (3)
+[46/3c50ab] Submitted process > sayHello (1)
+[77/a2b963] Submitted process > sayHello (2)
+Hello-output.txt
+Hola-output.txt
+Bonjour-output.txt
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-from-a-table){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-from-a-table){.back lang=fa}
+
+:::::
+
+<!-- code of from-a-table: end -->
+
+
+::::: {.plain .part}
+
+## [Part 3. Join the steps]{lang=en} [بخش ۳. قدم‌ها رو وصل کن]{lang=fa} {#part-3}
+
+[The result of one is the input of the next.]{lang=en} [نتیجه یکی، ورودی بعدیه.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/03_hello_workflow/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="chain"}
+
+## [Point to the last result.]{lang=en} [به نتیجه قبلی اشاره کن.]{lang=fa} {#next-step}
+
+[sayHello.out means: whatever comes out of sayHello. Give it to the next step and they are joined. You never say when to start.]{lang=en} [sayHello.out یعنی هر چیزی که از sayHello بیرون بیاد. اون رو به قدم بعدی بده و وصل شدن. هیچ‌وقت نمی‌گی کی شروع کنه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of next-step: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/next-step.nf"}
 params {
@@ -502,9 +483,44 @@ workflow {
 }
 ```
 
-### [Wait for everyone.]{lang=en} [منتظر همه بمون.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#wait-for-all){.back lang=en} [برگرد به همین بخش](#wait-for-all){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-wait-for-all){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-wait-for-all){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `next-step.nf` [condescending_wing] - revision: 18d6d51573
+[ef/989419] Submitted process > sayHello (1)
+[88/bfe606] Submitted process > sayHello (3)
+[b5/2cee76] Submitted process > sayHello (2)
+[a0/1c4be7] Submitted process > convertToUpper (2)
+[5d/63c977] Submitted process > convertToUpper (1)
+[79/b68684] Submitted process > convertToUpper (3)
+BONJOUR
+HELLO
+HOLA
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-next-step){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-next-step){.back lang=fa}
+
+:::::
+
+<!-- code of next-step: end -->
+
+
+::::: {.bench}
+
+::: {.step do="collect"}
+
+## [Wait for everyone.]{lang=en} [منتظر همه بمون.]{lang=fa} {#wait-for-all}
+
+[Some steps need all the results at once, like an average. collect() gathers them into one packet.]{lang=en} [بعضی قدم‌ها همه نتیجه‌ها رو با هم می‌خوان، مثل گرفتن میانگین. collect() همه رو توی یه بسته جمع می‌کنه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of wait-for-all: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/wait-for-all.nf"}
 params {
@@ -561,9 +577,45 @@ workflow {
 }
 ```
 
-### [Two in, two out.]{lang=en} [دو ورودی، دو خروجی.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#two-outputs){.back lang=en} [برگرد به همین بخش](#two-outputs){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-two-outputs){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-two-outputs){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `wait-for-all.nf` [lonely_fourier] - revision: ed6ade5c9b
+[22/c4349b] Submitted process > sayHello (3)
+[ac/9bfe6d] Submitted process > sayHello (1)
+[41/7ac43c] Submitted process > sayHello (2)
+[44/08542a] Submitted process > convertToUpper (3)
+[9d/fea1c8] Submitted process > convertToUpper (1)
+[ca/8b0a6c] Submitted process > convertToUpper (2)
+[bc/2b4fa8] Submitted process > collectGreetings
+HELLO
+BONJOUR
+HOLA
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-wait-for-all){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-wait-for-all){.back lang=fa}
+
+:::::
+
+<!-- code of wait-for-all: end -->
+
+
+::::: {.bench}
+
+::: {.step do="emit"}
+
+## [Two in, two out.]{lang=en} [دو ورودی، دو خروجی.]{lang=fa} {#two-outputs}
+
+[A step may take several inputs, in the same order as you call them. Use emit to give each output a name, then pick it: collectGreetings.out.report.]{lang=en} [یه قدم می‌تونه چند ورودی بگیره، به همون ترتیبی که صداش می‌زنی. با emit به هر خروجی اسم بده و بعد انتخابش کن: collectGreetings.out.report]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of two-outputs: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.nextflow filename="lessons/nextflow-build/two-outputs.nf"}
 params {
@@ -639,9 +691,64 @@ output {
 }
 ```
 
-### [Move it, do not copy it.]{lang=en} [جابه‌جاش کن، کپی نکن.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#one-file-each){.back lang=en} [برگرد به همین بخش](#one-file-each){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-one-file-each){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-one-file-each){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `two-outputs.nf` [distracted_sammet] - revision: 56a6ab96ee
+[1a/abb44e] Submitted process > sayHello (2)
+[03/657197] Submitted process > sayHello (1)
+[25/2d7e07] Submitted process > sayHello (3)
+[5c/4a228f] Submitted process > convertToUpper (2)
+[b5/911ba4] Submitted process > convertToUpper (1)
+[d1/dbfbe7] Submitted process > convertToUpper (3)
+[b7/439a90] Submitted process > collectGreetings
+
+Outputs:
+
+  ~/nextflow-build/results
+
+  collected: hello/COLLECTED-monday-output.txt
+
+  report: hello/monday-report.txt
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-two-outputs){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-two-outputs){.back lang=fa}
+
+:::::
+
+<!-- code of two-outputs: end -->
+
+
+::::: {.plain .part}
+
+## [Part 4. Modules]{lang=en} [بخش ۴. ماژول‌ها]{lang=fa} {#part-4}
+
+[One step, one file.]{lang=en} [هر قدم، یه فایل.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/04_hello_modules/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="module"}
+
+## [Move it, do not copy it.]{lang=en} [جابه‌جاش کن، کپی نکن.]{lang=fa} {#one-file-each}
+
+[Put each step in its own file and bring it back with include. Your next pipeline can use the same file. Repair it once, and it is repaired everywhere.]{lang=en} [هر قدم رو توی فایل خودش بذار و با include برش گردون. گردش کار بعدی‌ات هم می‌تونه از همون فایل استفاده کنه. یه بار درستش کن، همه‌جا درست می‌شه.]{lang=fa}
+
+[Many modules are already written. Look in [nf-core](https://nf-co.re/modules) before you write a new one.]{lang=en} [ماژول‌های زیادی از قبل نوشته شدن. قبل از نوشتن یکی تازه، [ان‌اف کور (nf-core)](https://nf-co.re/modules) رو نگاه کن.]{lang=fa}
+
+[Since version 26.04 you can also fetch ready modules from a registry: `nextflow module search bwa` looks for them and `nextflow module install nf-core/bwa/mem` puts one into your project. Then you write `include { BWA_MEM } from 'nf-core/bwa/mem'`. Read its small description first: which files it expects, which it gives back, and which version of the tool is inside.]{lang=en} [از نسخه 26.04 می‌تونی ماژول آماده رو هم از یه مخزن بگیری: `nextflow module search bwa` دنبالش می‌گرده و `nextflow module install nf-core/bwa/mem` می‌ذارتش توی پروژه‌ات. بعد می‌نویسی `include { BWA_MEM } from 'nf-core/bwa/mem'`. اول توضیح کوتاهش رو بخون: چه فایل‌هایی می‌خواد، چی پس می‌ده و کدوم نسخه ابزار توشه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of one-file-each: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.bash filename="lessons/nextflow-build/one-file-each.sh"}
 # This writes the whole project: three modules, main.nf and the table
@@ -730,16 +837,65 @@ EOF
 nextflow run main.nf
 ```
 
-### [Error 127.]{lang=en} [خطای ۱۲۷.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#command-not-found){.back lang=en} [برگرد به همین بخش](#command-not-found){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-command-not-found){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-command-not-found){.back lang=fa}
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `main.nf` [amazing_nobel] - revision: b9f096f22e
+[f7/0d1c17] Submitted process > sayHello (2)
+[5e/32203d] Submitted process > sayHello (3)
+[c5/2311cb] Submitted process > sayHello (1)
+[32/fdd238] Submitted process > convertToUpper (2)
+[ca/e547fc] Submitted process > convertToUpper (1)
+[2c/fc517f] Submitted process > convertToUpper (3)
+[f6/4678f9] Submitted process > collectGreetings
+
+Outputs:
+
+  ~/nextflow-build/hello-modules/results
+
+  collected: hello/COLLECTED-monday-output.txt
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-one-file-each){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-one-file-each){.back lang=fa}
+
+:::::
+
+<!-- code of one-file-each: end -->
+
+
+::::: {.plain .part}
+
+## [Part 5. Containers]{lang=en} [بخش ۵. کانتینرها]{lang=fa} {#part-5}
+
+[Bring the tool with the step.]{lang=en} [ابزار رو همراه قدم بیاور.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/05_hello_containers/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="container"}
+
+## [Error 127.]{lang=en} [خطای ۱۲۷.]{lang=fa} {#command-not-found}
+
+[The pipeline works for its author, and fails for you. The tool cowpy is not on this computer.]{lang=en} [گردش کار برای نویسنده‌اش کار می‌کنه و برای تو نه. ابزار cowpy روی این کامپیوتر نیست.]{lang=fa}
+
+[One line in the [module](https://docs.seqera.io/nextflow/module) names a box that already has it. One line in the settings lets Nextflow use boxes. It fetches the box, puts your files in, runs the step and leaves.]{lang=en} [یه خط توی [ماژول](https://docs.seqera.io/nextflow/module)، جعبه‌ای رو اسم می‌بره که این ابزار رو داره. یه خط توی تنظیمات به نکست فلو اجازه استفاده از جعبه می‌ده. جعبه رو میاره، فایل‌هات رو داخلش می‌ذاره، قدم رو اجرا می‌کنه و می‌ره.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of command-not-found: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.groovy filename="lessons/nextflow-build/command-not-found.config"}
 // Or save this as nextflow.config, and leave out -with-docker
 docker.enabled = true
 ```
-
-[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.nextflow filename="lessons/nextflow-build/command-not-found.nf"}
 // Save as main.nf. Start Docker, then: nextflow run main.nf -with-docker
@@ -766,9 +922,44 @@ workflow {
 }
 ```
 
-### [From laptop to cluster.]{lang=en} [از لپ‌تاپ به کلاستر.]{lang=fa}
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
-[Back to this section](#where-to-run){.back lang=en} [برگرد به همین بخش](#where-to-run){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-where-to-run){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-where-to-run){.back lang=fa}
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-command-not-found){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-command-not-found){.back lang=fa}
+
+:::::
+
+<!-- code of command-not-found: end -->
+
+
+::::: {.plain .part}
+
+## [Part 6. Settings for every place]{lang=en} [بخش ۶. تنظیمات برای هر جا]{lang=fa} {#part-6}
+
+[The pipeline stays. The place changes.]{lang=en} [گردش کار می‌مونه. جا عوض می‌شه.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/06_hello_config/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="executor"}
+
+## [From laptop to cluster.]{lang=en} [از لپ‌تاپ به کلاستر.]{lang=fa} {#where-to-run}
+
+[Change local to slurm. Nextflow now writes the job files for the cluster and sends them. Compare how the five greetings move.]{lang=en} [local رو به slurm عوض کن. حالا نکست فلو فایل‌های کار رو برای کلاستر می‌نویسه و می‌فرسته. ببین پنج سلام چطور فرق می‌کنن.]{lang=fa}
+
+[Ask for enough memory, not for all of it. Run once with `-with-report` and read what was really used.]{lang=en} [حافظه کافی بخواه، نه همه‌اش رو. یه بار با `-with-report` اجرا کن و ببین واقعا چقدر مصرف شده.]{lang=fa}
+
+[Three lines on a process keep a cluster happy: `cpus 4`, `memory '8 GB'`, `time '2h'`. Use the number in the script as well, `bwa mem -t ${task.cpus}`, or the tool will use one core while you pay for four. To set them for many steps at once, give steps a label and write `withLabel: heavy { memory = '32 GB' }` in the settings file.]{lang=en} [سه خط روی هر پروسس، کلاستر رو راضی نگه می‌داره: `cpus 4`، `memory '8 GB'` و `time '2h'`. عدد رو توی خود اسکریپت هم به کار ببر، `bwa mem -t ${task.cpus}`، وگرنه ابزار با یه هسته کار می‌کنه و تو پول چهار تا رو می‌دی. برای تنظیم چند قدم با هم، بهشون برچسب بزن و توی فایل تنظیمات بنویس `withLabel: heavy { memory = '32 GB' }`.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of where-to-run: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.groovy filename="lessons/nextflow-build/where-to-run.config"}
 // nextflow.config for a cluster with Slurm. For your laptop, write 'local'
@@ -793,9 +984,28 @@ executor {
 }
 ```
 
-### [Give each place a name.]{lang=en} [به هر جا یه اسم بده.]{lang=fa}
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-where-to-run){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-where-to-run){.back lang=fa}
 
-[Back to this section](#profiles){.back lang=en} [برگرد به همین بخش](#profiles){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-profiles){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-profiles){.back lang=fa}
+:::::
+
+<!-- code of where-to-run: end -->
+
+
+::::: {.bench}
+
+::: {.step do="profiles"}
+
+## [Give each place a name.]{lang=en} [به هر جا یه اسم بده.]{lang=fa} {#profiles}
+
+[Now the whole choice is one word. Tap it and go through the three.]{lang=en} [حالا کل انتخاب، یه کلمه‌ست. روش بزن و هر سه رو ببین.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of profiles: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.groovy filename="lessons/nextflow-build/profiles.config"}
 // nextflow.config, then: nextflow run main.nf -profile my_laptop,test
@@ -817,9 +1027,38 @@ profiles {
 }
 ```
 
-### [Your script, inside a step.]{lang=en} [اسکریپت تو، داخل یه قدم.]{lang=fa}
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-profiles){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-profiles){.back lang=fa}
 
-[Back to this section](#your-script){.back lang=en} [برگرد به همین بخش](#your-script){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-your-script){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-your-script){.back lang=fa}
+:::::
+
+<!-- code of profiles: end -->
+
+
+::::: {.plain .part}
+
+## [Now yours]{lang=en} [حالا مال خودت]{lang=fa} {#yours}
+
+[Take one thing you do again and again, and make it a step.]{lang=en} [یه کار تکراری‌ات رو بردار و به یه قدم تبدیل کن.]{lang=fa}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="own"}
+
+## [Your script, inside a step.]{lang=en} [اسکریپت تو، داخل یه قدم.]{lang=fa} {#your-script}
+
+[Keep your [Python](https://www.python.org/) or R script in a folder called bin, beside main.nf, and make it executable. Every step can then call it by name.]{lang=en} [اسکریپت [پایتون](https://www.python.org/) (Python) یا آر (R) خودت رو توی پوشه‌ای به اسم bin کنار main.nf بذار و قابل اجراش کن. بعد هر قدم می‌تونه با اسم صداش بزنه.]{lang=fa}
+
+[The conda line gives this step its own tools. Your notebook can stay for looking and drawing.]{lang=en} [خط conda ابزارهای این قدم رو فراهم می‌کنه. نوت‌بوکت می‌تونه برای نگاه کردن و کشیدن شکل بمونه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of your-script: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.bash filename="lessons/nextflow-build/your-script.sh"}
 # The whole project: your script in bin, one module-like step, three small tables
@@ -878,6 +1117,104 @@ EOF
 nextflow run main.nf -with-conda   # Nextflow builds the room from the conda line
 head results/counts/*
 ```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `main.nf` [gloomy_kirch] - revision: 1db103dd2f
+Creating env using conda: conda-forge::python=3.12 conda-forge::pandas=2.2.3 [cache ~/nextflow-build/count-cells/work/conda/env-72cdd7b3e224c3ab8ed44cf72cfde1ef]
+[5f/b20162] Submitted process > countCells (2)
+[33/74eaea] Submitted process > countCells (1)
+[ba/75a7d6] Submitted process > countCells (3)
+
+Outputs:
+
+  ~/nextflow-build/count-cells/results
+
+  counts:
+    - counts/mouse_1-counts.csv
+    - counts/mouse_2-counts.csv
+    - counts/mouse_3-counts.csv
+==> results/counts/mouse_1-counts.csv <==
+cell_type,cells
+B,1
+T,2
+
+==> results/counts/mouse_2-counts.csv <==
+cell_type,cells
+B,1
+T,2
+
+==> results/counts/mouse_3-counts.csv <==
+cell_type,cells
+B,1
+T,2
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-your-script){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb#scrollTo=section-your-script){.back lang=fa}
+
+:::::
+
+<!-- code of your-script: end -->
+
+
+::::: {.plain}
+
+## [With a coding agent beside you]{lang=en} [با یه دستیار کدنویس کنارت]{lang=fa} {#with-an-agent}
+
+[If you use an agent, [give it the Nextflow skills](nextflow-intro.qmd#skills) first. Then ask for small things, one at a time:]{lang=en} [اگه از دستیار استفاده می‌کنی، اول [مهارت‌های نکست فلو رو به اون بده](nextflow-intro.qmd#skills). بعد چیزهای کوچیک بخواه، یکی‌یکی:]{lang=fa}
+
+```text
+Turn count_cells.py into one Nextflow module.
+Input: a CSV file. Output: a CSV of counts.
+Give it a conda line, a small test, and nothing else.
+Run the test and show me the result before you go on.
+```
+
+[Read what it wrote. Run it on three samples that you know well. Commit it to [Git](https://git-scm.com/book/en/v2). Then ask for the next step.]{lang=en} [چیزی رو که نوشته بخون. روی سه نمونه‌ای که خوب می‌شناسی اجراش کن. توی [گیت](https://git-scm.com/book/en/v2) (Git) ثبتش کن. بعد قدم بعدی رو بخواه.]{lang=fa}
+
+:::::
+
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
+
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
+
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb){.colab}]{lang=fa}
+
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
+
+:::: {.tries-list}
+
+- [**Let the filter keep everything above 5.**]{lang=en} [**بذار صافی هر چی بالای ۵ هست نگه داره.**]{lang=fa}
+
+  ```{.default filename="open-the-packet.nf"}
+  - n > 10
+  + n > 5
+  ```
+
+  [Mouse 2 with its 7 now passes as well.]{lang=en} [موش ۲ هم با عدد ۷ حالا رد می‌شه.]{lang=fa}
+
+  [A filter decides which samples you will ever see again. Print what it drops at least once.]{.why lang=en} [صافی تعیین می‌کنه کدوم نمونه‌ها رو دیگه هیچ‌وقت نبینی. دست‌کم یه بار چیزهایی رو که دور می‌ریزه چاپ کن.]{.why lang=fa}
+
+- [**Replace the tool inside the second step: rev writes a line backwards.**]{lang=en} [**ابزار داخل قدم دوم رو عوض کن: rev خط رو برعکس می‌نویسه.**]{lang=fa}
+
+  ```{.default filename="next-step.nf"}
+  - tr '[a-z]' '[A-Z]'
+  + rev
+  ```
+
+  [“olleH” comes out. The first step and the road between them did not change.]{lang=en} [«olleH» بیرون میاد. قدم اول و راه بینشون عوض نشدن.]{lang=fa}
+
+  [Because each step has a fixed shape, you can exchange one tool and keep the rest. That is what makes a pipeline live for years.]{.why lang=en} [چون هر قدم شکل ثابتی داره، می‌تونی یه ابزار رو عوض کنی و بقیه رو نگه داری. همین باعث می‌شه یه گردش کار سال‌ها زنده بمونه.]{.why lang=fa}
+
+::::
+
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb) also runs in Jupyter. The files are in [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build). To make the room for it, use `envs/nextflow.yml`. We ran them with Bash 3.2, Conda 25.11, Nextflow 26.10.9, Java 17.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-build.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/nextflow-build/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-build) هستن. محیطش رو با `envs/nextflow.yml` بساز. با این نسخه‌ها اجراشون کردیم: Bash 3.2، Conda 25.11، Nextflow 26.10.9، Java 17.]{lang=fa}
 
 :::::
 

@@ -1,0 +1,20 @@
+[
+ {
+  "file": "memory.nf",
+  "swap": [
+   "1.GB * task.attempt",
+   "2.GB * task.attempt"
+  ],
+  "expect": "small was sorted with 2 GB",
+  "en": [
+   "Start everybody with 2 GB instead of 1.",
+   "The small and the medium sample now also get 2 GB, and the huge one asks for 4 on its second try.",
+   "On a cluster you wait for what you ask. Give everybody a little and let only the failing one ask for more."
+  ],
+  "fa": [
+   "همه رو به‌جای ۱ گیگ، با ۲ گیگ شروع کن.",
+   "نمونه کوچیک و متوسط هم حالا ۲ گیگ می‌گیرن و نمونه غول توی بار دوم ۴ تا می‌خواد.",
+   "روی کلاستر برای هر چی بخوای توی صف می‌مونی. به همه کم بده و بذار فقط اونی که خراب شد بیشتر بخواد."
+  ]
+ }
+]

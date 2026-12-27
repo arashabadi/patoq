@@ -41,6 +41,42 @@ page-layout: custom
 
 :::::
 
+<!-- code of near-is-not-contact: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-python/near-is-not-contact.py"}
+# Seven people in a row. Near is a distance; together is something you must see
+place = {"a": 0.0, "b": 1.1, "c": 2.0, "d": 3.1, "e": 3.9, "f": 5.0, "g": 5.9}
+holding_hands = {("d", "e")}
+
+names = list(place)
+near = [(p, q) for p, q in zip(names, names[1:]) if place[q] - place[p] < 1.0]
+print("near:    ", near)
+print("together:", [pair for pair in near if pair in holding_hands])
+
+# For cells: near, one sends the signal, and the other one can hear it
+cells = {1: {"x": 0, "sends": True, "hears": False}, 2: {"x": 12, "sends": False, "hears": True},
+         3: {"x": 15, "sends": False, "hears": False}, 4: {"x": 90, "sends": False, "hears": True}}
+print("could talk:", [(i, j) for i, p in cells.items() for j, q in cells.items()
+                      if i != j and abs(p["x"] - q["x"]) <= 30 and p["sends"] and q["hears"]])
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+near:     [('b', 'c'), ('d', 'e'), ('f', 'g')]
+together: [('d', 'e')]
+could talk: [(1, 2)]
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-near-is-not-contact){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-near-is-not-contact){.back lang=fa}
+
+:::::
+
+<!-- code of near-is-not-contact: end -->
+
+
 ::::: {.scene fig="radius"}
 
 ::: {.step v="0.12"}
@@ -66,6 +102,50 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of lab: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-python/lab.py"}
+import numpy as np
+
+rng = np.random.default_rng(7)
+
+# A ball of T cells inside a tissue of B cells
+where = rng.uniform(0, 300, (600, 2))
+kind = np.where(np.linalg.norm(where - 150, axis=1) < 60, "T", "B")
+gap = np.linalg.norm(where[:, None] - where[None, :], axis=2)
+
+def b_share(kind, reach):
+    """Among the neighbours of T cells, how many are B cells?"""
+    close = (gap <= reach) & (gap > 0)
+    around_t = close[kind == "T"]
+    return around_t[:, kind == "B"].sum() / around_t.sum()
+
+for reach in (15, 30, 60, 100):
+    real = b_share(kind, reach)
+    luck = [b_share(rng.permutation(kind), reach) for _ in range(200)]
+    lower = np.mean([q <= real for q in luck])
+    print(f"{reach:3} µm: {real:.0%} B cells, by luck {np.mean(luck):.0%}, "
+          f"shuffles as low as this: {lower:.1%}")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+ 15 µm: 7% B cells, by luck 89%, shuffles as low as this: 0.0%
+ 30 µm: 23% B cells, by luck 89%, shuffles as low as this: 0.0%
+ 60 µm: 48% B cells, by luck 89%, shuffles as low as this: 0.0%
+100 µm: 68% B cells, by luck 89%, shuffles as low as this: 0.0%
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-lab){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-lab){.back lang=fa}
+
+:::::
+
+<!-- code of lab: end -->
+
 
 ::::: {.scene fig="border"}
 
@@ -93,6 +173,42 @@ page-layout: custom
 
 :::::
 
+<!-- code of spatial-foundation-labs: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-python/spatial-foundation-labs.py"}
+# Each dot is one RNA molecule: its place on a line and its gene
+dots = [(2, "CD3E"), (5, "CD3E"), (8, "CD3E"), (11, "CD3E"),
+        (13, "MS4A1"), (16, "MS4A1"), (19, "MS4A1"), (22, "MS4A1")]
+
+def count(wall):
+    cells = {"left": {}, "right": {}}
+    for x, gene in dots:
+        cell = cells["left" if x < wall else "right"]
+        cell[gene] = cell.get(gene, 0) + 1
+    return cells
+
+for wall in (12, 17):
+    cells = count(wall)
+    double = [name for name, genes in cells.items() if {"CD3E", "MS4A1"} <= set(genes)]
+    print(f"wall at {wall}: {cells}  two identities at once: {double or 'nobody'}")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+wall at 12: {'left': {'CD3E': 4}, 'right': {'MS4A1': 4}}  two identities at once: nobody
+wall at 17: {'left': {'CD3E': 4, 'MS4A1': 2}, 'right': {'MS4A1': 2}}  two identities at once: ['left']
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-spatial-foundation-labs){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-spatial-foundation-labs){.back lang=fa}
+
+:::::
+
+<!-- code of spatial-foundation-labs: end -->
+
+
 ::::: {.scene fig="depth"}
 
 ::: {.step v="0"}
@@ -112,6 +228,39 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of flat-pictures: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-python/flat-pictures.py"}
+import math
+
+# Two cells in a slice: x, y and depth of the centre, and the radius, all in micrometres
+a = (10, 10, 2, 4)
+b = (15, 10, 12, 4)
+
+flat = math.dist(a[:2], b[:2])
+real = math.dist(a[:3], b[:3])
+touch = a[3] + b[3]
+
+print(f"from above: {flat:.1f} µm apart ->", "they touch" if flat <= touch else "apart")
+print(f"in depth:  {real:.1f} µm apart ->", "they touch" if real <= touch else "apart")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+from above: 5.0 µm apart -> they touch
+in depth:  11.2 µm apart -> apart
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-flat-pictures){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-flat-pictures){.back lang=fa}
+
+:::::
+
+<!-- code of flat-pictures: end -->
+
 
 ::::: {.scene fig="spot"}
 
@@ -133,173 +282,9 @@ page-layout: custom
 
 :::::
 
-::::: {.scene fig="align"}
+<!-- code of mixed-spots: written by scripts/sync-code.py -->
 
-::: {.step v="0.05"}
-
-## [Lay one slice over another.]{lang=en} [یه برش رو روی اون یکی بذار.]{lang=fa} {#line-up-two-slices}
-
-[Often one slice shows RNA and the next one shows proteins. To compare them, they must lie exactly on top of each other.]{lang=en} [خیلی وقت‌ها یه برش آران‌ای رو نشون می‌ده و برش بعدی پروتئین رو. برای مقایسه باید دقیقا روی هم قرار بگیرن.]{lang=fa}
-
-:::
-
-::: {.step v="0.7"}
-
-[Drag until the rings fall on the dots. A miss of ten micrometres is about one cell, enough to give a signal to the wrong neighbour.]{lang=en} [بکش تا حلقه‌ها روی نقطه‌ها بیفتن. ده میکرون خطا تقریبا به اندازه یه سلوله و کافیه تا یه سیگنال به همسایه اشتباه برسه.]{lang=fa}
-
-[Laying slices over each other is called registration. First turn and shift the whole slice, then, if needed, stretch it gently, because tissue shrinks and folds. More freedom always gives a prettier match, so do not judge it with the same points you used for the fit. Keep a few landmarks aside, such as the corner of a vessel, and report how far apart they are after the fit, in micrometres.]{lang=en} [به روی هم انداختن برش‌ها هم‌ترازی (registration) می‌گن. اول کل برش رو بچرخون و جابه‌جا کن، بعد اگه لازم بود آروم بکشش، چون بافت جمع می‌شه و چین می‌خوره. آزادی بیشتر همیشه جفت قشنگ‌تری می‌ده، پس با همون نقطه‌هایی که برای تنظیم استفاده کردی قضاوت نکن. چند نشونه رو کنار بذار، مثلا گوشه یه رگ، و بگو بعد از تنظیم چند میکرومتر از هم دورن.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.scene fig="animals"}
-
-::: {.step v="0.05"}
-
-## [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوون بیشتر؟]{lang=fa} {#cells-or-animals}
-
-[Three mice in the upper row, twelve in the lower one. The bar shows how unsure we still are. Shorter is better.]{lang=en} [ردیف بالا سه موش داره و ردیف پایین دوازده تا. نوار نشون می‌ده هنوز چقدر تردید داریم. کوتاه‌تر بهتره.]{lang=fa}
-
-:::
-
-::: {.step v="1"}
-
-[Measure ten thousand cells from every mouse. After a while the bar stops shrinking, because [three mice are still only three mice](https://doi.org/10.1038/s41467-021-25960-2).]{lang=en} [از هر موش ده هزار سلول اندازه بگیر. از جایی به بعد نوار کوتاه‌تر نمی‌شه، چون [سه موش هنوز فقط سه موشه](https://doi.org/10.1038/s41467-021-25960-2).]{lang=fa}
-
-[Cells of one mouse are alike because they share a mouse. The spread has two parts: between mice, and inside a mouse. More cells shrink only the second part. With 3 mice, a spread between mice of 2 and inside them of 8, the uncertainty is the square root of 2² ÷ 3 + 8² ÷ (all cells). With 100 cells per mouse it is 1.24. With 10,000 it is 1.16. With 12 mice and only 100 cells each it is 0.62.]{lang=en} [سلول‌های یه موش شبیه همن چون موششون یکیه. پراکندگی دو بخش داره: بین موش‌ها و داخل هر موش. سلول بیشتر فقط بخش دوم رو کم می‌کنه. با ۳ موش، پراکندگی ۲ بین موش‌ها و ۸ داخلشون، تردید می‌شه جذر ۲² ÷ ۳ + ۸² ÷ (تعداد همه سلول‌ها). با ۱۰۰ سلول از هر موش ۱٫۲۴، با ۱۰ هزار تا ۱٫۱۶. ولی با ۱۲ موش و فقط ۱۰۰ سلول از هر کدوم، ۰٫۶۲.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.scene fig="average"}
-
-::: {.step v="0"}
-
-## [The average looked fine.]{lang=en} [میانگین خوب بود.]{lang=fa} {#a-good-average}
-
-[A model predicts genes from a picture of the tissue. Its average score is 0.85. Good enough?]{lang=en} [مدلی از روی عکس بافت، ژن‌ها رو پیش‌بینی می‌کنه. نمره میانگینش ۰٫۸۵ هست. کافیه؟]{lang=fa}
-
-:::
-
-::: {.step v="1"}
-
-[Open the average and look at each gene. One of them failed completely. If that gene is the one you need, the model is useless to you.]{lang=en} [میانگین رو باز کن و ژن‌ها رو یکی‌یکی ببین. یکی کاملا خرابه. اگه همون ژن رو لازم داری، این مدل به دردت نمی‌خوره.]{lang=fa}
-
-[Compare with the lazy guess too. Many genes simply follow how many cells are in a place, and a crowded place looks dark in the picture. A model can score well by counting nuclei and knowing no biology. So report the score of every gene, name the simple rival, and test on patients and hospitals the model has never seen, because staining differs from one laboratory to the next.]{lang=en} [با حدس تنبل هم مقایسه کن. خیلی از ژن‌ها فقط دنبال تعداد سلول‌های اون جا می‌رن و جای شلوغ توی عکس تیره‌تره. مدل می‌تونه فقط با شمردن هسته‌ها، بدون هیچ زیست‌شناسی، امتیاز خوبی بگیره. پس امتیاز تک‌تک ژن‌ها رو بگو، اسم رقیب ساده رو بیار و روی بیمارها و بیمارستان‌هایی امتحان کن که مدل ندیده، چون رنگ‌آمیزی از آزمایشگاهی به آزمایشگاه دیگه فرق داره.]{lang=fa}
-
-:::
-
-:::::
-
-<!-- code: written by scripts/sync-code.py -->
-
-::::: {.plain .code-pack}
-
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
-
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
-
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb){.colab}]{lang=fa}
-
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
-
-[The files are in [`lessons/spatial-python/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-python). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/spatial-python/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-python) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
-
-### [Near is not the same as together.]{lang=en} [نزدیک یعنی با هم؟ نه همیشه.]{lang=fa}
-
-[Back to this section](#near-is-not-contact){.back lang=en} [برگرد به همین بخش](#near-is-not-contact){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-near-is-not-contact){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-near-is-not-contact){.back lang=fa}
-
-```{.python filename="lessons/spatial-python/near-is-not-contact.py"}
-# Seven people in a row. Near is a distance; together is something you must see
-place = {"a": 0.0, "b": 1.1, "c": 2.0, "d": 3.1, "e": 3.9, "f": 5.0, "g": 5.9}
-holding_hands = {("d", "e")}
-
-names = list(place)
-near = [(p, q) for p, q in zip(names, names[1:]) if place[q] - place[p] < 1.0]
-print("near:    ", near)
-print("together:", [pair for pair in near if pair in holding_hands])
-
-# For cells: near, one sends the signal, and the other one can hear it
-cells = {1: {"x": 0, "sends": True, "hears": False}, 2: {"x": 12, "sends": False, "hears": True},
-         3: {"x": 15, "sends": False, "hears": False}, 4: {"x": 90, "sends": False, "hears": True}}
-print("could talk:", [(i, j) for i, p in cells.items() for j, q in cells.items()
-                      if i != j and abs(p["x"] - q["x"]) <= 30 and p["sends"] and q["hears"]])
-```
-
-### [How far away is a neighbour?]{lang=en} [همسایه تا کجا همسایه‌ست؟]{lang=fa}
-
-[Back to this section](#lab){.back lang=en} [برگرد به همین بخش](#lab){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-lab){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-lab){.back lang=fa}
-
-```{.python filename="lessons/spatial-python/lab.py"}
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# A ball of T cells inside a tissue of B cells
-where = rng.uniform(0, 300, (600, 2))
-kind = np.where(np.linalg.norm(where - 150, axis=1) < 60, "T", "B")
-gap = np.linalg.norm(where[:, None] - where[None, :], axis=2)
-
-def b_share(kind, reach):
-    """Among the neighbours of T cells, how many are B cells?"""
-    close = (gap <= reach) & (gap > 0)
-    around_t = close[kind == "T"]
-    return around_t[:, kind == "B"].sum() / around_t.sum()
-
-for reach in (15, 30, 60, 100):
-    real = b_share(kind, reach)
-    luck = [b_share(rng.permutation(kind), reach) for _ in range(200)]
-    lower = np.mean([q <= real for q in luck])
-    print(f"{reach:3} µm: {real:.0%} B cells, by luck {np.mean(luck):.0%}, "
-          f"shuffles as low as this: {lower:.1%}")
-```
-
-### [Where does one cell end?]{lang=en} [یه سلول کجا تموم می‌شه؟]{lang=fa}
-
-[Back to this section](#spatial-foundation-labs){.back lang=en} [برگرد به همین بخش](#spatial-foundation-labs){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-spatial-foundation-labs){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-spatial-foundation-labs){.back lang=fa}
-
-```{.python filename="lessons/spatial-python/spatial-foundation-labs.py"}
-# Each dot is one RNA molecule: its place on a line and its gene
-dots = [(2, "CD3E"), (5, "CD3E"), (8, "CD3E"), (11, "CD3E"),
-        (13, "MS4A1"), (16, "MS4A1"), (19, "MS4A1"), (22, "MS4A1")]
-
-def count(wall):
-    cells = {"left": {}, "right": {}}
-    for x, gene in dots:
-        cell = cells["left" if x < wall else "right"]
-        cell[gene] = cell.get(gene, 0) + 1
-    return cells
-
-for wall in (12, 17):
-    cells = count(wall)
-    double = [name for name, genes in cells.items() if {"CD3E", "MS4A1"} <= set(genes)]
-    print(f"wall at {wall}: {cells}  two identities at once: {double or 'nobody'}")
-```
-
-### [A slice has a top and a bottom.]{lang=en} [برش بافت، بالا و پایین داره.]{lang=fa}
-
-[Back to this section](#flat-pictures){.back lang=en} [برگرد به همین بخش](#flat-pictures){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-flat-pictures){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-flat-pictures){.back lang=fa}
-
-```{.python filename="lessons/spatial-python/flat-pictures.py"}
-import math
-
-# Two cells in a slice: x, y and depth of the centre, and the radius, all in micrometres
-a = (10, 10, 2, 4)
-b = (15, 10, 12, 4)
-
-flat = math.dist(a[:2], b[:2])
-real = math.dist(a[:3], b[:3])
-touch = a[3] + b[3]
-
-print(f"from above: {flat:.1f} µm apart ->", "they touch" if flat <= touch else "apart")
-print(f"in depth:  {real:.1f} µm apart ->", "they touch" if real <= touch else "apart")
-```
-
-### [One spot, many cells.]{lang=en} [یه نقطه، چند سلول.]{lang=fa}
-
-[Back to this section](#mixed-spots){.back lang=en} [برگرد به همین بخش](#mixed-spots){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-mixed-spots){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-mixed-spots){.back lang=fa}
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/spatial-python/mixed-spots.py"}
 import numpy as np
@@ -326,9 +311,43 @@ shares, miss = unmix(pure[:, :2], spot)
 print("third kind missing:", shares.round(2), "largest miss", round(miss, 2))
 ```
 
-### [Lay one slice over another.]{lang=en} [یه برش رو روی اون یکی بذار.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#line-up-two-slices){.back lang=en} [برگرد به همین بخش](#line-up-two-slices){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-line-up-two-slices){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-line-up-two-slices){.back lang=fa}
+```{.default .printed}
+all kinds known:    [0.6 0.3 0.1] largest miss 0.0
+third kind missing: [0.65 0.35] largest miss 0.87
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-mixed-spots){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-mixed-spots){.back lang=fa}
+
+:::::
+
+<!-- code of mixed-spots: end -->
+
+
+::::: {.scene fig="align"}
+
+::: {.step v="0.05"}
+
+## [Lay one slice over another.]{lang=en} [یه برش رو روی اون یکی بذار.]{lang=fa} {#line-up-two-slices}
+
+[Often one slice shows RNA and the next one shows proteins. To compare them, they must lie exactly on top of each other.]{lang=en} [خیلی وقت‌ها یه برش آران‌ای رو نشون می‌ده و برش بعدی پروتئین رو. برای مقایسه باید دقیقا روی هم قرار بگیرن.]{lang=fa}
+
+:::
+
+::: {.step v="0.7"}
+
+[Drag until the rings fall on the dots. A miss of ten micrometres is about one cell, enough to give a signal to the wrong neighbour.]{lang=en} [بکش تا حلقه‌ها روی نقطه‌ها بیفتن. ده میکرون خطا تقریبا به اندازه یه سلوله و کافیه تا یه سیگنال به همسایه اشتباه برسه.]{lang=fa}
+
+[Laying slices over each other is called registration. First turn and shift the whole slice, then, if needed, stretch it gently, because tissue shrinks and folds. More freedom always gives a prettier match, so do not judge it with the same points you used for the fit. Keep a few landmarks aside, such as the corner of a vessel, and report how far apart they are after the fit, in micrometres.]{lang=en} [به روی هم انداختن برش‌ها هم‌ترازی (registration) می‌گن. اول کل برش رو بچرخون و جابه‌جا کن، بعد اگه لازم بود آروم بکشش، چون بافت جمع می‌شه و چین می‌خوره. آزادی بیشتر همیشه جفت قشنگ‌تری می‌ده، پس با همون نقطه‌هایی که برای تنظیم استفاده کردی قضاوت نکن. چند نشونه رو کنار بذار، مثلا گوشه یه رگ، و بگو بعد از تنظیم چند میکرومتر از هم دورن.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of line-up-two-slices: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/spatial-python/line-up-two-slices.py"}
 import numpy as np
@@ -356,9 +375,45 @@ print("after, landmarks used:      ", miss[use].mean().round(2), "µm")
 print("after, landmarks kept aside:", miss[keep].mean().round(2), "µm")
 ```
 
-### [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوون بیشتر؟]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#cells-or-animals){.back lang=en} [برگرد به همین بخش](#cells-or-animals){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-cells-or-animals){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-cells-or-animals){.back lang=fa}
+```{.default .printed}
+before: 19.5 µm
+turn: 20.2 degrees
+after, landmarks used:       0.38 µm
+after, landmarks kept aside: 0.75 µm
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-line-up-two-slices){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-line-up-two-slices){.back lang=fa}
+
+:::::
+
+<!-- code of line-up-two-slices: end -->
+
+
+::::: {.scene fig="animals"}
+
+::: {.step v="0.05"}
+
+## [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوون بیشتر؟]{lang=fa} {#cells-or-animals}
+
+[Three mice in the upper row, twelve in the lower one. The bar shows how unsure we still are. Shorter is better.]{lang=en} [ردیف بالا سه موش داره و ردیف پایین دوازده تا. نوار نشون می‌ده هنوز چقدر تردید داریم. کوتاه‌تر بهتره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Measure ten thousand cells from every mouse. After a while the bar stops shrinking, because [three mice are still only three mice](https://doi.org/10.1038/s41467-021-25960-2).]{lang=en} [از هر موش ده هزار سلول اندازه بگیر. از جایی به بعد نوار کوتاه‌تر نمی‌شه، چون [سه موش هنوز فقط سه موشه](https://doi.org/10.1038/s41467-021-25960-2).]{lang=fa}
+
+[Cells of one mouse are alike because they share a mouse. The spread has two parts: between mice, and inside a mouse. More cells shrink only the second part. With 3 mice, a spread between mice of 2 and inside them of 8, the uncertainty is the square root of 2² ÷ 3 + 8² ÷ (all cells). With 100 cells per mouse it is 1.24. With 10,000 it is 1.16. With 12 mice and only 100 cells each it is 0.62.]{lang=en} [سلول‌های یه موش شبیه همن چون موششون یکیه. پراکندگی دو بخش داره: بین موش‌ها و داخل هر موش. سلول بیشتر فقط بخش دوم رو کم می‌کنه. با ۳ موش، پراکندگی ۲ بین موش‌ها و ۸ داخلشون، تردید می‌شه جذر ۲² ÷ ۳ + ۸² ÷ (تعداد همه سلول‌ها). با ۱۰۰ سلول از هر موش ۱٫۲۴، با ۱۰ هزار تا ۱٫۱۶. ولی با ۱۲ موش و فقط ۱۰۰ سلول از هر کدوم، ۰٫۶۲.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of cells-or-animals: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/spatial-python/cells-or-animals.py"}
 import math
@@ -372,9 +427,47 @@ for mice in (3, 12):
 # Ten thousand cells from three mice are worse than ten cells from twelve
 ```
 
-### [The average looked fine.]{lang=en} [میانگین خوب بود.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#a-good-average){.back lang=en} [برگرد به همین بخش](#a-good-average){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-a-good-average){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-a-good-average){.back lang=fa}
+```{.default .printed}
+ 3 mice,     10 cells from each: ± 1.86
+ 3 mice,    100 cells from each: ± 1.24
+ 3 mice, 10,000 cells from each: ± 1.16
+12 mice,     10 cells from each: ± 0.93
+12 mice,    100 cells from each: ± 0.62
+12 mice, 10,000 cells from each: ± 0.58
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-cells-or-animals){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-cells-or-animals){.back lang=fa}
+
+:::::
+
+<!-- code of cells-or-animals: end -->
+
+
+::::: {.scene fig="average"}
+
+::: {.step v="0"}
+
+## [The average looked fine.]{lang=en} [میانگین خوب بود.]{lang=fa} {#a-good-average}
+
+[A model predicts genes from a picture of the tissue. Its average score is 0.85. Good enough?]{lang=en} [مدلی از روی عکس بافت، ژن‌ها رو پیش‌بینی می‌کنه. نمره میانگینش ۰٫۸۵ هست. کافیه؟]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Open the average and look at each gene. One of them failed completely. If that gene is the one you need, the model is useless to you.]{lang=en} [میانگین رو باز کن و ژن‌ها رو یکی‌یکی ببین. یکی کاملا خرابه. اگه همون ژن رو لازم داری، این مدل به دردت نمی‌خوره.]{lang=fa}
+
+[Compare with the lazy guess too. Many genes simply follow how many cells are in a place, and a crowded place looks dark in the picture. A model can score well by counting nuclei and knowing no biology. So report the score of every gene, name the simple rival, and test on patients and hospitals the model has never seen, because staining differs from one laboratory to the next.]{lang=en} [با حدس تنبل هم مقایسه کن. خیلی از ژن‌ها فقط دنبال تعداد سلول‌های اون جا می‌رن و جای شلوغ توی عکس تیره‌تره. مدل می‌تونه فقط با شمردن هسته‌ها، بدون هیچ زیست‌شناسی، امتیاز خوبی بگیره. پس امتیاز تک‌تک ژن‌ها رو بگو، اسم رقیب ساده رو بیار و روی بیمارها و بیمارستان‌هایی امتحان کن که مدل ندیده، چون رنگ‌آمیزی از آزمایشگاهی به آزمایشگاه دیگه فرق داره.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of a-good-average: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/spatial-python/a-good-average.py"}
 import numpy as np
@@ -394,6 +487,78 @@ print(f"average score {np.mean(scores):.2f}, lazy guess {np.mean(lazy):.2f}")
 for name, s in zip(genes, scores):
     print(f"  {name:17} {s:5.2f}", "<- failed" if s < 0.3 else "")
 ```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+average score 0.78, lazy guess 0.80
+  gene_1             0.90
+  gene_2             0.90
+  gene_3             0.91
+  gene_4             0.91
+  gene_5             0.92
+  gene_6             0.90
+  gene_7             0.91
+  the_one_you_need  -0.11 < failed
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-a-good-average){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb#scrollTo=section-a-good-average){.back lang=fa}
+
+:::::
+
+<!-- code of a-good-average: end -->
+
+
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
+
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
+
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb){.colab}]{lang=fa}
+
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
+
+:::: {.tries-list}
+
+- [**Let the mice be almost the same: a spread of 0.2 between them.**]{lang=en} [**بذار موش‌ها تقریبا عین هم باشن: پراکندگی ۰٫۲ بینشون.**]{lang=fa}
+
+  ```{.default filename="cells-or-animals.py"}
+  - between=2, inside=8
+  + between=0.2, inside=8
+  ```
+
+  [Now more cells do help: from 1.47 with 10 cells to 0.12 with 10,000. Before, three mice stopped at 1.16.]{lang=en} [حالا سلول بیشتر واقعا کمک می‌کنه: از ۱٫۴۷ با ۱۰ سلول تا ۰٫۱۲ با ۱۰ هزار تا. قبلا سه موش روی ۱٫۱۶ گیر می‌کردن.]{lang=fa}
+
+  [What limits you decides what to buy. Find the largest spread first, then spend your money there.]{.why lang=en} [چیزی که محدودت کرده تعیین می‌کنه پول رو کجا خرج کنی. اول بزرگ‌ترین پراکندگی رو پیدا کن.]{.why lang=fa}
+
+- [**Move the wall to the left instead of the right.**]{lang=en} [**دیوار رو به‌جای راست، ببر سمت چپ.**]{lang=fa}
+
+  ```{.default filename="spatial-foundation-labs.py"}
+  - (12, 17)
+  + (12, 9)
+  ```
+
+  [Now the right cell has two identities. One molecule in the wrong cell was enough.]{lang=en} [حالا سلول راست دو تا هویت داره. یه مولکول توی سلول اشتباه کافی بود.]{lang=fa}
+
+  [A strange new cell type may be a wall in the wrong place. Look at the picture before you give it a name.]{.why lang=en} [یه نوع سلول عجیب و تازه شاید فقط دیواری باشه که جاش غلطه. قبل از اسم گذاشتن، عکس رو نگاه کن.]{.why lang=fa}
+
+- [**Add many more easy genes to the test.**]{lang=en} [**ژن‌های آسون بیشتری به آزمون اضافه کن.**]{lang=fa}
+
+  ```{.default filename="a-good-average.py"}
+  - for i in range(1, 8)}
+  + for i in range(1, 40)}
+  ```
+
+  [The average rises from 0.78 to 0.89. The gene you need fails exactly as before, and the lazy guess is still a little better.]{lang=en} [میانگین از ۰٫۷۸ می‌ره به ۰٫۸۹. ژنی که لازم داری درست مثل قبل خراب می‌شه و حدس تنبل هنوز یه کم بهتره.]{lang=fa}
+
+  [An average can be improved without improving anything. Ask for the score of the thing you care about.]{.why lang=en} [می‌شه میانگین رو بهتر کرد بدون اینکه چیزی بهتر شده باشه. نمره همون چیزی رو بخواه که برات مهمه.]{.why lang=fa}
+
+::::
+
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb) also runs in Jupyter. The files are in [`lessons/spatial-python/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-python). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12, NumPy 2.2.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-python.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/spatial-python/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-python) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
 :::::
 

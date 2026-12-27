@@ -1,0 +1,38 @@
+[
+ {
+  "file": "algorithm.py",
+  "swap": [
+   " if letter in \"ACGT\"]",
+   "]"
+  ],
+  "expect": "0.6666666666666666",
+  "en": [
+   "Let the unknown letters count too.",
+   "GGNNCC falls from 1.0 to 0.67. No error, only another number.",
+   "The program did what it was told. Missing data hurts most when nothing complains."
+  ],
+  "fa": [
+   "بذار حرف‌های نامعلوم هم شمرده بشن.",
+   "GGNNCC از ۱ می‌افته به ۰٫۶۷. خطایی نیست، فقط عدد دیگه‌ایه.",
+   "برنامه همون کاری رو کرد که بهش گفتن. داده گم‌شده وقتی بیشتر ضرر می‌زنه که هیچ‌کس غر نزنه."
+  ]
+ },
+ {
+  "file": "search.py",
+  "swap": [
+   "(1024, 1_000_000)",
+   "(1024, 4_000_000)"
+  ],
+  "expect": "or 22 questions",
+  "en": [
+   "Make the list four times longer.",
+   "One by one needs four times more looks. Halving needs only two more questions: 22 instead of 20.",
+   "A good method hardly notices that the data grew. Before you pay for a bigger machine, look at the method."
+  ],
+  "fa": [
+   "فهرست رو چهار برابر بلندتر کن.",
+   "یکی‌یکی گشتن چهار برابر کار می‌بره. نصف کردن فقط دو سوال بیشتر: ۲۲ به‌جای ۲۰.",
+   "روش خوب بزرگ شدن داده رو تقریبا حس نمی‌کنه. قبل از خریدن دستگاه بزرگ‌تر، به روش نگاه کن."
+  ]
+ }
+]

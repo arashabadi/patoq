@@ -1,0 +1,5 @@
+{
+ "algorithm-py": "['flower', 'wing', 'lion', 'archer'] aside: ['broken']\n'GATTACA' 0.2857142857142857\n'GGNNCC' 1.0\n'' None",
+ "search-py": "1,024 names: up to 1,024 looks, or 10 questions\n1,000,000 names: up to 1,000,000 looks, or 20 questions",
+ "git-sh": "threshold = 10\nthreshold = 20\n* 8402362 Use 20, because 10 keeps empty drops\n* 866c6df Start with threshold 10\nthreshold = 10"
+}

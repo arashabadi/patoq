@@ -1,0 +1,39 @@
+[
+ {
+  "file": "take-it-back.sh",
+  "swap": [
+   "git revert --no-edit HEAD ",
+   "git reset -q --hard HEAD~1 "
+  ],
+  "expect": "Add sample table",
+  "gone": "Tidy table",
+  "en": [
+   "Use reset instead of revert.",
+   "The table is back, but the diary has only one line. The mistake and its repair are both gone.",
+   "Two commands, the same file, a different history. An agent may suggest either one, and only you know whether others already have your commits."
+  ],
+  "fa": [
+   "به‌جای revert از reset استفاده کن.",
+   "جدول برگشته، ولی دفتر خاطرات فقط یه خط داره. اشتباه و تعمیرش هر دو پاک شدن.",
+   "دو فرمان، یه فایل، دو تاریخچه متفاوت. ایجنت ممکنه هرکدوم رو پیشنهاد بده و فقط تو می‌دونی بقیه کامیت‌هات رو دارن یا نه."
+  ]
+ },
+ {
+  "file": "leave-things-out.sh",
+  "swap": [
+   "*.fastq.gz\n.env\n",
+   "*.fastq.gz\n"
+  ],
+  "expect": "A  .env",
+  "en": [
+   "Delete the line .env from the list.",
+   "Git is now ready to save the secret file: “A  .env”.",
+   "One missing line can publish a password. Read git status before every commit, above all when an agent did the work."
+  ],
+  "fa": [
+   "خط .env رو از فهرست پاک کن.",
+   "گیت حالا آماده‌ست فایل رمز رو ذخیره کنه: «A  .env».",
+   "یه خط جاافتاده می‌تونه رمزت رو منتشر کنه. قبل از هر کامیت git status رو بخون، مخصوصا وقتی ایجنت کار رو کرده."
+  ]
+ }
+]

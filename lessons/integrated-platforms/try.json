@@ -1,0 +1,38 @@
+[
+ {
+  "file": "high-performance-computing-hpc.py",
+  "swap": [
+   "alone=6, shared=24",
+   "alone=1, shared=29"
+  ],
+  "expect": "3.4 hours",
+  "en": [
+   "Repair the slow start: only 1 hour cannot be shared, not 6.",
+   "Twelve workers now need 3.4 hours instead of 8. We did not add one worker.",
+   "The part nobody can share is often the best place to work. More machines only hide it."
+  ],
+  "fa": [
+   "شروع کند رو درست کن: فقط ۱ ساعت تقسیم‌نشدنی باشه، نه ۶ ساعت.",
+   "دوازده کارگر حالا به‌جای ۸ ساعت، ۳٫۴ ساعت می‌خوان. یه کارگر هم اضافه نکردیم.",
+   "خیلی وقت‌ها بهترین جا برای کار، همون بخشیه که تقسیم نمی‌شه. دستگاه بیشتر فقط قایمش می‌کنه."
+  ]
+ },
+ {
+  "file": "workflow-management-systems.py",
+  "swap": [
+   "run({\"count\": 2})",
+   "run({\"report\": 2})"
+  ],
+  "expect": "count: already done\n  report: running",
+  "en": [
+   "Change the last step instead of the middle one.",
+   "Only the report runs again. Check and count are already done.",
+   "A workflow manager follows what depends on what. If you can draw those arrows, you can predict every run."
+  ],
+  "fa": [
+   "به‌جای قدم وسط، قدم آخر رو عوض کن.",
+   "فقط گزارش دوباره اجرا می‌شه. بررسی و شمارش از قبل آماده‌ان.",
+   "مدیر گردش کار دنبال اینه که چی به چی وابسته‌ست. اگه بتونی اون فلش‌ها رو بکشی، هر اجرا رو از قبل حدس می‌زنی."
+  ]
+ }
+]

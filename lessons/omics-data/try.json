@@ -1,0 +1,56 @@
+[
+ {
+  "file": "transcriptomics.py",
+  "swap": [
+   "[40, 19960]",
+   "[40, 9960]"
+  ],
+  "expect": "per 10,000 40",
+  "en": [
+   "Give cell B half as many other molecules.",
+   "The raw count is still 40, but per 10,000 it is now 40 against 20. This time B really has a larger share.",
+   "The same raw number told two different stories. Never compare counts before you look at the totals."
+  ],
+  "fa": [
+   "بقیه مولکول‌های سلول B رو نصف کن.",
+   "شمارش خام هنوز ۴۰ هست، ولی از هر ۱۰ هزار تا می‌شه ۴۰ در برابر ۲۰. این بار سهم B واقعا بیشتره.",
+   "یه عدد خام دو تا داستان متفاوت گفت. قبل از دیدن کل، شمارش‌ها رو مقایسه نکن."
+  ]
+ },
+ {
+  "file": "metagenomics.py",
+  "swap": [
+   "[700, 100, 100, 100]",
+   "[200, 200, 200, 200]"
+  ],
+  "expect": "real amounts: [200. 200. 200. 200.]",
+  "en": [
+   "Let all four microbes double.",
+   "The shares do not move at all: 25% before and after. Only the known foreign DNA shows that everything doubled.",
+   "A method that sees only shares is blind to this. The best program cannot bring back what nobody measured."
+  ],
+  "fa": [
+   "بذار هر چهار میکروب دو برابر بشن.",
+   "سهم‌ها اصلا تکون نمی‌خورن: ۲۵٪ قبل، ۲۵٪ بعد. فقط دی‌ان‌ای خارجی با مقدار معلوم نشون می‌ده همه دو برابر شدن.",
+   "روشی که فقط سهم رو می‌بینه این رو نمی‌بینه. بهترین برنامه هم چیزی رو که کسی اندازه نگرفته برنمی‌گردونه."
+  ]
+ },
+ {
+  "file": "epigenomics.py",
+  "swap": [
+   "window = 50",
+   "window = 400"
+  ],
+  "expect": "400-799 #############",
+  "en": [
+   "Use windows of 400 letters instead of 50.",
+   "The word “open” disappears. The pile is still there, spread over a window that is too wide.",
+   "You chose the window, not the cell. Before you accept a result, try another window and see whether it survives."
+  ],
+  "fa": [
+   "به‌جای پنجره ۵۰ حرفی، ۴۰۰ حرفی بذار.",
+   "کلمه open غیب می‌شه. توده برش‌ها هنوز هست، فقط توی پنجره‌ای که زیادی پهنه پخش شده.",
+   "پنجره رو تو انتخاب کردی، نه سلول. قبل از قبول کردن یه نتیجه، پنجره دیگه‌ای رو امتحان کن و ببین دووم میاره یا نه."
+  ]
+ }
+]

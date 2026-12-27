@@ -1,0 +1,38 @@
+[
+ {
+  "file": "join-tools.sh",
+  "swap": [
+   "-f2 | sort | uniq -c\n\n",
+   "-f3 | sort -n | tail -1\n\n"
+  ],
+  "expect": "15",
+  "en": [
+   "Take column 3, sort it as numbers and keep only the last line.",
+   "You get 15, the largest count in the table.",
+   "Small tools in a new order answer a new question. If you can read such a line, you can also check one that an agent wrote."
+  ],
+  "fa": [
+   "ستون ۳ رو بردار، عددی مرتبش کن و فقط خط آخر رو نگه دار.",
+   "می‌شه ۱۵، بزرگ‌ترین شمارش جدول.",
+   "ابزارهای کوچیک با ترتیب تازه به سوال تازه جواب می‌دن. اگه بتونی چنین خطی رو بخونی، خطی رو هم که ایجنت نوشته می‌تونی بررسی کنی."
+  ]
+ },
+ {
+  "file": "look-inside.sh",
+  "swap": [
+   "\"'I\"",
+   "\"'#\""
+  ],
+  "expect": "is Q2",
+  "en": [
+   "Ask for the sign # instead of I.",
+   "It prints Q2: a letter that is almost a guess. I was Q40.",
+   "You can now read the quality of a sequence with your own eyes, before any tool sums it up."
+  ],
+  "fa": [
+   "به‌جای نشونه I، نشونه # رو بپرس.",
+   "Q2 چاپ می‌کنه: حرفی که تقریبا حدسه. I می‌شد Q40.",
+   "حالا کیفیت یه توالی رو با چشم خودت می‌خونی، قبل از اینکه ابزاری خلاصه‌اش کنه."
+  ]
+ }
+]

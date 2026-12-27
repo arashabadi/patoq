@@ -1,0 +1,56 @@
+[
+ {
+  "file": "systems-biology.py",
+  "swap": [
+   "(3, 6), (3, 1)]",
+   "(1, 6), (3, 1)]"
+  ],
+  "expect": "delay 1 h, steepness 6: level 0.59 to 1.47",
+  "en": [
+   "Shorten the delay from 3 hours to 1.",
+   "The waves are still there, but smaller: from 0.59 to 1.47 instead of 0.13 to 1.93.",
+   "Before you change a number, say what you expect. A model teaches you most in the moment when it disagrees with you."
+  ],
+  "fa": [
+   "تاخیر رو از ۳ ساعت به ۱ ساعت کم کن.",
+   "موج‌ها هنوز هستن ولی کوچیک‌تر: از ۰٫۵۹ تا ۱٫۴۷ به‌جای ۰٫۱۳ تا ۱٫۹۳.",
+   "قبل از عوض کردن یه عدد بگو منتظر چی هستی. مدل وقتی بیشتر یادت می‌ده که با حدست جور درنیاد."
+  ]
+ },
+ {
+  "file": "mathematical-modeling-of-biological-systems.py",
+  "swap": [
+   "wave(2.0 * 0.8)",
+   "wave(1.2 * 0.8)"
+  ],
+  "expect": "fewer contacts: (10, 198)",
+  "en": [
+   "Try 20% fewer contacts for a weaker disease, with R0 of 1.2.",
+   "There is no wave: never more than 10 ill at once and 198 in all. With R0 of 2 the same rule still left 6,436 ill.",
+   "The same action can be enough or nearly useless. It depends on which side of one you land."
+  ],
+  "fa": [
+   "۲۰٪ تماس کمتر رو روی یه بیماری ضعیف‌تر با R0 برابر ۱٫۲ امتحان کن.",
+   "موجی در کار نیست: هیچ‌وقت بیشتر از ۱۰ بیمار هم‌زمان نداری و کلا ۱۹۸ نفر. با R0 برابر ۲، همین کار هنوز ۶۴۳۶ بیمار می‌ذاشت.",
+   "یه کار یکسان می‌تونه کافی باشه یا تقریبا بی‌فایده. بستگی داره کدوم طرف عدد یک بیفتی."
+  ]
+ },
+ {
+  "file": "molecular-modeling-and-dynamics.py",
+  "swap": [
+   "chain = \"OwOwwOwO\"",
+   "chain = \"wwwwwwww\""
+  ],
+  "expect": "best: 0",
+  "en": [
+   "Make every block one that likes water.",
+   "The best shape wins 0 points, so the straight chain is as good as any other. Nothing pulls it together.",
+   "The rule was there, but the sequence decides whether it matters. A model shows you which part does the work."
+  ],
+  "fa": [
+   "همه قطعه‌ها رو آب‌دوست کن.",
+   "بهترین شکل ۰ امتیاز می‌گیره، پس زنجیر صاف هم به خوبی بقیه‌ست. چیزی جمعش نمی‌کنه.",
+   "قانون سر جاش بود، ولی این توالیه که تعیین می‌کنه به کار بیاد یا نه. مدل نشونت می‌ده کار رو کی انجام می‌ده."
+  ]
+ }
+]

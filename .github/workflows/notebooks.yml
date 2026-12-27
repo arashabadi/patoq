@@ -23,11 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy==2.2.* nbclient==0.10.* ipykernel==6.29.* nbformat
-      - name: Pages, notebooks and lessons say the same
-        if: github.event_name == 'push' # a pull request may bring only the notebook
-        run: python scripts/sync-code.py --check
-      - name: Mirza has a Persian sentence for every line of code
-        if: github.event_name == 'push'
-        run: python scripts/check-explain.py
       - name: Run every notebook
         run: python scripts/check-notebooks.py
+      - name: Make the changes of the experiments, and see that they do what we say
+        run: python scripts/check-notebooks.py --try

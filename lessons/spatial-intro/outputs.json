@@ -1,0 +1,8 @@
+{
+ "why-space-py": "together  orange cells: 9  orange neighbours of orange: 67%\nmixed     orange cells: 9  orange neighbours of orange: 39%",
+ "resolution-py": "spot 2376 µm², cell 79 µm², at most about 30 cells under a spot\nsquares of 100 µm:  75.0 cells in each, the rare kind fills at most 2% of one\nsquares of  50 µm:  18.8 cells in each, the rare kind fills at most 8% of one\nsquares of  10 µm:   1.4 cells in each, the rare kind fills at most 100% of one",
+ "three-records-py": "cell 1: {'CD3E': 7, 'MS4A1': 0}  picture (4.75, 4.0)  table (4.75, 4.0)  miss 0.00 µm\ncell 2: {'CD3E': 0, 'MS4A1': 9}  picture (10.75, 12.25)  table (10.75, 12.25)  miss 0.00 µm",
+ "intensity-scale-py": "tissue only:        0.51\nwith a lot of glass: 0.7",
+ "tile-borders-py": "real cells: 11\nseen by all tiles together: 17\nafter the rule: 11",
+ "first-python-py": "10 µm: [1 1]\n30 µm: [2 1]"
+}

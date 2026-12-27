@@ -45,6 +45,47 @@ page-layout: custom
 
 :::::
 
+<!-- code of uncertainty: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/mathematics_fundamentals/uncertainty.py"}
+import numpy as np
+
+rng = np.random.default_rng(1)      # the same luck every time
+true_weight, spread = 100, 6
+
+for n in (4, 16, 64):
+    readings = rng.normal(true_weight, spread, n)
+    error = spread / np.sqrt(n)
+    print(f"{n:3} readings: mean {readings.mean():6.1f}  ± {1.96 * error:.1f} g")
+
+def hits(bias, n=16, people=1000):
+    means = rng.normal(true_weight + bias, spread, (people, n)).mean(axis=1)
+    half = 1.96 * spread / np.sqrt(n)
+    return int((abs(means - true_weight) <= half).sum())
+
+print("bars of 1,000 people that hold the true weight:", hits(bias=0))
+print("the same with a scale that adds 5 g:           ", hits(bias=5))
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+  4 readings: mean  100.3  ± 5.9 g
+ 16 readings: mean  100.2  ± 2.9 g
+ 64 readings: mean   99.2  ± 1.5 g
+bars of 1,000 people that hold the true weight: 954
+the same with a scale that adds 5 g:            88
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-uncertainty){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-uncertainty){.back lang=fa}
+
+:::::
+
+<!-- code of uncertainty: end -->
+
+
 ::::: {.scene fig="groups"}
 
 ::: {.step v="0.06"}
@@ -75,6 +116,45 @@ page-layout: custom
 
 :::::
 
+<!-- code of signal-and-noise: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/mathematics_fundamentals/signal-and-noise.py"}
+import numpy as np
+
+rng = np.random.default_rng(3)
+n, gap = 10, 4
+
+for spread in (2, 8):
+    # two groups with exactly this gap and this spread
+    z = rng.normal(size=(2, n))
+    z = (z - z.mean(axis=1, keepdims=True)) / z.std(axis=1, ddof=1, keepdims=True)
+    control, treated = z[0] * spread, z[1] * spread + gap
+    noise = np.sqrt(control.var(ddof=1) / n + treated.var(ddof=1) / n)
+
+    # What would luck do? Mix the labels ten thousand times
+    both = np.concatenate([control, treated])
+    mixed = rng.permuted(np.tile(both, (10_000, 1)), axis=1)
+    by_luck = abs(mixed[:, :n].mean(axis=1) - mixed[:, n:].mean(axis=1))
+    p = (np.sum(by_luck >= gap - 1e-9) + 1) / 10_001
+    print(f"spread {spread}: noise {noise:.1f}  gap/noise {gap / noise:.1f}  p = {p:.4f}")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+spread 2: noise 0.9  gap/noise 4.5  p = 0.0010
+spread 8: noise 3.6  gap/noise 1.1  p = 0.2794
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-signal-and-noise){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-signal-and-noise){.back lang=fa}
+
+:::::
+
+<!-- code of signal-and-noise: end -->
+
+
 ::::: {.scene fig="many"}
 
 ::: {.step v="0"}
@@ -96,6 +176,53 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of many-tests: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/mathematics_fundamentals/many-tests.py"}
+import numpy as np
+
+rng = np.random.default_rng(5)
+
+print("chance of a false alarm in 20 questions:", round(1 - 0.95**20, 2))
+
+# 20,000 genes: 19,000 where nothing happens, 1,000 with a real change
+p = np.concatenate([rng.uniform(size=19_000), rng.beta(0.05, 5, size=1_000)])
+real = np.arange(20_000) >= 19_000
+
+def fdr(p):
+    """Benjamini-Hochberg: the smallest FDR at which each gene is called."""
+    order = np.argsort(p)
+    q = p[order] * len(p) / np.arange(1, len(p) + 1)
+    q = np.minimum.accumulate(q[::-1])[::-1]
+    out = np.empty_like(q)
+    out[order] = np.minimum(q, 1)
+    return out
+
+for name, called in [("p < 0.05", p < 0.05),
+                     ("Bonferroni", p < 0.05 / len(p)),
+                     ("FDR < 5%", fdr(p) < 0.05)]:
+    print(f"{name:11} called {called.sum():5}  false {(called & ~real).sum():4}  "
+          f"real changes missed {(~called & real).sum():4}")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+chance of a false alarm in 20 questions: 0.64
+p < 0.05    called  1921  false  972  real changes missed   51
+Bonferroni  called   590  false    1  real changes missed  411
+FDR < 5%    called   881  false   50  real changes missed  169
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-many-tests){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-many-tests){.back lang=fa}
+
+:::::
+
+<!-- code of many-tests: end -->
+
 
 ::::: {.scene fig="pca"}
 
@@ -127,103 +254,9 @@ page-layout: custom
 
 :::::
 
-<!-- code: written by scripts/sync-code.py -->
+<!-- code of pca: written by scripts/sync-code.py -->
 
-::::: {.plain .code-pack}
-
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
-
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
-
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb){.colab}]{lang=fa}
-
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
-
-[The files are in [`lessons/mathematics_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/mathematics_fundamentals). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/mathematics_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/mathematics_fundamentals) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
-
-### [Weigh it again.]{lang=en} [دوباره وزنش کن.]{lang=fa}
-
-[Back to this section](#uncertainty){.back lang=en} [برگرد به همین بخش](#uncertainty){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-uncertainty){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-uncertainty){.back lang=fa}
-
-```{.python filename="lessons/mathematics_fundamentals/uncertainty.py"}
-import numpy as np
-
-rng = np.random.default_rng(1)      # the same luck every time
-true_weight, spread = 100, 6
-
-for n in (4, 16, 64):
-    readings = rng.normal(true_weight, spread, n)
-    error = spread / np.sqrt(n)
-    print(f"{n:3} readings: mean {readings.mean():6.1f}  ± {1.96 * error:.1f} g")
-
-def hits(bias, n=16, people=1000):
-    means = rng.normal(true_weight + bias, spread, (people, n)).mean(axis=1)
-    half = 1.96 * spread / np.sqrt(n)
-    return int((abs(means - true_weight) <= half).sum())
-
-print("bars of 1,000 people that hold the true weight:", hits(bias=0))
-print("the same with a scale that adds 5 g:           ", hits(bias=5))
-```
-
-### [A real difference, or luck?]{lang=en} [تفاوت واقعی، یا شانس؟]{lang=fa}
-
-[Back to this section](#signal-and-noise){.back lang=en} [برگرد به همین بخش](#signal-and-noise){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-signal-and-noise){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-signal-and-noise){.back lang=fa}
-
-```{.python filename="lessons/mathematics_fundamentals/signal-and-noise.py"}
-import numpy as np
-
-rng = np.random.default_rng(3)
-n, gap = 10, 4
-
-for spread in (2, 8):
-    # two groups with exactly this gap and this spread
-    z = rng.normal(size=(2, n))
-    z = (z - z.mean(axis=1, keepdims=True)) / z.std(axis=1, ddof=1, keepdims=True)
-    control, treated = z[0] * spread, z[1] * spread + gap
-    noise = np.sqrt(control.var(ddof=1) / n + treated.var(ddof=1) / n)
-
-    # What would luck do? Mix the labels ten thousand times
-    both = np.concatenate([control, treated])
-    mixed = rng.permuted(np.tile(both, (10_000, 1)), axis=1)
-    by_luck = abs(mixed[:, :n].mean(axis=1) - mixed[:, n:].mean(axis=1))
-    p = (np.sum(by_luck >= gap - 1e-9) + 1) / 10_001
-    print(f"spread {spread}: noise {noise:.1f}  gap/noise {gap / noise:.1f}  p = {p:.4f}")
-```
-
-### [Ask 400 questions and luck answers some.]{lang=en} [۴۰۰ سوال بپرس، شانس به چندتا جواب می‌ده.]{lang=fa}
-
-[Back to this section](#many-tests){.back lang=en} [برگرد به همین بخش](#many-tests){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-many-tests){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-many-tests){.back lang=fa}
-
-```{.python filename="lessons/mathematics_fundamentals/many-tests.py"}
-import numpy as np
-
-rng = np.random.default_rng(5)
-
-print("chance of a false alarm in 20 questions:", round(1 - 0.95**20, 2))
-
-# 20,000 genes: 19,000 where nothing happens, 1,000 with a real change
-p = np.concatenate([rng.uniform(size=19_000), rng.beta(0.05, 5, size=1_000)])
-real = np.arange(20_000) >= 19_000
-
-def fdr(p):
-    """Benjamini-Hochberg: the smallest FDR at which each gene is called."""
-    order = np.argsort(p)
-    q = p[order] * len(p) / np.arange(1, len(p) + 1)
-    q = np.minimum.accumulate(q[::-1])[::-1]
-    out = np.empty_like(q)
-    out[order] = np.minimum(q, 1)
-    return out
-
-for name, called in [("p < 0.05", p < 0.05),
-                     ("Bonferroni", p < 0.05 / len(p)),
-                     ("FDR < 5%", fdr(p) < 0.05)]:
-    print(f"{name:11} called {called.sum():5}  false {(called & ~real).sum():4}  "
-          f"real changes missed {(~called & real).sum():4}")
-```
-
-### [Find the best side to look from.]{lang=en} [بهترین زاویه نگاه رو پیدا کن.]{lang=fa}
-
-[Back to this section](#pca){.back lang=en} [برگرد به همین بخش](#pca){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-pca){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-pca){.back lang=fa}
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/mathematics_fundamentals/pca.py"}
 import numpy as np
@@ -246,6 +279,74 @@ print("share of the spread:", [f"PC{i + 1} {q:.0%}" for i, q in enumerate(share[
 for k in range(3):
     print("kind", k, "stands at", np.round(where[kind == k, :2].mean(axis=0), 1))
 ```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+share of the spread: ['PC1 20%', 'PC2 20%', 'PC3 2%', 'PC4 2%']
+kind 0 stands at [-8.3  7.5]
+kind 1 stands at [ -2.4 -10.8]
+kind 2 stands at [10.6  3.3]
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-pca){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb#scrollTo=section-pca){.back lang=fa}
+
+:::::
+
+<!-- code of pca: end -->
+
+
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
+
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
+
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb){.colab}]{lang=fa}
+
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
+
+:::: {.tries-list}
+
+- [**Give the bad scale 400 readings instead of 16.**]{lang=en} [**به ترازوی خراب به‌جای ۱۶ بار، ۴۰۰ بار اندازه‌گیری بده.**]{lang=fa}
+
+  ```{.default filename="uncertainty.py"}
+  - hits(bias=5))
+  + hits(bias=5, n=400))
+  ```
+
+  [Now 0 of 1,000 bars hold the true weight. With 16 readings it was 88.]{lang=en} [حالا از ۱۰۰۰ نوار، هیچ‌کدوم وزن واقعی رو نداره. با ۱۶ بار، ۸۸ تا داشت.]{lang=fa}
+
+  [More data made the wrong answer look more certain. No program can repair a bias that nobody told it about.]{.why lang=en} [داده بیشتر، جواب غلط رو مطمئن‌تر نشون داد. هیچ برنامه‌ای سوگیری (bias) رو که کسی بهش نگفته درست نمی‌کنه.]{.why lang=fa}
+
+- [**Remove every real change. Now all 20,000 genes are pure noise.**]{lang=en} [**همه تغییرهای واقعی رو بردار. حالا هر ۲۰ هزار ژن فقط نویزن.**]{lang=fa}
+
+  ```{.default filename="many-tests.py"}
+  - rng.beta(0.05, 5, size=1_000)
+  + rng.uniform(size=1_000)
+  ```
+
+  [The simple limit still calls 1,031 genes. FDR and Bonferroni call only one.]{lang=en} [حد ساده هنوز ۱۰۳۱ ژن رو صدا می‌زنه. FDR و بونفرونی فقط یکی.]{lang=fa}
+
+  [A long list of genes proves nothing by itself. Ask how long the list would be if nothing had happened.]{.why lang=en} [فهرست بلند ژن‌ها خودش چیزی رو ثابت نمی‌کنه. بپرس اگه هیچ خبری نبود، فهرست چقدر بلند می‌شد.]{.why lang=fa}
+
+- [**Add a small push to every second cell, as if it was measured on another day.**]{lang=en} [**به یکی در میون سلول‌ها یه هل کوچیک بده، انگار روز دیگه‌ای اندازه گرفته شدن.**]{lang=fa}
+
+  ```{.default filename="pca.py"}
+  - centred = cells - cells.mean(axis=0)
+  + cells[::2] += 2                     # every second cell was measured on Tuesday
+  + centred = cells - cells.mean(axis=0)
+  ```
+
+  [PC1 grows to 39%, and all three kinds now stand near 0 on it. The widest direction is the day, not the biology.]{lang=en} [PC1 می‌شه ۳۹٪ و هر سه نوع سلول روی اون نزدیک صفر می‌ایستن. پهن‌ترین جهت حالا روز آزمایشه، نه زیست‌شناسی.]{lang=fa}
+
+  [A batch effect looks like a discovery. Colour the plot by date before you believe it.]{.why lang=en} [اثر دسته (batch effect) عین یه کشف به نظر میاد. قبل از باور کردن، نمودار رو با تاریخ رنگ کن.]{.why lang=fa}
+
+::::
+
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb) also runs in Jupyter. The files are in [`lessons/mathematics_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/mathematics_fundamentals). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12, NumPy 2.2.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/mathematics_fundamentals.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/mathematics_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/mathematics_fundamentals) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
 :::::
 

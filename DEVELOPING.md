@@ -7,12 +7,12 @@ Everything you need to build the book, run its code and send a change. Nothing h
 | Folder | What is in it |
 | --- | --- |
 | `*.qmd` | One file for each lesson. Both languages live in the same file: `[English]{lang=en} [فارسی]{lang=fa}`. |
-| `assets/` | The book's own JavaScript and CSS: the header and search (`book.js`), the pictures (`figures.js`), the practice terminal (`shell*.js`), the Nextflow bench (`nextflow.js`, `nf-labs.js`), Mirza (`mirza.js`, `jokes.js`, `brief.js`). |
-| `lessons/<page>/` | The complete code of every section, one file for each. This is the source. |
+| `assets/` | The book's own JavaScript and CSS: the header and search (`book.js`), the pictures (`figures.js`), the practice terminal (`shell*.js`), the Nextflow bench (`nextflow.js`, `nf-labs.js`), the code beside its explanation (`code.js`), Mirza (`mirza.js`, and his words in `simple.js`, `jokes.js`, `brief.js`, `explain/`). |
+| `lessons/<page>/` | The complete code of every section, one file for each. This is the source. `outputs.json` holds what it printed, `try.json` the experiments at the end of the lesson. |
 | `notebooks/<page>.ipynb` | The same code as a notebook, for Colab and Jupyter. `scripts/sync-code.py` makes the notebooks and the code sections of the pages from `lessons/`. |
 | `envs/*.yml` | Conda rooms for that code. |
-| `scripts/` | `downloads.ts` (Markdown, PDF and search index, run by Quarto), `sync-code.py`, `check-code.sh`, `check-notebooks.py`, `check-explain.py` (Mirza's Persian sentence for each line of code), `check-brief.cjs`. |
-| `.github/workflows/` | What GitHub does after a push: `render-book.yml` builds and publishes the site, `notebooks.yml` runs the notebooks. |
+| `scripts/` | `downloads.ts` (Markdown, PDF and search index, run by Quarto), `sync-code.py`, `check-code.sh`, `check-notebooks.py`, `check-explain.py` (Mirza's Persian sentence for each line of code), `check-brief.cjs`, `check-lessons.py` (the shape of every lesson), and `check.sh`, which runs them all. |
+| `.github/workflows/` | What GitHub does after a push: `render-book.yml` builds and publishes the site, `notebooks.yml` runs the notebooks and the experiments, `check.yml` checks the rules. |
 | `_review/check-book.cjs` | Opens every page in a real browser and looks for faults. |
 | `content/`, `images/`, `references.bib` | Texts, pictures and the bibliography. |
 | `docs/` | The site as built on your computer. Git ignores it: GitHub Actions builds the public one after every push to `main`. |
@@ -61,7 +61,7 @@ It runs each file in its own folder under `.dev/run/`, and it never touches your
 .dev/envs/patoq-python/bin/python scripts/check-notebooks.py terminal    # one
 ```
 
-The copies in `.dev/run/notebooks/` keep their results. On GitHub the same script runs on Linux, as Colab does, after every change to the code.
+`--save` runs with an empty home folder and keeps only paths of the lessons, so nothing from your computer gets into the book. `--try` makes the changes of `try.json` first and compares the result. The copies in `.dev/run/notebooks/` keep their results. On GitHub the same script runs on Linux, as Colab does, after every change to the code.
 
 With `CI=1` before the command nothing is prepared: each notebook installs its own tools, as in Colab. Use an empty `HOME` for that, or it finds what you already have.
 
@@ -72,25 +72,24 @@ A lesson folder may hold an `order.txt`. That lesson's steps build on each other
 ## After you change a lesson
 
 ```bash
-python3 scripts/sync-code.py          # code from lessons/ into the pages and the notebooks
+.dev/envs/patoq-python/bin/python scripts/check-notebooks.py --save terminal   # run it, keep what it printed in outputs.json
+python3 scripts/sync-code.py          # code and outputs from lessons/ into the pages and the notebooks
 python3 scripts/sync-code.py --take terminal   # or the other way: from an edited notebook into lessons/
 python3 scripts/sync-code.py --check  # only say whether a page is out of date
-python3 scripts/check-explain.py      # Mirza has a Persian sentence for every line
-scripts/check-code.sh                 # the code still runs
 quarto render --no-execute --to html  # build
-node scripts/check-brief.cjs          # Mirza's briefings are complete
-CHANNEL=chrome node _review/check-book.cjs   # every page in a real browser
+CHANNEL=chrome scripts/check.sh       # all the checks, also every page in a real browser
 ```
 
-The last one needs [Playwright](https://playwright.dev/) with Chrome. It serves `docs/` itself, so nothing has to run first; give it an address to check a copy somewhere else. Set `NODE_PATH` to where your `playwright` lives if Node cannot find it.
+The browser check needs [Playwright](https://playwright.dev/) with Chrome. It serves `docs/` itself, so nothing has to run first; give it an address to check a copy somewhere else. Set `NODE_PATH` to where your `playwright` lives if Node cannot find it.
 
 ## Add or change a lesson
 
 1. Write the text in the page's `.qmd`. Every sentence twice: `[English]{lang=en} [فارسی]{lang=fa}`. No `اعراب`, and a term in Persian first with the English in brackets once.
 2. A section gets `{#its-anchor}` at the end of its heading.
-3. Put the code of that section in `lessons/<page>/<its-anchor>.py` (or `.sh`, `.nf`, `.config`, `.yml`). It must run from an empty folder and print something a reader can compare with.
-4. Run `scripts/check-code.sh <page>`, then `python3 scripts/sync-code.py`.
-5. A new page also goes into `_quarto.yml` and into `PAGES` in `assets/book.js`.
+3. Put the code of that section in `lessons/<page>/<its-anchor>.py` (or `.sh`, `.nf`, `.config`, `.yml`). It must run from an empty folder and print something a reader can compare with. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for good code.
+4. Write one to three experiments in `lessons/<page>/try.json`, and a note in `assets/simple.js` where the text is hard.
+5. Run `check-notebooks.py --save <page>`, then `python3 scripts/sync-code.py`, then `scripts/check.sh`.
+6. A new page also goes into `_quarto.yml` and into `PAGES` in `assets/book.js`.
 
 Write what a tool's version is wherever it matters. The code sections say which versions we ran, and they take those numbers from `envs/*.yml`.
 

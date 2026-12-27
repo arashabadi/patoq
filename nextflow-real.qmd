@@ -42,6 +42,55 @@ format:
 
 :::
 
+:::::
+
+<!-- code of samplesheet: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/nextflow-real/samplesheet.sh"}
+# Write the table from the files in a folder, and check it before you run anything
+reads=${1:-fastq}                   # a folder with NAME_R1.fastq.gz and NAME_R2.fastq.gz
+
+# No such folder yet? Then make a small example, to see what the table looks like
+if [ ! -d "$reads" ]; then
+    mkdir -p "$reads"
+    touch "$reads"/mouse_1_R1.fastq.gz "$reads"/mouse_1_R2.fastq.gz "$reads"/mouse_2_R1.fastq.gz
+fi
+
+echo "sample,fastq_1,fastq_2" > samplesheet.csv
+for one in "$reads"/*_R1.fastq.gz; do
+    [ -f "$one" ] || { echo "no *_R1.fastq.gz in $reads"; break; }
+    two=${one%_R1.fastq.gz}_R2.fastq.gz
+    [ -f "$two" ] || { echo "no partner for $one"; two=""; }
+    name=$(basename "$one" _R1.fastq.gz)
+    echo "$name,$(realpath "$one"),${two:+$(realpath "$two")}" >> samplesheet.csv
+done
+cat samplesheet.csv
+
+echo "names that come twice (their reads would be joined):"
+cut -d, -f1 samplesheet.csv | sort | uniq -d
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+no partner for fastq/mouse_2_R1.fastq.gz
+sample,fastq_1,fastq_2
+mouse_1,~/nextflow-real/fastq/mouse_1_R1.fastq.gz,~/nextflow-real/fastq/mouse_1_R2.fastq.gz
+mouse_2,~/nextflow-real/fastq/mouse_2_R1.fastq.gz,
+names that come twice (their reads would be joined):
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-samplesheet){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-samplesheet){.back lang=fa}
+
+:::::
+
+<!-- code of samplesheet: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="demo"}
 
 ## [First, their data. Then yours.]{lang=en} [اول داده خودشون، بعد داده تو.]{lang=fa} {#test-profile}
@@ -54,6 +103,28 @@ format:
 
 :::::
 
+<!-- code of test-profile: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/nextflow-real/test-profile.sh"}
+# 1. The small dataset that comes with the pipeline. Needs Docker
+nextflow run nf-core/demo -r 1.2.0 -profile test,docker --outdir demo-results
+
+# 2. The same with your own table
+nextflow run nf-core/demo -r 1.2.0 -profile docker \
+    --input samplesheet.csv --outdir my-results -resume
+```
+
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-test-profile){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-test-profile){.back lang=fa}
+
+:::::
+
+<!-- code of test-profile: end -->
+
+
 ::::: {.plain}
 
 ## [What did I get?]{lang=en} [چی دستم اومد؟]{lang=fa} {#results}
@@ -65,6 +136,25 @@ format:
 3. [`fq/`: the trimmed reads, ready for the next analysis.]{lang=en} [`fq/`: خوانش‌های تمیزشده، آماده برای تحلیل بعدی.]{lang=fa}
 
 [A green finish means the commands ran. It does not mean the biology is right. That question is still yours.]{lang=en} [تیک سبز یعنی فرمان‌ها اجرا شدن. یعنی زیست‌شناسیش هم درسته؟ نه. اون سوال هنوز با خودته.]{lang=fa}
+
+<!-- code of results: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.bash filename="lessons/nextflow-real/results.sh"}
+# Run the pipeline first; it needs Docker
+ls demo-results
+ls demo-results/multiqc             # open the HTML report here first
+ls demo-results/pipeline_info       # versions, times, memory: keep this folder for your paper
+```
+
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-results){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-results){.back lang=fa}
+
+:::::
+
+<!-- code of results: end -->
 
 :::::
 
@@ -99,6 +189,66 @@ format:
 
 :::
 
+:::::
+
+<!-- code of memory: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.nextflow filename="lessons/nextflow-real/memory.nf"}
+// Save as main.nf, then: nextflow run main.nf
+// The big sample "is killed" on the first try, to show what a second try does
+process sortReads {
+    tag "${name}"
+    memory { 1.GB * task.attempt }
+    errorStrategy { task.exitStatus in 137..140 ? 'retry' : 'finish' }
+    maxRetries 2
+
+    input:
+    val name
+
+    output:
+    path "sorted_${name}.txt"
+
+    script:
+    """
+    if [ "${name}" = "HUGE" ] && [ ${task.attempt} -lt 2 ]; then
+        exit 137
+    fi
+    echo "${name} was sorted with ${task.memory}, try ${task.attempt}" > sorted_${name}.txt
+    """
+}
+
+workflow {
+    sortReads(channel.of('small', 'medium', 'HUGE'))
+    sortReads.out.view { file -> file.text.trim() }
+}
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+N E X T F L O W  ~  version 26.10.9
+Launching `memory.nf` [fervent_swirles] - revision: 7ea85f7ddc
+[78/653f9b] Submitted process > sortReads (small)
+[a7/fdbf9f] Submitted process > sortReads (medium)
+[36/0e3a0b] Submitted process > sortReads (HUGE)
+small was sorted with 1 GB, try 1
+[36/0e3a0b] NOTE: Process `sortReads (HUGE)` terminated with an error exit status (137) -- Execution is retried (1)
+medium was sorted with 1 GB, try 1
+[bc/783970] Re-submitted process > sortReads (HUGE)
+HUGE was sorted with 2 GB, try 2
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-memory){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-memory){.back lang=fa}
+
+:::::
+
+<!-- code of memory: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="deadline"}
 
 ## [Ask the cluster politely.]{lang=en} [از کلاستر درست بخواه.]{lang=fa} {#cluster}
@@ -110,6 +260,32 @@ format:
 :::
 
 :::::
+
+<!-- code of cluster: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.groovy filename="lessons/nextflow-real/cluster.config"}
+// nextflow.config for a cluster with Slurm
+process {
+    executor = 'slurm'
+    queue = 'long'                  // ask your own cluster for its queue names
+    cpus = 4
+    memory = { 16.GB * task.attempt }
+    time = { 20.h * task.attempt }
+
+    errorStrategy = 'retry'
+    maxRetries = 2
+    resourceLimits = [ cpus: 32, memory: 128.GB, time: 48.h ]   // never ask for more than this
+}
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-cluster){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-cluster){.back lang=fa}
+
+:::::
+
+<!-- code of cluster: end -->
+
 
 ::::: {.plain .part}
 
@@ -131,6 +307,63 @@ format:
 
 :::
 
+:::::
+
+<!-- code of nf-test: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.groovy filename="lessons/nextflow-real/nf-test.nf.test"}
+// Save as tests/main.sayhello.nf.test. main.nf is the file from "A queue of things"
+// Run it with: nf-test test tests/main.sayhello.nf.test
+nextflow_process {
+
+    name "Test Process sayHello"
+    script "main.nf"
+    process "sayHello"
+
+    test("Writes my word into a file") {
+        when {
+            process {
+                """
+                input[0] = "hello"
+                """
+            }
+        }
+        then {
+            assert process.success
+            assert path(process.out[0][0]).readLines().contains('hello')
+        }
+    }
+}
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+🚀 nf-test 0.9.5
+https://www.nf-test.com
+Please cite: https://doi.org/10.1093/gigascience/giaf130
+(c) 2021 - 2026 Lukas Forer and Sebastian Schoenherr
+
+Warning: This pipeline has no nf-test config file.
+
+Test Process sayHello
+
+  Test [51d96d4f] 'Writes my word into a file' PASSED (2.239s)
+
+SUCCESS: Executed 1 tests in 2.241s
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-nf-test){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-nf-test){.back lang=fa}
+
+:::::
+
+<!-- code of nf-test: end -->
+
+
+::::: {.bench}
+
 ::: {.step do="snapshot"}
 
 ## [Take a photograph of the answer.]{lang=en} [از جواب عکس بگیر.]{lang=fa} {#snapshot}
@@ -140,6 +373,67 @@ format:
 :::
 
 :::::
+
+<!-- code of snapshot: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.groovy filename="lessons/nextflow-real/snapshot.nf.test"}
+// Save as tests/main.sayhello.snapshot.nf.test
+// The first run writes the photograph, a file that ends with .snap. Read it, then commit it
+// You changed the output on purpose? nf-test test --update-snapshot
+nextflow_process {
+
+    name "Snapshot of sayHello"
+    script "main.nf"
+    process "sayHello"
+
+    test("The output is the same as last time") {
+        when {
+            process {
+                """
+                input[0] = "hello"
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+🚀 nf-test 0.9.5
+https://www.nf-test.com
+Please cite: https://doi.org/10.1093/gigascience/giaf130
+(c) 2021 - 2026 Lukas Forer and Sebastian Schoenherr
+
+Warning: This pipeline has no nf-test config file.
+
+Snapshot of sayHello
+
+  Test [bb313cbc] 'The output is the same as last time' PASSED (2.045s)
+  Snapshots:
+    1 created [The output is the same as last time]
+
+Snapshot Summary:
+  1 created
+
+SUCCESS: Executed 1 tests in 2.047s
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-snapshot){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-snapshot){.back lang=fa}
+
+:::::
+
+<!-- code of snapshot: end -->
+
 
 ::::: {.plain}
 
@@ -184,6 +478,27 @@ nf-test test
 
 :::::
 
+<!-- code of local-model: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.groovy filename="lessons/nextflow-real/local-model.config"}
+// nextflow.config. The model on your computer must speak the same protocol as OpenAI's
+agent {
+    runner = 'langchain4j'
+    baseUrl = 'http://localhost:8000/v1'
+    apiKey = 'not-needed'           // many local servers accept any word here
+    requestTimeout = 120.s
+}
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-local-model){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-local-model){.back lang=fa}
+
+:::::
+
+<!-- code of local-model: end -->
+
+
 ::::: {.plain}
 
 ## [Your turn]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
@@ -212,199 +527,30 @@ nf-test test
 
 ::::: {.plain .code-pack}
 
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
 
-[Complete code for the sections above, ready to copy. We ran it with Bash 3.2, Nextflow 26.10.9, Java 17, nf-test 0.9.5.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Bash 3.2، Nextflow 26.10.9، Java 17، nf-test 0.9.5. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
 
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb){.colab}]{lang=fa}
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb){.colab}]{lang=fa}
 
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
 
-[The files are in [`lessons/nextflow-real/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-real). To make the room for it, use `envs/nextflow.yml`.]{lang=en} [فایل‌ها توی [`lessons/nextflow-real/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-real) هستن. محیطش رو با `envs/nextflow.yml` بساز.]{lang=fa}
+:::: {.tries-list}
 
-### [Your samples go in a table.]{lang=en} [نمونه‌هات می‌رن توی یه جدول.]{lang=fa}
+- [**Start everybody with 2 GB instead of 1.**]{lang=en} [**همه رو به‌جای ۱ گیگ، با ۲ گیگ شروع کن.**]{lang=fa}
 
-[Back to this section](#samplesheet){.back lang=en} [برگرد به همین بخش](#samplesheet){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-samplesheet){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-samplesheet){.back lang=fa}
+  ```{.default filename="memory.nf"}
+  - 1.GB * task.attempt
+  + 2.GB * task.attempt
+  ```
 
-```{.bash filename="lessons/nextflow-real/samplesheet.sh"}
-# Write the table from the files in a folder, and check it before you run anything
-reads=${1:-fastq}                   # a folder with NAME_R1.fastq.gz and NAME_R2.fastq.gz
+  [The small and the medium sample now also get 2 GB, and the huge one asks for 4 on its second try.]{lang=en} [نمونه کوچیک و متوسط هم حالا ۲ گیگ می‌گیرن و نمونه غول توی بار دوم ۴ تا می‌خواد.]{lang=fa}
 
-# No such folder yet? Then make a small example, to see what the table looks like
-if [ ! -d "$reads" ]; then
-    mkdir -p "$reads"
-    touch "$reads"/mouse_1_R1.fastq.gz "$reads"/mouse_1_R2.fastq.gz "$reads"/mouse_2_R1.fastq.gz
-fi
+  [On a cluster you wait for what you ask. Give everybody a little and let only the failing one ask for more.]{.why lang=en} [روی کلاستر برای هر چی بخوای توی صف می‌مونی. به همه کم بده و بذار فقط اونی که خراب شد بیشتر بخواد.]{.why lang=fa}
 
-echo "sample,fastq_1,fastq_2" > samplesheet.csv
-for one in "$reads"/*_R1.fastq.gz; do
-    [ -f "$one" ] || { echo "no *_R1.fastq.gz in $reads"; break; }
-    two=${one%_R1.fastq.gz}_R2.fastq.gz
-    [ -f "$two" ] || { echo "no partner for $one"; two=""; }
-    name=$(basename "$one" _R1.fastq.gz)
-    echo "$name,$(realpath "$one"),${two:+$(realpath "$two")}" >> samplesheet.csv
-done
-cat samplesheet.csv
+::::
 
-echo "names that come twice (their reads would be joined):"
-cut -d, -f1 samplesheet.csv | sort | uniq -d
-```
-
-### [First, their data. Then yours.]{lang=en} [اول داده خودشون، بعد داده تو.]{lang=fa}
-
-[Back to this section](#test-profile){.back lang=en} [برگرد به همین بخش](#test-profile){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-test-profile){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-test-profile){.back lang=fa}
-
-[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
-
-```{.bash filename="lessons/nextflow-real/test-profile.sh"}
-# 1. The small dataset that comes with the pipeline. Needs Docker
-nextflow run nf-core/demo -r 1.2.0 -profile test,docker --outdir demo-results
-
-# 2. The same with your own table
-nextflow run nf-core/demo -r 1.2.0 -profile docker \
-    --input samplesheet.csv --outdir my-results -resume
-```
-
-### [What did I get?]{lang=en} [چی دستم اومد؟]{lang=fa}
-
-[Back to this section](#results){.back lang=en} [برگرد به همین بخش](#results){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-results){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-results){.back lang=fa}
-
-[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
-
-```{.bash filename="lessons/nextflow-real/results.sh"}
-# Run the pipeline first; it needs Docker
-ls demo-results
-ls demo-results/multiqc             # open the HTML report here first
-ls demo-results/pipeline_info       # versions, times, memory: keep this folder for your paper
-```
-
-### [One sample is too big.]{lang=en} [یه نمونه زیادی بزرگه.]{lang=fa}
-
-[Back to this section](#memory){.back lang=en} [برگرد به همین بخش](#memory){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-memory){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-memory){.back lang=fa}
-
-```{.nextflow filename="lessons/nextflow-real/memory.nf"}
-// Save as main.nf, then: nextflow run main.nf
-// The big sample "is killed" on the first try, to show what a second try does
-process sortReads {
-    tag "${name}"
-    memory { 1.GB * task.attempt }
-    errorStrategy { task.exitStatus in 137..140 ? 'retry' : 'finish' }
-    maxRetries 2
-
-    input:
-    val name
-
-    output:
-    path "sorted_${name}.txt"
-
-    script:
-    """
-    if [ "${name}" = "HUGE" ] && [ ${task.attempt} -lt 2 ]; then
-        exit 137
-    fi
-    echo "${name} was sorted with ${task.memory}, try ${task.attempt}" > sorted_${name}.txt
-    """
-}
-
-workflow {
-    sortReads(channel.of('small', 'medium', 'HUGE'))
-    sortReads.out.view { file -> file.text.trim() }
-}
-```
-
-### [Ask the cluster politely.]{lang=en} [از کلاستر درست بخواه.]{lang=fa}
-
-[Back to this section](#cluster){.back lang=en} [برگرد به همین بخش](#cluster){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-cluster){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-cluster){.back lang=fa}
-
-```{.groovy filename="lessons/nextflow-real/cluster.config"}
-// nextflow.config for a cluster with Slurm
-process {
-    executor = 'slurm'
-    queue = 'long'                  // ask your own cluster for its queue names
-    cpus = 4
-    memory = { 16.GB * task.attempt }
-    time = { 20.h * task.attempt }
-
-    errorStrategy = 'retry'
-    maxRetries = 2
-    resourceLimits = [ cpus: 32, memory: 128.GB, time: 48.h ]   // never ask for more than this
-}
-```
-
-### [Ask a question you can answer.]{lang=en} [سوالی بپرس که جوابش رو بلدی.]{lang=fa}
-
-[Back to this section](#nf-test){.back lang=en} [برگرد به همین بخش](#nf-test){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-nf-test){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-nf-test){.back lang=fa}
-
-```{.groovy filename="lessons/nextflow-real/nf-test.nf.test"}
-// Save as tests/main.sayhello.nf.test. main.nf is the file from "A queue of things"
-// Run it with: nf-test test tests/main.sayhello.nf.test
-nextflow_process {
-
-    name "Test Process sayHello"
-    script "main.nf"
-    process "sayHello"
-
-    test("Writes my word into a file") {
-        when {
-            process {
-                """
-                input[0] = "hello"
-                """
-            }
-        }
-        then {
-            assert process.success
-            assert path(process.out[0][0]).readLines().contains('hello')
-        }
-    }
-}
-```
-
-### [Take a photograph of the answer.]{lang=en} [از جواب عکس بگیر.]{lang=fa}
-
-[Back to this section](#snapshot){.back lang=en} [برگرد به همین بخش](#snapshot){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-snapshot){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-snapshot){.back lang=fa}
-
-```{.groovy filename="lessons/nextflow-real/snapshot.nf.test"}
-// Save as tests/main.sayhello.snapshot.nf.test
-// The first run writes the photograph, a file that ends with .snap. Read it, then commit it
-// You changed the output on purpose? nf-test test --update-snapshot
-nextflow_process {
-
-    name "Snapshot of sayHello"
-    script "main.nf"
-    process "sayHello"
-
-    test("The output is the same as last time") {
-        when {
-            process {
-                """
-                input[0] = "hello"
-                """
-            }
-        }
-        then {
-            assertAll(
-                { assert process.success },
-                { assert snapshot(process.out).match() }
-            )
-        }
-    }
-}
-```
-
-### [Can the model stay at home?]{lang=en} [می‌شه مدل توی خونه بمونه؟]{lang=fa}
-
-[Back to this section](#local-model){.back lang=en} [برگرد به همین بخش](#local-model){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-local-model){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-local-model){.back lang=fa}
-
-```{.groovy filename="lessons/nextflow-real/local-model.config"}
-// nextflow.config. The model on your computer must speak the same protocol as OpenAI's
-agent {
-    runner = 'langchain4j'
-    baseUrl = 'http://localhost:8000/v1'
-    apiKey = 'not-needed'           // many local servers accept any word here
-    requestTimeout = 120.s
-}
-```
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb) also runs in Jupyter. The files are in [`lessons/nextflow-real/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-real). To make the room for it, use `envs/nextflow.yml`. We ran them with Bash 3.2, Nextflow 26.10.9, Java 17, nf-test 0.9.5.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/nextflow-real/`](https://github.com/arashabadi/patoq/tree/main/lessons/nextflow-real) هستن. محیطش رو با `envs/nextflow.yml` بساز. با این نسخه‌ها اجراشون کردیم: Bash 3.2، Nextflow 26.10.9، Java 17، nf-test 0.9.5.]{lang=fa}
 
 :::::
 

@@ -2,7 +2,7 @@
 /docs/
 **/*.quarto_ipynb
 
-# Private editorial intake and local safety copies
+# Private notes and local copies
 /.patoq/
 
 # Local editorial checkpoints and source-to-message audits

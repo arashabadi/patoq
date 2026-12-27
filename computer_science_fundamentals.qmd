@@ -43,6 +43,49 @@ page-layout: custom
 
 :::::
 
+<!-- code of algorithm: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/computer_science_fundamentals/algorithm.py"}
+# The wall: read the mark, place the brick, take the next one
+pile = [("lion", 3), ("flower", 1), ("archer", 4), ("wing", 2), ("broken", None)]
+wall, aside = {}, []
+
+for brick, mark in pile:
+    if mark is None:
+        aside.append(brick)
+    else:
+        wall[mark] = brick
+print([wall[m] for m in sorted(wall)], "aside:", aside)
+
+# The same idea in biology: the share of G and C in a DNA text
+def gc_share(seq):
+    known = [letter for letter in seq.upper() if letter in "ACGT"]
+    if not known:                   # an empty text, or only N
+        return None
+    return sum(letter in "GC" for letter in known) / len(known)
+
+for seq in ("GATTACA", "GGNNCC", ""):
+    print(repr(seq), gc_share(seq))
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+['flower', 'wing', 'lion', 'archer'] aside: ['broken']
+'GATTACA' 0.2857142857142857
+'GGNNCC' 1.0
+'' None
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-algorithm){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-algorithm){.back lang=fa}
+
+:::::
+
+<!-- code of algorithm: end -->
+
+
 ::::: {.scene fig="halve"}
 
 ::: {.step v="0"}
@@ -70,6 +113,47 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of search: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/computer_science_fundamentals/search.py"}
+def one_by_one(names, wanted):
+    for looks, name in enumerate(names, 1):
+        if name == wanted:
+            return looks
+
+def halving(names, wanted):
+    low, high, looks = 0, len(names) - 1, 0
+    while low < high:
+        middle = (low + high) // 2
+        looks += 1                  # one question: is it after the middle?
+        if wanted > names[middle]:
+            low = middle + 1
+        else:
+            high = middle
+    return looks if names[low] == wanted else None
+
+for size in (1024, 1_000_000):
+    names = [f"gene_{i:07}" for i in range(size)]       # already sorted
+    most = max(halving(names, names[0]), halving(names, names[-1]))
+    print(f"{size:,} names: up to {one_by_one(names, names[-1]):,} looks, or {most} questions")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+1,024 names: up to 1,024 looks, or 10 questions
+1,000,000 names: up to 1,000,000 looks, or 20 questions
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-search){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-search){.back lang=fa}
+
+:::::
+
+<!-- code of search: end -->
+
 
 ::::: {.scene fig="commits"}
 
@@ -99,77 +183,9 @@ page-layout: custom
 
 :::::
 
-<!-- code: written by scripts/sync-code.py -->
+<!-- code of git: written by scripts/sync-code.py -->
 
-::::: {.plain .code-pack}
-
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
-
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12, Bash 3.2, Git 2.50.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، Bash 3.2، Git 2.50. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
-
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb){.colab}]{lang=fa}
-
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
-
-[The files are in [`lessons/computer_science_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/computer_science_fundamentals). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/computer_science_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/computer_science_fundamentals) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
-
-### [A wall that tells you how to build it.]{lang=en} [دیواری که می‌گه چطور ساخته بشه.]{lang=fa}
-
-[Back to this section](#algorithm){.back lang=en} [برگرد به همین بخش](#algorithm){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-algorithm){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-algorithm){.back lang=fa}
-
-```{.python filename="lessons/computer_science_fundamentals/algorithm.py"}
-# The wall: read the mark, place the brick, take the next one
-pile = [("lion", 3), ("flower", 1), ("archer", 4), ("wing", 2), ("broken", None)]
-wall, aside = {}, []
-
-for brick, mark in pile:
-    if mark is None:
-        aside.append(brick)
-    else:
-        wall[mark] = brick
-print([wall[m] for m in sorted(wall)], "aside:", aside)
-
-# The same idea in biology: the share of G and C in a DNA text
-def gc_share(seq):
-    known = [letter for letter in seq.upper() if letter in "ACGT"]
-    if not known:                   # an empty text, or only N
-        return None
-    return sum(letter in "GC" for letter in known) / len(known)
-
-for seq in ("GATTACA", "GGNNCC", ""):
-    print(repr(seq), gc_share(seq))
-```
-
-### [Find one name among a thousand.]{lang=en} [یه اسم رو بین هزار اسم پیدا کن.]{lang=fa}
-
-[Back to this section](#search){.back lang=en} [برگرد به همین بخش](#search){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-search){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-search){.back lang=fa}
-
-```{.python filename="lessons/computer_science_fundamentals/search.py"}
-def one_by_one(names, wanted):
-    for looks, name in enumerate(names, 1):
-        if name == wanted:
-            return looks
-
-def halving(names, wanted):
-    low, high, looks = 0, len(names) - 1, 0
-    while low < high:
-        middle = (low + high) // 2
-        looks += 1                  # one question: is it after the middle?
-        if wanted > names[middle]:
-            low = middle + 1
-        else:
-            high = middle
-    return looks if names[low] == wanted else None
-
-for size in (1024, 1_000_000):
-    names = [f"gene_{i:07}" for i in range(size)]       # already sorted
-    most = max(halving(names, names[0]), halving(names, names[-1]))
-    print(f"{size:,} names: up to {one_by_one(names, names[-1]):,} looks, or {most} questions")
-```
-
-### [Save every step, not only the last.]{lang=en} [همه قدم‌ها رو ذخیره کن، نه فقط آخری رو.]{lang=fa}
-
-[Back to this section](#git){.back lang=en} [برگرد به همین بخش](#git){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-git){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-git){.back lang=fa}
+::::: {.plain .code-here}
 
 ```{.bash filename="lessons/computer_science_fundamentals/git.sh"}
 # A safe place: a new, empty folder
@@ -199,6 +215,63 @@ cat settings.txt
 git log --oneline --graph
 git show HEAD~1:settings.txt
 ```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+threshold = 10
+threshold = 20
+* 8402362 Use 20, because 10 keeps empty drops
+* 866c6df Start with threshold 10
+threshold = 10
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-git){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-git){.back lang=fa}
+
+:::::
+
+<!-- code of git: end -->
+
+
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
+
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
+
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb){.colab}]{lang=fa}
+
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
+
+:::: {.tries-list}
+
+- [**Let the unknown letters count too.**]{lang=en} [**بذار حرف‌های نامعلوم هم شمرده بشن.**]{lang=fa}
+
+  ```{.default filename="algorithm.py"}
+  -  if letter in "ACGT"]
+  + ]
+  ```
+
+  [GGNNCC falls from 1.0 to 0.67. No error, only another number.]{lang=en} [GGNNCC از ۱ می‌افته به ۰٫۶۷. خطایی نیست، فقط عدد دیگه‌ایه.]{lang=fa}
+
+  [The program did what it was told. Missing data hurts most when nothing complains.]{.why lang=en} [برنامه همون کاری رو کرد که بهش گفتن. داده گم‌شده وقتی بیشتر ضرر می‌زنه که هیچ‌کس غر نزنه.]{.why lang=fa}
+
+- [**Make the list four times longer.**]{lang=en} [**فهرست رو چهار برابر بلندتر کن.**]{lang=fa}
+
+  ```{.default filename="search.py"}
+  - (1024, 1_000_000)
+  + (1024, 4_000_000)
+  ```
+
+  [One by one needs four times more looks. Halving needs only two more questions: 22 instead of 20.]{lang=en} [یکی‌یکی گشتن چهار برابر کار می‌بره. نصف کردن فقط دو سوال بیشتر: ۲۲ به‌جای ۲۰.]{lang=fa}
+
+  [A good method hardly notices that the data grew. Before you pay for a bigger machine, look at the method.]{.why lang=en} [روش خوب بزرگ شدن داده رو تقریبا حس نمی‌کنه. قبل از خریدن دستگاه بزرگ‌تر، به روش نگاه کن.]{.why lang=fa}
+
+::::
+
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb) also runs in Jupyter. The files are in [`lessons/computer_science_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/computer_science_fundamentals). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12, Bash 3.2, Git 2.50.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/computer_science_fundamentals/`](https://github.com/arashabadi/patoq/tree/main/lessons/computer_science_fundamentals) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12، Bash 3.2، Git 2.50.]{lang=fa}
 
 :::::
 
@@ -252,14 +325,6 @@ git show HEAD~1:settings.txt
 
 - *Bioinformatics Data Skills* by Vince Buffalo
 
-
-
-
-
-
-
-
-
 ### Git basic resources
 
 #### Books
@@ -285,7 +350,6 @@ git show HEAD~1:settings.txt
 - [Salar Hagh youtube playlist](https://www.youtube.com/playlist?list=PLprvbQiR3cN9M3g22ui3MiEFkqLpVubAU)  
 - [neolearn youtube video](https://www.youtube.com/watch?v=TEx_mRpIDkA)  
 - [Sarvin Style Coding youtube video](https://www.youtube.com/watch?v=xDdal3QSypE)  
-
 
 ### Git fast tutorial
 <div style="text-align: center">
@@ -392,13 +456,9 @@ What usually happens daily:
 ![Git and B Cell Analogy!](./images/git/git-bcell-r.png){.image fig-alt="Versions in Git compared with B cells that change step by step" width="500px"}
 </div>
 
-
-
 ### R books and courses  
   - *R for Data Science* by Hadley Wickham
   - [R Programming](https://www.coursera.org/learn/r-programming) on Coursera  
-
-
 
 ### Python basic resources
 #### Books

@@ -1,0 +1,20 @@
+[
+ {
+  "file": "orchestration.nf",
+  "swap": [
+   "process work {\n",
+   "process work {\n    maxForks 1\n"
+  ],
+  "expect": "is done",
+  "en": [
+   "Allow only one task at a time.",
+   "The same ten lines come, but it takes about ten seconds of waiting, one after the other.",
+   "Nextflow ran things side by side without being asked. Knowing what may run together is your part of the design."
+  ],
+  "fa": [
+   "بذار هر لحظه فقط یه کار اجرا بشه.",
+   "همون ده خط میان، ولی حدود ده ثانیه صبر لازمه، یکی بعد از دیگری.",
+   "نکست فلو خودش کارها رو کنار هم اجرا می‌کرد. اینکه چی می‌تونه هم‌زمان باشه، سهم تو از طراحیه."
+  ]
+ }
+]

@@ -53,15 +53,24 @@
   const VERSION = $('meta[name="patoq-version"]')?.content || '';
   const edition = (l) => VERSION && `<small class="bk-version" dir="ltr" lang="${l}">${l === 'fa' ? VERSION.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]) : `v${VERSION}`}</small>`;
   document.querySelectorAll('#home .open-words h1 > span').forEach((e) => e.insertAdjacentHTML('beforeend', ` ${edition(e.lang)}`));
+  const SIZES = [['small', 'Small', 'کوچیک'], ['medium', 'Medium', 'متوسط'], ['large', 'Large', 'بزرگ']];
   function drawHead() {
     const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`;
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr';
     head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خونه')}"><b lang="fa">پاتوق</b><span>PATOQ</span>${edition(lang)}</a>
 <nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${link('learning-map.html', tr('Questions', 'سوال‌ها'), here === 'learning-map.html')}${link('additional-resources.html', tr('Library', 'کتابخونه'), here === 'additional-resources.html')}<a class="bk-crew" href="contributors.html"${here === 'contributors.html' ? ' aria-current="page"' : ''}>${tr('Contributors', 'مشارکت‌کننده‌ها')}</a></nav>
-<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-people" href="contributors.html" aria-label="${tr('Contributors', 'مشارکت‌کننده‌ها')}">${ICON.people}</a><a class="bk-icon" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button></div>`;
+<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-people" href="contributors.html" aria-label="${tr('Contributors', 'مشارکت‌کننده‌ها')}">${ICON.people}</a><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button><button type="button" class="bk-aa" data-size-menu aria-expanded="false" aria-label="${tr('Size of the text', 'اندازه متن')}">${tr('Aa', 'آا')}</button><div class="bk-size" role="group" aria-label="${tr('Size of the text', 'اندازه متن')}" hidden>${SIZES.map(([k, en, fa]) => `<button type="button" data-size-to="${k}" aria-pressed="${html.dataset.size === k}"><b>${tr('A', 'آ')}</b>${tr(en, fa)}</button>`).join('')}</div></div>`;
   }
+  // Another size moves every line, so the line you were reading is put back where it was
+  function resize(to) {
+    const e = document.elementsFromPoint(innerWidth / 2, innerHeight * .4).find((q) => q.matches?.('p, h1, h2, h3, li, pre, svg')) || null, y = e?.getBoundingClientRect().top; html.dataset.size = to; put('patoq-size', to);
+    if (e) scrollBy(0, e.getBoundingClientRect().top - y); dispatchEvent(new Event('resize')); head.querySelectorAll('[data-size-to]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sizeTo === to));
+  }
+  const sizes = (open) => { const m = $('.bk-size', head); if (m.hidden !== open) return; m.hidden = !open; $('[data-size-menu]', head).setAttribute('aria-expanded', open); };
+  addEventListener('click', (e) => { if (!e.target.closest('.bk-size, [data-size-menu]')) sizes(false); }); addEventListener('keydown', (e) => { if (e.key === 'Escape') sizes(false); });
   head.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
+    if ('sizeMenu' in b.dataset) sizes($('.bk-size', head).hidden); if (b.dataset.sizeTo) resize(b.dataset.sizeTo);
     if ('contents' in b.dataset) openContents(b); if ('find' in b.dataset) openContents(b, true);
     if ('themeSwitch' in b.dataset) { const mine = own('theme'); if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } $('[data-theme-switch]', head).focus({ preventScroll: true }); }
     if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } $('[data-language]', head).focus({ preventScroll: true }); }

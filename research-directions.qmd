@@ -43,6 +43,42 @@ page-layout: custom
 
 :::::
 
+<!-- code of ai-reads-tablets: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/research-directions/ai-reads-tablets.py"}
+import numpy as np
+
+rng = np.random.default_rng(2)
+
+# 1,000 signs. The machine says how sure it is, and it is usually right when it is sure
+sure = rng.uniform(0.2, 1, 1000)
+right = rng.uniform(size=1000) < sure
+
+for limit in (0.0, 0.5, 0.8, 0.95):
+    taken = sure >= limit
+    precision = right[taken].mean()
+    print(f"accept above {limit:.2f}: reads {taken.sum():4} signs, "
+          f"{precision:.0%} of them right, {(~taken).sum():4} go to a person")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+accept above 0.00: reads 1000 signs, 61% of them right,    0 go to a person
+accept above 0.50: reads  623 signs, 77% of them right,  377 go to a person
+accept above 0.80: reads  249 signs, 90% of them right,  751 go to a person
+accept above 0.95: reads   66 signs, 94% of them right,  934 go to a person
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-ai-reads-tablets){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-ai-reads-tablets){.back lang=fa}
+
+:::::
+
+<!-- code of ai-reads-tablets: end -->
+
+
 ::::: {.scene fig="baseline"}
 
 ::: {.step v="0.05"}
@@ -70,6 +106,44 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of the-lazy-guess: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/research-directions/the-lazy-guess.py"}
+import numpy as np
+
+rng = np.random.default_rng(6)
+experiments, genes = 50, 500
+
+def score(shared_size):
+    shared = rng.normal(0, shared_size, genes)            # the same stress every time
+    own = rng.normal(0, 1, (experiments, genes))          # what this gene really does
+    truth = shared + own
+    clever = truth + rng.normal(0, 1, truth.shape)        # a model that knows something
+    lazy = (truth.sum(axis=0) - truth) / (experiments - 1)  # the average of the others
+    corr = lambda a, b: np.mean([np.corrcoef(p, q)[0, 1] for p, q in zip(a, b)])
+    return corr(clever, truth), corr(lazy, truth), corr(clever - lazy, truth - lazy)
+
+for size in (0, 3):
+    c, l, fair = score(size)
+    print(f"shared stress {size}: clever {c:.2f}  lazy {l:.2f}  clever without the shared part {fair:.2f}")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+shared stress 0: clever 0.71  lazy 0.00  clever without the shared part 0.71
+shared stress 3: clever 0.95  lazy 0.94  clever without the shared part 0.71
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-the-lazy-guess){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-the-lazy-guess){.back lang=fa}
+
+:::::
+
+<!-- code of the-lazy-guess: end -->
+
 
 ::::: {.plain}
 
@@ -99,75 +173,9 @@ page-layout: custom
 
 </details>
 
-## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+<!-- code of check-ai: written by scripts/sync-code.py -->
 
-[Before you ask an AI, write your own guess in one sentence. Then ask. Compare the two, and find out why they differ.]{lang=en} [قبل از اینکه از هوش مصنوعی بپرسی، حدس خودت رو توی یه جمله بنویس. بعد بپرس. دو جواب رو مقایسه کن و ببین چرا فرق دارن.]{lang=fa}
-
-[It takes one minute, and it keeps the thinking yours.]{lang=en} [یه دقیقه وقت می‌گیره و فکر کردن رو مال خودت نگه می‌داره.]{lang=fa}
-
-:::::
-
-<!-- code: written by scripts/sync-code.py -->
-
-::::: {.plain .code-pack}
-
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
-
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
-
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb){.colab}]{lang=fa}
-
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
-
-[The files are in [`lessons/research-directions/`](https://github.com/arashabadi/patoq/tree/main/lessons/research-directions). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/research-directions/`](https://github.com/arashabadi/patoq/tree/main/lessons/research-directions) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
-
-### [A machine learns to read clay.]{lang=en} [ماشینی که خوندن گل رو یاد می‌گیره.]{lang=fa}
-
-[Back to this section](#ai-reads-tablets){.back lang=en} [برگرد به همین بخش](#ai-reads-tablets){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-ai-reads-tablets){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-ai-reads-tablets){.back lang=fa}
-
-```{.python filename="lessons/research-directions/ai-reads-tablets.py"}
-import numpy as np
-
-rng = np.random.default_rng(2)
-
-# 1,000 signs. The machine says how sure it is, and it is usually right when it is sure
-sure = rng.uniform(0.2, 1, 1000)
-right = rng.uniform(size=1000) < sure
-
-for limit in (0.0, 0.5, 0.8, 0.95):
-    taken = sure >= limit
-    precision = right[taken].mean()
-    print(f"accept above {limit:.2f}: reads {taken.sum():4} signs, "
-          f"{precision:.0%} of them right, {(~taken).sum():4} go to a person")
-```
-
-### [Compare it with a lazy guess.]{lang=en} [با یه حدس تنبل مقایسه‌اش کن.]{lang=fa}
-
-[Back to this section](#the-lazy-guess){.back lang=en} [برگرد به همین بخش](#the-lazy-guess){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-the-lazy-guess){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-the-lazy-guess){.back lang=fa}
-
-```{.python filename="lessons/research-directions/the-lazy-guess.py"}
-import numpy as np
-
-rng = np.random.default_rng(6)
-experiments, genes = 50, 500
-
-def score(shared_size):
-    shared = rng.normal(0, shared_size, genes)            # the same stress every time
-    own = rng.normal(0, 1, (experiments, genes))          # what this gene really does
-    truth = shared + own
-    clever = truth + rng.normal(0, 1, truth.shape)        # a model that knows something
-    lazy = (truth.sum(axis=0) - truth) / (experiments - 1)  # the average of the others
-    corr = lambda a, b: np.mean([np.corrcoef(p, q)[0, 1] for p, q in zip(a, b)])
-    return corr(clever, truth), corr(lazy, truth), corr(clever - lazy, truth - lazy)
-
-for size in (0, 3):
-    c, l, fair = score(size)
-    print(f"shared stress {size}: clever {c:.2f}  lazy {l:.2f}  clever without the shared part {fair:.2f}")
-```
-
-### [Would you trust this AI answer?]{lang=en} [این جواب هوش مصنوعی رو قبول می‌کنی؟]{lang=fa}
-
-[Back to this section](#check-ai){.back lang=en} [برگرد به همین بخش](#check-ai){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-check-ai){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-check-ai){.back lang=fa}
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/research-directions/check-ai.py"}
 # One row for each cell. The assistant counted rows, but the donors are the people
@@ -191,6 +199,69 @@ value = {"donor_1": 10, "donor_2": 20}
 print("pooled mean:", sum(value[d] for d, _ in cells) / len(cells))
 print("mean of the two people:", sum(value.values()) / len(value))
 ```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+rows: 1000  donors: 2 {'donor_1': 100, 'donor_2': 900}
+rows: 1001  donors: 2  different cells: 1000
+pooled mean: 19.0
+mean of the two people: 15.0
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-check-ai){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb#scrollTo=section-check-ai){.back lang=fa}
+
+:::::
+
+<!-- code of check-ai: end -->
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Before you ask an AI, write your own guess in one sentence. Then ask. Compare the two, and find out why they differ.]{lang=en} [قبل از اینکه از هوش مصنوعی بپرسی، حدس خودت رو توی یه جمله بنویس. بعد بپرس. دو جواب رو مقایسه کن و ببین چرا فرق دارن.]{lang=fa}
+
+[It takes one minute, and it keeps the thinking yours.]{lang=en} [یه دقیقه وقت می‌گیره و فکر کردن رو مال خودت نگه می‌داره.]{lang=fa}
+
+:::::
+
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
+
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
+
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb){.colab}]{lang=fa}
+
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
+
+:::: {.tries-list}
+
+- [**Make the machine too proud: it is right less often than it says.**]{lang=en} [**ماشین رو زیادی مغرور کن: کمتر از چیزی که می‌گه درست بگه.**]{lang=fa}
+
+  ```{.default filename="ai-reads-tablets.py"}
+  - rng.uniform(size=1000) < sure
+  + rng.uniform(size=1000) < sure * 0.7
+  ```
+
+  [Above 0.80 only 63% are right, not 90%. The machine sounds exactly as sure as before.]{lang=en} [بالای ۰٫۸۰ فقط ۶۳٪ درسته، نه ۹۰٪. لحنش درست به همون مطمئنی قبله.]{lang=fa}
+
+  [An AI that sounds certain is not a measurement of certainty. Test its confidence on answers you know.]{.why lang=en} [اینکه هوش مصنوعی مطمئن حرف بزنه، اندازه‌گیری اطمینان نیست. اعتمادش رو با جواب‌هایی که می‌دونی امتحان کن.]{.why lang=fa}
+
+- [**Copy a whole donor twice, not just one row.**]{lang=en} [**به‌جای یه ردیف، یه اهداکننده رو کامل دو بار کپی کن.**]{lang=fa}
+
+  ```{.default filename="check-ai.py"}
+  - cells + [cells[0]]
+  + cells + cells[:100]
+  ```
+
+  [There are 1,100 rows, but still 2 donors and 1,000 different cells.]{lang=en} [۱۱۰۰ ردیف داری، ولی هنوز ۲ اهداکننده و ۱۰۰۰ سلول متفاوت.]{lang=fa}
+
+  [Counting rows is the easiest mistake, for people and for agents. Ask for the number of independent things.]{.why lang=en} [شمردن ردیف‌ها راحت‌ترین اشتباهه، هم برای آدم هم برای ایجنت. تعداد چیزهای مستقل رو بپرس.]{.why lang=fa}
+
+::::
+
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb) also runs in Jupyter. The files are in [`lessons/research-directions/`](https://github.com/arashabadi/patoq/tree/main/lessons/research-directions). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12, NumPy 2.2.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/research-directions.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/research-directions/`](https://github.com/arashabadi/patoq/tree/main/lessons/research-directions) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
 :::::
 

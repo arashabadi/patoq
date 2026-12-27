@@ -1,3 +1,6 @@
+// A small screen: a phone, a tablet held upright, or a phone on its side. There nothing stays pinned, every picture and terminal stands
+// with its own words. book.css has the same line in its @media rules. The scripts of the pages read it from here.
+window.FLOW = window.matchMedia?.('(max-width: 899px), (max-height: 560px)') || { matches: false };
 // Formulas and commands keep their left-to-right order inside a Persian sentence.
 // Used by the briefings, the quizzes, the transport lesson and the downloads. Loaded first, in assets/book-head.html
 window.keepLatin = (text) => String(text)

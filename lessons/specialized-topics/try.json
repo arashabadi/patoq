@@ -1,0 +1,56 @@
+[
+ {
+  "file": "clinical-bioinformatics.py",
+  "swap": [
+   "specificity=0.95",
+   "specificity=0.999"
+  ],
+  "expect": "if positive: 90%",
+  "en": [
+   "Make the test wrong for only 1 healthy person in 1,000.",
+   "For the rare disease a positive result now means 90% instead of 15%. We did not touch how many ill people it finds.",
+   "For something rare, false alarms decide everything. Ask for the specificity before you praise the sensitivity."
+  ],
+  "fa": [
+   "کاری کن آزمایش فقط برای ۱ نفر از هر ۱۰۰۰ آدم سالم اشتباه کنه.",
+   "برای بیماری نادر، جواب مثبت حالا یعنی ۹۰٪ به‌جای ۱۵٪. به اینکه چند بیمار رو پیدا می‌کنه دست نزدیم.",
+   "برای چیز نادر، هشدار اشتباه همه‌چیز رو تعیین می‌کنه. قبل از تعریف کردن از حساسیت، ویژگی (specificity) رو بپرس."
+  ]
+ },
+ {
+  "file": "artificial-intelligence.py",
+  "swap": [
+   "(1, 3, 8)",
+   "(1, 3, 12)"
+  ],
+  "expect": "on hidden points 319.63",
+  "en": [
+   "Give the model 12 degrees of freedom instead of 8.",
+   "On the points it saw, the error falls to 0.04. On the hidden ones it explodes to about 320.",
+   "The number that looks best is the one that lies. This is why you must know which data a model has seen."
+  ],
+  "fa": [
+   "به مدل به‌جای درجه ۸، درجه ۱۲ آزادی بده.",
+   "روی نقطه‌هایی که دیده خطا می‌شه ۰٫۰۴. روی نقطه‌های پنهان می‌ترکه و به حدود ۳۲۰ می‌رسه.",
+   "قشنگ‌ترین عدد همونیه که دروغ می‌گه. برای همین باید بدونی مدل کدوم داده‌ها رو قبلا دیده."
+  ]
+ },
+ {
+  "file": "synthetic-biology.py",
+  "swap": [
+   "without *= 1.1",
+   "without *= 1.02"
+  ],
+  "expect": "generation 100: 99% still carry it",
+  "en": [
+   "Make the circuit cheaper: cells without it grow only 2% faster.",
+   "After 100 generations 99% still carry it. At 10% it was only 7%.",
+   "A design can be correct and still disappear, because evolution also reads it. Always count the cost of what you add."
+  ],
+  "fa": [
+   "مدار رو ارزون‌تر کن: سلول‌های بدون مدار فقط ۲٪ تندتر رشد کنن.",
+   "بعد از ۱۰۰ نسل، ۹۹٪ هنوز مدار رو دارن. با ۱۰٪ فقط ۷٪ مونده بودن.",
+   "یه طرح می‌تونه درست باشه و باز هم ناپدید بشه، چون تکامل هم اون رو می‌خونه. همیشه هزینه چیزی رو که اضافه می‌کنی حساب کن."
+  ]
+ }
+]

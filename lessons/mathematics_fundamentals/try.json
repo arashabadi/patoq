@@ -1,0 +1,56 @@
+[
+ {
+  "file": "uncertainty.py",
+  "swap": [
+   "hits(bias=5))",
+   "hits(bias=5, n=400))"
+  ],
+  "expect": "adds 5 g:            0",
+  "en": [
+   "Give the bad scale 400 readings instead of 16.",
+   "Now 0 of 1,000 bars hold the true weight. With 16 readings it was 88.",
+   "More data made the wrong answer look more certain. No program can repair a bias that nobody told it about."
+  ],
+  "fa": [
+   "به ترازوی خراب به‌جای ۱۶ بار، ۴۰۰ بار اندازه‌گیری بده.",
+   "حالا از ۱۰۰۰ نوار، هیچ‌کدوم وزن واقعی رو نداره. با ۱۶ بار، ۸۸ تا داشت.",
+   "داده بیشتر، جواب غلط رو مطمئن‌تر نشون داد. هیچ برنامه‌ای سوگیری (bias) رو که کسی بهش نگفته درست نمی‌کنه."
+  ]
+ },
+ {
+  "file": "many-tests.py",
+  "swap": [
+   "rng.beta(0.05, 5, size=1_000)",
+   "rng.uniform(size=1_000)"
+  ],
+  "expect": "p < 0.05    called  1031",
+  "en": [
+   "Remove every real change. Now all 20,000 genes are pure noise.",
+   "The simple limit still calls 1,031 genes. FDR and Bonferroni call only one.",
+   "A long list of genes proves nothing by itself. Ask how long the list would be if nothing had happened."
+  ],
+  "fa": [
+   "همه تغییرهای واقعی رو بردار. حالا هر ۲۰ هزار ژن فقط نویزن.",
+   "حد ساده هنوز ۱۰۳۱ ژن رو صدا می‌زنه. FDR و بونفرونی فقط یکی.",
+   "فهرست بلند ژن‌ها خودش چیزی رو ثابت نمی‌کنه. بپرس اگه هیچ خبری نبود، فهرست چقدر بلند می‌شد."
+  ]
+ },
+ {
+  "file": "pca.py",
+  "swap": [
+   "centred = cells - cells.mean(axis=0)",
+   "cells[::2] += 2                     # every second cell was measured on Tuesday\ncentred = cells - cells.mean(axis=0)"
+  ],
+  "expect": "PC1 39%",
+  "en": [
+   "Add a small push to every second cell, as if it was measured on another day.",
+   "PC1 grows to 39%, and all three kinds now stand near 0 on it. The widest direction is the day, not the biology.",
+   "A batch effect looks like a discovery. Colour the plot by date before you believe it."
+  ],
+  "fa": [
+   "به یکی در میون سلول‌ها یه هل کوچیک بده، انگار روز دیگه‌ای اندازه گرفته شدن.",
+   "PC1 می‌شه ۳۹٪ و هر سه نوع سلول روی اون نزدیک صفر می‌ایستن. پهن‌ترین جهت حالا روز آزمایشه، نه زیست‌شناسی.",
+   "اثر دسته (batch effect) عین یه کشف به نظر میاد. قبل از باور کردن، نمودار رو با تاریخ رنگ کن."
+  ]
+ }
+]

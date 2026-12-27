@@ -1,0 +1,38 @@
+[
+ {
+  "file": "gene-expression.py",
+  "swap": [
+   "hours=200",
+   "hours=5"
+  ],
+  "expect": "make 10, lose  5%: 45",
+  "en": [
+   "Look after 5 hours instead of 200.",
+   "Losing 10% and losing 5% now give almost the same count: 41 and 45. After 200 hours it was 100 and 200.",
+   "Early on, a count shows how fast copies are made. How fast they are lost only shows later. Always ask when somebody measured."
+  ],
+  "fa": [
+   "به‌جای ۲۰۰ ساعت، بعد از ۵ ساعت نگاه کن.",
+   "از دست دادن ۱۰٪ و ۵٪ حالا تقریبا یه عدد می‌دن: ۴۱ و ۴۵. بعد از ۲۰۰ ساعت ۱۰۰ و ۲۰۰ بود.",
+   "اولش عدد نشون می‌ده چقدر تند می‌سازن. سرعت از بین رفتن دیرتر معلوم می‌شه. همیشه بپرس کی اندازه گرفتن."
+  ]
+ },
+ {
+  "file": "from-letters-to-protein.py",
+  "swap": [
+   "\"ATGGTGCATCTGACTCCTGTGGAG\"",
+   "\"ATGGTGCATCTGACTCCTGAAGAG\""
+  ],
+  "expect": "MVHLTPEE\nMVHLTPEE",
+  "en": [
+   "Change GAG to GAA instead of GTG.",
+   "Both chains are the same. The DNA changed and the protein did not.",
+   "Such a change is called silent. A list of DNA differences is not yet a list of protein differences, whoever wrote the list."
+  ],
+  "fa": [
+   "GAG رو به‌جای GTG به GAA عوض کن.",
+   "هر دو زنجیر یکی می‌شن. دی‌ان‌ای عوض شد و پروتئین نه.",
+   "به این می‌گن تغییر خاموش (silent). فهرست فرق‌های دی‌ان‌ای هنوز فهرست فرق‌های پروتئین نیست، هر کی هم نوشته باشدش."
+  ]
+ }
+]

@@ -1,91 +1,127 @@
-# Helping PATOQ
+# How we build PATOQ
 
-Thank you. Small corrections are as welcome as new lessons. You can write in English or in Persian. The same guide, in both languages, is on the [contributors page](https://arashabadi.github.io/patoq/contributors.html#join).
+These are the rules of the book, for people and for AI agents. They are short on purpose. The same rules, in English and Persian, are on the [contributors page](https://arashabadi.github.io/patoq/contributors.html#join).
+
+A small correction is as welcome as a new lesson. If a rule is hard to follow, send your work anyway and say so. We help.
 
 ## Choose a way
 
-- **Ask or report, no code.** Use the [suggestion page](https://arashabadi.github.io/patoq/learning-map.html#ask) or open an [issue](https://github.com/arashabadi/patoq/issues). Tell us the page, what is wrong or missing, and a source if you have one.
-- **Fix a sentence, in the browser.** Press “Edit on GitHub” at the end of the page, change the text, and open a pull request.
-- **Add or change code.** Follow the notebook pattern below.
-- **Add text or pictures.** See “On your own computer”.
+| You want to | Do this | Time |
+| --- | --- | --- |
+| Tell us that something is wrong or hard to understand | [Open an issue](https://github.com/arashabadi/patoq/issues/new/choose) | 2 minutes |
+| Correct a sentence | “Edit on GitHub” at the end of the page | 10 minutes |
+| Add or change code | [Change the notebook](#code) | an hour |
+| Add a section or a lesson | [Open an issue](https://github.com/arashabadi/patoq/issues/new/choose) first, then follow [the shape of a section](#the-shape-of-a-section) | an afternoon |
 
-## Code: the notebook pattern
+## The shape of a section
 
-Every lesson has one notebook, `notebooks/<lesson>.ipynb`. It opens in Google Colab, and all code in the book has its shape:
+Every section of every lesson has the same order, so a reader never has to go back:
 
-1. A title, then a setup cell, only if the lesson needs a tool that Colab does not have.
-2. A heading for each section of the lesson, linked to that section.
-3. Under it, the cells of that section.
+1. **The idea**, in everyday words, with an example. Text in both languages.
+2. **A picture or a terminal** that the reader can move. It shows the idea, not decoration.
+3. **Mirza's note**, only where a reader without the background would stop: one plain sentence from daily life, and an example.
+4. **The code** that does exactly this, open and complete, as an engineer would write it.
+5. **What it printed** when we ran it.
 
-A good cell
+A lesson ends with its **notebook** and with **experiments**: change this line, guess, run, compare.
 
-- makes its own small data and runs without the cells before it,
-- prints something short that a reader can compare,
-- has no path, name or data from your computer,
-- is in English, with its comments, for both languages of the book,
-- is Python with no first line, a terminal cell that begins with `%%bash -e`, or a Nextflow file that begins with `%%writefile name.nf`.
+On a phone these five stand under each other and nothing is pinned to the screen. On a computer the picture stands beside the text, and Mirza's words beside the code.
 
-Code that needs Docker, a cluster or a model key stands in a text cell, with a sentence that says so.
+## Code
 
-### Send it
+The code of a section is one file, `lessons/<lesson>/<section>.py` (or `.sh`, `.nf`, `.config`). `<section>` is the name in the heading, `{#section}`. From this file we make the page and the notebook. **Never edit code inside a `.qmd` page or a notebook of ours by hand and leave it there**: the next run of `sync-code.py` replaces it.
 
-1. Fork the repository and open the notebook of the lesson in Colab. Change or add a cell, then run all of it once.
-2. Choose File, “Save a copy in GitHub”: your fork, a new branch, the same path.
-3. Open a pull request and say what the reader learns from it. GitHub runs all notebooks by itself.
-4. On your computer, bring your cells into the lesson and the page. If you cannot, send the notebook alone and we do this step.
+A good file
+
+- has four parts in this order, with an empty line between them: **data, work, check, print**;
+- makes its own small data and runs alone, in less than ten seconds;
+- prints something short that a reader can compare, and the text of the lesson names the same numbers;
+- uses one name for one thing, says why in a comment and not what, and stays under about 40 lines;
+- fixes the seed when it uses chance: `np.random.default_rng(0)`;
+- is in English, with its comments, for both languages of the book;
+- holds no path, name, key or data from your computer.
+
+**Make it clear first, then fast.** Use the tools that the lesson already has. Prefer NumPy to a Python loop when the data can grow. Do not add a package to save three lines. If you make code faster, write the time before and after in the pull request.
+
+Code that needs Docker, a cluster or a model key is welcome. The page then says that we did not run it.
+
+### Work in Colab
+
+1. Fork the repository, open `notebooks/<lesson>.ipynb` in Colab, change or add a cell under its heading, and run all of it once. A terminal cell begins with `%%bash -e`, a Nextflow file with `%%writefile name.nf`.
+2. File, “Save a copy in GitHub”: your fork, a new branch, the same path.
+3. On your computer, or leave this to us:
 
    ```bash
-   python3 scripts/sync-code.py --take terminal      # notebooks/terminal.ipynb -> lessons/terminal/ -> the page
+   python3 scripts/sync-code.py --take terminal     # the notebook -> lessons/terminal/ -> the page
    ```
 
-   This also removes the saved results from the notebook, because they can hold paths and names from your computer.
+### Experiments
 
-### Mirza's sentences
-
-In the Persian book Mirza says what each line of code does. The sentences are in `assets/explain/<lesson>.json`: the line, then one short sentence in everyday Persian. For a new line:
+`lessons/<lesson>/try.json` holds what the reader changes at the end. Each one has the file, the old and the new text (`swap`), a piece of the output that must appear (`expect`), and three texts in each language: the change, what you see, and why it matters even when an AI agent writes the code. We run every experiment, so do not guess a result:
 
 ```bash
-python3 scripts/check-explain.py --add     # writes the new lines there, with an empty sentence for you to fill
-python3 scripts/check-explain.py           # nothing missing, nothing too long
+.dev/envs/patoq-python/bin/python scripts/check-notebooks.py --try terminal
 ```
 
-If you do not write Persian, leave this step to us.
+## Mirza
 
-## On your own computer
+| His words | Where | Rule |
+| --- | --- | --- |
+| Notes under hard passages | `assets/simple.js` | one sentence, at most 170 signs, from daily life; then an example |
+| What each line of code does (Persian) | `assets/explain/<lesson>.json` | at most 95 signs; `check-explain.py --add` writes the empty lines for you |
+| Aim, do, check | `assets/brief.js` | [the rules of a pilot's checklist](https://arashabadi.github.io/patoq/contributors.html#clear-words) |
+| Jokes | `assets/jokes.js` | kind, short, never about a person or a group |
 
-1. Install [Quarto](https://quarto.org/docs/get-started/) 1.7.32 or newer.
-2. Fork the repository and make a branch.
-3. Run `quarto preview` and change a page.
-4. Run `quarto render` before you send your work. It also builds the Markdown and PDF files.
-5. Open a pull request and say what changed for the reader.
+He explains. He never replaces the correct text, and he never moves while the reader scrolls.
 
-[DEVELOPING.md](DEVELOPING.md) says how to run all the code and all the checks.
+## Words
+
+- Short sentences, simple words, one idea at a time. Say who does it.
+- Both languages. The Persian is warm and spoken, without vowel marks. A technical word comes in Persian and once in English: نرمال‌سازی (normalization). If you know one language, write that one and say so.
+- A source for every fact, linked where the reader needs it.
+- No copied text or picture, unless its licence allows it. Then name the source and the licence.
+- No patient data, phone number or anything private. Everything here is public, for ever.
+
+## Screens
+
+Try every change on a narrow window (390 pixels) and on a wide one, in both languages, and with the text size “Large”. Nothing may cover the text, nothing may be wider than the screen, and nothing may run while the reader only reads. No script may ask the browser for sizes in every frame of scrolling.
+
+## An issue
+
+Use one of [the two forms](https://github.com/arashabadi/patoq/issues/new/choose). One issue, one thing. A good issue has the address of the page, the sentence or the picture, what you expected, and, if it looks broken, your device and browser. For a new idea: what will the reader be able to do afterwards?
+
+## A pull request
+
+Before you open it
+
+- [ ] it does one thing, on a branch of its own, and the title says it as an order: “Explain normalization with baskets”;
+- [ ] for a new section or lesson, there is an issue where we agreed on it;
+- [ ] `scripts/check.sh` ends with “All good”;
+- [ ] you looked at the page on a phone width, in both languages;
+- [ ] you read your own diff once, line by line, and nothing private is in it;
+- [ ] if an AI helped, you checked every sentence and every number yourself, and you say so.
+
+In the text, answer three questions: what changes for the reader, how you checked it, and what you are not sure about. Add a picture of the page if it looks different.
+
+GitHub then runs the same checks. We read the change, perhaps ask something, and merge it. A maintainer writes the version and the history: `assets/book-head.html`, `CHANGELOG.md` and the end of `contributors.qmd`.
 
 ## Where things are
 
 | You want to change | Open |
 | --- | --- |
-| The words of a lesson | the `.qmd` file with the same name |
-| The code of a lesson | `notebooks/<lesson>.ipynb`, or the same code as files in `lessons/<lesson>/` |
+| The words of a lesson | `<lesson>.qmd`, outside the blocks marked `written by scripts/sync-code.py` |
+| The code of a lesson | `lessons/<lesson>/`, or its notebook in `notebooks/` |
+| What the code printed | nothing by hand: `check-notebooks.py --save <lesson>` writes `outputs.json` |
+| The experiments | `lessons/<lesson>/try.json` |
 | The versions of the tools | `envs/*.yml` |
-| A moving picture | `assets/figures.js`, `assets/nf-figures.js`, `assets/spatial-figures.js` |
-| What Mirza explains when you click | `assets/brief.js`, then run `node scripts/check-brief.cjs` |
-| The questions at the end of a lesson | `assets/quiz.js` |
-| The games | `assets/games.js` |
-| The Nextflow examples | `assets/nf-labs.js` |
-| The practice terminal | `assets/shell-labs.js` for the steps, `assets/shell-core.js` for the commands it knows |
-| What Mirza says while you read | `assets/jokes.js` |
-| The Contents and the order of pages | `assets/book.js` and `_quarto.yml` |
-| The Markdown and PDF files | `scripts/downloads.ts` |
+| A picture that moves | `assets/figures.js`, `assets/nf-figures.js`, `assets/spatial-figures.js` |
+| The practice terminals | `assets/shell-labs.js`, `assets/shell-core.js`, `assets/nf-labs.js` |
+| How pictures and code stand on the page | `assets/lesson.js`, `assets/code.js`, `assets/book.css` |
+| Mirza | `assets/mirza.js`, and his words in the table above |
+| The questions and the games | `assets/quiz.js`, `assets/games.js` |
+| The contents, the header, the languages | `assets/book.js` and `_quarto.yml` |
+| The Markdown and PDF files, `/en/` and `/fa/` | `scripts/downloads.ts` |
 
-## How we write
-
-- Short sentences and simple words. One idea at a time.
-- Write both languages. The Persian is warm and spoken, without extra marks.
-- Give a source for facts. Link it where the reader needs it.
-- Do not copy text or pictures unless their licence allows it. Name the source and the licence.
-- Do not put personal or patient data in the repository.
-
-The full guide, with examples and the idea behind ASD-STE100, is on the [contributors page](https://arashabadi.github.io/patoq/contributors.html#clear-words).
+[DEVELOPING.md](DEVELOPING.md) says how to prepare your computer and what each check does.
 
 Be kind. Everybody here is learning.

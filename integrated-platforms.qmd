@@ -43,101 +43,9 @@ page-layout: custom
 
 :::::
 
-::::: {.scene fig="box"}
+<!-- code of workflow-management-systems: written by scripts/sync-code.py -->
 
-::: {.step v="0"}
-
-## [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کنه!]{lang=fa} {#devops-for-bioinformatics}
-
-[The same data and the same code, but two different answers. The tools on the two computers have different versions.]{lang=en} [داده یکیه و کد هم یکی، ولی دو جواب متفاوت داریم. نسخه ابزارها روی دو کامپیوتر فرق داره.]{lang=fa}
-
-[A new version may change a default, repair a mistake, or round numbers in another way. A gene list can then gain or lose a few names although you did nothing wrong. This is why a methods section that says “we used the standard pipeline” cannot be repeated. Write the name, the version and the settings that you changed.]{lang=en} [نسخه تازه شاید یه تنظیم پیش‌فرض رو عوض کنه، اشتباهی رو درست کنه یا عددها رو جور دیگه‌ای گرد کنه. اون‌وقت فهرست ژن‌هات چند اسم کم یا زیاد می‌شه، بدون اینکه تو کار اشتباهی کرده باشی. برای همین بخش روشی که می‌گه «از روش استاندارد استفاده کردیم» تکرارشدنی نیست. اسم ابزار، نسخه و تنظیم‌هایی رو که عوض کردی بنویس.]{lang=fa}
-
-:::
-
-::: {.step v="1"}
-
-[Put the tools in a box and send the box together with the code. The answers match. The box is called a [container](https://docs.docker.com/get-started/). [Docker](https://docs.docker.com/get-started/) and Apptainer make them.]{lang=en} [ابزارها رو داخل یه جعبه بذار و جعبه رو همراه کد بفرست. جواب‌ها یکی می‌شن. اسم این جعبه [کانتینر](https://docs.docker.com/get-started/) هست. [داکر](https://docs.docker.com/get-started/) و اپتینر همچین جعبه‌ای می‌سازن.]{lang=fa}
-
-[The recipe for the box is a short text file, and the finished box is called an image. A tag such as `latest` can point to a different image tomorrow, so name an exact version, or better the digest, a code made from the contents. The box carries the tools, not your data. It also does not fix randomness: a method that starts from random numbers still needs a fixed seed. Build a box yourself in [Conda and Docker](conda-docker.qmd).]{lang=en} [دستور ساخت جعبه یه فایل متنی کوتاهه و به جعبه آماده می‌گن ایمیج (image). برچسبی مثل `latest` فردا می‌تونه به یه ایمیج دیگه اشاره کنه، پس نسخه دقیق رو بنویس، یا بهتر از اون digest رو که کدیه از روی محتوا. جعبه ابزارها رو می‌بره، نه داده‌هات رو. شانس رو هم درست نمی‌کنه: روشی که از عددهای تصادفی شروع می‌کنه هنوز یه عدد شروع ثابت (seed) لازم داره. توی [کاندا و داکر](conda-docker.qmd) خودت یه جعبه بساز.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.scene fig="workers"}
-
-::: {.step v="0"}
-
-## [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تموم می‌کنن؟]{lang=fa} {#high-performance-computing-hpc}
-
-[One worker has 24 small tasks. Each takes an hour. Starting and joining the results takes six more hours.]{lang=en} [یه کارگر ۲۴ کار کوچیک داره. هرکدوم یه ساعت طول می‌کشه. شروع کردن و جمع کردن نتیجه‌ها هم شش ساعت دیگه می‌بره.]{lang=fa}
-
-:::
-
-::: {.step v="1"}
-
-[With twelve workers the middle becomes very short. The start and the end do not. So the whole job goes from 30 hours to 8, not to 2 and a half.]{lang=en} [با دوازده کارگر، بخش وسط خیلی کوتاه می‌شه. شروع و پایان نه. پس کل کار از ۳۰ ساعت به ۸ ساعت می‌رسه، نه به دو ساعت و نیم.]{lang=fa}
-
-[This limit is Amdahl’s law. Total time = the part that cannot be shared + the shared part ÷ workers. Here it is 6 + 24 ÷ 12 = 8 hours. Even with a million workers you never go below 6, so the job is at most five times faster. Before you ask for more machines, look for the six hours.]{lang=en} [اسم این محدودیت قانون امدال (Amdahl’s law) هست. زمان کل = بخشی که تقسیم نمی‌شه + بخش تقسیم‌شدنی تقسیم بر تعداد کارگرها. اینجا ۶ + ۲۴ ÷ ۱۲ می‌شه ۸ ساعت. حتی با یه میلیون کارگر هم از ۶ ساعت کمتر نمی‌شه، پس کار حداکثر پنج برابر سریع‌تر می‌شه. قبل از اینکه کامپیوتر بیشتری بخوای، دنبال همون شش ساعت بگرد.]{lang=fa}
-
-:::
-
-::: {.step v="0.3"}
-
-[]{#cloud-computing-and-data-management}[A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی رو یک‌جا بهت می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یه کار کوچیک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.]{lang=fa}
-
-[On a cluster you do not run the work directly. You write how many cores, how much memory and how much time a task needs, and a scheduler such as Slurm finds it a place. Ask for too little memory and the task is killed; ask for far too much and you wait in the queue. One finished test task tells you the right numbers. In the cloud, remember that storing and moving data costs money too.]{lang=en} [روی کلاستر کار رو مستقیم اجرا نمی‌کنی. می‌نویسی هر کار چند هسته، چقدر حافظه و چقدر وقت لازم داره و یه زمان‌بند مثل Slurm براش جا پیدا می‌کنه. حافظه کم بخوای، کارت وسط راه قطع می‌شه؛ خیلی زیاد بخوای، توی صف می‌مونی. یه کار آزمایشی که تا آخر رفته باشه، عددهای درست رو بهت می‌گه. توی ابر هم یادت باشه نگه داشتن و جابه‌جا کردن داده پول می‌خواد.]{lang=fa}
-
-:::
-
-:::::
-
-::::: {.scene fig="axis"}
-
-::: {.step v="0"}
-
-## [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گه.]{lang=fa} {#data-visualization-techniques}
-
-[Two numbers: 96 and 98. The chart starts at zero, and the bars look almost the same. They are almost the same.]{lang=en} [دو عدد داریم: ۹۶ و ۹۸. نمودار از صفر شروع می‌شه و ستون‌ها تقریبا هم‌اندازه‌ان. واقعا هم تقریبا برابرن.]{lang=fa}
-
-:::
-
-::: {.step v="0.98"}
-
-[Move the start of the axis up. Not one number has changed, but the right bar now looks far taller.]{lang=en} [شروع محور رو بالا ببر. هیچ عددی عوض نشده، ولی ستون راست حالا خیلی بلندتر دیده می‌شه.]{lang=fa}
-
-[Do the arithmetic. From 96 to 98 is about 2% more. If the axis starts at 95, the first bar has height 1 and the second height 3, so your eye reads “three times”. We compare bars by their length, so a bar must start at zero. Dots and lines are read by position, and there a cut axis can be honest, as long as you say so.]{lang=en} [حسابش کن. از ۹۶ تا ۹۸ حدود ۲ درصد بیشتره. اگه محور از ۹۵ شروع بشه، ارتفاع ستون اول ۱ و دومی ۳ می‌شه و چشمت می‌خونه «سه برابر». ما ستون‌ها رو با طولشون مقایسه می‌کنیم، پس ستون باید از صفر شروع بشه. نقطه و خط رو با جاشون می‌خونیم و اونجا بریدن محور می‌تونه صادقانه باشه، به شرطی که بگی.]{lang=fa}
-
-:::
-
-::: {.step v="0.3"}
-
-[When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.]{lang=en} [هر وقت ستون دیدی، اول پایین محور رو نگاه کن. وقتی خودت می‌کشی، نقطه‌ها رو هم نشون بده تا بقیه ببینن پشت ستون چیه.]{lang=fa}
-
-[Two groups can have the same bar and look nothing alike: five points close together, or four low ones and a single very high one. Show the points when there are few, say what the thin line on the bar means (standard deviation, standard error or interval), and write how many independent samples there are. Choose colours that a colour-blind reader can tell apart. Red against green is the worst pair.]{lang=en} [دو گروه می‌تونن ستون یکسان داشته باشن و اصلا شبیه هم نباشن: پنج نقطه نزدیک به هم، یا چهار تا پایین و یکی خیلی بالا. وقتی نقطه‌ها کمن نشونشون بده، بگو خط باریک روی ستون یعنی چی (انحراف معیار، خطای معیار یا بازه) و بنویس چند نمونه مستقل داری. رنگ‌هایی انتخاب کن که یه خواننده کوررنگ هم از هم جداشون کنه. قرمز کنار سبز بدترین جفته.]{lang=fa}
-
-:::
-
-:::::
-
-<!-- code: written by scripts/sync-code.py -->
-
-::::: {.plain .code-pack}
-
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
-
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12, Bash 3.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، Bash 3.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
-
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb){.colab}]{lang=fa}
-
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
-
-[The files are in [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
-
-### [Nobody rode the whole way.]{lang=en} [هیچ‌کس کل راه رو تنها نمی‌رفت.]{lang=fa}
-
-[Back to this section](#workflow-management-systems){.back lang=en} [برگرد به همین بخش](#workflow-management-systems){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-workflow-management-systems){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-workflow-management-systems){.back lang=fa}
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/integrated-platforms/workflow-management-systems.py"}
 # A tiny workflow manager: do a step only when its input or its text has changed
@@ -174,11 +82,56 @@ print("count G and C instead");         run({"count": 2})
 print((folder / "report.txt").read_text())
 ```
 
-### [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کنه!]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#devops-for-bioinformatics){.back lang=en} [برگرد به همین بخش](#devops-for-bioinformatics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-devops-for-bioinformatics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-devops-for-bioinformatics){.back lang=fa}
+```{.default .printed}
+first run
+  check: running
+  count: running
+  report: running
+again
+  check: already done
+  count: already done
+  report: already done
+count G and C instead
+  check: already done
+  count: running
+  report: running
+2 good reads
+```
 
-[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-workflow-management-systems){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-workflow-management-systems){.back lang=fa}
+
+:::::
+
+<!-- code of workflow-management-systems: end -->
+
+
+::::: {.scene fig="box"}
+
+::: {.step v="0"}
+
+## [It works on my computer.]{lang=en} [روی کامپیوتر من کار می‌کنه!]{lang=fa} {#devops-for-bioinformatics}
+
+[The same data and the same code, but two different answers. The tools on the two computers have different versions.]{lang=en} [داده یکیه و کد هم یکی، ولی دو جواب متفاوت داریم. نسخه ابزارها روی دو کامپیوتر فرق داره.]{lang=fa}
+
+[A new version may change a default, repair a mistake, or round numbers in another way. A gene list can then gain or lose a few names although you did nothing wrong. This is why a methods section that says “we used the standard pipeline” cannot be repeated. Write the name, the version and the settings that you changed.]{lang=en} [نسخه تازه شاید یه تنظیم پیش‌فرض رو عوض کنه، اشتباهی رو درست کنه یا عددها رو جور دیگه‌ای گرد کنه. اون‌وقت فهرست ژن‌هات چند اسم کم یا زیاد می‌شه، بدون اینکه تو کار اشتباهی کرده باشی. برای همین بخش روشی که می‌گه «از روش استاندارد استفاده کردیم» تکرارشدنی نیست. اسم ابزار، نسخه و تنظیم‌هایی رو که عوض کردی بنویس.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Put the tools in a box and send the box together with the code. The answers match. The box is called a [container](https://docs.docker.com/get-started/). [Docker](https://docs.docker.com/get-started/) and Apptainer make them.]{lang=en} [ابزارها رو داخل یه جعبه بذار و جعبه رو همراه کد بفرست. جواب‌ها یکی می‌شن. اسم این جعبه [کانتینر](https://docs.docker.com/get-started/) هست. [داکر](https://docs.docker.com/get-started/) و اپتینر همچین جعبه‌ای می‌سازن.]{lang=fa}
+
+[The recipe for the box is a short text file, and the finished box is called an image. A tag such as `latest` can point to a different image tomorrow, so name an exact version, or better the digest, a code made from the contents. The box carries the tools, not your data. It also does not fix randomness: a method that starts from random numbers still needs a fixed seed. Build a box yourself in [Conda and Docker](conda-docker.qmd).]{lang=en} [دستور ساخت جعبه یه فایل متنی کوتاهه و به جعبه آماده می‌گن ایمیج (image). برچسبی مثل `latest` فردا می‌تونه به یه ایمیج دیگه اشاره کنه، پس نسخه دقیق رو بنویس، یا بهتر از اون digest رو که کدیه از روی محتوا. جعبه ابزارها رو می‌بره، نه داده‌هات رو. شانس رو هم درست نمی‌کنه: روشی که از عددهای تصادفی شروع می‌کنه هنوز یه عدد شروع ثابت (seed) لازم داره. توی [کاندا و داکر](conda-docker.qmd) خودت یه جعبه بساز.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of devops-for-bioinformatics: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.dockerfile filename="lessons/integrated-platforms/Dockerfile"}
 # Save this as "Dockerfile" beside a file called analysis.py, then:
@@ -189,6 +142,8 @@ RUN pip install --no-cache-dir numpy==2.2.3 pandas==2.2.3
 COPY analysis.py /app/analysis.py
 CMD ["python", "/app/analysis.py"]
 ```
+
+[We have not run this one: it needs Docker.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.]{lang=fa}
 
 ```{.python filename="lessons/integrated-platforms/devops-for-bioinformatics.py"}
 # Write down what an answer depends on: tools, versions, data and the starting number
@@ -218,9 +173,59 @@ record = {
 print(json.dumps(record, indent=2))
 ```
 
-### [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تموم می‌کنن؟]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
 
-[Back to this section](#high-performance-computing-hpc){.back lang=en} [برگرد به همین بخش](#high-performance-computing-hpc){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-high-performance-computing-hpc){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-high-performance-computing-hpc){.back lang=fa}
+```{.default .printed}
+{
+  "python": "3.12.16",
+  "tools": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3"
+  },
+  "data": "3938dab50ee1",
+  "seed": 42,
+  "answer": -0.1441
+}
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-devops-for-bioinformatics){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-devops-for-bioinformatics){.back lang=fa}
+
+:::::
+
+<!-- code of devops-for-bioinformatics: end -->
+
+
+::::: {.scene fig="workers"}
+
+::: {.step v="0"}
+
+## [Do twelve workers finish twelve times faster?]{lang=en} [دوازده کارگر دوازده برابر زودتر تموم می‌کنن؟]{lang=fa} {#high-performance-computing-hpc}
+
+[One worker has 24 small tasks. Each takes an hour. Starting and joining the results takes six more hours.]{lang=en} [یه کارگر ۲۴ کار کوچیک داره. هرکدوم یه ساعت طول می‌کشه. شروع کردن و جمع کردن نتیجه‌ها هم شش ساعت دیگه می‌بره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[With twelve workers the middle becomes very short. The start and the end do not. So the whole job goes from 30 hours to 8, not to 2 and a half.]{lang=en} [با دوازده کارگر، بخش وسط خیلی کوتاه می‌شه. شروع و پایان نه. پس کل کار از ۳۰ ساعت به ۸ ساعت می‌رسه، نه به دو ساعت و نیم.]{lang=fa}
+
+[This limit is Amdahl’s law. Total time = the part that cannot be shared + the shared part ÷ workers. Here it is 6 + 24 ÷ 12 = 8 hours. Even with a million workers you never go below 6, so the job is at most five times faster. Before you ask for more machines, look for the six hours.]{lang=en} [اسم این محدودیت قانون امدال (Amdahl’s law) هست. زمان کل = بخشی که تقسیم نمی‌شه + بخش تقسیم‌شدنی تقسیم بر تعداد کارگرها. اینجا ۶ + ۲۴ ÷ ۱۲ می‌شه ۸ ساعت. حتی با یه میلیون کارگر هم از ۶ ساعت کمتر نمی‌شه، پس کار حداکثر پنج برابر سریع‌تر می‌شه. قبل از اینکه کامپیوتر بیشتری بخوای، دنبال همون شش ساعت بگرد.]{lang=fa}
+
+:::
+
+::: {.step v="0.3"}
+
+[]{#cloud-computing-and-data-management}[A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.]{lang=en} [کلاستر کارگرهای زیادی رو یک‌جا بهت می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یه کار کوچیک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.]{lang=fa}
+
+[On a cluster you do not run the work directly. You write how many cores, how much memory and how much time a task needs, and a scheduler such as Slurm finds it a place. Ask for too little memory and the task is killed; ask for far too much and you wait in the queue. One finished test task tells you the right numbers. In the cloud, remember that storing and moving data costs money too.]{lang=en} [روی کلاستر کار رو مستقیم اجرا نمی‌کنی. می‌نویسی هر کار چند هسته، چقدر حافظه و چقدر وقت لازم داره و یه زمان‌بند مثل Slurm براش جا پیدا می‌کنه. حافظه کم بخوای، کارت وسط راه قطع می‌شه؛ خیلی زیاد بخوای، توی صف می‌مونی. یه کار آزمایشی که تا آخر رفته باشه، عددهای درست رو بهت می‌گه. توی ابر هم یادت باشه نگه داشتن و جابه‌جا کردن داده پول می‌خواد.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of high-performance-computing-hpc: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/integrated-platforms/high-performance-computing-hpc.py"}
 def hours(workers, alone=6, shared=24):
@@ -232,7 +237,16 @@ for workers in (1, 2, 4, 12, 24, 1_000_000):
     print(f"{workers:9,} workers: {t:5.1f} hours, {hours(1) / t:.2f} times faster")
 ```
 
-[We have not run this one: it needs a cluster.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون کلاستر می‌خواد.]{lang=fa}
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+        1 workers:  30.0 hours, 1.00 times faster
+        2 workers:  18.0 hours, 1.67 times faster
+        4 workers:  12.0 hours, 2.50 times faster
+       12 workers:   8.0 hours, 3.75 times faster
+       24 workers:   7.0 hours, 4.29 times faster
+1,000,000 workers:   6.0 hours, 5.00 times faster
+```
 
 ```{.bash filename="lessons/integrated-platforms/high-performance-computing-hpc.sh"}
 #!/usr/bin/env bash
@@ -253,9 +267,46 @@ mkdir -p counts
 echo "$file,$(( $(gzip -dc "$file" | wc -l) / 4 ))" > "counts/${SLURM_ARRAY_TASK_ID}.csv"
 ```
 
-### [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گه.]{lang=fa}
+[We have not run this one: it needs a cluster.]{lang=en} [این یکی رو خودمون اجرا نکردیم، چون کلاستر می‌خواد.]{lang=fa}
 
-[Back to this section](#data-visualization-techniques){.back lang=en} [برگرد به همین بخش](#data-visualization-techniques){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-data-visualization-techniques){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-data-visualization-techniques){.back lang=fa}
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-high-performance-computing-hpc){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-high-performance-computing-hpc){.back lang=fa}
+
+:::::
+
+<!-- code of high-performance-computing-hpc: end -->
+
+
+::::: {.scene fig="axis"}
+
+::: {.step v="0"}
+
+## [A true chart that lies.]{lang=en} [نموداری درست که دروغ می‌گه.]{lang=fa} {#data-visualization-techniques}
+
+[Two numbers: 96 and 98. The chart starts at zero, and the bars look almost the same. They are almost the same.]{lang=en} [دو عدد داریم: ۹۶ و ۹۸. نمودار از صفر شروع می‌شه و ستون‌ها تقریبا هم‌اندازه‌ان. واقعا هم تقریبا برابرن.]{lang=fa}
+
+:::
+
+::: {.step v="0.98"}
+
+[Move the start of the axis up. Not one number has changed, but the right bar now looks far taller.]{lang=en} [شروع محور رو بالا ببر. هیچ عددی عوض نشده، ولی ستون راست حالا خیلی بلندتر دیده می‌شه.]{lang=fa}
+
+[Do the arithmetic. From 96 to 98 is about 2% more. If the axis starts at 95, the first bar has height 1 and the second height 3, so your eye reads “three times”. We compare bars by their length, so a bar must start at zero. Dots and lines are read by position, and there a cut axis can be honest, as long as you say so.]{lang=en} [حسابش کن. از ۹۶ تا ۹۸ حدود ۲ درصد بیشتره. اگه محور از ۹۵ شروع بشه، ارتفاع ستون اول ۱ و دومی ۳ می‌شه و چشمت می‌خونه «سه برابر». ما ستون‌ها رو با طولشون مقایسه می‌کنیم، پس ستون باید از صفر شروع بشه. نقطه و خط رو با جاشون می‌خونیم و اونجا بریدن محور می‌تونه صادقانه باشه، به شرطی که بگی.]{lang=fa}
+
+:::
+
+::: {.step v="0.3"}
+
+[When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.]{lang=en} [هر وقت ستون دیدی، اول پایین محور رو نگاه کن. وقتی خودت می‌کشی، نقطه‌ها رو هم نشون بده تا بقیه ببینن پشت ستون چیه.]{lang=fa}
+
+[Two groups can have the same bar and look nothing alike: five points close together, or four low ones and a single very high one. Show the points when there are few, say what the thin line on the bar means (standard deviation, standard error or interval), and write how many independent samples there are. Choose colours that a colour-blind reader can tell apart. Red against green is the worst pair.]{lang=en} [دو گروه می‌تونن ستون یکسان داشته باشن و اصلا شبیه هم نباشن: پنج نقطه نزدیک به هم، یا چهار تا پایین و یکی خیلی بالا. وقتی نقطه‌ها کمن نشونشون بده، بگو خط باریک روی ستون یعنی چی (انحراف معیار، خطای معیار یا بازه) و بنویس چند نمونه مستقل داری. رنگ‌هایی انتخاب کن که یه خواننده کوررنگ هم از هم جداشون کنه. قرمز کنار سبز بدترین جفته.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- code of data-visualization-techniques: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/integrated-platforms/data-visualization-techniques.py"}
 values = {"A": 96, "B": 98}
@@ -272,6 +323,65 @@ close = [49, 50, 50, 50, 51]
 one_high = [30, 30, 30, 30, 130]
 print(sum(close) / 5, sum(one_high) / 5)
 ```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+axis from 0: B looks 1.02 times as tall as A
+   A #######################################
+   B ########################################
+axis from 95: B looks 3.00 times as tall as A
+   A #############
+   B ########################################
+50.0 50.0
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-data-visualization-techniques){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-data-visualization-techniques){.back lang=fa}
+
+:::::
+
+<!-- code of data-visualization-techniques: end -->
+
+
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
+
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
+
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb){.colab}]{lang=fa}
+
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
+
+:::: {.tries-list}
+
+- [**Repair the slow start: only 1 hour cannot be shared, not 6.**]{lang=en} [**شروع کند رو درست کن: فقط ۱ ساعت تقسیم‌نشدنی باشه، نه ۶ ساعت.**]{lang=fa}
+
+  ```{.default filename="high-performance-computing-hpc.py"}
+  - alone=6, shared=24
+  + alone=1, shared=29
+  ```
+
+  [Twelve workers now need 3.4 hours instead of 8. We did not add one worker.]{lang=en} [دوازده کارگر حالا به‌جای ۸ ساعت، ۳٫۴ ساعت می‌خوان. یه کارگر هم اضافه نکردیم.]{lang=fa}
+
+  [The part nobody can share is often the best place to work. More machines only hide it.]{.why lang=en} [خیلی وقت‌ها بهترین جا برای کار، همون بخشیه که تقسیم نمی‌شه. دستگاه بیشتر فقط قایمش می‌کنه.]{.why lang=fa}
+
+- [**Change the last step instead of the middle one.**]{lang=en} [**به‌جای قدم وسط، قدم آخر رو عوض کن.**]{lang=fa}
+
+  ```{.default filename="workflow-management-systems.py"}
+  - run({"count": 2})
+  + run({"report": 2})
+  ```
+
+  [Only the report runs again. Check and count are already done.]{lang=en} [فقط گزارش دوباره اجرا می‌شه. بررسی و شمارش از قبل آماده‌ان.]{lang=fa}
+
+  [A workflow manager follows what depends on what. If you can draw those arrows, you can predict every run.]{.why lang=en} [مدیر گردش کار دنبال اینه که چی به چی وابسته‌ست. اگه بتونی اون فلش‌ها رو بکشی، هر اجرا رو از قبل حدس می‌زنی.]{.why lang=fa}
+
+::::
+
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb) also runs in Jupyter. The files are in [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12, Bash 3.2.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/integrated-platforms/`](https://github.com/arashabadi/patoq/tree/main/lessons/integrated-platforms) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12، Bash 3.2.]{lang=fa}
 
 :::::
 
@@ -461,7 +571,6 @@ The whole subject has [its own lesson](git-github.qmd).
    - Monitor resource usage
    - Optimize workflows
    - Implement caching strategies 
-
 
 ### Workflow Management Systems
 

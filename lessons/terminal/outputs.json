@@ -1,0 +1,12 @@
+{
+ "where-am-i-sh": "/tmp/tmp.7dwzb1RSqY\ndata\nnotes.txt\nsamples.csv\ntotal 12\n-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_1.fastq\n-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_2.fastq\n-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_3.fastq\n/tmp/tmp.7dwzb1RSqY/data\n/tmp/tmp.7dwzb1RSqY",
+ "look-inside-sh": "@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n2 reads\nI is Q40",
+ "find-lines-sh": "mouse_1,treated,12\nmouse_3,treated,15\n2\nsample,group,count\nmouse_2,control,7\n2:Mouse 2 came late.\n2",
+ "join-tools-sh": "      1 control\n      2 treated\n      1 treated\n      1 control\n      1 treated",
+ "keep-the-answer-sh": "mouse_1,treated,12\nmouse_3,treated,15\nchecked\nls: cannot access 'no_such_file.txt': No such file or directory",
+ "many-files-sh": "gzip data/mouse_1.fastq\ngzip data/mouse_2.fastq\ngzip data/mouse_3.fastq\nmouse_1,2\nmouse_2,2\nmouse_3,2",
+ "move-and-remove-sh": "notes_2026.txt\nsamples.csv\nrm: remove regular file 'results/samples.csv'? the folder is not empty, so it stays",
+ "packed-files-sh": "mouse_1.fastq.gz\nmouse_2.fastq\nmouse_3.fastq\n@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n2 reads",
+ "your-own-command-sh": "data/mouse_1.fastq,TATAAA,1\ndata/mouse_2.fastq,TATAAA,1\ndata/mouse_3.fastq,TATAAA,1",
+ "read-the-error-sh": "/usr/bin/grep\nsamtools: not installed here\nno data/mouse_9.fastq. I have:\nmouse_1.fastq\nmouse_2.fastq\nmouse_3.fastq\nexit code: 127"
+}

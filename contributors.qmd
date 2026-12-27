@@ -79,7 +79,7 @@ page-layout: custom
 
 [A piece of code, a lesson, an exercise or an interactive picture. Tell us the idea first, so two people do not do the same work.]{lang=en} [یه تکه کد، یه درس، یه تمرین یا یه شکل تعاملی. اول ایده‌ات رو بگو که دو نفر یه کار رو نکنن.]{lang=fa}
 
-[[Tell us the idea](https://github.com/arashabadi/patoq/issues/new)]{lang=en} [[ایده‌ات رو بگو](https://github.com/arashabadi/patoq/issues/new)]{lang=fa} · [[Code? Use a notebook](#notebooks)]{lang=en} [[کده؟ با نوت‌بوک بنویس](#notebooks)]{lang=fa} · [[Text or pictures? The steps](#own-computer)]{lang=en} [[متن یا شکله؟ قدم‌ها](#own-computer)]{lang=fa}
+[[Tell us the idea](https://github.com/arashabadi/patoq/issues/new/choose)]{lang=en} [[ایده‌ات رو بگو](https://github.com/arashabadi/patoq/issues/new/choose)]{lang=fa} · [[Code? Use a notebook](#notebooks)]{lang=en} [[کده؟ با نوت‌بوک بنویس](#notebooks)]{lang=fa} · [[Text or pictures? The steps](#own-computer)]{lang=en} [[متن یا شکله؟ قدم‌ها](#own-computer)]{lang=fa}
 
 :::
 
@@ -91,37 +91,63 @@ page-layout: custom
 - [**Sources:** a newer or stronger paper for something we say.]{lang=en} [**منبع:** یه مقاله تازه‌تر یا محکم‌تر برای حرفی که زدیم.]{lang=fa}
 - [**Old phones:** a page that is slow or looks broken, and the name of the phone.]{lang=en} [**گوشی قدیمی:** صفحه‌ای که کنده یا به هم ریخته، با اسم گوشی.]{lang=fa}
 
-### [Write code as a notebook]{lang=en} [کد رو با نوت‌بوک بنویس]{lang=fa} {#notebooks}
+### [The shape of every section]{lang=en} [شکل هر بخش درس]{lang=fa} {#shape}
 
-[All code in the book has one shape. Each lesson has a notebook in [`notebooks/`](https://github.com/arashabadi/patoq/tree/main/notebooks), an `.ipynb` file that opens in Google Colab. New code follows the same shape:]{lang=en} [همه کدهای کتاب یه الگو دارن. هر درس یه نوت‌بوک توی [`notebooks/`](https://github.com/arashabadi/patoq/tree/main/notebooks) داره، یه فایل `.ipynb` که توی گوگل کولب باز می‌شه. کد تازه هم باید طبق همین الگو باشه:]{lang=fa}
+[Every section of every lesson has the same order. The reader never has to go back:]{lang=en} [همه بخش‌های همه درس‌ها یه ترتیب دارن، تا خواننده مجبور نشه برگرده عقب:]{lang=fa}
 
-- [**Place:** a cell stands under the heading of its section.]{lang=en} [**جا:** هر خونه کد زیر عنوان بخش خودشه.]{lang=fa}
-- [**Alone:** it makes its own small data and runs without the cells before it. No path from your computer.]{lang=en} [**مستقل:** داده کوچیک خودش رو می‌سازه و بدون خونه‌های قبلی اجرا می‌شه. آدرسی از کامپیوتر تو توش نیست.]{lang=fa}
-- [**Answer:** it prints something short that the reader can compare.]{lang=en} [**جواب:** یه چیز کوتاه چاپ می‌کنه که خواننده بتونه مقایسه کنه.]{lang=fa}
-- [**English:** the code, its comments and the notebook, for both languages of the book. In the Persian pages Mirza explains each line; those sentences are in `assets/explain/`.]{lang=en} [**انگلیسی:** کد، کامنت‌هاش و خود نوت‌بوک، برای هر دو زبان کتاب. توی صفحه‌های فارسی میرزا هر خط رو توضیح می‌ده؛ جمله‌هاش توی `assets/explain/` هستن.]{lang=fa}
-- [**First line:** Python needs none. A terminal cell begins with `%%bash -e`, a Nextflow file with `%%writefile name.nf`.]{lang=en} [**خط اول:** پایتون چیزی نمی‌خواد. خونه ترمینال با `%%bash -e` شروع می‌شه و فایل نکست فلو با `%%writefile name.nf`.]{lang=fa}
+1. [**The idea** in everyday words, with an example.]{lang=en} [**ایده** به زبون ساده، با یه مثال.]{lang=fa}
+2. [**A picture or a terminal** that the reader can move.]{lang=en} [**عکس یا ترمینالی** که خواننده بتونه تکونش بده.]{lang=fa}
+3. [**Mirza’s note**, only where the text is hard: one sentence from daily life, and an example.]{lang=en} [**یادداشت میرزا**، فقط جایی که سخته: یه جمله از زندگی روزمره و یه مثال.]{lang=fa}
+4. [**The code** that does exactly this, open and complete.]{lang=en} [**کدی** که دقیقا همون کار رو می‌کنه، باز و کامل.]{lang=fa}
+5. [**What it printed** when we ran it.]{lang=en} [**خروجی واقعی**، وقتی خودمون اجراش کردیم.]{lang=fa}
 
-[Then send it as a pull request (PR):]{lang=en} [بعد با یه pull request (PR) بفرستش:]{lang=fa}
+[The lesson ends with its notebook and with experiments: change a line, guess, run, compare.]{lang=en} [آخر درس نوت‌بوکشه با چند تا دستکاری: یه خط رو عوض کن، حدس بزن، اجرا کن، مقایسه کن.]{lang=fa}
 
-1. [**Fork** [the repository](https://github.com/arashabadi/patoq), open the notebook of the lesson in Colab, and change or add a cell. Run all of it once.]{lang=en} [[مخزن](https://github.com/arashabadi/patoq) رو **Fork** کن، نوت‌بوک درس رو توی کولب باز کن و یه خونه رو عوض یا اضافه کن. یه بار همه‌اش رو اجرا کن.]{lang=fa}
-2. [**Save** it with File, “Save a copy in GitHub”. Choose your fork, a new branch, and the same path, for example `notebooks/terminal.ipynb`.]{lang=en} [از منوی File گزینه Save a copy in GitHub رو بزن و **ذخیره‌اش کن**. نسخه Fork خودت، یه شاخه تازه و همون آدرس رو انتخاب کن، مثلا `notebooks/terminal.ipynb`.]{lang=fa}
-3. [**Open the pull request** and say what the reader learns from it. GitHub then runs all notebooks by itself.]{lang=en} [**پول ریکوئست رو باز کن** و بگو خواننده چی ازش یاد می‌گیره. گیت‌هاب خودش همه نوت‌بوک‌ها رو اجرا می‌کنه.]{lang=fa}
-4. [**The page follows.** This line brings your cells into the lesson and cleans their results. If you cannot run it, send the notebook alone and we do it:]{lang=en} [**بعد نوبت صفحه‌ست.** این خط، خونه‌های تو رو به درس می‌بره و نتیجه‌های ذخیره‌شده رو پاک می‌کنه. اگه نمی‌تونی اجراش کنی، فقط نوت‌بوک رو بفرست، بقیه‌اش با ما:]{lang=fa}
+### [How we write code]{lang=en} [کد رو چطور می‌نویسیم؟]{lang=fa} {#notebooks}
+
+[The code of a section is one file in `lessons/`. The page and the notebook are made from it.]{lang=en} [کد هر بخش یه فایل توی `lessons/` هست. صفحه و نوت‌بوک از روی همون ساخته می‌شن.]{lang=fa}
+
+- [**Order:** data, work, check, print, with an empty line between them.]{lang=en} [**ترتیب:** داده، کار، بررسی، چاپ. بین هرکدوم یه خط خالی.]{lang=fa}
+- [**Alone:** it makes its own small data and runs in less than ten seconds. No path from your computer.]{lang=en} [**مستقل:** داده کوچیک خودش رو می‌سازه و زیر ده ثانیه اجرا می‌شه. آدرسی از کامپیوتر تو توش نیست.]{lang=fa}
+- [**Answer:** it prints something short, and the text of the lesson names the same numbers.]{lang=en} [**جواب:** یه چیز کوتاه چاپ می‌کنه و متن درس هم همون عددها رو می‌گه.]{lang=fa}
+- [**First clear, then fast:** one name for one thing, about 40 lines at most, a fixed seed for chance. If you make it faster, write the time before and after.]{lang=en} [**اول روشن، بعد سریع:** هر چیز یه اسم، حداکثر حدود ۴۰ خط، و برای شانس یه عدد شروع ثابت (seed). اگه سریع‌ترش کردی، زمان قبل و بعد رو بنویس.]{lang=fa}
+- [**English:** the code and its comments, for both languages. In the Persian pages Mirza explains it piece by piece.]{lang=en} [**انگلیسی:** کد و کامنت‌هاش، برای هر دو زبان. توی صفحه‌های فارسی میرزا تکه‌به‌تکه توضیحش می‌ده.]{lang=fa}
+- [**Experiments:** we run every one of them. Do not guess a result.]{lang=en} [**دستکاری‌ها:** همه‌شون رو واقعا اجرا می‌کنیم. نتیجه رو حدسی ننویس.]{lang=fa}
+
+[**With Colab only:** fork [the repository](https://github.com/arashabadi/patoq), open the notebook of the lesson in Colab, change a cell and run all of it. Then File, “Save a copy in GitHub”: your fork, a new branch, the same path. We bring it into the lesson.]{lang=en} [**فقط با کولب:** [مخزن](https://github.com/arashabadi/patoq) رو Fork کن، نوت‌بوک درس رو توی کولب باز کن، یه خونه رو عوض کن و همه‌اش رو اجرا کن. بعد از منوی File گزینه Save a copy in GitHub: نسخه Fork خودت، یه شاخه تازه، همون آدرس. بردنش به درس با ما.]{lang=fa}
+
+### [An issue]{lang=en} [ایشو (issue)]{lang=fa} {#issue}
+
+[Use one of [the two forms](https://github.com/arashabadi/patoq/issues/new/choose), in English or Persian. One issue, one thing:]{lang=en} [یکی از [این دو فرم](https://github.com/arashabadi/patoq/issues/new/choose) رو پر کن، فارسی یا انگلیسی. هر ایشو یه چیز:]{lang=fa}
+
+- [**Something is wrong:** the address of the page, the sentence or a picture, and what you expected. If it looks broken, also your device and browser.]{lang=en} [**چیزی اشتباهه:** آدرس صفحه، جمله یا عکسش، و چیزی که منتظرش بودی. اگه صفحه به هم ریخته، دستگاه و مرورگرت رو هم بنویس.]{lang=fa}
+- [**An idea:** what will the reader be able to do afterwards? Tell us before you build it.]{lang=en} [**ایده:** خواننده بعدش چه کاری بلد می‌شه؟ قبل از ساختن بهمون بگو.]{lang=fa}
+
+### [A pull request: prepare this first]{lang=en} [قبل از پول ریکوئست این‌ها رو آماده کن]{lang=fa} {#pull-request}
+
+1. [**One thing**, on a branch of its own. The title says it as an order: “Explain normalization with baskets”.]{lang=en} [**یه کار**، روی یه شاخه جدا. عنوانش مثل یه دستور باشه: Explain normalization with baskets.]{lang=fa}
+2. [**Agreed:** for a new section or lesson there is an issue where we said yes.]{lang=en} [**هماهنگ:** برای بخش یا درس تازه، اول توی یه ایشو به توافق رسیدیم.]{lang=fa}
+3. [**Checked:** this line ends with “All good”:]{lang=en} [**بررسی‌شده:** آخر این خط نوشته All good:]{lang=fa}
 
     ```bash
-    python3 scripts/sync-code.py --take terminal
+    scripts/check.sh
     ```
+
+4. [**Seen:** you looked at the page on a phone width, in both languages.]{lang=en} [**دیده‌شده:** صفحه رو توی عرض گوشی و به هر دو زبان دیدی.]{lang=fa}
+5. [**Read:** you read your own change once, line by line. Nothing private is in it.]{lang=en} [**خونده‌شده:** تغییر خودت رو یه بار خط به خط خوندی و چیز خصوصی توش نیست.]{lang=fa}
+
+[In the text, answer three questions: what changes for the reader, how you checked it, and what you are not sure about. GitHub runs the same checks again.]{lang=en} [توی متنش به سه سوال جواب بده: برای خواننده چی عوض می‌شه، چطور بررسیش کردی، و از چی مطمئن نیستی. گیت‌هاب همون بررسی‌ها رو دوباره اجرا می‌کنه.]{lang=fa}
 
 ### [How the repository is arranged]{lang=en} [مخزن چطور چیده شده؟]{lang=fa} {#folders}
 
 - [**`*.qmd`:** the lessons, one file for each, with both languages in it.]{lang=en} [**`*.qmd`:** درس‌ها، هرکدوم یه فایل با هر دو زبان.]{lang=fa}
-- [**`notebooks/`:** one notebook for each lesson, for Colab and Jupyter.]{lang=en} [**`notebooks/`:** برای هر درس یه نوت‌بوک، برای کولب و ژوپیتر.]{lang=fa}
-- [**`lessons/`:** the same code as plain files. A folder is a lesson, a file is a section. The pages and the notebooks are made from these.]{lang=en} [**`lessons/`:** همون کدها به شکل فایل ساده. هر پوشه یه درسه و هر فایل یه بخش. صفحه‌ها و نوت‌بوک‌ها از روی همین‌ها ساخته می‌شن.]{lang=fa}
+- [**`notebooks/`:** one for each lesson, made from `lessons/`, for Colab and Jupyter.]{lang=en} [**`notebooks/`:** برای هر درس یکی، ساخته‌شده از روی `lessons/`، برای کولب و ژوپیتر.]{lang=fa}
+- [**`lessons/`:** the source of all code. A folder is a lesson, a file is a section. `outputs.json` holds what the code printed, `try.json` the experiments.]{lang=en} [**`lessons/`:** منبع همه کدها. هر پوشه یه درسه و هر فایل یه بخش. `outputs.json` خروجی کدها رو نگه می‌داره و `try.json` دستکاری‌های آخر درس رو.]{lang=fa}
 - [**`envs/`:** Conda recipes with the version of every tool.]{lang=en} [**`envs/`:** دستور ساخت محیط‌های کاندا، با نسخه هر ابزار.]{lang=fa}
 - [**`assets/`:** pictures, practice terminal, Mirza and styles. **`images/`** and **`content/`** hold photographs and longer texts.]{lang=en} [**`assets/`:** شکل‌ها، ترمینال تمرینی، میرزا و ظاهر کتاب. عکس‌ها توی **`images/`** و متن‌های بلندتر توی **`content/`** هستن.]{lang=fa}
 - [**`scripts/`** and **`_review/`:** build the downloads and check the code and the pages.]{lang=en} [**`scripts/`** و **`_review/`:** فایل‌های دانلود رو می‌سازن و کدها و صفحه‌ها رو بررسی می‌کنن.]{lang=fa}
 
-[The long version is in [DEVELOPING.md](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md).]{lang=en} [نسخه کاملش توی [DEVELOPING.md](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md) هست.]{lang=fa}
+[All the rules in one place: [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md). For AI agents: [AGENTS.md](https://github.com/arashabadi/patoq/blob/main/AGENTS.md). For your computer: [DEVELOPING.md](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md).]{lang=en} [همه قانون‌ها یه‌جا: [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md). برای ایجنت‌های هوش مصنوعی: [AGENTS.md](https://github.com/arashabadi/patoq/blob/main/AGENTS.md). برای کامپیوتر خودت: [DEVELOPING.md](https://github.com/arashabadi/patoq/blob/main/DEVELOPING.md).]{lang=fa}
 
 ### [On your own computer]{lang=en} [روی کامپیوتر خودت]{lang=fa} {#own-computer}
 
@@ -135,7 +161,7 @@ page-layout: custom
     ```
 
 2. [**Change it.** The browser shows the result while you write.]{lang=en} [**عوضش کن.** همین‌طور که می‌نویسی مرورگر نتیجه رو نشون می‌ده.]{lang=fa}
-3. [**Check it.** Run `quarto render`. If you changed code, run its notebook too.]{lang=en} [**بررسیش کن.** دستور `quarto render` رو اجرا کن. اگه کدی رو عوض کردی، نوت‌بوکش رو هم اجرا کن.]{lang=fa}
+3. [**Check it.** Run `quarto render`, then `scripts/check.sh`.]{lang=en} [**بررسیش کن.** اول `quarto render` و بعد `scripts/check.sh` رو اجرا کن.]{lang=fa}
 4. [**Send it.** Push your branch, open a pull request, and say what changes for the reader.]{lang=en} [**بفرستش.** شاخه‌ات رو بفرست، یه pull request باز کن و بگو برای خواننده چی عوض می‌شه.]{lang=fa}
 
 [Which file holds what? See the table in [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md).]{lang=en} [هر چیزی توی کدوم فایله؟ جدولش توی [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md) هست.]{lang=fa}
@@ -225,7 +251,22 @@ node scripts/check-brief.cjs
 
 ::: {.entry}
 
-[**version 1.2.4**]{lang=en} [**نسخه ۱.۲.۴**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.3.0**]{lang=en} [**نسخه ۱.۳.۰**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
+
+- [Made for the phone: nothing covers the text, and every picture and terminal stands beside its own words.]{lang=en} [ساخته‌شده برای گوشی: چیزی روی متن نمی‌چسبه و هر عکس و ترمینال کنار حرف خودشه.]{lang=fa}
+- [The code of every section stands right there, with what it printed, and Mirza explains it piece by piece.]{lang=en} [کد هر بخش همون‌جاست، با خروجی واقعیش، و میرزا تکه‌به‌تکه توضیحش می‌ده.]{lang=fa}
+- [Mirza makes 50 hard places simple, with examples from daily life.]{lang=en} [میرزا ۵۰ جای سخت رو با مثال‌های زندگی روزمره ساده می‌کنه.]{lang=fa}
+- [Each lesson ends with experiments for its notebook, 38 in all.]{lang=en} [آخر هر درس چند تا دستکاری برای نوت‌بوکش هست، روی هم ۳۸ تا.]{lang=fa}
+- [Three sizes for the text.]{lang=en} [سه اندازه برای متن.]{lang=fa}
+- [Clear rules for everybody who helps, people and AI agents.]{lang=en} [قانون‌های روشن برای هر کی کمک می‌کنه، آدم و ایجنت.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.2.4**]{lang=en} [**نسخه ۱.۲.۴**]{lang=fa}
 
 [Date: 26 December 2026]{lang=en} [تاریخ: ۵ دی ۱۴۰۵]{lang=fa}
 

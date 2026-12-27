@@ -1,0 +1,38 @@
+[
+ {
+  "file": "open-the-packet.nf",
+  "swap": [
+   "n > 10",
+   "n > 5"
+  ],
+  "expect": "filter: [mouse_2, 7]",
+  "en": [
+   "Let the filter keep everything above 5.",
+   "Mouse 2 with its 7 now passes as well.",
+   "A filter decides which samples you will ever see again. Print what it drops at least once."
+  ],
+  "fa": [
+   "بذار صافی هر چی بالای ۵ هست نگه داره.",
+   "موش ۲ هم با عدد ۷ حالا رد می‌شه.",
+   "صافی تعیین می‌کنه کدوم نمونه‌ها رو دیگه هیچ‌وقت نبینی. دست‌کم یه بار چیزهایی رو که دور می‌ریزه چاپ کن."
+  ]
+ },
+ {
+  "file": "next-step.nf",
+  "swap": [
+   "tr '[a-z]' '[A-Z]'",
+   "rev"
+  ],
+  "expect": "olleH",
+  "en": [
+   "Replace the tool inside the second step: rev writes a line backwards.",
+   "“olleH” comes out. The first step and the road between them did not change.",
+   "Because each step has a fixed shape, you can exchange one tool and keep the rest. That is what makes a pipeline live for years."
+  ],
+  "fa": [
+   "ابزار داخل قدم دوم رو عوض کن: rev خط رو برعکس می‌نویسه.",
+   "«olleH» بیرون میاد. قدم اول و راه بینشون عوض نشدن.",
+   "چون هر قدم شکل ثابتی داره، می‌تونی یه ابزار رو عوض کنی و بقیه رو نگه داری. همین باعث می‌شه یه گردش کار سال‌ها زنده بمونه."
+  ]
+ }
+]

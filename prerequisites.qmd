@@ -43,6 +43,38 @@ page-layout: custom
 
 :::::
 
+<!-- code of first-pattern: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/prerequisites/first-pattern.py"}
+# Find the word that comes back, in the names of a royal inscription
+text = "great king king of kings king of Persia king of lands"
+words = text.split()
+
+for word in sorted(set(words), key=words.count, reverse=True)[:3]:
+    print(word, words.count(word))
+
+# The pattern also hides inside a longer word
+print([w for w in words if "king" in w and w != "king"])
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+king 4
+of 3
+kings 1
+['kings']
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-first-pattern){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-first-pattern){.back lang=fa}
+
+:::::
+
+<!-- code of first-pattern: end -->
+
+
 ::::: {.scene fig="motif"}
 
 ::: {.step v="0"}
@@ -72,6 +104,46 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of pattern-in-dna: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/prerequisites/pattern-in-dna.py"}
+import re
+
+dna = "GCTATAAAGGCGTTACGTATAAACCGTAGGCATATAAAGC"
+motif = "TATAAA"
+
+def other_strand(seq):
+    """The partner of each letter, read in its own direction."""
+    return seq.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+
+# (?=...) also finds copies that overlap
+def places(motif, seq):
+    return [m.start() for m in re.finditer(f"(?={motif})", seq)]
+
+print("this strand: ", places(motif, dna))
+print("other strand:", places(other_strand(motif), dna))
+print("expected by luck here:", round((len(dna) - 5) / 4**6, 3))
+print("expected by luck in 3.1 billion letters:", round(3.1e9 / 4**6))
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+this strand:  [2, 17, 32]
+other strand: []
+expected by luck here: 0.009
+expected by luck in 3.1 billion letters: 756836
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-pattern-in-dna){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-pattern-in-dna){.back lang=fa}
+
+:::::
+
+<!-- code of pattern-in-dna: end -->
+
 
 ::::: {.scene fig="triangle"}
 
@@ -103,55 +175,30 @@ page-layout: custom
 
 ::::: {.plain .code-pack}
 
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
 
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
 
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb){.colab}]{lang=fa}
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb){.colab}]{lang=fa}
 
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
 
-[The files are in [`lessons/prerequisites/`](https://github.com/arashabadi/patoq/tree/main/lessons/prerequisites). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/prerequisites/`](https://github.com/arashabadi/patoq/tree/main/lessons/prerequisites) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
+:::: {.tries-list}
 
-### [Find the word that comes back.]{lang=en} [کدوم کلمه دوباره اومده؟]{lang=fa}
+- [**Change one letter of the word you search for.**]{lang=en} [**یه حرف از کلمه‌ای که دنبالشی رو عوض کن.**]{lang=fa}
 
-[Back to this section](#first-pattern){.back lang=en} [برگرد به همین بخش](#first-pattern){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-first-pattern){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-first-pattern){.back lang=fa}
+  ```{.default filename="pattern-in-dna.py"}
+  - motif = "TATAAA"
+  + motif = "TATAGA"
+  ```
 
-```{.python filename="lessons/prerequisites/first-pattern.py"}
-# Find the word that comes back, in the names of a royal inscription
-text = "great king king of kings king of Persia king of lands"
-words = text.split()
+  [The list is empty. One letter was enough to lose all three places.]{lang=en} [فهرست خالی می‌شه. یه حرف کافی بود تا هر سه جا گم بشن.]{lang=fa}
 
-for word in sorted(set(words), key=words.count, reverse=True)[:3]:
-    print(word, words.count(word))
+  [Living things tolerate small differences and an exact search does not. When a tool finds nothing, ask what it was allowed to find.]{.why lang=en} [طبیعت با فرق‌های کوچیک کنار میاد، جستجوی دقیق نه. وقتی ابزاری چیزی پیدا نکرد، بپرس اصلا اجازه داشت چی رو پیدا کنه.]{.why lang=fa}
 
-# The pattern also hides inside a longer word
-print([w for w in words if "king" in w and w != "king"])
-```
+::::
 
-### [DNA is a long text too.]{lang=en} [دی‌ان‌ای (DNA) هم یه متن بلنده.]{lang=fa}
-
-[Back to this section](#pattern-in-dna){.back lang=en} [برگرد به همین بخش](#pattern-in-dna){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-pattern-in-dna){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb#scrollTo=section-pattern-in-dna){.back lang=fa}
-
-```{.python filename="lessons/prerequisites/pattern-in-dna.py"}
-import re
-
-dna = "GCTATAAAGGCGTTACGTATAAACCGTAGGCATATAAAGC"
-motif = "TATAAA"
-
-def other_strand(seq):
-    """The partner of each letter, read in its own direction."""
-    return seq.translate(str.maketrans("ACGT", "TGCA"))[::-1]
-
-# (?=...) also finds copies that overlap
-def places(motif, seq):
-    return [m.start() for m in re.finditer(f"(?={motif})", seq)]
-
-print("this strand: ", places(motif, dna))
-print("other strand:", places(other_strand(motif), dna))
-print("expected by luck here:", round((len(dna) - 5) / 4**6, 3))
-print("expected by luck in 3.1 billion letters:", round(3.1e9 / 4**6))
-```
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb) also runs in Jupyter. The files are in [`lessons/prerequisites/`](https://github.com/arashabadi/patoq/tree/main/lessons/prerequisites). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/prerequisites.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/prerequisites/`](https://github.com/arashabadi/patoq/tree/main/lessons/prerequisites) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12.]{lang=fa}
 
 :::::
 

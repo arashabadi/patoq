@@ -1,0 +1,8 @@
+{
+ "steady-state-py": "k = 0.1 settles at 100.0\nk = 0.2 settles at 50.0\ninflow 10, k 0.1: half way after 6.9 hours\ninflow 50, k 0.1: half way after 6.9 hours\ninflow 10, k 0.2: half way after 3.5 hours",
+ "systems-biology-py": "delay 0 h, steepness 6: level 1.00 to 1.00 -> steady\ndelay 3 h, steepness 6: level 0.13 to 1.93 -> waves\ndelay 3 h, steepness 1: level 1.00 to 1.00 -> steady",
+ "molecular-modeling-and-dynamics-py": "543 possible shapes, straight chain: 0 best: 3\nw O w\nO O w\nO w .\nshapes of 100 blocks with 3 positions each: 5e+47",
+ "computational-pharmacology-and-drug-design-py": "3.2 Å:   2.52\n3.4 Å:   0.00\n3.8 Å:  -1.00\n5.0 Å:  -0.36\n8.0 Å:  -0.02\nbest distance: 3.82 Å\n   1 nM: 9% of the pockets are full\n  10 nM: 50% of the pockets are full\n 100 nM: 91% of the pockets are full\n1000 nM: 99% of the pockets are full",
+ "computational-ecology-evolution-and-phylogenetics-py": "join mirza and sara at 0.049\njoin omid and roya at 0.049\njoin (mirza,sara) and (omid,roya) at 0.221\ntree: ((mirza,sara),(omid,roya))\n4 species: 3 trees\n10 species: 2027025 trees",
+ "mathematical-modeling-of-biological-systems-py": "R0 0.8: at most    10 ill at once,    49 in all, immune share needed: none\nR0 1.5: at most   639 ill at once,  5845 in all, immune share needed: 33%\nR0 2.0: at most  1547 ill at once,  7983 in all, immune share needed: 50%\nR0 4.0: at most  4077 ill at once,  9811 in all, immune share needed: 75%\nR0 2.0 with 20% fewer contacts: (821, 6436)"
+}

@@ -1,0 +1,7 @@
+{
+ "synthetic-biology-py": "start:           A 0.3  B 3.7\nafter a push:    A 3.7  B 0.3 (it remembers)\ngeneration 50: 89% still carry it\ngeneration 100: 7% still carry it",
+ "genetic-engineering-py": " 2 GACGTTACCA TGG  wrong letters: 0  cut after letter 9\n20 GACGTAACCA AGG  wrong letters: 1  cut after letter 27\n36 GACGTTACCA TCA  wrong letters: 0  no PAM, no cut\ndifferent words of 20 letters: 1,099,511,627,776",
+ "artificial-intelligence-py": "degree 1: error on seen points 0.46, on hidden points 0.53\ndegree 3: error on seen points 0.19, on hidden points 0.25\ndegree 8: error on seen points 0.18, on hidden points 0.32",
+ "clinical-bioinformatics-py": " 10 ill of 1,000: 9 true and 49.5 false alarms -> ill if positive: 15%\n100 ill of 1,000: 90 true and 45.0 false alarms -> ill if positive: 67%\n300 ill of 1,000: 270 true and 35.0 false alarms -> ill if positive: 89%",
+ "personalized-medicine-py": "usual body: (100, 200, 'in the helpful range')\nslow body: (241, 341, 'too high')\nfast body: (14, 114, 'too low before the next pill')\naverage level, usual and slow: [144, 289]"
+}

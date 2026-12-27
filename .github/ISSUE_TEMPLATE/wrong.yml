@@ -1,0 +1,17 @@
+name: Something is wrong or hard to understand · چیزی اشتباهه یا سخت فهمیده می‌شه
+description: English or Persian, as you like. One thing for each issue. · فارسی یا انگلیسی، هر چیز یه ایشو.
+body:
+  - type: input
+    id: page
+    attributes: { label: "Which page? · کدوم صفحه؟", placeholder: "https://arashabadi.github.io/patoq/fa/terminal.html#find-lines" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "What did you see, and what did you expect? · چی دیدی و منتظر چی بودی؟", description: "Copy the sentence, or add a picture. · جمله رو کپی کن یا عکس بذار." }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "A source, if it is a fact · اگه حرف علمیه، منبع" }
+  - type: input
+    id: device
+    attributes: { label: "Device and browser, if it looks broken · اگه صفحه به هم ریخته، دستگاه و مرورگر", placeholder: "Samsung A14, Chrome" }

@@ -51,6 +51,42 @@ page-layout: custom
 
 :::::
 
+<!-- code of transcriptomics: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/omics-data/transcriptomics.py"}
+import numpy as np
+
+# rows are cells, columns are genes
+cells = ["A", "B"]
+genes = ["gene_1", "all_other_genes"]
+counts = np.array([[10, 4990],
+                   [40, 19960]])
+
+total = counts.sum(axis=1, keepdims=True)
+per_10k = counts / total * 10_000
+logged = np.log1p(per_10k)
+
+for i, cell in enumerate(cells):
+    print(f"cell {cell}: total {total[i, 0]:6}  raw {counts[i, 0]:3}  "
+          f"per 10,000 {per_10k[i, 0]:.0f}  log {logged[i, 0]:.2f}")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+cell A: total   5000  raw  10  per 10,000 20  log 3.04
+cell B: total  20000  raw  40  per 10,000 20  log 3.04
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-transcriptomics){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-transcriptomics){.back lang=fa}
+
+:::::
+
+<!-- code of transcriptomics: end -->
+
+
 ::::: {.scene fig="pileup"}
 
 ::: {.step v="0"}
@@ -81,6 +117,52 @@ page-layout: custom
 
 :::::
 
+<!-- code of genomics: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/omics-data/genomics.py"}
+from collections import Counter
+from math import comb
+
+reference = "GATTACA"
+reads = ["GATTACA", "GATCACA", "GATCACA", "GATTACA", "GATCACA", "GCTTACA",
+         "GATCACA", "GATTACA", "GATCACA", "GATTACA", "GATCACA"]
+
+for i, ref in enumerate(reference):
+    seen = Counter(read[i] for read in reads)
+    other, n = max(((b, k) for b, k in seen.items() if b != ref),
+                   key=lambda q: q[1], default=("-", 0))
+    share = n / len(reads)
+    call = "a real difference?" if share > 0.2 else "a mistake" if n else ""
+    print(i + 1, ref, dict(seen), call)
+
+# Six or more machine errors in 11 reads, with one error in 1,000 letters (Q30)
+error = 10 ** (-30 / 10)
+luck = sum(comb(11, k) * error**k * (1 - error)**(11 - k) for k in range(6, 12))
+print(f"by luck: {luck:.1e}")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+1 G {'G': 11}
+2 A {'A': 10, 'C': 1} a mistake
+3 T {'T': 11}
+4 T {'T': 5, 'C': 6} a real difference?
+5 A {'A': 11}
+6 C {'C': 11}
+7 A {'A': 11}
+by luck: 4.6e-16
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-genomics){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-genomics){.back lang=fa}
+
+:::::
+
+<!-- code of genomics: end -->
+
+
 ::::: {.scene fig="chromatin"}
 
 ::: {.step v="0"}
@@ -102,6 +184,54 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of epigenomics: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/omics-data/epigenomics.py"}
+# Every number is the place of one ATAC-seq cut. The numbers are invented
+cuts = [12, 95, 210, 404, 409, 411, 417, 420, 422, 428, 433, 436, 441, 447, 610, 790]
+window = 50
+
+piles = {}
+for cut in cuts:
+    start = cut // window * window
+    piles[start] = piles.get(start, 0) + 1
+
+average = len(cuts) / (800 / window)
+for start in range(0, 800, window):
+    n = piles.get(start, 0)
+    print(f"{start:3}-{start + window - 1:3} {'#' * n:12} {'open' if n > 5 * average else ''}")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+  0- 49 #
+ 50- 99 #
+100-149
+150-199
+200-249 #
+250-299
+300-349
+350-399
+400-449 ###########  open
+450-499
+500-549
+550-599
+600-649 #
+650-699
+700-749
+750-799 #
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-epigenomics){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-epigenomics){.back lang=fa}
+
+:::::
+
+<!-- code of epigenomics: end -->
+
 
 ::::: {.scene fig="spectrum"}
 
@@ -133,6 +263,43 @@ page-layout: custom
 
 :::::
 
+<!-- code of proteomics: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/omics-data/proteomics.py"}
+import re
+
+# Weights of the blocks (monoisotopic, in daltons)
+mass = {"G": 57.021, "A": 71.037, "S": 87.032, "P": 97.053, "V": 99.068, "T": 101.048,
+        "L/I": 113.084, "N": 114.043, "D": 115.027, "Q": 128.059, "K": 128.095, "E": 129.043,
+        "M": 131.040, "H": 137.059, "F": 147.068, "R": 156.101, "Y": 163.063, "W": 186.079}
+
+# Each piece is one block longer than the one before
+ladder = [0.0, 87.03, 158.07, 257.14, 386.18]
+steps = [b - a for a, b in zip(ladder, ladder[1:])]
+read = [min(mass, key=lambda block: abs(mass[block] - step)) for step in steps]
+print([round(s, 2) for s in steps], "->", "".join(read))
+
+# Trypsin cuts after K and R, but not when P comes next
+protein = "MASVEKLLRPGTRSAVEK"
+print(re.findall(r".*?(?:[KR](?!P)|$)", protein)[:-1])
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+[87.03, 71.04, 99.07, 129.04] -> SAVE
+['MASVEK', 'LLRPGTR', 'SAVEK']
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-proteomics){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-proteomics){.back lang=fa}
+
+:::::
+
+<!-- code of proteomics: end -->
+
+
 ::::: {.scene fig="microbes"}
 
 ::: {.step v="0"}
@@ -160,6 +327,47 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- code of metagenomics: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/omics-data/metagenomics.py"}
+import numpy as np
+
+names = ["orange", "gold", "green", "blue"]
+before = np.array([100, 100, 100, 100])
+after  = np.array([700, 100, 100, 100])     # only the first one grew
+
+for name, b, a in zip(names, before / before.sum(), after / after.sum()):
+    print(f"{name:7} share {b:.0%} -> {a:.0%}")
+
+# Shares fell for three microbes that did not change. Their ratio did not
+print("gold / green:", before[1] / before[2], "->", after[1] / after[2])
+
+# A known amount of foreign DNA brings the real numbers back
+spike = 50
+seen = np.append(after, spike) / (after.sum() + spike)      # what sequencing gives
+print("real amounts:", np.round(seen[:-1] / seen[-1] * spike))
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+orange  share 25% -> 70%
+gold    share 25% -> 10%
+green   share 25% -> 10%
+blue    share 25% -> 10%
+gold / green: 1.0 -> 1.0
+real amounts: [700. 100. 100. 100.]
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-metagenomics){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-metagenomics){.back lang=fa}
+
+:::::
+
+<!-- code of metagenomics: end -->
+
 
 ::::: {.scene fig="network"}
 
@@ -189,137 +397,9 @@ page-layout: custom
 
 :::::
 
-<!-- code: written by scripts/sync-code.py -->
+<!-- code of network-and-pathway-analysis: written by scripts/sync-code.py -->
 
-::::: {.plain .code-pack}
-
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
-
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
-
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb){.colab}]{lang=fa}
-
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
-
-[The files are in [`lessons/omics-data/`](https://github.com/arashabadi/patoq/tree/main/lessons/omics-data). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/omics-data/`](https://github.com/arashabadi/patoq/tree/main/lessons/omics-data) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
-
-### [A palace that counted everything.]{lang=en} [کاخی که همه‌چیز رو می‌شمرد.]{lang=fa}
-
-[Back to this section](#transcriptomics){.back lang=en} [برگرد به همین بخش](#transcriptomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-transcriptomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-transcriptomics){.back lang=fa}
-
-```{.python filename="lessons/omics-data/transcriptomics.py"}
-import numpy as np
-
-# rows are cells, columns are genes
-cells = ["A", "B"]
-genes = ["gene_1", "all_other_genes"]
-counts = np.array([[10, 4990],
-                   [40, 19960]])
-
-total = counts.sum(axis=1, keepdims=True)
-per_10k = counts / total * 10_000
-logged = np.log1p(per_10k)
-
-for i, cell in enumerate(cells):
-    print(f"cell {cell}: total {total[i, 0]:6}  raw {counts[i, 0]:3}  "
-          f"per 10,000 {per_10k[i, 0]:.0f}  log {logged[i, 0]:.2f}")
-```
-
-### [A mistake, or a real difference?]{lang=en} [اشتباهه، یا تفاوت واقعی؟]{lang=fa}
-
-[Back to this section](#genomics){.back lang=en} [برگرد به همین بخش](#genomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-genomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-genomics){.back lang=fa}
-
-```{.python filename="lessons/omics-data/genomics.py"}
-from collections import Counter
-from math import comb
-
-reference = "GATTACA"
-reads = ["GATTACA", "GATCACA", "GATCACA", "GATTACA", "GATCACA", "GCTTACA",
-         "GATCACA", "GATTACA", "GATCACA", "GATTACA", "GATCACA"]
-
-for i, ref in enumerate(reference):
-    seen = Counter(read[i] for read in reads)
-    other, n = max(((b, k) for b, k in seen.items() if b != ref),
-                   key=lambda q: q[1], default=("-", 0))
-    share = n / len(reads)
-    call = "a real difference?" if share > 0.2 else "a mistake" if n else ""
-    print(i + 1, ref, dict(seen), call)
-
-# Six or more machine errors in 11 reads, with one error in 1,000 letters (Q30)
-error = 10 ** (-30 / 10)
-luck = sum(comb(11, k) * error**k * (1 - error)**(11 - k) for k in range(6, 12))
-print(f"by luck: {luck:.1e}")
-```
-
-### [Is the page open?]{lang=en} [صفحه بازه؟]{lang=fa}
-
-[Back to this section](#epigenomics){.back lang=en} [برگرد به همین بخش](#epigenomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-epigenomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-epigenomics){.back lang=fa}
-
-```{.python filename="lessons/omics-data/epigenomics.py"}
-# Every number is the place of one ATAC-seq cut. The numbers are invented
-cuts = [12, 95, 210, 404, 409, 411, 417, 420, 422, 428, 433, 436, 441, 447, 610, 790]
-window = 50
-
-piles = {}
-for cut in cuts:
-    start = cut // window * window
-    piles[start] = piles.get(start, 0) + 1
-
-average = len(cuts) / (800 / window)
-for start in range(0, 800, window):
-    n = piles.get(start, 0)
-    print(f"{start:3}-{start + window - 1:3} {'#' * n:12} {'open' if n > 5 * average else ''}")
-```
-
-### [Weigh the pieces.]{lang=en} [تکه‌ها رو وزن کن.]{lang=fa}
-
-[Back to this section](#proteomics){.back lang=en} [برگرد به همین بخش](#proteomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-proteomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-proteomics){.back lang=fa}
-
-```{.python filename="lessons/omics-data/proteomics.py"}
-import re
-
-# Weights of the blocks (monoisotopic, in daltons)
-mass = {"G": 57.021, "A": 71.037, "S": 87.032, "P": 97.053, "V": 99.068, "T": 101.048,
-        "L/I": 113.084, "N": 114.043, "D": 115.027, "Q": 128.059, "K": 128.095, "E": 129.043,
-        "M": 131.040, "H": 137.059, "F": 147.068, "R": 156.101, "Y": 163.063, "W": 186.079}
-
-# Each piece is one block longer than the one before
-ladder = [0.0, 87.03, 158.07, 257.14, 386.18]
-steps = [b - a for a, b in zip(ladder, ladder[1:])]
-read = [min(mass, key=lambda block: abs(mass[block] - step)) for step in steps]
-print([round(s, 2) for s in steps], "->", "".join(read))
-
-# Trypsin cuts after K and R, but not when P comes next
-protein = "MASVEKLLRPGTRSAVEK"
-print(re.findall(r".*?(?:[KR](?!P)|$)", protein)[:-1])
-```
-
-### [One grew. Did the others shrink?]{lang=en} [یکی زیاد شد. بقیه کم شدن؟]{lang=fa}
-
-[Back to this section](#metagenomics){.back lang=en} [برگرد به همین بخش](#metagenomics){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-metagenomics){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-metagenomics){.back lang=fa}
-
-```{.python filename="lessons/omics-data/metagenomics.py"}
-import numpy as np
-
-names = ["orange", "gold", "green", "blue"]
-before = np.array([100, 100, 100, 100])
-after  = np.array([700, 100, 100, 100])     # only the first one grew
-
-for name, b, a in zip(names, before / before.sum(), after / after.sum()):
-    print(f"{name:7} share {b:.0%} -> {a:.0%}")
-
-# Shares fell for three microbes that did not change. Their ratio did not
-print("gold / green:", before[1] / before[2], "->", after[1] / after[2])
-
-# A known amount of foreign DNA brings the real numbers back
-spike = 50
-seen = np.append(after, spike) / (after.sum() + spike)      # what sequencing gives
-print("real amounts:", np.round(seen[:-1] / seen[-1] * spike))
-```
-
-### [Who holds it together?]{lang=en} [کی همه رو به هم وصل کرده؟]{lang=fa}
-
-[Back to this section](#network-and-pathway-analysis){.back lang=en} [برگرد به همین بخش](#network-and-pathway-analysis){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-network-and-pathway-analysis){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-network-and-pathway-analysis){.back lang=fa}
+::::: {.plain .code-here}
 
 ```{.python filename="lessons/omics-data/network-and-pathway-analysis.py"}
 edges = [("hub", "a"), ("hub", "b"), ("hub", "c"), ("hub", "d"), ("hub", "e"),
@@ -351,6 +431,73 @@ print("all points:     ", pieces(links))
 print("without the hub:", pieces(neighbours(edges, gone={"hub"})))
 print("without f:      ", pieces(neighbours(edges, gone={"f"})))
 ```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+degree: {'hub': 5, 'a': 2, 'b': 2, 'c': 1, 'd': 2, 'e': 1, 'f': 1}
+all points:      [['a', 'b', 'c', 'd', 'e', 'f', 'hub']]
+without the hub: [['a', 'b'], ['c'], ['d', 'f'], ['e']]
+without f:       [['a', 'b', 'c', 'd', 'e', 'hub']]
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-network-and-pathway-analysis){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-network-and-pathway-analysis){.back lang=fa}
+
+:::::
+
+<!-- code of network-and-pathway-analysis: end -->
+
+
+<!-- code: written by scripts/sync-code.py -->
+
+::::: {.plain .code-pack}
+
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
+
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
+
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb){.colab}]{lang=fa}
+
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
+
+:::: {.tries-list}
+
+- [**Give cell B half as many other molecules.**]{lang=en} [**بقیه مولکول‌های سلول B رو نصف کن.**]{lang=fa}
+
+  ```{.default filename="transcriptomics.py"}
+  - [40, 19960]
+  + [40, 9960]
+  ```
+
+  [The raw count is still 40, but per 10,000 it is now 40 against 20. This time B really has a larger share.]{lang=en} [شمارش خام هنوز ۴۰ هست، ولی از هر ۱۰ هزار تا می‌شه ۴۰ در برابر ۲۰. این بار سهم B واقعا بیشتره.]{lang=fa}
+
+  [The same raw number told two different stories. Never compare counts before you look at the totals.]{.why lang=en} [یه عدد خام دو تا داستان متفاوت گفت. قبل از دیدن کل، شمارش‌ها رو مقایسه نکن.]{.why lang=fa}
+
+- [**Let all four microbes double.**]{lang=en} [**بذار هر چهار میکروب دو برابر بشن.**]{lang=fa}
+
+  ```{.default filename="metagenomics.py"}
+  - [700, 100, 100, 100]
+  + [200, 200, 200, 200]
+  ```
+
+  [The shares do not move at all: 25% before and after. Only the known foreign DNA shows that everything doubled.]{lang=en} [سهم‌ها اصلا تکون نمی‌خورن: ۲۵٪ قبل، ۲۵٪ بعد. فقط دی‌ان‌ای خارجی با مقدار معلوم نشون می‌ده همه دو برابر شدن.]{lang=fa}
+
+  [A method that sees only shares is blind to this. The best program cannot bring back what nobody measured.]{.why lang=en} [روشی که فقط سهم رو می‌بینه این رو نمی‌بینه. بهترین برنامه هم چیزی رو که کسی اندازه نگرفته برنمی‌گردونه.]{.why lang=fa}
+
+- [**Use windows of 400 letters instead of 50.**]{lang=en} [**به‌جای پنجره ۵۰ حرفی، ۴۰۰ حرفی بذار.**]{lang=fa}
+
+  ```{.default filename="epigenomics.py"}
+  - window = 50
+  + window = 400
+  ```
+
+  [The word “open” disappears. The pile is still there, spread over a window that is too wide.]{lang=en} [کلمه open غیب می‌شه. توده برش‌ها هنوز هست، فقط توی پنجره‌ای که زیادی پهنه پخش شده.]{lang=fa}
+
+  [You chose the window, not the cell. Before you accept a result, try another window and see whether it survives.]{.why lang=en} [پنجره رو تو انتخاب کردی، نه سلول. قبل از قبول کردن یه نتیجه، پنجره دیگه‌ای رو امتحان کن و ببین دووم میاره یا نه.]{.why lang=fa}
+
+::::
+
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb) also runs in Jupyter. The files are in [`lessons/omics-data/`](https://github.com/arashabadi/patoq/tree/main/lessons/omics-data). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12, NumPy 2.2.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/omics-data/`](https://github.com/arashabadi/patoq/tree/main/lessons/omics-data) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
 :::::
 

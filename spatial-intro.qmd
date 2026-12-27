@@ -40,6 +40,46 @@ format:
 
 :::::
 
+<!-- code of why-space: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-intro/why-space.py"}
+import numpy as np
+
+# The same cells in two tissues: 1 is an orange cell, 0 a gold one
+together = np.array([[0, 0, 0, 0, 0],
+                     [0, 1, 1, 1, 0],
+                     [0, 1, 1, 1, 0],
+                     [0, 1, 1, 1, 0],
+                     [0, 0, 0, 0, 0]])
+mixed = np.random.default_rng(1).permutation(together.ravel()).reshape(5, 5)
+
+def orange_beside_orange(tissue):
+    t = np.pad(tissue, 1)
+    around = t[:-2, 1:-1] + t[2:, 1:-1] + t[1:-1, :-2] + t[1:-1, 2:]
+    return (around * tissue).sum() / (4 * tissue.sum())
+
+for name, tissue in (("together", together), ("mixed", mixed)):
+    share = orange_beside_orange(tissue)
+    print(f"{name:8}  orange cells: {tissue.sum()}  orange neighbours of orange: {share:.0%}")
+# Pull the tissue apart and only the first number is left
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+together  orange cells: 9  orange neighbours of orange: 67%
+mixed     orange cells: 9  orange neighbours of orange: 39%
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-why-space){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-why-space){.back lang=fa}
+
+:::::
+
+<!-- code of why-space: end -->
+
+
 ::::: {.scene fig="zoom"}
 
 ::: {.step v="0"}
@@ -67,6 +107,48 @@ format:
 :::
 
 :::::
+
+<!-- code of resolution: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-intro/resolution.py"}
+import math
+
+import numpy as np
+
+spot = math.pi * (55 / 2) ** 2
+cell = math.pi * (10 / 2) ** 2
+print(f"spot {spot:.0f} µm², cell {cell:.0f} µm², at most about {spot / cell:.0f} cells under a spot")
+
+# 300 cells in a square of 200 µm. A small group near one corner is of another kind
+rng = np.random.default_rng(0)
+where = rng.uniform(0, 200, (300, 2))
+rare = np.linalg.norm(where - [150, 150], axis=1) < 15
+
+for width in (100, 50, 10):
+    square = (where // width).astype(int)
+    ids = square[:, 0] * 1000 + square[:, 1]
+    purest = max(rare[ids == i].mean() for i in np.unique(ids))
+    per = len(where) / len(np.unique(ids))
+    print(f"squares of {width:3} µm: {per:5.1f} cells in each, the rare kind fills at most {purest:.0%} of one")
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+spot 2376 µm², cell 79 µm², at most about 30 cells under a spot
+squares of 100 µm:  75.0 cells in each, the rare kind fills at most 2% of one
+squares of  50 µm:  18.8 cells in each, the rare kind fills at most 8% of one
+squares of  10 µm:   1.4 cells in each, the rare kind fills at most 100% of one
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-resolution){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-resolution){.back lang=fa}
+
+:::::
+
+<!-- code of resolution: end -->
+
 
 ::::: {.plain}
 
@@ -104,6 +186,44 @@ format:
 
 :::::
 
+<!-- code of three-records: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-intro/three-records.py"}
+import numpy as np
+
+# Three records of the same cells, joined by the number of the cell
+picture = np.zeros((40, 40), int)                 # each pixel holds a cell number, 0 is empty
+picture[5:12, 6:14] = 1
+picture[20:30, 18:26] = 2
+table = {1: {"CD3E": 7, "MS4A1": 0}, 2: {"CD3E": 0, "MS4A1": 9}}
+place_um = {1: (4.75, 4.0), 2: (10.75, 12.25)}    # x, y in micrometres
+pixel_um = 0.5
+
+for cell in table:
+    rows, cols = np.nonzero(picture == cell)
+    centre = (float(cols.mean() * pixel_um), float(rows.mean() * pixel_um))
+    miss = np.hypot(centre[0] - place_um[cell][0], centre[1] - place_um[cell][1])
+    print(f"cell {cell}: {table[cell]}  picture {centre}  table {place_um[cell]}  miss {miss:.2f} µm")
+
+assert set(np.unique(picture)) - {0} == set(table) == set(place_um), "the records do not fit"
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+cell 1: {'CD3E': 7, 'MS4A1': 0}  picture (4.75, 4.0)  table (4.75, 4.0)  miss 0.00 µm
+cell 2: {'CD3E': 0, 'MS4A1': 9}  picture (10.75, 12.25)  table (10.75, 12.25)  miss 0.00 µm
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-three-records){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-three-records){.back lang=fa}
+
+:::::
+
+<!-- code of three-records: end -->
+
+
 ::::: {.plain .part}
 
 ## [From picture to cells]{lang=en} [از عکس تا سلول]{lang=fa} {#picture-to-cells}
@@ -134,6 +254,40 @@ format:
 
 :::::
 
+<!-- code of intensity-scale: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-intro/intensity-scale.py"}
+import numpy as np
+
+rng = np.random.default_rng(0)
+tissue = rng.normal(400, 80, 10_000)              # pixels of cells
+glass = rng.normal(100, 5, 40_000)                # empty glass around them
+
+def scale(pixels, based_on):
+    low, high = np.percentile(based_on, [1, 99])
+    return np.clip((pixels - low) / (high - low), 0, 1)
+
+print("tissue only:       ", scale(tissue, tissue).mean().round(2))
+print("with a lot of glass:", scale(tissue, np.concatenate([tissue, glass])).mean().round(2))
+# The cells did not change. Only the pixels that set the scale did
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+tissue only:        0.51
+with a lot of glass: 0.7
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-intensity-scale){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-intensity-scale){.back lang=fa}
+
+:::::
+
+<!-- code of intensity-scale: end -->
+
+
 ::::: {.scene fig="seam"}
 
 ::: {.step v="0.5"}
@@ -153,6 +307,43 @@ format:
 :::
 
 :::::
+
+<!-- code of tile-borders: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-intro/tile-borders.py"}
+# Cells of 20 µm on a strip of 1,000 pixels, cut into tiles of 250. One pixel is 0.5 µm
+centres = [60, 130, 245, 252, 330, 495, 505, 610, 748, 760, 880]
+half_cell, tile, overlap = 20, 250, 40
+
+def tiles_that_see(centre):
+    return [t for t in range(4)
+            if centre + half_cell <= (t + 1) * tile + overlap and centre - half_cell >= t * tile - overlap]
+
+seen = [(c, t) for c in centres for t in tiles_that_see(c)]
+kept = [(c, t) for c, t in seen if t * tile <= c < (t + 1) * tile]    # the tile with the centre keeps it
+
+print("real cells:", len(centres))
+print("seen by all tiles together:", len(seen))
+print("after the rule:", len(kept))
+assert [c for c, _ in kept] == centres
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+real cells: 11
+seen by all tiles together: 17
+after the rule: 11
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-tile-borders){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-tile-borders){.back lang=fa}
+
+:::::
+
+<!-- code of tile-borders: end -->
+
 
 ::::: {.plain}
 
@@ -201,6 +392,38 @@ for reach in (10, 30):
 
 [With real data you will not write this by hand. [Squidpy](https://squidpy.scverse.org/) builds the neighbours for a million cells. But now you know what to ask it.]{lang=en} [با داده واقعی لازم نیست این رو دستی بنویسی. [اسکوییدپای (Squidpy)](https://squidpy.scverse.org/) همسایه‌های یه میلیون سلول رو هم پیدا می‌کنه. ولی حالا می‌دونی ازش چی بخوای.]{lang=fa}
 
+<!-- code of first-python: written by scripts/sync-code.py -->
+
+::::: {.plain .code-here}
+
+```{.python filename="lessons/spatial-intro/first-python.py"}
+import numpy as np
+
+# five cells: where they are (in micrometres) and what they are
+where = np.array([[10, 10], [18, 12], [25, 30], [60, 55], [66, 50]])
+kind = np.array(["T", "B", "B", "T", "B"])
+
+# the distance from every cell to every other cell
+gap = np.linalg.norm(where[:, None] - where[None, :], axis=2)
+
+for reach in (10, 30):
+    close = (gap <= reach) & (gap > 0)
+    print(reach, "µm:", close[kind == "T"][:, kind == "B"].sum(axis=1))
+```
+
+[What it printed when we ran it:]{.ran lang=en} [وقتی اجراش کردیم این رو چاپ کرد:]{.ran lang=fa}
+
+```{.default .printed}
+10 µm: [1 1]
+30 µm: [2 1]
+```
+
+[Run it in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-first-python){.back lang=en} [توی کولب اجراش کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-first-python){.back lang=fa}
+
+:::::
+
+<!-- code of first-python: end -->
+
 :::::
 
 ::::: {.plain}
@@ -221,152 +444,41 @@ for reach in (10, 30):
 
 ::::: {.plain .code-pack}
 
-## [The code of this lesson]{lang=en} [کد این درس]{lang=fa} {#code}
+## [Now change it yourself]{lang=en} [حالا خودت دستکاریش کن]{lang=fa} {#code}
 
-[Complete code for the sections above, ready to copy. We ran it with Python 3.12, NumPy 2.2.]{lang=en} [کد کامل بخش‌های بالا، آماده کپی کردن. با این نسخه‌ها اجراش کردیم: Python 3.12، NumPy 2.2. آروم اسکرول کن یا روی یه خط بزن؛ میرزا خط به خط می‌گه چه خبره.]{lang=fa}
+[All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.]{lang=en} [همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.]{lang=fa}
 
-[[Run all of it in Google Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb){.colab}]{lang=en} [[همه‌اش رو توی گوگل کولب (Google Colab) اجرا کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb){.colab}]{lang=fa}
+[[Open the notebook in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb){.colab}]{lang=en} [[نوت‌بوک رو توی کولب باز کن](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb){.colab}]{lang=fa}
 
-[Colab is a free notebook in your browser. You need a Google account and no installation. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb) also runs in Jupyter.]{lang=en} [کولب یه دفترچه رایگان توی مرورگره. یه حساب گوگل می‌خواد و هیچ نصبی لازم نداره. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه.]{lang=fa}
+[First guess what will happen. Then run it. A wrong guess teaches the most.]{lang=en} [اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.]{lang=fa}
 
-[The files are in [`lessons/spatial-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-intro). To make the room for it, use `envs/python.yml`.]{lang=en} [فایل‌ها توی [`lessons/spatial-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-intro) هستن. محیطش رو با `envs/python.yml` بساز.]{lang=fa}
+:::: {.tries-list}
 
-### [The map we used to throw away.]{lang=en} [نقشه‌ای که قبلا دور می‌ریختیم.]{lang=fa}
+- [**Look 60 micrometres around each T cell instead of 30.**]{lang=en} [**دور هر سلول T به‌جای ۳۰، ۶۰ میکرومتر رو نگاه کن.**]{lang=fa}
 
-[Back to this section](#why-space){.back lang=en} [برگرد به همین بخش](#why-space){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-why-space){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-why-space){.back lang=fa}
+  ```{.default filename="first-python.py"}
+  - (10, 30)
+  + (10, 60)
+  ```
 
-```{.python filename="lessons/spatial-intro/why-space.py"}
-import numpy as np
+  [The second T cell now has two B neighbours, like the first. The difference between them is gone.]{lang=en} [سلول T دوم هم حالا دو همسایه B داره، مثل اولی. فرقشون از بین رفت.]{lang=fa}
 
-# The same cells in two tissues: 1 is an orange cell, 0 a gold one
-together = np.array([[0, 0, 0, 0, 0],
-                     [0, 1, 1, 1, 0],
-                     [0, 1, 1, 1, 0],
-                     [0, 1, 1, 1, 0],
-                     [0, 0, 0, 0, 0]])
-mixed = np.random.default_rng(1).permutation(together.ravel()).reshape(5, 5)
+  [You chose the distance, so you also chose the answer. Say it, and say why.]{.why lang=en} [فاصله رو تو انتخاب کردی، پس جواب رو هم تو انتخاب کردی. بگو چند گذاشتی و چرا.]{.why lang=fa}
 
-def orange_beside_orange(tissue):
-    t = np.pad(tissue, 1)
-    around = t[:-2, 1:-1] + t[2:, 1:-1] + t[1:-1, :-2] + t[1:-1, 2:]
-    return (around * tissue).sum() / (4 * tissue.sum())
+- [**Leave only 100 pixels of glass in the picture.**]{lang=en} [**فقط ۱۰۰ پیکسل شیشه توی عکس بذار.**]{lang=fa}
 
-for name, tissue in (("together", together), ("mixed", mixed)):
-    share = orange_beside_orange(tissue)
-    print(f"{name:8}  orange cells: {tissue.sum()}  orange neighbours of orange: {share:.0%}")
-# Pull the tissue apart and only the first number is left
-```
+  ```{.default filename="intensity-scale.py"}
+  - 40_000)
+  + 100)
+  ```
 
-### [How small is one measurement?]{lang=en} [هر اندازه‌گیری چقدر کوچیکه؟]{lang=fa}
+  [The mean of the tissue is 0.61 instead of 0.70. We did not touch one cell.]{lang=en} [میانگین بافت می‌شه ۰٫۶۱ به‌جای ۰٫۷۰. به یه سلول هم دست نزدیم.]{lang=fa}
 
-[Back to this section](#resolution){.back lang=en} [برگرد به همین بخش](#resolution){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-resolution){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-resolution){.back lang=fa}
+  [If a slide has more empty glass, its cells look brighter. Check what set the scale before you compare two slides.]{.why lang=en} [اسلایدی که شیشه خالی بیشتری داره، سلول‌هاش روشن‌تر دیده می‌شن. قبل از مقایسه دو اسلاید ببین مقیاس رو چی تعیین کرده.]{.why lang=fa}
 
-```{.python filename="lessons/spatial-intro/resolution.py"}
-import math
+::::
 
-import numpy as np
-
-spot = math.pi * (55 / 2) ** 2
-cell = math.pi * (10 / 2) ** 2
-print(f"spot {spot:.0f} µm², cell {cell:.0f} µm², at most about {spot / cell:.0f} cells under a spot")
-
-# 300 cells in a square of 200 µm. A small group near one corner is of another kind
-rng = np.random.default_rng(0)
-where = rng.uniform(0, 200, (300, 2))
-rare = np.linalg.norm(where - [150, 150], axis=1) < 15
-
-for width in (100, 50, 10):
-    square = (where // width).astype(int)
-    ids = square[:, 0] * 1000 + square[:, 1]
-    purest = max(rare[ids == i].mean() for i in np.unique(ids))
-    per = len(where) / len(np.unique(ids))
-    print(f"squares of {width:3} µm: {per:5.1f} cells in each, the rare kind fills at most {purest:.0%} of one")
-```
-
-### [One cell, three records.]{lang=en} [یه سلول، سه پرونده.]{lang=fa}
-
-[Back to this section](#three-records){.back lang=en} [برگرد به همین بخش](#three-records){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-three-records){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-three-records){.back lang=fa}
-
-```{.python filename="lessons/spatial-intro/three-records.py"}
-import numpy as np
-
-# Three records of the same cells, joined by the number of the cell
-picture = np.zeros((40, 40), int)                 # each pixel holds a cell number, 0 is empty
-picture[5:12, 6:14] = 1
-picture[20:30, 18:26] = 2
-table = {1: {"CD3E": 7, "MS4A1": 0}, 2: {"CD3E": 0, "MS4A1": 9}}
-place_um = {1: (4.75, 4.0), 2: (10.75, 12.25)}    # x, y in micrometres
-pixel_um = 0.5
-
-for cell in table:
-    rows, cols = np.nonzero(picture == cell)
-    centre = (float(cols.mean() * pixel_um), float(rows.mean() * pixel_um))
-    miss = np.hypot(centre[0] - place_um[cell][0], centre[1] - place_um[cell][1])
-    print(f"cell {cell}: {table[cell]}  picture {centre}  table {place_um[cell]}  miss {miss:.2f} µm")
-
-assert set(np.unique(picture)) - {0} == set(table) == set(place_um), "the records do not fit"
-```
-
-### [What counts as dark?]{lang=en} [به چی می‌گیم تاریک؟]{lang=fa}
-
-[Back to this section](#intensity-scale){.back lang=en} [برگرد به همین بخش](#intensity-scale){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-intensity-scale){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-intensity-scale){.back lang=fa}
-
-```{.python filename="lessons/spatial-intro/intensity-scale.py"}
-import numpy as np
-
-rng = np.random.default_rng(0)
-tissue = rng.normal(400, 80, 10_000)              # pixels of cells
-glass = rng.normal(100, 5, 40_000)                # empty glass around them
-
-def scale(pixels, based_on):
-    low, high = np.percentile(based_on, [1, 99])
-    return np.clip((pixels - low) / (high - low), 0, 1)
-
-print("tissue only:       ", scale(tissue, tissue).mean().round(2))
-print("with a lot of glass:", scale(tissue, np.concatenate([tissue, glass])).mean().round(2))
-# The cells did not change. Only the pixels that set the scale did
-```
-
-### [A cell on the border.]{lang=en} [سلولی که لب مرزه.]{lang=fa}
-
-[Back to this section](#tile-borders){.back lang=en} [برگرد به همین بخش](#tile-borders){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-tile-borders){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-tile-borders){.back lang=fa}
-
-```{.python filename="lessons/spatial-intro/tile-borders.py"}
-# Cells of 20 µm on a strip of 1,000 pixels, cut into tiles of 250. One pixel is 0.5 µm
-centres = [60, 130, 245, 252, 330, 495, 505, 610, 748, 760, 880]
-half_cell, tile, overlap = 20, 250, 40
-
-def tiles_that_see(centre):
-    return [t for t in range(4)
-            if centre + half_cell <= (t + 1) * tile + overlap and centre - half_cell >= t * tile - overlap]
-
-seen = [(c, t) for c in centres for t in tiles_that_see(c)]
-kept = [(c, t) for c, t in seen if t * tile <= c < (t + 1) * tile]    # the tile with the centre keeps it
-
-print("real cells:", len(centres))
-print("seen by all tiles together:", len(seen))
-print("after the rule:", len(kept))
-assert [c for c, _ in kept] == centres
-```
-
-### [Your first spatial question in Python]{lang=en} [اولین سوال فضاییت با پایتون]{lang=fa}
-
-[Back to this section](#first-python){.back lang=en} [برگرد به همین بخش](#first-python){.back lang=fa} [Run in Colab](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-first-python){.back lang=en} [اجرا توی کولب](https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-first-python){.back lang=fa}
-
-```{.python filename="lessons/spatial-intro/first-python.py"}
-import numpy as np
-
-# five cells: where they are (in micrometres) and what they are
-where = np.array([[10, 10], [18, 12], [25, 30], [60, 55], [66, 50]])
-kind = np.array(["T", "B", "B", "T", "B"])
-
-# the distance from every cell to every other cell
-gap = np.linalg.norm(where[:, None] - where[None, :], axis=2)
-
-for reach in (10, 30):
-    close = (gap <= reach) & (gap > 0)
-    print(reach, "µm:", close[kind == "T"][:, kind == "B"].sum(axis=1))
-```
+[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb) also runs in Jupyter. The files are in [`lessons/spatial-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-intro). To make the room for it, use `envs/python.yml`. We ran them with Python 3.12, NumPy 2.2.]{lang=en} [کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb) توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی [`lessons/spatial-intro/`](https://github.com/arashabadi/patoq/tree/main/lessons/spatial-intro) هستن. محیطش رو با `envs/python.yml` بساز. با این نسخه‌ها اجراشون کردیم: Python 3.12، NumPy 2.2.]{lang=fa}
 
 :::::
 

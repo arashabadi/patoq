@@ -1,0 +1,38 @@
+[
+ {
+  "file": "cells-divide.py",
+  "swap": [
+   "(\"growth told\", [3, 1])",
+   "(\"growth told\", [2, 1])"
+  ],
+  "expect": "seem to turn green: 25%",
+  "en": [
+   "Tell the plan the wrong growth: 2 instead of 3.",
+   "It now invents a change for 25% of the orange cells. With the right number it was 0%.",
+   "The method gave no warning. A wrong assumption travels silently into the answer, so write down every one you make."
+  ],
+  "fa": [
+   "رشد رو به نقشه غلط بگو: ۲ به‌جای ۳.",
+   "حالا برای ۲۵٪ سلول‌های نارنجی تغییری از خودش درمیاره. با عدد درست ۰٪ بود.",
+   "روش هیچ هشداری نداد. فرض غلط بی‌صدا می‌ره توی جواب، پس هر فرضی می‌کنی بنویس."
+  ]
+ },
+ {
+  "file": "cells-on-two-days.py",
+  "swap": [
+   "rng.normal(0, 0.3, (5, 2))",
+   "rng.normal(0, 8, (5, 2))"
+  ],
+  "expect": "right pairs: 3 of 5",
+  "en": [
+   "Let the cells change much more between the two days.",
+   "The plan looks just as complete and tidy, but only 3 of its 5 pairs are true.",
+   "A cheap plan is not a true one. In a real experiment you never see the second line, so you need another check."
+  ],
+  "fa": [
+   "بذار سلول‌ها بین دو روز خیلی بیشتر عوض بشن.",
+   "نقشه درست به همون کاملی و مرتبی قبله، ولی فقط ۳ تا از ۵ جفتش درستن.",
+   "نقشه ارزون لزوما درست نیست. توی آزمایش واقعی هیچ‌وقت خط دوم رو نمی‌بینی، پس یه راه دیگه برای بررسی لازم داری."
+  ]
+ }
+]

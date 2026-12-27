@@ -136,14 +136,15 @@
 
   /* ---------- The bench ---------- */
   const LABS = window.NF_LABS || {};
-  for (const box of benches) {
-    const steps = [...box.querySelectorAll('.step')], view = document.createElement('div'); view.className = 'bench-view';
-    view.innerHTML = `<svg viewBox="0 0 640 ${H}" role="img"></svg><div class="peek" hidden></div><div class="screen" dir="ltr"><pre class="code" tabindex="0" hidden></pre><div class="term"><div class="lines" tabindex="0" role="log" aria-live="off"></div><form><label><span>$</span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Command"></label><button type="submit" aria-label="Run">↵</button></form></div></div>`; box.prepend(view);
-    const guide = window.mirzaGuide(null), b = { svg: view.querySelector('svg'), peek: view.querySelector('.peek'), code: view.querySelector('.code'), term: view.querySelector('.term'), lines: view.querySelector('.lines'), input: view.querySelector('input'), form: view.querySelector('form'), pick: {}, tok: {}, w: world(), t: 0, end: 0, on: false, typed: '', st: -1 }; b.svg.after(guide.row);
+  // One bench beside all the steps, or on a small screen (FLOW) one for each step, right under its words
+  let live = null; const build = () => { live?.abort(); live = new AbortController(); for (const box of benches) { box.querySelectorAll('.bench-view').forEach((e) => e.remove()); const steps = [...box.querySelectorAll('.step')]; if (window.FLOW.matches) steps.forEach((e) => { if (LABS[e.dataset.do]) bench(e, [e], true, live.signal); }); else bench(box, steps, false, live.signal); } };
+  function bench(box, steps, inText, signal) {
+    const view = document.createElement('div'); view.className = 'bench-view';
+    view.innerHTML = `<svg viewBox="0 0 640 ${H}" role="img"></svg><div class="peek" hidden></div><div class="screen" dir="ltr"><pre class="code" tabindex="0" hidden></pre><div class="term"><div class="lines" tabindex="0" role="log" aria-live="off"></div><form><label><span>$</span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Command"></label><button type="submit" aria-label="Run">↵</button></form></div></div>`; box[inText ? 'append' : 'prepend'](view);
+    const guide = window.mirzaGuide(null), b = { svg: view.querySelector('svg'), peek: view.querySelector('.peek'), code: view.querySelector('.code'), term: view.querySelector('.term'), lines: view.querySelector('.lines'), input: view.querySelector('input'), form: view.querySelector('form'), pick: {}, tok: {}, w: world(), t: 0, end: 0, on: false, typed: '', st: -1 }; (inText ? view.lastChild : b.svg).after(guide.row);
     // what to take away from this lab, and the next step: beside the bench, or under the reading on a narrow screen
     const advice = document.createElement('div'); advice.className = 'advice'; advice.setAttribute('aria-live', 'polite');
-    const narrow = matchMedia('(max-width: 899px)'), place = () => (narrow.matches ? box : view).append(advice);
-    place(); narrow.addEventListener('change', place);
+    view.append(advice);
     const takeaway = (id) => { const q = window.NF_NEXT?.[id]; advice.innerHTML = q ? `<p lang="en">${q[0]}</p><p lang="fa">${q[1]}</p>` : ''; };
     let frame = 0, last = 0, type = null, seen = false;
     const draw = () => { b.svg.innerHTML = b.view === 'work' ? folders(b.w, b.t) : b.view === 'remote' ? remote(b.w, b.t) : b.view === 'links' ? links(b.kind, b.t) : b.run ? (b.view === 'time' ? times : flow)(b.run, b.res && !b.res.run ? 99 : b.t) : ''; };
@@ -172,7 +173,8 @@
       b.w = world(); for (const q of lab.seed || []) command(b.w, q); b.view = lab.view || 'flow'; b.run = b.w.last || null; b.t = b.end = b.run ? b.run.end : 0; if (lab.view === 'work') b.t = 9; b.lines.innerHTML = ''; b.w.mark = null; for (const q of lab.seed || []) if (/-n$/.test(q)) command(b.w, q); draw();
       if (still) { b.input.value = lab.cmd; enter(lab.cmd); return; } let n = 0; b.input.value = ''; type = setInterval(() => { n += 2; b.input.value = lab.cmd.slice(0, n); b.input.scrollLeft = 9999; if (n >= lab.cmd.length) { clearInterval(type); setTimeout(() => { if (b.lab === lab && b.input.value === lab.cmd) enter(lab.cmd); }, 260); } }, 22);
     };
-    let queued = false; const follow = () => { queued = false; const q = box.getBoundingClientRect(), was = seen; seen = q.bottom > 0 && q.top < innerHeight; if (!seen) return; if (!was && !frame && b.t < b.end) { last = performance.now(); frame = requestAnimationFrame(tick); } const i = window.readingStep(steps); if (i !== b.st) { b.st = i; steps.forEach((e, n) => e.classList.toggle('now', n === i)); show(i); } };
-    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(follow); } }; addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('patoq:change', () => { soon(); if (b.st >= 0) { draw(); if (b.t >= b.end) guide.tell(b.say); shut(); } }); follow();
+    let queued = false; const follow = () => { queued = false; const q = (inText ? view : box).getBoundingClientRect(), was = seen; seen = q.bottom > 0 && q.top < innerHeight * (inText ? .7 : 1); if (!seen) return; if (!was && !frame && b.t < b.end) { last = performance.now(); frame = requestAnimationFrame(tick); } const i = window.readingStep(steps); if (i !== b.st) { b.st = i; steps.forEach((e, n) => e.classList.toggle('now', n === i)); show(i); } };
+    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(follow); } }; addEventListener('scroll', soon, { passive: true, signal }); addEventListener('resize', soon, { signal }); addEventListener('patoq:change', () => { soon(); if (b.st >= 0) { draw(); if (b.t >= b.end) guide.tell(b.say); shut(); } }, { signal }); follow();
   }
+  build(); window.FLOW.addEventListener('change', build);
 })();

@@ -1,0 +1,21 @@
+[
+ {
+  "file": "many-inputs.nf",
+  "swap": [
+   "line[0]",
+   "line[1]"
+  ],
+  "expect": "English-output.txt",
+  "read": "many-inputs.sh",
+  "en": [
+   "Take the second column of the table instead of the first.",
+   "The files are now called English, French and Spanish. The pipeline finished without a complaint.",
+   "A wrong column gives a clean run and a wrong result. Green does not mean right."
+  ],
+  "fa": [
+   "به‌جای ستون اول، ستون دوم جدول رو بردار.",
+   "اسم فایل‌ها حالا انگلیسی، فرانسوی و اسپانیاییه (English, French, Spanish). گردش کار بدون هیچ غری تموم شد.",
+   "ستون اشتباه، اجرای تمیز می‌ده با نتیجه غلط. سبز بودن یعنی اجرا شد، نه اینکه درسته."
+  ]
+ }
+]

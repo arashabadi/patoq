@@ -1,0 +1,4 @@
+{
+ "first-pattern-py": "king 4\nof 3\nkings 1\n['kings']",
+ "pattern-in-dna-py": "this strand:  [2, 17, 32]\nother strand: []\nexpected by luck here: 0.009\nexpected by luck in 3.1 billion letters: 756836"
+}

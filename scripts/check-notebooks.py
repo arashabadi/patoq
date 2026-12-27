@@ -3,12 +3,16 @@
 
     .dev/envs/patoq-python/bin/python scripts/check-notebooks.py              all of them
     .dev/envs/patoq-python/bin/python scripts/check-notebooks.py terminal     only this one
+    ... check-notebooks.py --save     also write what they print to lessons/<page>/outputs.json (then run sync-code.py)
+    ... check-notebooks.py --try      make the changes of lessons/<page>/try.json first, and see that they do what we say
 
 They run in .dev/run/notebooks, which Git ignores. The copies there keep their results, so you can read them.
 """
 import concurrent.futures
+import json
 import os
 import pathlib
+import re
 import shutil
 import sys
 import time
@@ -37,7 +41,31 @@ def surroundings():
         settings = RUN / 'condarc'
         settings.write_text('channels:\n  - conda-forge\ndefault_channels: []\n')
         os.environ.update(CONDARC=str(settings), CONDA_ENVS_DIRS=f'{ROOT}/.dev/lesson-envs')
+    if SAVE or TRY:  # plain lines instead of a screen that redraws itself, and no local time
+        (RUN / 'home').mkdir(exist_ok=True)
+        os.environ.update(NXF_ANSI_LOG='false', TZ='UTC', HOME=str(RUN / 'home'))  # an empty home: nothing of yours can be printed
     os.environ['PATH'] = str(pathlib.Path(sys.executable).parent) + ':' + os.environ['PATH']
+
+
+SAVE, TRY = '--save' in sys.argv, '--try' in sys.argv
+HOME = os.path.expanduser('~')
+
+
+def printed(cell):
+    """The text a cell printed, without anything that belongs to this computer"""
+    text = ''.join(o.get('text', '') if o.output_type == 'stream' else o.get('data', {}).get('text/plain', '') for o in cell.outputs)
+    text = re.sub(r'\x1b\]8;;.*?(?:\x1b\\|\x07)|\x1b\[[0-9;?]*[A-Za-z]', '', text)  # colours and links of the terminal
+    text = re.sub(r'(?:[ \b]*[-\\|/](?=[ \b]))+[ \b]*(done|failed)', r' \1', text)  # the turning sign of Conda
+    text = '\n'.join(line.split('\r')[-1].rstrip() for line in text.split('\n'))
+    for place, name in ((str(RUN / 'home'), '~'), (str(RUN), '~'), (str(ROOT), '~/patoq'), (HOME, '~'), ('~/patoq/.dev/lesson-envs', '~/miniforge3/envs'), ('~/patoq/.dev', '~')):
+        text = text.replace('/private' + place, name).replace(place, name)
+    text = re.sub(r'(/private)?(/var/folders|/tmp)/[\w./+-]*?(tmp\.?\w+)', r'/tmp/\3', text).replace(os.path.basename(HOME), 'mirza')
+    text = re.sub(r'\n*==> WARNING: A newer version of conda exists.*?conda-forge conda\n', '', text, flags=re.S)
+    # Nothing private may enter the book: a line passes only if every path in it belongs to a lesson
+    ours = {p.name for p in (ROOT / 'lessons').iterdir()} | {'miniforge3'}
+    text = '\n'.join(l for l in text.split('\n') if all(w in ours for w in re.findall(r'~/([^/\s]+)', l)))
+    lines = re.sub(r'\n{3,}', '\n\n', text).strip('\n').split('\n')
+    return '\n'.join(lines if len(lines) <= 34 else lines[:26] + ['…'] + lines[-6:])
 
 
 def run(book):
@@ -46,12 +74,30 @@ def run(book):
     folder.mkdir(parents=True)
     nb = nbformat.read(book, as_version=4)
     nbformat.validate(nb)
-    problem = ''
+    problem, tries = '', []
+    if TRY:
+        file = ROOT / 'lessons' / book.stem / 'try.json'
+        tries = json.loads(file.read_text()) if file.exists() else []
+        for q in tries:
+            cell = next(c for c in nb.cells if c['id'] == re.sub(r'[^\w-]+', '-', q['file']))
+            if cell.source.count(q['swap'][0]) != 1:
+                return book.stem, f'the line to change stands {cell.source.count(q["swap"][0])} times in {q["file"]}: {q["swap"][0]}'
+            cell.source = cell.source.replace(*q['swap'])
     try:
         NotebookClient(nb, timeout=900, kernel_name='python3', resources={'metadata': {'path': str(folder)}}).execute()
     except CellExecutionError as error:
         problem = str(error)
     nbformat.write(nb, folder.with_suffix('.ipynb'))
+    texts = {c['id']: printed(c) for c in nb.cells if c.cell_type == 'code'}
+    for q in tries:
+        name = re.sub(r'[^\w-]+', '-', q.get('read', q['file']))  # "read": the file whose output shows the change, "gone": what must have left
+        got = texts.get(name + '-run', '') + texts[name]
+        if not problem and (q['expect'] not in got or q.get('gone', '\0') in got):
+            problem = f'{q["file"]}: after the change I expected “{q["expect"]}”, but it printed:\n{got}'
+    if SAVE and not problem and not TRY:
+        # a cell that only writes a file, or prints a settings file back, says nothing new
+        texts = {k: v for k, v in texts.items() if not v.startswith('Writing ') and not k.endswith('-config') and k not in ('setup', 'main-to-test')}
+        (ROOT / 'lessons' / book.stem / 'outputs.json').write_text(json.dumps({k: v for k, v in texts.items() if v}, ensure_ascii=False, indent=1) + '\n')
     cells = sum(c.cell_type == 'code' for c in nb.cells)
     print(f"{'FAIL' if problem else 'ok  '}  {book.stem}  ({cells} cells, {time.time() - start:.0f} s)", flush=True)
     return book.stem, problem
@@ -60,7 +106,7 @@ def run(book):
 def main():
     RUN.mkdir(parents=True, exist_ok=True)
     surroundings()
-    wanted = [pathlib.Path(w).stem for w in sys.argv[1:]]
+    wanted = [pathlib.Path(w).stem for w in sys.argv[1:] if not w.startswith('--')]
     books = [b for b in sorted((ROOT / 'notebooks').glob('*.ipynb')) if not wanted or b.stem in wanted]
     # Notebooks that install their own tools go one after the other: they share one Miniforge
     alone = [b for b in books if BARE and '"id": "setup"' in b.read_text()]

@@ -1,0 +1,7 @@
+{
+ "ot-start-py": "effort: 15.1",
+ "the-cheapest-plan-py": "65 allowed plans\ncrossed roads: 52\ncheapest:      10 [[3, 0, 0], [0, 4, 0], [0, 0, 3]]",
+ "cells-on-two-days-py": "the plan:  (0, 4, 2, 1, 3)\nthe truth: (0, 4, 2, 1, 3)\nright pairs: 5 of 5",
+ "how-sure-py": "spread 0.3: total cost 1.00\n[[0.3 0.  0. ]\n [0.  0.4 0. ]\n [0.  0.  0.3]]\nspread 2: total cost 1.79\n[[0.23 0.05 0.01]\n [0.06 0.28 0.05]\n [0.   0.06 0.23]]\nspread 50: total cost 3.60\n[[0.1  0.12 0.09]\n [0.12 0.16 0.12]\n [0.08 0.12 0.1 ]]",
+ "cells-divide-py": "growth forgotten: orange cells that seem to turn green: 50%\ngrowth told: orange cells that seem to turn green: 0%"
+}
