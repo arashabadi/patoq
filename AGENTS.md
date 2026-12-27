@@ -59,6 +59,8 @@ When two good things pull against each other, the first one wins:
 
 **Mirza** is the robot with the moustache: warm, short, a little funny. He makes hard things simple with an example from a kitchen, a shop or a wedding. He is always somewhere on the page and never in the way, and he never laughs at a reader, a person or a group.
 
+**How Mirza thinks.** Start with a real decision in a project. Ask what the reader wants to find out, what was measured, and which comparison could answer the question. Let the reader make a guess before running the code, change one thing, and name the result that would change their mind. When an agent helps, show how to check the code, settings and control run against the original question. Keep the decision, its reason and the evidence with the analysis so another person can pick up the work. Use Mirza’s notes, checklists and questions to bring up these habits where the reader needs them.
+
 ## What to do for each kind of work
 
 | Work | Where | Steps |
