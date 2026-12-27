@@ -259,7 +259,6 @@ html.hunting { overflow: hidden; } .mz.playing { pointer-events: none; z-index: 
 #living-book .code-with-filename { border: 0; margin: 1rem 0 2rem; max-width: 64rem; } #living-book .code-with-filename .code-with-filename-file { background: none; border: 0; margin: 0; padding: 0; } #living-book .code-with-filename-file pre { background: none !important; border: 0; color: var(--muted); direction: ltr; font-size: .95rem; margin: 0; padding: .3rem 0 .45rem; text-align: left; } #living-book .code-with-filename-file strong { font-weight: 400; } #living-book .code-with-filename div.sourceCode { margin: 0; max-width: none; }
 /* Mirza's running headband. It shows while you scroll fast */
 .band { fill: var(--water); opacity: 0; stroke: var(--water); stroke-width: 0; transition: opacity 160ms; } .band path { fill: none; stroke-width: 2.2; transform-box: fill-box; transform-origin: 100% 20%; } .running .band { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) { .running .band path { animation: flutter 220ms ease-in-out infinite alternate; } } @keyframes flutter { from { transform: scaleY(.55) rotate(-9deg); } to { transform: scaleY(1.25) rotate(11deg); } }
 
 /* The history of the book, drawn like git log --graph */
 .gitlog { font-family: ui-monospace, Menlo, 'Vazirmatn', monospace; max-width: 60rem; } .gitlog .entry { border-inline-start: 2px solid var(--water); margin-inline-start: .45rem; padding-block: 0 2.2rem; padding-inline-start: 1.7rem; position: relative; } .gitlog .entry:last-child { border-color: transparent; padding-bottom: 0; }

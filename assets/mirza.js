@@ -1,5 +1,5 @@
 // Mirza and his one line. The ground at the bottom never leaves: it shows how much of the page is left.
-// He walks on it, exactly as far as you have read, and never leaves it by himself. The tip of a picture stands under the picture (lesson.js).
+// He stands on it beside the mark of the part you are reading. While you scroll he stays where he is; when you stop in another part, he walks there once. The tip of a picture stands under the picture (lesson.js).
 // Click him for a trick and a short briefing (brief.js), drag him to throw him, or play his games (games.js). Nothing here blocks scrolling.
 addEventListener('DOMContentLoaded', () => {
   'use strict';
@@ -25,14 +25,13 @@ addEventListener('DOMContentLoaded', () => {
   function measure() {
     W = document.documentElement.clientWidth; H = innerHeight; { const s = soil.getBoundingClientRect(); floor = s.bottom - 2; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); } title = nameOf(book.querySelector('h1')); sizes = null; lay(); long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
     heads = parts().map((h) => { const y = h.getBoundingClientRect().top + scrollY; return [clamp((y - H * .6) / long), h, nameOf(h), idOf(h), y]; }); let near = -1; const big = heads.filter(([, h]) => h.closest('.part')), show = big.length > 2 ? big : heads; marks.innerHTML = show.filter(([p]) => { if (p - near < .02 || p > .985) return false; near = p; return true; }).map(([p]) => `<s style="inset-inline-start:${(p * 100).toFixed(2)}%"></s>`).join('');
-    wake();
+    arrive();
   }
 
-  /* ---------- Where he belongs: always on the ground, as far along as you have read ---------- */
+  /* ---------- Where he belongs: on the ground, at the mark of the part you are reading ---------- */
   // On a phone he waits at the start of the line, so that his words have room beside him
-  // Beside every mark on the line he slows down for a moment, then walks on to the next one
-  const rest = (p) => { let a = 0, b = 1; for (const [q] of heads) { if (q <= p) a = Math.max(a, q); else b = Math.min(b, q); } const t = (p - a) / Math.max(.0001, b - a); return b - a < .012 ? p : a + (b - a) * (.2 * t + .8 * t * t * t * (t * (6 * t - 15) + 10)); };
-  const spot = () => { const p = W < 900 ? 0 : rest(clamp(scrollY / long)); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
+  const mark = (p) => { if (p > .985) return 1; let a = 0; for (const [q] of heads) if (q <= p + .004) a = Math.max(a, q); return a; };
+  const spot = () => { const p = W < 900 ? 0 : mark(clamp(scrollY / long)); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
   // The step of a picture that is on the screen now, for his briefing
   function reading() {
     const head = parseFloat(getComputedStyle(document.body).paddingTop) || 70;
@@ -41,26 +40,29 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ---------- How he moves ---------- */
   const me = { x: 0, y: 0, face: 1, step: 0, held: false, fall: null, game: false }; let frame = 0, last = 0, ready = false;
+  // Where he should be and what he should say are only asked when the page stands still
+  let goal = null, resting = 0; const settle = () => { clearTimeout(resting); resting = setTimeout(arrive, 160); };
+  function arrive() { goal = spot(); if (!home && !me.game && !me.held && !me.fall) speak(); wake(); }
   function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function pose(moving, air) {
     legs.forEach((l, i) => { const a = me.step + i * Math.PI, hx = i ? 27.5 : 16.5, on = moving && !air; l.setAttribute('d', `M${hx} 34L${(hx + (air ? (i ? 4 : -4) : on ? Math.sin(a) * 6 : 0)).toFixed(1)} ${(47.4 - (air ? 3 : on ? Math.max(0, Math.cos(a)) * 5 : 0)).toFixed(1)}`); });
     hero.style.transform = `translate3d(${(me.x - size / 2).toFixed(1)}px,${(me.y - size * 1.115).toFixed(1)}px,0)`; body.style.scale = `${me.face} 1`;
   }
   function tick(now) {
-    frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false; bar(); if (home && !me.game) return; const to = me.game ? null : spot(), x0 = me.x;
+    frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false; bar(); if (home && !me.game) return; const to = goal || (goal = spot()), x0 = me.x;
     if (me.held || me.game) { /* a hand or the game moves him */ }
-    else if (me.fall) { const v = me.fall; v.y += 2300 * dt; me.x = clamp(me.x + v.x * dt, size / 2, W - size / 2); if (me.x <= size / 2 || me.x >= W - size / 2) v.x *= -.7; me.y += v.y * dt; busy = true; if (me.y >= floor) { me.y = floor; if (v.y > 260) { v.y *= -.45; v.x *= .7; } else { me.fall = null; } } }
+    else if (me.fall) { const v = me.fall; v.y += 2300 * dt; me.x = clamp(me.x + v.x * dt, size / 2, W - size / 2); if (me.x <= size / 2 || me.x >= W - size / 2) v.x *= -.7; me.y += v.y * dt; busy = true; if (me.y >= floor) { me.y = floor; if (v.y > 260) { v.y *= -.45; v.x *= .7; } else { me.fall = null; settle(); } } }
     else {
       me.y = floor;
       if (ready && !still) { const go = to.x - me.x, most = Math.max(420, Math.abs(go) * 2.4) * dt; me.x += Math.max(-most, Math.min(most, go * (1 - Math.exp(-dt * 6)))); if (Math.abs(to.x - me.x) > .4) busy = true; else me.x = to.x; } else me.x = to.x;
-      ready = true; speak();
+      ready = true; 
     }
-    const jog = run.contains('running') && !still, dx = me.x - x0, air = !!me.fall || me.held; if (jog) { busy = true; me.step += dt * 15; } if (Math.abs(dx) > .3) me.face = Math.sign(dx); me.step += Math.abs(dx) * .075;
-    pose(jog || Math.abs(dx) > .15, air); if (!say.hidden) place(); if (busy) wake();
+    const dx = me.x - x0, air = !!me.fall || me.held; if (Math.abs(dx) > .3) me.face = Math.sign(dx); me.step += Math.abs(dx) * .075;
+    pose(Math.abs(dx) > .15, air); if (!say.hidden) place(); if (busy) wake();
   }
   let shown = '', named = null;
   function bar() {
-    const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); wet.style.transform = `scaleX(${(W < 900 ? p : rest(p)).toFixed(4)})`;
+    const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); wet.style.transform = `scaleX(${p.toFixed(4)})`;
     const text = n ? tr(`${n}% left`, `${num(n)}٪ مونده`) : tr('We made it!', 'رسیدیم!'); if (shown !== text) { shown = left.textContent = text; soil.setAttribute('aria-valuenow', 100 - n); }
     let name = title; for (const q of heads) if (q[0] <= p + .004) name = q[2]; if (named !== name) named = where.textContent = name;
   }
@@ -78,9 +80,9 @@ addEventListener('DOMContentLoaded', () => {
   const pack = book.querySelector('.code-pack'); let rows = null, lines = [], lit = null, picked = null, clickedAt = 0;
   async function learn() { // only a Persian reader who comes near the code needs the words
     if (rows || !pack || !fa()) return; rows = []; const page = (location.pathname.split('/').pop() || '').replace('.html', '');
-    const [ours, shared] = await Promise.all([page, 'shared'].map((n) => fetch(`assets/explain/${n}.json`).then((r) => r.ok ? r.json() : {}).catch(() => ({})))), known = { ...shared, ...ours };
+    const [ours, shared] = await Promise.all([page, 'shared'].map((n) => fetch(`${window.PATOQ_ROOT || ''}assets/explain/${n}.json`).then((r) => r.ok ? r.json() : {}).catch(() => ({})))), known = { ...shared, ...ours };
     let text = ''; for (const e of pack.querySelectorAll('pre code > span[id]')) { text = known[e.textContent.trim()] || text; if (text) rows.push([e, text]); }
-    lay(); wake();
+    lay(); arrive();
   }
   function lay() { lines = fa() && rows ? rows.map(([e, text]) => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY, text, e]; }) : []; if (!lines.length) light(null); }
   function light(e) { if (lit === e) return; lit?.classList.remove('mz-line'); lit = e; lit?.classList.add('mz-line'); }
@@ -91,7 +93,7 @@ addEventListener('DOMContentLoaded', () => {
   }
   if (pack) {
     new IntersectionObserver((e, me_) => { if (e[0].isIntersecting && fa()) { me_.disconnect(); learn(); } }, { rootMargin: '1200px' }).observe(pack);
-    pack.addEventListener('click', (e) => { const row = e.target.closest('code > span[id]'), hit = row && lines.find((l) => l[3] === row); if (!hit || String(getSelection())) return; picked = hit; clickedAt = scrollY; wake(); });
+    pack.addEventListener('click', (e) => { const row = e.target.closest('code > span[id]'), hit = row && lines.find((l) => l[3] === row); if (!hit || String(getSelection())) return; picked = hit; clickedAt = scrollY; speak(); });
   }
 
   /* ---------- What he says ---------- */
@@ -145,7 +147,7 @@ addEventListener('DOMContentLoaded', () => {
     const choice = (text, run) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = (e) => { e.stopPropagation(); run(); }; picks.append(b); };
     choice(tr('Play', 'بازی'), () => { tell(tr(en, f)); at = from || null; told = '?'; choice(tr('Catch the letters', 'شکار حرف‌ها'), () => hunt(from)); choice(tr('Odd one out', 'اون یکی فرق داره'), () => odd(from)); place(); }); place();
   }
-  const calm = () => { if (!picks.children.length) return; picks.replaceChildren(); say.classList.remove('on'); told = ''; at = null; };
+  const calm = () => { if (!picks.children.length) return; picks.replaceChildren(); say.classList.remove('on'); told = ''; at = null; settle(); };
   let from = null;
   hero.addEventListener('pointerdown', (e) => { if (me.game || e.button) return; from = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, id: e.pointerId }; hero.setPointerCapture(e.pointerId); });
   hero.addEventListener('pointermove', (e) => { if (!from) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; calm(); hide(); hero.classList.add('held'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
@@ -156,10 +158,10 @@ addEventListener('DOMContentLoaded', () => {
   addEventListener('click', (e) => { if (!say.contains(e.target) && !hero.contains(e.target) && !walker?.contains(e.target)) calm(); });
 
   /* ---------- The games live in games.js and borrow his body and his voice ---------- */
-  const { finished, hunt, odd } = window.patoqGames({ me, hero, say, words, picks, home, still, tr, fa, num, any, clamp, mix, spin, pose, wake, calm, hide, place, room: () => ({ W, H, floor, size }), tell: (text, stay, from) => { tell(text, stay); at = from || null; told = '?'; } });
+  const { finished, hunt, odd } = window.patoqGames({ me, hero, say, words, picks, home, still, tr, fa, num, any, clamp, mix, spin, pose, wake: arrive, calm, hide, place, room: () => ({ W, H, floor, size }), tell: (text, stay, from) => { tell(text, stay); at = from || null; told = '?'; } });
 
   function change() { hero.setAttribute('aria-label', tr('Play with Mirza', 'بازی با میرزا')); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; } picks.replaceChildren(); say.classList.remove('on'); told = ''; ready = false; measure(); if (pack && fa()) { const r = pack.getBoundingClientRect(); if (r.top < H * 3 && r.bottom > -H) learn(); } }
   // Reading always wins: a bubble with buttons closes by itself when the reader scrolls on
   let since = scrollY; new MutationObserver(() => { since = scrollY; }).observe(picks, { childList: true });
-  addEventListener('scroll', () => { if (!me.game && picks.children.length && Math.abs(scrollY - since) > H * .3) { picks.replaceChildren(); hide(); } calm(); wake(); }, { passive: true }); addEventListener('resize', measure); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
+  addEventListener('scroll', () => { if (!me.game && picks.children.length && Math.abs(scrollY - since) > H * .3) { picks.replaceChildren(); hide(); } calm(); settle(); wake(); }, { passive: true }); addEventListener('resize', measure); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
 });

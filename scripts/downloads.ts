@@ -4,6 +4,7 @@
 //   Needs:   nothing but Quarto. Deno, Pandoc and Typst come with it.
 //   Reads:   the .qmd files, the pictures in assets/*figures.js, the examples in assets/nf-labs.js and assets/shell-labs.js, the texts in content/*.json
 //   Writes:  docs/find-<en|fa>.json (what the search box reads: page, section, title, text),
+//            docs/en/*.html and docs/fa/*.html (the pages, one folder for each language; docs/*.html only lead to docs/en/),
 //            docs/downloads/<page>-<en|fa>.md and .pdf, docs/downloads/patoq-<en|fa>.md and .pdf, docs/downloads/figures/*.svg, docs/llms.txt
 //   Version: the one line "patoq-version" in assets/book-head.html
 //
@@ -68,7 +69,7 @@ async function page(p, lang) {
   const inline = (list) => { const out = []; let hidden = ''; for (const n of list) {
     if (n.t === 'RawInline') { const s = n.c[1], m = s.match(/<span[^>]*lang="(\w+)"/); if (m && m[1] !== lang) hidden = 'span'; else if (/<\/span>/.test(s)) hidden = ''; continue; } if (hidden || other(n)) continue;
     if (n.t === 'Span') { out.push(...inline(n.c[1])); continue; }
-    if (n.t === 'Link') { let [url, title] = n.c[2]; url = url.replace(/^(\.\/)?([\w-]+)\.(?:qmd|html)/, `${SITE}$2.html`).replace(/^#/, `${SITE}${p.id}.html#`); out.push({ t: 'Link', c: [['', [], []], inline(n.c[1]), [url, title]] }); continue; }
+    if (n.t === 'Link') { let [url, title] = n.c[2]; url = url.replace(/^(\.\/)?([\w-]+)\.(?:qmd|html)/, `${SITE}${lang}/$2.html`).replace(/^#/, `${SITE}${lang}/${p.id}.html#`); out.push({ t: 'Link', c: [['', [], []], inline(n.c[1]), [url, title]] }); continue; }
     if (n.t === 'Image') { // a picture of ours travels with the file; one from another site becomes a link
       const alt = inline(n.c[1]), url = n.c[2][0].replace(/^\.\//, ''), name = url.split('/').pop(); if (/^https?:/.test(url) || !/\.(png|jpe?g|gif|svg)$/i.test(url)) { out.push({ t: 'Link', c: [['', [], []], alt.length ? alt : [text(url)], [url.startsWith('http') ? url : SITE + url, '']] }); continue; }
       Deno.copyFileSync(url, `${DIR}/figures/${name}`); out.push({ t: 'Image', c: [['', [], [['width', '62%']]], alt, [`figures/${name}`, '']] }); continue;
@@ -120,7 +121,7 @@ const style = (lang, title, whole) => `
 #show image: it => align(center, it)
 ${whole ? '#show heading.where(level: 1): it => { pagebreak(weak: true); it }' : ''}
 `;
-const head = (p, lang) => T(lang, `PATOQ, version ${VERSION}. The interactive page: ${SITE}${p.id}.html`, `پاتوق، نسخه ${VERSION}. صفحه تعاملی: ${SITE}${p.id}.html`);
+const web = (p, lang) => `${SITE}${lang}/${p.id}.html`, head = (p, lang) => T(lang, `PATOQ, version ${VERSION}. The interactive page: ${web(p, lang)}`, `پاتوق، نسخه ${VERSION}. صفحه تعاملی: ${web(p, lang)}`);
 const note = (lang, link) => T(lang, `> PATOQ, version ${VERSION}. Exported ${today}. The interactive page: <${link}>`, `> پاتوق، نسخه ${VERSION}. تاریخ خروجی: ${today}. صفحه تعاملی: <${link}>`);
 const print = async (body, title, lang, file, whole = '') => { const source = `${DIR}/${file}.typ`; Deno.writeTextFileSync(source, style(lang, title, !!whole) + whole + body); await tool(['typst', 'compile', '--root', DIR, '--font-path', 'assets/fonts', source, `${DIR}/${file}.pdf`]); Deno.removeSync(source); stamp(`${DIR}/${file}.pdf`); };
 // Adds the date to a finished PDF as plain bytes at its end (an incremental update), so that assets/book.js can replace the ten signs of the date
@@ -136,7 +137,7 @@ function stamp(file) {
   const table = bytes.length + out.length; out += 'xref\n' + objects.map(([id]) => `${id} 1\n${String(at[id]).padStart(10, '0')} 00000 n \n`).join('') + `trailer\n<< /Size ${size + 1} ${root} ${info} /Prev ${back} >>\nstartxref\n${table}\n%%EOF\n`;
   const all = new Uint8Array(bytes.length + out.length); all.set(bytes); for (let i = 0; i < out.length; i++) all[bytes.length + i] = out.charCodeAt(i); Deno.writeFileSync(file, all);
 }
-const cover = (lang) => `#align(center + horizon)[#text(54pt, weight: 700)[${T(lang, 'PATOQ', 'پاتوق')}]\\ #v(.6em) #text(15pt)[${T(lang, 'Bioinformatics from zero', 'بیوانفورماتیک از صفر')}]\\ #v(2em) #text(10pt, fill: luma(110))[${T(lang, `Version ${VERSION}`, `نسخه ${VERSION}`)}\\ ${T(lang, 'Exported', 'تاریخ خروجی:')} ${DATE}\\ #link("${SITE}")]]\n#pagebreak()\n#outline(depth: 1, title: ${quote(T(lang, 'Contents', 'فهرست'))})\n`;
+const cover = (lang) => `#align(center + horizon)[#text(54pt, weight: 700)[${T(lang, 'PATOQ', 'پاتوق')}]\\ #v(.6em) #text(15pt)[${T(lang, 'Bioinformatics from zero', 'بیوانفورماتیک از صفر')}]\\ #v(2em) #text(10pt, fill: luma(110))[${T(lang, `Version ${VERSION}`, `نسخه ${VERSION}`)}\\ ${T(lang, 'Exported', 'تاریخ خروجی:')} ${DATE}\\ #link("${SITE}${lang}/")]]\n#pagebreak()\n#outline(depth: 1, title: ${quote(T(lang, 'Contents', 'فهرست'))})\n`;
 
 /* ---------- The index for the search box: one entry for each section ---------- */
 const plain = (n) => Array.isArray(n) ? n.map(plain).join('') : !n || typeof n !== 'object' ? '' : n.t === 'Str' ? n.c : ['Space', 'SoftBreak', 'LineBreak'].includes(n.t) ? ' ' : n.t === 'Code' || n.t === 'CodeBlock' || n.t === 'Math' ? n.c[1] : n.t === 'Link' || n.t === 'Span' ? plain(n.c[1]) : n.t === 'Image' || n.t === 'RawInline' || n.t === 'RawBlock' ? '' : n.t === 'Header' ? plain(n.c[2]) : n.t === 'Table' ? n.c[4].map((b) => b[3].map((r) => r[1].map((c) => plain(c[4])).join(' ')).join(' ')).join(' ') : plain(n.c) + (['Para', 'Plain'].includes(n.t) ? ' ' : '');
@@ -152,21 +153,29 @@ const whole = { en: [], fa: [] }, find = { en: [], fa: [] }, EXTRA = [{ id: 'con
 await pool(EXTRA.map((p) => async () => { p.tree = await parse(read(p.id + '.qmd'), 'markdown'); }));
 await pool(PAGES.flatMap((p, i) => LANGS.map((lang) => async () => {
   const blocks = await page(p, lang); find[lang][i] = sections(p, blocks); const api = p.tree['pandoc-api-version'], [md, typ] = await Promise.all([write(blocks, 'gfm', api), write(blocks, 'typst', api)]), first = md.match(/^# (.*)$/m)?.[1] || p[lang];
-  Deno.writeTextFileSync(`${DIR}/${p.id}-${lang}.md`, `---\ntitle: ${quote(p[lang])}\nlang: ${lang}\nversion: ${VERSION}\nexported: ${today}\nsource: ${SITE}${p.id}.html\n---\n\n${note(lang, SITE + p.id + '.html')}\n\n${md}`); whole[lang][i] = { md, typ, p, first };
-  await print(`#text(8.5pt, fill: luma(110))[${head(p, lang).replace(SITE + p.id + '.html', `#link("${SITE}${p.id}.html")`)}]\n\n${typ}`, p[lang], lang, `${p.id}-${lang}`);
+  Deno.writeTextFileSync(`${DIR}/${p.id}-${lang}.md`, `---\ntitle: ${quote(p[lang])}\nlang: ${lang}\nversion: ${VERSION}\nexported: ${today}\nsource: ${web(p, lang)}\n---\n\n${note(lang, web(p, lang))}\n\n${md}`); whole[lang][i] = { md, typ, p, first };
+  await print(`#text(8.5pt, fill: luma(110))[${head(p, lang).replace(web(p, lang), `#link("${web(p, lang)}")`)}]\n\n${typ}`, p[lang], lang, `${p.id}-${lang}`);
 })));
 await pool(LANGS.map((lang) => async () => {
-  Deno.writeTextFileSync(`${DIR}/patoq-${lang}.md`, `---\ntitle: ${T(lang, 'PATOQ', 'پاتوق')}\nlang: ${lang}\nversion: ${VERSION}\nexported: ${today}\nsource: ${SITE}\n---\n\n${note(lang, SITE)}\n\n${whole[lang].map((q) => q.md).join('\n\n')}`);
+  Deno.writeTextFileSync(`${DIR}/patoq-${lang}.md`, `---\ntitle: ${T(lang, 'PATOQ', 'پاتوق')}\nlang: ${lang}\nversion: ${VERSION}\nexported: ${today}\nsource: ${SITE}${lang}/\n---\n\n${note(lang, `${SITE}${lang}/`)}\n\n${whole[lang].map((q) => q.md).join('\n\n')}`);
   // two pages may use the same name for a part, so each page gets its own prefix
   await print(whole[lang].map((q) => q.typ.replace(/^<([\w-]+)>$/gm, `<${q.p.id}-$1>`)).join('\n\n'), T(lang, 'PATOQ', 'پاتوق'), lang, `patoq-${lang}`, cover(lang));
 }));
 for (const lang of LANGS) { const more = await Promise.all(EXTRA.map(async (p) => sections(p, await page(p, lang)))); Deno.writeTextFileSync(`${OUT}/find-${lang}.json`, JSON.stringify([...find[lang], ...more].flat())); }
 const list = (lang) => whole[lang].map(({ p, first }) => `- [${p[lang]}](${SITE}downloads/${p.id}-${lang}.md): ${first.replace(/[\[\]]/g, '')}`).join('\n');
-// Short addresses that open the book in one language: /fa, /en and for example /fa/terminal.html
-for (const lang of LANGS) {
-  Deno.mkdirSync(`${OUT}/${lang}`, { recursive: true });
-  for (const { name } of Deno.readDirSync(OUT)) if (name.endsWith('.html')) Deno.writeTextFileSync(`${OUT}/${lang}/${name}`,
-    `<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8"><title>PATOQ</title><link rel="canonical" href="${SITE}${name}"><meta http-equiv="refresh" content="1; url=../${name}?lang=${lang}"><script>location.replace('../${name}?lang=${lang}' + location.hash)</script><a href="../${name}?lang=${lang}">PATOQ</a></html>`);
+// The language is in the address: /en/terminal.html and /fa/terminal.html are the pages. An address without a language opens the English one
+const HERE = '<!-- opens in a language -->', pages = [...Deno.readDirSync(OUT)].map((f) => f.name).filter((n) => n.endsWith('.html')), beside = [...Deno.readDirSync(OUT)].map((f) => f.name).filter((n) => !n.endsWith('.html') && !LANGS.includes(n)).map((n) => n.replace(/\./g, '\\.')).join('|');
+if (!read(`${OUT}/index.html`).includes(HERE)) { // after a run by hand the pages are in place already
+  for (const lang of LANGS) { try { Deno.removeSync(`${OUT}/${lang}`, { recursive: true }); } catch { /* first time */ } Deno.mkdirSync(`${OUT}/${lang}`); }
+  for (const name of pages) {
+    const html = read(`${OUT}/${name}`), file = name === 'index.html' ? '' : name;
+    for (const lang of LANGS) Deno.writeTextFileSync(`${OUT}/${lang}/${name}`, html
+      .replace(/<html([^>]*?) lang="en" xml:lang="en"/, `<html$1 lang="${lang}" xml:lang="${lang}" dir="${T(lang, 'ltr', 'rtl')}"`)
+      .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<script>window.PATOQ_ROOT = '../'</script>\n<link rel="canonical" href="${SITE}${lang}/${file}">\n${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${l}/${file}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${SITE}en/${file}">`)
+      .replace('name="quarto:offset" content="./"', 'name="quarto:offset" content="../"')
+      .replace(new RegExp(`\\b(src|srcset|href|poster)="(?:\\./)?((?:${beside})(?=["/?#]))`, 'g'), '$1="../$2'));
+    Deno.writeTextFileSync(`${OUT}/${name}`, `<!DOCTYPE html><html lang="en"><meta charset="utf-8">${HERE}<title>PATOQ</title><link rel="canonical" href="${SITE}en/${file}"><meta http-equiv="refresh" content="1; url=en/${file}"><script>{ const q = new URLSearchParams(location.search), l = q.get('lang') === 'fa' ? 'fa' : 'en'; q.delete('lang'); location.replace(l + '/${file}' + (q.size ? '?' + q : '') + location.hash); }</script><a href="en/${file}">English</a> <a href="fa/${file}" lang="fa">فارسی</a></html>`);
+  }
 }
 Deno.writeTextFileSync(`${OUT}/.nojekyll`, ''); // or GitHub Pages turns the .md files into web pages and their addresses break
 Deno.writeTextFileSync(`${OUT}/llms.txt`, `# PATOQ\n\n> A free, bilingual (English and Persian) and interactive book that teaches bioinformatics from zero. Version ${VERSION}, ${today}.\n\nEvery lesson is also plain Markdown and PDF. For the PDF, change .md to .pdf. The whole book: ${SITE}downloads/patoq-en.md and ${SITE}downloads/patoq-fa.md\nThe four Nextflow lessons are CC BY-NC-SA 4.0. The rest of the book is under the MIT License. Source: https://github.com/arashabadi/patoq\n\n## English\n\n${list('en')}\n\n## فارسی\n\n${list('fa')}\n`);

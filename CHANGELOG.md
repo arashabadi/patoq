@@ -2,6 +2,12 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.2.4, 26 December 2026
+
+- The address says the language: `/en/` or `/fa/`, on every page. The language button changes the address and keeps your place. An address without a language opens the English page, and old links still work.
+- Mirza is calm. In a lesson he stays where he is while you scroll, and walks once when you stop in another part. On the first page he stands in three places, and the winding line is now one straight line under each row.
+- The first page at rest took about 30% of a processor core for its moving line. Now it takes about 1%.
+
 ## 1.2.3, 26 December 2026
 
 - In the Persian book Mirza explains the code line by line, in everyday words, while you scroll or when you press a line. The 1,367 sentences are in `assets/explain/`, and `scripts/check-explain.py` finds a line without one.

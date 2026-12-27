@@ -225,7 +225,19 @@ node scripts/check-brief.cjs
 
 ::: {.entry}
 
-[**version 1.2.3**]{lang=en} [**نسخه ۱.۲.۳**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.2.4**]{lang=en} [**نسخه ۱.۲.۴**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 26 December 2026]{lang=en} [تاریخ: ۵ دی ۱۴۰۵]{lang=fa}
+
+- [Each language has its own address, `/en/` and `/fa/`. An address without a language opens in English.]{lang=en} [هر زبان لینک خودش رو داره، `/en/` و `/fa/`. لینک بدون زبان، انگلیسی باز می‌شه.]{lang=fa}
+- [Mirza stays still while you scroll, and walks once when you stop.]{lang=en} [میرزا موقع اسکرول سر جاش می‌مونه و وقتی ایستادی یه بار راه می‌افته.]{lang=fa}
+- [The first page is simpler and much lighter.]{lang=en} [صفحه اول ساده‌تر و خیلی سبک‌تر شد.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.2.3**]{lang=en} [**نسخه ۱.۲.۳**]{lang=fa}
 
 [Date: 26 December 2026]{lang=en} [تاریخ: ۵ دی ۱۴۰۵]{lang=fa}
 

@@ -33,12 +33,12 @@
   const $ = (q, e = document) => e.querySelector(q), html = document.documentElement, book = $('#living-book'), atlas = $('#atlas'), plain = book?.classList.contains('lesson'); // a plain lesson takes its language and colours from here
   const here = location.pathname.split('/').pop() || 'index.html', page = PAGES.find((p) => p[0] === here), both = !!page || !!book;
   const get = (k, v) => { try { return localStorage.getItem(k) || v; } catch { return v; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } };
-  // The language: the link says it (/fa, /en or ?lang=fa), or the reader chose it before with the button. Otherwise English
-  const asked = new URLSearchParams(location.search).get('lang'); let lang = ['en', 'fa'].includes(asked) ? asked : get('patoq-lang', 'en') === 'fa' ? 'fa' : 'en', theme = get('patoq-theme', 'night') === 'day' ? 'day' : 'night';
+  // The language: the address says it, /en/ or /fa/. scripts/downloads.ts makes both folders. In a local preview there is no folder, so the last choice counts
+  const FOLDER = /\/(en|fa)\/([\w-]+\.html)?$/, ROOT = window.PATOQ_ROOT || ''; let lang = (location.pathname.match(FOLDER)?.[1] || get('patoq-lang', 'en')) === 'fa' ? 'fa' : 'en', theme = get('patoq-theme', 'night') === 'day' ? 'day' : 'night';
   const tr = (en, fa) => lang === 'fa' ? fa : en, name = (p) => p[lang === 'fa' ? 2 : 1], own = (what) => $(`#sp-${what}, #ot-${what}`);
 
-  const chosen = () => { put('patoq-lang', lang); if (!asked) return; const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u); }; // after the button, the link no longer decides
-  if (['en', 'fa'].includes(asked)) put('patoq-lang', lang);
+  // The address follows the language, on the same page and at the same place. Both folders are equally deep, so relative links stay right
+  const address = () => { put('patoq-lang', lang); const to = location.pathname.replace(FOLDER, (_, l, file) => `/${lang}/${!file || file === 'index.html' ? '' : file}`); if (to !== location.pathname) history.replaceState(history.state, '', to + location.search + location.hash); };
 
   /* Header */
   const head = document.createElement('header'); head.className = 'bk-head'; document.body.prepend(head);
@@ -64,7 +64,7 @@
     const b = e.target.closest('button'); if (!b) return;
     if ('contents' in b.dataset) openContents(b); if ('find' in b.dataset) openContents(b, true);
     if ('themeSwitch' in b.dataset) { const mine = own('theme'); if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } $('[data-theme-switch]', head).focus({ preventScroll: true }); }
-    if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } chosen(); $('[data-language]', head).focus({ preventScroll: true }); }
+    if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } $('[data-language]', head).focus({ preventScroll: true }); }
   });
 
   /* Contents */
@@ -77,11 +77,11 @@
     box.innerHTML = `<div class="bk-top"><h2 id="bk-contents-title">${tr('Contents', 'فهرست')}</h2>${won.points ? `<p class="bk-won">${tr(`${won.seals.length} of ${window.PROGRESS.total} seals, ${won.points} points`, `${d(won.seals.length)} مهر از ${d(window.PROGRESS.total)} تا، ${d(won.points)} امتیاز`)}</p>` : ''}<button type="button" class="bk-close">${tr('Close', 'بستن')}</button></div>
 <label class="bk-find">${ICON.find}<input type="search" autocomplete="off" spellcheck="false" placeholder="${tr('Search the whole book', 'توی کل کتاب بگرد')}" aria-label="${tr('Search the whole book', 'توی کل کتاب بگرد')}"><kbd>/</kbd></label><div class="bk-found" role="status" hidden></div>
 <div class="bk-all"><div class="bk-groups">${Object.entries(GROUPS).map(([g, t]) => `<section><h3>${t[L]}</h3>${lessons.filter((p) => p[3] === g).map(row).join('')}</section>`).join('')}</div>
-<div class="bk-quick"><p><b>${tr('Find', 'پیدا کن')}</b>${PAGES.filter((p) => p[3] === 'maps').map((p) => quick(p[0], name(p))).join('')}</p><p><b>${tr('Take the book with you', 'کتاب رو با خودت ببر')}</b>${quick(`downloads/patoq-${lang}.pdf`, 'PDF')}${quick(`downloads/patoq-${lang}.md`, 'Markdown')}</p></div></div>`;
+<div class="bk-quick"><p><b>${tr('Find', 'پیدا کن')}</b>${PAGES.filter((p) => p[3] === 'maps').map((p) => quick(p[0], name(p))).join('')}</p><p><b>${tr('Take the book with you', 'کتاب رو با خودت ببر')}</b>${quick(`${ROOT}downloads/patoq-${lang}.pdf`, 'PDF')}${quick(`${ROOT}downloads/patoq-${lang}.md`, 'Markdown')}</p></div></div>`;
     if (!box.open) box.showModal(); $(search ? '.bk-find input' : '.bk-close', box).focus(); load();
   }
   /* Search. The index is made by scripts/downloads.ts and loads when this window opens for the first time */
-  const index = {}, load = () => Promise.all(['en', 'fa'].map((l) => index[l] ??= fetch(`find-${l}.json`).then((r) => r.ok ? r.json() : []).catch(() => [])));
+  const index = {}, load = () => Promise.all(['en', 'fa'].map((l) => index[l] ??= fetch(`${ROOT}find-${l}.json`).then((r) => r.ok ? r.json() : []).catch(() => [])));
   const fold = (q) => q.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[۰-۹]/g, (n) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(n)).replace(/\s/g, ' ');
   // A half space or a space inside a Persian word does not matter: نرمال‌سازی and نرمالسازی are the same
   const finder = (w) => new RegExp([...w.replace(/\u200c/g, '')].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\u200c?'), 'g'), count = (t, w) => (t.match(w) || []).length;
@@ -125,7 +125,7 @@
   function around() {
     if (!next.isConnected) return; const i = PAGES.indexOf(page), a = PAGES[i - 1], b = PAGES[(i + 1) % PAGES.length];
     next.lang = lang; next.dir = lang === 'fa' ? 'rtl' : 'ltr'; next.setAttribute('aria-label', tr('Next page', 'صفحه بعد'));
-    const file = page[0].replace('.html', '-' + lang), full = 'patoq-' + lang, get = (f, type) => `<a href="downloads/${f}.${type}" download>${type === 'md' ? 'Markdown' : 'PDF'}</a>`; // made by scripts/downloads.ts
+    const file = page[0].replace('.html', '-' + lang), full = 'patoq-' + lang, get = (f, type) => `<a href="${ROOT}downloads/${f}.${type}" download>${type === 'md' ? 'Markdown' : 'PDF'}</a>`; // made by scripts/downloads.ts
     const keep = ['suggest.html', 'contributors.html'].includes(here) ? '' : `<p class="bk-files">${tr('Keep this page', 'این صفحه رو نگه دار')}: ${get(file, 'pdf')} ${get(file, 'md')} <span>${tr('The whole book', 'کل کتاب')}: ${get(full, 'pdf')} ${get(full, 'md')}</span> <a href="${GITHUB}/edit/main/${here.replace('.html', '.qmd')}">${tr('Edit on GitHub', 'ویرایش توی گیت‌هاب')}</a> <a href="contributors.html#history">${tr('Version', 'نسخه')} ${$('meta[name="patoq-version"]')?.content || ''}</a></p>`;
     next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${['suggest.html', 'learning-map.html'].includes(here) ? '' : `<p><a href="learning-map.html?from=${here}#ask">${tr('Something wrong or missing? Tell us', 'چیزی اشتباهه یا کمه؟ بهمون بگو')}</a></p>`}${keep}`;
   }
@@ -153,7 +153,7 @@
   /* The lessons and the header always agree */
   function sync() {
     if (book && !plain && here !== 'index.html') { lang = book.lang === 'fa' ? 'fa' : 'en'; theme = book.dataset.theme === 'day' ? 'day' : 'night'; }
-    html.dataset.theme = theme; put('patoq-theme', theme); if (both) { html.lang = lang; html.dir = lang === 'fa' ? 'rtl' : 'ltr'; if (book?.classList.contains('lesson') && book.lang !== lang) { book.lang = lang; book.dir = html.dir; } }
+    html.dataset.theme = theme; put('patoq-theme', theme); address(); if (both) { html.lang = lang; html.dir = lang === 'fa' ? 'rtl' : 'ltr'; if (book?.classList.contains('lesson') && book.lang !== lang) { book.lang = lang; book.dir = html.dir; } }
     $('meta[name="theme-color"]')?.setAttribute('content', theme === 'day' ? '#e8e3d8' : '#0b0b0c');
     drawHead(); where(); around(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
   }
