@@ -1,0 +1,16 @@
+{
+ "checklist": {
+  "page": {
+   "en": [
+    "This book teaches bioinformatics from zero.",
+    "Select “Start from zero” if you are new. Select “I have a question” if you know your problem.",
+    "Look at the line at the bottom. It shows how much is left."
+   ],
+   "fa": [
+    "این کتاب بیوانفورماتیک رو از صفر یاد می‌ده.",
+    "اگه تازه‌واردی، «از صفر شروع کن» رو بزن. اگه مشکلت رو می‌دونی، «یه سوال دارم» رو بزن.",
+    "خط پایین صفحه رو ببین. نشون می‌ده چقدر مونده."
+   ]
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "0-home": {
+  "key": "",
+  "en": "Home",
+  "fa": "خونه"
+ },
+ "1-start-here": {
+  "key": "base",
+  "en": "Start here",
+  "fa": "شروع"
+ },
+ "2-workbench": {
+  "key": "work",
+  "en": "Your workbench",
+  "fa": "میز کار"
+ },
+ "3-nextflow": {
+  "key": "flow",
+  "en": "Nextflow",
+  "fa": "نکست فلو"
+ },
+ "4-fields": {
+  "key": "field",
+  "en": "Fields",
+  "fa": "حوزه‌ها"
+ },
+ "5-deeper": {
+  "key": "deep",
+  "en": "Go deeper",
+  "fa": "عمیق‌تر"
+ },
+ "6-find": {
+  "key": "maps",
+  "en": "Find",
+  "fa": "پیدا کن"
+ }
+}

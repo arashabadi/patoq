@@ -1,0 +1,271 @@
+{
+ "notes": {
+  "the-old-pain+1": {
+   "en": [
+    "You leave a bookmark. After the phone call you do not start the book again.",
+    "-resume is that bookmark. But if somebody changed page 40, you read again from page 40."
+   ],
+   "fa": [
+    "توی کتاب نشونه می‌ذاری. بعد از تلفن، کتاب رو از اول شروع نمی‌کنی.",
+    "‎-resume همون نشونه‌ست. ولی اگه یکی صفحه ۴۰ رو عوض کرده باشه، از صفحه ۴۰ دوباره می‌خونی."
+   ]
+  },
+  "orchestration+1": {
+   "en": [
+    "In a good kitchen nobody says “chop now”. Everybody starts as soon as their ingredients are on the table.",
+    "The cook of the sauce waits for the tomatoes, not for a bell. Nextflow looks at who needs what and lets the rest run."
+   ],
+   "fa": [
+    "توی یه آشپزخونه خوب کسی نمی‌گه «حالا خرد کن». هر کی تا مواد جلوش رسید شروع می‌کنه.",
+    "سس‌پز منتظر گوجه‌ست، نه منتظر زنگ. نکست فلو نگاه می‌کنه کی چی لازم داره و بقیه رو راه می‌ندازه."
+   ]
+  }
+ },
+ "checklist": {
+  "a-channel": {
+   "en": [
+    "Data moves through a pipeline as water moves through a qanat.",
+    "Move the block. Find the nearest shaft.",
+    "You repair one part. You do not dig the full tunnel again."
+   ],
+   "fa": [
+    "داده توی گردش کار مثل آب توی قنات حرکت می‌کنه.",
+    "جای گرفتگی رو عوض کن. نزدیک‌ترین چاه رو پیدا کن.",
+    "فقط یه تکه رو تعمیر می‌کنی. کل تونل رو دوباره نمی‌کنی."
+   ]
+  },
+  "the-old-pain": {
+   "en": [
+    "Nextflow keeps the results of completed steps.",
+    "Move the failure to a different step. Read how much work you keep.",
+    "After you correct an error, add -resume to the command."
+   ],
+   "fa": [
+    "نکست فلو نتیجه قدم‌های تموم‌شده رو نگه می‌داره.",
+    "خرابی رو ببر توی یه قدم دیگه. ببین چقدر از کار حفظ می‌شه.",
+    "بعد از درست کردن خطا، -resume رو به فرمان اضافه کن."
+   ]
+  },
+  "the-story": {
+   "en": [
+    "Scientists made Nextflow to run the work of other scientists.",
+    "Read the story. Open the paper from 2017 if you want the source.",
+    "Think of a script that only one person can run."
+   ],
+   "fa": [
+    "دانشمندها نکست فلو رو ساختن تا بتونن کار همدیگه رو اجرا کنن.",
+    "ماجرا رو بخون. اگه منبع می‌خوای، مقاله ۲۰۱۷ رو باز کن.",
+    "به اسکریپتی فکر کن که فقط یه نفر می‌تونه اجراش کنه."
+   ]
+  },
+  "orchestration": {
+   "en": [
+    "Nextflow controls the tools. The tools do the analysis.",
+    "Increase the number of samples. Look at the order of the work.",
+    "You select the tools. Nextflow does not correct a wrong tool."
+   ],
+   "fa": [
+    "نکست فلو ابزارها رو هماهنگ می‌کنه. تحلیل کار ابزارهاست.",
+    "تعداد نمونه‌ها رو زیاد کن. ترتیب کارها رو نگاه کن.",
+    "ابزار رو تو انتخاب می‌کنی. نکست فلو ابزار اشتباه رو درست نمی‌کنه."
+   ]
+  },
+  "the-language": {
+   "en": [
+    "Nextflow has a small language for one job.",
+    "Look at the layers in the figure. Start from the bottom.",
+    "Make sure that your computer has Java 17 or newer."
+   ],
+   "fa": [
+    "نکست فلو یه زبان کوچیک برای یه کار داره.",
+    "لایه‌های شکل رو ببین. از پایین شروع کن.",
+    "مطمئن شو کامپیوترت جاوای ۱۷ یا جدیدتر داره."
+   ]
+  },
+  "one-pipeline-many-places": {
+   "en": [
+    "The same pipeline runs in many places.",
+    "Change the machine. Look at the page.",
+    "The page must stay the same. Only the settings change."
+   ],
+   "fa": [
+    "یه گردش کار توی خیلی جاها اجرا می‌شه.",
+    "دستگاه رو عوض کن. برگه رو نگاه کن.",
+    "برگه باید همون بمونه. فقط تنظیمات عوض می‌شه."
+   ]
+  },
+  "five-words": {
+   "en": [
+    "Five words are sufficient for the next pages.",
+    "Read each word. Tell its meaning without the text.",
+    "Make sure that you know “process” and “channel” before you continue."
+   ],
+   "fa": [
+    "پنج کلمه برای صفحه‌های بعد کافیه.",
+    "هر کلمه رو بخون. بدون نگاه به متن معنیش رو بگو.",
+    "قبل از ادامه، مطمئن شو «پروسس» و «کانال» رو می‌دونی."
+   ]
+  },
+  "four-friends": {
+   "en": [
+    "Four tools keep your work the same on each computer.",
+    "Start with Conda. Then learn Docker, Git and GitHub.",
+    "Do not put private data on GitHub."
+   ],
+   "fa": [
+    "چهار ابزار کارت رو روی هر کامپیوتری یکسان نگه می‌دارن.",
+    "با کاندا شروع کن. بعد داکر، گیت و گیت‌هاب رو یاد بگیر.",
+    "داده خصوصی رو روی گیت‌هاب نذار."
+   ]
+  },
+  "first-lines": {
+   "en": [
+    "These commands make one room and save one version.",
+    "Type one line. Read the answer. Then type the next line.",
+    "If you see an error, stop. Read the first error line."
+   ],
+   "fa": [
+    "این فرمان‌ها یه اتاق می‌سازن و یه نسخه ثبت می‌کنن.",
+    "یه خط بنویس. جوابش رو بخون. بعد خط بعدی رو بنویس.",
+    "اگه خطا دیدی، وایسا. اولین خط خطا رو بخون."
+   ]
+  },
+  "a-way-to-work": {
+   "en": [
+    "An AI agent can write the steps. You control the result.",
+    "Ask your question in simple words. Read each step that the agent writes.",
+    "Test with a small set of data. You must know the correct answer first."
+   ],
+   "fa": [
+    "عامل هوش مصنوعی می‌تونه قدم‌ها رو بنویسه. نتیجه دست توئه.",
+    "سوالت رو ساده بپرس. هر قدمی رو که می‌نویسه بخون.",
+    "با یه داده کوچیک امتحان کن. جواب درست رو باید از قبل بدونی."
+   ]
+  },
+  "agents": {
+   "en": [
+    "One step of a pipeline can be an AI agent.",
+    "Give the agent a list of permitted tools. Tell it the shape of the answer.",
+    "Send uncertain answers to a person."
+   ],
+   "fa": [
+    "یه قدم از گردش کار می‌تونه عامل هوش مصنوعی باشه.",
+    "بهش فهرست ابزارهای مجاز رو بده. شکل جواب رو بگو.",
+    "جواب‌های نامطمئن رو به یه آدم بسپار."
+   ]
+  },
+  "skills": {
+   "en": [
+    "Skills are short guides for a coding agent.",
+    "Add the skills before you ask for code.",
+    "Read the changes that the agent makes."
+   ],
+   "fa": [
+    "مهارت‌ها راهنماهای کوتاهی برای دستیار کدنویسن.",
+    "قبل از درخواست کد، مهارت‌ها رو اضافه کن.",
+    "تغییرهایی رو که دستیار می‌ده بخون."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "A thousand samples? I lose count after my two moustaches.",
+   "fa": "هزار تا نمونه؟ من حساب دو تا سبیلم هم از دستم در می‌ره!"
+  },
+  "a-channel": {
+   "en": "I will go down the well. You hold the rope. Please hold it.",
+   "fa": "من می‌رم تو چاه، تو طناب رو بگیر. ولش نکنی ها!"
+  },
+  "the-old-pain": {
+   "en": "Hour nine. Everybody asleep. Of course it breaks now.",
+   "fa": "ساعت نهم، همه خوابن. معلومه که الان خراب می‌شه!"
+  },
+  "the-story": {
+   "en": "Every good tool starts with \"why does yours not run?\"",
+   "fa": "هر ابزار خوبی با «چرا مال تو کار نمی‌کنه؟» شروع شده."
+  },
+  "orchestration": {
+   "en": "I conduct too. The orchestra asked me to stop.",
+   "fa": "من هم رهبر ارکستر بودم. خواهش کردن دیگه نباشم!"
+  },
+  "the-language": {
+   "en": "Write once, run anywhere. Like my excuses.",
+   "fa": "یه بار بنویس، همه‌جا اجرا کن. عین بهونه‌های من!"
+  },
+  "one-pipeline-many-places": {
+   "en": "Same recipe, bigger pot. The cook stays calm.",
+   "fa": "دستور پخت همونه، فقط دیگ بزرگ‌تر شده!"
+  },
+  "five-words": {
+   "en": "Five words. I once lived a week in Italy with four.",
+   "fa": "پنج تا کلمه کافیه. من با چهار تا یه هفته رم موندم!"
+  },
+  "four-friends": {
+   "en": "Conda, Docker, Git, GitHub. They will all call you.",
+   "fa": "کاندا، داکر، گیت، گیت‌هاب. چهار تا رفیق پرخرج!"
+  },
+  "first-lines": {
+   "en": "Copy, paste, feel powerful. It works every time.",
+   "fa": "کپی کن، بچسبون، حس هکرها رو بگیر!"
+  },
+  "a-way-to-work": {
+   "en": "Trust the agent. But count the spoons.",
+   "fa": "به ایجنت اعتماد کن، ولی قاشق‌ها رو هم بشمر!"
+  },
+  "agents": {
+   "en": "Another robot? Fine. I still have the better moustache.",
+   "fa": "یه ربات دیگه؟ باشه، ولی سبیل من بهتره!"
+  },
+  "skills": {
+   "en": "Twenty-eight skills. I have two: scrolling and tea.",
+   "fa": "بیست‌وهشت تا مهارت! من دو تا دارم: اسکرول و چایی."
+  }
+ },
+ "questions": [
+  {
+   "section": "orchestration",
+   "en": [
+    "Who does the analysis when you use Nextflow?",
+    "Your own tools",
+    "Nextflow itself",
+    "Nobody"
+   ],
+   "fa": [
+    "وقتی با نکست فلو کار می‌کنی، تحلیل رو کی انجام می‌ده؟",
+    "ابزارهای خودت",
+    "خود نکست فلو",
+    "هیچ‌کس"
+   ]
+  },
+  {
+   "section": "the-old-pain",
+   "en": [
+    "Step nine failed and you fixed it. Which word saves the first eight?",
+    "-resume",
+    "-restart",
+    "-hurry"
+   ],
+   "fa": [
+    "قدم نهم خراب شد و درستش کردی. کدوم کلمه هشت قدم اول رو نجات می‌ده؟",
+    "-resume",
+    "-restart",
+    "-hurry"
+   ]
+  },
+  {
+   "section": "five-words",
+   "en": [
+    "What is a channel?",
+    "The road between two steps",
+    "A step",
+    "A video page"
+   ],
+   "fa": [
+    "کانال توی نکست فلو یعنی چی؟",
+    "راه بین دو قدم",
+    "خود یه قدم",
+    "یه صفحه ویدیو"
+   ]
+  }
+ ]
+}

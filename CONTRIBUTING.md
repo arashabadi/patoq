@@ -1,6 +1,6 @@
 # How we build PATOQ
 
-These are the rules of the book, for people and for AI agents. They are short on purpose. The same rules, in English and Persian, are on the [contributors page](https://arashabadi.github.io/patoq/contributors.html#join).
+These are the rules of the book, for people and for AI agents. They are short on purpose. Two more pages belong to them: [AGENTS.md](AGENTS.md) says what the book is for and how we decide, also if you work with an agent, and [PRIVACY.md](PRIVACY.md) says what may be public. The same rules, in English and Persian, are on the [contributors page](https://arashabadi.github.io/patoq/contributors.html#join).
 
 A small correction is as welcome as a new lesson. If a rule is hard to follow, send your work anyway and say so. We help.
 
@@ -25,11 +25,24 @@ Every section of every lesson has the same order, so a reader never has to go ba
 
 A lesson ends with its **notebook** and with **experiments**: change this line, guess, run, compare.
 
+All of it lies in one folder, [`book/<part>/<number>-<address>/`](book/):
+
+| File | What it holds |
+| --- | --- |
+| `text.qmd` | the text. Every sentence twice: `[English]{lang=en} [فارسی]{lang=fa}`. Its line `name:` is the name in the contents |
+| `mirza.json` | everything Mirza says: `notes`, `checklist`, `jokes`, and three `questions` (the first answer is the right one) |
+| `code/` | one file for each section |
+| `explain.json` | what each line of code does, in Persian |
+| `experiments.json` | what the reader changes at the end |
+| `results.json` | what the code printed. A tool writes it |
+
+A new lesson is a new folder with the next number in its part, and a card on the home page. The contents, the search, the downloads and the notebook find it by themselves. The part after the number is the address on the web: choose it well, because it never changes.
+
 On a phone these five stand under each other and nothing is pinned to the screen. On a computer the picture stands beside the text, and Mirza's words beside the code.
 
 ## Code
 
-The code of a section is one file, `lessons/<lesson>/<section>.py` (or `.sh`, `.nf`, `.config`). `<section>` is the name in the heading, `{#section}`. From this file we make the page and the notebook. **Never edit code inside a `.qmd` page or a notebook of ours by hand and leave it there**: the next run of `sync-code.py` replaces it.
+The code of a section is one file, `code/<section>.py` (or `.sh`, `.nf`, `.config`) in the folder of the lesson. `<section>` is the name in the heading, `{#section}`. The page and the notebook are made from it, so there is one source.
 
 A good file
 
@@ -52,27 +65,27 @@ Code that needs Docker, a cluster or a model key is welcome. The page then says 
 3. On your computer, or leave this to us:
 
    ```bash
-   python3 scripts/sync-code.py --take terminal     # the notebook -> lessons/terminal/ -> the page
+   python3 tools/notebooks.py --take terminal     # from the notebook into the code of the lesson
    ```
 
 ### Experiments
 
-`lessons/<lesson>/try.json` holds what the reader changes at the end. Each one has the file, the old and the new text (`swap`), a piece of the output that must appear (`expect`), and three texts in each language: the change, what you see, and why it matters even when an AI agent writes the code. We run every experiment, so do not guess a result:
+`experiments.json` holds what the reader changes at the end. Each one has the file, the old and the new text (`swap`), a piece of the output that must appear (`expect`), and three texts in each language: the change, what you see, and why it matters even when an AI agent writes the code. We run every experiment, so do not guess a result:
 
 ```bash
-.dev/envs/patoq-python/bin/python scripts/check-notebooks.py --try terminal
+.dev/envs/patoq-python/bin/python tools/check-notebooks.py --try terminal
 ```
 
 ## Mirza
 
 | His words | Where | Rule |
 | --- | --- | --- |
-| Notes under hard passages | `assets/simple.js` | one sentence, at most 170 signs, from daily life; then an example |
-| What each line of code does (Persian) | `assets/explain/<lesson>.json` | at most 95 signs; `check-explain.py --add` writes the empty lines for you |
-| Aim, do, check | `assets/brief.js` | [the rules of a pilot's checklist](https://arashabadi.github.io/patoq/contributors.html#clear-words) |
-| Jokes | `assets/jokes.js` | kind, short, never about a person or a group |
+| Notes under hard passages | `notes` in `mirza.json` | one sentence, at most 170 signs, from daily life; then an example. `"section+1"` stands under the second step |
+| Aim, do, check | `checklist` in `mirza.json` | [the rules of a pilot's checklist](https://arashabadi.github.io/patoq/contributors.html#clear-words) |
+| Jokes | `jokes` in `mirza.json` | kind, short, never about a person or a group |
+| What each line of code does (Persian) | `explain.json` | at most 95 signs; `tools/check-explain.py --add` writes the empty lines for you |
 
-He explains. He never replaces the correct text, and he never moves while the reader scrolls.
+Words that fit every lesson are in `book/shared/`. He explains. He never replaces the correct text, and he never moves while the reader scrolls.
 
 ## Words
 
@@ -80,7 +93,7 @@ He explains. He never replaces the correct text, and he never moves while the re
 - Both languages. The Persian is warm and spoken, without vowel marks. A technical word comes in Persian and once in English: نرمال‌سازی (normalization). If you know one language, write that one and say so.
 - A source for every fact, linked where the reader needs it.
 - No copied text or picture, unless its licence allows it. Then name the source and the licence.
-- No patient data, phone number or anything private. Everything here is public, for ever.
+- Nothing private, about you or anybody else. Everything here is public, for ever: [PRIVACY.md](PRIVACY.md).
 
 ## Screens
 
@@ -90,38 +103,65 @@ Try every change on a narrow window (390 pixels) and on a wide one, in both lang
 
 Use one of [the two forms](https://github.com/arashabadi/patoq/issues/new/choose). One issue, one thing. A good issue has the address of the page, the sentence or the picture, what you expected, and, if it looks broken, your device and browser. For a new idea: what will the reader be able to do afterwards?
 
+## Stay close to main
+
+The book moves quickly, so an old copy grows apart from it in days. Small and fresh work is merged first.
+
+**Before you begin, and again before you open the pull request:** press “Sync fork” on the page of your fork, or
+
+```bash
+git remote add upstream https://github.com/arashabadi/patoq.git    # only the first time
+git fetch upstream
+git switch my-change
+git merge upstream/main
+python3 tools/notebooks.py && python3 tools/read.py --write-map     # makes the notebooks and the map again
+```
+
+- One pull request, one section. Open it early as a draft: then nobody builds the same thing, and we can help.
+- A conflict in `notebooks/`, `book/README.md` or a `results.json` needs no thinking. Take the version of `main`, then let the tools write them again.
+- Is your copy from before version 1.4.0? The folders were different then. [This table](#where-things-went) says where each thing is now.
+- Leave the version, `CHANGELOG.md` and the history alone. Everybody would change the same lines.
+- Tick “Allow edits by maintainers”. If only a small thing is missing, we add it ourselves instead of sending you back.
+- Is your copy too old to join? Send it anyway and say on which version it stands. We carry the idea over, and your name with it.
+
+### Your name
+
+GitHub lists you among the [contributors](https://github.com/arashabadi/patoq/graphs/contributors) when a commit with an address of your account arrives in `main`. GitHub’s private address counts ([how to set it](PRIVACY.md#your-own-name)). For maintainers: use “Squash and merge”, which keeps the author of the pull request. If you finish or carry over somebody’s work, end the message with their line, with the address they chose themselves:
+
+```text
+Co-authored-by: Name <ID+NAME@users.noreply.github.com>
+```
+
 ## A pull request
 
 Before you open it
 
 - [ ] it does one thing, on a branch of its own, and the title says it as an order: “Explain normalization with baskets”;
 - [ ] for a new section or lesson, there is an issue where we agreed on it;
-- [ ] `scripts/check.sh` ends with “All good”;
+- [ ] `tools/check.sh` ends with “All good”;
 - [ ] you looked at the page on a phone width, in both languages;
-- [ ] you read your own diff once, line by line, and nothing private is in it;
+- [ ] your branch holds the newest `main`;
+- [ ] you read your own diff once, line by line, and it keeps [PRIVACY.md](PRIVACY.md);
 - [ ] if an AI helped, you checked every sentence and every number yourself, and you say so.
 
 In the text, answer three questions: what changes for the reader, how you checked it, and what you are not sure about. Add a picture of the page if it looks different.
 
-GitHub then runs the same checks. We read the change, perhaps ask something, and merge it. A maintainer writes the version and the history: `assets/book-head.html`, `CHANGELOG.md` and the end of `contributors.qmd`.
+GitHub then runs the same checks. We read the change, perhaps ask something, and merge it. A maintainer writes the version and the history ([how](AGENTS.md#versions)).
 
-## Where things are
+## Where things went
 
-| You want to change | Open |
+Until version 1.3 one lesson was spread over ten places. Now it is one folder.
+
+| Before | Now |
 | --- | --- |
-| The words of a lesson | `<lesson>.qmd`, outside the blocks marked `written by scripts/sync-code.py` |
-| The code of a lesson | `lessons/<lesson>/`, or its notebook in `notebooks/` |
-| What the code printed | nothing by hand: `check-notebooks.py --save <lesson>` writes `outputs.json` |
-| The experiments | `lessons/<lesson>/try.json` |
-| The versions of the tools | `envs/*.yml` |
-| A picture that moves | `assets/figures.js`, `assets/nf-figures.js`, `assets/spatial-figures.js` |
-| The practice terminals | `assets/shell-labs.js`, `assets/shell-core.js`, `assets/nf-labs.js` |
-| How pictures and code stand on the page | `assets/lesson.js`, `assets/code.js`, `assets/book.css` |
-| Mirza | `assets/mirza.js`, and his words in the table above |
-| The questions and the games | `assets/quiz.js`, `assets/games.js` |
-| The contents, the header, the languages | `assets/book.js` and `_quarto.yml` |
-| The Markdown and PDF files, `/en/` and `/fa/` | `scripts/downloads.ts` |
+| `terminal.qmd` | `book/2-workbench/1-terminal/text.qmd` |
+| `lessons/terminal/*` | `code/` in the same folder |
+| `lessons/terminal/outputs.json`, `try.json` | `results.json`, `experiments.json` in the same folder |
+| `assets/simple.js`, `brief.js`, `jokes.js`, `quiz.js` | `mirza.json` in the same folder |
+| `assets/explain/terminal.json` | `explain.json` in the same folder |
+| `assets/*.js`, `*.css`, `images/`, `_quarto.yml` | `site/` |
+| `scripts/`, `_review/`, `envs/`, `DEVELOPING.md` | `tools/` |
 
-[DEVELOPING.md](DEVELOPING.md) says how to prepare your computer and what each check does.
+[tools/README.md](tools/README.md) says how to prepare your computer and what each check does. [site/README.md](site/README.md) says which script does what on a page.
 
 Be kind. Everybody here is learning.

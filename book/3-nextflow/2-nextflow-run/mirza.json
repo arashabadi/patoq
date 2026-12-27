@@ -1,0 +1,401 @@
+{
+ "notes": {
+  "work-folder": {
+   "en": [
+    "Every task cooks in its own small kitchen and leaves everything standing there.",
+    "Something burned? Do not ask the whole restaurant. Go into that one kitchen and read the note on the wall: .command.err."
+   ],
+   "fa": [
+    "هر کار توی آشپزخونه کوچیک خودش می‌پزه و همه‌چیز رو همون‌جا ول می‌کنه.",
+    "چیزی سوخته؟ از کل رستوران نپرس. برو توی همون آشپزخونه و یادداشت روی دیوار رو بخون: ‎.command.err"
+   ]
+  }
+ },
+ "checklist": {
+  "part-1": {
+   "en": [
+    "You run a pipeline and look inside it.",
+    "Do the five steps in order.",
+    "You cannot break this screen. It is a copy."
+   ],
+   "fa": [
+    "یه گردش کار رو اجرا می‌کنی و توش رو می‌بینی.",
+    "پنج قدم رو به ترتیب انجام بده.",
+    "این صفحه خراب نمی‌شه. فقط یه نمونه‌ست."
+   ]
+  },
+  "hello": {
+   "en": [
+    "One command starts the pipeline.",
+    "Change the words between the quotes. Push Enter.",
+    "The result must contain your words."
+   ],
+   "fa": [
+    "یه فرمان گردش کار رو شروع می‌کنه.",
+    "کلمه‌های داخل گیومه رو عوض کن. اینتر رو بزن.",
+    "نتیجه باید کلمه‌های تو رو داشته باشه."
+   ]
+  },
+  "work-folder": {
+   "en": [
+    "Each task has its own folder.",
+    "Read the short code in the brackets. Open that folder in “work”.",
+    "Find the file .command.sh. It contains the exact command."
+   ],
+   "fa": [
+    "هر کار پوشه خودش رو داره.",
+    "کد کوتاه داخل کروشه رو بخون. همون پوشه رو توی work باز کن.",
+    "فایل .command.sh رو پیدا کن. فرمان دقیق اونجاست."
+   ]
+  },
+  "many-inputs": {
+   "en": [
+    "One step can run many times.",
+    "Push Enter. Count the tasks.",
+    "Three lines in the table must give three tasks."
+   ],
+   "fa": [
+    "یه قدم می‌تونه چند بار اجرا بشه.",
+    "اینتر رو بزن. کارها رو بشمار.",
+    "سه خط جدول باید سه تا کار بده."
+   ]
+  },
+  "resume": {
+   "en": [
+    "-resume runs only the new work.",
+    "Run the command. Then remove -resume and run it again.",
+    "With -resume, only two tasks run. Without it, five tasks run."
+   ],
+   "fa": [
+    "-resume فقط کار تازه رو اجرا می‌کنه.",
+    "فرمان رو اجرا کن. بعد -resume رو پاک کن و دوباره اجرا کن.",
+    "با -resume فقط دو کار اجرا می‌شه. بدون اون، پنج کار."
+   ]
+  },
+  "whole-pipeline": {
+   "en": [
+    "Four steps make one pipeline.",
+    "Run it. Then add --character tux and run it again.",
+    "The last two steps must wait for all the greetings."
+   ],
+   "fa": [
+    "چهار قدم یه گردش کار می‌سازن.",
+    "اجراش کن. بعد --character tux رو اضافه کن و دوباره اجرا کن.",
+    "دو قدم آخر باید منتظر همه سلام‌ها بمونن."
+   ]
+  },
+  "part-2": {
+   "en": [
+    "You change the settings. You do not change the pipeline.",
+    "Do the six steps in order.",
+    "Keep the settings in a file. Then you can use them again."
+   ],
+   "fa": [
+    "تنظیمات رو عوض می‌کنی، نه خود گردش کار رو.",
+    "شش قدم رو به ترتیب انجام بده.",
+    "تنظیمات رو توی فایل نگه دار تا دوباره به کارت بیان."
+   ]
+  },
+  "settings": {
+   "en": [
+    "Nextflow reads the file nextflow.config automatically.",
+    "Push the word “true” to turn Docker off. Run it again.",
+    "Read the error. The tool is not on this computer."
+   ],
+   "fa": [
+    "نکست فلو خودش فایل nextflow.config رو می‌خونه.",
+    "روی true بزن تا داکر خاموش بشه. دوباره اجرا کن.",
+    "خطا رو بخون. ابزار روی این کامپیوتر نیست."
+   ]
+  },
+  "defaults": {
+   "en": [
+    "A default is the value that Nextflow uses when you give no value.",
+    "Select a different animal in the file.",
+    "A value on the command line replaces the default."
+   ],
+   "fa": [
+    "پیش‌فرض مقداریه که وقتی چیزی نگی استفاده می‌شه.",
+    "توی فایل یه حیوون دیگه انتخاب کن.",
+    "مقداری که توی فرمان بنویسی جای پیش‌فرض رو می‌گیره."
+   ]
+  },
+  "profile": {
+   "en": [
+    "A profile is one name for many settings.",
+    "Run the profile “test” first.",
+    "If the test fails, do not use your own data."
+   ],
+   "fa": [
+    "پروفایل یه اسم برای چند تا تنظیمه.",
+    "اول پروفایل test رو اجرا کن.",
+    "اگه آزمایش خراب شد، سراغ داده خودت نرو."
+   ]
+  },
+  "another-machine": {
+   "en": [
+    "A second settings file changes only what is different.",
+    "Add the file with -c.",
+    "The pipeline file must stay the same."
+   ],
+   "fa": [
+    "فایل تنظیمات دوم فقط تفاوت‌ها رو عوض می‌کنه.",
+    "فایل رو با -c اضافه کن.",
+    "فایل گردش کار باید همون بمونه."
+   ]
+  },
+  "share-settings": {
+   "en": [
+    "A parameter file keeps your exact inputs.",
+    "Send the file with -params-file.",
+    "Your friend must get the same result."
+   ],
+   "fa": [
+    "فایل پارامترها ورودی‌های دقیقت رو نگه می‌داره.",
+    "فایل رو با -params-file بده.",
+    "دوستت باید به همون نتیجه برسه."
+   ]
+  },
+  "keep-results": {
+   "en": [
+    "A pointer is not a copy.",
+    "Change symlink to copy.",
+    "Do this before you delete the work folder."
+   ],
+   "fa": [
+    "اشاره‌گر با نسخه کپی فرق داره.",
+    "symlink رو به copy عوض کن.",
+    "قبل از پاک کردن پوشه work این کار رو بکن."
+   ]
+  },
+  "part-3": {
+   "en": [
+    "You find old runs and remove them safely.",
+    "Do the four steps in order.",
+    "Do a trial before each deletion."
+   ],
+   "fa": [
+    "اجراهای قدیمی رو پیدا می‌کنی و با خیال راحت پاک می‌کنی.",
+    "چهار قدم رو به ترتیب انجام بده.",
+    "قبل از هر پاک کردن، یه بار آزمایشی برو."
+   ]
+  },
+  "timeline": {
+   "en": [
+    "The timeline shows the time of each task.",
+    "Find the longest bar.",
+    "Start your improvement with that task."
+   ],
+   "fa": [
+    "نمودار زمان، مدت هر کار رو نشون می‌ده.",
+    "بلندترین نوار رو پیدا کن.",
+    "بهتر کردن رو از همون کار شروع کن."
+   ]
+  },
+  "history": {
+   "en": [
+    "Nextflow writes each run in a log.",
+    "Type nextflow log.",
+    "Find the name of the last run."
+   ],
+   "fa": [
+    "نکست فلو هر اجرا رو ثبت می‌کنه.",
+    "بنویس nextflow log.",
+    "اسم آخرین اجرا رو پیدا کن."
+   ]
+  },
+  "rehearse": {
+   "en": [
+    "-n shows what the command will remove.",
+    "Run the command with -n.",
+    "Read the list. Nothing is deleted at this time."
+   ],
+   "fa": [
+    "-n نشون می‌ده فرمان چی رو پاک می‌کنه.",
+    "فرمان رو با -n اجرا کن.",
+    "فهرست رو بخون. هنوز چیزی پاک نشده."
+   ]
+  },
+  "clean-up": {
+   "en": [
+    "WARNING: -f deletes the folders. You cannot get them back.",
+    "Make sure that your results are copies. Then change -n to -f.",
+    "You cannot use -resume with a deleted run."
+   ],
+   "fa": [
+    "هشدار: -f پوشه‌ها رو پاک می‌کنه و دیگه برنمی‌گردن.",
+    "مطمئن شو نتیجه‌هات کپی واقعین. بعد -n رو به -f عوض کن.",
+    "اجرای پاک‌شده دیگه با -resume ادامه پیدا نمی‌کنه."
+   ]
+  },
+  "part-4": {
+   "en": [
+    "You run a pipeline that a different person made.",
+    "Do the two steps in order.",
+    "Use only a source that you trust."
+   ],
+   "fa": [
+    "گردش کاری رو اجرا می‌کنی که یکی دیگه ساخته.",
+    "دو قدم رو به ترتیب انجام بده.",
+    "فقط از منبعی استفاده کن که بهش اعتماد داری."
+   ]
+  },
+  "from-github": {
+   "en": [
+    "Nextflow can get a pipeline from GitHub.",
+    "Type the owner and the name of the repository.",
+    "The first run also gets the files. It is slower."
+   ],
+   "fa": [
+    "نکست فلو می‌تونه گردش کار رو از گیت‌هاب بگیره.",
+    "اسم صاحب مخزن و خود مخزن رو بنویس.",
+    "اجرای اول فایل‌ها رو هم می‌گیره. کندتره."
+   ]
+  },
+  "pin-a-version": {
+   "en": [
+    "A version number gives you the same code each time.",
+    "Add -r v1.3 to the command.",
+    "Write the version in your paper."
+   ],
+   "fa": [
+    "شماره نسخه هر بار همون کد رو بهت می‌ده.",
+    "-r v1.3 رو به فرمان اضافه کن.",
+    "نسخه رو توی مقاله‌ات بنویس."
+   ]
+  },
+  "your-computer": {
+   "en": [
+    "You do the same steps on your computer.",
+    "Install Java first. Then type the commands one at a time.",
+    "Run nextflow info. It must show a version."
+   ],
+   "fa": [
+    "همین قدم‌ها رو روی کامپیوتر خودت انجام می‌دی.",
+    "اول جاوا رو نصب کن. بعد فرمان‌ها رو یکی‌یکی بنویس.",
+    "nextflow info رو اجرا کن. باید شماره نسخه رو نشون بده."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Nothing can break here. Finally a place for me.",
+   "fa": "اینجا هیچی خراب نمی‌شه. بالاخره یه جا برای من!"
+  },
+  "work-folder": {
+   "en": "Every task has its own room. I shared mine with three brothers.",
+   "fa": "هر کاری اتاق خودش رو داره، ما چهار نفر تو یه اتاق بودیم!"
+  },
+  "many-inputs": {
+   "en": "You did not write a loop. Take a bow.",
+   "fa": "یه حلقه هم ننوشتی! تعظیم کن، تشویقت کنیم."
+  },
+  "resume": {
+   "en": "It remembers. My barber still asks my name.",
+   "fa": "این یادش می‌مونه، آرایشگرم هنوز اسمم رو می‌پرسه!"
+  },
+  "whole-pipeline": {
+   "en": "Four steps, and at the end a turkey talks. Science!",
+   "fa": "چهار قدم، آخرش هم یه بوقلمون حرف می‌زنه. علم همینه!"
+  },
+  "settings": {
+   "en": "Turn Docker off. Go on. I will hide behind the turkey.",
+   "fa": "داکر رو خاموش کن ببین چی می‌شه! من پشت بوقلمون قایم می‌شم."
+  },
+  "defaults": {
+   "en": "Defaults: decisions made by someone who went home early.",
+   "fa": "پیش‌فرض یعنی یکی قبلا جات فکر کرده. خدا خیرش بده!"
+  },
+  "profile": {
+   "en": "Test first. My tailor learned this after the wedding.",
+   "fa": "اول امتحان کن! خیاطم این رو بعد از عروسی فهمید."
+  },
+  "another-machine": {
+   "en": "No Docker? No panic. Conda knows a cousin.",
+   "fa": "داکر نداری؟ نترس، کاندا هم آشنا داره!"
+  },
+  "share-settings": {
+   "en": "One small file instead of a two-metre command.",
+   "fa": "یه فایل کوچیک، به‌جای یه فرمان دو متری!"
+  },
+  "keep-results": {
+   "en": "A pointer is a promise. A copy is dinner.",
+   "fa": "لینک یعنی قول، کپی یعنی خود شام!"
+  },
+  "timeline": {
+   "en": "The longest bar pays for lunch.",
+   "fa": "هر کی میله‌اش درازتره، ناهار رو حساب کنه!"
+  },
+  "history": {
+   "en": "It keeps a diary. I burned mine.",
+   "fa": "این دفتر خاطرات داره. مال خودم رو سوزوندم!"
+  },
+  "rehearse": {
+   "en": "Rehearse the goodbye. Then say it.",
+   "fa": "اول تمرین خداحافظی، بعد خداحافظی!"
+  },
+  "clean-up": {
+   "en": "Gone is gone. Even I cannot moustache it back.",
+   "fa": "رفت که رفت! با سبیل من هم برنمی‌گرده."
+  },
+  "from-github": {
+   "en": "No download button. It feels like stealing. It is not.",
+   "fa": "دکمه دانلود نداره. حس دزدی می‌ده، ولی حلاله!"
+  },
+  "pin-a-version": {
+   "en": "\"The newest\" today is \"the old one\" next Tuesday.",
+   "fa": "«جدیدترین» امروز، سه‌شنبه دیگه می‌شه قدیمی!"
+  },
+  "your-computer": {
+   "en": "Now at your place. I will bring the turkey.",
+   "fa": "حالا خونه شما. بوقلمون رو من میارم!"
+  }
+ },
+ "questions": [
+  {
+   "section": "work-folder",
+   "en": [
+    "A task failed. Where do you look first?",
+    "In its own work folder",
+    "In the results folder",
+    "On the internet"
+   ],
+   "fa": [
+    "یه کار خراب شده. اول کجا رو نگاه می‌کنی؟",
+    "پوشه کار خودش",
+    "پوشه نتیجه‌ها",
+    "اینترنت"
+   ]
+  },
+  {
+   "section": "resume",
+   "en": [
+    "Three greetings were done, then you added two. With -resume, how many run?",
+    "Two",
+    "Five",
+    "None"
+   ],
+   "fa": [
+    "سه تا سلام انجام شده بود و دو تا اضافه کردی. با -resume چند تا اجرا می‌شه؟",
+    "دو تا",
+    "پنج تا",
+    "هیچی"
+   ]
+  },
+  {
+   "section": "pin-a-version",
+   "en": [
+    "Why do you write -r v1.3?",
+    "To get the same code next year",
+    "To run faster",
+    "To save disk space"
+   ],
+   "fa": [
+    "چرا می‌نویسیم -r v1.3؟",
+    "که سال بعد هم همون کد رو بگیریم",
+    "که سریع‌تر اجرا بشه",
+    "که جا کمتر بگیره"
+   ]
+  }
+ ]
+}

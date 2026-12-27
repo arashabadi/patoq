@@ -1,0 +1,134 @@
+---
+name: ["Questions", "سوال‌ها"]
+title: "What do you want to know? | دوست داری چی بدونی؟"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [What do you want to know?]{lang=en} [دوست داری چی بدونی؟]{lang=fa}
+
+[Choose a subject, then a question. Every one of them starts from zero.]{lang=en} [یه موضوع انتخاب کن، بعد یه سوال. هر کدوم رو می‌تونی از صفر شروع کنی.]{lang=fa}
+
+:::: {.findable .questions}
+
+## [Where to start]{lang=en} [از کجا شروع کنم؟]{lang=fa}
+
+- [[What does each row in my table represent?]{lang=en} [هر ردیف جدولم نشون‌دهنده چیه؟]{lang=fa}](omics-data.qmd)
+- [[Do more cells mean more independent samples?]{lang=en} [سلول بیشتر یعنی نمونه مستقل بیشتر؟]{lang=fa}](spatial-python.qmd#cells-or-animals)
+- [[Why do repeated measurements disagree?]{lang=en} [چرا هر بار اندازه می‌گیرم یه عدد دیگه می‌بینم؟]{lang=fa}](mathematics_fundamentals.qmd#uncertainty)
+- [[How do I check an AI answer before I run the code?]{lang=en} [قبل از اجرای کد چطور جواب هوش مصنوعی رو بررسی کنم؟]{lang=fa}](research-directions.qmd#check-ai)
+
+## [Living things]{lang=en} [موجودات زنده]{lang=fa}
+
+- [[How can the same DNA make an eye and a hand?]{lang=en} [چطور با یه دی‌ان‌ای (DNA) مشترک هم چشم داریم هم دست؟]{lang=fa}](biology_fundamentals.qmd)
+- [[What can one wrong letter do?]{lang=en} [یه حرف اشتباه چی کار می‌کنه؟]{lang=fa}](biology_fundamentals.qmd#from-letters-to-protein)
+- [[Why are some genes silent?]{lang=en} [چرا بعضی ژن‌ها ساکتن؟]{lang=fa}](omics-data.qmd#epigenomics)
+- [[Where do the rhythms of a cell come from?]{lang=en} [ریتم‌های سلول از کجا میان؟]{lang=fa}](modeling-simulation.qmd#systems-biology)
+- [[Why does a protein fold?]{lang=en} [چرا پروتئین تا می‌خوره؟]{lang=fa}](modeling-simulation.qmd#molecular-modeling-and-dynamics)
+- [[How do we know who is related to whom?]{lang=en} [از کجا می‌دونیم کی با کی فامیله؟]{lang=fa}](modeling-simulation.qmd#computational-ecology-evolution-and-phylogenetics)
+- [[What lives inside us, and how much of it?]{lang=en} [چه چیزهایی توی ما زندگی می‌کنن و چقدر؟]{lang=fa}](omics-data.qmd#metagenomics)
+
+## [Health]{lang=en} [سلامتی]{lang=fa}
+
+- [[My test is positive. Am I ill?]{lang=en} [جواب آزمایشم مثبته. بیمارم؟]{lang=fa}](specialized-topics.qmd#clinical-bioinformatics)
+- [[Why does one dose not suit everybody?]{lang=en} [چرا یه دوز برای همه مناسب نیست؟]{lang=fa}](specialized-topics.qmd#personalized-medicine)
+- [[How does a medicine find its place?]{lang=en} [دارو چطور جای خودش رو پیدا می‌کنه؟]{lang=fa}](modeling-simulation.qmd#computational-pharmacology-and-drug-design)
+- [[What does CRISPR really do?]{lang=en} [کریسپر واقعا چی کار می‌کنه؟]{lang=fa}](specialized-topics.qmd#genetic-engineering)
+- [[Why does an outbreak suddenly grow?]{lang=en} [چرا همه‌گیری ناگهان بزرگ می‌شه؟]{lang=fa}](modeling-simulation.qmd#mathematical-modeling-of-biological-systems)
+
+## [Data]{lang=en} [داده]{lang=fa}
+
+- [[I measured twice and got two answers. Now what?]{lang=en} [دو بار اندازه گرفتم و دو جواب شد. حالا چی؟]{lang=fa}](mathematics_fundamentals.qmd)
+- [[Is this difference real, or just luck?]{lang=en} [این تفاوت واقعیه یا فقط شانس؟]{lang=fa}](mathematics_fundamentals.qmd#signal-and-noise)
+- [[Why do big studies make false discoveries?]{lang=en} [چرا مطالعه‌های بزرگ کشف‌های اشتباه دارن؟]{lang=fa}](mathematics_fundamentals.qmd#many-tests)
+- [[What is PCA?]{lang=en} [تحلیل مولفه‌های اصلی (PCA) چیه؟]{lang=fa}](mathematics_fundamentals.qmd#pca)
+- [[What is a table of gene counts?]{lang=en} [جدول شمارش ژن‌ها چیه؟]{lang=fa}](omics-data.qmd#transcriptomics)
+- [[Is it a mutation or a reading mistake?]{lang=en} [جهشه یا خطای خوندن؟]{lang=fa}](omics-data.qmd#genomics)
+- [[Can a true chart lie?]{lang=en} [نمودار درست می‌تونه دروغ بگه؟]{lang=fa}](integrated-platforms.qmd#data-visualization-techniques)
+
+## [Computers]{lang=en} [کامپیوتر]{lang=fa}
+
+- [[What is an algorithm?]{lang=en} [الگوریتم چیه؟]{lang=fa}](computer_science_fundamentals.qmd)
+- [[How do I stop losing old versions of my work?]{lang=en} [چطور نسخه‌های قبلی کارم رو گم نکنم؟]{lang=fa}](computer_science_fundamentals.qmd#git)
+- [[I have never used a terminal. Where do I begin?]{lang=en} [تا حالا با ترمینال کار نکردم. از کجا شروع کنم؟]{lang=fa}](terminal.qmd)
+- [[I broke my file. How do I go back?]{lang=en} [فایلم رو خراب کردم. چطور برگردم؟]{lang=fa}](git-github.qmd#go-back)
+- [[What is a pull request?]{lang=en} [پول ریکوئست چیه؟]{lang=fa}](git-github.qmd#pull-requests)
+- [[Conda or Docker?]{lang=en} [کاندا یا داکر؟]{lang=fa}](conda-docker.qmd#which-one)
+- [[Why does it work on your computer and not on mine?]{lang=en} [چرا روی کامپیوتر تو کار می‌کنه و روی مال من نه؟]{lang=fa}](integrated-platforms.qmd#devops-for-bioinformatics)
+- [[Do more computers finish faster?]{lang=en} [کامپیوتر بیشتر یعنی زودتر تموم شدن؟]{lang=fa}](integrated-platforms.qmd#high-performance-computing-hpc)
+- [[How do I manage a very long analysis?]{lang=en} [یه تحلیل خیلی طولانی رو چطور مدیریت کنم؟]{lang=fa}](integrated-platforms.qmd)
+
+## [Nextflow]{lang=en} [نکست فلو]{lang=fa}
+
+- [[What is Nextflow, and why did somebody make it?]{lang=en} [نکست فلو چیه و چرا ساخته شد؟]{lang=fa}](nextflow-intro.qmd)
+- [[I only want to run a ready pipeline. How?]{lang=en} [فقط می‌خوام یه گردش کار آماده رو اجرا کنم. چطور؟]{lang=fa}](nextflow-run.qmd)
+- [[One step failed. Do I start again?]{lang=en} [یه قدم خراب شد. باید از اول شروع کنم؟]{lang=fa}](nextflow-run.qmd#resume)
+- [[How do I build my own pipeline?]{lang=en} [چطور گردش کار خودم رو بسازم؟]{lang=fa}](nextflow-build.qmd)
+- [[How do I run it on my own samples?]{lang=en} [چطور روی نمونه‌های خودم اجراش کنم؟]{lang=fa}](nextflow-real.qmd#samplesheet)
+- [[It broke. Where do I look first?]{lang=en} [خراب شد. اول کجا رو نگاه کنم؟]{lang=fa}](nextflow-real.qmd#part-2)
+- [[Can an AI agent write my pipeline?]{lang=en} [هوش مصنوعی می‌تونه گردش کارم رو بنویسه؟]{lang=fa}](nextflow-intro.qmd#a-way-to-work)
+- [[What are Conda, Docker and Git for?]{lang=en} [کاندا (Conda) و داکر (Docker) و گیت (Git) به چه دردی می‌خورن؟]{lang=fa}](nextflow-intro.qmd#four-friends)
+
+## [Tissues and cells]{lang=en} [بافت و سلول]{lang=fa}
+
+- [[What is spatial biology, and which method do I need?]{lang=en} [زیست‌شناسی فضایی چیه و کدوم روش به دردم می‌خوره؟]{lang=fa}](spatial-intro.qmd)
+- [[How small is one measurement?]{lang=en} [هر اندازه‌گیری چقدر کوچیکه؟]{lang=fa}](spatial-intro.qmd#resolution)
+- [[Two cells are side by side. Are they talking?]{lang=en} [دو سلول کنار همن. با هم حرف می‌زنن؟]{lang=fa}](spatial-python.qmd)
+- [[Where does one cell end and the next begin?]{lang=en} [یه سلول کجا تموم می‌شه و بعدی کجا شروع؟]{lang=fa}](spatial-python.qmd#spatial-foundation-labs)
+- [[Do I need more cells or more animals?]{lang=en} [سلول بیشتر لازم دارم یا حیوون بیشتر؟]{lang=fa}](spatial-python.qmd#cells-or-animals)
+- [[How does a crowd of cells change from day to day?]{lang=en} [جمعیت سلول‌ها از روزی به روز دیگه چطور تغییر می‌کنه؟]{lang=fa}](optimal-transport.qmd)
+
+## [AI]{lang=en} [هوش مصنوعی]{lang=fa}
+
+- [[Did the model learn, or only memorise?]{lang=en} [مدل یاد گرفته یا فقط حفظ کرده؟]{lang=fa}](specialized-topics.qmd#artificial-intelligence)
+- [[If AI does the work, what should I learn?]{lang=en} [اگه هوش مصنوعی کار رو انجام می‌ده، من چی یاد بگیرم؟]{lang=fa}](research-directions.qmd)
+- [[How do I test a clever model?]{lang=en} [یه مدل باهوش رو چطور امتحان کنم؟]{lang=fa}](research-directions.qmd#the-lazy-guess)
+
+::::
+
+:::::
+
+::::: {.plain}
+
+## [Your question is not here? Ask it.]{lang=en} [سوالت اینجا نیست؟ بپرس.]{lang=fa} {#ask}
+
+[Write a question, a correction or an idea. We turn it into a ready note, called an issue, on [GitHub](https://github.com/arashabadi/patoq/issues), the place where this book is made. You need a free account. [Your first time? Four steps.](suggest.qmd)]{lang=en} [سوال، اصلاح یا پیشنهادت رو بنویس. ما اون رو به یه یادداشت آماده (issue) توی [گیت‌هاب](https://github.com/arashabadi/patoq/issues) تبدیل می‌کنیم؛ جایی که این کتاب ساخته می‌شه. یه حساب رایگان لازم داری. [بار اولته؟ چهار قدم.](suggest.qmd)]{lang=fa}
+
+```{=html}
+<form class="tell">
+<fieldset><legend><span lang="en">What is it?</span><span lang="fa">چیه؟</span></legend><label><input type="radio" name="kind" value="fix"><span><span lang="en">Something is wrong</span><span lang="fa">چیزی اشتباهه</span></span></label><label><input type="radio" name="kind" value="idea"><span><span lang="en">I have an idea</span><span lang="fa">پیشنهادی دارم</span></span></label><label><input type="radio" name="kind" value="ask" checked><span><span lang="en">I have a question</span><span lang="fa">سوالی دارم</span></span></label></fieldset>
+<label><span lang="en">Which page?</span><span lang="fa">کدوم صفحه؟</span><select name="page"></select></label>
+<label><span lang="en">What did you see?</span><span lang="fa">چی دیدی؟</span><textarea name="what" rows="3" maxlength="450"></textarea></label>
+<label><span lang="en">What do you suggest? You can leave this empty.</span><span lang="fa">چه پیشنهادی داری؟ می‌تونی خالی بذاری.</span><textarea name="idea" rows="2" maxlength="350"></textarea></label>
+<div><a class="lb-enter" target="_blank" rel="noopener" href="https://github.com/arashabadi/patoq/issues/new"><span lang="en">Open it on GitHub</span><span lang="fa">توی گیت‌هاب بازش کن</span></a><p><span lang="en">GitHub shows your note, ready to send. Look at it and press the last button there. It will be public, so leave out phone numbers, patient data and anything private.</span><span lang="fa">گیت‌هاب یادداشتت رو آماده نشون می‌ده. نگاهش کن و دکمه آخر رو همون‌جا بزن. یادداشت عمومیه، پس شماره تلفن، داده بیمار و هر چیز خصوصی رو ننویس.</span></p></div>
+</form>
+```
+
+:::::
+
+<details class="more" id="projects"><summary>[Eleven small exercises]{lang=en} [یازده تا تمرین کوچیک]{lang=fa}</summary>
+
+- [**Biology.** Take one figure from a paper. What was measured, on how many animals or people, and compared with what? Then write one other explanation for the same picture.]{lang=en} [**زیست‌شناسی.** یه شکل از یه مقاله بردار. چی اندازه گرفته شده، روی چند تا حیوون یا آدم و در مقایسه با چی؟ بعد یه توضیح دیگه برای همون شکل بنویس.]{lang=fa}
+- [**Numbers.** Measure anything ten times, even your walk to the bus. Draw every point, not only the average. Would you have guessed the spread?]{lang=en} [**عددها.** یه چیزی رو ده بار اندازه بگیر، حتی راهت تا ایستگاه اتوبوس. همه نقطه‌ها رو بکش، نه فقط میانگین رو. فکر می‌کردی این‌قدر پخش باشن؟]{lang=fa}
+- [**Computing.** Load a small table, find one mistake in it and draw one plot. Now ask a friend to repeat it from your notes, without your help.]{lang=en} [**محاسبات.** یه جدول کوچیک باز کن، یه اشتباه توش پیدا کن و یه نمودار بکش. حالا از دوستت بخواه فقط از روی نوشته‌هات تکرارش کنه، بدون کمک تو.]{lang=fa}
+- [**DNA and differences.** Pick one difference that a program reported and look at the reads behind it. How many reads support it? What if you were stricter?]{lang=en} [**دی‌ان‌ای و تفاوت‌ها.** یکی از تفاوت‌هایی رو که برنامه گزارش کرده بردار و خوانش‌های پشتش رو ببین. چند تا خوانش تاییدش می‌کنن؟ اگه سخت‌گیرتر بودی چی؟]{lang=fa}
+- [**Genes at work.** Compare one gene between two groups in a small public study. Count the samples before you count the cells.]{lang=en} [**ژن‌ها سر کار.** توی یه مطالعه عمومی کوچیک، یه ژن رو بین دو گروه مقایسه کن. قبل از شمردن سلول‌ها، نمونه‌ها رو بشمار.]{lang=fa}
+- [**Proteins and small molecules.** Find the empty places in a protein table. Was the protein absent, or did the machine miss it?]{lang=en} [**پروتئین‌ها و مولکول‌های کوچیک.** جاهای خالی یه جدول پروتئین رو پیدا کن. پروتئین واقعا نبوده یا دستگاه ندیدتش؟]{lang=fa}
+- [**Shapes of molecules.** Put a predicted structure beside a measured one. Where do they disagree, and did the model warn you there?]{lang=en} [**شکل مولکول‌ها.** یه ساختار پیش‌بینی‌شده رو بذار کنار ساختار اندازه‌گیری‌شده. کجا با هم فرق دارن؟ خود مدل اونجا بهت هشدار داده بود؟]{lang=fa}
+- [**Tissues.** Count the neighbours of one cell type at two distances. Report both numbers.]{lang=en} [**بافت‌ها.** همسایه‌های یه نوع سلول رو توی دو فاصله مختلف بشمار و هر دو عدد رو بگو.]{lang=fa}
+- [**Models.** Build the smallest feedback loop you can. Change one number until it behaves differently. What could you measure to find out who is right?]{lang=en} [**مدل‌ها.** ساده‌ترین حلقه بازخوردی رو که می‌تونی بساز. یه عدد رو اون‌قدر عوض کن تا رفتارش فرق کنه. چی رو اندازه بگیری تا معلوم بشه حق با کدومه؟]{lang=fa}
+- [**Evolution and communities.** Make a small family tree of species, then leave one out. Did the rest stay in place?]{lang=en} [**تکامل و جمعیت‌ها.** یه درخت خانوادگی کوچیک از چند گونه بساز، بعد یکی رو حذف کن. بقیه سر جاشون موندن؟]{lang=fa}
+- [**Designing something new.** Before you rank designs by score, write down what success would look like in the lab.]{lang=en} [**ساختن چیزهای تازه.** قبل از اینکه طرح‌ها رو با امتیاز مرتب کنی، بنویس توی آزمایشگاه موفقیت یعنی چی.]{lang=fa}
+
+</details>
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/suggest.js" defer></script><script src="assets/lesson.js" defer></script>
+```

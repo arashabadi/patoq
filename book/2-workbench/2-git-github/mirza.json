@@ -1,0 +1,319 @@
+{
+ "notes": {
+  "choose": {
+   "en": [
+    "Before the family photo you tell people to stand together. Only those in front of the camera will be in it.",
+    "git add calls them to the front. git commit presses the button. Whoever is still in the kitchen is not in the picture."
+   ],
+   "fa": [
+    "قبل از عکس خانوادگی می‌گی بیاین وایستین. فقط اونایی که جلوی دوربینن توی عکس میفتن.",
+    "git add صداشون می‌کنه جلو. git commit دکمه رو می‌زنه. اونی که هنوز توی آشپزخونه‌ست توی عکس نیست."
+   ]
+  },
+  "two-stories": {
+   "en": [
+    "Two people corrected the same sentence in the same letter. Git will not guess who is right. It asks you.",
+    "It is not a fault. It puts both sentences side by side and waits. Keep one, or write a third."
+   ],
+   "fa": [
+    "دو نفر یه جمله از یه نامه رو اصلاح کردن. گیت حدس نمی‌زنه حق با کیه. از تو می‌پرسه.",
+    "این خطا نیست. هر دو جمله رو کنار هم می‌ذاره و صبر می‌کنه. یکی رو نگه دار، یا سومی رو بنویس."
+   ]
+  }
+ },
+ "checklist": {
+  "start-a-diary": {
+   "en": [
+    "Git starts to watch one folder.",
+    "Go to the project folder. Then type git init.",
+    "Type git status. Git must answer without an error."
+   ],
+   "fa": [
+    "گیت شروع می‌کنه به نگاه کردن یه پوشه.",
+    "برو توی پوشه پروژه. بعد بنویس git init.",
+    "بنویس git status. گیت باید بدون خطا جواب بده."
+   ]
+  },
+  "choose": {
+   "en": [
+    "The staging area holds the next commit.",
+    "Add only the files that belong together.",
+    "Read the middle column before you commit."
+   ],
+   "fa": [
+    "جای آماده‌سازی، ثبت بعدی رو نگه می‌داره.",
+    "فقط فایل‌هایی رو اضافه کن که به هم ربط دارن.",
+    "قبل از ثبت ستون وسط رو بخون."
+   ]
+  },
+  "take-the-photo": {
+   "en": [
+    "A commit saves the state of your files.",
+    "Write why you made the change. Use -m for the message.",
+    "Type git log --oneline. Your message must be at the top."
+   ],
+   "fa": [
+    "کامیت حالت فایل‌هات رو ثبت می‌کنه.",
+    "بنویس چرا عوضش کردی. برای پیام از -m استفاده کن.",
+    "بنویس git log --oneline. پیامت باید اون بالا باشه."
+   ]
+  },
+  "see-the-change": {
+   "en": [
+    "The diff shows each line that changed.",
+    "Read the diff before each commit.",
+    "You must know the reason for each line."
+   ],
+   "fa": [
+    "دستور diff هر خطی رو که عوض شده نشون می‌ده.",
+    "قبل از هر ثبت diff رو بخون.",
+    "باید دلیل هر خط رو بدونی."
+   ]
+  },
+  "go-back": {
+   "en": [
+    "Git can bring back the last saved version.",
+    "Make sure that you do not need the new text. Then use git restore.",
+    "Open the file. Read it."
+   ],
+   "fa": [
+    "گیت می‌تونه آخرین نسخه ثبت‌شده رو برگردونه.",
+    "مطمئن شو متن تازه رو لازم نداری. بعد از git restore استفاده کن.",
+    "فایل رو باز کن و بخون."
+   ]
+  },
+  "leave-things-out": {
+   "en": [
+    "The .gitignore file keeps data and secrets out of Git.",
+    "Write one name or one pattern on each line.",
+    "Type git status. The ignored files must not be in the list."
+   ],
+   "fa": [
+    "فایل .gitignore داده و راز رو از گیت دور نگه می‌داره.",
+    "توی هر خط یه اسم یا یه الگو بنویس.",
+    "بنویس git status. فایل‌های نادیده نباید توی فهرست باشن."
+   ]
+  },
+  "a-second-road": {
+   "en": [
+    "A branch lets you test an idea safely.",
+    "Make the branch before you change the files.",
+    "Go back to main. The old files must be the same."
+   ],
+   "fa": [
+    "شاخه می‌ذاره یه ایده رو با خیال راحت امتحان کنی.",
+    "قبل از عوض کردن فایل‌ها شاخه رو بساز.",
+    "برگرد به main. فایل‌های قبلی باید همون باشن."
+   ]
+  },
+  "join-the-roads": {
+   "en": [
+    "A merge adds the work of one branch to another.",
+    "Go to main first. Then merge the branch.",
+    "Run your test again after the merge."
+   ],
+   "fa": [
+    "ادغام کار یه شاخه رو به یکی دیگه اضافه می‌کنه.",
+    "اول برو روی main. بعد شاخه رو ادغام کن.",
+    "بعد از ادغام آزمایشت رو دوباره اجرا کن."
+   ]
+  },
+  "two-stories": {
+   "en": [
+    "A conflict means that two branches changed the same line.",
+    "Write the correct text. Delete the three marks. Then add and commit.",
+    "Look for <<<<<<< in the file. It must not be there."
+   ],
+   "fa": [
+    "تداخل یعنی دو شاخه یه خط رو عوض کردن.",
+    "متن درست رو بنویس. سه علامت رو پاک کن. بعد add و commit.",
+    "توی فایل دنبال <<<<<<< بگرد. نباید باشه."
+   ]
+  },
+  "take-it-back": {
+   "en": [
+    "A revert cancels one old commit with a new commit.",
+    "Find the code of the commit. Then use git revert.",
+    "The log must show the two commits."
+   ],
+   "fa": [
+    "دستور revert یه ثبت قدیمی رو با یه ثبت تازه لغو می‌کنه.",
+    "کد ثبت رو پیدا کن. بعد git revert رو بزن.",
+    "گزارش باید هر دو ثبت رو نشون بده."
+   ]
+  },
+  "send-it": {
+   "en": [
+    "A push copies your commits to GitHub.",
+    "Commit first. Then type git push.",
+    "Open the page on GitHub. Find your last message."
+   ],
+   "fa": [
+    "دستور push ثبت‌هات رو به گیت‌هاب می‌فرسته.",
+    "اول ثبت کن. بعد بنویس git push.",
+    "صفحه گیت‌هاب رو باز کن. آخرین پیامت رو پیدا کن."
+   ]
+  },
+  "get-it-back": {
+   "en": [
+    "A clone copies the full history to a computer.",
+    "Clone the project. Then read its README.",
+    "Type git log. All commits must be there."
+   ],
+   "fa": [
+    "دستور clone کل تاریخچه رو به یه کامپیوتر میاره.",
+    "پروژه رو clone کن. بعد README رو بخون.",
+    "بنویس git log. همه ثبت‌ها باید باشن."
+   ]
+  },
+  "pull-requests": {
+   "en": [
+    "A pull request asks other people to accept your change.",
+    "Use one branch for one idea. Explain the reason.",
+    "All checks must be green before the merge."
+   ],
+   "fa": [
+    "پول ریکوئست از بقیه می‌خواد تغییرت رو قبول کنن.",
+    "برای هر ایده یه شاخه بساز. دلیلش رو توضیح بده.",
+    "قبل از ادغام همه بررسی‌ها باید سبز باشن."
+   ]
+  },
+  "your-computer": {
+   "en": [
+    "Git needs your name and your address one time.",
+    "Type the three commands. Use your own data.",
+    "Type git config --list. Read your name."
+   ],
+   "fa": [
+    "گیت یه بار اسم و ایمیلت رو لازم داره.",
+    "سه فرمان رو بنویس. اطلاعات خودت رو بذار.",
+    "بنویس git config --list. اسمت رو بخون."
+   ]
+  },
+  "sheet": {
+   "en": [
+    "This list helps you when you have a problem.",
+    "Find your problem. Then use the command beside it.",
+    "Type git status before the command and after it."
+   ],
+   "fa": [
+    "این فهرست وقتی به مشکل خوردی کمکت می‌کنه.",
+    "مشکلت رو پیدا کن. بعد فرمان کنارش رو بزن.",
+    "قبل و بعد از فرمان git status رو بزن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "thesis_final_final2_REAL.docx. We need to talk.",
+   "fa": "پایان‌نامه_نهایی_نهایی۲_واقعی! باید با هم حرف بزنیم."
+  },
+  "start-a-diary": {
+   "en": "Dear diary, today I made a folder.",
+   "fa": "دفتر عزیزم، امروز یه پوشه ساختم!"
+  },
+  "choose": {
+   "en": "You two, closer. You in the back, not this time.",
+   "fa": "شما دو تا بیاین جلو. تو عقبی، این بار نه!"
+  },
+  "take-the-photo": {
+   "en": "Say cheese. No, not \"update\". Say something useful.",
+   "fa": "بگو سیب! «به‌روزرسانی» نه، یه حرف به‌دردبخور بزن."
+  },
+  "see-the-change": {
+   "en": "Plus is new, minus is gone. If only my diet had this.",
+   "fa": "مثبت اومده، منفی رفته. کاش رژیمم هم diff داشت!"
+  },
+  "go-back": {
+   "en": "Breathe. I also once deleted my moustache.",
+   "fa": "نفس بکش! من هم یه بار سبیلم رو پاک کردم."
+  },
+  "leave-things-out": {
+   "en": "Passwords in Git? I did not see that. Everybody else did.",
+   "fa": "رمز توی گیت؟ من که ندیدم، ولی بقیه دیدن!"
+  },
+  "a-second-road": {
+   "en": "Get lost safely. The old road waits for you.",
+   "fa": "با خیال راحت گم شو! جاده قبلی سر جاشه."
+  },
+  "join-the-roads": {
+   "en": "Two roads, one wedding. No relatives were harmed.",
+   "fa": "دو تا راه به هم رسیدن. ایشالا مبارکشون باد!"
+  },
+  "two-stories": {
+   "en": "He says fine, she says ill. The mouse has no comment.",
+   "fa": "یکی می‌گه خوبه، یکی می‌گه مریضه. موشه خودش ساکته!"
+  },
+  "take-it-back": {
+   "en": "I was wrong, and I wrote it down. Very mature.",
+   "fa": "اشتباه کردم، ثبتش هم کردم. ببین چه بالغ شدم!"
+  },
+  "send-it": {
+   "en": "Coffee falls on laptops. It has not yet reached GitHub.",
+   "fa": "چایی می‌ریزه رو لپ‌تاپ، ولی دستش به گیت‌هاب نمی‌رسه!"
+  },
+  "get-it-back": {
+   "en": "New laptop, same diary. Even the embarrassing parts.",
+   "fa": "لپ‌تاپ نو، دفتر همون. حتی جاهای خجالت‌آورش!"
+  },
+  "pull-requests": {
+   "en": "\"May I?\" is the whole secret of teamwork.",
+   "fa": "کل راز کار گروهی یه کلمه‌ست: «اجازه هست؟»"
+  },
+  "your-computer": {
+   "en": "Tell Git your name. Otherwise I sign for you.",
+   "fa": "اسمت رو به گیت بگو، وگرنه من به‌جات امضا می‌کنم!"
+  },
+  "sheet": {
+   "en": "For two in the morning. You will thank me at three.",
+   "fa": "برای ساعت دو نصفه‌شبه. ساعت سه دعام می‌کنی!"
+  }
+ },
+ "questions": [
+  {
+   "section": "go-back",
+   "en": [
+    "You wrote for an hour, saved nothing in Git, then typed git restore. Where is the text?",
+    "Gone for good",
+    "In git log",
+    "On GitHub"
+   ],
+   "fa": [
+    "یه ساعت نوشتی، توی گیت ثبت نکردی، بعد git restore زدی. متن کجاست؟",
+    "برای همیشه رفت",
+    "توی git log",
+    "توی گیت‌هاب"
+   ]
+  },
+  {
+   "section": "leave-things-out",
+   "en": [
+    "You committed a password, then deleted the file. Is it safe now?",
+    "No, it is still in the history",
+    "Yes, the file is gone",
+    "Yes, after git push"
+   ],
+   "fa": [
+    "رمز رو ثبت کردی و بعد فایل رو پاک کردی. حالا امنه؟",
+    "نه، هنوز توی تاریخچه‌ست",
+    "آره، فایل رفته",
+    "آره، بعد از git push"
+   ]
+  },
+  {
+   "section": "two-stories",
+   "en": [
+    "Git reports a conflict. What is your job?",
+    "Write the correct text and remove the marks",
+    "Delete the repository",
+    "Push with --force"
+   ],
+   "fa": [
+    "گیت می‌گه تداخل داریم. کار تو چیه؟",
+    "متن درست رو بنویسی و علامت‌ها رو پاک کنی",
+    "مخزن رو پاک کنی",
+    "با --force بفرستی"
+   ]
+  }
+ ]
+}

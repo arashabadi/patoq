@@ -2,6 +2,24 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.4.0, 27 December 2026
+
+For readers
+
+- Mirza’s notes are in the PDF and Markdown files too.
+- The history on the contributors page goes back to the first list of links in 2023.
+- All addresses are the same as before.
+
+For people who work on the book
+
+- **One lesson is one folder**, `book/<part>/<number>-<address>/`, with its text, code, Mirza’s words, experiments and results. Before this, a lesson was spread over ten places. The table “Where things went” in CONTRIBUTING.md helps with older copies.
+- `site/` holds how the book looks, `tools/` what builds and checks it. Each folder has a README. `tools/assemble.py` puts them together, so moving a folder never changes an address.
+- Text files hold only text: the code is no longer copied into them.
+- `tools/read.py` prints a lesson or a section as plain text in one language. An AI agent reads a lesson with 1,000 to 4,000 tokens instead of opening the repository.
+- AGENTS.md is a complete guide for every AI agent: where things are, how we decide, what to do for each kind of work, branches, versions.
+- PRIVACY.md holds all privacy rules in one place, with the list of channels that the book links to. The check reads that list.
+- CONTRIBUTING.md says how to keep a fork close to `main`, and how your name comes among the contributors.
+
 ## 1.3.0, 27 December 2026
 
 - **Phones.** Nothing is pinned over the text any more. Each picture and each terminal stands in the text, beside the words it belongs to. A button shows a picture on the whole screen. The bar at the foot is one line, with Mirza and “Explain”.
@@ -44,3 +62,19 @@ The same history, in English and Persian, is at the end of the [contributors pag
 ## 1.2.0, 26 December 2026
 
 PATOQ came out: a free and interactive book in English and Persian, with Mirza, the moustached agent of Arash, as your guide.
+
+## 1.1.0, 26 December 2026
+
+- A practice terminal, with three new lessons: the terminal, Git and GitHub, Conda and Docker.
+- Longer and more scientific text in every lesson, and a search in both languages.
+
+## 1.0.0, 26 December 2026
+
+- The book is built again from zero, with Mirza as the guide: shorter lessons in both languages, four on Nextflow, one on spatial biology, checklists, questions, and Markdown and PDF files.
+
+## Before the numbers
+
+- November 2026: English and Persian, day and night, and the first pictures that move.
+- May 2025: the list becomes a book on the web, made with Quarto.
+- August 2024: a learning roadmap and a puzzle join the list.
+- June 2023: a list of good links on GitHub.

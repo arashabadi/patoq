@@ -1,0 +1,131 @@
+{
+ "notes": {
+  "algorithm+1": {
+   "en": [
+    "An algorithm is a recipe for a cook who never guesses.",
+    "“Add some salt” does not work. “Add 5 grams. If there is no salt, stop and tell me” does."
+   ],
+   "fa": [
+    "الگوریتم دستور پخته، برای آشپزی که هیچ‌وقت حدس نمی‌زنه.",
+    "«کمی نمک بریز» به کارش نمیاد. «۵ گرم بریز؛ اگه نمک نبود، بایست و بهم بگو» به کارش میاد."
+   ]
+  },
+  "search+1": {
+   "en": [
+    "You never look for a name in a phone book page by page. You open it in the middle.",
+    "Too far? Take the left half. Not far enough? The right one. Ten times, and a book of a thousand pages is down to one."
+   ],
+   "fa": [
+    "دنبال یه اسم توی دفتر تلفن، صفحه‌به‌صفحه نمی‌گردی. از وسط بازش می‌کنی.",
+    "رد شدی؟ نصفه قبلی رو بردار. نرسیدی؟ نصفه بعدی. ده بار که این کار رو بکنی، کتاب هزار صفحه‌ای شده یه صفحه."
+   ]
+  }
+ },
+ "checklist": {
+  "algorithm": {
+   "en": [
+    "An algorithm is a list of clear steps.",
+    "Read the mark. Put the brick in its place. Take the next brick.",
+    "A person who does not know the picture must get the same wall."
+   ],
+   "fa": [
+    "الگوریتم فهرستی از قدم‌های روشنه.",
+    "نشونه رو بخون. آجر رو بذار سر جاش. آجر بعدی رو بردار.",
+    "کسی که تصویر رو نمی‌شناسه هم باید به همون دیوار برسه."
+   ]
+  },
+  "search": {
+   "en": [
+    "A good method finds one name in ten questions.",
+    "Open the list in the middle. Remove the half that you do not need.",
+    "The list must be in order. If it is not, this method does not work."
+   ],
+   "fa": [
+    "یه روش خوب، با ده سوال یه اسم رو پیدا می‌کنه.",
+    "فهرست رو از وسط باز کن. نصفی رو که لازم نداری کنار بذار.",
+    "فهرست باید مرتب باشه. اگه نباشه، این روش جواب نمی‌ده."
+   ]
+  },
+  "git": {
+   "en": [
+    "Git keeps each version that you save.",
+    "Move the handle to go back in time. Then look at the branch.",
+    "Save with a short message. Tell why you made the change."
+   ],
+   "fa": [
+    "گیت هر نسخه‌ای رو که ثبت کنی نگه می‌داره.",
+    "دسته رو ببر عقب تا به گذشته برگردی. بعد شاخه رو نگاه کن.",
+    "با یه پیام کوتاه ثبت کن. بگو چرا عوضش کردی."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Computers do what you say. Not what you mean. Sadly.",
+   "fa": "کامپیوتر همونی رو انجام می‌ده که گفتی، نه اونی که تو دلته!"
+  },
+  "algorithm": {
+   "en": "Even I can follow this. And my head is a box.",
+   "fa": "این رو من هم بلدم، با این کله جعبه‌ای!"
+  },
+  "search": {
+   "en": "This is how I find my socks. Half the room at a time.",
+   "fa": "من جورابم رو همین‌جوری پیدا می‌کنم: هر بار نصف اتاق!"
+  },
+  "git": {
+   "en": "final, final2, final_REAL. We have all been there.",
+   "fa": "نهایی، نهایی۲، نهایی واقعی... همه‌مون اینجا بودیم!"
+  },
+  "try": {
+   "en": "Step one: do not drink the teabag.",
+   "fa": "قدم اول: چای کیسه‌ای رو نخور، دمش کن!"
+  }
+ },
+ "questions": [
+  {
+   "section": "search",
+   "en": [
+    "A sorted list has 1,024 names. How many questions find one, if each halves the list?",
+    "Ten",
+    "512",
+    "1,024"
+   ],
+   "fa": [
+    "یه فهرست مرتب ۱۰۲۴ اسم داره. اگه هر سوال نصفش کنه، چند سوال لازمه؟",
+    "ده تا",
+    "۵۱۲ تا",
+    "۱۰۲۴ تا"
+   ]
+  },
+  {
+   "section": "algorithm",
+   "en": [
+    "What makes a good step in an algorithm?",
+    "It can be read in only one way",
+    "It is written in English",
+    "It is as short as possible"
+   ],
+   "fa": [
+    "یه قدم خوب توی الگوریتم چه ویژگی‌ای داره؟",
+    "فقط یه جور می‌شه فهمیدش",
+    "به انگلیسی نوشته شده",
+    "تا جای ممکن کوتاهه"
+   ]
+  },
+  {
+   "section": "git",
+   "en": [
+    "You want to try a wild idea safely. What do you use in Git?",
+    "A branch",
+    "A new computer",
+    "The delete key"
+   ],
+   "fa": [
+    "می‌خوای یه ایده عجیب رو بی‌خطر امتحان کنی. توی گیت سراغ چی می‌ری؟",
+    "یه شاخه",
+    "یه کامپیوتر دیگه",
+    "دکمه پاک کردن"
+   ]
+  }
+ ]
+}

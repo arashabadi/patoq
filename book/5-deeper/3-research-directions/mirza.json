@@ -1,0 +1,143 @@
+{
+ "notes": {
+  "ai-reads-tablets+1": {
+   "en": [
+    "A careful friend answers half of your questions, all correctly. A quick one answers all of them, many wrongly.",
+    "Ask the quick one when you only want a first look. Ask the careful one before you print the book."
+   ],
+   "fa": [
+    "یه رفیق محتاط نصف سوال‌هات رو جواب می‌ده، همه درست. یه رفیق عجول همه رو جواب می‌ده، خیلی‌ها غلط.",
+    "وقتی فقط یه نگاه اول می‌خوای از عجوله بپرس. قبل از چاپ کتاب، از محتاطه."
+   ]
+  },
+  "the-lazy-guess+1": {
+   "en": [
+    "Say “it will be like yesterday” about the weather and you are right most days, without knowing anything about weather.",
+    "A weather model must beat that sentence. So must a big AI model: first beat the lazy rival, then talk."
+   ],
+   "fa": [
+    "درباره هوا بگو «فردا مثل امروزه» و بیشتر روزها درست می‌گی، بی‌اینکه از هواشناسی چیزی بدونی.",
+    "مدل هواشناسی باید از این جمله بهتر باشه. مدل بزرگ هوش مصنوعی هم همین‌طور: اول رقیب تنبل رو ببر، بعد حرف بزن."
+   ]
+  }
+ },
+ "checklist": {
+  "ai-reads-tablets": {
+   "en": [
+    "A machine can be sure and still be wrong.",
+    "Change the limit. Count the orange signs.",
+    "If you accept fewer answers, you get fewer errors. A person must read the others."
+   ],
+   "fa": [
+    "ماشین می‌تونه مطمئن باشه و باز هم اشتباه کنه.",
+    "حد قبول رو عوض کن. نشونه‌های نارنجی رو بشمار.",
+    "جواب کمتری قبول کنی، خطای کمتری داری. بقیه رو باید یه آدم بخونه."
+   ]
+  },
+  "the-lazy-guess": {
+   "en": [
+    "A good score has no meaning without a simple comparison.",
+    "Compare the model with the average guess.",
+    "If the simple guess gets the same score, the model did not help."
+   ],
+   "fa": [
+    "نمره خوب، بدون یه مقایسه ساده معنی نداره.",
+    "مدل رو با حدس میانگین مقایسه کن.",
+    "اگه حدس ساده هم همون نمره رو بگیره، مدل کمکی نکرده."
+   ]
+  },
+  "habits": {
+   "en": [
+    "Four habits keep your work correct.",
+    "Look. Doubt. Build a small test. Tell what you do not know.",
+    "Do these steps also when an AI gives the answer."
+   ],
+   "fa": [
+    "چهار عادت کارت رو درست نگه می‌دارن.",
+    "ببین. شک کن. یه آزمایش کوچیک بساز. بگو چی رو نمی‌دونی.",
+    "وقتی جواب رو هوش مصنوعی داده هم همین کارها رو بکن."
+   ]
+  },
+  "check-ai": {
+   "en": [
+    "The number of cells is not the number of donors.",
+    "Read the answer of the AI. Find the unit that it counted.",
+    "Two donors give two independent samples."
+   ],
+   "fa": [
+    "تعداد سلول با تعداد اهداکننده فرق داره.",
+    "جواب هوش مصنوعی رو بخون. ببین چی رو شمرده.",
+    "دو اهداکننده یعنی دو نمونه مستقل."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "If the machine does the work, I will make the tea.",
+   "fa": "اگه همه کارها رو ماشین می‌کنه، من می‌رم چایی بریزم!"
+  },
+  "ai-reads-tablets": {
+   "en": "It reads 2,500 year old clay. It cannot read my doctor.",
+   "fa": "خط ۲۵۰۰ سال پیش رو می‌خونه، ولی نسخه دکتر من رو نه!"
+  },
+  "the-lazy-guess": {
+   "en": "\"Same as always\" is often right. Ask any weather man.",
+   "fa": "«مثل همیشه» خیلی وقت‌ها درسته! از هواشناس بپرس."
+  },
+  "habits": {
+   "en": "Look, doubt, build. And drink water, you look tired.",
+   "fa": "ببین، شک کن، بساز. یه لیوان آب هم بخور، خسته شدی!"
+  },
+  "check-ai": {
+   "en": "It sounds so sure. So did the man who sold me my car.",
+   "fa": "چه با اطمینان می‌گه! فروشنده ماشینم هم همین‌جوری بود."
+  }
+ },
+ "questions": [
+  {
+   "section": "check-ai",
+   "en": [
+    "Two donors gave 100 and 900 cells. How many independent donors?",
+    "Two",
+    "1,000",
+    "900"
+   ],
+   "fa": [
+    "دو تا اهداکننده ۱۰۰ و ۹۰۰ سلول دادن. چند اهداکننده مستقل داری؟",
+    "دو تا",
+    "هزار تا",
+    "۹۰۰ تا"
+   ]
+  },
+  {
+   "section": "the-lazy-guess",
+   "en": [
+    "A clever model scores high. What do you compare it with?",
+    "A simple, lazy guess",
+    "Its own old score",
+    "Its price"
+   ],
+   "fa": [
+    "یه مدل باهوش نمره بالا گرفته. با چی مقایسه‌اش می‌کنی؟",
+    "یه حدس ساده و تنبل",
+    "نمره قبلی خودش",
+    "قیمتش"
+   ]
+  },
+  {
+   "section": "habits",
+   "en": [
+    "You have an explanation you like. What next?",
+    "Write down a second one",
+    "Publish it",
+    "Stop measuring"
+   ],
+   "fa": [
+    "یه توضیح پیدا کردی که دوستش داری. بعدش چی؟",
+    "یه توضیح دوم هم بنویس",
+    "منتشرش کن",
+    "دیگه اندازه نگیر"
+   ]
+  }
+ ]
+}

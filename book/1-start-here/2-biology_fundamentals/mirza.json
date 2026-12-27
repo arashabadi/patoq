@@ -1,0 +1,141 @@
+{
+ "notes": {
+  "gene-expression+1": {
+   "en": [
+    "A bath can be full for two reasons: the tap is open, or the drain is closed.",
+    "You see only the water level. Open the tap more, or close the drain a little, and the level is the same. RNA counts are the water level."
+   ],
+   "fa": [
+    "وان به دو دلیل پر می‌شه: یا شیر بازه، یا راه آب بسته‌ست.",
+    "تو فقط سطح آب رو می‌بینی. شیر رو بیشتر باز کنی یا راه آب رو کمی ببندی، سطح یکی می‌شه. شمارش آران‌ای همون سطح آبه."
+   ]
+  },
+  "from-letters-to-protein": {
+   "en": [
+    "Read a sentence made of three-letter words, but start one letter late. Nothing makes sense any more.",
+    "THE CAT ATE THE RAT. Start one letter late: HEC ATA TET HER AT. The letters are the same, the words are gone."
+   ],
+   "fa": [
+    "یه جمله با کلمه‌های سه‌حرفی رو یه حرف دیرتر شروع کن به خوندن. دیگه هیچی معنی نمی‌ده.",
+    "«این نان گرم» رو سه‌تاسه‌تا بخون: این، نان، گرم. یه حرف دیرتر شروع کن: ینن، انگ، رم. حرف‌ها همونن، کلمه‌ها رفتن."
+   ]
+  },
+  "one-genome-many-cells": {
+   "en": [
+    "Every cook has the same big cookbook. The baker opens other pages than the grill man.",
+    "Nobody tore a page out. They only cook from different ones. A nerve cell and a muscle cell do the same with DNA."
+   ],
+   "fa": [
+    "همه آشپزها یه کتاب آشپزی یکسان دارن. نونوا صفحه‌هایی رو باز می‌کنه که کبابی باز نمی‌کنه.",
+    "هیچ‌کس صفحه‌ای رو نکنده، فقط از صفحه‌های متفاوت می‌پزن. سلول عصبی و سلول ماهیچه هم با دی‌ان‌ای همین کار رو می‌کنن."
+   ]
+  }
+ },
+ "checklist": {
+  "gene-expression": {
+   "en": [
+    "A cell makes many RNA copies from one gene.",
+    "Move the seal. Count the marks on the clay.",
+    "Look at the seal again. It did not change. The DNA does not change."
+   ],
+   "fa": [
+    "سلول از یه ژن نسخه‌های زیادی آران‌ای می‌سازه.",
+    "مهر رو بغلتون. جاهایی رو که روی گل می‌مونه بشمار.",
+    "دوباره مهر رو ببین. عوض نشده. دی‌ان‌ای هم عوض نمی‌شه."
+   ]
+  },
+  "from-letters-to-protein": {
+   "en": [
+    "Three RNA letters select one block of a protein.",
+    "Move the ribosome along the RNA. Read three letters each time.",
+    "Compare block six before and after the change. One letter changed it."
+   ],
+   "fa": [
+    "سه حرف آران‌ای یه بلوک پروتئین رو انتخاب می‌کنن.",
+    "ریبوزوم رو روی آران‌ای حرکت بده. هر بار سه حرف بخون.",
+    "بلوک ششم رو قبل و بعد از تغییر مقایسه کن. فقط یه حرف عوضش کرد."
+   ]
+  },
+  "one-genome-many-cells": {
+   "en": [
+    "All your cells have the same genes. They do not use the same genes.",
+    "Move the handle from the nerve cell to the muscle cell.",
+    "Count the bars in the two cells. The number stays at eight."
+   ],
+   "fa": [
+    "همه سلول‌هات ژن‌های یکسانی دارن، ولی از ژن‌های یکسانی استفاده نمی‌کنن.",
+    "دسته رو از سلول عصبی به سلول ماهیچه ببر.",
+    "ستون‌های دو سلول رو بشمار. تعداد همون هشت تا می‌مونه."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Same book, one cell became an eye. Mine became a moustache.",
+   "fa": "یه کتاب مشترک، یکی شد چشم، یکی شد سبیل من!"
+  },
+  "gene-expression": {
+   "en": "One seal, many prints. My aunt did the same with cookies.",
+   "fa": "یه مهر و این همه نقش! عمه‌ام با قالب شیرینی همین کار رو می‌کرد."
+  },
+  "from-letters-to-protein": {
+   "en": "One wrong letter! My schoolteacher only took one point.",
+   "fa": "یه حرف غلط و این همه دردسر! معلم ما فقط نیم نمره کم می‌کرد."
+  },
+  "one-genome-many-cells": {
+   "en": "Same recipe book. One made stew, one burned the rice.",
+   "fa": "کتاب آشپزی یکیه، یکی قورمه‌سبزی پخت، یکی ته‌دیگ سوزوند!"
+  },
+  "try": {
+   "en": "Homework! Do not look at me, I am only a robot.",
+   "fa": "مشق داری! به من نگاه نکن، من فقط یه رباتم."
+  }
+ },
+ "questions": [
+  {
+   "section": "gene-expression",
+   "en": [
+    "The cell makes many RNA copies of a gene. What happens to the DNA there?",
+    "It stays as it was",
+    "It is used up",
+    "It turns into protein"
+   ],
+   "fa": [
+    "سلول از یه ژن کلی نسخه آران‌ای می‌سازه. سر دی‌ان‌ای اونجا چی میاد؟",
+    "همون‌طور می‌مونه",
+    "مصرف می‌شه",
+    "به پروتئین تبدیل می‌شه"
+   ]
+  },
+  {
+   "section": "from-letters-to-protein",
+   "en": [
+    "How many RNA letters choose one block of a protein?",
+    "Three",
+    "One",
+    "Twenty"
+   ],
+   "fa": [
+    "چند حرف آران‌ای یه بلوک پروتئین رو انتخاب می‌کنن؟",
+    "سه تا",
+    "یکی",
+    "بیست تا"
+   ]
+  },
+  {
+   "section": "one-genome-many-cells",
+   "en": [
+    "Why is a nerve cell not a muscle cell?",
+    "It uses other genes",
+    "It has other genes",
+    "It has no DNA"
+   ],
+   "fa": [
+    "چرا سلول عصبی با سلول ماهیچه فرق داره؟",
+    "ژن‌های دیگه‌ای رو به کار می‌گیره",
+    "ژن‌های دیگه‌ای داره",
+    "دی‌ان‌ای نداره"
+   ]
+  }
+ ]
+}

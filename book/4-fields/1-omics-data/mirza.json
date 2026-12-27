@@ -1,0 +1,199 @@
+{
+ "notes": {
+  "transcriptomics+3": {
+   "en": [
+    "Two shopping baskets, one much bigger. Do not count the apples. Ask what share of the basket they are.",
+    "Basket A has 5,000 things and 10 apples. Basket B has 20,000 things and 40 apples. In every 10,000 things both have 20 apples. B did not have more, it was only a bigger basket."
+   ],
+   "fa": [
+    "دو تا سبد خرید داری، یکی خیلی بزرگ‌تر. تعداد سیب‌ها رو نشمار، ببین سیب چه سهمی از سبده.",
+    "سبد A پنج هزار چیز داره و ۱۰ تا سیب. سبد B بیست هزار چیز داره و ۴۰ تا سیب. از هر ۱۰ هزار تا، هر دو ۲۰ تا سیب دارن. پس B بیشتر نداشت، فقط سبدش بزرگ‌تر بود!"
+   ]
+  },
+  "genomics+1": {
+   "en": [
+    "One witness can be wrong. Six who never met and tell the same story are hard to ignore.",
+    "But if the six read it in the same newspaper, you still have one witness. Copies of one molecule are such a newspaper."
+   ],
+   "fa": [
+    "یه شاهد ممکنه اشتباه کنه. شش شاهد که همدیگه رو ندیدن و یه چیز می‌گن رو نمی‌شه نادیده گرفت.",
+    "ولی اگه هر شش نفر توی یه روزنامه خونده باشنش، هنوز یه شاهد داری. کپی‌های یه مولکول همون روزنامه‌ان."
+   ]
+  },
+  "proteomics+1": {
+   "en": [
+    "Weigh yourself, pick up the cat, weigh again. The difference is the cat.",
+    "The machine never sees the block. It sees 87 more, then 71 more, and knows which blocks weigh that much."
+   ],
+   "fa": [
+    "خودت رو وزن کن، گربه رو بغل کن، دوباره وزن کن. فرقش می‌شه وزن گربه.",
+    "دستگاه خود قطعه رو نمی‌بینه. می‌بینه ۸۷ تا سنگین‌تر شد، بعد ۷۱ تا، و می‌دونه کدوم قطعه همین‌قدر وزن داره."
+   ]
+  },
+  "metagenomics+1": {
+   "en": [
+    "Your slice of the cake got thinner because a guest brought a huge second cake, not because somebody ate yours.",
+    "Your 100 grams are still 100 grams. Only the total grew, so your share fell from 25% to 10%."
+   ],
+   "fa": [
+    "سهمت از کیک کمتر شد چون یه مهمون کیک گنده دوم آورد، نه چون کسی مال تو رو خورده.",
+    "۱۰۰ گرم تو هنوز ۱۰۰ گرمه. فقط کل بزرگ شد، پس سهمت از ۲۵٪ رسید به ۱۰٪."
+   ]
+  }
+ },
+ "checklist": {
+  "transcriptomics": {
+   "en": [
+    "A count table shows how many RNA molecules each cell has.",
+    "Read one row. Then read one column.",
+    "Make sure that you know which side shows genes and which side shows cells."
+   ],
+   "fa": [
+    "جدول شمارش نشون می‌ده هر سلول چند مولکول آران‌ای داره.",
+    "یه ردیف رو بخون. بعد یه ستون رو بخون.",
+    "مطمئن شو می‌دونی ژن‌ها کدوم طرفن و سلول‌ها کدوم طرف."
+   ]
+  },
+  "genomics": {
+   "en": [
+    "You learn to separate a machine error from a real change in DNA.",
+    "Add more reads. Look at the orange letter.",
+    "A real change comes again in the same place. An error usually does not."
+   ],
+   "fa": [
+    "یاد می‌گیری خطای دستگاه رو از تغییر واقعی دی‌ان‌ای جدا کنی.",
+    "خوانش‌های بیشتری اضافه کن. حرف نارنجی رو نگاه کن.",
+    "تغییر واقعی توی همون جا تکرار می‌شه. خطا معمولا نه."
+   ]
+  },
+  "epigenomics": {
+   "en": [
+    "A cell can use a gene only if the DNA is open.",
+    "Pull the DNA until it opens.",
+    "Compare the number of copies before and after."
+   ],
+   "fa": [
+    "سلول فقط وقتی به ژن می‌رسه که دی‌ان‌ای باز باشه.",
+    "دی‌ان‌ای رو بکش تا باز بشه.",
+    "تعداد نسخه‌ها رو قبل و بعد مقایسه کن."
+   ]
+  },
+  "proteomics": {
+   "en": [
+    "A machine finds a protein from the weight of its pieces.",
+    "Read the difference between two pieces. Find the block with that weight.",
+    "The difference 71 must give you the letter A."
+   ],
+   "fa": [
+    "دستگاه از روی وزن تکه‌ها، پروتئین رو پیدا می‌کنه.",
+    "فرق وزن دو تکه رو بخون. بلوکی رو که همون وزن رو داره پیدا کن.",
+    "فرق ۷۱ باید حرف A رو بهت بده."
+   ]
+  },
+  "metagenomics": {
+   "en": [
+    "A share is not an amount.",
+    "Make the orange microbe grow. Look at the two columns.",
+    "On the right, the other microbes must stay the same."
+   ],
+   "fa": [
+    "سهم با مقدار فرق داره.",
+    "میکروب نارنجی رو زیاد کن. هر دو ستون رو نگاه کن.",
+    "سمت راست، بقیه میکروب‌ها باید همون‌قدر بمونن."
+   ]
+  },
+  "network-and-pathway-analysis": {
+   "en": [
+    "Some genes connect many other genes.",
+    "Remove the orange point. Look at the pieces.",
+    "Remember that people study famous proteins more. They get more lines."
+   ],
+   "fa": [
+    "بعضی ژن‌ها به خیلی از ژن‌های دیگه وصلن.",
+    "نقطه نارنجی رو بردار. تکه‌ها رو نگاه کن.",
+    "یادت باشه پروتئین‌های معروف بیشتر بررسی شدن. برای همین خط بیشتری دارن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Counting molecules is easier than counting my debts.",
+   "fa": "شمردن مولکول‌ها از شمردن بدهی‌های من راحت‌تره!"
+  },
+  "transcriptomics": {
+   "en": "They counted every bag of barley. I lost my own keys.",
+   "fa": "این‌ها جو رو دونه‌دونه می‌شمردن، من کلیدم رو گم کردم!"
+  },
+  "genomics": {
+   "en": "One witness says yes. Bring me ten, then we talk.",
+   "fa": "با یه شاهد که نمی‌شه قضاوت کرد! ده تا بیار، بعد حرف بزنیم."
+  },
+  "epigenomics": {
+   "en": "Two metres of thread in a tiny bag. My earphones, exactly.",
+   "fa": "دو متر نخ توی یه کیسه نقلی! عین سیم هدفون من!"
+  },
+  "proteomics": {
+   "en": "Weighing crumbs to guess the cake. I do it every Friday.",
+   "fa": "خرده‌ها رو وزن کن بفهم کیک چی بوده! کار هر جمعه منه."
+  },
+  "metagenomics": {
+   "en": "One guest ate a lot. Now the others look thin!",
+   "fa": "یکی پرخوری کرده، بقیه لاغر به نظر میان!"
+  },
+  "network-and-pathway-analysis": {
+   "en": "There is one like this in every family. Mostly an aunt.",
+   "fa": "توی هر فامیلی یکی از این‌ها هست که همه رو می‌شناسه!"
+  },
+  "try": {
+   "en": "Your turn. I will stand here and look important.",
+   "fa": "نوبت توئه. من اینجا وایمیستم و قیافه می‌گیرم!"
+  }
+ },
+ "questions": [
+  {
+   "section": "genomics",
+   "en": [
+    "One read shows a different letter. How do you find out if it is real?",
+    "See if other reads show it too",
+    "Trust it, machines are exact",
+    "Delete the read"
+   ],
+   "fa": [
+    "توی یه خوانش، یه حرف فرق داره. از کجا بفهمی واقعیه؟",
+    "ببین بقیه خوانش‌ها هم نشونش می‌دن یا نه",
+    "قبولش کن، دستگاه دقیقه",
+    "اون خوانش رو پاک کن"
+   ]
+  },
+  {
+   "section": "epigenomics",
+   "en": [
+    "A gene sits in tightly packed DNA. What do you expect?",
+    "Few copies of it",
+    "Many copies of it",
+    "The gene is lost"
+   ],
+   "fa": [
+    "یه ژن توی دی‌ان‌ای فشرده گیر کرده. انتظار چی داری؟",
+    "نسخه کمی ازش ساخته بشه",
+    "نسخه زیادی ازش ساخته بشه",
+    "ژن از بین رفته باشه"
+   ]
+  },
+  {
+   "section": "metagenomics",
+   "en": [
+    "The share of a microbe went down. Did it really shrink?",
+    "Not always, another one may have grown",
+    "Yes, always",
+    "Shares never change"
+   ],
+   "fa": [
+    "سهم یه میکروب کم شده. واقعا خودش هم کم شده؟",
+    "نه لزوما، شاید یکی دیگه زیاد شده",
+    "آره، همیشه",
+    "سهم‌ها هیچ‌وقت عوض نمی‌شن"
+   ]
+  }
+ ]
+}

@@ -1,9 +1,14 @@
 /.quarto/
 /docs/
+# The book as Quarto reads and writes it. tools/build.sh makes it
+/.build/
+# Small things that nobody keeps: test scripts, screen pictures, outputs
+/tmp/
 **/*.quarto_ipynb
 
 # Private notes and local copies
 /.patoq/
+*.local.md
 
 # Local editorial checkpoints and source-to-message audits
 /design/*.md
@@ -13,7 +18,7 @@
 !.env.example
 
 # Local work: conda rooms, downloaded data and the output of the lessons' code.
-# Nothing here is pushed. Make it again with: envs/*.yml and scripts/check-code.sh
+# Nothing here is pushed. Make it again with: tools/envs/*.yml and tools/check-code.sh
 /.dev/
 
 # Stray files a run leaves behind

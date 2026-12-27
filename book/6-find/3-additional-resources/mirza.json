@@ -1,0 +1,16 @@
+{
+ "checklist": {
+  "page": {
+   "en": [
+    "This page lists courses, videos, books and papers.",
+    "Type a subject in the box. Open one source only.",
+    "Stay with one source for one week before you change."
+   ],
+   "fa": [
+    "این صفحه دوره، ویدیو، کتاب و مقاله‌ها رو فهرست کرده.",
+    "یه موضوع توی کادر بنویس. فقط یه منبع رو باز کن.",
+    "قبل از عوض کردن منبع، یه هفته باهاش بمون."
+   ]
+  }
+ }
+}

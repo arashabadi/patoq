@@ -1,0 +1,185 @@
+{
+ "notes": {
+  "the-cheapest-plan": {
+   "en": [
+    "Three bakeries, three schools. Who sends bread where, so that the vans drive least?",
+    "If two vans cross on the way and could swap their schools for a shorter drive, the plan is not the best one yet."
+   ],
+   "fa": [
+    "سه تا نونوایی، سه تا مدرسه. کی به کجا نون بفرسته که ماشین‌ها کمتر راه برن؟",
+    "اگه دو تا ماشین وسط راه از کنار هم رد می‌شن و با عوض کردن مدرسه‌ها راهشون کوتاه‌تر می‌شه، نقشه هنوز بهترین نیست."
+   ]
+  },
+  "cells-on-two-days": {
+   "en": [
+    "You have a school photo from September and one from June, without names. Who is who?",
+    "You join the faces that changed least. Mostly you are right. The boy who grew a beard is matched with the wrong name."
+   ],
+   "fa": [
+    "یه عکس کلاس از مهر داری و یکی از خرداد، بدون اسم. کی به کیه؟",
+    "چهره‌هایی رو به هم وصل می‌کنی که کمتر عوض شدن. بیشتر وقت‌ها درسته. ولی پسری که ریش درآورده با اسم اشتباه جفت می‌شه."
+   ]
+  },
+  "how-sure": {
+   "en": [
+    "“It is surely Ali” and “it is Ali or Reza” can come from the same blurry photo. The second one is more honest.",
+    "A little doubt helps. If you say “it could be anybody”, you have said nothing. The amount of doubt is your choice."
+   ],
+   "fa": [
+    "«حتما علیه» و «یا علیه یا رضا» می‌تونن از یه عکس تار دربیان. دومی روراست‌تره.",
+    "کمی شک خوبه. ولی اگه بگی «هر کسی می‌تونه باشه»، هیچی نگفتی. اندازه شک رو تو انتخاب می‌کنی."
+   ]
+  }
+ },
+ "checklist": {
+  "ot-start": {
+   "en": [
+    "A transport problem has goods, places and a cost.",
+    "Read what is ready. Read what each place needs.",
+    "The total that leaves must be equal to the total that arrives."
+   ],
+   "fa": [
+    "مسئله انتقال سه چیز داره: کالا، جا و هزینه.",
+    "ببین چی آماده‌ست. ببین هر جا چی لازم داره.",
+    "کل چیزی که می‌ره باید با کل چیزی که می‌رسه برابر باشه."
+   ]
+  },
+  "the-cheapest-plan": {
+   "en": [
+    "Optimal transport finds the plan with the lowest total cost.",
+    "Change the plan. Look at the total distance.",
+    "Each place must still get the correct amount."
+   ],
+   "fa": [
+    "انتقال بهینه طرحی رو پیدا می‌کنه که کمترین هزینه کل رو داره.",
+    "طرح رو عوض کن. مسافت کل رو نگاه کن.",
+    "هر جا هنوز باید به اندازه نیازش بگیره."
+   ]
+  },
+  "cells-on-two-days": {
+   "en": [
+    "The plan connects cells that are almost the same on two days.",
+    "Follow one line from Monday to Friday.",
+    "The line is an estimate. It does not show the real path of a cell."
+   ],
+   "fa": [
+    "طرح، سلول‌های شبیه به هم رو توی دو روز به هم وصل می‌کنه.",
+    "یه خط رو از دوشنبه تا جمعه دنبال کن.",
+    "این خط یه تخمینه و مسیر واقعی سلول رو نشون نمی‌ده."
+   ]
+  },
+  "how-sure": {
+   "en": [
+    "A soft plan gives each cell more than one partner.",
+    "Increase the spread slowly. Stop before all the cells connect.",
+    "Write down the spread that you used."
+   ],
+   "fa": [
+    "طرح نرم به هر سلول بیشتر از یه جفت می‌ده.",
+    "پخش شدن رو آروم زیاد کن. قبل از اینکه همه به هم وصل بشن، وایسا.",
+    "مقداری رو که استفاده کردی یادداشت کن."
+   ]
+  },
+  "cells-divide": {
+   "en": [
+    "Cells divide and die. The plan must know this.",
+    "Permit growth. Look at the false line.",
+    "The false line must go away."
+   ],
+   "fa": [
+    "سلول‌ها تقسیم می‌شن و می‌میرن. طرح باید این رو بدونه.",
+    "اجازه رشد بده. خط اشتباه رو نگاه کن.",
+    "خط اشتباه باید ناپدید بشه."
+   ]
+  },
+  "deeper": {
+   "en": [
+    "Six more parts explain the method in detail.",
+    "Open one part. Move its control.",
+    "Read the parts in order if the subject is new to you."
+   ],
+   "fa": [
+    "شش بخش دیگه روش رو دقیق‌تر توضیح می‌دن.",
+    "یه بخش رو باز کن. دسته‌اش رو حرکت بده.",
+    "اگه موضوع برات تازه‌ست، به ترتیب بخون."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Two photos and a rumour. Let us solve the case.",
+   "fa": "دو تا عکس و یه شایعه! بیا پرونده رو حل کنیم."
+  },
+  "ot-start": {
+   "en": "Gold, ivory, cedar. And I cannot get one pizza here warm.",
+   "fa": "طلا و عاج از اون سر دنیا رسیده، پیتزای من هنوز نه!"
+  },
+  "the-cheapest-plan": {
+   "en": "Everybody gets a sofa, and nobody drives past his own house.",
+   "fa": "به همه بار می‌رسه، کسی هم دور خودش نمی‌چرخه!"
+  },
+  "cells-on-two-days": {
+   "en": "Monday’s cells are gone. We only have their cousins.",
+   "fa": "سلول‌های دوشنبه رفتن، فقط فامیل‌هاشون موندن!"
+  },
+  "how-sure": {
+   "en": "Very sure, slightly sure, or politics.",
+   "fa": "خیلی مطمئن، یه کم مطمئن، یا مثل کارشناس تلویزیون!"
+  },
+  "cells-divide": {
+   "en": "One became three and nobody told the accountant.",
+   "fa": "یکی شد سه تا، کسی هم به حسابدار خبر نداد!"
+  },
+  "deeper": {
+   "en": "Deep water ahead. I brought a small duck.",
+   "fa": "از اینجا عمیق می‌شه! من اردک پلاستیکیم رو آوردم."
+  }
+ },
+ "questions": [
+  {
+   "section": "the-cheapest-plan",
+   "en": [
+    "What does optimal transport look for?",
+    "The cheapest plan that serves everybody",
+    "The fastest cell",
+    "The shortest single road"
+   ],
+   "fa": [
+    "انتقال بهینه دنبال چیه؟",
+    "ارزون‌ترین طرحی که به همه برسه",
+    "سریع‌ترین سلول",
+    "کوتاه‌ترین راه تکی"
+   ]
+  },
+  {
+   "section": "cells-on-two-days",
+   "en": [
+    "Why can you not follow the same cell from Monday to Friday?",
+    "Measuring it destroyed it",
+    "It was too fast",
+    "Cells do not live on Fridays"
+   ],
+   "fa": [
+    "چرا نمی‌تونی یه سلول رو از دوشنبه تا جمعه دنبال کنی؟",
+    "اندازه‌گیری از بین بردش",
+    "زیادی سریع بود",
+    "سلول‌ها جمعه‌ها تعطیلن"
+   ]
+  },
+  {
+   "section": "cells-divide",
+   "en": [
+    "One group divided, but you did not tell the plan. What happens?",
+    "It invents a change",
+    "It refuses to run",
+    "It finds the birth itself"
+   ],
+   "fa": [
+    "یه گروه تقسیم شده، ولی به طرح نگفتی. چی می‌شه؟",
+    "یه تغییر از خودش می‌سازه",
+    "اجرا نمی‌شه",
+    "خودش تولد رو پیدا می‌کنه"
+   ]
+  }
+ ]
+}

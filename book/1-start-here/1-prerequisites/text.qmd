@@ -1,0 +1,133 @@
+---
+name: ["Where to begin", "از کجا شروع کنیم"]
+title: "Where to begin | از کجا شروع کنیم"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="script"}
+
+# [How do you read something nobody can read?]{lang=en} [اگه خطی رو بلد نباشی، از کجا شروع می‌کنی؟]{lang=fa}
+
+[I start by looking for patterns. Let’s try it with Old Persian cuneiform, a script made of wedge-shaped marks, then with [DNA](https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid).]{lang=en} [من اول دنبال یه الگوی تکراری می‌گردم. بیا یه بار با خط میخی فارسی باستان امتحان کنیم و یه بار با [دی‌ان‌ای (DNA)](https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid).]{lang=fa}
+
+:::::
+
+::::: {.scene fig="script"}
+
+::: {.step v="0.05"}
+
+## [Find the word that comes back.]{lang=en} [کدوم کلمه دوباره اومده؟]{lang=fa} {#first-pattern}
+
+[I’ve picked a short [inscription](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/) from the palace of Darius at [Persepolis](https://www.livius.org/articles/place/persepolis/), an ancient royal center in Iran. Drag across it. Can you spot a word you’ve seen before?]{lang=en} [بخشی از [کتیبه داریوش](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/) توی [تخت‌جمشید](https://www.livius.org/articles/place/persepolis/) رو برات آوردم. روی نوشته بکش. کدوم کلمه رو قبلا دیدی؟]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[I keep seeing the same seven signs. Even before we know what they mean, we can mark where they occur.]{lang=en} [من یه گروه هفت‌تایی از نشونه‌ها رو چند بار می‌بینم. هنوز معنیش رو نمی‌دونیم، ولی می‌تونیم جاهاش رو علامت بزنیم.]{lang=fa}
+
+[Old Persian writing is partly a syllabary: one sign often stands for a consonant with its vowel, such as *xa* or *ya*. A small slanted wedge separates the words. That wedge is a gift to a decipherer, because it shows where a word begins and ends before anybody can read a single sound. DNA has no such wedge. Finding where its “words” begin is a whole branch of bioinformatics.]{lang=en} [خط فارسی باستان تا حدی هجاییه: هر نشونه معمولا یه صامت با مصوتشه، مثل «خا» یا «یا» با صدای کوتاه. یه گوه کج هم کلمه‌ها رو از هم جدا می‌کنه. این گوه برای کسی که رمز خط رو باز می‌کنه هدیه‌ست، چون قبل از خوندن حتی یه صدا، اول و آخر کلمه معلومه. دی‌ان‌ای همچین گوه‌ای نداره. پیدا کردن اول و آخر «کلمه‌هاش» خودش یه شاخه از بیوانفورماتیکه.]{lang=fa}
+
+:::
+
+::: {.step v="0.95"}
+
+[Now check the [translation](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/). That word means “king.” It even turns up inside “king of kings.” Where does the pattern show up inside a longer word?]{lang=en} [حالا [ترجمه کتیبه](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/) رو ببین. اون کلمه یعنی «شاه». توی «شاه شاهان» هم پیداش می‌کنی. می‌بینی چطور همین الگو توی یه کلمه بلندتر هم اومده؟]{lang=fa}
+
+[This is close to how the script was really opened. In 1802 Georg Friedrich Grotefend guessed that royal inscriptions repeat a formula: a name, “great king, king of kings, son of …”. He looked for a word that repeats and grows an ending, and matched it with the known family of Darius and Xerxes. A guess, a pattern and an outside fact that can prove it wrong. That is also the method of this book.]{lang=en} [خود این خط هم تقریبا همین‌جوری باز شد. سال ۱۸۰۲ گئورگ فریدریش گروتفند حدس زد کتیبه‌های شاهی یه جمله ثابت دارن: یه اسم، بعد «شاه بزرگ، شاه شاهان، پسر فلانی». دنبال کلمه‌ای گشت که تکرار می‌شه و گاهی ته‌اش بلندتر می‌شه، و اون رو با خانواده داریوش و خشایارشا مقایسه کرد. یه حدس، یه الگو و یه واقعیت بیرونی که می‌تونه حدس رو رد کنه. روش این کتاب هم همینه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="motif"}
+
+::: {.step v="0"}
+
+## [DNA is a long text too.]{lang=en} [دی‌ان‌ای (DNA) هم یه متن بلنده.]{lang=fa} {#pattern-in-dna}
+
+[DNA is written with only four letters: A, C, G and T. Slide the small window along the text. The rule is the same. Look for what comes back.]{lang=en} [دی‌ان‌ای فقط با چهار حرف نوشته می‌شه: A، C، G و T. پنجره کوچیک رو روی متن بکش. قانون همونه: دنبال چیزی بگرد که برمی‌گرده.]{lang=fa}
+
+[One copy of the human genome has about 3.1 billion letters. DNA is also double: A always faces T, and C faces G. So the second strand is not new information, but it runs in the opposite direction, and a real search must read both. The partner of TATAAA, read in its own direction, is TTTATA.]{lang=en} [یه نسخه از ژنوم انسان حدود ۳٫۱ میلیارد حرف داره. دی‌ان‌ای دو رشته هم هست: A همیشه روبه‌روی T می‌شینه و C روبه‌روی G. پس رشته دوم اطلاعات تازه‌ای نداره، ولی برعکس خونده می‌شه و جستجوی واقعی باید هر دو رشته رو ببینه. جفت TATAAA که از سمت خودش خونده بشه، می‌شه TTTATA.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[TATAAA appears three times here. In some genes, a word like this sits just before the place where copying begins. Biologists call it the TATA box.]{lang=en} [اینجا TATAAA سه بار اومده. توی بعضی ژن‌ها همچین واژه‌ای درست قبل از جایی می‌شینه که رونویسی شروع می‌شه. زیست‌شناس‌ها به اون جعبه تاتا (TATA) می‌گن.]{lang=fa}
+
+[Where this box exists, it usually sits about 25 to 35 letters before the start of copying. A protein called TBP holds it and bends the DNA, and the copying machine gathers around. But most human genes have no clear TATA box. So “no TATA box” never means “no gene”. A motif is a tendency, not a law.]{lang=en} [این جعبه هر جا باشه، معمولا حدود ۲۵ تا ۳۵ حرف قبل از نقطه شروع رونویسیه. پروتئینی به اسم TBP بهش می‌چسبه، دی‌ان‌ای رو خم می‌کنه و دستگاه رونویسی دورش جمع می‌شه. ولی بیشتر ژن‌های انسان جعبه تاتای روشنی ندارن. پس «جعبه تاتا نداره» یعنی «ژن نیست»؟ نه. الگو (motif) یه تمایله، نه قانون.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[A repeat is a clue, not a proof. Short words also come back by luck. To tell the two apart you need biology, mathematics and computing together. That mix is bioinformatics.]{lang=en} [تکرار یه نشانه‌ست، نه اثبات. واژه‌های کوتاه گاهی فقط از روی شانس تکرار می‌شن. برای جدا کردن این دو، زیست‌شناسی، ریاضی و محاسبات رو با هم لازم داری. اسم این ترکیب بیوانفورماتیکه.]{lang=fa}
+
+[Let us count the luck. If all four letters were equally common, a given word of six letters would appear once in every 4 × 4 × 4 × 4 × 4 × 4 = 4,096 places. In our 42 letters we expect about 0.01 of them and we saw three, so something is going on (I put them there). In three billion letters you expect more than 700,000 by luck alone. The same word is a surprise in a short text and noise in a long one.]{lang=en} [بیا شانس رو حساب کنیم. اگه هر چهار حرف به یه اندازه زیاد بودن، یه کلمه شش‌حرفی مشخص توی هر ۴×۴×۴×۴×۴×۴ یعنی ۴۰۹۶ جا یه بار میاد. توی ۴۲ حرف ما انتظارش حدود ۰٫۰۱ بار بود و سه بار دیدیمش، پس یه خبری هست (خودم گذاشتمشون!). ولی توی سه میلیارد حرف، بیشتر از ۷۰۰ هزار بار فقط از روی شانس پیداش می‌کنی. همون کلمه توی متن کوتاه عجیبه و توی متن بلند، سروصدا.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="triangle"}
+
+::: {.step v="0.1"}
+
+## [Where do you stand today?]{lang=en} [امروز کجای کاری؟]{lang=fa} {#your-place}
+
+[Biology asks the question. Mathematics says how sure we can be. Computing does the work when there are millions of letters.]{lang=en} [زیست‌شناسی سوال رو می‌پرسه. ریاضی می‌گه چقدر می‌شه به جواب اعتماد کرد. محاسبات وقتی میلیون‌ها حرف داریم کار رو انجام می‌ده.]{lang=fa}
+
+[Take the question from the last picture. Biology says where a TATA box could matter. Mathematics says how many to expect by luck. Computing looks through three billion places in seconds. Remove one of them and the answer breaks: a list without meaning, a story without numbers, or a good idea that nobody can test.]{lang=en} [همون سوال شکل قبلی رو در نظر بگیر. زیست‌شناسی می‌گه جعبه تاتا کجا می‌تونه مهم باشه. ریاضی می‌گه از روی شانس چند تا باید ببینیم. محاسبات توی چند ثانیه سه میلیارد جا رو نگاه می‌کنه. هر کدوم رو برداری، جواب خراب می‌شه: یه فهرست بی‌معنی، یه قصه بی‌عدد، یا یه فکر خوب که کسی نمی‌تونه امتحانش کنه.]{lang=fa}
+
+:::
+
+::: {.step v="0.45"}
+
+[Put the orange face where you feel at home. Almost nobody starts in the middle. The corner that is farthest from you is where one hour of reading helps most.]{lang=en} [صورت نارنجی رو جایی بذار که توش راحتی. تقریبا هیچ‌کس از وسط شروع نمی‌کنه. گوشه‌ای که از تو دورتره، همون جاییه که یه ساعت خوندن بیشترین کمک رو می‌کنه.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[Choose a corner: [Biology](biology_fundamentals.qmd), [Mathematics](mathematics_fundamentals.qmd) or [Computing](computer_science_fundamentals.qmd). Each one takes a few minutes and starts from zero.]{lang=en} [یه گوشه رو انتخاب کن: [زیست‌شناسی](biology_fundamentals.qmd)، [ریاضی](mathematics_fundamentals.qmd) یا [محاسبات](computer_science_fundamentals.qmd). هرکدوم چند دقیقه وقت می‌گیره و از صفر شروع می‌شه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510)
+
+  [Wilson and others. PLOS Computational Biology, 2017]{.by}
+
+  [Simple habits for people who are just starting to work with data.]{lang=en} [عادت‌های ساده برای کسی که تازه کار با داده رو شروع کرده.]{lang=fa}
+
+- [Molecular Structure of Nucleic Acids](https://doi.org/10.1038/171737a0)
+
+  [Watson, Crick. Nature, 1953]{.by}
+
+  [One page that described the shape of DNA. It is short enough to read today.]{lang=en} [یه صفحه که شکل دی‌ان‌ای رو توضیح داد. اون‌قدر کوتاهه که همین امروز بخونی.]{lang=fa}
+
+- [The inscription DPa](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/)
+
+  [Livius.org]{.by}
+
+  [The words of the stone above, with a translation.]{lang=en} [متن همون سنگ بالا، همراه با ترجمه.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+```

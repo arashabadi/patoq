@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: The shape of every lesson
-        run: python scripts/check-lessons.py
-      - name: The briefings follow the pilot's rules
-        run: node scripts/check-brief.cjs
-      # A pull request may bring only a changed notebook. Then a maintainer runs sync-code.py --take
-      - name: Pages, notebooks and Mirza's sentences follow the code
+        run: python tools/check-lessons.py
+      - name: The checklists follow the pilot's rules
+        run: python tools/assemble.py && node tools/check-checklists.cjs
+      # A pull request may bring only a changed notebook. Then a maintainer runs tools/notebooks.py --take
+      - name: The notebooks, the map and Mirza's sentences follow the lessons
         if: github.event_name == 'push'
-        run: scripts/check.sh --quick
+        run: tools/check.sh --quick

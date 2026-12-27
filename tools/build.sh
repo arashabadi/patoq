@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Builds the whole book into .build/docs. Everything after the name goes to Quarto.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 tools/assemble.py
+cd .build && nice -n 10 quarto render --no-execute --to html "$@"
+echo "The book is in .build/docs. Look at it with: python3 -m http.server -d .build/docs"

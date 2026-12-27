@@ -1,0 +1,245 @@
+{
+ "notes": {
+  "why-space+1": {
+   "en": [
+    "A list of guests tells you who came to the wedding. Only the seating plan tells you who sat with whom.",
+    "Take the tissue apart and you keep the list and lose the plan. Spatial methods keep both."
+   ],
+   "fa": [
+    "فهرست مهمون‌ها می‌گه کی اومده عروسی. فقط نقشه میزها می‌گه کی کنار کی نشسته.",
+    "بافت رو که از هم جدا کنی، فهرست می‌مونه و نقشه از دست می‌ره. روش‌های فضایی هر دو رو نگه می‌دارن."
+   ]
+  },
+  "resolution+1": {
+   "en": [
+    "From a plane you see a forest. From the ground you see leaves. Somewhere between, you see trees.",
+    "Too far and everything mixes. Too close and you must glue the pieces together again. Choose the height that fits your question."
+   ],
+   "fa": [
+    "از هواپیما جنگل رو می‌بینی، از روی زمین برگ‌ها رو. یه جایی این وسط درخت‌ها رو.",
+    "خیلی دور باشی همه‌چیز قاطی می‌شه. خیلی نزدیک باشی باید تکه‌ها رو دوباره به هم بچسبونی. ارتفاعی رو انتخاب کن که به سوالت بخوره."
+   ]
+  },
+  "three-records": {
+   "en": [
+    "One photo counts from the top of the page, the other map from the bottom. Put them together and everybody stands on their head.",
+    "Before the big analysis, find three people you know in the photo, in the list and on the map. If they agree, go on."
+   ],
+   "fa": [
+    "یه عکس از بالای صفحه می‌شمره و یه نقشه از پایین. بذاریشون روی هم، همه سر و ته می‌ایستن.",
+    "قبل از تحلیل بزرگ، سه نفر آشنا رو توی عکس، توی فهرست و روی نقشه پیدا کن. اگه جور دراومدن، برو جلو."
+   ]
+  }
+ },
+ "checklist": {
+  "why-space": {
+   "en": [
+    "Spatial methods keep the position of each cell.",
+    "Move the handle. Look at the tissue and the colour bar.",
+    "The colour bar stays the same. The position is lost."
+   ],
+   "fa": [
+    "روش‌های فضایی جای هر سلول رو نگه می‌دارن.",
+    "دسته رو حرکت بده. بافت و نوار رنگی رو نگاه کن.",
+    "نوار رنگی همون می‌مونه. جای سلول‌ها از دست می‌ره."
+   ]
+  },
+  "resolution": {
+   "en": [
+    "The width of a square controls what you can see.",
+    "Make the squares smaller. Stop when the orange group shows.",
+    "Read the width in micrometres. Compare it with one cell, about 10 micrometres."
+   ],
+   "fa": [
+    "عرض هر خونه تعیین می‌کنه چی رو می‌تونی ببینی.",
+    "خونه‌ها رو کوچیک کن. وقتی گروه نارنجی پیدا شد، وایسا.",
+    "عرض رو به میکرون بخون. با یه سلول مقایسه کن که حدود ۱۰ میکرونه."
+   ]
+  },
+  "two-families": {
+   "en": [
+    "There are two families of methods.",
+    "If you do not know the genes, use sequencing. If you know them and need detail, use a microscope.",
+    "Write your question before you select a method."
+   ],
+   "fa": [
+    "دو خانواده روش داریم.",
+    "اگه ژن‌ها رو نمی‌شناسی، سراغ توالی‌یابی برو. اگه می‌شناسی و جزئیات می‌خوای، سراغ میکروسکوپ برو.",
+    "قبل از انتخاب روش، سوالت رو بنویس."
+   ]
+  },
+  "three-records": {
+   "en": [
+    "Each cell has a picture, a table row and a position.",
+    "Select one cell. Find it in the three places.",
+    "The cell number must be the same in all of them."
+   ],
+   "fa": [
+    "هر سلول یه عکس، یه ردیف جدول و یه جا داره.",
+    "یه سلول انتخاب کن. توی هر سه جا پیداش کن.",
+    "شماره سلول باید همه‌جا یکی باشه."
+   ]
+  },
+  "picture-to-cells": {
+   "en": [
+    "Segmentation draws the edge of each cell.",
+    "Do the next two steps before you believe an edge.",
+    "Look at the edges in a crowded area and in an empty area."
+   ],
+   "fa": [
+    "تفکیک، مرز هر سلول رو می‌کشه.",
+    "قبل از باور کردن یه مرز، دو قدم بعدی رو ببین.",
+    "مرزها رو توی یه جای شلوغ و یه جای خلوت نگاه کن."
+   ]
+  },
+  "intensity-scale": {
+   "en": [
+    "Empty glass can change the brightness of the cells.",
+    "Add empty glass. Compare the two rows.",
+    "Write down which pixels set the scale. Use the same rule for all slides."
+   ],
+   "fa": [
+    "شیشه خالی می‌تونه روشنی سلول‌ها رو عوض کنه.",
+    "شیشه خالی اضافه کن. دو ردیف رو مقایسه کن.",
+    "بنویس مقیاس از کدوم پیکسل‌ها اومده. برای همه لام‌ها همون قانون رو به کار ببر."
+   ]
+  },
+  "tile-borders": {
+   "en": [
+    "A cell on a border can be counted two times.",
+    "Move the cell to the line. Read the count.",
+    "Use one rule for all borders. The count must be one."
+   ],
+   "fa": [
+    "سلول لب مرز ممکنه دو بار شمرده بشه.",
+    "سلول رو ببر روی خط. تعداد رو بخون.",
+    "برای همه مرزها یه قانون داشته باش. باید یه بار شمرده بشه."
+   ]
+  },
+  "design": {
+   "en": [
+    "A good plan prevents errors that you cannot correct later.",
+    "Answer the four questions on paper.",
+    "Count animals or people. Do not count cells as samples."
+   ],
+   "fa": [
+    "برنامه خوب جلوی خطاهایی رو می‌گیره که بعدا درست نمی‌شن.",
+    "به چهار سوال روی کاغذ جواب بده.",
+    "حیوون یا آدم بشمار. سلول رو نمونه حساب نکن."
+   ]
+  },
+  "first-python": {
+   "en": [
+    "Ten lines of code count the neighbours of a cell.",
+    "Read the code. Write down the output that you expect. Then open the answer.",
+    "Change the distance. The answer must change."
+   ],
+   "fa": [
+    "ده خط کد، همسایه‌های یه سلول رو می‌شمره.",
+    "کد رو بخون. خروجی‌ای رو که انتظار داری بنویس. بعد جواب رو باز کن.",
+    "فاصله رو عوض کن. جواب باید عوض بشه."
+   ]
+  },
+  "road": {
+   "en": [
+    "This part shows what is ready and what comes next.",
+    "Open the next page, “Inside a tissue”.",
+    "If you need more now, use one of the two free books."
+   ],
+   "fa": [
+    "این بخش می‌گه چی آماده‌ست و چی بعدا میاد.",
+    "صفحه بعد، «توی بافت»، رو باز کن.",
+    "اگه الان بیشتر لازم داری، سراغ یکی از دو کتاب رایگان برو."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "I know who came to the party. Not who hid in the kitchen.",
+   "fa": "می‌دونم کیا مهمونن. ولی کی تو آشپزخونه قایم شده؟"
+  },
+  "why-space": {
+   "en": "We made soup, then asked where the carrot used to sit.",
+   "fa": "آش رو پختیم، تازه می‌پرسیم هویجش کجای باغچه بود!"
+  },
+  "resolution": {
+   "en": "From far away I also look like one orange dot.",
+   "fa": "از دور من هم فقط یه نقطه نارنجی‌ام!"
+  },
+  "two-families": {
+   "en": "One reads postcodes, one takes selfies. Families are like that.",
+   "fa": "یکی کدپستی می‌خونه، یکی سلفی می‌گیره. فامیله دیگه!"
+  },
+  "three-records": {
+   "en": "Photo, table, address. Lose one and he is somebody else.",
+   "fa": "عکس، جدول، آدرس. یکی گم بشه، طرف می‌شه یکی دیگه!"
+  },
+  "picture-to-cells": {
+   "en": "Colour inside the lines, they said. Nobody drew the lines.",
+   "fa": "گفتن از خط بیرون نزن. خب خطش کو؟"
+  },
+  "intensity-scale": {
+   "en": "One bright spot, and now everyone looks dark. Like my school.",
+   "fa": "یکی زیادی می‌درخشه، بقیه تاریک می‌شن. عین کلاس ما!"
+  },
+  "tile-borders": {
+   "en": "Two tiles claim one cell. My uncles do this with land.",
+   "fa": "دو تا کاشی سر یه سلول دعوا دارن، عین عموهام سر زمین!"
+  },
+  "design": {
+   "en": "Paper is cheap. The slide costs more than my wedding.",
+   "fa": "کاغذ ارزونه، لامش از عروسی من گرون‌تره!"
+  },
+  "first-python": {
+   "en": "Five cells, two lines. Even I can hold that in my head.",
+   "fa": "پنج تا سلول، دو خط کد. این دیگه تو کله من هم جا می‌شه!"
+  }
+ },
+ "questions": [
+  {
+   "section": "why-space",
+   "en": [
+    "You pull a tissue apart to count its cells. What is lost?",
+    "Who sat beside whom",
+    "How many cells of each kind",
+    "All of the genes"
+   ],
+   "fa": [
+    "بافت رو از هم باز می‌کنی تا سلول‌هاش رو بشماری. چی از دست می‌ره؟",
+    "اینکه کی کنار کی بود",
+    "تعداد هر نوع سلول",
+    "همه ژن‌ها"
+   ]
+  },
+  {
+   "section": "two-families",
+   "en": [
+    "You do not know yet which genes matter. Which family do you start with?",
+    "Read the address, look at almost every gene",
+    "Photograph a short list of genes",
+    "Neither works"
+   ],
+   "fa": [
+    "هنوز نمی‌دونی کدوم ژن‌ها مهمن. با کدوم خانواده شروع می‌کنی؟",
+    "آدرس رو بخون و تقریبا همه ژن‌ها رو ببین",
+    "از یه فهرست کوتاه عکس بگیر",
+    "هیچ‌کدوم"
+   ]
+  },
+  {
+   "section": "tile-borders",
+   "en": [
+    "A cell sits on the border of two tiles. What can go wrong?",
+    "It is counted twice",
+    "It changes its type",
+    "It dies"
+   ],
+   "fa": [
+    "یه سلول لب مرز دو تا کاشیه. چه مشکلی ممکنه پیش بیاد؟",
+    "دو بار شمرده بشه",
+    "نوعش عوض بشه",
+    "بمیره"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "checklist": {
+  "page": {
+   "en": [
+    "This page gives one idea in small steps.",
+    "Read one step. Then use the figure.",
+    "Make sure that you can tell the idea to a friend."
+   ],
+   "fa": [
+    "این صفحه یه ایده رو توی چند قدم کوچیک می‌گه.",
+    "یه قدم رو بخون. بعد با شکل کار کن.",
+    "مطمئن شو می‌تونی ایده رو برای یه دوست بگی."
+   ]
+  },
+  "papers": {
+   "en": [
+    "This part shows the sources of the lesson.",
+    "Open one source. Read its summary first.",
+    "Compare the source with the text on this page."
+   ],
+   "fa": [
+    "این بخش منبع‌های درس رو نشون می‌ده.",
+    "یه منبع رو باز کن. اول چکیده‌اش رو بخون.",
+    "منبع رو با متن همین صفحه مقایسه کن."
+   ]
+  },
+  "try": {
+   "en": [
+    "This task shows you if you can use the idea.",
+    "Do the task. Write your answer on paper.",
+    "Show your answer to one person."
+   ],
+   "fa": [
+    "این تمرین نشون می‌ده می‌تونی از ایده استفاده کنی یا نه.",
+    "تمرین رو انجام بده. جوابت رو روی کاغذ بنویس.",
+    "جوابت رو به یه نفر نشون بده."
+   ]
+  },
+  "code": {
+   "en": [
+    "This part holds the complete code of every section above.",
+    "Copy one block. Run it in the room that the text names.",
+    "Compare your result with the numbers on this page."
+   ],
+   "fa": [
+    "این بخش کد کامل همه قسمت‌های بالا رو داره.",
+    "یه بلوک رو کپی کن. توی همون محیطی که متن می‌گه اجراش کن.",
+    "نتیجه‌ات رو با عددهای همین صفحه مقایسه کن."
+   ]
+  },
+  "credit": {
+   "en": [
+    "This part tells you who made the source material.",
+    "Read the licence before you use the text again.",
+    "Keep the names and the licence with your copy."
+   ],
+   "fa": [
+    "این بخش می‌گه مطلب اصلی کار کیه.",
+    "قبل از استفاده دوباره از متن، مجوزش رو بخون.",
+    "اسم‌ها و مجوز رو کنار نسخه خودت نگه دار."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "I am Mirza! Come, I know the way.",
+   "fa": "من میرزا هستم! بیا، راه رو بلدم."
+  },
+  "end": {
+   "en": "We made it! Now tell it to a friend.",
+   "fa": "رسیدیم! حالا برو برای یه رفیق تعریفش کن."
+  }
+ }
+}

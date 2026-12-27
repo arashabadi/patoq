@@ -1,13 +1,29 @@
-PATOQ has been transformed into an interactive HTML book powered by Quarto!
+# PATOQ · پاتوق
 
-Please visit https://arashabadi.github.io/patoq/.
+A free, interactive book that teaches bioinformatics from zero, in English and Persian.
 
-Read it offline: the whole book as PDF in [English](https://arashabadi.github.io/patoq/downloads/patoq-en.pdf) and [Persian](https://arashabadi.github.io/patoq/downloads/patoq-fa.pdf), or as Markdown. Each lesson has its own files too. For AI agents: [llms.txt](https://arashabadi.github.io/patoq/llms.txt). What is new: [CHANGELOG.md](CHANGELOG.md).
+**Read it: [arashabadi.github.io/patoq](https://arashabadi.github.io/patoq/en/) · [به فارسی](https://arashabadi.github.io/patoq/fa/)**
 
-Want to work on the book itself, or run its code? [DEVELOPING.md](DEVELOPING.md) says how: build it with Quarto, make the Conda rooms from `envs/*.yml`, and run every lesson's code with `scripts/check-code.sh`.
+Offline, the whole book as PDF: [English](https://arashabadi.github.io/patoq/downloads/patoq-en.pdf), [Persian](https://arashabadi.github.io/patoq/downloads/patoq-fa.pdf). Each lesson has its own PDF, Markdown and Colab notebook.
 
-You are welcome to [contribute](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md) to PATOQ! New to GitHub? [Suggest a change](https://arashabadi.github.io/patoq/learning-map.html#ask) in English or Persian.
+## What is here
+
+| | |
+| --- | --- |
+| [`book/`](book/) | **The lessons, in reading order.** One folder for each: text, code, what Mirza says, experiments |
+| [`site/`](site/) | How the book looks and moves |
+| [`tools/`](tools/) | What builds and checks it |
+| [`notebooks/`](notebooks/) | One notebook for each lesson, for Google Colab |
+| [`extras/`](extras/) | Older things we keep: a puzzle, the wiki |
+
+| You want to | Open |
+| --- | --- |
+| help, with a word or a lesson | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| work with an AI agent, or you are one | [AGENTS.md](AGENTS.md) |
+| know what may be public | [PRIVACY.md](PRIVACY.md) |
+| know what is new | [CHANGELOG.md](CHANGELOG.md) |
+| ask, or tell us about a mistake | [an issue](https://github.com/arashabadi/patoq/issues/new/choose), in English or Persian |
 
 ## Licence
 
-The book is shared under the MIT License, except the Nextflow lessons: `nextflow-intro.qmd`, `nextflow-run.qmd`, `nextflow-build.qmd`, `nextflow-real.qmd`, `assets/nextflow.js` and `assets/nf-labs.js`. These are adapted from [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) and [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/) by the Nextflow community, and are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). They were shortened, rewritten, translated and made interactive. Nextflow and Seqera have not reviewed or endorsed them.
+The book is shared under the [MIT License](LICENSE), except the four Nextflow lessons in [`book/3-nextflow/`](book/3-nextflow/LICENSE.md) and their terminal, `site/terminals/nextflow.js` and `site/terminals/nf-labs.js`: these are under CC BY-NC-SA 4.0, like the course they come from.

@@ -1,6 +1,0 @@
-# The tests need a pipeline to test. main.nf here is the one from "A queue of things"
-file  ../nextflow-build/a-channel.nf  main.nf
-file  nf-test.nf.test   tests/main.sayhello.nf.test
-file  snapshot.nf.test  tests/main.sayhello.snapshot.nf.test
-test  tests/main.sayhello.nf.test
-test  tests/main.sayhello.snapshot.nf.test

@@ -1,0 +1,199 @@
+{
+ "notes": {
+  "steady-state": {
+   "en": [
+    "A shop with ten customers coming in and ten going out each hour looks as if nothing happens.",
+    "The number inside stays the same, and yet everybody inside is new. Steady does not mean still."
+   ],
+   "fa": [
+    "مغازه‌ای که هر ساعت ده تا مشتری میاد توش و ده تا می‌ره، انگار هیچ خبری توش نیست.",
+    "تعداد آدم‌های داخل ثابته، ولی همه‌شون تازه‌ان. پایدار بودن یعنی ثابت موندن عدد، نه بی‌حرکتی."
+   ]
+  },
+  "systems-biology+1": {
+   "en": [
+    "The hot water arrives late, so you turn the tap too far. Then you burn yourself and turn it too far back.",
+    "Nobody wants the waves. They come because you answer to old news. A cell with a slow feedback does the same."
+   ],
+   "fa": [
+    "آب گرم دیر می‌رسه، پس شیر رو زیادی باز می‌کنی. بعد می‌سوزی و زیادی می‌بندی.",
+    "هیچ‌کس اون موج‌ها رو نمی‌خواد. میان چون داری به خبر کهنه جواب می‌دی. سلولی که بازخوردش دیر می‌رسه هم همینه."
+   ]
+  },
+  "mathematical-modeling-of-biological-systems+1": {
+   "en": [
+    "A rumour lives as long as each person tells more than one other.",
+    "Everybody tells two: 1, 2, 4, 8, and soon the whole town knows. When most people have already heard it, it finds nobody new and dies."
+   ],
+   "fa": [
+    "شایعه تا وقتی زنده‌ست که هر کی به بیشتر از یه نفر بگه.",
+    "هر کی به دو نفر بگه: ۱، ۲، ۴، ۸، و زود کل شهر می‌دونن. وقتی بیشتر مردم شنیده باشنش، آدم تازه‌ای پیدا نمی‌کنه و می‌میره."
+   ]
+  },
+  "computational-ecology-evolution-and-phylogenetics+1": {
+   "en": [
+    "Grandmother’s recipe was copied by hand in every branch of the family. The shared mistakes show who copied from whom.",
+    "Two cousins both write “salt” where it said “sugar”. They surely had the same mother’s copy. Trees of species are built the same way."
+   ],
+   "fa": [
+    "دستور پخت مادربزرگ توی هر شاخه فامیل با دست کپی شده. غلط‌های مشترک نشون می‌دن کی از روی کی نوشته.",
+    "دو تا دخترخاله هر دو به‌جای «شکر» نوشتن «نمک». حتما نسخه یه مادربزرگ رو داشتن. درخت گونه‌ها هم همین‌جوری ساخته می‌شه."
+   ]
+  }
+ },
+ "checklist": {
+  "steady-state": {
+   "en": [
+    "A level becomes stable when the input and the output are equal.",
+    "Open the exit more. Wait until the level stops.",
+    "The water continues to move. Only the level is stable."
+   ],
+   "fa": [
+    "وقتی ورودی و خروجی برابر بشن، سطح ثابت می‌شه.",
+    "خروجی رو بیشتر باز کن. صبر کن تا سطح وایسه.",
+    "آب هنوز در حرکته. فقط سطحش ثابته."
+   ]
+  },
+  "systems-biology": {
+   "en": [
+    "A late signal can cause waves.",
+    "Increase the delay. Look at the line.",
+    "With a short delay, the line becomes flat. With a long delay, it goes up and down."
+   ],
+   "fa": [
+    "خبری که دیر برسه می‌تونه موج بسازه.",
+    "تاخیر رو بیشتر کن. خط رو نگاه کن.",
+    "با تاخیر کم، خط صاف می‌شه. با تاخیر زیاد، بالا و پایین می‌ره."
+   ]
+  },
+  "molecular-modeling-and-dynamics": {
+   "en": [
+    "A protein folds because some of its blocks stay away from water.",
+    "Fold the chain. Follow the orange blocks.",
+    "The orange blocks must be in the middle."
+   ],
+   "fa": [
+    "پروتئین تا می‌خوره، چون بعضی بلوک‌هاش از آب دوری می‌کنن.",
+    "زنجیره رو تا کن. بلوک‌های نارنجی رو دنبال کن.",
+    "بلوک‌های نارنجی باید برن وسط."
+   ]
+  },
+  "computational-pharmacology-and-drug-design": {
+   "en": [
+    "A drug molecule stays where the energy is low.",
+    "Move the orange molecule near the pocket. Find the lowest point of the line.",
+    "If you push the molecule too far, the energy increases."
+   ],
+   "fa": [
+    "مولکول دارو جایی می‌مونه که انرژی کمه.",
+    "مولکول نارنجی رو به جیب نزدیک کن. پایین‌ترین نقطه خط رو پیدا کن.",
+    "اگه زیادی هلش بدی، انرژی بالا می‌ره."
+   ]
+  },
+  "computational-ecology-evolution-and-phylogenetics": {
+   "en": [
+    "Copies collect small changes with time.",
+    "Move time forward. Compare two lines.",
+    "Two lines that separated late must look almost the same."
+   ],
+   "fa": [
+    "نسخه‌ها با گذشت زمان تغییرهای کوچیک جمع می‌کنن.",
+    "زمان رو جلو ببر. دو تا شاخه رو مقایسه کن.",
+    "دو شاخه‌ای که دیر جدا شدن باید شبیه هم باشن."
+   ]
+  },
+  "mathematical-modeling-of-biological-systems": {
+   "en": [
+    "One number controls the growth of a disease.",
+    "Move the number above one. Then move it below one.",
+    "This model is simple. Do not use it to predict a real disease."
+   ],
+   "fa": [
+    "یه عدد، رشد بیماری رو تعیین می‌کنه.",
+    "عدد رو ببر بالای یک. بعد بیارش زیر یک.",
+    "این مدل ساده‌ست. باهاش بیماری واقعی رو پیش‌بینی نکن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "A small copy of the world. Now with fewer relatives.",
+   "fa": "یه نسخه کوچیک از دنیا، بدون فامیل‌های مزاحم!"
+  },
+  "steady-state": {
+   "en": "Like my salary. It comes in, it goes out, the level is calm.",
+   "fa": "عین حقوق من: میاد، می‌ره، سطحش هم هیچ‌وقت بالا نمیاد!"
+  },
+  "systems-biology": {
+   "en": "Hot. Cold. Hot. Biology invented my hotel shower.",
+   "fa": "داغ، یخ، داغ! زیست‌شناسی دوش مسافرخونه رو اختراع کرده."
+  },
+  "molecular-modeling-and-dynamics": {
+   "en": "Oil hides from water, like me from washing up.",
+   "fa": "چربی از آب فرار می‌کنه، من از ظرف شستن!"
+  },
+  "computational-pharmacology-and-drug-design": {
+   "en": "Close, but not too close. Good advice for buses as well.",
+   "fa": "نزدیک، ولی نه زیادی نزدیک! توی اتوبوس هم همین‌طور."
+  },
+  "computational-ecology-evolution-and-phylogenetics": {
+   "en": "One gossip, forty versions. Evolution does the same.",
+   "fa": "یه کلاغ، چهل کلاغ! تکامل هم همین‌جوری کار می‌کنه."
+  },
+  "mathematical-modeling-of-biological-systems": {
+   "en": "One number decides everything. No, not your exam mark.",
+   "fa": "یه عدد همه‌چیز رو تعیین می‌کنه. نه، معدلت نیست!"
+  },
+  "try": {
+   "en": "Ten lines of code. My shopping list is longer.",
+   "fa": "فقط ده خط کد! فهرست خرید من طولانی‌تره."
+  }
+ },
+ "questions": [
+  {
+   "section": "systems-biology",
+   "en": [
+    "A gene slows itself down, but the news arrives late. What can you see?",
+    "Waves, up and down",
+    "A flat line at once",
+    "Nothing at all"
+   ],
+   "fa": [
+    "یه ژن خودش رو کند می‌کنه، ولی خبر دیر می‌رسه. چی ممکنه ببینی؟",
+    "موج، بالا و پایین",
+    "همون اول یه خط صاف",
+    "هیچی"
+   ]
+  },
+  {
+   "section": "computational-pharmacology-and-drug-design",
+   "en": [
+    "Where does a drug molecule like to stay in the pocket?",
+    "Where the energy is lowest",
+    "As deep as it can be pushed",
+    "Far outside"
+   ],
+   "fa": [
+    "مولکول دارو کجای جیب پروتئین دوست داره بمونه؟",
+    "جایی که انرژی از همه کمتره",
+    "تا جایی که بشه هلش داد تو",
+    "خیلی دورتر"
+   ]
+  },
+  {
+   "section": "mathematical-modeling-of-biological-systems",
+   "en": [
+    "Each ill person infects fewer than one other. What happens?",
+    "The disease fades away",
+    "It grows forever",
+    "It stays the same"
+   ],
+   "fa": [
+    "هر بیمار کمتر از یه نفر دیگه رو مبتلا می‌کنه. چی می‌شه؟",
+    "بیماری کم‌کم تموم می‌شه",
+    "همیشه بیشتر می‌شه",
+    "همون‌قدر می‌مونه"
+   ]
+  }
+ ]
+}

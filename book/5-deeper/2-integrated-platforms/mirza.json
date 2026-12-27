@@ -1,0 +1,157 @@
+{
+ "notes": {
+  "workflow-management-systems+1": {
+   "en": [
+    "You cook a big dinner and the salad goes wrong. You do not cook the rice again.",
+    "The pots that are ready stay ready. Only the salad, and the plate it belongs to, are made again."
+   ],
+   "fa": [
+    "شام مفصلی پختی و سالاد خراب شد. برنج رو که دوباره نمی‌پزی.",
+    "قابلمه‌هایی که آماده‌ان آماده می‌مونن. فقط سالاد، و بشقابی که سالاد توش میره، دوباره درست می‌شه."
+   ]
+  },
+  "devops-for-bioinformatics": {
+   "en": [
+    "The same recipe in two kitchens gives two cakes, because the ovens are not the same.",
+    "So do not send only the recipe. Send the oven too. A container is a recipe that travels with its oven."
+   ],
+   "fa": [
+    "یه دستور پخت توی دو آشپزخونه دو تا کیک می‌ده، چون فرها یکی نیستن.",
+    "پس فقط دستور رو نفرست، فر رو هم بفرست. کانتینر دستور پختیه که با فر خودش سفر می‌کنه."
+   ]
+  },
+  "high-performance-computing-hpc": {
+   "en": [
+    "Twelve friends peel the potatoes in no time. The pot still needs its hour to boil.",
+    "You can share the peeling, not the boiling. Look at what cannot be shared before you call more friends."
+   ],
+   "fa": [
+    "دوازده تا رفیق سیب‌زمینی‌ها رو سه‌سوته پوست می‌کنن. قابلمه باز هم یه ساعت می‌خواد تا بجوشه.",
+    "پوست کندن رو می‌شه تقسیم کرد، جوشیدن رو نه. قبل از خبر کردن رفیق بیشتر، ببین چی تقسیم نمی‌شه."
+   ]
+  }
+ },
+ "checklist": {
+  "workflow-management-systems": {
+   "en": [
+    "A long job is safer in stations.",
+    "Move the rider to the next station. Stop the job at one station.",
+    "After a failure, start from the last good station. Do not start from zero."
+   ],
+   "fa": [
+    "کار طولانی، ایستگاه‌به‌ایستگاه مطمئن‌تره.",
+    "سوار رو به ایستگاه بعدی ببر. کار رو توی یه ایستگاه نگه دار.",
+    "بعد از خرابی، از آخرین ایستگاه سالم شروع کن، نه از صفر."
+   ]
+  },
+  "devops-for-bioinformatics": {
+   "en": [
+    "A container keeps the tools and their versions together.",
+    "Compare the two computers. Then put the tools in the box.",
+    "The two computers must give the same answer."
+   ],
+   "fa": [
+    "کانتینر ابزارها و نسخه‌هاشون رو کنار هم نگه می‌داره.",
+    "دو کامپیوتر رو مقایسه کن. بعد ابزارها رو بذار توی جعبه.",
+    "هر دو کامپیوتر باید یه جواب بدن."
+   ]
+  },
+  "high-performance-computing-hpc": {
+   "en": [
+    "More workers help only with the work that you can divide.",
+    "Add workers. Look at the start and the end of the job.",
+    "The time goes from 30 hours to 8 hours. It does not go to zero."
+   ],
+   "fa": [
+    "کارگر بیشتر فقط به کاری کمک می‌کنه که تقسیم بشه.",
+    "کارگر اضافه کن. اول و آخر کار رو نگاه کن.",
+    "زمان از ۳۰ ساعت به ۸ ساعت می‌رسه، نه به صفر."
+   ]
+  },
+  "data-visualization-techniques": {
+   "en": [
+    "The start of an axis can make a small difference look large.",
+    "Move the bottom of the axis up. Look at the bars.",
+    "Read the first number on the axis before you read the bars."
+   ],
+   "fa": [
+    "شروع محور می‌تونه یه فرق کوچیک رو بزرگ نشون بده.",
+    "پایین محور رو ببر بالا. ستون‌ها رو نگاه کن.",
+    "قبل از خوندن ستون‌ها، اولین عدد محور رو بخون."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Too long for one computer? Also too long for one lunch.",
+   "fa": "این کار از یه کامپیوتر که هیچ، از یه ناهار هم بیشتر طول می‌کشه!"
+  },
+  "workflow-management-systems": {
+   "en": "Fresh horse, same letter. Only the rider gets tired.",
+   "fa": "اسب تازه‌نفس، نامه همون، فقط بیچاره سوارکار!"
+  },
+  "devops-for-bioinformatics": {
+   "en": "\"It works on my computer.\" Then we ship your computer.",
+   "fa": "«روی کامپیوتر من کار می‌کنه.» خب پس خود کامپیوترت رو بفرست!"
+  },
+  "high-performance-computing-hpc": {
+   "en": "Nine cooks do not boil an egg nine times faster.",
+   "fa": "آشپز که دو تا شد، تخم‌مرغ زودتر آب‌پز نمی‌شه!"
+  },
+  "data-visualization-techniques": {
+   "en": "The chart did not lie. It only stood on tiptoe.",
+   "fa": "نمودار دروغ نگفته، فقط روی پنجه پا وایساده!"
+  },
+  "try": {
+   "en": "Delete the last file. Go on, be brave. I am holding my breath.",
+   "fa": "فایل آخر رو پاک کن. نترس! من نفسم رو حبس کردم."
+  }
+ },
+ "questions": [
+  {
+   "section": "devops-for-bioinformatics",
+   "en": [
+    "Same data, same code, two answers. What is the usual suspect?",
+    "Different versions of the tools",
+    "A tired computer",
+    "The colour of the plot"
+   ],
+   "fa": [
+    "داده همون، کد همون، ولی دو تا جواب. اول به چی شک می‌کنی؟",
+    "نسخه‌های متفاوت ابزارها",
+    "خستگی کامپیوتر",
+    "رنگ نمودار"
+   ]
+  },
+  {
+   "section": "high-performance-computing-hpc",
+   "en": [
+    "Twelve workers did not finish twelve times faster. Why?",
+    "Some work cannot be split",
+    "They were lazy",
+    "Twelve is an unlucky number"
+   ],
+   "fa": [
+    "دوازده تا کارگر کار رو دوازده برابر سریع‌تر تموم نکردن. چرا؟",
+    "بعضی کارها رو نمی‌شه تقسیم کرد",
+    "تنبلی کردن",
+    "دوازده عدد بدشانسیه"
+   ]
+  },
+  {
+   "section": "data-visualization-techniques",
+   "en": [
+    "Two bars look very different. What do you check first?",
+    "Where the axis starts",
+    "The font",
+    "Who drew it"
+   ],
+   "fa": [
+    "دو تا ستون خیلی با هم فرق دارن. اول چی رو نگاه می‌کنی؟",
+    "محور از چند شروع شده",
+    "قلم نوشته‌ها",
+    "کی کشیدتش"
+   ]
+  }
+ ]
+}

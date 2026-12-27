@@ -1,0 +1,285 @@
+---
+name: ["Inside a tissue", "توی بافت"]
+title: "Inside a tissue | توی بافت"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="relief"}
+
+# [Two cells stand side by side. Are they talking?]{lang=en} [دو تا سلول کنار هم وایسادن. دارن با هم حرف می‌زنن؟]{lang=fa}
+
+[Perhaps. Being close is where the question begins, not where it ends.]{lang=en} [شاید. نزدیک بودن شروع سواله، نه پایانش.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="relief"}
+
+::: {.step v="0.1"}
+
+## [Near is not the same as together.]{lang=en} [نزدیک یعنی با هم؟ نه همیشه.]{lang=fa} {#near-is-not-contact}
+
+[I drew this row after the [carvings on the Apadana stairs](https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-apadana-east-stairs) at Persepolis, an ancient palace complex in Iran. Think of people waiting in line at a coffee shop. Who came together? Drag the light to find a clue.]{lang=en} [این ردیف رو با الهام از [نقش‌های پلکان آپادانا](https://www.livius.org/articles/place/persepolis/persepolis-photos/persepolis-apadana-east-stairs) توی تخت‌جمشید کشیدم. فرض کن این آدم‌ها توی صف نونوایی وایسادن. کدوماشون با هم اومدن؟ نور رو بکش تا یه سرنخ پیدا کنی.]{lang=fa}
+
+:::
+
+::: {.step v="0.36"}
+
+[In my drawing, only one pair is holding hands. Measuring the gaps alone would miss that clue. On the stairs, a courtier takes a visitor by the hand.]{lang=en} [توی شکل من فقط دو نفر دست هم رو گرفتن. اگه فقط فاصله رو بسنجی، این سرنخ رو از دست می‌دی. روی پلکان هم می‌تونی ببینی که یه درباری دست یکی از مهمون‌ها رو گرفته.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[Cells are the same. A map of a tissue shows who is near whom. To say that two cells talk, you need more: a signal, a receiver, and an experiment.]{lang=en} [سلول‌ها هم همین‌جورن. نقشه بافت نشون می‌ده کی نزدیک کیه. برای گفتن اینکه دو سلول حرف می‌زنن، چیز بیشتری لازمه: یه پیام، یه گیرنده و یه آزمایش.]{lang=fa}
+
+[Signals travel different distances. Some need the two membranes to touch, as when a T cell reads another cell. Others are small proteins that spread a few cell widths before they are caught. So “near” should follow the signal you have in mind. And finding the gene for a signal in one cell and its receiver in the next is still only a possibility: RNA is not protein, and a protein may never be sent out.]{lang=en} [پیام‌ها فاصله‌های متفاوتی می‌رن. بعضی‌هاشون باید غشای دو سلول به هم بچسبه، مثل وقتی سلول T یه سلول دیگه رو می‌خونه. بعضی دیگه پروتئین‌های کوچیکی‌ان که چند سلول اون‌طرف‌تر می‌رن. پس «نزدیک» باید با پیامی که توی ذهنته جور باشه. پیدا کردن ژن پیام توی یکی و گیرنده توی اون یکی هم هنوز فقط یه احتماله: آران‌ای پروتئین نیست و شاید پروتئین هیچ‌وقت بیرون فرستاده نشه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="radius"}
+
+::: {.step v="0.12"}
+
+## [How far away is a neighbour?]{lang=en} [همسایه تا کجا همسایه‌ست؟]{lang=fa} {#lab}
+
+[You decide. With a small circle, the cell in the middle is surrounded by its own kind.]{lang=en} [تو تعیین می‌کنی. با دایره کوچیک، دور سلول وسط پر از هم‌نوع‌های خودشه.]{lang=fa}
+
+:::
+
+::: {.step v="0.98"}
+
+[Drag the edge of the circle outward. The very same tissue now gives another answer.]{lang=en} [لبه دایره رو به بیرون بکش. همون بافت حالا یه جواب دیگه می‌ده.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[So choose the distance before you look, for a reason from biology. Then try a few other distances and say honestly whether the answer survives.]{lang=en} [پس فاصله رو قبل از نگاه کردن و با یه دلیل زیستی انتخاب کن. بعد چند فاصله دیگه رو هم امتحان کن و صادقانه بگو جواب می‌مونه یا نه.]{lang=fa}
+
+[A number of neighbours means nothing without a comparison. If 60% of all cells are B cells, then 60% of anybody’s neighbours are B cells by luck. So shuffle the labels, keep the positions, and count again, a thousand times. If the real count is higher than in almost all shuffles, the two types meet more often than luck allows. Shuffle inside each region of the tissue, or you only rediscover that a tissue has regions.]{lang=en} [تعداد همسایه بدون مقایسه معنی نداره. اگه ۶۰ درصد همه سلول‌ها B باشن، ۶۰ درصد همسایه‌های هر کسی هم از روی شانس B هستن. پس برچسب‌ها رو قاطی کن، جاها رو نگه دار و دوباره بشمر، هزار بار. اگه عدد واقعی از تقریبا همه قاطی‌ها بیشتر بود، این دو نوع بیشتر از شانس به هم می‌رسن. قاطی کردن رو داخل هر ناحیه بافت انجام بده، وگرنه فقط دوباره کشف می‌کنی که بافت ناحیه داره!]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="border"}
+
+::: {.step v="0.5"}
+
+## [Where does one cell end?]{lang=en} [یه سلول کجا تموم می‌شه؟]{lang=fa} {#spatial-foundation-labs}
+
+[Every dot is [one RNA molecule](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid). The computer draws a wall between the cells and says which dot belongs to whom.]{lang=en} [هر نقطه یه [مولکول آران‌ای (RNA)](https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid) هست. کامپیوتر بین سلول‌ها دیوار می‌کشه و می‌گه هر نقطه مال کدوم سلوله.]{lang=fa}
+
+:::
+
+::: {.step v="0.68"}
+
+[Move the wall a little. The left cell now seems to use a gene that it never used. Nothing in the tissue has changed.]{lang=en} [دیوار رو یه‌کم جابه‌جا کن. حالا انگار سلول چپ از ژنی استفاده می‌کنه که هیچ‌وقت نکرده بود. توی بافت هیچ‌چیز عوض نشده.]{lang=fa}
+
+:::
+
+::: {.step v="0.42"}
+
+[Drawing these walls is called segmentation. When a cell shows two identities at once, check the wall before you announce a new kind of cell.]{lang=en} [کشیدن این دیوارها تفکیک سلول‌ها اسم داره. وقتی سلولی دو هویت رو با هم نشون می‌ده، قبل از اعلام یه نوع سلول تازه، دیوار رو بررسی کن.]{lang=fa}
+
+[Here is a test you can do on any dataset. List pairs of genes that should never share a cell, for example CD3E of T cells and MS4A1 of B cells. Count how many cells show both. In well separated single-cell data that share is small. If your spatial data shows many more, the walls are leaking. You can shrink the outlines a little and see whether the strange cells disappear.]{lang=en} [یه آزمایش که روی هر داده‌ای می‌شه انجام داد: جفت ژن‌هایی رو بنویس که نباید توی یه سلول باشن، مثلا CD3E مال سلول T و MS4A1 مال سلول B. بشمر چند سلول هر دو رو دارن. توی داده تک‌سلولی خوب این سهم کمه. اگه توی داده فضاییت خیلی بیشتر بود، دیوارها نشتی دارن. می‌تونی مرزها رو یه کم کوچیک‌تر کنی و ببینی سلول‌های عجیب ناپدید می‌شن یا نه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="depth"}
+
+::: {.step v="0"}
+
+## [A slice has a top and a bottom.]{lang=en} [برش بافت، بالا و پایین داره.]{lang=fa} {#flat-pictures}
+
+[Seen from above, these two cells touch.]{lang=en} [از بالا که نگاه کنی، این دو سلول به هم چسبیدن.]{lang=fa}
+
+:::
+
+::: {.step v="0.9"}
+
+[Drag to look from the side. One is near the top of the slice and the other near the bottom. A flat picture hides the depth.]{lang=en} [بکش تا از پهلو ببینی. یکی بالای برشه و اون یکی پایین. عکس تخت، عمق رو پنهان می‌کنه.]{lang=fa}
+
+[A slice is typically 5 to 10 micrometres thick, about as thick as a small cell is wide. So most cells you see are cut, and some of their molecules went to the next slice. Two cells can overlap in the picture without touching. Thicker slices and microscopes that focus at several depths help. For thin slices, say “close in the picture”, and do not say “in contact”.]{lang=en} [ضخامت یه برش معمولا ۵ تا ۱۰ میکرومتره، تقریبا به اندازه پهنای یه سلول کوچیک. پس بیشتر سلول‌هایی که می‌بینی بریده شدن و بخشی از مولکول‌هاشون رفته توی برش بعدی. دو سلول هم می‌تونن توی عکس روی هم بیفتن و به هم نچسبیده باشن. برش ضخیم‌تر و میکروسکوپی که توی چند عمق فوکوس می‌کنه کمک می‌کنن. برای برش نازک بگو «توی تصویر نزدیک»، نگو «در تماس».]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="spot"}
+
+::: {.step v="0.1"}
+
+## [One spot, many cells.]{lang=en} [یه نقطه، چند سلول.]{lang=fa} {#mixed-spots}
+
+[Some methods do not measure single cells. They measure a spot that covers several cells and give one answer for all of them. Drag the spot.]{lang=en} [بعضی روش‌ها تک‌سلول رو اندازه نمی‌گیرن. نقطه‌ای رو اندازه می‌گیرن که روی چند سلوله و برای همه یه جواب می‌دن. نقطه رو بکش.]{lang=fa}
+
+:::
+
+::: {.step v="0.52"}
+
+[The colour below is the mix that the machine reports. Two very different neighbourhoods can give nearly the same colour.]{lang=en} [رنگ پایین همون مخلوطیه که دستگاه گزارش می‌کنه. دو محله کاملا متفاوت می‌تونن تقریبا یه رنگ بدن.]{lang=fa}
+
+[Can the mix be taken apart again? Partly. If you know from single-cell data what each pure type looks like, a program searches for the shares that together give the measured spot. That is called deconvolution. It fails quietly when a type is missing from your reference, because its signal is then handed to the most similar type. So always check one share against a marker that you can see in the picture.]{lang=en} [می‌شه این مخلوط رو دوباره جدا کرد؟ تا حدی. اگه از داده تک‌سلولی بدونی هر نوع خالص چه شکلیه، برنامه دنبال سهم‌هایی می‌گرده که با هم همون نقطه رو بسازن. به این می‌گن واپیچش (deconvolution). وقتی یه نوع سلول توی مرجعت نباشه بی‌سروصدا خراب می‌شه، چون سهمش رو می‌ده به شبیه‌ترین نوع. پس همیشه یکی از سهم‌ها رو با نشونگری مقایسه کن که توی عکس می‌بینی.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="align"}
+
+::: {.step v="0.05"}
+
+## [Lay one slice over another.]{lang=en} [یه برش رو روی اون یکی بذار.]{lang=fa} {#line-up-two-slices}
+
+[Often one slice shows RNA and the next one shows proteins. To compare them, they must lie exactly on top of each other.]{lang=en} [خیلی وقت‌ها یه برش آران‌ای رو نشون می‌ده و برش بعدی پروتئین رو. برای مقایسه باید دقیقا روی هم قرار بگیرن.]{lang=fa}
+
+:::
+
+::: {.step v="0.7"}
+
+[Drag until the rings fall on the dots. A miss of ten micrometres is about one cell, enough to give a signal to the wrong neighbour.]{lang=en} [بکش تا حلقه‌ها روی نقطه‌ها بیفتن. ده میکرون خطا تقریبا به اندازه یه سلوله و کافیه تا یه سیگنال به همسایه اشتباه برسه.]{lang=fa}
+
+[Laying slices over each other is called registration. First turn and shift the whole slice, then, if needed, stretch it gently, because tissue shrinks and folds. More freedom always gives a prettier match, so do not judge it with the same points you used for the fit. Keep a few landmarks aside, such as the corner of a vessel, and report how far apart they are after the fit, in micrometres.]{lang=en} [به روی هم انداختن برش‌ها هم‌ترازی (registration) می‌گن. اول کل برش رو بچرخون و جابه‌جا کن، بعد اگه لازم بود آروم بکشش، چون بافت جمع می‌شه و چین می‌خوره. آزادی بیشتر همیشه جفت قشنگ‌تری می‌ده، پس با همون نقطه‌هایی که برای تنظیم استفاده کردی قضاوت نکن. چند نشونه رو کنار بذار، مثلا گوشه یه رگ، و بگو بعد از تنظیم چند میکرومتر از هم دورن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="animals"}
+
+::: {.step v="0.05"}
+
+## [More cells, or more animals?]{lang=en} [سلول بیشتر، یا حیوون بیشتر؟]{lang=fa} {#cells-or-animals}
+
+[Three mice in the upper row, twelve in the lower one. The bar shows how unsure we still are. Shorter is better.]{lang=en} [ردیف بالا سه موش داره و ردیف پایین دوازده تا. نوار نشون می‌ده هنوز چقدر تردید داریم. کوتاه‌تر بهتره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Measure ten thousand cells from every mouse. After a while the bar stops shrinking, because [three mice are still only three mice](https://doi.org/10.1038/s41467-021-25960-2).]{lang=en} [از هر موش ده هزار سلول اندازه بگیر. از جایی به بعد نوار کوتاه‌تر نمی‌شه، چون [سه موش هنوز فقط سه موشه](https://doi.org/10.1038/s41467-021-25960-2).]{lang=fa}
+
+[Cells of one mouse are alike because they share a mouse. The spread has two parts: between mice, and inside a mouse. More cells shrink only the second part. With 3 mice, a spread between mice of 2 and inside them of 8, the uncertainty is the square root of 2² ÷ 3 + 8² ÷ (all cells). With 100 cells per mouse it is 1.24. With 10,000 it is 1.16. With 12 mice and only 100 cells each it is 0.62.]{lang=en} [سلول‌های یه موش شبیه همن چون موششون یکیه. پراکندگی دو بخش داره: بین موش‌ها و داخل هر موش. سلول بیشتر فقط بخش دوم رو کم می‌کنه. با ۳ موش، پراکندگی ۲ بین موش‌ها و ۸ داخلشون، تردید می‌شه جذر ۲² ÷ ۳ + ۸² ÷ (تعداد همه سلول‌ها). با ۱۰۰ سلول از هر موش ۱٫۲۴، با ۱۰ هزار تا ۱٫۱۶. ولی با ۱۲ موش و فقط ۱۰۰ سلول از هر کدوم، ۰٫۶۲.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="average"}
+
+::: {.step v="0"}
+
+## [The average looked fine.]{lang=en} [میانگین خوب بود.]{lang=fa} {#a-good-average}
+
+[A model predicts genes from a picture of the tissue. Its average score is 0.85. Good enough?]{lang=en} [مدلی از روی عکس بافت، ژن‌ها رو پیش‌بینی می‌کنه. نمره میانگینش ۰٫۸۵ هست. کافیه؟]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Open the average and look at each gene. One of them failed completely. If that gene is the one you need, the model is useless to you.]{lang=en} [میانگین رو باز کن و ژن‌ها رو یکی‌یکی ببین. یکی کاملا خرابه. اگه همون ژن رو لازم داری، این مدل به دردت نمی‌خوره.]{lang=fa}
+
+[Compare with the lazy guess too. Many genes simply follow how many cells are in a place, and a crowded place looks dark in the picture. A model can score well by counting nuclei and knowing no biology. So report the score of every gene, name the simple rival, and test on patients and hospitals the model has never seen, because staining differs from one laboratory to the next.]{lang=en} [با حدس تنبل هم مقایسه کن. خیلی از ژن‌ها فقط دنبال تعداد سلول‌های اون جا می‌رن و جای شلوغ توی عکس تیره‌تره. مدل می‌تونه فقط با شمردن هسته‌ها، بدون هیچ زیست‌شناسی، امتیاز خوبی بگیره. پس امتیاز تک‌تک ژن‌ها رو بگو، اسم رقیب ساده رو بیار و روی بیمارها و بیمارستان‌هایی امتحان کن که مدل ندیده، چون رنگ‌آمیزی از آزمایشگاهی به آزمایشگاه دیگه فرق داره.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Take a small public spatial dataset. Draw the cells. Choose a distance, count the neighbours of one cell type, and write the number down.]{lang=en} [یه داده فضایی کوچیک و عمومی بردار. سلول‌ها رو بکش. یه فاصله انتخاب کن، همسایه‌های یه نوع سلول رو بشمار و عدد رو بنویس.]{lang=fa}
+
+[Then double the distance and count again. Tell a friend both numbers, not only the nicer one.]{lang=en} [بعد فاصله رو دو برابر کن و دوباره بشمار. هر دو عدد رو به دوستت بگو، نه فقط عدد قشنگ‌تر رو.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [Visualization and analysis of gene expression in tissue sections by spatial transcriptomics](https://doi.org/10.1126/science.aaf2403)
+
+  [Ståhl and others. Science, 2016]{.by}
+
+  [The paper that put gene counts back on the tissue.]{lang=en} [مقاله‌ای که شمارش ژن‌ها رو به جای خودشون روی بافت برگردونه.]{lang=fa}
+
+- [Exploring tissue architecture using spatial transcriptomics](https://doi.org/10.1038/s41586-021-03634-9)
+
+  [Rao and others. Nature, 2021]{.by}
+
+  [A readable overview of the methods and their limits.]{lang=en} [مروری روان بر روش‌ها و محدودیت‌هاشون.]{lang=fa}
+
+- [Museum of spatial transcriptomics](https://doi.org/10.1038/s41592-022-01409-2)
+
+  [Moses, Pachter. Nature Methods, 2022]{.by}
+
+  [The history of the field, with a large collection of examples.]{lang=en} [تاریخ این حوزه، با مجموعه بزرگی از نمونه‌ها.]{lang=fa}
+
+- [Squidpy: a scalable framework for spatial omics analysis](https://doi.org/10.1038/s41592-021-01358-2)
+
+  [Palla and others. Nature Methods, 2022]{.by}
+
+  [The Python tool for neighbours, distances and images.]{lang=en} [ابزار پایتون برای همسایه‌ها، فاصله‌ها و تصویرها.]{lang=fa}
+
+- [SpatialData: an open and universal data framework for spatial omics](https://doi.org/10.1038/s41592-024-02212-x)
+
+  [Marconato and others. Nature Methods, 2024]{.by}
+
+  [How to keep images, cells and coordinates together.]{lang=en} [چطور تصویر، سلول و مختصات رو کنار هم نگه داریم.]{lang=fa}
+
+- [High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis](https://doi.org/10.1038/s41467-023-43458-x)
+
+  [Janesick and others. Nature Communications, 2023]{.by}
+
+  [Several methods on one breast tumour. A good dataset for practice.]{lang=en} [چند روش روی یه تومور پستان. داده خوبی برای تمرین.]{lang=fa}
+
+- [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2)
+
+  [Squair and others. Nature Communications, 2021]{.by}
+
+  [Why cells cannot stand in for animals or patients.]{lang=en} [چرا سلول نمی‌تونه جای حیوون یا بیمار رو بگیره.]{lang=fa}
+
+```{=html}
+<article id="multimodal-spatial-biology">
+  <h3>Multimodal Spatial Biology <span lang="fa">از DigitalSreeni</span><span lang="en">by DigitalSreeni</span></h3>
+  <p lang="fa">سه جور عکس از همون برش‌های بافت: رنگ‌آمیزی معمولی (H&amp;E)، پروتئین با کامت (COMET) و آران‌ای با زنیوم (Xenium). ویدیوها قدم‌به‌قدم نشون می‌دن چطور عکس‌ها رو روی هم بندازی، سلول‌ها رو جدا کنی و سیگنال‌ها رو با هم مقایسه کنی.</p>
+  <p lang="en">Three kinds of pictures of the same tissue slices: ordinary H&amp;E staining, proteins with COMET, and RNA with Xenium. Step by step, the videos line the pictures up, separate the cells and compare the signals.</p>
+  <ul>
+    <li><a href="https://www.youtube.com/playlist?list=PLH_6wD9oP3kc"><span lang="fa">پلی‌لیست یوتیوب</span><span lang="en">YouTube playlist</span></a></li>
+    <li><a href="https://github.com/bnsreenu/Multimodal-Spatial-Biology"><span lang="fa">کد و نوت‌بوک‌های مجموعه</span><span lang="en">Companion code and notebooks</span></a></li>
+  </ul>
+</article>
+```
+
+:::::
+
+<details class="more" id="more-on-neighbours"><summary>[More about neighbours, for later]{lang=en} [بیشتر درباره همسایه‌ها، برای بعد]{lang=fa}</summary>
+
+[**Say what you count.** Pairs of cells, the mix around one cell, the nearest cell, or the distance to an airway? They are different questions. The distance to the middle of an airway is not the distance to its wall.]{lang=en} [**بگو چی رو می‌شمری.** جفت سلول‌ها، ترکیب دور یه سلول، نزدیک‌ترین سلول یا فاصله تا راه هوایی؟ این‌ها سوال‌های متفاوتین. فاصله تا وسط راه هوایی با فاصله تا دیواره‌اش فرق داره.]{lang=fa}
+
+[**A fixed distance or a fixed number?** With a fixed distance, crowded places give more neighbours. With the nearest six, a lonely cell gets neighbours that are far away. Look at both on the tissue before you choose.]{lang=en} [**فاصله ثابت یا تعداد ثابت؟** با فاصله ثابت، جاهای شلوغ همسایه بیشتری دارن. اگه همیشه شش تا نزدیک‌ترین رو بگیری، سلول تنها همسایه‌هایی پیدا می‌کنه که خیلی دورن. قبل از انتخاب، هر دو رو روی خود بافت ببین.]{lang=fa}
+
+[**Shuffling needs a reason.** A common test shuffles the names of the cells and asks if the pattern was luck. But if some cells can only live in one part of the tissue, shuffling them everywhere is an unfair comparison. Decide where they may move from the biology, not from the p value.]{lang=en} [**قاطی کردن هم دلیل می‌خواد.** یه آزمون رایج اسم سلول‌ها رو قاطی می‌کنه و می‌پرسه الگو شانسی بوده یا نه. ولی اگه بعضی سلول‌ها فقط توی یه بخش بافت زندگی می‌کنن، پخش کردنشون همه‌جا مقایسه منصفانه‌ای نیست. از روی زیست‌شناسی تصمیم بگیر کجا جابه‌جا بشن، نه از روی مقدار p.]{lang=fa}
+
+[**Compare samples, not cells.** First get one number for each animal or person. Then compare those numbers.]{lang=en} [**نمونه‌ها رو مقایسه کن، نه سلول‌ها رو.** اول برای هر حیوون یا آدم یه عدد به دست بیار، بعد همون عددها رو مقایسه کن.]{lang=fa}
+
+</details>
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
+```

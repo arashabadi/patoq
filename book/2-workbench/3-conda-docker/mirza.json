@@ -1,0 +1,319 @@
+{
+ "notes": {
+  "two-versions": {
+   "en": [
+    "Two guests cannot stand each other. Do not put them at one table. Give each a table.",
+    "An old script and a new one are such guests. Two rooms cost you a minute. Making them friends costs you a week."
+   ],
+   "fa": [
+    "دو تا مهمون چشم دیدن همدیگه رو ندارن. سر یه میز ننشونشون، به هرکدوم یه میز بده.",
+    "اسکریپت قدیمی و تازه همون دو تا مهمونن. دو تا اتاق یه دقیقه کار داره. آشتی دادنشون یه هفته."
+   ]
+  },
+  "lend-a-folder": {
+   "en": [
+    "The box is a house without windows. -v cuts one, so that it can see your table.",
+    "You call the table “my desk”, the people inside call it “/work”. Inside the house, use the name they use."
+   ],
+   "fa": [
+    "جعبه یه خونه بدون پنجره‌ست. -v یه پنجره باز می‌کنه تا میز تو رو ببینه.",
+    "تو بهش می‌گی «میز من»، اونایی که داخلن بهش می‌گن «/work». وقتی داخلی، اسم خودشون رو بگو."
+   ]
+  }
+ },
+ "checklist": {
+  "part-1": {
+   "en": [
+    "This part gives each project its own tools.",
+    "Use one room for one project.",
+    "You must be able to delete a room without fear."
+   ],
+   "fa": [
+    "این بخش به هر پروژه ابزارهای خودش رو می‌ده.",
+    "برای هر پروژه یه اتاق بساز.",
+    "باید بتونی بدون ترس یه اتاق رو پاک کنی."
+   ]
+  },
+  "make-a-room": {
+   "en": [
+    "Conda installs tools in a separate environment.",
+    "Name all the tools in one command.",
+    "The new room must show the tools with their versions."
+   ],
+   "fa": [
+    "کاندا ابزارها رو توی یه محیط جدا نصب می‌کنه.",
+    "همه ابزارها رو توی یه فرمان بگو.",
+    "اتاق تازه باید ابزارها رو با نسخه نشون بده."
+   ]
+  },
+  "walk-in": {
+   "en": [
+    "A tool works only in its active environment.",
+    "Type conda activate and the name.",
+    "Use which to find the location of the tool."
+   ],
+   "fa": [
+    "ابزار فقط توی محیط فعال خودش کار می‌کنه.",
+    "بنویس conda activate و اسم محیط.",
+    "با which جای ابزار رو پیدا کن."
+   ]
+  },
+  "two-versions": {
+   "en": [
+    "Some versions cannot work together.",
+    "Read the message. Change one version.",
+    "Each project must have its own room."
+   ],
+   "fa": [
+    "بعضی نسخه‌ها با هم کار نمی‌کنن.",
+    "پیام رو بخون. یکی از نسخه‌ها رو عوض کن.",
+    "هر پروژه باید اتاق خودش رو داشته باشه."
+   ]
+  },
+  "the-right-shelf": {
+   "en": [
+    "Conda looks for tools in channels.",
+    "Add bioconda first. Add conda-forge second. Set strict priority.",
+    "Type the create command again. It must find the tool."
+   ],
+   "fa": [
+    "کاندا ابزار رو توی کانال‌ها پیدا می‌کنه.",
+    "اول bioconda رو اضافه کن. بعد conda-forge رو. اولویت رو strict کن.",
+    "فرمان ساخت رو دوباره بزن. باید ابزار رو پیدا کنه."
+   ]
+  },
+  "write-the-recipe": {
+   "en": [
+    "The environment file lets other people build the same room.",
+    "Export the file. Put it in Git.",
+    "Delete the room and build it from the file."
+   ],
+   "fa": [
+    "فایل محیط می‌ذاره بقیه همون اتاق رو بسازن.",
+    "فایل رو بگیر. بذارش توی گیت.",
+    "اتاق رو پاک کن و از روی فایل بسازش."
+   ]
+  },
+  "part-2": {
+   "en": [
+    "This part puts a tool and its system in a box.",
+    "Learn two words: image and container.",
+    "You must be able to say the difference."
+   ],
+   "fa": [
+    "این بخش یه ابزار رو با سیستمش توی جعبه می‌ذاره.",
+    "دو واژه یاد بگیر: ایمیج و کانتینر.",
+    "باید بتونی فرقشون رو بگی."
+   ]
+  },
+  "first-box": {
+   "en": [
+    "An image is a stored box. A container is a box that runs.",
+    "Run hello-world. Then type docker ps -a.",
+    "Add --rm. The old container must not stay."
+   ],
+   "fa": [
+    "ایمیج جعبه انبارشده‌ست. کانتینر جعبه در حال اجراست.",
+    "برنامه hello-world رو اجرا کن. بعد docker ps -a رو بزن.",
+    "گزینه --rm رو اضافه کن. کانتینر قدیمی نباید بمونه."
+   ]
+  },
+  "borrow-a-tool": {
+   "en": [
+    "You can use a tool that you did not install.",
+    "Write the full name of the image with its tag.",
+    "The version in the answer must be the version in the tag."
+   ],
+   "fa": [
+    "می‌تونی ابزاری رو به کار ببری که نصبش نکردی.",
+    "اسم کامل ایمیج رو با برچسبش بنویس.",
+    "نسخه جواب باید همون نسخه برچسب باشه."
+   ]
+  },
+  "lend-a-folder": {
+   "en": [
+    "A container cannot see your files.",
+    "Use -v to connect your folder. Use -w to start in it.",
+    "Type ls in the container. You must see your data."
+   ],
+   "fa": [
+    "کانتینر فایل‌های تو رو نمی‌بینه.",
+    "با -v پوشه‌ات رو وصل کن. با -w از همون‌جا شروع کن.",
+    "توی کانتینر ls رو بزن. باید داده‌ات رو ببینی."
+   ]
+  },
+  "what-stays": {
+   "en": [
+    "Files in the container disappear with the container.",
+    "Write the result to the connected folder.",
+    "Find the file on your computer after the run."
+   ],
+   "fa": [
+    "فایل‌های داخل کانتینر با خودش از بین می‌رن.",
+    "نتیجه رو توی پوشه وصل‌شده بنویس.",
+    "بعد از اجرا فایل رو روی کامپیوترت پیدا کن."
+   ]
+  },
+  "build-a-box": {
+   "en": [
+    "A Dockerfile tells Docker how to make your image.",
+    "Put the slow steps first. Put your script last.",
+    "Build two times. The second build must use the cache."
+   ],
+   "fa": [
+    "فایل Dockerfile به داکر می‌گه ایمیجت رو چطور بسازه.",
+    "قدم‌های کند رو اول بذار. اسکریپتت رو آخر.",
+    "دو بار بساز. بار دوم باید از حافظه استفاده کنه."
+   ]
+  },
+  "which-one": {
+   "en": [
+    "This part helps you select the correct tool.",
+    "Ask who must run the work, and on which computer.",
+    "On a cluster, use Apptainer."
+   ],
+   "fa": [
+    "این بخش کمک می‌کنه ابزار درست رو انتخاب کنی.",
+    "بپرس کی قراره کار رو اجرا کنه و روی کدوم کامپیوتر.",
+    "روی کلاستر از اپتینر استفاده کن."
+   ]
+  },
+  "your-computer": {
+   "en": [
+    "This part installs Conda and Docker.",
+    "Install Miniforge first. Open a new terminal. Then set the channels.",
+    "Type conda --version. Then run hello-world."
+   ],
+   "fa": [
+    "این بخش کاندا و داکر رو نصب می‌کنه.",
+    "اول مینی‌فورج رو نصب کن. یه ترمینال تازه باز کن. بعد کانال‌ها رو تنظیم کن.",
+    "بنویس conda --version. بعد hello-world رو اجرا کن."
+   ]
+  },
+  "sheet": {
+   "en": [
+    "This list holds the commands for rooms and boxes.",
+    "Replace the words in capital letters with your own names.",
+    "Test each command on small data."
+   ],
+   "fa": [
+    "این فهرست فرمان‌های اتاق و جعبه رو داره.",
+    "به‌جای کلمه‌های بزرگ، اسم‌های خودت رو بذار.",
+    "هر فرمان رو روی داده کوچیک امتحان کن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "\"It works on my computer.\" Famous last words.",
+   "fa": "«روی کامپیوتر من کار می‌کرد!» آخرین جمله یه مرحوم."
+  },
+  "part-1": {
+   "en": "One room each. Nobody touches the other one’s fridge.",
+   "fa": "هر کی اتاق خودش. کسی هم به یخچال بقیه دست نزنه!"
+  },
+  "make-a-room": {
+   "en": "The solver asks everybody. Weddings are planned like this.",
+   "fa": "از همه نظر می‌پرسه که بسازن. عین چیدن مهمونیه!"
+  },
+  "walk-in": {
+   "en": "Knock first. samtools is shy outside.",
+   "fa": "اول در بزن! samtools بیرون از اتاق خجالتیه."
+  },
+  "two-versions": {
+   "en": "These two do not sit at one table. We know such uncles.",
+   "fa": "این دو تا سر یه سفره نمی‌شینن. از این عموها داریم!"
+  },
+  "the-right-shelf": {
+   "en": "You looked for sugar in the shoe shop.",
+   "fa": "رفتی کفاشی، قند می‌خوای!"
+  },
+  "write-the-recipe": {
+   "en": "Grandma never wrote hers down. Now nobody can cook it.",
+   "fa": "مامان‌بزرگ دستورش رو ننوشت، حالا هیچ‌کی بلد نیست!"
+  },
+  "part-2": {
+   "en": "The room, the fridge and the uncle, all in one box.",
+   "fa": "اتاق و یخچال و عمو، همه توی یه جعبه!"
+  },
+  "first-box": {
+   "en": "Image: the recipe photo. Container: the soup on the table.",
+   "fa": "ایمیج عکس آشه، کانتینر خود آشه که سر سفره‌ست!"
+  },
+  "borrow-a-tool": {
+   "en": "Borrowed, used, returned. Unlike my umbrella.",
+   "fa": "قرض گرفتی، پسش دادی. برعکس چتر من!"
+  },
+  "lend-a-folder": {
+   "en": "The box has no windows. Open one, it is hot in there.",
+   "fa": "جعبه پنجره نداره. یکی باز کن، پخت اون تو!"
+  },
+  "what-stays": {
+   "en": "It took the answer to the grave. Very dramatic.",
+   "fa": "جواب رو با خودش برد زیر خاک. فیلم هندیه!"
+  },
+  "build-a-box": {
+   "en": "Slow things first, changing things last. Like packing a car.",
+   "fa": "سنگین‌ها زیر، دم‌دستی‌ها رو. عین چیدن صندوق ماشین!"
+  },
+  "which-one": {
+   "en": "Both. The answer is often both. I also have two moustaches.",
+   "fa": "خیلی وقت‌ها هر دو! من هم دو طرف سبیل دارم."
+  },
+  "your-computer": {
+   "en": "While it installs, go and make tea. That is the protocol.",
+   "fa": "تا نصب بشه برو چایی بذار. دستورالعمل همینه!"
+  },
+  "sheet": {
+   "en": "One sheet. Two animals: a snake and a whale.",
+   "fa": "یه برگه، دو تا جونور: یه مار، یه نهنگ!"
+  }
+ },
+ "questions": [
+  {
+   "section": "walk-in",
+   "en": [
+    "You installed samtools in the room align. The terminal says command not found. Why?",
+    "The room is not active",
+    "samtools is broken",
+    "You need Docker"
+   ],
+   "fa": [
+    "samtools رو توی اتاق align نصب کردی ولی ترمینال می‌گه پیدا نشد. چرا؟",
+    "اتاق فعال نیست",
+    "samtools خرابه",
+    "داکر لازمه"
+   ]
+  },
+  {
+   "section": "first-box",
+   "en": [
+    "What is the difference between an image and a container?",
+    "The image is stored, the container runs",
+    "They are the same",
+    "The container is stored, the image runs"
+   ],
+   "fa": [
+    "فرق ایمیج و کانتینر چیه؟",
+    "ایمیج انبار شده، کانتینر در حال اجراست",
+    "هیچ فرقی ندارن",
+    "کانتینر انبار شده، ایمیج در حال اجراست"
+   ]
+  },
+  {
+   "section": "lend-a-folder",
+   "en": [
+    "A container cannot find your file. What did you forget?",
+    "To lend it the folder with -v",
+    "To restart the computer",
+    "To rename the file"
+   ],
+   "fa": [
+    "کانتینر فایلت رو پیدا نمی‌کنه. چی یادت رفته؟",
+    "پوشه رو با -v بهش قرض بدی",
+    "کامپیوتر رو دوباره روشن کنی",
+    "اسم فایل رو عوض کنی"
+   ]
+  }
+ ]
+}

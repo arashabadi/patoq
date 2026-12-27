@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Does every lesson keep the shape that CONTRIBUTING.md describes?
+
+    python3 tools/check-lessons.py
+
+It reads only text, so it takes a second and needs nothing but Python. It finds
+  - a section with a picture or a terminal, but without code behind it (or a reason in NO_CODE),
+  - a lesson without an experiment (experiments.json), and an experiment whose line is not in the code or whose words are missing,
+  - code that we can run but that has no saved output,
+  - a note of Mirza without its section, or one that is too long,
+  - lessons that do not count 1, 2, 3 in their part, or two with the same address,
+  - text in only one language, and Persian with vowel marks,
+  - a path, an address or a key from somebody's computer, and a link to a channel that is not in the list of PRIVACY.md.
+"""
+import re
+import subprocess
+import sys
+
+import lessons as L
+
+ROOT = L.ROOT
+# Sections that tell a story or explain a choice. There is nothing to run in them
+NO_CODE = {'your-place', 'the-story', 'the-language', 'four-friends', 'a-way-to-work'}
+NO_QUESTIONS = set()
+MARKS = re.compile('[\u064b-\u0652\u0654\u0670]')
+PRIVATE = re.compile(r'/Users/\w|/home/(?!mirza\b)[a-z]\w+/|C:\\Users|gh[pousr]_\w{20}|github_pat_\w{20}|sk-[A-Za-z0-9]{20}|AKIA[A-Z0-9]{12}|-----BEGIN [A-Z ]*PRIVATE KEY'
+                     r'|(?<![\w.+])(?!git@|mirza@example|you@example|name@|ID\+NAME@)[\w.+-]+@[\w-]+\.(?:com|edu|org|net|ir)\b')
+# Links to messengers and social networks: only the ones in the list of PRIVACY.md
+SOCIAL = re.compile(r'(?:t\.me|telegram\.me|wa\.me|chat\.whatsapp\.com|discord\.gg|discord\.com/invite|(?:instagram|linkedin|facebook|twitter)\.com|(?<![\w.])x\.com)/[\w./+-]+')
+ALLOWED = set(re.findall(r'^- `([^`]+)`$', (ROOT / 'PRIVACY.md').read_text().split('## Links to channels and groups')[1].split('\n## ')[0], re.M))
+NOTE, WORDS = 170, 3  # signs in the plain sentence of a note, and texts of an experiment
+faults = []
+
+
+def fault(where, what):
+    faults.append(f'{where}: {what}')
+
+
+def sections(text):
+    """The sections with a picture or a terminal, and how many steps each has"""
+    found, box, now, inside = {}, None, None, False
+    for line in text.split('\n'):
+        inside ^= line.startswith('```')
+        if inside:
+            continue
+        if re.match(r'^:{3,}\s*\{\.(scene|bench)', line):
+            box = line.split(' ')[0]
+        elif box and line.strip() == box:
+            box = now = None
+        elif box and re.match(r'^:{3,}\s*\{\.step', line) and now:
+            found[now] += 1
+        head = re.match(r'^## .*\{#([\w-]+)\}', line)
+        if head and box:
+            now = head[1]
+            found[now] = 0
+    return found
+
+
+for page in L.PAGES:
+    text, mirza, has_code = page.text, page.mirza, (page.folder / 'code').is_dir()
+    where, parts, notes = page.place, sections(text), mirza.get('notes', {})
+    if not text.startswith('---\n') or not page.en or not page.fa:
+        fault(where, 'text.qmd needs a line  name: ["English", "فارسی"]')
+    if has_code:
+        lost = L.place(page)[1]
+        if lost:
+            fault(where, f'code without a section: {", ".join(lost)}')
+        for name in parts:
+            if name not in L.groups_of(page) and name not in NO_CODE:
+                fault(where, f'the section “{name}” has no code. Add code/{name}.py, or its name to NO_CODE in tools/check-lessons.py')
+        for file in L.lesson_files(page):
+            if file.suffix not in ('.config', '.yml') and not L.not_run(file) and not any(L.shown(page, f) for f in L.lesson_files(page) if f.name.split('.')[0] == file.name.split('.')[0]):
+                fault(where, f'{file.name} has no saved result. Run tools/check-notebooks.py --save {page.id}')
+        if L.EXPERIMENTS not in text:
+            fault(where, f'text.qmd needs the line {L.EXPERIMENTS} where the end of the lesson goes')
+        if not L.experiments(page):
+            fault(where, 'has no experiment. Write one in experiments.json')
+        if len(mirza.get('questions', [])) != 3 and page.id not in NO_QUESTIONS:
+            fault(where, f'mirza.json has {len(mirza.get("questions", []))} questions, not 3')
+    for q in L.experiments(page):
+        file = page.folder / 'code' / q['file']
+        if not file.exists() or file.read_text().count(q['swap'][0]) != 1:
+            fault(where, f'experiments.json: the line to change must stand once in {q["file"]}: {q["swap"][0]!r}')
+        for lang in ('en', 'fa'):
+            if len(q.get(lang, [])) != WORDS or not all(q[lang]):
+                fault(where, f'experiments.json: {q["file"]} needs three texts in {lang}: the change, what you see, why it matters')
+    for key, note in notes.items():
+        name, step = (key.split('+') + ['0'])[:2]
+        if name not in parts and f'{{#{name}}}' not in text or name in parts and int(step) > parts[name]:
+            fault(where, f'mirza.json: there is no place “{key}” for a note')
+        if any(len(note[k]) != 2 or len(note[k][0]) > NOTE for k in ('en', 'fa')):
+            fault(where, f'mirza.json: the note “{key}” needs a sentence of at most {NOTE} signs and an example, in both languages')
+    en, fa = len(re.findall(r'lang=en\}', text)), len(re.findall(r'lang=fa\}', text))
+    if en != fa:
+        fault(where, f'{en} English texts and {fa} Persian ones')
+for part in L.PARTS:
+    numbers = [L.number(p.folder) for p in L.PAGES if p.part == part]
+    if numbers != list(range(1, len(numbers) + 1)):
+        fault(f'book/{part}', f'the lessons have the numbers {numbers}. They must count 1, 2, 3 …')
+if len({p.id for p in L.PAGES}) != len(L.PAGES):
+    fault('book', 'two pages have the same address')
+if '# CHAPTERS' not in (L.SITE_SOURCE / '_quarto.yml').read_text():
+    fault('site/_quarto.yml', 'the mark # CHAPTERS is gone')
+
+tracked = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
+for name in tracked:
+    file = ROOT / name
+    if not name or not file.is_file() or file.suffix.lower() in ('.png', '.jpg', '.ttf', '.woff2'):
+        continue
+    text = file.read_text()
+    where = file.relative_to(ROOT)
+    if MARKS.search(text):
+        fault(where, f'Persian with vowel marks: …{text[max(0, MARKS.search(text).start() - 12):][:24]}…')
+    if PRIVATE.search(text):
+        fault(where, f'something private: {PRIVATE.search(text)[0]}')
+    for link in SOCIAL.findall(text):
+        if link.rstrip('./') not in ALLOWED:
+            fault(where, f'{link} is not in the list of PRIVACY.md')
+
+print('\n'.join(faults) if faults else f'{len(L.LESSONS)} lessons, {len(L.PAGES)} pages, no faults')
+sys.exit(1 if faults else 0)

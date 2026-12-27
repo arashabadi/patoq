@@ -1,0 +1,117 @@
+{
+ "notes": {
+  "pattern-in-dna+1": {
+   "en": [
+    "A word in a short note is a surprise. The same word in a library is not.",
+    "Find “cat” on one page and you smile. Find it in a million books and you say: of course. So first ask how large the text was."
+   ],
+   "fa": [
+    "دیدن یه کلمه توی یه یادداشت کوتاه عجیبه، توی یه کتابخونه نه.",
+    "اگه «گربه» رو توی یه صفحه پیدا کنی لبخند می‌زنی. اگه توی یه میلیون کتاب پیداش کنی می‌گی خب معلومه. پس اول بپرس متن چقدر بزرگ بوده."
+   ]
+  }
+ },
+ "checklist": {
+  "first-pattern": {
+   "en": [
+    "You learn to find a pattern in unknown text.",
+    "Move the frame along the signs. Stop when you see a word again.",
+    "Find the same seven signs in more than one place."
+   ],
+   "fa": [
+    "یاد می‌گیری توی یه متن ناشناخته الگو پیدا کنی.",
+    "قاب رو روی نشونه‌ها حرکت بده. هر وقت کلمه تکراری دیدی، وایسا.",
+    "همون هفت نشونه رو توی بیشتر از یه جا پیدا کن."
+   ]
+  },
+  "pattern-in-dna": {
+   "en": [
+    "DNA is a long text with four letters.",
+    "Move the window. Count each TATAAA.",
+    "You must find three. A pattern is a clue. It is not a proof."
+   ],
+   "fa": [
+    "دی‌ان‌ای یه متن بلند با چهار حرفه.",
+    "پنجره رو حرکت بده. هر TATAAA رو بشمار.",
+    "باید سه تا پیدا کنی. الگو سرنخه، اثبات نیست."
+   ]
+  },
+  "your-place": {
+   "en": [
+    "You find the subject that you must read first.",
+    "Move the orange face to the place where you are now.",
+    "Find the corner that is farthest from you. Start there."
+   ],
+   "fa": [
+    "موضوعی رو که باید اول بخونی پیدا می‌کنی.",
+    "صورت نارنجی رو ببر جایی که الان هستی.",
+    "دورترین گوشه رو پیدا کن. از همون‌جا شروع کن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "I cannot read this either. Shall we be lost together?",
+   "fa": "من هم بلد نیستم بخونمش. بیا با هم گم بشیم!"
+  },
+  "first-pattern": {
+   "en": "This word comes back more often than my relatives at dinner.",
+   "fa": "این کلمه از مهمون سرزده هم بیشتر سر می‌زنه!"
+  },
+  "pattern-in-dna": {
+   "en": "Three billion letters and not one comma. Who edited this?",
+   "fa": "سه میلیارد حرف، یه ویرگول هم نداره! ویراستارش کی بوده؟"
+  },
+  "your-place": {
+   "en": "I started in the wrong corner too. The tea was good there.",
+   "fa": "من هم از گوشه اشتباه شروع کردم. عوضش چاییش خوب بود!"
+  }
+ },
+ "questions": [
+  {
+   "section": "first-pattern",
+   "en": [
+    "You cannot read a script yet. What do you look for first?",
+    "A word that comes back",
+    "The longest line",
+    "The prettiest sign"
+   ],
+   "fa": [
+    "هنوز خط رو بلد نیستی. اول دنبال چی می‌گردی؟",
+    "کلمه‌ای که تکرار می‌شه",
+    "بلندترین خط",
+    "قشنگ‌ترین نشونه"
+   ]
+  },
+  {
+   "section": "pattern-in-dna",
+   "en": [
+    "A short DNA word comes back three times. What is that?",
+    "A clue, not a proof",
+    "Proof of a gene",
+    "Always a machine error"
+   ],
+   "fa": [
+    "یه کلمه کوتاه دی‌ان‌ای سه بار تکرار شده. این یعنی چی؟",
+    "یه سرنخ، نه اثبات",
+    "حتما یه ژن اونجاست",
+    "همیشه خطای دستگاهه"
+   ]
+  },
+  {
+   "section": "your-place",
+   "en": [
+    "Where does one hour of reading help you most?",
+    "The corner farthest from you",
+    "The corner you already know",
+    "It makes no difference"
+   ],
+   "fa": [
+    "یه ساعت خوندن کجا بیشتر از همه کمکت می‌کنه؟",
+    "گوشه‌ای که ازت دورتره",
+    "گوشه‌ای که بلدی",
+    "فرقی نداره"
+   ]
+  }
+ ]
+}

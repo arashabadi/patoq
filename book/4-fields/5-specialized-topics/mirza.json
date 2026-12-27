@@ -1,0 +1,183 @@
+{
+ "notes": {
+  "genetic-engineering+1": {
+   "en": [
+    "A key made for your door may also open a neighbour’s door that is almost the same.",
+    "The exact door exists once. The dangerous ones differ by a single notch. That is why people check them all before and after."
+   ],
+   "fa": [
+    "کلیدی که برای در خونه تو ساختن شاید در همسایه‌ای رو هم که تقریبا همون شکله باز کنه.",
+    "در دقیق فقط یکیه. خطرناک‌ها فقط یه دندونه فرق دارن. برای همین هم قبل و هم بعدش همه رو نگاه می‌کنن."
+   ]
+  },
+  "artificial-intelligence+1": {
+   "en": [
+    "A student who learns the answers by heart shines in the old exam and fails the new one.",
+    "Give both students last year’s questions and you cannot tell them apart. Only a question nobody has seen shows who understood."
+   ],
+   "fa": [
+    "دانش‌آموزی که جواب‌ها رو حفظ کرده توی امتحان قبلی می‌درخشه و توی امتحان تازه خراب می‌کنه.",
+    "سوال‌های پارسال رو به هر دو بده، فرقشون معلوم نمی‌شه. فقط سوالی که کسی ندیده نشون می‌ده کی فهمیده."
+   ]
+  },
+  "clinical-bioinformatics+1": {
+   "en": [
+    "A very good smoke alarm in a town without fires rings only for toast.",
+    "The alarm is not bad. Fires are just rarer than toast. So when it rings, look first, and only then run."
+   ],
+   "fa": [
+    "یه آژیر دود خیلی خوب توی شهری که آتیش‌سوزی نداره، فقط برای نون سوخته زنگ می‌زنه.",
+    "آژیر بد نیست. آتیش‌سوزی فقط از نون سوخته کمیاب‌تره. پس وقتی زنگ زد اول نگاه کن، بعد بدو."
+   ]
+  },
+  "personalized-medicine+1": {
+   "en": [
+    "You pour in one cup every hour. In one house the sink drains well, in the other it is half blocked.",
+    "The same cup, the same hour, and only one kitchen is flooded. The cure is a smaller cup, not another drink."
+   ],
+   "fa": [
+    "هر ساعت یه لیوان آب می‌ریزی توی ظرفشویی. توی یه خونه خوب خالی می‌شه، توی اون یکی راه آب نصفه گرفته.",
+    "همون لیوان، همون ساعت، و فقط یه آشپزخونه رو آب برمی‌داره. راهش لیوان کوچیک‌تره، نه یه نوشیدنی دیگه."
+   ]
+  }
+ },
+ "checklist": {
+  "synthetic-biology": {
+   "en": [
+    "You can join known parts to make a new thing.",
+    "Move the parts together.",
+    "In a cell, parts change each other. Test the result."
+   ],
+   "fa": [
+    "می‌تونی تکه‌های آشنا رو به هم وصل کنی و چیز تازه‌ای بسازی.",
+    "تکه‌ها رو به هم نزدیک کن.",
+    "توی سلول، تکه‌ها روی هم اثر می‌ذارن. نتیجه رو امتحان کن."
+   ]
+  },
+  "genetic-engineering": {
+   "en": [
+    "CRISPR finds a place in DNA and cuts it.",
+    "Move the guide until all the letters match.",
+    "Make sure that GG is next to the match. If it is not there, Cas9 does not cut."
+   ],
+   "fa": [
+    "کریسپر (CRISPR) یه جا رو توی دی‌ان‌ای پیدا می‌کنه و می‌بره.",
+    "راهنما رو حرکت بده تا همه حرف‌ها جور بشن.",
+    "مطمئن شو GG کنارشه. اگه نباشه، Cas9 نمی‌بره."
+   ]
+  },
+  "artificial-intelligence": {
+   "en": [
+    "A model can remember its examples and not learn.",
+    "Give the curve more freedom. Look at the empty dots.",
+    "Test a model only on data that it did not see."
+   ],
+   "fa": [
+    "مدل ممکنه مثال‌ها رو حفظ کنه و چیزی یاد نگیره.",
+    "به منحنی آزادی بیشتری بده. نقطه‌های توخالی رو نگاه کن.",
+    "مدل رو فقط با داده‌ای امتحان کن که ندیده."
+   ]
+  },
+  "clinical-bioinformatics": {
+   "en": [
+    "A positive result does not always show a disease.",
+    "Change how common the disease is. Compare the orange dots with the gold dots.",
+    "If the disease is rare, most positive results are false. Speak to a doctor about a real result."
+   ],
+   "fa": [
+    "جواب مثبت همیشه به معنی بیماری نیست.",
+    "فراوانی بیماری رو عوض کن. نقطه‌های نارنجی و طلایی رو مقایسه کن.",
+    "اگه بیماری کمیاب باشه، بیشتر جواب‌های مثبت اشتباهن. درباره نتیجه واقعی با پزشک حرف بزن."
+   ]
+  },
+  "personalized-medicine": {
+   "en": [
+    "The same dose does not have the same effect in all people.",
+    "Change the speed of the body. Look at the line.",
+    "The line must stay in the safe area. Do not use this figure to select a dose."
+   ],
+   "fa": [
+    "یه مقدار دارو توی همه آدم‌ها یه اثر نداره.",
+    "سرعت بدن رو عوض کن. خط رو نگاه کن.",
+    "خط باید توی محدوده امن بمونه. با این شکل مقدار دارو انتخاب نکن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Eagle head, lion body. The first group project in history.",
+   "fa": "سر عقاب، تن شیر! اولین کار گروهی تاریخ."
+  },
+  "synthetic-biology": {
+   "en": "Half eagle, half lion, and nobody asked who feeds it.",
+   "fa": "نصف عقاب، نصف شیر، خرج خوراکش هم با خودت!"
+  },
+  "genetic-engineering": {
+   "en": "Find and cut. My editor does the same to my jokes.",
+   "fa": "پیدا کن و ببر! ویراستارم با شوخی‌های من همین کار رو می‌کنه."
+  },
+  "artificial-intelligence": {
+   "en": "It learned the answers by heart. We called him \"engineer\".",
+   "fa": "جواب‌ها رو از بر کرده بود، بهش می‌گفتیم آقای مهندس!"
+  },
+  "clinical-bioinformatics": {
+   "en": "The test says \"maybe\". So does my horoscope.",
+   "fa": "آزمایش می‌گه «شاید». فال قهوه من هم همین رو می‌گه!"
+  },
+  "personalized-medicine": {
+   "en": "Same pill, two bodies. My cousin also takes my size.",
+   "fa": "یه قرص، دو تا بدن! کت من هم تن پسرعموم زار می‌زنه."
+  },
+  "try": {
+   "en": "Write the goal first. Then nobody can move the goalposts.",
+   "fa": "اول هدف رو بنویس، که بعدا کسی دروازه رو جابه‌جا نکنه!"
+  }
+ },
+ "questions": [
+  {
+   "section": "genetic-engineering",
+   "en": [
+    "The CRISPR guide matches. What else must be there for Cas9 to cut?",
+    "The letters GG right beside it",
+    "A second guide",
+    "A whole new genome"
+   ],
+   "fa": [
+    "راهنمای کریسپر جور شد. پروتئین Cas9 برای بریدن دیگه چی لازم داره؟",
+    "حرف‌های GG درست کنارش",
+    "یه راهنمای دوم",
+    "یه ژنوم تازه"
+   ]
+  },
+  {
+   "section": "artificial-intelligence",
+   "en": [
+    "A model touches every dot it has seen but fails on new ones. What did it do?",
+    "It memorised",
+    "It learned well",
+    "It asked for help"
+   ],
+   "fa": [
+    "مدلی همه نقطه‌های دیده‌شده رو درست می‌گه ولی روی نقطه‌های تازه خراب می‌کنه. چی کار کرده؟",
+    "حفظ کرده",
+    "خوب یاد گرفته",
+    "کمک خواسته"
+   ]
+  },
+  {
+   "section": "clinical-bioinformatics",
+   "en": [
+    "A good test, a very rare disease, a positive result. What is likely?",
+    "It may well be a false alarm",
+    "You are surely ill",
+    "The test is useless"
+   ],
+   "fa": [
+    "آزمایش خوب، بیماری خیلی کمیاب، جواب مثبت. چی محتمله؟",
+    "شاید هشدار اشتباه باشه",
+    "حتما بیماری",
+    "آزمایش به درد نمی‌خوره"
+   ]
+  }
+ ]
+}

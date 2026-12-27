@@ -7,40 +7,25 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      
-      - name: Setup Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
+      - uses: actions/checkout@v5
+      - uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: '1.7.32' # scripts/downloads.ts needs the newer Typst that comes with it
+          version: '1.7.32' # tools/downloads.ts needs the Typst that comes with it
           tinytex: false
-          
-      - name: Debug Information
-        run: |
-          echo "Current directory: $(pwd)"
-          echo "Directory contents:"
-          ls -la
-          echo "Quarto version:"
-          quarto --version
-          echo "Checking _quarto.yml:"
-          cat _quarto.yml
-          
-      - name: Render
-        uses: quarto-dev/quarto-actions/render@v2
-        with:
-          args: --to html --debug
-          
-      - name: Check Output
-        run: |
-          echo "Checking docs directory:"
-          ls -la docs/
-          
-      - name: Deploy to GitHub Pages
+      - name: Build the book
+        run: tools/build.sh
+      - name: What was built
+        run: ls .build/docs .build/docs/downloads | head -60
+      - name: Publish
+        if: github.event_name != 'pull_request' # a pull request is only built, never published
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: docs
-          branch: gh-pages 
+          folder: .build/docs
+          branch: gh-pages

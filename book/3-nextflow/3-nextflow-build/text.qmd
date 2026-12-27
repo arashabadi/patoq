@@ -1,0 +1,325 @@
+---
+name: ["Build it", "خودت بساز"]
+title: "Nextflow: build it | با نکست فلو بساز"
+toc: false
+number-sections: false
+page-layout: custom
+format:
+  html:
+    resources: [assets/nextflow.js, assets/nf-labs.js, assets/nf-figures.js]
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [Build your own pipeline]{lang=en} [گردش کار (Pipeline) خودت رو با نکست فلو بساز]{lang=fa}
+
+[Six small parts, one growing example. Tap the underlined words in the code and the picture above it answers. If you have never run a pipeline, [begin here](nextflow-run.qmd).]{lang=en} [شش بخش کوچیک و یه مثال که کم‌کم بزرگ می‌شه. روی کلمه‌های خط‌دار کد بزن تا تصویر بالاش جواب بده. اگه تا حالا گردش کاری اجرا نکردی، [از اینجا شروع کن](nextflow-run.qmd).]{lang=fa}
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 1. One step]{lang=en} [بخش ۱. یه قدم]{lang=fa} {#part-1}
+
+[Script, input, output. That is a [process](https://docs.seqera.io/nextflow/process).]{lang=en} [اسکریپت، ورودی، خروجی. همین یه [پردازه](https://docs.seqera.io/nextflow/process) هست.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/01_hello_world/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="process"}
+
+## [Wrap a command.]{lang=en} [یه فرمان رو بسته‌بندی کن.]{lang=fa} {#a-process}
+
+[The three quotes hold a normal terminal command. Around it you say what file will come out. The workflow at the bottom calls the step.]{lang=en} [داخل سه نقل‌قول، یه فرمان معمولی ترمیناله. دورش می‌گی چه فایلی بیرون میاد. workflow توی پایین، قدم رو صدا می‌زنه.]{lang=fa}
+
+[A process has a fixed shape: first directives such as `cpus 4` or `container '…'`, then `input:`, `output:` and `script:`. The script is normal Bash unless its first line says otherwise, for example `#!/usr/bin/env python3`. The output is a promise. If the file does not exist when the command ends, Nextflow stops with “Missing output file(s)”, even if the tool itself was happy.]{lang=en} [هر پروسس (process) شکل ثابتی داره: اول تنظیم‌هایی مثل `cpus 4` یا `container '…'`، بعد `input:` و `output:` و `script:`. اسکریپت همون بش معمولیه، مگه خط اولش چیز دیگه‌ای بگه، مثلا `#!/usr/bin/env python3`. خروجی یه قوله. اگه بعد از تموم شدن فرمان اون فایل نباشه، نکست فلو با «Missing output file(s)» وایمیسته، حتی اگه خود ابزار راضی بوده.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="input"}
+
+## [Leave a gap for the input.]{lang=en} [جای ورودی رو خالی بذار.]{lang=fa} {#an-input}
+
+[Write greeting where the words were. Its value comes from params, which you can change in the terminal with `--input`.]{lang=en} [به جای کلمه‌ها بنویس greeting. مقدارش از params میاد و توی ترمینال با `--input` عوض می‌شه.]{lang=fa}
+
+[Two kinds of gaps look alike in the script. `${greeting}` belongs to Nextflow and is filled before the command starts. A variable of Bash itself must be protected with a backslash: `\${HOME}`. When a script says “No such variable”, this is almost always the reason.]{lang=en} [دو جور جای خالی توی اسکریپت شبیه هم دیده می‌شن. `${greeting}` مال نکست فلو هست و قبل از شروع فرمان پر می‌شه. متغیر خود بش رو باید با یه بک‌اسلش محافظت کنی: `\${HOME}`. وقتی پیام «No such variable» دیدی، تقریبا همیشه دلیلش همینه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="output"}
+
+## [Say what is worth keeping.]{lang=en} [بگو چی ارزش نگه داشتن داره.]{lang=fa} {#an-output}
+
+[publish names a result. output says where it goes. Everything else stays in the work folder.]{lang=en} [publish به یه نتیجه اسم می‌ده. output می‌گه کجا بره. بقیه توی پوشه کار (`work`) می‌مونه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 2. Channels]{lang=en} [بخش ۲. کانال‌ها]{lang=fa} {#part-2}
+
+[How many things travel, and in what packets.]{lang=en} [چند چیز راه می‌افته و توی چه بسته‌هایی.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/02_hello_channels/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="channel"}
+
+## [A queue of things.]{lang=en} [صفی از چیزها.]{lang=fa} {#a-channel}
+
+[Put three things in a [channel](https://docs.seqera.io/nextflow/channel) and the step runs three times. The order is not promised, because they run together.]{lang=en} [سه چیز [توی کانال](https://docs.seqera.io/nextflow/channel) بذار و قدم سه بار اجرا می‌شه. ترتیبشون قول داده نمی‌شه، چون با هم اجرا می‌شن.]{lang=fa}
+
+[Give each result its own name, or they will cover each other.]{lang=en} [به هر نتیجه اسم خودش رو بده، وگرنه روی هم می‌افتن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="flatten"}
+
+## [A list is one packet.]{lang=en} [فهرست، یه بسته‌ست.]{lang=fa} {#open-the-packet}
+
+[This is a mistake everybody makes. A whole list goes in as one thing. An operator changes what is in the channel: flatten opens the packet.]{lang=en} [همه این اشتباه رو می‌کنن. کل فهرست مثل یه چیز وارد می‌شه. عملگرها محتوای کانال رو عوض می‌کنن: flatten بسته رو باز می‌کنه.]{lang=fa}
+
+[Six operators carry you very far. `map` changes each item. `filter` keeps some. `flatten` opens a packet and `collect` closes one. `join` brings two channels together by a shared name, such as the sample. `groupTuple` gathers everything that has the same name. Put `.view()` between any two of them and you see exactly what travels there.]{lang=en} [با شش تا عملگر خیلی جلو می‌ری. `map` هر چیز رو عوض می‌کنه. `filter` بعضی‌ها رو نگه می‌داره. `flatten` بسته رو باز می‌کنه و `collect` می‌بنده. `join` دو کانال رو با یه اسم مشترک، مثلا اسم نمونه، کنار هم می‌ذاره. `groupTuple` همه چیزهای هم‌اسم رو جمع می‌کنه. بین هر دو تاشون `.view()` بذار تا دقیقا ببینی چی داره رد می‌شه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="csv"}
+
+## [Start from a table.]{lang=en} [از یه جدول شروع کن.]{lang=fa} {#from-a-table}
+
+[Real work begins with a sample sheet. Open the file, cut it into rows, pick a column. Turn each line off and see why you need it.]{lang=en} [کار واقعی با جدول نمونه‌ها شروع می‌شه. فایل رو باز کن، سطرسطرش کن، یه ستون رو بردار. هر خط رو خاموش کن تا ببینی چرا لازمه.]{lang=fa}
+
+[If you are lost, add .view() at the end. It prints what is in the channel.]{lang=en} [اگه گم شدی، آخرش .view() بذار. محتوای کانال رو چاپ می‌کنه.]{lang=fa}
+
+[In real pipelines a name travels with its files, so that they are never mixed up. You will see this everywhere: `tuple val(meta), path(reads)`. Here `meta` is a small card, for example `[id: 'mouse_1', single_end: false]`, and `reads` are the files. Newer code can write the same with records and types, `record(id: String, reads: Path)`, which became stable in version 26.10. Both say: the card and the files stay together.]{lang=en} [توی گردش کارهای واقعی، اسم همراه فایل‌هاش سفر می‌کنه تا هیچ‌وقت قاطی نشن. این رو همه‌جا می‌بینی: `tuple val(meta), path(reads)`. اینجا `meta` یه کارت کوچیکه، مثلا `[id: 'mouse_1', single_end: false]`، و `reads` فایل‌هان. کدهای جدیدتر همین رو با رکورد و نوع می‌نویسن، `record(id: String, reads: Path)`، که از نسخه 26.10 پایدار شده. حرف هر دو یکیه: کارت و فایل‌ها از هم جدا نمی‌شن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 3. Join the steps]{lang=en} [بخش ۳. قدم‌ها رو وصل کن]{lang=fa} {#part-3}
+
+[The result of one is the input of the next.]{lang=en} [نتیجه یکی، ورودی بعدیه.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/03_hello_workflow/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="chain"}
+
+## [Point to the last result.]{lang=en} [به نتیجه قبلی اشاره کن.]{lang=fa} {#next-step}
+
+[sayHello.out means: whatever comes out of sayHello. Give it to the next step and they are joined. You never say when to start.]{lang=en} [sayHello.out یعنی هر چیزی که از sayHello بیرون بیاد. اون رو به قدم بعدی بده و وصل شدن. هیچ‌وقت نمی‌گی کی شروع کنه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="collect"}
+
+## [Wait for everyone.]{lang=en} [منتظر همه بمون.]{lang=fa} {#wait-for-all}
+
+[Some steps need all the results at once, like an average. collect() gathers them into one packet.]{lang=en} [بعضی قدم‌ها همه نتیجه‌ها رو با هم می‌خوان، مثل گرفتن میانگین. collect() همه رو توی یه بسته جمع می‌کنه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="emit"}
+
+## [Two in, two out.]{lang=en} [دو ورودی، دو خروجی.]{lang=fa} {#two-outputs}
+
+[A step may take several inputs, in the same order as you call them. Use emit to give each output a name, then pick it: collectGreetings.out.report.]{lang=en} [یه قدم می‌تونه چند ورودی بگیره، به همون ترتیبی که صداش می‌زنی. با emit به هر خروجی اسم بده و بعد انتخابش کن: collectGreetings.out.report]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 4. Modules]{lang=en} [بخش ۴. ماژول‌ها]{lang=fa} {#part-4}
+
+[One step, one file.]{lang=en} [هر قدم، یه فایل.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/04_hello_modules/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="module"}
+
+## [Move it, do not copy it.]{lang=en} [جابه‌جاش کن، کپی نکن.]{lang=fa} {#one-file-each}
+
+[Put each step in its own file and bring it back with include. Your next pipeline can use the same file. Repair it once, and it is repaired everywhere.]{lang=en} [هر قدم رو توی فایل خودش بذار و با include برش گردون. گردش کار بعدی‌ات هم می‌تونه از همون فایل استفاده کنه. یه بار درستش کن، همه‌جا درست می‌شه.]{lang=fa}
+
+[Many modules are already written. Look in [nf-core](https://nf-co.re/modules) before you write a new one.]{lang=en} [ماژول‌های زیادی از قبل نوشته شدن. قبل از نوشتن یکی تازه، [ان‌اف کور (nf-core)](https://nf-co.re/modules) رو نگاه کن.]{lang=fa}
+
+[Since version 26.04 you can also fetch ready modules from a registry: `nextflow module search bwa` looks for them and `nextflow module install nf-core/bwa/mem` puts one into your project. Then you write `include { BWA_MEM } from 'nf-core/bwa/mem'`. Read its small description first: which files it expects, which it gives back, and which version of the tool is inside.]{lang=en} [از نسخه 26.04 می‌تونی ماژول آماده رو هم از یه مخزن بگیری: `nextflow module search bwa` دنبالش می‌گرده و `nextflow module install nf-core/bwa/mem` می‌ذارتش توی پروژه‌ات. بعد می‌نویسی `include { BWA_MEM } from 'nf-core/bwa/mem'`. اول توضیح کوتاهش رو بخون: چه فایل‌هایی می‌خواد، چی پس می‌ده و کدوم نسخه ابزار توشه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 5. Containers]{lang=en} [بخش ۵. کانتینرها]{lang=fa} {#part-5}
+
+[Bring the tool with the step.]{lang=en} [ابزار رو همراه قدم بیاور.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/05_hello_containers/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="container"}
+
+## [Error 127.]{lang=en} [خطای ۱۲۷.]{lang=fa} {#command-not-found}
+
+[The pipeline works for its author, and fails for you. The tool cowpy is not on this computer.]{lang=en} [گردش کار برای نویسنده‌اش کار می‌کنه و برای تو نه. ابزار cowpy روی این کامپیوتر نیست.]{lang=fa}
+
+[One line in the [module](https://docs.seqera.io/nextflow/module) names a box that already has it. One line in the settings lets Nextflow use boxes. It fetches the box, puts your files in, runs the step and leaves.]{lang=en} [یه خط توی [ماژول](https://docs.seqera.io/nextflow/module)، جعبه‌ای رو اسم می‌بره که این ابزار رو داره. یه خط توی تنظیمات به نکست فلو اجازه استفاده از جعبه می‌ده. جعبه رو میاره، فایل‌هات رو داخلش می‌ذاره، قدم رو اجرا می‌کنه و می‌ره.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Part 6. Settings for every place]{lang=en} [بخش ۶. تنظیمات برای هر جا]{lang=fa} {#part-6}
+
+[The pipeline stays. The place changes.]{lang=en} [گردش کار می‌مونه. جا عوض می‌شه.]{lang=fa}
+
+[[The original lesson]{lang=en} [درس اصلی]{lang=fa}](https://training.nextflow.io/3.8.2/hello_nextflow/06_hello_config/){.by}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="executor"}
+
+## [From laptop to cluster.]{lang=en} [از لپ‌تاپ به کلاستر.]{lang=fa} {#where-to-run}
+
+[Change local to slurm. Nextflow now writes the job files for the cluster and sends them. Compare how the five greetings move.]{lang=en} [local رو به slurm عوض کن. حالا نکست فلو فایل‌های کار رو برای کلاستر می‌نویسه و می‌فرسته. ببین پنج سلام چطور فرق می‌کنن.]{lang=fa}
+
+[Ask for enough memory, not for all of it. Run once with `-with-report` and read what was really used.]{lang=en} [حافظه کافی بخواه، نه همه‌اش رو. یه بار با `-with-report` اجرا کن و ببین واقعا چقدر مصرف شده.]{lang=fa}
+
+[Three lines on a process keep a cluster happy: `cpus 4`, `memory '8 GB'`, `time '2h'`. Use the number in the script as well, `bwa mem -t ${task.cpus}`, or the tool will use one core while you pay for four. To set them for many steps at once, give steps a label and write `withLabel: heavy { memory = '32 GB' }` in the settings file.]{lang=en} [سه خط روی هر پروسس، کلاستر رو راضی نگه می‌داره: `cpus 4`، `memory '8 GB'` و `time '2h'`. عدد رو توی خود اسکریپت هم به کار ببر، `bwa mem -t ${task.cpus}`، وگرنه ابزار با یه هسته کار می‌کنه و تو پول چهار تا رو می‌دی. برای تنظیم چند قدم با هم، بهشون برچسب بزن و توی فایل تنظیمات بنویس `withLabel: heavy { memory = '32 GB' }`.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="profiles"}
+
+## [Give each place a name.]{lang=en} [به هر جا یه اسم بده.]{lang=fa} {#profiles}
+
+[Now the whole choice is one word. Tap it and go through the three.]{lang=en} [حالا کل انتخاب، یه کلمه‌ست. روش بزن و هر سه رو ببین.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain .part}
+
+## [Now yours]{lang=en} [حالا مال خودت]{lang=fa} {#yours}
+
+[Take one thing you do again and again, and make it a step.]{lang=en} [یه کار تکراری‌ات رو بردار و به یه قدم تبدیل کن.]{lang=fa}
+
+:::::
+
+::::: {.bench}
+
+::: {.step do="own"}
+
+## [Your script, inside a step.]{lang=en} [اسکریپت تو، داخل یه قدم.]{lang=fa} {#your-script}
+
+[Keep your [Python](https://www.python.org/) or R script in a folder called bin, beside main.nf, and make it executable. Every step can then call it by name.]{lang=en} [اسکریپت [پایتون](https://www.python.org/) (Python) یا آر (R) خودت رو توی پوشه‌ای به اسم bin کنار main.nf بذار و قابل اجراش کن. بعد هر قدم می‌تونه با اسم صداش بزنه.]{lang=fa}
+
+[The conda line gives this step its own tools. Your notebook can stay for looking and drawing.]{lang=en} [خط conda ابزارهای این قدم رو فراهم می‌کنه. نوت‌بوکت می‌تونه برای نگاه کردن و کشیدن شکل بمونه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [With a coding agent beside you]{lang=en} [با یه دستیار کدنویس کنارت]{lang=fa} {#with-an-agent}
+
+[If you use an agent, [give it the Nextflow skills](nextflow-intro.qmd#skills) first. Then ask for small things, one at a time:]{lang=en} [اگه از دستیار استفاده می‌کنی، اول [مهارت‌های نکست فلو رو به اون بده](nextflow-intro.qmd#skills). بعد چیزهای کوچیک بخواه، یکی‌یکی:]{lang=fa}
+
+```text
+Turn count_cells.py into one Nextflow module.
+Input: a CSV file. Output: a CSV of counts.
+Give it a conda line, a small test, and nothing else.
+Run the test and show me the result before you go on.
+```
+
+[Read what it wrote. Run it on three samples that you know well. Commit it to [Git](https://git-scm.com/book/en/v2). Then ask for the next step.]{lang=en} [چیزی رو که نوشته بخون. روی سه نمونه‌ای که خوب می‌شناسی اجراش کن. توی [گیت](https://git-scm.com/book/en/v2) (Git) ثبتش کن. بعد قدم بعدی رو بخواه.]{lang=fa}
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Write a pipeline with two steps. The first counts the lines of each text file in a folder. The second puts all the counts in one table.]{lang=en} [گردش کاری با دو قدم بنویس. اولی خط‌های هر فایل متنی یه پوشه رو می‌شماره. دومی همه عددها رو توی یه جدول می‌ذاره.]{lang=fa}
+
+[Then add one more file and run it with `-resume`. If only one count is new, you have understood it.]{lang=en} [بعد یه فایل دیگه اضافه کن و با `-resume` اجراش کن. اگه فقط یه شمارش تازه انجام شد، موضوع رو گرفتی.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Where this comes from]{lang=en} [این درس از کجا اومده]{lang=fa} {#credit}
+
+[The order of the lessons and the greeting example come from [Nextflow Run](https://training.nextflow.io/3.8.2/nextflow_run/) and [Hello Nextflow](https://training.nextflow.io/3.8.2/hello_nextflow/), version 3.8.2, by the Nextflow community. We shortened them, wrote them in our own words, translated them into Persian and made them interactive. Nextflow and Seqera did not check or approve this version.]{lang=en} [ترتیب درس‌ها و مثال سلام از [اجرای نکست فلو (Nextflow Run)](https://training.nextflow.io/3.8.2/nextflow_run/) و [سلام نکست فلو (Hello Nextflow)](https://training.nextflow.io/3.8.2/hello_nextflow/) نسخه 3.8.2 از جامعه نکست فلو اومده. ما اون‌ها رو کوتاه کردیم، به زبان خودمون نوشتیم، به فارسی برگردوندیم و تعاملی کردیم. نکست فلو و سکویرا (Seqera) این نسخه رو بررسی یا تایید نکردن.]{lang=fa}
+
+[The four Nextflow pages are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.]{lang=en} [این چهار صفحه نکست فلو با مجوز [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) منتشر می‌شن، همون مجوز نسخه اصلی. می‌تونی اون‌ها رو برای کار غیرتجاری به اشتراک بذاری و تغییر بدی، به شرط ذکر منبع و همین مجوز. بقیه کتاب مجوز خودش رو داره.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/nf-figures.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/nf-labs.js" defer></script><script src="assets/nextflow.js" defer></script>
+```

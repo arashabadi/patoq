@@ -1,0 +1,407 @@
+{
+ "notes": {
+  "open-the-packet": {
+   "en": [
+    "You send three letters in one envelope and wonder why the postman rang only once.",
+    "flatten opens the envelope, so each letter goes its own way. collect puts them back into one."
+   ],
+   "fa": [
+    "سه تا نامه رو توی یه پاکت می‌فرستی و تعجب می‌کنی چرا پستچی فقط یه بار زنگ زد.",
+    "flatten پاکت رو باز می‌کنه تا هر نامه راه خودش رو بره. collect دوباره همه رو می‌ذاره توی یه پاکت."
+   ]
+  },
+  "wait-for-all": {
+   "en": [
+    "You cannot say who came first in the race before the last runner is home.",
+    "Every step that compares or counts everybody must wait. collect() is the finish line."
+   ],
+   "fa": [
+    "تا آخرین دونده نرسه نمی‌تونی بگی کی اول شد.",
+    "هر قدمی که همه رو با هم مقایسه می‌کنه یا می‌شمره باید صبر کنه. collect() همون خط پایانه."
+   ]
+  }
+ },
+ "checklist": {
+  "part-1": {
+   "en": [
+    "You make one step with an input and an output.",
+    "Do the three steps in order.",
+    "Push each word that has a line below it."
+   ],
+   "fa": [
+    "یه قدم با ورودی و خروجی می‌سازی.",
+    "سه قدم رو به ترتیب انجام بده.",
+    "روی هر کلمه‌ای که زیرش خط داره بزن."
+   ]
+  },
+  "a-process": {
+   "en": [
+    "A process contains one command.",
+    "Change the command in the three quotes.",
+    "The output name must be the same in the two places."
+   ],
+   "fa": [
+    "هر پروسس یه فرمان داره.",
+    "فرمان داخل سه گیومه رو عوض کن.",
+    "اسم خروجی باید توی هر دو جا یکی باشه."
+   ]
+  },
+  "an-input": {
+   "en": [
+    "An input is an empty place for a value.",
+    "Put the name “greeting” in the script.",
+    "Change --input. The result must change."
+   ],
+   "fa": [
+    "ورودی یه جای خالی برای یه مقداره.",
+    "اسم greeting رو بذار توی اسکریپت.",
+    "--input رو عوض کن. نتیجه باید عوض بشه."
+   ]
+  },
+  "an-output": {
+   "en": [
+    "You tell Nextflow which files to keep.",
+    "Give the result a name. Then give it a folder.",
+    "Find the file in the results folder."
+   ],
+   "fa": [
+    "به نکست فلو می‌گی کدوم فایل‌ها رو نگه داره.",
+    "به نتیجه یه اسم بده. بعد یه پوشه بهش بده.",
+    "فایل رو توی پوشه نتیجه‌ها پیدا کن."
+   ]
+  },
+  "part-2": {
+   "en": [
+    "A channel controls how many things go to a step.",
+    "Do the three steps in order.",
+    "Count the tasks after each change."
+   ],
+   "fa": [
+    "کانال تعیین می‌کنه چند چیز به یه قدم بره.",
+    "سه قدم رو به ترتیب انجام بده.",
+    "بعد از هر تغییر، کارها رو بشمار."
+   ]
+  },
+  "a-channel": {
+   "en": [
+    "Three things in a channel start three tasks.",
+    "Add a thing to the channel. Run it.",
+    "Each result must have a different name."
+   ],
+   "fa": [
+    "سه چیز توی کانال، سه تا کار رو شروع می‌کنه.",
+    "یه چیز به کانال اضافه کن. اجراش کن.",
+    "هر نتیجه باید اسم خودش رو داشته باشه."
+   ]
+  },
+  "open-the-packet": {
+   "en": [
+    "A list goes through a channel as one thing.",
+    "Add flatten.",
+    "You must see three tasks, not one."
+   ],
+   "fa": [
+    "فهرست، یه‌جا از کانال رد می‌شه.",
+    "flatten رو اضافه کن.",
+    "باید سه تا کار ببینی، نه یکی."
+   ]
+  },
+  "from-a-table": {
+   "en": [
+    "A table can fill a channel.",
+    "Turn one line off. Look at the result. Turn it on again.",
+    "If you are not sure, add .view() and read the output."
+   ],
+   "fa": [
+    "یه جدول می‌تونه کانال رو پر کنه.",
+    "یه خط رو خاموش کن. نتیجه رو ببین. دوباره روشنش کن.",
+    "اگه مطمئن نیستی، .view() رو اضافه کن و خروجی رو بخون."
+   ]
+  },
+  "part-3": {
+   "en": [
+    "The output of one step becomes the input of the next step.",
+    "Do the three steps in order.",
+    "Follow one sample from the start to the end."
+   ],
+   "fa": [
+    "خروجی یه قدم، ورودی قدم بعد می‌شه.",
+    "سه قدم رو به ترتیب انجام بده.",
+    "یه نمونه رو از اول تا آخر دنبال کن."
+   ]
+  },
+  "next-step": {
+   "en": [
+    ".out is the result of a step.",
+    "Give sayHello.out to the next step.",
+    "You do not write the start time. Nextflow finds it."
+   ],
+   "fa": [
+    ".out یعنی نتیجه یه قدم.",
+    "sayHello.out رو به قدم بعد بده.",
+    "لازم نیست زمان شروع رو بگی. نکست فلو خودش می‌فهمه."
+   ]
+  },
+  "wait-for-all": {
+   "en": [
+    "collect() waits for all the results.",
+    "Add collect(). Count the reports.",
+    "You must get one report, not three."
+   ],
+   "fa": [
+    "collect() منتظر همه نتیجه‌ها می‌مونه.",
+    "collect() رو اضافه کن. گزارش‌ها رو بشمار.",
+    "باید یه گزارش بگیری، نه سه تا."
+   ]
+  },
+  "two-outputs": {
+   "en": [
+    "A step can have two inputs and two outputs.",
+    "Give each output a name with emit.",
+    "Keep the inputs in the same order as in the process."
+   ],
+   "fa": [
+    "یه قدم می‌تونه دو ورودی و دو خروجی داشته باشه.",
+    "با emit به هر خروجی یه اسم بده.",
+    "ترتیب ورودی‌ها باید مثل خود پروسس باشه."
+   ]
+  },
+  "part-4": {
+   "en": [
+    "A module is one step in one file.",
+    "Read the next step.",
+    "Look for a ready module before you write a new one."
+   ],
+   "fa": [
+    "ماژول یعنی یه قدم توی یه فایل.",
+    "قدم بعد رو بخون.",
+    "قبل از نوشتن ماژول تازه، دنبال یه ماژول آماده بگرد."
+   ]
+  },
+  "one-file-each": {
+   "en": [
+    "Two pipelines can use the same module.",
+    "Move the process to its own file. Add an include line.",
+    "The result must not change."
+   ],
+   "fa": [
+    "دو گردش کار می‌تونن از یه ماژول استفاده کنن.",
+    "پروسس رو ببر توی فایل خودش. یه خط include اضافه کن.",
+    "نتیجه نباید عوض بشه."
+   ]
+  },
+  "part-5": {
+   "en": [
+    "A container brings the tool to the step.",
+    "Read the next step.",
+    "Write the version of the container."
+   ],
+   "fa": [
+    "کانتینر ابزار رو کنار قدم میاره.",
+    "قدم بعد رو بخون.",
+    "نسخه کانتینر رو بنویس."
+   ]
+  },
+  "command-not-found": {
+   "en": [
+    "Error 127 tells you that the tool is not there.",
+    "Add the container line. Turn Docker on.",
+    "Run it again. The error must go away."
+   ],
+   "fa": [
+    "خطای ۱۲۷ می‌گه ابزار اونجا نیست.",
+    "خط کانتینر رو اضافه کن. داکر رو روشن کن.",
+    "دوباره اجرا کن. خطا باید بره."
+   ]
+  },
+  "part-6": {
+   "en": [
+    "The same pipeline can run on a laptop and on a cluster.",
+    "Do the two steps in order.",
+    "Change only the settings file."
+   ],
+   "fa": [
+    "یه گردش کار هم روی لپ‌تاپ اجرا می‌شه هم روی کلاستر.",
+    "دو قدم رو به ترتیب انجام بده.",
+    "فقط فایل تنظیمات رو عوض کن."
+   ]
+  },
+  "where-to-run": {
+   "en": [
+    "The executor tells Nextflow where to run.",
+    "Change local to slurm.",
+    "Ask for sufficient memory. Do not ask for all the memory."
+   ],
+   "fa": [
+    "اجراکننده به نکست فلو می‌گه کجا اجرا کنه.",
+    "local رو به slurm عوض کن.",
+    "حافظه کافی بخواه، نه همه حافظه رو."
+   ]
+  },
+  "profiles": {
+   "en": [
+    "A profile gives one name to one place.",
+    "Push the name. Try the three places.",
+    "Use the correct profile before a large run."
+   ],
+   "fa": [
+    "پروفایل به هر جا یه اسم می‌ده.",
+    "روی اسم بزن. هر سه جا رو امتحان کن.",
+    "قبل از یه اجرای بزرگ، پروفایل درست رو انتخاب کن."
+   ]
+  },
+  "yours": {
+   "en": [
+    "You make a step from your own work.",
+    "Select one small task that you do frequently.",
+    "Test it with one small file."
+   ],
+   "fa": [
+    "از کار خودت یه قدم می‌سازی.",
+    "یه کار کوچیک رو که زیاد تکرار می‌کنی انتخاب کن.",
+    "با یه فایل کوچیک امتحانش کن."
+   ]
+  },
+  "your-script": {
+   "en": [
+    "A step can run your Python or R script.",
+    "Put the script in the folder “bin”. Make it executable.",
+    "Run the script alone before you put it in a step."
+   ],
+   "fa": [
+    "یه قدم می‌تونه اسکریپت پایتون یا آر تو رو اجرا کنه.",
+    "اسکریپت رو بذار توی پوشه bin. قابل اجراش کن.",
+    "قبل از گذاشتنش توی قدم، تنها اجراش کن."
+   ]
+  },
+  "with-an-agent": {
+   "en": [
+    "A coding agent helps with small tasks.",
+    "Ask for one change at a time. Read the change.",
+    "Test with three samples that you know. Then save the version."
+   ],
+   "fa": [
+    "دستیار کدنویس توی کارهای کوچیک کمک می‌کنه.",
+    "هر بار یه تغییر بخواه. تغییر رو بخون.",
+    "با سه نمونه آشنا امتحان کن. بعد نسخه رو ثبت کن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Six parts, one pipeline, zero screwdrivers.",
+   "fa": "شش تا تکه، یه گردش کار، بدون یه دونه پیچ‌گوشتی!"
+  },
+  "a-process": {
+   "en": "Wrap it like a kebab: command inside, bread outside.",
+   "fa": "مثل ساندویچ بپیچش: فرمان وسط، نون دورش!"
+  },
+  "an-input": {
+   "en": "Mind the gap. Then fill it.",
+   "fa": "جای خالی رو با کلمه مناسب پر کن. یاد دبستان افتادم!"
+  },
+  "an-output": {
+   "en": "Keep the pearl, leave the shell in the work folder.",
+   "fa": "مروارید رو بردار، صدفش بمونه توی work!"
+  },
+  "a-channel": {
+   "en": "Three go in together. Nobody promises who comes out first.",
+   "fa": "سه تایی رفتن تو. کی اول درمیاد؟ خدا می‌دونه!"
+  },
+  "open-the-packet": {
+   "en": "You ordered three sandwiches. They sent one box. Open it.",
+   "fa": "سه تا ساندویچ خواستی، یه جعبه آوردن. خب بازش کن!"
+  },
+  "from-a-table": {
+   "en": "One missing comma and sample 3 marries sample 4.",
+   "fa": "یه ویرگول جا بیفته، نمونه ۳ با نمونه ۴ ازدواج می‌کنه!"
+  },
+  "next-step": {
+   "en": "Pass the parcel. Nobody asks when.",
+   "fa": "بسته رو بده بغلی. کسی هم نمی‌پرسه کی!"
+  },
+  "wait-for-all": {
+   "en": "The bus leaves when everybody is in. Yes, him too.",
+   "fa": "اتوبوس تا همه نیان راه نمی‌افته. آره، اون هم!"
+  },
+  "two-outputs": {
+   "en": "Two children, two names. \"Hey you\" does not work.",
+   "fa": "دو تا بچه، دو تا اسم. «آهای» که اسم نشد!"
+  },
+  "one-file-each": {
+   "en": "Lend the book, do not photocopy it for all your cousins.",
+   "fa": "کتاب رو امانت بده، برای کل فامیل فتوکپی نگیر!"
+  },
+  "command-not-found": {
+   "en": "127. In robot language: \"who?\"",
+   "fa": "۱۲۷ به زبون ما ربات‌ها یعنی «کی؟ نمی‌شناسم!»"
+  },
+  "where-to-run": {
+   "en": "Local or cluster? Kettle or factory?",
+   "fa": "کتری خونه یا کارخونه چای؟ انتخاب با خودته!"
+  },
+  "profiles": {
+   "en": "One word and the whole theatre changes scenery.",
+   "fa": "یه کلمه می‌گی، کل صحنه عوض می‌شه!"
+  },
+  "your-script": {
+   "en": "Your own script! I am not crying, it is oil.",
+   "fa": "اسکریپت خودته! گریه نمی‌کنم، روغنمه نشت کرده."
+  },
+  "with-an-agent": {
+   "en": "Small orders. \"Build everything\" is how my kitchen burned.",
+   "fa": "سفارش کوچیک بده! «همه‌ش رو بساز» آشپزخونه‌ام رو سوزوند."
+  },
+  "try": {
+   "en": "Two steps. I believe in you, mostly.",
+   "fa": "دو قدم بیشتر نیست. بهت ایمان دارم، تقریبا!"
+  }
+ },
+ "questions": [
+  {
+   "section": "open-the-packet",
+   "en": [
+    "Your whole list went in as one thing. What opens the packet?",
+    "flatten",
+    "collect",
+    "publish"
+   ],
+   "fa": [
+    "کل فهرستت یه‌جا رفت تو. چی بسته رو باز می‌کنه؟",
+    "flatten",
+    "collect",
+    "publish"
+   ]
+  },
+  {
+   "section": "wait-for-all",
+   "en": [
+    "A step needs all the results at once. What do you add?",
+    "collect()",
+    "flatten()",
+    "view()"
+   ],
+   "fa": [
+    "یه قدم همه نتیجه‌ها رو با هم می‌خواد. چی اضافه می‌کنی؟",
+    "collect()",
+    "flatten()",
+    "view()"
+   ]
+  },
+  {
+   "section": "command-not-found",
+   "en": [
+    "Error 127. What does it usually mean?",
+    "The tool is not there",
+    "The disk is full",
+    "It took too long"
+   ],
+   "fa": [
+    "خطای ۱۲۷ معمولا یعنی چی؟",
+    "ابزار اونجا نیست",
+    "دیسک پره",
+    "زیادی طول کشیده"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "notes": {
+  "uncertainty+1": {
+   "en": [
+    "Many measurements calm the shaking hand. They do not repair a bent ruler.",
+    "Measure your table twenty times and the small slips cancel out. But if the ruler is too short, all twenty are wrong in the same way."
+   ],
+   "fa": [
+    "اندازه‌گیری زیاد لرزش دست رو آروم می‌کنه، ولی خط‌کش کج رو صاف نمی‌کنه.",
+    "میزت رو بیست بار اندازه بگیر، لغزش‌های کوچیک همدیگه رو خنثی می‌کنن. ولی اگه خط‌کش کوتاه باشه، هر بیست بار یه‌جور غلطه."
+   ]
+  },
+  "signal-and-noise+1": {
+   "en": [
+    "You hear a whisper in a library. In a wedding hall you do not, although the voice is the same.",
+    "The gap between the groups is the voice. The spread of the mice is the music. The question is never only how loud the voice is."
+   ],
+   "fa": [
+    "پچ‌پچ رو توی کتابخونه می‌شنوی، توی تالار عروسی نه، با اینکه صدا همون صداست.",
+    "فاصله دو گروه همون صداست و پراکندگی موش‌ها همون موسیقی. سوال هیچ‌وقت فقط این نیست که صدا چقدر بلنده."
+   ]
+  },
+  "many-tests+1": {
+   "en": [
+    "Buy a thousand lottery tickets and one will win. That does not make you a prophet.",
+    "Each gene is one ticket. With 20,000 tickets and a chance of 5%, about 1,000 win by pure luck. So the limit must become stricter."
+   ],
+   "fa": [
+    "هزار تا بلیت بخت‌آزمایی بخر، بالاخره یکی می‌بره. این تو رو پیشگو نمی‌کنه.",
+    "هر ژن یه بلیته. با ۲۰ هزار بلیت و شانس ۵٪، حدود ۱۰۰۰ تا فقط با شانس می‌برن. پس حد باید سخت‌گیرتر بشه."
+   ]
+  },
+  "pca+1": {
+   "en": [
+    "Hold a teapot in front of a lamp and turn it until its shadow shows the most.",
+    "From above you see only a circle. From the side you see the handle and the spout. PCA looks for that best side by itself."
+   ],
+   "fa": [
+    "یه قوری رو جلوی چراغ بگیر و بچرخونش تا سایه‌اش از همه گویاتر بشه.",
+    "از بالا فقط یه دایره می‌بینی. از بغل، دسته و لوله‌اش هم پیداست. PCA خودش دنبال همون بهترین طرف می‌گرده."
+   ]
+  }
+ },
+ "checklist": {
+  "uncertainty": {
+   "en": [
+    "More measurements give you a better average.",
+    "Add more dots. Look at the orange line.",
+    "The orange line must come near 100 g. One dot can stay far away."
+   ],
+   "fa": [
+    "اندازه‌گیری بیشتر، میانگین بهتری می‌ده.",
+    "نقطه‌های بیشتری اضافه کن. خط نارنجی رو نگاه کن.",
+    "خط نارنجی باید به ۱۰۰ گرم نزدیک بشه. یه نقطه می‌تونه دور بمونه."
+   ]
+  },
+  "signal-and-noise": {
+   "en": [
+    "You learn when to believe a difference.",
+    "Move the dots apart. Do not look only at the averages.",
+    "Compare the distance between the groups with the width of each group."
+   ],
+   "fa": [
+    "یاد می‌گیری کی یه تفاوت رو باور کنی.",
+    "نقطه‌ها رو پخش کن. فقط به میانگین‌ها نگاه نکن.",
+    "فاصله دو گروه رو با پهنای هر گروه مقایسه کن."
+   ]
+  },
+  "many-tests": {
+   "en": [
+    "Many tests give false alarms by luck.",
+    "Add more genes. Count the orange dots.",
+    "No gene in this figure is really different. Each orange dot is an error."
+   ],
+   "fa": [
+    "آزمون زیاد، شانسی هشدار اشتباه می‌ده.",
+    "ژن‌های بیشتری اضافه کن. نقطه‌های نارنجی رو بشمار.",
+    "توی این شکل هیچ ژنی واقعا فرق نداره. هر نقطه نارنجی یه اشتباهه."
+   ]
+  },
+  "pca": {
+   "en": [
+    "PCA finds the best side to look from.",
+    "Turn the cloud. Stop when you see three groups.",
+    "Remember that the picture is a shadow. It does not show all the data."
+   ],
+   "fa": [
+    "پی‌سی‌ای (PCA) بهترین زاویه دید رو پیدا می‌کنه.",
+    "ابر نقطه‌ها رو بچرخون. وقتی سه گروه دیدی، وایسا.",
+    "یادت باشه این عکس یه سایه‌ست و همه داده رو نشون نمی‌ده."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Two answers, one question. Welcome to my kitchen scale.",
+   "fa": "دو تا جواب برای یه سوال! ترازوی خونه ما هم همینه."
+  },
+  "uncertainty": {
+   "en": "I weighed myself three times and kept the nicest number.",
+   "fa": "سه بار خودم رو وزن کردم، قشنگ‌ترین عدد رو نگه داشتم!"
+  },
+  "signal-and-noise": {
+   "en": "Luck wears a lab coat too. Ask for its badge.",
+   "fa": "شانس هم گاهی روپوش سفید می‌پوشه. کارتش رو ببین!"
+  },
+  "many-tests": {
+   "en": "Ask 400 people for the way. One says \"I am the way\".",
+   "fa": "از ۴۰۰ نفر آدرس بپرس، یکیشون حتما می‌فرستت ترکستون!"
+  },
+  "pca": {
+   "en": "I look slim from the side. PCA would never choose it.",
+   "fa": "من از بغل لاغرترم، ولی PCA این زاویه رو قبول نداره!"
+  },
+  "try": {
+   "en": "Ten readings, please. Nine and a guess do not count.",
+   "fa": "ده بار، نه نه بار و یه حدس! من حواسم هست."
+  }
+ },
+ "questions": [
+  {
+   "section": "uncertainty",
+   "en": [
+    "You weigh the same thing more times. What gets better?",
+    "How well you know the average",
+    "The scale itself",
+    "Every single reading"
+   ],
+   "fa": [
+    "یه چیز رو دفعه‌های بیشتری وزن می‌کنی. چی بهتر می‌شه؟",
+    "میانگین رو دقیق‌تر می‌دونی",
+    "خود ترازو",
+    "تک‌تک عددها"
+   ]
+  },
+  {
+   "section": "signal-and-noise",
+   "en": [
+    "Two averages stay the same, but the dots spread out. What now?",
+    "The difference is harder to believe",
+    "The difference is bigger",
+    "Nothing changes"
+   ],
+   "fa": [
+    "دو تا میانگین همونن، ولی نقطه‌ها پخش‌تر شدن. حالا چی؟",
+    "فرقشون رو سخت‌تر می‌شه باور کرد",
+    "فرقشون بزرگ‌تر شد",
+    "هیچی عوض نشد"
+   ]
+  },
+  {
+   "section": "many-tests",
+   "en": [
+    "You test 20,000 genes and nothing is really different. What will you see?",
+    "Many false alarms",
+    "No hits at all",
+    "Exactly one hit"
+   ],
+   "fa": [
+    "۲۰ هزار ژن رو آزمون می‌کنی و هیچ فرق واقعی‌ای نیست. چی می‌بینی؟",
+    "کلی هشدار اشتباه",
+    "هیچی",
+    "دقیقا یه مورد"
+   ]
+  }
+ ]
+}

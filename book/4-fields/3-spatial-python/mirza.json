@@ -1,0 +1,231 @@
+{
+ "notes": {
+  "near-is-not-contact+1": {
+   "en": [
+    "Two people in a lift stand close. That does not make them friends.",
+    "You need a sign: a word, a smile, a hand. For cells that is a signal on one side and a receiver on the other."
+   ],
+   "fa": [
+    "دو نفر توی آسانسور نزدیک هم ایستادن. این به معنی رفاقتشون نیست.",
+    "یه نشونه لازم داری: یه حرف، یه لبخند، یه دست دادن. برای سلول‌ها یعنی پیام از یه طرف و گیرنده از طرف دیگه."
+   ]
+  },
+  "lab+1": {
+   "en": [
+    "In a town where six of ten people wear a hat, six of your ten neighbours will wear one too. It says nothing about you.",
+    "So mix all the hats at random and count again, many times. Only if you beat that game is there something to tell."
+   ],
+   "fa": [
+    "توی شهری که از هر ده نفر شش نفر کلاه دارن، از ده همسایه‌ات هم شش تا کلاه دارن. این چیزی درباره تو نمی‌گه.",
+    "پس کلاه‌ها رو شانسی بین همه پخش کن و دوباره بشمار، خیلی بار. فقط اگه از این بازی بهتر بودی، حرفی برای گفتن هست."
+   ]
+  },
+  "cells-or-animals+1": {
+   "en": [
+    "Ask one family a hundred questions. You know that family very well, and still nothing about the city.",
+    "To know the city, ring at more doors. For us the doors are mice and people, not cells."
+   ],
+   "fa": [
+    "از یه خانواده صد تا سوال بپرس. اون خانواده رو خیلی خوب می‌شناسی و هنوز از شهر هیچی نمی‌دونی.",
+    "برای شناختن شهر باید زنگ خونه‌های بیشتری رو بزنی. برای ما خونه‌ها موش‌ها و آدم‌هان، نه سلول‌ها."
+   ]
+  },
+  "mixed-spots": {
+   "en": [
+    "Taste a soup and guess what is in it. If you never heard of saffron, you will say: turmeric.",
+    "The guess sounds sure and is wrong, because the right answer was not on your list. Unmixing spots works like this."
+   ],
+   "fa": [
+    "یه سوپ رو بچش و بگو توش چیه. اگه اسم زعفرون به گوشت نخورده باشه می‌گی زردچوبه.",
+    "حدست مطمئن به نظر میاد و غلطه، چون جواب درست توی فهرستت نبود. جدا کردن رنگ لکه‌ها هم همین‌جوره."
+   ]
+  }
+ },
+ "checklist": {
+  "near-is-not-contact": {
+   "en": [
+    "Two near cells are not always connected.",
+    "Move the light. Find the pair that holds hands.",
+    "Distance alone cannot show contact. Find more evidence."
+   ],
+   "fa": [
+    "دو سلول نزدیک همیشه به هم وصل نیستن.",
+    "نور رو حرکت بده. جفتی رو که دست هم رو گرفتن پیدا کن.",
+    "فاصله به‌تنهایی تماس رو نشون نمی‌ده. مدرک بیشتری پیدا کن."
+   ]
+  },
+  "lab": {
+   "en": [
+    "The distance that you select changes the answer.",
+    "Move the edge of the circle. Look at the mix of cells.",
+    "Select the distance before you see the result. Then try two other distances."
+   ],
+   "fa": [
+    "فاصله‌ای که انتخاب می‌کنی جواب رو عوض می‌کنه.",
+    "لبه دایره رو حرکت بده. ترکیب سلول‌ها رو نگاه کن.",
+    "فاصله رو قبل از دیدن نتیجه انتخاب کن. بعد دو فاصله دیگه رو هم امتحان کن."
+   ]
+  },
+  "spatial-foundation-labs": {
+   "en": [
+    "The position of a cell wall changes the gene counts.",
+    "Move the wall a small distance. Read the counts.",
+    "If one cell shows a strange gene, examine its wall first."
+   ],
+   "fa": [
+    "جای دیواره سلول، شمارش ژن‌ها رو عوض می‌کنه.",
+    "دیواره رو یه‌کم جابه‌جا کن. شمارش‌ها رو بخون.",
+    "اگه سلولی یه ژن عجیب داشت، اول دیواره‌اش رو بررسی کن."
+   ]
+  },
+  "flat-pictures": {
+   "en": [
+    "A flat picture does not show depth.",
+    "Turn the view to the side.",
+    "Two cells can touch in the picture and not touch in the tissue."
+   ],
+   "fa": [
+    "عکس تخت، عمق رو نشون نمی‌ده.",
+    "زاویه دید رو به پهلو بچرخون.",
+    "دو سلول ممکنه توی عکس به هم بخورن، ولی توی بافت نه."
+   ]
+  },
+  "mixed-spots": {
+   "en": [
+    "One spot can cover many cells.",
+    "Move the spot. Read the number of cells.",
+    "Two different areas can give almost the same colour."
+   ],
+   "fa": [
+    "یه نقطه می‌تونه چند سلول رو بپوشونه.",
+    "نقطه رو حرکت بده. تعداد سلول‌ها رو بخون.",
+    "دو جای متفاوت می‌تونن تقریبا یه رنگ بدن."
+   ]
+  },
+  "line-up-two-slices": {
+   "en": [
+    "Two slices must be aligned before you compare them.",
+    "Move one slice until the rings are on the dots.",
+    "An error of 10 micrometres is about one cell."
+   ],
+   "fa": [
+    "قبل از مقایسه، دو برش باید روی هم بیفتن.",
+    "یه برش رو حرکت بده تا حلقه‌ها روی نقطه‌ها بیفتن.",
+    "خطای ۱۰ میکرونی حدود یه سلوله."
+   ]
+  },
+  "cells-or-animals": {
+   "en": [
+    "More cells do not replace more animals.",
+    "Add cells. Then add mice. Compare the two bars.",
+    "The bar for three mice must stop. Your sample number is three."
+   ],
+   "fa": [
+    "سلول بیشتر جای حیوون بیشتر رو نمی‌گیره.",
+    "سلول اضافه کن. بعد موش اضافه کن. دو نوار رو مقایسه کن.",
+    "نوار سه موش باید یه جا وایسه. تعداد نمونه‌ات سه تاست."
+   ]
+  },
+  "a-good-average": {
+   "en": [
+    "A good average can hide a failure.",
+    "Open the average. Find the lowest bar.",
+    "Examine the score of the gene that you need."
+   ],
+   "fa": [
+    "میانگین خوب می‌تونه یه خرابی رو پنهون کنه.",
+    "میانگین رو باز کن. کوتاه‌ترین ستون رو پیدا کن.",
+    "نمره همون ژنی رو که لازم داری بررسی کن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "They sit together. Love, or only a crowded bus?",
+   "fa": "کنار هم نشستن. عشقه یا فقط اتوبوس شلوغه؟"
+  },
+  "near-is-not-contact": {
+   "en": "I once stood next to a professor. I learned nothing.",
+   "fa": "یه بار کنار یه استاد وایسادم، هیچی یاد نگرفتم!"
+  },
+  "lab": {
+   "en": "How wide is \"neighbour\"? Depends who needs sugar.",
+   "fa": "همسایه تا چند خونه اون‌ورتره؟ بستگی داره قند بخوای یا نه!"
+  },
+  "spatial-foundation-labs": {
+   "en": "Move the wall a bit and the neighbour owns your fridge.",
+   "fa": "دیوار یه ذره جابه‌جا بشه، یخچالت مال همسایه‌ست!"
+  },
+  "flat-pictures": {
+   "en": "From above they kiss. From the side, two different floors.",
+   "fa": "از بالا بغل همن، از بغل یکی طبقه دومه یکی زیرزمین!"
+  },
+  "mixed-spots": {
+   "en": "One smoothie, five fruits. Guess the banana.",
+   "fa": "یه لیوان معجون، پنج تا میوه. حالا بگو موزش کو؟"
+  },
+  "line-up-two-slices": {
+   "en": "Like wallpaper. One centimetre off, and grandma notices.",
+   "fa": "عین کاغذدیواریه. یه سانت کج باشه، مامان‌بزرگ می‌فهمه!"
+  },
+  "cells-or-animals": {
+   "en": "Ask one cousin a thousand times. Still one cousin.",
+   "fa": "هزار بار از یه پسرعمو بپرس، باز هم همون یه پسرعموئه!"
+  },
+  "a-good-average": {
+   "en": "On average I am handsome. Do not zoom in.",
+   "fa": "میانگینم خوش‌تیپه، زیاد زوم نکن!"
+  },
+  "try": {
+   "en": "Tell both numbers. Even the ugly one has feelings.",
+   "fa": "هر دو عدد رو بگو. اون زشته هم دل داره!"
+  }
+ },
+ "questions": [
+  {
+   "section": "near-is-not-contact",
+   "en": [
+    "Two cells are side by side. What do you know?",
+    "Only that they are close",
+    "That they are talking",
+    "That they are the same type"
+   ],
+   "fa": [
+    "دو تا سلول کنار همن. چی رو می‌دونی؟",
+    "فقط اینکه نزدیکن",
+    "اینکه با هم حرف می‌زنن",
+    "اینکه از یه نوعن"
+   ]
+  },
+  {
+   "section": "lab",
+   "en": [
+    "When do you choose the distance for a neighbour?",
+    "Before you look at the result",
+    "After you find a nice result",
+    "You never choose it"
+   ],
+   "fa": [
+    "فاصله همسایگی رو کی انتخاب می‌کنی؟",
+    "قبل از دیدن نتیجه",
+    "بعد از پیدا کردن یه نتیجه قشنگ",
+    "هیچ‌وقت انتخابش نمی‌کنی"
+   ]
+  },
+  {
+   "section": "cells-or-animals",
+   "en": [
+    "Three mice, ten thousand cells from each. How many independent samples?",
+    "Three",
+    "Thirty thousand",
+    "Ten thousand"
+   ],
+   "fa": [
+    "سه تا موش، از هر کدوم ده هزار سلول. چند نمونه مستقل داری؟",
+    "سه تا",
+    "سی هزار تا",
+    "ده هزار تا"
+   ]
+  }
+ ]
+}

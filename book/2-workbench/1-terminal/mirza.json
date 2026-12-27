@@ -1,0 +1,271 @@
+{
+ "notes": {
+  "join-tools": {
+   "en": [
+    "A conveyor belt: one person washes, the next peels, the next cuts. Nobody carries a full bucket back and forth.",
+    "Each tool does one small thing and hands it on at once. That is why even a huge file fits through."
+   ],
+   "fa": [
+    "یه تسمه نقاله: یکی می‌شوره، بعدی پوست می‌کنه، بعدی خرد می‌کنه. کسی سطل پر رو این‌ور اون‌ور نمی‌بره.",
+    "هر ابزار یه کار کوچیک می‌کنه و فوری می‌ده نفر بعد. برای همین فایل گنده هم ازش رد می‌شه."
+   ]
+  },
+  "read-the-error": {
+   "en": [
+    "You shout “Maryam!” in a house where no Maryam lives. That is what “command not found” means.",
+    "Either you said the name wrong, or she lives in another house. Check the spelling, then the address list called PATH."
+   ],
+   "fa": [
+    "توی خونه‌ای که مریم نداره داد می‌زنی «مریم!». معنی command not found همینه.",
+    "یا اسم رو اشتباه گفتی، یا اون توی خونه دیگه‌ایه. اول املا رو نگاه کن، بعد فهرست آدرس‌ها رو که اسمش PATH هست."
+   ]
+  }
+ },
+ "checklist": {
+  "where-am-i": {
+   "en": [
+    "You must know your folder before you type a command.",
+    "Type pwd. Then type ls.",
+    "Look at the gold row. It is the folder that you are in."
+   ],
+   "fa": [
+    "قبل از هر فرمان باید بدونی توی کدوم پوشه‌ای.",
+    "بنویس pwd. بعد بنویس ls.",
+    "ردیف طلایی رو ببین. اون پوشه توئه."
+   ]
+  },
+  "look-inside": {
+   "en": [
+    "You can read a part of a large file.",
+    "Use head -4 for the first read.",
+    "Divide the number of lines by four. The result is the number of reads."
+   ],
+   "fa": [
+    "می‌تونی فقط یه تکه از فایل بزرگ رو بخونی.",
+    "برای خوانش اول از head -4 استفاده کن.",
+    "تعداد خط‌ها رو تقسیم بر چهار کن. جواب تعداد خوانش‌هاست."
+   ]
+  },
+  "find-lines": {
+   "en": [
+    "The grep tool finds lines with a pattern.",
+    "Put the pattern between quotation marks.",
+    "Add -c. Compare the number with your guess."
+   ],
+   "fa": [
+    "ابزار grep خط‌هایی رو پیدا می‌کنه که یه الگو دارن.",
+    "الگو رو بین دو علامت نقل قول بذار.",
+    "-c رو اضافه کن. عدد رو با حدس خودت مقایسه کن."
+   ]
+  },
+  "join-tools": {
+   "en": [
+    "A pipe sends the output of one tool to the next tool.",
+    "Use sort before you use uniq.",
+    "Read the number of lines at each station."
+   ],
+   "fa": [
+    "لوله خروجی یه ابزار رو به ابزار بعدی می‌ده.",
+    "قبل از uniq از sort استفاده کن.",
+    "تعداد خط‌ها رو توی هر ایستگاه بخون."
+   ]
+  },
+  "keep-the-answer": {
+   "en": [
+    "An arrow writes the output to a file.",
+    "Use two arrows to add text. Use one arrow for a new file only.",
+    "Open the file with cat. Make sure that the old text is safe."
+   ],
+   "fa": [
+    "پیکان خروجی رو توی فایل می‌نویسه.",
+    "برای اضافه کردن دو پیکان بذار. یه پیکان فقط برای فایل تازه‌ست.",
+    "فایل رو با cat باز کن. مطمئن شو متن قبلی سالمه."
+   ]
+  },
+  "many-files": {
+   "en": [
+    "A loop runs the same command for each file.",
+    "Put echo before the command. Read the result. Then remove echo.",
+    "Count the new files. The number must be correct."
+   ],
+   "fa": [
+    "حلقه یه فرمان رو برای هر فایل اجرا می‌کنه.",
+    "قبل از فرمان echo بذار. نتیجه رو بخون. بعد echo رو بردار.",
+    "فایل‌های تازه رو بشمر. تعداد باید درست باشه."
+   ]
+  },
+  "move-and-remove": {
+   "en": [
+    "The rm command deletes a file permanently.",
+    "Run ls with the same name first. Then run rm.",
+    "Make sure that you have a copy of the raw data."
+   ],
+   "fa": [
+    "فرمان rm فایل رو برای همیشه پاک می‌کنه.",
+    "اول ls رو با همون اسم اجرا کن. بعد rm رو.",
+    "مطمئن شو از داده خام یه نسخه داری."
+   ]
+  },
+  "packed-files": {
+   "en": [
+    "Large text files stay compressed.",
+    "Use zcat and a pipe to read the file.",
+    "The file on the disk must keep its .gz name."
+   ],
+   "fa": [
+    "فایل متنی بزرگ فشرده می‌مونه.",
+    "برای خوندنش از zcat و لوله استفاده کن.",
+    "فایل روی دیسک باید هنوز آخرش .gz باشه."
+   ]
+  },
+  "your-own-command": {
+   "en": [
+    "A script keeps your commands in one file.",
+    "Use chmod +x one time. Then run the script with ./ before its name.",
+    "The script must stop at the first error."
+   ],
+   "fa": [
+    "اسکریپت فرمان‌هات رو توی یه فایل نگه می‌داره.",
+    "یه بار chmod +x رو بزن. بعد اسکریپت رو با ./ قبل از اسمش اجرا کن.",
+    "اسکریپت باید با اولین خطا وایسه."
+   ]
+  },
+  "read-the-error": {
+   "en": [
+    "An error message tells you what to correct.",
+    "Read the first line. Then look at the spelling and at the path.",
+    "If the tool is not there, install it with Conda."
+   ],
+   "fa": [
+    "پیام خطا می‌گه چی رو درست کنی.",
+    "خط اول رو بخون. بعد املا و آدرس رو نگاه کن.",
+    "اگه ابزار نیست، با کاندا نصبش کن."
+   ]
+  },
+  "your-computer": {
+   "en": [
+    "This part prepares your computer.",
+    "Select the text for your system. Do each step one time.",
+    "Type pwd in the new window. You must see a path."
+   ],
+   "fa": [
+    "این بخش کامپیوترت رو آماده می‌کنه.",
+    "متن مربوط به سیستم خودت رو انتخاب کن. هر قدم رو یه بار انجام بده.",
+    "توی پنجره تازه بنویس pwd. باید یه آدرس ببینی."
+   ]
+  },
+  "sheet": {
+   "en": [
+    "This list holds the commands that you use most.",
+    "Read one row. Try the command in the screen above.",
+    "Say the meaning before you read it."
+   ],
+   "fa": [
+    "این فهرست پرکاربردترین فرمان‌ها رو داره.",
+    "یه ردیف رو بخون. فرمان رو توی صفحه بالا امتحان کن.",
+    "قبل از خوندن معنی، خودت بگو."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "A black window. No buttons. Do not be shy, it is only text.",
+   "fa": "یه پنجره سیاه، بدون دکمه! نترس، فقط نوشته‌ست."
+  },
+  "where-am-i": {
+   "en": "I ask myself this every morning too.",
+   "fa": "من هم هر روز صبح همین رو از خودم می‌پرسم!"
+  },
+  "look-inside": {
+   "en": "Four lines are enough. I judge books by less.",
+   "fa": "چهار خط کافیه! من کتاب رو از جلدش قضاوت می‌کنم."
+  },
+  "find-lines": {
+   "en": "grep finds things. It has not found my keys.",
+   "fa": "grep همه‌چیز رو پیدا می‌کنه، جز کلید خونه من!"
+  },
+  "join-tools": {
+   "en": "Small tools, one pipe. My plumber calls it art.",
+   "fa": "چند تا ابزار ریز، یه لوله. لوله‌کشمون می‌گه هنره!"
+  },
+  "keep-the-answer": {
+   "en": "One arrow wipes, two arrows add. Tattoo it somewhere.",
+   "fa": "یه پیکان پاک می‌کنه، دو تا اضافه. جایی خالکوبیش کن!"
+  },
+  "many-files": {
+   "en": "Three files or three hundred: same sentence, same tea.",
+   "fa": "سه تا یا سیصد تا، جمله همونه، چایی هم همون!"
+  },
+  "move-and-remove": {
+   "en": "rm does not ask \"are you sure?\". I am asking. Are you?",
+   "fa": "rm نمی‌پرسه «مطمئنی؟». من می‌پرسم: مطمئنی؟"
+  },
+  "packed-files": {
+   "en": "Squeezed text. Like my suitcase on the way home.",
+   "fa": "متن چلونده شده، عین چمدون من موقع برگشت!"
+  },
+  "your-own-command": {
+   "en": "Your first own command. Give it a nice name, not \"asdf\".",
+   "fa": "اولین فرمان خودت! یه اسم درست‌وحسابی بذار، نه «شسیب»!"
+  },
+  "read-the-error": {
+   "en": "It is not angry with you. It only cannot find it.",
+   "fa": "از دستت عصبانی نیست، فقط پیداش نکرده!"
+  },
+  "your-computer": {
+   "en": "Tab, tab, tab. The laziest key is the best one.",
+   "fa": "تب، تب، تب! تنبل‌ترین کلید، بهترین کلیده."
+  },
+  "sheet": {
+   "en": "Print it, hang it on the fridge, impress your mother.",
+   "fa": "چاپش کن بزن رو یخچال، مامانت کیف کنه!"
+  }
+ },
+ "questions": [
+  {
+   "section": "look-inside",
+   "en": [
+    "A FASTQ file has 400 lines. How many reads is that?",
+    "100",
+    "400",
+    "200"
+   ],
+   "fa": [
+    "یه فایل FASTQ چهارصد خط داره. چند تا خوانش می‌شه؟",
+    "۱۰۰",
+    "۴۰۰",
+    "۲۰۰"
+   ]
+  },
+  {
+   "section": "keep-the-answer",
+   "en": [
+    "You type: echo hi > notes.txt. What happens to the old notes?",
+    "They are gone",
+    "They stay, hi comes after them",
+    "The shell asks you first"
+   ],
+   "fa": [
+    "می‌نویسی echo hi > notes.txt. سر یادداشت‌های قبلی چی میاد؟",
+    "پاک می‌شن",
+    "می‌مونن و hi بعدشون میاد",
+    "شل اول می‌پرسه"
+   ]
+  },
+  {
+   "section": "join-tools",
+   "en": [
+    "Why does sort stand before uniq -c?",
+    "uniq only compares neighbours",
+    "sort makes it faster",
+    "uniq cannot read files"
+   ],
+   "fa": [
+    "چرا قبل از uniq -c یه sort می‌ذاریم؟",
+    "uniq فقط همسایه‌ها رو مقایسه می‌کنه",
+    "sort سریع‌ترش می‌کنه",
+    "uniq فایل نمی‌خونه"
+   ]
+  }
+ ]
+}

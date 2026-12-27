@@ -5,9 +5,9 @@ name: Run the notebooks
 on:
   push:
     branches: [ main ]
-    paths: [ 'lessons/**', 'notebooks/**', 'scripts/sync-code.py', 'scripts/check-notebooks.py', '.github/workflows/notebooks.yml' ]
+    paths: [ 'book/**/code/**', 'book/**/experiments.json', 'notebooks/**', 'tools/lessons.py', 'tools/notebooks.py', 'tools/check-notebooks.py', '.github/workflows/notebooks.yml' ]
   pull_request:
-    paths: [ 'lessons/**', 'notebooks/**', 'scripts/sync-code.py', 'scripts/check-notebooks.py', '.github/workflows/notebooks.yml' ]
+    paths: [ 'book/**/code/**', 'book/**/experiments.json', 'notebooks/**', 'tools/lessons.py', 'tools/notebooks.py', 'tools/check-notebooks.py', '.github/workflows/notebooks.yml' ]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,6 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy==2.2.* nbclient==0.10.* ipykernel==6.29.* nbformat
       - name: Run every notebook
-        run: python scripts/check-notebooks.py
+        run: python tools/check-notebooks.py
       - name: Make the changes of the experiments, and see that they do what we say
-        run: python scripts/check-notebooks.py --try
+        run: python tools/check-notebooks.py --try

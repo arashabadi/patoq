@@ -1,0 +1,259 @@
+{
+ "notes": {
+  "memory": {
+   "en": [
+    "Do not rent a lorry for every parcel because one of them was a sofa.",
+    "Send everybody with a bicycle. Only the one that comes back with “too heavy” gets a van the second time."
+   ],
+   "fa": [
+    "چون یکی از بسته‌ها مبل بوده، برای همه بسته‌ها کامیون کرایه نکن.",
+    "همه رو با دوچرخه بفرست. فقط اونی که برگشت و گفت «سنگینه»، بار دوم وانت می‌گیره."
+   ]
+  },
+  "snapshot": {
+   "en": [
+    "A photo of your tidy room shows later what somebody moved. A photo of a messy room protects the mess.",
+    "Look carefully before you press the button the first time. After that the photo is the law."
+   ],
+   "fa": [
+    "عکس اتاق مرتبت بعدا نشون می‌ده کی چی رو جابه‌جا کرده. عکس اتاق شلوغ، شلوغی رو نگه می‌داره.",
+    "قبل از اینکه بار اول دکمه رو بزنی خوب نگاه کن. بعدش دیگه همون عکس قانونه."
+   ]
+  }
+ },
+ "checklist": {
+  "part-1": {
+   "en": [
+    "You run a pipeline that many scientists use.",
+    "Do the two steps in order.",
+    "Read the documentation of the pipeline before a large run."
+   ],
+   "fa": [
+    "گردش کاری رو اجرا می‌کنی که خیلی از دانشمندها ازش استفاده می‌کنن.",
+    "دو قدم رو به ترتیب انجام بده.",
+    "قبل از یه اجرای بزرگ، راهنمای گردش کار رو بخون."
+   ]
+  },
+  "samplesheet": {
+   "en": [
+    "The samplesheet connects each file to a sample.",
+    "Read the first column. Change one name.",
+    "Two rows with the same name become one sample."
+   ],
+   "fa": [
+    "جدول نمونه‌ها هر فایل رو به یه نمونه وصل می‌کنه.",
+    "ستون اول رو بخون. یه اسم رو عوض کن.",
+    "دو ردیف هم‌اسم، یه نمونه حساب می‌شن."
+   ]
+  },
+  "test-profile": {
+   "en": [
+    "The test profile examines your computer, not your samples.",
+    "Run the test first.",
+    "If the test is correct, use your samplesheet."
+   ],
+   "fa": [
+    "پروفایل test کامپیوترت رو امتحان می‌کنه، نه نمونه‌هات رو.",
+    "اول آزمایش رو اجرا کن.",
+    "اگه آزمایش درست بود، جدول خودت رو بده."
+   ]
+  },
+  "results": {
+   "en": [
+    "The results folder shows if the run is good.",
+    "Open the MultiQC report first.",
+    "Look for one sample that is different from the others."
+   ],
+   "fa": [
+    "پوشه نتیجه‌ها نشون می‌ده اجرا خوب بوده یا نه.",
+    "اول گزارش MultiQC رو باز کن.",
+    "دنبال نمونه‌ای بگرد که با بقیه فرق داره."
+   ]
+  },
+  "part-2": {
+   "en": [
+    "You find the cause of a failure in a fixed order.",
+    "Read the first error. Then open the work folder.",
+    "Correct one thing. Run it again with -resume."
+   ],
+   "fa": [
+    "علت خرابی رو به یه ترتیب ثابت پیدا می‌کنی.",
+    "اولین خطا رو بخون. بعد پوشه کار رو باز کن.",
+    "یه چیز رو درست کن. با -resume دوباره اجرا کن."
+   ]
+  },
+  "memory": {
+   "en": [
+    "A large sample can need more memory.",
+    "Change the error strategy to retry. Multiply the memory by task.attempt.",
+    "Only the failed task must ask for more memory."
+   ],
+   "fa": [
+    "نمونه بزرگ ممکنه حافظه بیشتری بخواد.",
+    "روش خطا رو به retry عوض کن. حافظه رو در task.attempt ضرب کن.",
+    "فقط کار خراب‌شده باید حافظه بیشتری بخواد."
+   ]
+  },
+  "cluster": {
+   "en": [
+    "Other people also use the cluster.",
+    "Ask for the processors, the memory and the time that you need.",
+    "Put a maximum in resourceLimits."
+   ],
+   "fa": [
+    "بقیه هم از کلاستر استفاده می‌کنن.",
+    "پردازنده، حافظه و زمانی رو که لازم داری بخواه.",
+    "یه سقف توی resourceLimits بذار."
+   ]
+  },
+  "part-3": {
+   "en": [
+    "A test shows that a step still works after a change.",
+    "Do the two steps in order.",
+    "Run the tests after each change."
+   ],
+   "fa": [
+    "آزمون نشون می‌ده یه قدم بعد از تغییر هنوز کار می‌کنه.",
+    "دو قدم رو به ترتیب انجام بده.",
+    "بعد از هر تغییر، آزمون‌ها رو اجرا کن."
+   ]
+  },
+  "nf-test": {
+   "en": [
+    "nf-test runs one step with a known input.",
+    "Write the input. Write the answer that you expect.",
+    "Change the step to a wrong one. The test must fail."
+   ],
+   "fa": [
+    "nf-test یه قدم رو با ورودی معلوم اجرا می‌کنه.",
+    "ورودی رو بنویس. جوابی رو که انتظار داری بنویس.",
+    "قدم رو عمدا خراب کن. آزمون باید رد بشه."
+   ]
+  },
+  "snapshot": {
+   "en": [
+    "A snapshot keeps the first output.",
+    "Examine the first output with care. Then save the snapshot.",
+    "A wrong snapshot protects a wrong answer."
+   ],
+   "fa": [
+    "اسنپ‌شات خروجی اول رو نگه می‌داره.",
+    "خروجی اول رو با دقت بررسی کن. بعد ذخیره‌اش کن.",
+    "اسنپ‌شات اشتباه از یه جواب اشتباه محافظت می‌کنه."
+   ]
+  },
+  "part-4": {
+   "en": [
+    "You change a notebook into a pipeline.",
+    "Move one small part at a time.",
+    "Compare the new result with the old result after each part."
+   ],
+   "fa": [
+    "یه نوت‌بوک رو به گردش کار تبدیل می‌کنی.",
+    "هر بار یه تکه کوچیک رو منتقل کن.",
+    "بعد از هر تکه، نتیجه تازه رو با قبلی مقایسه کن."
+   ]
+  },
+  "local-model": {
+   "en": [
+    "A local model keeps private data on your machine.",
+    "Change the address of the model.",
+    "Ask the person who controls the data for permission first."
+   ],
+   "fa": [
+    "مدل محلی داده خصوصی رو روی دستگاه خودت نگه می‌داره.",
+    "آدرس مدل رو عوض کن.",
+    "اول از مسئول داده اجازه بگیر."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Real data. Wear a helmet.",
+   "fa": "داده واقعی! کلاه ایمنی یادت نره."
+  },
+  "samplesheet": {
+   "en": "Typed at midnight, believed for ever.",
+   "fa": "نصفه‌شب تایپ شد، تا ابد باور شد!"
+  },
+  "test-profile": {
+   "en": "If it fails with their data, it is not you. Enjoy that.",
+   "fa": "با داده خودشون هم خراب شد؟ پس تقصیر تو نیست. لذت ببر!"
+  },
+  "results": {
+   "en": "A green tick is not a Nobel prize. I asked.",
+   "fa": "تیک سبز که نوبل نیست. پرسیدم!"
+  },
+  "memory": {
+   "en": "The big one ate all the memory. There is always one.",
+   "fa": "یکیشون همه حافظه رو خورد. همیشه یکی هست!"
+  },
+  "cluster": {
+   "en": "Please, thank you, eight gigabytes. Manners matter.",
+   "fa": "لطفا، ممنون، هشت گیگابایت. ادب خرجی نداره!"
+  },
+  "nf-test": {
+   "en": "A positive control for code. Biologists, relax, you know this.",
+   "fa": "کنترل مثبته، فقط برای کد. زیستی‌ها، این رو بلدین!"
+  },
+  "snapshot": {
+   "en": "Smile! This photo will judge you for years.",
+   "fa": "لبخند بزن! این عکس سال‌ها قضاوتت می‌کنه."
+  },
+  "local-model": {
+   "en": "The secret stays in the house. Unlike in my family.",
+   "fa": "راز از خونه بیرون نمی‌ره. برعکس فامیل ما!"
+  },
+  "try": {
+   "en": "No internet search. I am watching. With both pixels.",
+   "fa": "بدون سرچ! دارم نگات می‌کنم، با هر دو تا پیکسلم."
+  }
+ },
+ "questions": [
+  {
+   "section": "samplesheet",
+   "en": [
+    "Two rows of the samplesheet have the same sample name. What happens?",
+    "They count as one sample",
+    "The second row is ignored",
+    "The names are fixed for you"
+   ],
+   "fa": [
+    "دو ردیف جدول نمونه‌ها یه اسم دارن. چی می‌شه؟",
+    "یه نمونه حساب می‌شن",
+    "ردیف دوم نادیده گرفته می‌شه",
+    "اسم‌ها خودشون درست می‌شن"
+   ]
+  },
+  {
+   "section": "test-profile",
+   "en": [
+    "Before your own data, what do you run?",
+    "Their small test data",
+    "All your samples at once",
+    "Nothing"
+   ],
+   "fa": [
+    "قبل از داده خودت چی رو اجرا می‌کنی؟",
+    "داده کوچیک آزمایشی خودشون",
+    "همه نمونه‌هات رو یه‌جا",
+    "هیچی"
+   ]
+  },
+  {
+   "section": "nf-test",
+   "en": [
+    "What is a good question for a test?",
+    "One whose answer you know",
+    "The hardest one",
+    "One nobody has asked"
+   ],
+   "fa": [
+    "برای یه آزمون، کدوم سوال خوبه؟",
+    "سوالی که جوابش رو می‌دونی",
+    "سخت‌ترین سوال",
+    "سوالی که کسی نپرسیده"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+---
+name: ["First time on GitHub", "اولین بار توی گیت‌هاب"]
+title: "First time on GitHub | اولین بار توی گیت‌هاب"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [Your first time on GitHub]{lang=en} [اولین بار توی گیت‌هاب]{lang=fa}
+
+[GitHub is the place where this book is made. Everybody can read there, and anybody with a free account can write. You do not need to know how to code. Four steps, about five minutes, and only the first time.]{lang=en} [گیت‌هاب جاییه که این کتاب ساخته می‌شه. همه می‌تونن بخونن و هر کی یه حساب رایگان داشته باشه می‌تونه بنویسه. لازم نیست کدنویسی بلد باشی. چهار قدمه، حدود پنج دقیقه، اون هم فقط بار اول.]{lang=fa}
+
+[[Go to the form and write your note](learning-map.qmd#ask)]{lang=en} [[برو سراغ فرم و یادداشتت رو بنویس](learning-map.qmd#ask)]{lang=fa}
+
+:::::
+
+
+::::: {.scene fig="issue"}
+
+::: {.step v="0"}
+
+## [From an account to an answer.]{lang=en} [از ساختن حساب تا گرفتن جواب.]{lang=fa} {#first-time}
+
+[[Make a free account](https://github.com/signup) with your email. You do this once. You do not need to know how to code.]{lang=en} [با ایمیلت [یه حساب رایگان بساز](https://github.com/signup). این کار فقط یه باره. لازم نیست کدنویسی بلد باشی.]{lang=fa}
+
+:::
+
+::: {.step v="0.333"}
+
+[A note on GitHub is called an issue. It lives in a list that everybody can read. Look through [the list](https://github.com/arashabadi/patoq/issues) first; perhaps somebody has already said it.]{lang=en} [به یادداشت توی گیت‌هاب درخواست (issue) می‌گن. توی فهرستی می‌مونه که همه می‌تونن بخونن. اول [فهرست](https://github.com/arashabadi/patoq/issues) رو نگاه کن؛ شاید یه نفر قبلا گفته باشه.]{lang=fa}
+
+:::
+
+::: {.step v="0.667"}
+
+[Give it a title and a few lines, in English or Persian. If you use [our form](learning-map.qmd#ask), this is already done. Press the button that creates it.]{lang=en} [یه عنوان و چند خط بنویس، به فارسی یا انگلیسی. اگه از [فرم خودمون](learning-map.qmd#ask) استفاده کنی، این بخش آماده‌ست. دکمه ساختن رو بزن.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[We answer under your note and GitHub sends you an email. When the work is done, the issue is closed.]{lang=en} [زیر یادداشتت جواب می‌دیم و گیت‌هاب بهت ایمیل می‌زنه. وقتی کار انجام شد، درخواست بسته می‌شه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="clear"}
+
+::: {.step v="0"}
+
+## [A good note answers three questions.]{lang=en} [یه یادداشت خوب به سه سوال جواب می‌ده.]{lang=fa} {#a-good-issue}
+
+[“It does not work.” We believe you, but we do not know where to look. Pull the slider.]{lang=en} [«کار نمی‌کنه.» حرفت رو باور می‌کنیم، ولی نمی‌دونیم کجا رو نگاه کنیم. لغزنده رو بکش.]{lang=fa}
+
+:::
+
+::: {.step v="0.4"}
+
+[**Where?** The page, and the place on it.]{lang=en} [**کجا؟** صفحه، و جای اون توی صفحه.]{lang=fa}
+
+:::
+
+::: {.step v="0.68"}
+
+[**What is wrong?** What you saw, and what you expected. A screenshot helps.]{lang=en} [**چه مشکلی؟** چه دیدی و چه انتظاری داشتی. عکس از صفحه کمک می‌کنه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[**What do you suggest?** A better word, a paper, a link. If you have no idea yet, that is fine too. One issue for one thing, and a kind tone.]{lang=en} [**چه پیشنهادی؟** یه کلمه بهتر، یه مقاله، یه لینک. اگه هنوز پیشنهادی نداری هم اشکالی نداره. هر درخواست برای یه موضوع، با لحن مهربون.]{lang=fa}
+
+:::
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/suggest.js" defer></script><script src="assets/lesson.js" defer></script>
+```
