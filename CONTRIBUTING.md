@@ -105,7 +105,7 @@ Use one of [the two forms](https://github.com/arashabadi/patoq/issues/new/choose
 
 ## Stay close to main
 
-The book moves quickly, so an old copy grows apart from it in days. Small and fresh work is merged first.
+The first lines of `README.md` say which version your copy was made from. The book moves quickly, so an old copy grows apart from it in days. Small and fresh work is merged first.
 
 **Before you begin, and again before you open the pull request:** press “Sync fork” on the page of your fork, or
 

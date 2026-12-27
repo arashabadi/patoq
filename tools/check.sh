@@ -8,6 +8,7 @@ bad=0
 step() { printf '%-46s' "$1"; shift; if out=$("$@" 2>&1); then tail -1 <<<"$out"; else echo "FAULT"; sed 's/^/    /' <<<"$out"; bad=1; fi; }
 
 step "The shape of every lesson"               python3 tools/check-lessons.py
+step "One version everywhere"                  python3 tools/version.py --check
 step "The book fits together"                  python3 tools/assemble.py
 step "The notebooks follow the code"           python3 tools/notebooks.py --check
 step "The map follows the folders"             python3 tools/read.py --write-map --check

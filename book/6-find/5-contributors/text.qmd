@@ -281,7 +281,17 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.4.0**]{lang=en} [**نسخه ۱.۴.۰**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.4.1**]{lang=en} [**نسخه ۱.۴.۱**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
+
+- [The first page of every copy on GitHub shows its version.]{lang=en} [صفحه اول هر نسخه کتاب توی گیت‌هاب، شماره نسخه‌اش رو نشون می‌ده.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.4.0**]{lang=en} [**نسخه ۱.۴.۰**]{lang=fa}
 
 [Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
 

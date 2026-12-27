@@ -95,7 +95,9 @@ tools/check.sh      # must end with “All good”
 
 ## Versions
 
-One number, one line: `patoq-version` in `site/book-head.html`. The pages and the downloads read it there.
+One number, one line: `patoq-version` in `site/book-head.html`. The pages and the downloads read it there. It also stands at the top of `README.md`, so the first page of a fork shows at once which version it was made from. Never remove that line.
+
+**Before you work in a fork or an old copy,** compare its version with the [newest one](https://github.com/arashabadi/patoq). If it is older, bring it up to date first and say so.
 
 | Part | It goes up when | Example |
 | --- | --- | --- |
@@ -106,7 +108,7 @@ One number, one line: `patoq-version` in `site/book-head.html`. The pages and th
 - A version is a release, not a commit. Collect finished work, then raise the number once. What was never pushed can still be folded into the next one.
 - A published version is never changed or used twice. A mistake gets the next number.
 - A contributor never touches the number. The maintainer does it when merging, in one commit:
-  1. `site/book-head.html`: the number.
+  1. `python3 tools/version.py 1.4.1`: writes the number into `site/book-head.html` and `README.md`, then `tools/read.py --write-map`.
   2. `CHANGELOG.md`: the date, and what changes for the reader first, for contributors second. Plain sentences, no names of private things.
   3. `book/6-find/5-contributors/text.qmd`, “History”: the same in a few lines, in both languages, with both calendars. `(HEAD, main)` moves up to the new entry. `(origin)` stays at 1.2.0, the base of the present book.
   4. `tools/build.sh`, `tools/check.sh`, commit with the number in the title.

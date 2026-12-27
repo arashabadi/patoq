@@ -1,5 +1,7 @@
 <!-- English or Persian. The rules: CONTRIBUTING.md -->
 
+**Made from version** (the top of README.md) · **از روی نسخه**: 
+
 **What changes for the reader? · برای خواننده چی عوض می‌شه؟**
 
 
