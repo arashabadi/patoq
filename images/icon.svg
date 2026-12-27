@@ -1,16 +1,10 @@
-<!-- PATOQ icon: the double-bull capital of Persepolis, standing on a DNA helix. -->
+<!-- PATOQ icon: an open book with three cells below it. Together they are the letter pe (پ), the first letter of پاتوق. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="13" fill="#0d1a2b"/>
-  <g id="bull">
-    <path fill="#f2b44b" d="M32 24H28C27 17 28 9 21 9H18.5L8 16.5C6.5 18 8 21 10.5 20.5L16.5 18.5C17 22 13 24 13 27L8.5 29.5C6 31 7 34 9.5 34H32Z"/>
-    <path fill="none" stroke="#f2b44b" stroke-width="2.6" stroke-linecap="round" d="M20 10C20 5.5 16 3.5 11.5 5.5"/>
-    <circle cx="16.5" cy="13.8" r="1.4" fill="#0d1a2b"/>
-    <path fill="none" stroke="#0d1a2b" stroke-width="1.8" d="M14 28.5H27"/>
-  </g>
-  <use href="#bull" transform="matrix(-1 0 0 1 64 0)"/>
-  <g fill="none" stroke-linecap="round" stroke-width="3.4">
-    <path stroke="#f7ecd6" stroke-width="2" d="M27 40H37M27 50H37"/>
-    <path stroke="#f2b44b" d="M25 38C25 45 39 45 39 51.5S25 57 25 61"/>
-    <path stroke="#f7ecd6" d="M39 38C39 45 25 45 25 51.5S39 57 39 61"/>
+  <rect width="64" height="64" rx="13" fill="#0b0b0c"/>
+  <g transform="translate(32 32) scale(0.88) translate(-32 -33)">
+    <path fill="#f6f2ea" d="M5 12C16 12 27 15 30.4 23V41C25 35 16 32.5 5 32.5ZM59 12C48 12 37 15 33.6 23V41C39 35 48 32.5 59 32.5Z"/>
+    <circle cx="21.5" cy="46" r="4.6" fill="#dfb25c"/>
+    <circle cx="42.5" cy="46" r="4.6" fill="#4fa9a3"/>
+    <circle cx="32" cy="54" r="4.6" fill="#ff5a1f"/>
   </g>
 </svg>
