@@ -1,0 +1,240 @@
+---
+name: ["Boxes for single-cell data", "جعبه‌های داده تک‌سلولی"]
+title: "Boxes for single-cell data | جعبه‌های داده تک‌سلولی"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="drawers"}
+
+# [Where does every number of an experiment live?]{lang=en} [هر عدد یه آزمایش کجا زندگی می‌کنه؟]{lang=fa}
+
+[In a box with labelled drawers. Python has AnnData, MuData and SpatialData from the [scverse](https://scverse.org/) family. R has Seurat. Learn the drawers once, and half of the code of an analysis explains itself. You need to read a little Python: [Read Python](python.qmd). We use the versions of December 2026.]{lang=en} [توی یه جعبه با کشوهای برچسب‌دار. پایتون AnnData و MuData و SpatialData رو داره، از خانواده [scverse](https://scverse.org/)، و R هم Seurat رو. یه بار کشوها رو یاد بگیر، نصف کد یه تحلیل خودش خودش رو توضیح می‌ده. باید یه کم پایتون بخونی: [پایتون رو بخون](python.qmd). نسخه‌ها مال دسامبر ۲۰۲۶ هستن.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="box-drawers"}
+
+::: {.step v="0"}
+
+## [One box, ten drawers.]{lang=en} [یه جعبه، ده تا کشو.]{lang=fa} {#ten-drawers}
+
+[Think of the register of a school class. The big page holds the marks: pupils in rows, subjects in columns. In AnnData this page is `X`, with cells in rows and genes in columns. `obs` says something about each pupil, `var` about each subject.]{lang=en} [دفتر نمره یه کلاس رو تصور کن. صفحه بزرگش نمره‌هاست: شاگردها توی سطر، درس‌ها توی ستون. توی AnnData این صفحه `X` هست، با سلول‌ها توی سطر و ژن‌ها توی ستون. `obs` درباره هر شاگرد چیزی می‌گه و `var` درباره هر درس.]{lang=fa}
+
+[The names follow a rule. `obs` means cells, `var` means genes. An `m` at the end means several numbers for each one, such as a place on a map: `obsm`. A `p` means pairs, such as who is a neighbour of whom: `obsp`.]{lang=en} [اسم‌ها قانون دارن. `obs` یعنی سلول‌ها و `var` یعنی ژن‌ها. حرف `m` آخرش یعنی چند تا عدد برای هرکدوم، مثل جاش روی یه نقشه: `obsm`. حرف `p` یعنی جفت‌ها، مثل اینکه کی همسایه کیه: `obsp`.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Three drawers remain. `layers` holds more pages of the same size, for example the raw counts. `raw` is a frozen copy from an earlier day. `uns` takes what fits nowhere else: settings, colours, notes.]{lang=en} [سه تا کشو می‌مونه. `layers` صفحه‌های دیگه‌ای هم‌اندازه `X` نگه می‌داره، مثلا شمارش‌های خام. `raw` یه نسخه یخ‌زده از یه روز قبل‌تره. `uns` هم هرچی جای دیگه جا نشه: تنظیم‌ها، رنگ‌ها، یادداشت‌ها.]{lang=fa}
+
+[The most common mistake is not about drawers but about what lies in them. Is `X` raw or already a logarithm? The box does not know. Keep the counts in `layers["counts"]` before anything else touches them. [Is this table raw?](python-omics.qmd#raw-or-not) shows how to find out.]{lang=en} [رایج‌ترین اشتباه درباره کشوها نیست، درباره چیزیه که توشونه. `X` خامه یا ازش لگاریتم گرفتن؟ جعبه خبر نداره. قبل از هر کاری شمارش‌ها رو توی `layers["counts"]` بذار. [این جدول خامه؟](python-omics.qmd#raw-or-not) نشون می‌ده چطور بفهمی.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="box-cut"}
+
+::: {.step v="0"}
+
+## [Cut one page, and all pages are cut.]{lang=en} [یه صفحه رو ببر، همه صفحه‌ها بریده می‌شن.]{lang=fa} {#cut-the-box}
+
+[`adata[cells, genes]` takes a piece. Every drawer that belongs to the cells becomes shorter, and every drawer that belongs to the genes becomes narrower. That is why we use a box at all: with ten loose tables you would forget one.]{lang=en} [`adata[cells, genes]` یه تکه برمی‌داره. هر کشویی که مال سلول‌هاست کوتاه‌تر می‌شه و هر کشویی که مال ژن‌هاست باریک‌تر. اصلا برای همین از جعبه استفاده می‌کنیم: با ده تا جدول جدا، یکیش رو یادت می‌رفت.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Two drawers do not follow. `uns` stays as it was, so a note such as “4 cells” is now wrong. And `raw` loses the cells but keeps all genes.]{lang=en} [دو تا کشو همراهی نمی‌کنن. `uns` همون‌طور می‌مونه، پس یادداشتی مثل «۴ سلول» دیگه غلطه. `raw` هم سلول‌ها رو از دست می‌ده ولی همه ژن‌ها رو نگه می‌داره.]{lang=fa}
+
+[At first a piece is only a view, a window onto the big box. Write `.copy()` when you want to work on it. And a new column with names finds its cells by name: we gave the ages in the wrong order, and each one still reached its owner.]{lang=en} [اولش اون تکه فقط یه نما (view) هست، پنجره‌ای رو به جعبه بزرگ. وقتی می‌خوای روش کار کنی بنویس `.copy()`. ستون تازه‌ای که اسم داره هم سلول‌هاش رو با اسم پیدا می‌کنه: سن‌ها رو با ترتیب به‌هم‌ریخته دادیم و هرکدوم باز به صاحبش رسید.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="box-mudata"}
+
+::: {.step v="0"}
+
+## [Two measurements, one list of cells.]{lang=en} [دو جور اندازه‌گیری، یه فهرست از سلول‌ها.]{lang=fa} {#two-measurements}
+
+[Some methods read RNA and proteins from the same cell. The school has two registers now: one for the class, one for the sports club. Not every pupil does sports. `MuData` holds both, each as an AnnData of its own in `mod`, and above them one list of all pupils.]{lang=en} [بعضی روش‌ها هم RNA و هم پروتئین رو از یه سلول می‌خونن. حالا مدرسه دو تا دفتر داره: یکی مال کلاس، یکی مال باشگاه ورزشی. همه شاگردها هم ورزش نمی‌رن. `MuData` هر دو رو نگه می‌داره، هرکدوم یه AnnData جدا توی `mod`، و بالاشون یه فهرست از همه شاگردها.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[Our cell c3 has no protein, and that is allowed. MuData remembers it: `obsm["protein"]` says True or False for each cell. The boxes find each other by the names of the cells. If one file says `c4` and the other `c4-1`, you suddenly have five cells and no warning.]{lang=en} [سلول c3 ما پروتئین نداره، و این مجازه. MuData یادش می‌مونه: `obsm["protein"]` برای هر سلول می‌گه True یا False. جعبه‌ها همدیگه رو با اسم سلول‌ها پیدا می‌کنن. اگه یه فایل بگه `c4` و اون یکی `c4-1`، یهو پنج تا سلول داری و هیچ هشداری هم نمیاد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Since mudata 0.4 the facts about a cell stay in the small box until you call `pull_obs()`. Older code expected them upstairs by themselves. In the new place the column is called `rna:genes`, so you see where it came from.]{lang=en} [از mudata 0.4 به بعد مشخصات سلول توی جعبه کوچیک می‌مونه تا وقتی `pull_obs()` رو صدا بزنی. کدهای قدیمی‌تر انتظار داشتن خودش بیاد بالا. اسم ستون توی جای تازه `rna:genes` هست، پس می‌بینی از کجا اومده.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="box-spatial"}
+
+::: {.step v="0"}
+
+## [And where was the cell?]{lang=en} [و سلول کجا بود؟]{lang=fa} {#where-is-the-cell}
+
+[A slice of tissue is more than a table. Think of a café seen from above. There is the photo (`images`), every coin on the floor (`points`, our molecules), and the outline of every chair (`shapes`; when each pixel says to which cell it belongs, `labels`).]{lang=en} [یه برش از بافت، بیشتر از یه جدوله. یه کافه رو از بالا تصور کن. عکسش هست (`images`)، هر سکه‌ای که روی زمین افتاده (`points`، مولکول‌های ما) و دور هر صندلی (`shapes`؛ وقتی هر پیکسل بگه مال کدوم سلوله، می‌شه `labels`).]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[The numbers still live in an ordinary AnnData, under `tables`. Two columns tie them to the map: `region_key` says which set of outlines, `instance_key` says which outline. Cut out a corner, and the photo, the coins and the rows of the table are cut together.]{lang=en} [عددها هنوز توی یه AnnData معمولی زندگی می‌کنن، زیر `tables`. دو تا ستون به نقشه وصلشون می‌کنه: `region_key` می‌گه کدوم دسته از دورها، `instance_key` می‌گه کدوم دور. یه گوشه رو ببر، عکس و سکه‌ها و سطرهای جدول با هم بریده می‌شن.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Look at the printout. `molecules` still says 3 columns and `<Delayed>` rows: large lists are only counted when you ask. The photo, the outlines and the molecules carry a coordinate system. The table has none, because a table has no place.]{lang=en} [به چیزی که چاپ شد نگاه کن. جلوی `molecules` نوشته `<Delayed>`: فهرست‌های بزرگ فقط وقتی شمرده می‌شن که بخوای. عکس و دورها و مولکول‌ها دستگاه مختصات دارن. جدول نداره، چون جدول جایی نیست که باشه.]{lang=fa}
+
+[There is one more relative: [TreeData](https://treedata.readthedocs.io/) is an AnnData with family trees of cells. More about tissue: [the lesson on spatial biology](spatial-intro.qmd).]{lang=en} [یه فامیل دیگه هم هست: [TreeData](https://treedata.readthedocs.io/) همون AnnData هست، به‌اضافه شجره‌نامه سلول‌ها. درباره بافت بیشتر بخون: [درس زیست‌شناسی فضایی](spatial-intro.qmd).]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="box-seurat"}
+
+::: {.step v="0"}
+
+## [The cupboard called Seurat.]{lang=en} [کمدی به اسم Seurat.]{lang=fa} {#the-seurat-cupboard}
+
+[Seurat keeps the same things on other shelves. A measurement is an assay: `RNA`, or `ADT` for proteins. Inside an assay are layers: `counts` is raw, `data` is normalized, `scale.data` is scaled. The facts about the cells are in `meta.data`, and you read them with `obj[[]]` or `obj$donor`.]{lang=en} [سورات (Seurat) همون چیزها رو توی طبقه‌های دیگه می‌ذاره. هر اندازه‌گیری یه assay هست: `RNA`، یا `ADT` برای پروتئین‌ها. توی هر assay چند تا لایه (layer) هست: `counts` خامه، `data` نرمال شده و `scale.data` مقیاس شده. مشخصات سلول‌ها توی `meta.data` هست و با `obj[[]]` یا `obj$donor` می‌خونیش.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[One assay is active. A command that names no assay uses that one, so `DefaultAssay(obj)` is worth a look before you trust a plot. The same holds for `Idents(obj)`, the name that each cell has at the moment.]{lang=en} [یکی از assay ها فعاله. فرمانی که اسم assay رو نگه، از همون استفاده می‌کنه. پس قبل از اینکه به یه شکل اعتماد کنی، `DefaultAssay(obj)` رو ببین. `Idents(obj)` هم همین‌طوره: اسمی که هر سلول همین الان داره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Since version 5 one layer can be split: `counts.A`, `counts.B`, one for each donor. This is how several samples live in one object. Many tests want them back in one piece, and `JoinLayers()` does it. If a function complains about multiple layers, this is the reason.]{lang=en} [از نسخه ۵ به بعد می‌شه یه لایه رو تکه کرد: `counts.A` و `counts.B`، یکی برای هر اهداکننده. چند تا نمونه همین‌طوری توی یه شیء زندگی می‌کنن. خیلی از آزمون‌ها یه‌تکه می‌خوانش و `JoinLayers()` این کار رو می‌کنه. اگه یه تابع از چند لایه بودن شکایت کرد، دلیلش همینه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="box-two"}
+
+::: {.step v="0"}
+
+## [Two teachers, one class.]{lang=en} [دو تا معلم، یه کلاس.]{lang=fa} {#side-by-side}
+
+[Most drawers have a twin. Only the big table is turned: AnnData has cells in rows, Seurat and SingleCellExperiment have cells in columns. A few have no good twin. `varp`, gene with gene, has no shelf in Seurat, and the diary `commands` of Seurat has none in AnnData.]{lang=en} [بیشتر کشوها یه دوقلو دارن. فقط جدول بزرگ چرخیده: توی AnnData سلول‌ها توی سطرن و توی Seurat و SingleCellExperiment توی ستون. چند تاشون دوقلوی خوبی ندارن. `varp`، یعنی ژن با ژن، توی Seurat طبقه‌ای نداره و دفتر خاطرات Seurat، یعنی `commands`، توی AnnData.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The package [anndataR](https://bioconductor.org/packages/anndataR) carries a box from one house to the other. But tell it what goes where. When we said nothing, `X` stayed empty, because Seurat has no layer with that name. With `x_mapping = "data"` it knows.]{lang=en} [بسته [anndataR](https://bioconductor.org/packages/anndataR) جعبه رو از یه خونه می‌بره خونه بعدی. ولی بهش بگو هر چیز کجا بره. وقتی چیزی نگفتیم `X` خالی موند، چون Seurat لایه‌ای به این اسم نداره. با `x_mapping = "data"` می‌فهمه.]{lang=fa}
+
+[After any move, open three drawers: the shape, one cell of the counts, and the names. We sent the counts there and back, and they were the same.]{lang=en} [بعد از هر اسباب‌کشی سه تا کشو رو باز کن: اندازه، شمارش‌های یه سلول، و اسم‌ها. ما شمارش‌ها رو فرستادیم رفتن و برگشتن، و همون بودن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="box-old"}
+
+::: {.step v="0"}
+
+## [The lines that agents still write.]{lang=en} [خط‌هایی که ایجنت‌ها هنوز می‌نویسن.]{lang=fa} {#old-lines}
+
+[An AI model learned from years of old scripts, so it often writes lines that no longer exist. Each line in this picture stopped with an error on our computer, and its new form ran. The error is your friend. It names the line, and the repair is short.]{lang=en} [مدل هوش مصنوعی از سال‌ها اسکریپت قدیمی یاد گرفته، برای همین خیلی وقت‌ها خطی می‌نویسه که دیگه وجود نداره. هر خط این شکل روی کامپیوتر ما با خطا ایستاد و شکل تازه‌اش اجرا شد. خطا رفیقته. می‌گه کدوم خط، و تعمیرش کوتاهه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Worse are changes that give no error. In Seurat 6 the main steps were rewritten to be faster, so a UMAP or the number of clusters may differ a little from the same script in version 5. So write the versions beside your results: `sessionInfo()` in R, `pip freeze` in Python.]{lang=en} [بدتر، تغییرهایی‌ان که خطا نمی‌دن. توی Seurat 6 قدم‌های اصلی از نو نوشته شدن تا سریع‌تر باشن، پس ممکنه UMAP یا تعداد خوشه‌ها با همون اسکریپت توی نسخه ۵ یه کم فرق کنه. پس نسخه‌ها رو کنار نتیجه‌هات بنویس: `sessionInfo()` توی R و `pip freeze` توی پایتون.]{lang=fa}
+
+[And tell the agent at the start: “Use anndata 0.14 and Seurat 6. Read the changelog before you write.”]{lang=en} [به ایجنت هم از همون اول بگو: «از anndata 0.14 و Seurat 6 استفاده کن. قبل از نوشتن، فهرست تغییرها رو بخون.»]{lang=fa}
+
+:::
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Which box do I need?]{lang=en} [کدوم جعبه رو لازم دارم؟]{lang=fa} {#which-box}
+
+| [You have]{lang=en} [چی داری]{lang=fa} | [The box]{lang=en} [جعبه]{lang=fa} | [Newest]{lang=en} [تازه‌ترین]{lang=fa} |
+| --- | --- | --- |
+| [One measurement, Python]{lang=en} [یه اندازه‌گیری، پایتون]{lang=fa} | `AnnData` | 0.14.0 |
+| [Several measurements of the same cells]{lang=en} [چند اندازه‌گیری از همون سلول‌ها]{lang=fa} | `MuData` | 0.4.2 |
+| [Pictures and places]{lang=en} [عکس و جا]{lang=fa} | `SpatialData` | 0.9.1 |
+| [Family trees of cells]{lang=en} [شجره‌نامه سلول‌ها]{lang=fa} | `TreeData` | 0.4.0 |
+| [Any of these, in R]{lang=en} [هرکدوم از این‌ها، توی R]{lang=fa} | `Seurat` | 6.0.1 |
+| [Bioconductor tools]{lang=en} [ابزارهای بایوکانداکتور]{lang=fa} | `SCE` | 1.36.0 |
+
+[SCE is short for SingleCellExperiment. We read these numbers on 27 December 2026 at [PyPI](https://pypi.org/project/anndata/), [CRAN](https://cran.r-project.org/package=Seurat) and [Bioconductor](https://bioconductor.org/packages/SingleCellExperiment). The box of Seurat is a package of its own, SeuratObject 5.4.0. So a script may load Seurat 6 while the box says version 5. Nothing is wrong then.]{lang=en} [SCE کوتاه شده SingleCellExperiment هست. این عددها رو ۶ دی ۱۴۰۵ از [PyPI](https://pypi.org/project/anndata/) و [CRAN](https://cran.r-project.org/package=Seurat) و [بایوکانداکتور](https://bioconductor.org/packages/SingleCellExperiment) خوندیم. جعبه Seurat خودش یه بسته جداست: SeuratObject 5.4.0. پس ممکنه یه اسکریپت Seurat 6 رو بار کنه و جعبه بگه نسخه ۵. این‌جوری هیچ چیزی خراب نیست.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [What changed, box by box]{lang=en} [چی عوض شد، جعبه به جعبه]{lang=fa} {#what-changed}
+
+[**anndata.** 0.12 took away `ad.read`. 0.13 took away `.concatenate` and shows `X` as the first of the layers, `None (.X)`. 0.14 took away `isview` and wants Python 3.13.]{lang=en} [**anndata.** نسخه 0.12 دستور `ad.read` رو برداشت. 0.13 هم `.concatenate` رو برداشت و `X` رو به شکل اولین لایه نشون می‌ده: `None (.X)`. 0.14 هم `isview` رو برداشت و پایتون 3.13 می‌خواد.]{lang=fa}
+
+[**mudata.** Since 0.4 `update()` no longer lifts the columns. You do it with `pull_obs()` and send them down with `push_obs()`.]{lang=en} [**mudata.** از 0.4 به بعد `update()` دیگه ستون‌ها رو بالا نمیاره. خودت با `pull_obs()` میاریشون بالا و با `push_obs()` می‌فرستی پایین.]{lang=fa}
+
+[**Seurat 5** (2023) turned slots into layers: `slot =` became `layer =`. **Seurat 6** (November 2026) kept the box and rewrote the engine: faster steps on several cores, and new tools that compare whole samples.]{lang=en} [**Seurat 5** (سال ۲۰۲۳) slot ها رو کرد layer: `slot =` شد `layer =`. **Seurat 6** (نوامبر ۲۰۲۶) جعبه رو نگه داشت و موتور رو عوض کرد: قدم‌های سریع‌تر روی چند هسته، و ابزارهای تازه‌ای که نمونه‌های کامل رو با هم مقایسه می‌کنن.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [anndata: Access and store annotated data matrices](https://doi.org/10.21105/joss.04371)
+
+  [Virshup, Rybakov, Theis, Angerer and Wolf. Journal of Open Source Software, 2024]{.by}
+
+  [Why the box looks as it does.]{lang=en} [چرا جعبه این شکلیه.]{lang=fa}
+
+- [MUON: multimodal omics analysis framework](https://doi.org/10.1186/s13059-021-02577-8)
+
+  [Bredikhin, Kats and Stegle. Genome Biology, 2022]{.by}
+
+  [Where MuData was born.]{lang=en} [جایی که MuData به دنیا اومد.]{lang=fa}
+
+- [SpatialData: an open and universal data framework for spatial omics](https://doi.org/10.1038/s41592-024-02212-x)
+
+  [Marconato et al. Nature Methods, 2025]{.by}
+
+  [Look at the first figure: photo, points, shapes, table.]{lang=en} [شکل اول رو ببین: عکس، نقطه‌ها، دورها، جدول.]{lang=fa}
+
+- [Dictionary learning for integrative, multimodal and scalable single-cell analysis](https://doi.org/10.1038/s41587-023-01767-y)
+
+  [Hao et al. Nature Biotechnology, 2024]{.by}
+
+  [The paper of Seurat 5, with its layers.]{lang=en} [مقاله Seurat 5، با لایه‌هاش.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/box-figures.js" defer></script><script src="assets/lesson.js" defer></script>
+```

@@ -36,11 +36,23 @@ if not shutil.which("nextflow"):
     os.environ["JAVA_HOME"] = f"{room}/lib/jvm"
     os.environ["PATH"] = f"{room}/lib/jvm/bin:{room}/bin:" + os.environ["PATH"]
 """
-SETUP_SCANPY = '''# Setup, once for this notebook. Colab has no Scanpy yet: about a minute
+# What Colab does not have. The versions come from tools/envs/python.yml, so everybody sees the same numbers
+SETUP_OMICS = '''# Setup, once for this notebook. Colab has no NAMES yet: about a minute
 import importlib.util
 
-if importlib.util.find_spec("scanpy") is None:
-    %pip install -q "scanpy[leiden]==SCANPY.*" "anndata==ANNDATA.*"
+if importlib.util.find_spec("FIRST") is None:
+    %pip install -q PACKAGES "pandas<3"
+'''
+SETUP_R = '''%%script R --no-echo --vanilla
+# Setup, once for this notebook: the R packages of this lesson, ready-made for Linux. About a minute
+need <- setdiff(c(PACKAGES), rownames(installed.packages()))
+if (length(need)) {
+  linux <- if (file.exists("/etc/os-release")) grep("^VERSION_CODENAME=", readLines("/etc/os-release"), value = TRUE)
+  shelf <- if (length(linux)) paste0("https://packagemanager.posit.co/cran/__linux__/", sub(".*=", "", linux), "/latest") else "https://cloud.r-project.org"
+  options(HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(), paste(getRversion(), R.version$platform, R.version$arch, R.version$os)))
+  install.packages(need, repos = c(CRAN = shelf, Bioconductor = "https://bioconductor.org/packages/release/bioc"), quiet = TRUE)
+}
+cat("ready:", c(PACKAGES), "\\n")
 '''
 SETUP_FOLDER = """
 # A folder for this lesson, with the small table it reads
@@ -121,8 +133,13 @@ def notebook(p):
         for a, b in (('NEXTFLOW', v['nextflow']), ('NFTEST', v['nf-test']), ('JAVA ', v['openjdk'] + ' '), ('=JAVA', '=' + v['openjdk']), ('PAGE', page)):
             setup = setup.replace(a, b)
         out.append(cell('code', 'setup', setup))
-    if re.search(r'^import (scanpy|anndata)\b', whole, re.M):
-        out.append(cell('code', 'setup', SETUP_SCANPY.replace('SCANPY', v['scanpy']).replace('ANNDATA', v['anndata'])))
+    omics = [w for w in ('scanpy', 'spatialdata', 'mudata', 'anndata') if re.search(rf'^import {w}\b', whole, re.M)]
+    if omics:
+        rooms = [w + ('[leiden]' if w == 'scanpy' else '') + f'=={v[w]}.*' for w in dict.fromkeys(omics + ['anndata'])]
+        out.append(cell('code', 'setup', SETUP_OMICS.replace('NAMES', ', '.join(L.PACKAGES[w][0] for w in omics)).replace('FIRST', omics[0]).replace('PACKAGES', ' '.join(f'"{n}"' for n in rooms))))
+    in_r = [w for w in L.R_PACKAGES if f'library({w})' in whole]
+    if in_r:
+        out.append(cell('code', 'setup-r', SETUP_R.replace('PACKAGES', ', '.join(f'"{w}"' for w in in_r))))
     if any(f.suffix == '.test' for f in files):
         main = (L.page('nextflow-build').folder / 'code' / 'a-channel.nf').read_text()
         out.append(cell('code', 'main-to-test', f'%%writefile main.nf\n// The pipeline that the tests below look at, from "A queue of things"\n{main}'))
@@ -156,7 +173,7 @@ def take(p):
         head = re.search(rf'{re.escape(page)}\.html#([\w-]+)\)', source) if c['cell_type'] == 'markdown' else None
         if head:
             section = head[1]
-        if c['cell_type'] != 'code' or name in ('setup', 'main-to-test') or not source.strip() \
+        if c['cell_type'] != 'code' or name in ('setup', 'setup-r', 'main-to-test') or not source.strip() \
                 or (name.endswith('-run') and name[:-4] in known):
             continue
         code = re.sub(r'^%%(bash|writefile|script)[^\n]*\n', '', source)

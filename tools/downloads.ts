@@ -21,7 +21,7 @@ const VERSION = read('assets/book-head.html').match(/patoq-version" content="([^
 /* ---------- The lessons' own scripts, run without a browser ---------- */
 const window = { PRINTED: true, matchMedia: () => ({ matches: true }) }; // PRINTED: figures leave out the slider
 const run = (file) => new Function('window', 'document', 'matchMedia', read(file))(window, { documentElement: { lang: 'en' }, querySelector: () => null, querySelectorAll: () => [] }, window.matchMedia);
-for (const file of ['ltr', 'figures', 'tips', 'nf-figures', 'spatial-figures', 'code-figures', 'code-traces', 'nf-labs', 'shell-labs', 'brief', 'simple']) run(`assets/${file}.js`);
+for (const file of ['ltr', 'figures', 'tips', 'nf-figures', 'spatial-figures', 'code-figures', 'code-traces', 'box-figures', 'nf-labs', 'shell-labs', 'brief', 'simple']) run(`assets/${file}.js`);
 const book = read('assets/book.js'), PAGES = [...book.slice(book.indexOf('const PAGES'), book.indexOf('const GROUPS')).matchAll(/\['([\w-]+)\.html', '([^']+)', '([^']+)'/g)].map(([, id, en, fa]) => ({ id, en, fa })).filter((p) => !['index', 'suggest', 'contributors'].includes(p.id));
 
 /* ---------- Pictures: the colours of the day theme, without CSS variables ---------- */

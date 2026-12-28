@@ -62,6 +62,8 @@ page-layout: custom
 - [[An AI agent wrote my analysis. How do I check it?]{lang=en} [تحلیلم رو یه ایجنت نوشته. چطور بررسیش کنم؟]{lang=fa}](python-omics.qmd)
 - [[What does the wave ~ mean in R?]{lang=en} [موج ~ توی R یعنی چی؟]{lang=fa}](r.qmd#the-formula)
 - [[Why did my script go on after an error?]{lang=en} [چرا اسکریپتم بعد از خطا ادامه داد؟]{lang=fa}](bash-groovy.qmd#a-careful-script)
+- [[What do obs, var and obsm mean?]{lang=en} [obs و var و obsm یعنی چی؟]{lang=fa}](data-structures.qmd#ten-drawers)
+- [[Which drawer of Seurat is that in AnnData?]{lang=en} [این کشوی Seurat توی AnnData کدومه؟]{lang=fa}](data-structures.qmd#side-by-side)
 - [[Conda or Docker?]{lang=en} [کاندا یا داکر؟]{lang=fa}](conda-docker.qmd#which-one)
 - [[Why does it work on your computer and not on mine?]{lang=en} [چرا روی کامپیوتر تو کار می‌کنه و روی مال من نه؟]{lang=fa}](integrated-platforms.qmd#devops-for-bioinformatics)
 - [[Do more computers finish faster?]{lang=en} [کامپیوتر بیشتر یعنی زودتر تموم شدن؟]{lang=fa}](integrated-platforms.qmd#high-performance-computing-hpc)

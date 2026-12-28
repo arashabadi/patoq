@@ -1,0 +1,56 @@
+[
+ {
+  "file": "two-measurements.py",
+  "swap": [
+   "protein = box([\"c1\", \"c2\", \"c4\"]",
+   "protein = box([\"c1\", \"c2\", \"c4-1\"]"
+  ],
+  "expect": "'c4': False, 'c4-1': True",
+  "en": [
+   "In the protein box, call the last cell c4-1 instead of c4. Many machines add such an ending.",
+   "MuData now counts five cells, and only c1 and c2 seem to have both. There is no error.",
+   "An agent joins the boxes and goes on. The sign is small: more cells than before. Ask for the number of shared names before every join."
+  ],
+  "fa": [
+   "توی جعبه پروتئین اسم سلول آخر رو به‌جای c4 بذار c4-1. خیلی از دستگاه‌ها چنین دنباله‌ای اضافه می‌کنن.",
+   "MuData حالا پنج تا سلول می‌شمره و انگار فقط c1 و c2 هر دو رو دارن. خطایی هم نیست.",
+   "ایجنت جعبه‌ها رو وصل می‌کنه و می‌ره جلو. نشونه‌اش کوچیکه: سلول بیشتر از قبل. قبل از هر وصل کردن، تعداد اسم‌های مشترک رو بخواه."
+  ]
+ },
+ {
+  "file": "cut-the-box.py",
+  "swap": [
+   "pd.Series([20, 61, 34, 50], index=[\"c4\", \"c3\", \"c2\", \"c1\"])",
+   "pd.Series([20, 61, 34, 50])"
+  ],
+  "expect": "NaN",
+  "en": [
+   "Give the four ages without the names of the cells.",
+   "All ages become NaN. The names 0, 1, 2, 3 match no cell, and nobody complains.",
+   "A column full of NaN often comes from here. Give the names, or a plain list if you are sure of the order."
+  ],
+  "fa": [
+   "چهار تا سن رو بدون اسم سلول‌ها بده.",
+   "همه سن‌ها می‌شن NaN. اسم‌های ۰ و ۱ و ۲ و ۳ به هیچ سلولی نمی‌خورن و هیچ‌کس هم شکایت نمی‌کنه.",
+   "ستون پر از NaN خیلی وقت‌ها از همین‌جا میاد. اسم‌ها رو بده، یا اگه از ترتیب مطمئنی یه فهرست ساده."
+  ]
+ },
+ {
+  "file": "where-is-the-cell.py",
+  "swap": [
+   "max_coordinate=[10, 10]",
+   "max_coordinate=[16, 10]"
+  ],
+  "expect": "['c1', 'c2']",
+  "en": [
+   "Make the corner wider: x up to 16 instead of 10.",
+   "Now two rows are left, c1 and c2. You cut the map, and the table followed.",
+   "If an agent cuts the table and the picture separately, the two can disagree. Ask for one cut of the whole box."
+  ],
+  "fa": [
+   "گوشه رو پهن‌تر کن: x تا ۱۶ به‌جای ۱۰.",
+   "حالا دو تا سطر می‌مونه، c1 و c2. تو نقشه رو بریدی و جدول دنبالش اومد.",
+   "اگه ایجنت جدول و عکس رو جدا ببره، ممکنه با هم نخونن. بخواه که کل جعبه یه‌جا بریده بشه."
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 # The book
 
-**Version 1.5.1**
+**Version 1.6.0**
 
 One folder for each part, one for each lesson, in reading order. The name after the number is the address on the web: `2-workbench/1-terminal` is <https://arashabadi.github.io/patoq/en/terminal.html>. This page is written by `tools/read.py --write-map`.
 
@@ -43,6 +43,7 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | [`5-python-omics`](2-workbench/5-python-omics/text.qmd) | Python for omics · پایتون برای اومیکس | 1.9k | rows-and-columns, join-by-name, the-box-called-anndata, the-usual-script, raw-or-not, cells-are-not-patients, ask |
 | [`6-r`](2-workbench/6-r/text.qmd) | Read R · R رو بخون | 1.6k | the-arrow-and-the-row, nothing-is-something, a-data-frame, groups-have-an-order, the-formula, genes-in-rows, two-languages |
 | [`7-bash-groovy`](2-workbench/7-bash-groovy/text.qmd) | Read Bash and Groovy · بش و گرووی رو بخون | 1.8k | one-word-or-two, a-careful-script, a-loop-over-samples, a-small-recipe-in-braces, two-kinds-of-dollar, repair-a-process, which-language |
+| [`8-data-structures`](2-workbench/8-data-structures/text.qmd) | Boxes for single-cell data · جعبه‌های داده تک‌سلولی | 2.6k | ten-drawers, cut-the-box, two-measurements, where-is-the-cell, the-seurat-cupboard, side-by-side, old-lines, which-box, what-changed |
 
 ## 3. Nextflow · نکست فلو
 
@@ -81,4 +82,4 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | [`4-suggest`](6-find/4-suggest/text.qmd) | First time on GitHub · اولین بار توی گیت‌هاب | 0.3k | first-time, a-good-issue |
 | [`5-contributors`](6-find/5-contributors/text.qmd) | Contributors · مشارکت‌کننده‌ها | 4.1k | join, everyone, ai, clear-words, history |
 
-The whole book in English is about 73k tokens. On the web it is one file, with the code: <https://arashabadi.github.io/patoq/downloads/patoq-en.md>.
+The whole book in English is about 76k tokens. On the web it is one file, with the code: <https://arashabadi.github.io/patoq/downloads/patoq-en.md>.

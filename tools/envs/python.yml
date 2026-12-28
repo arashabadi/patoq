@@ -6,15 +6,17 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - python=3.12
-  - numpy=2.2
-  - scipy=1.15
-  - pandas=2.2
+  - python=3.13
+  - numpy=2.4
+  - scipy=1.16
+  - pandas=2.3
   - matplotlib-base=3.10
-  - scikit-learn=1.6
+  - scikit-learn=1.7
   - pyyaml=6.0
-  - scanpy=1.11                     # for the lesson on Python for omics
-  - anndata=0.11
+  - scanpy=1.13                     # for the lesson on Python for omics
+  - anndata=0.14
+  - mudata=0.4                      # for the lesson on data structures
+  - spatialdata=0.9
   - leidenalg=0.10
   - nbclient=0.10                   # these two run the notebooks
   - ipykernel=6.29
