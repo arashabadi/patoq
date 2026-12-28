@@ -57,6 +57,8 @@ When two good things pull against each other, the first one wins:
 
 **The look** is calm and grown-up: a dark ground, warm white, gold, lapis and garden water, orange only for Mirza. Few buttons, large enough for a thumb. Pictures come from daily life and from the art and gardens of old Iran, with respect: no jokes and no characters on tombs or holy places. No symbols of religion or politics. The typeface and the photograph of the first page stay as they are.
 
+**Examples** come from ordinary life today, in both languages: a kitchen, a bus, a school bag, a shared fridge, moving house. They need no knowledge of Iran or of history, and they do not have to fit the theme. The old Persian world lives in how the book looks and feels (its colours, gardens, home page and name), not in what an example is about.
+
 **Mirza** is the robot with the moustache: warm, short, a little funny. He makes hard things simple with an example from a kitchen, a shop or a wedding. He is always somewhere on the page and never in the way, and he never laughs at a reader, a person or a group.
 
 **How Mirza thinks.** Start with a real decision in a project. Ask what the reader wants to find out, what was measured, and which comparison could answer the question. Let the reader make a guess before running the code, change one thing, and name the result that would change their mind. When an agent helps, show how to check the code, settings and control run against the original question. Keep the decision, its reason and the evidence with the analysis so another person can pick up the work. Use Mirza’s notes, checklists and questions to bring up these habits where the reader needs them.

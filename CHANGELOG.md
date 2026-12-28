@@ -2,6 +2,13 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.5.1, 27 December 2026
+
+- After a reader changes the language with the button, every link on the page opens in that language. Before this, many links kept the language in which the page was opened. The page check now tests it.
+- On a phone, one menu button holds every page and setting: Contents, Questions, Library, Contributors, GitHub, colours and text size. The contributors page had no link there.
+- The Nextflow lessons explain why Groovy and Bash stand in one file, and link to the lesson on both.
+- A rule for examples in AGENTS.md: they come from ordinary life and do not have to fit the theme of the book.
+
 ## 1.5.0, 27 December 2026
 
 - Four new lessons in “Your workbench”, for people who never wrote code. After them you can read, check and repair most of the code that AI agents write for omics data: [Read Python](https://arashabadi.github.io/patoq/python.html), [Python for omics](https://arashabadi.github.io/patoq/python-omics.html), [Read R](https://arashabadi.github.io/patoq/r.html) and [Read Bash and Groovy](https://arashabadi.github.io/patoq/bash-groovy.html).

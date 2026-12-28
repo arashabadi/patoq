@@ -17,7 +17,7 @@ A small correction is as welcome as a new lesson. If a rule is hard to follow, s
 
 Every section of every lesson has the same order, so a reader never has to go back:
 
-1. **The idea**, in everyday words, with an example. Text in both languages.
+1. **The idea**, in everyday words, with an example from ordinary life (not from the theme of the book). Text in both languages.
 2. **A picture or a terminal** that the reader can move. It shows the idea, not decoration.
 3. **Mirza's note**, only where a reader without the background would stop: one plain sentence from daily life, and an example.
 4. **The code** that does exactly this, open and complete, as an engineer would write it.

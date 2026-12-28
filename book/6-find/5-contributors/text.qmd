@@ -307,7 +307,18 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.5.0**]{lang=en} [**نسخه ۱.۵.۰**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.5.1**]{lang=en} [**نسخه ۱.۵.۱**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
+
+- [After you change the language, every link opens in that language.]{lang=en} [زبان رو که عوض کنی، همه لینک‌ها هم به همون زبان باز می‌شن.]{lang=fa}
+- [On a phone, one menu button holds every page and setting.]{lang=en} [روی گوشی، یه دکمه منو همه صفحه‌ها و تنظیم‌ها رو توی خودش داره.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.5.0**]{lang=en} [**نسخه ۱.۵.۰**]{lang=fa}
 
 [Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
 

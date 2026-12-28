@@ -51,7 +51,7 @@ format:
 
 [Write greeting where the words were. Its value comes from params, which you can change in the terminal with `--input`.]{lang=en} [به جای کلمه‌ها بنویس greeting. مقدارش از params میاد و توی ترمینال با `--input` عوض می‌شه.]{lang=fa}
 
-[Two kinds of gaps look alike in the script. `${greeting}` belongs to Nextflow and is filled before the command starts. A variable of Bash itself must be protected with a backslash: `\${HOME}`. When a script says “No such variable”, this is almost always the reason.]{lang=en} [دو جور جای خالی توی اسکریپت شبیه هم دیده می‌شن. `${greeting}` مال نکست فلو هست و قبل از شروع فرمان پر می‌شه. متغیر خود بش رو باید با یه بک‌اسلش محافظت کنی: `\${HOME}`. وقتی پیام «No such variable» دیدی، تقریبا همیشه دلیلش همینه.]{lang=fa}
+[Two kinds of gaps look alike in the script. `${greeting}` belongs to Nextflow and is filled before the command starts. A variable of Bash itself must be protected with a backslash: `\${HOME}`. When a run stops with “is not defined” (older versions say “No such variable”), this is almost always the reason. [Whose dollar is it?](bash-groovy.qmd#two-kinds-of-dollar) shows it step by step.]{lang=en} [دو جور جای خالی توی اسکریپت شبیه هم دیده می‌شن. `${greeting}` مال نکست فلو هست و قبل از شروع فرمان پر می‌شه. متغیر خود بش رو باید با یه بک‌اسلش محافظت کنی: `\${HOME}`. وقتی اجرا با پیام «is not defined» ایستاد (نسخه‌های قدیمی‌تر می‌گن «No such variable»)، تقریبا همیشه دلیلش همینه. [این دلار مال کیه؟](bash-groovy.qmd#two-kinds-of-dollar) قدم به قدم نشونش می‌ده.]{lang=fa}
 
 :::
 

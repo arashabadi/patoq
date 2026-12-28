@@ -13,14 +13,16 @@
   const tr = (en, fa) => lang === 'fa' ? fa : en, name = (p) => p[lang === 'fa' ? 2 : 1], own = (what) => $(`#sp-${what}, #ot-${what}`);
 
   // The address follows the language, on the same page and at the same place. Both folders are equally deep, so relative links stay right
-  const address = () => { put('patoq-lang', lang); const to = location.pathname.replace(FOLDER, (_, l, file) => `/${lang}/${!file || file === 'index.html' ? '' : file}`); if (to !== location.pathname) history.replaceState(history.state, '', to + location.search + location.hash); };
+  // Quarto writes some links out in full while the page loads, with the language of that moment. After the button they must follow
+  const links = () => { if (!FOLDER.test(location.pathname)) return; const home = location.pathname.replace(FOLDER, '/'); for (const a of document.links) { const rest = a.origin === location.origin && a.pathname.startsWith(home) && a.pathname.slice(home.length).match(/^(en|fa)(\/.*)$/); if (rest && rest[1] !== lang) a.pathname = home + lang + rest[2]; } };
+  const address = () => { put('patoq-lang', lang); const to = location.pathname.replace(FOLDER, (_, l, file) => `/${lang}/${!file || file === 'index.html' ? '' : file}`); if (to !== location.pathname) history.replaceState(history.state, '', to + location.search + location.hash); links(); };
 
   /* Header */
   const head = document.createElement('header'); head.className = 'bk-head'; document.body.prepend(head);
   const ICON = {
     night: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>',
     find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.5 15.5L21 21"/></svg>',
-    people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.4" r="3.4"/><path d="M2.8 19.4c.5-3.6 3-5.4 6.2-5.4s5.7 1.8 6.2 5.4M15.8 5.3a3.3 3.3 0 0 1 0 6.2M18 14.4c1.9.7 3 2.3 3.3 5"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9a10.3 10.3 0 0 0-3.25 20.07c.51.1.7-.22.7-.49v-1.73c-2.87.62-3.47-1.38-3.47-1.38-.47-1.19-1.15-1.51-1.15-1.51-.93-.64.07-.62.07-.62 1.04.07 1.58 1.06 1.58 1.06.92 1.58 2.42 1.12 3.01.86.09-.67.36-1.12.65-1.38-2.29-.26-4.69-1.14-4.69-5.09 0-1.13.4-2.05 1.06-2.77-.11-.26-.46-1.31.1-2.73 0 0 .86-.28 2.83 1.06a9.8 9.8 0 0 1 5.15 0c1.97-1.34 2.83-1.06 2.83-1.06.56 1.42.21 2.47.1 2.73.66.72 1.06 1.64 1.06 2.77 0 3.96-2.41 4.83-4.71 5.08.37.32.7.95.7 1.91v2.83c0 .27.18.6.71.49A10.3 10.3 0 0 0 12 1.9Z"/></svg>',
     day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>',
   };
@@ -30,11 +32,13 @@
   document.querySelectorAll('#home .open-words h1 > span').forEach((e) => e.insertAdjacentHTML('beforeend', ` ${edition(e.lang)}`));
   const SIZES = [['small', 'Small', 'کوچیک'], ['medium', 'Medium', 'متوسط'], ['large', 'Large', 'بزرگ']];
   function drawHead() {
-    const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`;
+    const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`, pages = [['learning-map.html', tr('Questions', 'سوال‌ها')], ['additional-resources.html', tr('Library', 'کتابخونه')], ['contributors.html', tr('Contributors', 'مشارکت‌کننده‌ها')]].map(([to, text]) => link(to, text, here === to)).join('');
+    const sizeButtons = SIZES.map(([k, en, fa]) => `<button type="button" data-size-to="${k}" aria-pressed="${html.dataset.size === k}"><b>${tr('A', 'آ')}</b>${tr(en, fa)}</button>`).join('');
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr';
     head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خونه')}"><b lang="fa">پاتوق</b><span>PATOQ</span>${edition(lang)}</a>
-<nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${link('learning-map.html', tr('Questions', 'سوال‌ها'), here === 'learning-map.html')}${link('additional-resources.html', tr('Library', 'کتابخونه'), here === 'additional-resources.html')}<a class="bk-crew" href="contributors.html"${here === 'contributors.html' ? ' aria-current="page"' : ''}>${tr('Contributors', 'مشارکت‌کننده‌ها')}</a></nav>
-<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-people" href="contributors.html" aria-label="${tr('Contributors', 'مشارکت‌کننده‌ها')}">${ICON.people}</a><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button><button type="button" class="bk-aa" data-size-menu aria-expanded="false" aria-label="${tr('Size of the text', 'اندازه متن')}">${tr('Aa', 'آا')}</button><div class="bk-size" role="group" aria-label="${tr('Size of the text', 'اندازه متن')}" hidden>${SIZES.map(([k, en, fa]) => `<button type="button" data-size-to="${k}" aria-pressed="${html.dataset.size === k}"><b>${tr('A', 'آ')}</b>${tr(en, fa)}</button>`).join('')}</div></div>`;
+<nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}</nav>
+<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon" data-theme-switch aria-label="${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}">${ICON[theme]}</button><button type="button" class="bk-aa" data-size-menu aria-expanded="false" aria-label="${tr('Size of the text', 'اندازه متن')}">${tr('Aa', 'آا')}</button><div class="bk-size" role="group" aria-label="${tr('Size of the text', 'اندازه متن')}" hidden>${sizeButtons}</div><button type="button" class="bk-icon bk-burger" data-menu aria-expanded="false" aria-controls="bk-menu" aria-label="${tr('Menu', 'منو')}">${ICON.menu}</button></div>
+<nav class="bk-menu" id="bk-menu" aria-label="${tr('Menu', 'منو')}" hidden><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}<a href="${GITHUB}" target="_blank" rel="noopener">${ICON.github}${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}</a><button type="button" data-theme-switch>${ICON[theme]}${theme === 'night' ? tr('Day colours', 'رنگ روز') : tr('Night colours', 'رنگ شب')}</button><div class="bk-menu-size" role="group" aria-label="${tr('Size of the text', 'اندازه متن')}">${sizeButtons}</div></nav>`;
   }
   // Another size moves every line, so the line you were reading is put back where it was
   function resize(to) {
@@ -42,12 +46,15 @@
     if (e) scrollBy(0, e.getBoundingClientRect().top - y); dispatchEvent(new Event('resize')); head.querySelectorAll('[data-size-to]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sizeTo === to));
   }
   const sizes = (open) => { const m = $('.bk-size', head); if (m.hidden !== open) return; m.hidden = !open; $('[data-size-menu]', head).setAttribute('aria-expanded', open); };
-  addEventListener('click', (e) => { if (!e.target.closest('.bk-size, [data-size-menu]')) sizes(false); }); addEventListener('keydown', (e) => { if (e.key === 'Escape') sizes(false); });
+  // On a phone one button holds every page and setting, so nothing gets lost when the line at the top is short
+  const menu = (open) => { const m = $('.bk-menu', head); if (m.hidden !== open) return; m.hidden = !open; $('[data-menu]', head).setAttribute('aria-expanded', open); };
+  addEventListener('click', (e) => { if (!e.target.closest('.bk-size, [data-size-menu]')) sizes(false); if (!e.target.closest('.bk-menu, [data-menu], [data-theme-switch]')) menu(false); }, true);
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; sizes(false); if (!$('.bk-menu', head).hidden) { menu(false); $('[data-menu]', head).focus(); } });
   head.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if ('sizeMenu' in b.dataset) sizes($('.bk-size', head).hidden); if (b.dataset.sizeTo) resize(b.dataset.sizeTo);
-    if ('contents' in b.dataset) openContents(b); if ('find' in b.dataset) openContents(b, true);
-    if ('themeSwitch' in b.dataset) { const mine = own('theme'); if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } $('[data-theme-switch]', head).focus({ preventScroll: true }); }
+    if ('sizeMenu' in b.dataset) sizes($('.bk-size', head).hidden); if (b.dataset.sizeTo) resize(b.dataset.sizeTo); if ('menu' in b.dataset) menu($('.bk-menu', head).hidden);
+    if ('contents' in b.dataset) { menu(false); openContents(b.closest('.bk-menu') ? $('[data-menu]', head) : b); } if ('find' in b.dataset) openContents(b, true);
+    if ('themeSwitch' in b.dataset) { const inside = !!b.closest('.bk-menu'), mine = own('theme'); if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } menu(inside); $(`${inside ? '.bk-menu' : '.bk-tools'} [data-theme-switch]`, head).focus({ preventScroll: true }); }
     if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } $('[data-language]', head).focus({ preventScroll: true }); }
   });
 

@@ -1,6 +1,6 @@
 # The book
 
-**Version 1.5.0**
+**Version 1.5.1**
 
 One folder for each part, one for each lesson, in reading order. The name after the number is the address on the web: `2-workbench/1-terminal` is <https://arashabadi.github.io/patoq/en/terminal.html>. This page is written by `tools/read.py --write-map`.
 
@@ -48,7 +48,7 @@ One folder for each part, one for each lesson, in reading order. The name after 
 
 | Lesson | Name | Size | Sections |
 | --- | --- | --- | --- |
-| [`1-nextflow-intro`](3-nextflow/1-nextflow-intro/text.qmd) | What it is · نکست فلو چیه؟ | 2.5k | a-channel, the-old-pain, the-story, orchestration, the-language, one-pipeline-many-places, five-words, four-friends, first-lines, a-way-to-work, agents, skills, credit |
+| [`1-nextflow-intro`](3-nextflow/1-nextflow-intro/text.qmd) | What it is · نکست فلو چیه؟ | 2.6k | a-channel, the-old-pain, the-story, orchestration, the-language, one-pipeline-many-places, five-words, four-friends, first-lines, a-way-to-work, agents, skills, credit |
 | [`2-nextflow-run`](3-nextflow/2-nextflow-run/text.qmd) | Run it · اجراش کن | 1.9k | part-1, hello, work-folder, many-inputs, resume, whole-pipeline, part-2, settings, defaults, profile, another-machine, share-settings, keep-results, part-3, timeline, history, rehearse, clean-up, part-4, from-github, pin-a-version, your-computer, credit |
 | [`3-nextflow-build`](3-nextflow/3-nextflow-build/text.qmd) | Build it · خودت بساز | 2.2k | part-1, a-process, an-input, an-output, part-2, a-channel, open-the-packet, from-a-table, part-3, next-step, wait-for-all, two-outputs, part-4, one-file-each, part-5, command-not-found, part-6, where-to-run, profiles, yours, your-script, with-an-agent, try, credit |
 | [`4-nextflow-real`](3-nextflow/4-nextflow-real/text.qmd) | Real data · با داده واقعی | 1.8k | part-1, samplesheet, test-profile, results, part-2, memory, cluster, part-3, nf-test, snapshot, part-4, local-model, try, credit |
@@ -79,6 +79,6 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | [`2-atlas`](6-find/2-atlas/text.qmd) | Words · واژه‌ها | 1.2k |  |
 | [`3-additional-resources`](6-find/3-additional-resources/text.qmd) | Library · کتابخونه | 5.5k | first-steps, persian-resources, courses, videos, biology-and-drawing, single-cells, genes-and-rna, molecules, python, r-and-statistics, lists, book-papers |
 | [`4-suggest`](6-find/4-suggest/text.qmd) | First time on GitHub · اولین بار توی گیت‌هاب | 0.3k | first-time, a-good-issue |
-| [`5-contributors`](6-find/5-contributors/text.qmd) | Contributors · مشارکت‌کننده‌ها | 4.0k | join, everyone, ai, clear-words, history |
+| [`5-contributors`](6-find/5-contributors/text.qmd) | Contributors · مشارکت‌کننده‌ها | 4.1k | join, everyone, ai, clear-words, history |
 
 The whole book in English is about 73k tokens. On the web it is one file, with the code: <https://arashabadi.github.io/patoq/downloads/patoq-en.md>.

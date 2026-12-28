@@ -117,6 +117,8 @@ format:
 
 [You describe the steps in a small language made only for this. Such a language is called a DSL. It grew out of [Groovy](https://groovy-lang.org/), a relative of Java.]{lang=en} [قدم‌ها رو با زبان کوچیکی توضیح می‌دی که فقط برای همین ساخته شده. بهش زبان مخصوص یه حوزه (DSL) می‌گن. ریشه‌اش [گرووی](https://groovy-lang.org/) (Groovy) است، از فامیل‌های جاوا (Java).]{lang=fa}
 
+[So one file speaks two languages. Outside it is Groovy: what goes in, what comes out, who waits for whom. Inside `script:` it is Bash: the command that does the work. Most of the strange mistakes live on the border between them, where `${x}` belongs to Nextflow and `\${x}` to Bash. That is why our lesson [Read Bash and Groovy](bash-groovy.qmd) teaches the two together, and only as much as you need to read a pipeline.]{lang=en} [پس یه فایل به دو زبان حرف می‌زنه. بیرونش گرووی نوشته می‌شه: چی می‌ره تو، چی درمیاد، کی منتظر کی می‌مونه. داخل `script:` بش نوشته می‌شه: همون فرمانی که کار رو انجام می‌ده. بیشتر اشتباه‌های عجیب سر مرز این دوتان، جایی که `${x}` مال نکست فلوئه و `\${x}` مال بش. برای همین درس [بش و گرووی رو بخون](bash-groovy.qmd) این دو تا رو کنار هم یاد می‌ده، اون هم فقط به اندازه‌ای که برای خوندن یه گردش کار لازمه.]{lang=fa}
+
 :::
 
 ::: {.step v="0.7"}
@@ -127,7 +129,7 @@ format:
 
 ::: {.step v="1"}
 
-[But this covers only Nextflow itself. Your own tools still have to be there. For them we use [Conda](https://docs.conda.io/) or [Docker](https://docs.docker.com/get-started/).]{lang=en} [ولی این فقط برای خود نکست فلوئه. ابزارهای خودت هنوز باید اونجا باشن. برای اون‌ها از [کاندا (Conda)](https://docs.conda.io/) یا [داکر (Docker)](https://docs.docker.com/get-started/) هستفاده می‌کنیم.]{lang=fa}
+[But this covers only Nextflow itself. Your own tools still have to be there. For them we use [Conda](https://docs.conda.io/) or [Docker](https://docs.docker.com/get-started/).]{lang=en} [ولی این فقط برای خود نکست فلوئه. ابزارهای خودت هنوز باید اونجا باشن. برای اون‌ها از [کاندا (Conda)](https://docs.conda.io/) یا [داکر (Docker)](https://docs.docker.com/get-started/) استفاده می‌کنیم.]{lang=fa}
 
 :::
 

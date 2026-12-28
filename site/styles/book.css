@@ -49,7 +49,7 @@ main :is(a, p, li) { overflow-wrap: anywhere; }
 .bk-links [aria-current] { background: linear-gradient(var(--mirza), var(--mirza)) 0 100% / 100% 2px no-repeat; }
 .bk-tools { align-items: center; display: flex; gap: 1.1rem; margin-inline-start: auto; }
 .bk-tools svg { display: block; height: 1.25rem; width: 1.25rem; }
-.bk-tools .bk-icon { justify-content: center; width: 2.2rem; } .bk-tools .bk-people { display: none; }
+.bk-tools .bk-icon { justify-content: center; width: 2.2rem; }
 .bk-tools .bk-site { border-bottom: 2px solid var(--mirza); min-height: 2.2rem; }
 .bk-tools .bk-lang { font-family: 'Vazirmatn', 'Host Grotesk', sans-serif; }
 #quarto-header, #quarto-sidebar, .quarto-secondary-nav, #quarto-back-to-top { display: none !important; }
@@ -111,7 +111,7 @@ div.sourceCode, pre, code { background: var(--soft) !important; color: var(--tex
 @media (max-width: 810px) {
   .bk-links a { display: none; }
   :root { --head: 4rem; --lane: 3.7rem; }
-  .bk-tools { gap: .5rem; } .bk-head { gap: .8rem; } .bk-head a, .bk-head button { font-size: .94rem; } .bk-tools .bk-icon { width: 1.7rem; } .bk-tools .bk-people { display: inline-flex; } .bk-brand span { display: none; } .bk-head[lang='en'] .bk-brand span { display: inline; } .bk-head[lang='en'] .bk-brand b { display: none; }
+  .bk-tools { gap: .5rem; } .bk-head { gap: .8rem; } .bk-head a, .bk-head button { font-size: .94rem; } .bk-tools .bk-icon { width: 1.7rem; } .bk-brand span { display: none; } .bk-head[lang='en'] .bk-brand span { display: inline; } .bk-head[lang='en'] .bk-brand b { display: none; }
   #bk-contents { padding: 1.2rem 1.3rem; } .bk-groups { gap: 1.2rem; grid-template-columns: 1fr; } .bk-groups a { min-height: 2.75rem; } .bk-top { flex-wrap: wrap; } .bk-top .bk-won { margin: .2rem 0 0 !important; order: 3; width: 100%; } .bk-find kbd { display: none; }
   .bk-files span, .bk-files > a:last-child { display: block; margin-inline-start: 0 !important; width: fit-content; } .bk-next { grid-template-columns: 1fr; } .bk-next a:nth-child(2) { text-align: start; }
 }
@@ -311,10 +311,20 @@ html[data-size='small'] { font-size: 15px; } html[data-size='large'] { font-size
 /* The header keeps its own size, so the button for the size of the text is always there, at every width and every size */
 .bk-head { gap: clamp(12px, 2.3vw, 34px); --head: 78px; } :root { --head: 78px; } .bk-head a, .bk-head button { font-size: 17px; min-height: 46px; } .bk-head .bk-brand { font-size: 23px; gap: 9px; } .bk-head .bk-brand b { font-size: 22px; } .bk-head .bk-version { font-size: 13px; } .bk-links { gap: 26px; } .bk-tools { gap: 16px; } .bk-tools .bk-icon { width: 38px; } .bk-tools svg { height: 21px; width: 21px; } .bk-tools .bk-aa { font-size: 20px !important; min-width: 38px; }
 @media (max-width: 1040px) { .bk-links a { display: none; } .bk-tools { gap: 8px; } .bk-head .bk-version { font-size: 11px; } }
-@media (max-width: 810px) { :root { --head: 66px; } .bk-tools :is(.bk-people, .bk-github) { display: none !important; } .bk-head a, .bk-head button { font-size: 15.5px; } .bk-tools { gap: 2px; } .bk-tools .bk-icon, .bk-tools .bk-aa { min-width: 40px; width: 40px; } }
+@media (max-width: 810px) { :root { --head: 66px; } .bk-tools :is(.bk-github, .bk-aa, [data-theme-switch]) { display: none !important; } .bk-head a, .bk-head button { font-size: 15.5px; } .bk-tools { gap: 2px; } .bk-tools .bk-icon, .bk-tools .bk-aa { min-width: 40px; width: 40px; } }
 @media (max-width: 370px) { .bk-head { gap: 10px; padding-inline: 12px; } .bk-head .bk-brand { font-size: 19px; } .bk-head .bk-brand b { font-size: 19px; } .bk-head a, .bk-head button { font-size: 14.5px; } .bk-tools .bk-icon, .bk-tools .bk-aa { min-width: 34px; width: 34px; } }
 @media (max-height: 560px) { :root { --head: 54px; } .scene-pic:not(.big) > svg { aspect-ratio: auto; height: calc(100svh - var(--head) - var(--ground) - 1rem); min-height: 13rem; } }
 /* A table of code on a phone: smaller signs and less air, so that all columns are seen at once */
 @media (max-width: 640px) { #living-book .plain table td, #living-book .plain table th { padding-inline: 5px; } #living-book .plain table code { font-size: .8em; padding-inline: 4px; } }
 /* Code reads from left to right in a Persian line too: without this a lone <- would be drawn as -> */
 #living-book code { direction: ltr; unicode-bidi: isolate; }
+/* The menu of a phone: one button for every page and setting */
+.bk-tools .bk-burger, .bk-head .bk-menu { display: none; }
+@media (max-width: 810px) {
+  .bk-tools .bk-burger { display: inline-flex; } .bk-tools .bk-burger[aria-expanded='true'] { color: var(--gold); }
+  .bk-head .bk-menu:not([hidden]) { background: var(--panel); border: 1px solid var(--line); border-radius: 0 0 1rem 1rem; border-top: 0; box-shadow: 0 1.4rem 2.4rem rgb(0 0 0 / .35); display: grid; inset: 100% 0 auto; max-height: calc(100svh - var(--head)); overflow-y: auto; overscroll-behavior: contain; padding: .3rem 1.1rem 1rem; position: absolute; }
+  .bk-head .bk-menu > :is(a, button) { border-bottom: 1px solid var(--line); font-size: 17.5px; gap: .7rem; justify-content: flex-start; min-height: 52px; text-align: start; width: 100%; }
+  .bk-menu svg { height: 1.25rem; width: 1.25rem; } .bk-menu > [aria-current] { color: var(--gold); }
+  .bk-menu-size { display: grid; gap: .4rem; grid-template-columns: repeat(3, 1fr); padding-top: .9rem; }
+  .bk-head .bk-menu-size button { background: var(--soft); border-radius: .6rem; flex-direction: column; font-size: 14.5px; gap: .3rem; justify-content: center; min-height: 64px; } .bk-menu-size b { font-weight: 600; line-height: 1.1; } .bk-menu-size button:nth-child(1) b { font-size: 17px; } .bk-menu-size button:nth-child(2) b { font-size: 23px; } .bk-menu-size button:nth-child(3) b { font-size: 30px; } .bk-head .bk-menu-size [aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--gold); }
+}
