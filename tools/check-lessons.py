@@ -30,11 +30,37 @@ PRIVATE = re.compile(r'/Users/\w|/home/(?!mirza\b)[a-z]\w+/|C:\\Users|gh[pousr]_
 SOCIAL = re.compile(r'(?:t\.me|telegram\.me|wa\.me|chat\.whatsapp\.com|discord\.gg|discord\.com/invite|(?:instagram|linkedin|facebook|twitter)\.com|(?<![\w.])x\.com)/[\w./+-]+')
 ALLOWED = set(re.findall(r'^- `([^`]+)`$', (ROOT / 'PRIVACY.md').read_text().split('## Links to channels and groups')[1].split('\n## ')[0], re.M))
 NOTE, WORDS = 170, 3  # signs in the plain sentence of a note, and texts of an experiment
+PLACES, LESSON_IDS = {p.id: p.text for p in L.PAGES}, {p.id for p in L.LESSONS}
 faults = []
 
 
 def fault(where, what):
     faults.append(f'{where}: {what}')
+
+
+def game_faults(game):
+    """Every lesson has a game of its own, complete in both languages. The kinds are at the top of site/scripts/games.js"""
+    if not game:
+        return ['is missing: every lesson has one of its own']
+    kind, found, list_ = game.get('kind'), [], game.get('items', []) if game.get('kind') == 'sort' else game.get('rounds', [])
+    if kind not in ('sort', 'pick', 'order', 'guess', 'higher', 'hunt', 'twins'):
+        found.append(f'has an unknown kind: {kind}')
+    if kind in ('sort', 'pick', 'order', 'guess') and len(list_) < 3:
+        found.append('needs at least three rounds')
+    if any(not 0 <= q['in'] < len(game['baskets']) for q in list_ if kind == 'sort') or any(not q['from'] <= q['answer'] <= q['to'] for q in list_ if kind == 'guess'):
+        found.append('has an answer that nobody can give')
+
+    def both(value, at='game'):
+        if isinstance(value, dict):
+            if ('en' in value) != ('fa' in value) or 'en' in value and (type(value['en']) is not type(value['fa']) or isinstance(value['en'], list) and len(value['en']) != len(value['fa']) or bool(value['en']) != bool(value['fa'])):
+                found.append(f'needs both languages at {at}')
+            for key, item in value.items():
+                both(item, key)
+        elif isinstance(value, list):
+            for item in value:
+                both(item, at)
+    both(game)
+    return found
 
 
 def sections(text):
@@ -91,6 +117,18 @@ for page in L.PAGES:
             fault(where, f'mirza.json: there is no place “{key}” for a note')
         if any(len(note[k]) != 2 or len(note[k][0]) > NOTE for k in ('en', 'fa')):
             fault(where, f'mirza.json: the note “{key}” needs a sentence of at most {NOTE} signs and an example, in both languages')
+    for key, link in mirza.get('links', {}).items():
+        if key not in mirza.get('checklist', {}):
+            fault(where, f'mirza.json: the link “{key}” has no card')
+        if (told := [re.findall(r'\]\(([^)]+)\)', link[k]) for k in ('en', 'fa')])[0] != told[1] or not told[0]:
+            fault(where, f'mirza.json: the link “{key}” needs the same address in both languages')
+        for to in told[0]:
+            other, _, anchor = to.partition('#')
+            if not to.startswith('https://') and (other[:-5] not in PLACES or anchor and not re.search(rf'\{{#{anchor}[ }}]', PLACES[other[:-5]])):
+                fault(where, f'mirza.json: {to} is not a place in the book')
+    if has_code or page.id in LESSON_IDS:
+        for problem in game_faults(mirza.get('game')):
+            fault(where, f'mirza.json: the game {problem}')
     en, fa = len(re.findall(r'lang=en\}', text)), len(re.findall(r'lang=fa\}', text))
     if en != fa:
         fault(where, f'{en} English texts and {fa} Persian ones')

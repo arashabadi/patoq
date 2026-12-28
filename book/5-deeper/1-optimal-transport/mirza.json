@@ -181,5 +181,85 @@
     "خودش تولد رو پیدا می‌کنه"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "guess",
+  "name": {
+   "en": "Mirza’s delivery service",
+   "fa": "پیک میرزا"
+  },
+  "start": {
+   "en": "Petrol is expensive. Find the shortest total road!",
+   "fa": "بنزین گرونه. کوتاه‌ترین راه کل رو پیدا کن!"
+  },
+  "end": {
+   "en": "Never let two roads cross on one street. And count the newborns.",
+   "fa": "توی یه خیابون نذار دو تا راه از هم رد بشن. تازه‌واردها رو هم بشمار."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "One street. Bakeries at 1 and 5 km, hungry homes at 2 and 9 km, one bread each. The least total distance?",
+     "fa": "یه خیابون. نونوایی‌ها توی کیلومتر ۱ و ۵، خونه‌های گرسنه توی ۲ و ۹. هر خونه یه نون. کمترین راه کل؟"
+    },
+    "from": 1,
+    "to": 15,
+    "step": 1,
+    "answer": 5,
+    "near": 0,
+    "unit": {
+     "en": "km",
+     "fa": "کیلومتر"
+    },
+    "why": {
+     "en": "1 to 2 and 5 to 9. Crossing them costs 11.",
+     "fa": "۱ به ۲ و ۵ به ۹. ضربدری ببری ۱۱ تا می‌شه."
+    }
+   },
+   {
+    "ask": {
+     "en": "A store at 0 km has two loads, one at 10 km has one. Homes at 1, 5 and 12 km. The least total?",
+     "fa": "انبار کیلومتر ۰ دو تا بار داره، انبار کیلومتر ۱۰ یکی. خونه‌ها توی ۱ و ۵ و ۱۲. کمترین راه کل؟"
+    },
+    "from": 1,
+    "to": 25,
+    "step": 1,
+    "answer": 8,
+    "near": 0,
+    "unit": {
+     "en": "km",
+     "fa": "کیلومتر"
+    },
+    "why": {
+     "en": "1 + 5 + 2.",
+     "fa": "۱ + ۵ + ۲."
+    }
+   },
+   {
+    "ask": {
+     "en": "Monday: 10 green and 10 orange cells. Friday: 30 green, 10 orange. Nobody told the plan that cells divide. What share of Friday’s green cells does it draw from orange ones?",
+     "fa": "دوشنبه ۱۰ سلول سبز و ۱۰ نارنجی. جمعه ۳۰ سبز و ۱۰ نارنجی. کسی به نقشه نگفته سلول‌ها تقسیم می‌شن. چند درصد سبزهای جمعه رو از نارنجی‌ها می‌کشه؟"
+    },
+    "from": 0,
+    "to": 100,
+    "step": 1,
+    "answer": 33,
+    "near": 8,
+    "unit": {
+     "en": "%",
+     "fa": "درصد"
+    },
+    "why": {
+     "en": "A change that never happened!",
+     "fa": "تغییری که اصلا پیش نیومده!"
+    }
+   }
+  ]
+ },
+ "links": {
+  "cells-on-two-days": {
+   "en": "What is measured after PCA? [Turn the cloud](mathematics_fundamentals.html#pca).",
+   "fa": "بعد از PCA چی رو می‌سنجیم؟ [ابر رو بچرخون](mathematics_fundamentals.html#pca)."
+  }
+ }
 }

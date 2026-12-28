@@ -59,7 +59,7 @@ page-layout: custom
 - [[I broke my file. How do I go back?]{lang=en} [فایلم رو خراب کردم. چطور برگردم؟]{lang=fa}](git-github.qmd#go-back)
 - [[What is a pull request?]{lang=en} [پول ریکوئست چیه؟]{lang=fa}](git-github.qmd#pull-requests)
 - [[Can I learn to read Python in half an hour?]{lang=en} [می‌شه نیم‌ساعته خوندن پایتون رو یاد گرفت؟]{lang=fa}](python.qmd)
-- [[An AI agent wrote my analysis. How do I check it?]{lang=en} [تحلیلم رو یه ایجنت نوشته. چطور بررسیش کنم؟]{lang=fa}](python-omics.qmd)
+- [[AI wrote my analysis. How do I check it?]{lang=en} [تحلیلم رو هوش مصنوعی نوشته. چطور بررسیش کنم؟]{lang=fa}](python-omics.qmd)
 - [[What does the wave ~ mean in R?]{lang=en} [موج ~ توی R یعنی چی؟]{lang=fa}](r.qmd#the-formula)
 - [[Why did my script go on after an error?]{lang=en} [چرا اسکریپتم بعد از خطا ادامه داد؟]{lang=fa}](bash-groovy.qmd#a-careful-script)
 - [[What do obs, var and obsm mean?]{lang=en} [obs و var و obsm یعنی چی؟]{lang=fa}](data-structures.qmd#ten-drawers)

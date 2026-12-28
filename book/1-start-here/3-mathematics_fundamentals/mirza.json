@@ -163,5 +163,98 @@
     "دقیقا یه مورد"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "guess",
+  "name": {
+   "en": "Luck or not?",
+   "fa": "شانسه یا نه؟"
+  },
+  "start": {
+   "en": "Trust your nose first, then the numbers.",
+   "fa": "اول به حست اعتماد کن، بعد به عددها."
+  },
+  "end": {
+   "en": "Our heads are bad at luck. That is why we count.",
+   "fa": "سر ما با شانس خوب کنار نمیاد. برای همین می‌شمریم."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "20 genes, and nothing is really different. How often do you still get at least one false alarm?",
+     "fa": "۲۰ تا ژن داریم و هیچ فرق واقعی‌ای نیست. چند درصد وقت‌ها باز دست‌کم یه هشدار الکی می‌گیری؟"
+    },
+    "from": 0,
+    "to": 100,
+    "step": 1,
+    "answer": 64,
+    "near": 12,
+    "unit": {
+     "en": "%",
+     "fa": "درصد"
+    },
+    "why": {
+     "en": "Ask often enough, and luck says yes.",
+     "fa": "زیاد که بپرسی، شانس بالاخره می‌گه آره."
+    }
+   },
+   {
+    "ask": {
+     "en": "One reading of the scale is off by about 6 g. You take the mean of 16 readings. By how much is the mean off?",
+     "fa": "هر بار وزن کردن حدود ۶ گرم خطا داره. میانگین ۱۶ بار رو می‌گیری. میانگین حدود چند گرم خطا داره؟"
+    },
+    "from": 0,
+    "to": 6,
+    "step": 0.5,
+    "answer": 1.5,
+    "near": 0.5,
+    "unit": {
+     "en": "g",
+     "fa": "گرم"
+    },
+    "why": {
+     "en": "6 divided by the root of 16.",
+     "fa": "۶ تقسیم بر جذر ۱۶."
+    }
+   },
+   {
+    "ask": {
+     "en": "10 readings give a wide bar. How many do you need to make it half as wide?",
+     "fa": "با ۱۰ بار اندازه گرفتن، بازه پهنه. چند بار لازمه که نصف بشه؟"
+    },
+    "from": 10,
+    "to": 100,
+    "step": 1,
+    "answer": 40,
+    "near": 6,
+    "unit": {
+     "en": "readings",
+     "fa": "بار"
+    },
+    "why": {
+     "en": "Four times the work for half the doubt. Expensive tea!",
+     "fa": "چهار برابر کار برای نصف شدن شک. چایی گرونیه!"
+    }
+   },
+   {
+    "ask": {
+     "en": "20,000 genes, nothing real, the usual limit of 0.05. How many false alarms?",
+     "fa": "۲۰ هزار ژن، هیچ فرق واقعی، مرز همیشگی ۰٫۰۵. چند تا هشدار الکی؟"
+    },
+    "from": 0,
+    "to": 5000,
+    "step": 50,
+    "answer": 1000,
+    "near": 250,
+    "unit": {
+     "en": "genes",
+     "fa": "ژن"
+    },
+    "why": {
+     "en": "One in twenty. So we correct for the number of questions.",
+     "fa": "از هر بیست تا یکی. برای همین تعداد سوال‌ها رو حساب می‌کنیم."
+    }
+   }
+  ]
+ }
 }

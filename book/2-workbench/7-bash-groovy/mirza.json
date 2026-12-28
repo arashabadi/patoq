@@ -197,5 +197,119 @@
     "چون با یکی اجازه نداریم"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "sort",
+  "code": true,
+  "name": {
+   "en": "Whose accent is it?",
+   "fa": "لهجه کیه؟"
+  },
+  "ask": {
+   "en": "Which language is this?",
+   "fa": "این کدوم زبونه؟"
+  },
+  "start": {
+   "en": "Listen to the small signs.",
+   "fa": "به علامت‌های کوچیک گوش بده."
+  },
+  "end": {
+   "en": "You do not need to speak them all. Knowing who is talking is enough.",
+   "fa": "لازم نیست همه رو حرف بزنی. بدونی کی داره حرف می‌زنه بسه."
+  },
+  "baskets": [
+   "Bash",
+   "Groovy",
+   "Python",
+   "R"
+  ],
+  "items": [
+   {
+    "show": "x <- c(4, 0, 9)",
+    "in": 3,
+    "why": {
+     "en": "The arrow.",
+     "fa": "فلشش!"
+    }
+   },
+   {
+    "show": "def shout(name):",
+    "in": 2,
+    "why": {
+     "en": "A colon at the end.",
+     "fa": "آخرش دو نقطه داره."
+    }
+   },
+   {
+    "show": "[id: 'mouse_1', paired: true]",
+    "in": 1,
+    "why": {
+     "en": "A map with a small true.",
+     "fa": "نقشه‌ای با true کوچیک."
+    }
+   },
+   {
+    "show": "for f in *.fastq; do",
+    "in": 0,
+    "why": {
+     "en": "It wants a done.",
+     "fa": "یه done هم می‌خواد."
+    }
+   },
+   {
+    "show": "genes.collect { g -> g.toLowerCase() }",
+    "in": 1,
+    "why": {
+     "en": "Braces with an arrow inside.",
+     "fa": "آکولاد با یه فلش توش."
+    }
+   },
+   {
+    "show": "name=\"${file%.fastq}\"",
+    "in": 0,
+    "why": {
+     "en": "It cuts off the ending.",
+     "fa": "ته اسم رو می‌بره."
+    }
+   },
+   {
+    "show": "library(Seurat)",
+    "in": 3,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": "import scanpy as sc",
+    "in": 2,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": "if [ -s reads.txt ]; then",
+    "in": 0,
+    "why": {
+     "en": "It ends with fi. Yes, if backwards.",
+     "fa": "آخرش fi داره. بله، if برعکس!"
+    }
+   }
+  ]
+ },
+ "links": {
+  "one-word-or-two": {
+   "en": "Is the black window new? [Start here](terminal.html).",
+   "fa": "صفحه سیاه برات تازه‌ست؟ [از اینجا شروع کن](terminal.html)."
+  },
+  "two-kinds-of-dollar": {
+   "en": "See the gap being filled: [an input](nextflow-build.html#an-input).",
+   "fa": "پر شدن جای خالی رو ببین: [یه ورودی](nextflow-build.html#an-input)."
+  },
+  "a-small-recipe-in-braces": {
+   "en": "Where these recipes work: [channels](nextflow-build.html#a-channel).",
+   "fa": "جایی که این دستورها کار می‌کنن: [کانال‌ها](nextflow-build.html#a-channel)."
+  }
+ }
 }

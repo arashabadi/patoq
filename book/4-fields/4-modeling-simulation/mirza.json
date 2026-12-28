@@ -195,5 +195,79 @@
     "همون‌قدر می‌مونه"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "guess",
+  "name": {
+   "en": "Where does it stop?",
+   "fa": "کجا آروم می‌گیره؟"
+  },
+  "start": {
+   "en": "Mind the tap. Last time I flooded the kitchen.",
+   "fa": "حواست به شیر آب باشه. دفعه قبل آشپزخونه رو آب برد!"
+  },
+  "end": {
+   "en": "A level says nothing about the tap or the drain alone.",
+   "fa": "از روی سطح آب نمی‌فهمی کار شیر بوده یا کار چاه."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "12 litres come in every minute, and 30% of what is there goes out. Where does the level stop?",
+     "fa": "هر دقیقه ۱۲ لیتر میاد و ۳۰ درصد آب توی حوض می‌ره. سطح آب کجا می‌ایسته؟"
+    },
+    "from": 0,
+    "to": 100,
+    "step": 1,
+    "answer": 40,
+    "near": 5,
+    "unit": {
+     "en": "litres",
+     "fa": "لیتر"
+    },
+    "why": {
+     "en": "12 divided by 0.3.",
+     "fa": "۱۲ تقسیم بر ۰٫۳."
+    }
+   },
+   {
+    "ask": {
+     "en": "Now the exit takes 60%. And now?",
+     "fa": "حالا راه خروج ۶۰ درصد رو می‌بره. حالا چی؟"
+    },
+    "from": 0,
+    "to": 100,
+    "step": 1,
+    "answer": 20,
+    "near": 4,
+    "unit": {
+     "en": "litres",
+     "fa": "لیتر"
+    },
+    "why": {
+     "en": "Twice as open, half as high.",
+     "fa": "دو برابر بازتر، نصف ارتفاع."
+    }
+   },
+   {
+    "ask": {
+     "en": "Four species can be joined by 3 different trees. And five species?",
+     "fa": "چهار تا گونه رو با ۳ تا درخت مختلف می‌شه به هم وصل کرد. پنج تا گونه رو چی؟"
+    },
+    "from": 1,
+    "to": 60,
+    "step": 1,
+    "answer": 15,
+    "near": 4,
+    "unit": {
+     "en": "trees",
+     "fa": "درخت"
+    },
+    "why": {
+     "en": "With ten species it is over two million.",
+     "fa": "با ده تا گونه از دو میلیون بیشتره."
+    }
+   }
+  ]
+ }
 }

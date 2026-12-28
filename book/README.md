@@ -7,7 +7,7 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | In a lesson folder | |
 | --- | --- |
 | `text.qmd` | the text, in both languages |
-| `mirza.json` | what Mirza says: notes, checklist, jokes, the three questions |
+| `mirza.json` | what Mirza says: notes, checklist, links, jokes, the three questions, the game |
 | `code/` | one file for each section, with the name of the section |
 | `explain.json` | what each line of code does, `[English, Persian]` |
 | `experiments.json` | what the reader changes at the end |
@@ -39,7 +39,7 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | [`1-terminal`](2-workbench/1-terminal/text.qmd) | The terminal · خط فرمان | 2.2k | where-am-i, look-inside, find-lines, join-tools, keep-the-answer, many-files, move-and-remove, packed-files, your-own-command, read-the-error, your-computer, sheet, try |
 | [`2-git-github`](2-workbench/2-git-github/text.qmd) | Git and GitHub · گیت و گیت‌هاب | 2.8k | start-a-diary, choose, take-the-photo, see-the-change, go-back, leave-things-out, a-second-road, join-the-roads, two-stories, take-it-back, send-it, get-it-back, pull-requests, your-computer, sheet, try |
 | [`3-conda-docker`](2-workbench/3-conda-docker/text.qmd) | Conda and Docker · کاندا و داکر | 2.7k | part-1, make-a-room, walk-in, two-versions, the-right-shelf, write-the-recipe, part-2, first-box, borrow-a-tool, lend-a-folder, what-stays, build-a-box, which-one, your-computer, sheet, try |
-| [`4-python`](2-workbench/4-python/text.qmd) | Read Python · پایتون رو بخون | 2.3k | a-name-for-a-value, many-in-a-row, a-word-and-its-meaning, again-and-only-if, a-recipe-with-a-name, the-dot, a-table, read-the-error-from-below, read-what-an-agent-wrote, try |
+| [`4-python`](2-workbench/4-python/text.qmd) | Read Python · پایتون رو بخون | 2.2k | a-name-for-a-value, many-in-a-row, a-word-and-its-meaning, again-and-only-if, a-recipe-with-a-name, the-dot, a-table, read-the-error-from-below, read-what-an-agent-wrote, try |
 | [`5-python-omics`](2-workbench/5-python-omics/text.qmd) | Python for omics · پایتون برای اومیکس | 1.9k | rows-and-columns, join-by-name, the-box-called-anndata, the-usual-script, raw-or-not, cells-are-not-patients, ask |
 | [`6-r`](2-workbench/6-r/text.qmd) | Read R · R رو بخون | 1.6k | the-arrow-and-the-row, nothing-is-something, a-data-frame, groups-have-an-order, the-formula, genes-in-rows, two-languages |
 | [`7-bash-groovy`](2-workbench/7-bash-groovy/text.qmd) | Read Bash and Groovy · بش و گرووی رو بخون | 1.8k | one-word-or-two, a-careful-script, a-loop-over-samples, a-small-recipe-in-braces, two-kinds-of-dollar, repair-a-process, which-language |
@@ -80,6 +80,6 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | [`2-atlas`](6-find/2-atlas/text.qmd) | Words · واژه‌ها | 1.2k |  |
 | [`3-additional-resources`](6-find/3-additional-resources/text.qmd) | Library · کتابخونه | 5.5k | first-steps, persian-resources, courses, videos, biology-and-drawing, single-cells, genes-and-rna, molecules, python, r-and-statistics, lists, book-papers |
 | [`4-suggest`](6-find/4-suggest/text.qmd) | First time on GitHub · اولین بار توی گیت‌هاب | 0.3k | first-time, a-good-issue |
-| [`5-contributors`](6-find/5-contributors/text.qmd) | Contributors · مشارکت‌کننده‌ها | 4.2k | join, everyone, ai, clear-words, history |
+| [`5-contributors`](6-find/5-contributors/text.qmd) | Contributors · مشارکت‌کننده‌ها | 4.8k | join, everyone, ai, clear-words, history |
 
 The whole book in English is about 76k tokens. On the web it is one file, with the code: <https://arashabadi.github.io/patoq/downloads/patoq-en.md>.

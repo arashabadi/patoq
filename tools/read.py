@@ -98,7 +98,7 @@ def book_map():
     from version import now
     out = ['# The book', '', f'**Version {now()}**', '', 'One folder for each part, one for each lesson, in reading order. The name after the number is the address on the web: '
            '`2-workbench/1-terminal` is <https://arashabadi.github.io/patoq/en/terminal.html>. This page is written by `tools/read.py --write-map`.', '',
-           '| In a lesson folder | |', '| --- | --- |', '| `text.qmd` | the text, in both languages |', '| `mirza.json` | what Mirza says: notes, checklist, jokes, the three questions |',
+           '| In a lesson folder | |', '| --- | --- |', '| `text.qmd` | the text, in both languages |', '| `mirza.json` | what Mirza says: notes, checklist, links, jokes, the three questions, the game |',
            '| `code/` | one file for each section, with the name of the section |', '| `explain.json` | what each line of code does, `[English, Persian]` |',
            '| `experiments.json` | what the reader changes at the end |', '| `results.json` | what the code printed. A tool writes it |', '',
            '`shared/` holds the words of Mirza that fit every lesson. `parts.json` holds the names of the parts.', '',

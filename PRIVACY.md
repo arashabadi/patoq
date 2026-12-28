@@ -52,6 +52,12 @@ A commit carries a name and an email address, and everybody can read both. Decid
 
 Do not write anybody else’s address into a commit without asking. You can ask us at any time to change or remove your name on a page.
 
+## What the site remembers
+
+The site has no accounts, no cookies and no tracking. A few things are kept in the reader's own browser (local storage): the language, day or night, the size of the text, the last page and section, the points of the games, and what Mirza has already told. Nothing of it is sent anywhere. Mirza says so on the first visit, with “Forget it” beside it. That clears what he remembers and the last page, and stops him from remembering more. Language, light and text size stay, because they are the reader's own settings.
+
+Never add a name, an answer or a text that somebody typed to it, and never send any of it.
+
 ## Results of code
 
 A program can print more than you expect: `conda env list` shows every room on a computer, an error shows its folders. Never paste an output by hand. `check-notebooks.py --save` runs the code with an empty home folder and lets only the paths of the lessons through. Notebooks are saved without outputs.

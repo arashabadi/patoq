@@ -195,5 +195,146 @@
     "سهم‌ها هیچ‌وقت عوض نمی‌شن"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "sort",
+  "name": {
+   "en": "Who asked that?",
+   "fa": "این رو کی پرسید؟"
+  },
+  "ask": {
+   "en": "Which field asks this question?",
+   "fa": "این سوال مال کدوم رشته‌ست؟"
+  },
+  "start": {
+   "en": "One cell, five nosy neighbours.",
+   "fa": "یه سلول، پنج تا همسایه فضول."
+  },
+  "end": {
+   "en": "Same cell, five different questions.",
+   "fa": "همون سلول، پنج تا سوال مختلف."
+  },
+  "baskets": [
+   {
+    "en": "Genomics",
+    "fa": "ژنومیکس"
+   },
+   {
+    "en": "Transcriptomics",
+    "fa": "ترنسکریپتومیکس"
+   },
+   {
+    "en": "Epigenomics",
+    "fa": "اپی‌ژنومیکس"
+   },
+   {
+    "en": "Proteomics",
+    "fa": "پروتئومیکس"
+   },
+   {
+    "en": "Metagenomics",
+    "fa": "متاژنومیکس"
+   }
+  ],
+  "items": [
+   {
+    "show": {
+     "en": "Is one letter of the DNA different here?",
+     "fa": "اینجا یه حرف DNA فرق داره؟"
+    },
+    "in": 0,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "How many RNA copies of this gene are there?",
+     "fa": "از این ژن چند تا نسخه RNA هست؟"
+    },
+    "in": 1,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "Is this page of the DNA open or shut?",
+     "fa": "این صفحه از DNA بازه یا بسته؟"
+    },
+    "in": 2,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "The steps weigh 87, 71, 99. Which chain is it?",
+     "fa": "پله‌ها ۸۷ و ۷۱ و ۹۹ وزن دارن. کدوم زنجیره‌ست؟"
+    },
+    "in": 3,
+    "why": {
+     "en": "S, A, V. You can read weights now!",
+     "fa": "S و A و V. حالا وزن هم می‌خونی!"
+    }
+   },
+   {
+    "show": {
+     "en": "Who lives in this spoon of yoghurt?",
+     "fa": "توی این قاشق ماست کیا زندگی می‌کنن؟"
+    },
+    "in": 4,
+    "why": {
+     "en": "Many. Do not tell the yoghurt.",
+     "fa": "خیلی‌ها. به ماست نگو!"
+    }
+   },
+   {
+    "show": {
+     "en": "Do half of the reads show the other letter?",
+     "fa": "نصف خونده‌ها اون یکی حرف رو نشون می‌دن؟"
+    },
+    "in": 0,
+    "why": {
+     "en": "Then it probably came from one parent.",
+     "fa": "پس احتمالا از یکی از والدین اومده."
+    }
+   },
+   {
+    "show": {
+     "en": "Does a methyl group sit on this C?",
+     "fa": "روی این C یه گروه متیل نشسته؟"
+    },
+    "in": 2,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "Was the same molecule counted twice?",
+     "fa": "یه مولکول دو بار شمرده شده؟"
+    },
+    "in": 1,
+    "why": {
+     "en": "That is what the UMI is for.",
+     "fa": "UMI برای همینه."
+    }
+   }
+  ]
+ },
+ "links": {
+  "transcriptomics": {
+   "en": "DNA, RNA, protein: [the short version](biology_fundamentals.html#gene-expression).",
+   "fa": "DNA و RNA و پروتئین: [نسخه کوتاهش](biology_fundamentals.html#gene-expression)."
+  },
+  "network-and-pathway-analysis": {
+   "en": "Many genes, many questions: [luck answers some](mathematics_fundamentals.html#many-tests).",
+   "fa": "ژن زیاد، سوال زیاد: [به بعضی‌ها شانس جواب می‌ده](mathematics_fundamentals.html#many-tests)."
+  }
+ }
 }

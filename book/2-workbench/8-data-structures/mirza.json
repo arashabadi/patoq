@@ -126,13 +126,13 @@
   },
   "old-lines": {
    "en": [
-    "An agent can write lines from an old version.",
-    "Tell the agent the versions first. Then run each line.",
+    "AI can write lines from an old version.",
+    "Tell the AI the versions first. Then run each line.",
     "Write the versions beside your results."
    ],
    "fa": [
-    "ایجنت ممکنه خط‌هایی از یه نسخه قدیمی بنویسه.",
-    "اول نسخه‌ها رو به ایجنت بگو. بعد هر خط رو اجرا کن.",
+    "هوش مصنوعی ممکنه خط‌هایی از یه نسخه قدیمی بنویسه.",
+    "اول نسخه‌ها رو به هوش مصنوعی بگو. بعد هر خط رو اجرا کن.",
     "نسخه‌ها رو کنار نتیجه‌هات بنویس."
    ]
   },
@@ -245,5 +245,135 @@
     "UMAP"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "sort",
+  "name": {
+   "en": "Tidy the drawers",
+   "fa": "کشوها رو مرتب کن"
+  },
+  "ask": {
+   "en": "Into which drawer of AnnData does this go?",
+   "fa": "این مال کدوم کشوی AnnData ـه؟"
+  },
+  "start": {
+   "en": "I once kept socks in uns. Never again.",
+   "fa": "یه بار جورابم رو گذاشتم توی uns. دیگه نه!"
+  },
+  "end": {
+   "en": "obs for cells, var for genes, m for several numbers each.",
+   "fa": "obs برای سلول، var برای ژن، m یعنی چند تا عدد برای هر کدوم."
+  },
+  "baskets": [
+   "X",
+   "obs",
+   "var",
+   "obsm",
+   "uns"
+  ],
+  "items": [
+   {
+    "show": {
+     "en": "The big table of numbers",
+     "fa": "جدول بزرگ عددها"
+    },
+    "in": 0,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "The donor of each cell",
+     "fa": "اهداکننده هر سلول"
+    },
+    "in": 1,
+    "why": {
+     "en": "One word for each cell.",
+     "fa": "برای هر سلول یه کلمه."
+    }
+   },
+   {
+    "show": {
+     "en": "The chromosome of each gene",
+     "fa": "کروموزوم هر ژن"
+    },
+    "in": 2,
+    "why": {
+     "en": "It belongs to the genes.",
+     "fa": "مال ژن‌هاست."
+    }
+   },
+   {
+    "show": {
+     "en": "The place of each cell on the UMAP",
+     "fa": "جای هر سلول روی UMAP"
+    },
+    "in": 3,
+    "why": {
+     "en": "Two numbers for each cell, so obsm.",
+     "fa": "برای هر سلول دو تا عدد، پس obsm."
+    }
+   },
+   {
+    "show": {
+     "en": "The colours of the plot",
+     "fa": "رنگ‌های نمودار"
+    },
+    "in": 4,
+    "why": {
+     "en": "What fits nowhere else.",
+     "fa": "هر چی جای دیگه جا نشه."
+    }
+   },
+   {
+    "show": {
+     "en": "The group number of each cell",
+     "fa": "شماره گروه هر سلول"
+    },
+    "in": 1,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "Is this gene mitochondrial?",
+     "fa": "این ژن میتوکندریاییه؟"
+    },
+    "in": 2,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "50 PCA numbers for each cell",
+     "fa": "۵۰ تا عدد PCA برای هر سلول"
+    },
+    "in": 3,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   }
+  ]
+ },
+ "links": {
+  "ten-drawers": {
+   "en": "You need a little [Python](python.html) for this one.",
+   "fa": "برای اینجا یه کم [پایتون](python.html) لازمه."
+  },
+  "where-is-the-cell": {
+   "en": "Why keep the map at all? [Who sits where](spatial-intro.html#why-space).",
+   "fa": "اصلا نقشه به چه درد می‌خوره؟ [کی کجا نشسته](spatial-intro.html#why-space)."
+  },
+  "the-seurat-cupboard": {
+   "en": "R looks strange? [Its arrow is friendly](r.html).",
+   "fa": "R عجیبه؟ [فلشش مهربونه](r.html)."
+  }
+ }
 }

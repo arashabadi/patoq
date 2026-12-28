@@ -153,5 +153,108 @@
     "کی کشیدتش"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "order",
+  "name": {
+   "en": "Pass the letter",
+   "fa": "نامه رو برسون"
+  },
+  "start": {
+   "en": "The horse is saddled. Which station comes next?",
+   "fa": "اسب زین شده. ایستگاه بعدی کدومه؟"
+  },
+  "end": {
+   "en": "Every station saves its result, so nobody rides twice.",
+   "fa": "هر ایستگاه نتیجه‌اش رو نگه می‌داره، پس کسی دو بار نمی‌تازه."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "From the machine to the answer",
+     "fa": "از دستگاه تا جواب"
+    },
+    "steps": {
+     "en": [
+      "Read the DNA",
+      "Check the quality",
+      "Align to the genome",
+      "Count the genes",
+      "Write the report"
+     ],
+     "fa": [
+      "DNA رو بخون",
+      "کیفیتش رو ببین",
+      "روی ژنوم بچین",
+      "ژن‌ها رو بشمار",
+      "گزارش رو بنویس"
+     ]
+    },
+    "why": {
+     "en": "Fail at the fourth, and you start at the fourth.",
+     "fa": "توی چهارمی بیفتی، از همون چهارمی شروع می‌کنی."
+    }
+   },
+   {
+    "ask": {
+     "en": "What travels in the bag?",
+     "fa": "توی خورجین چی می‌ره؟"
+    },
+    "steps": {
+     "en": [
+      "FASTQ: the reads",
+      "BAM: where each read belongs",
+      "Count table",
+      "Figure"
+     ],
+     "fa": [
+      "FASTQ: خونده‌ها",
+      "BAM: جای هر خونده",
+      "جدول شمارش",
+      "نمودار"
+     ]
+    },
+    "why": {
+     "en": "The shapes are agreed, so any rider can be replaced.",
+     "fa": "شکل‌ها قراردادیه، پس هر سواری رو می‌شه عوض کرد."
+    }
+   },
+   {
+    "ask": {
+     "en": "Send your tools to a friend",
+     "fa": "ابزارهات رو برای یه دوست بفرست"
+    },
+    "steps": {
+     "en": [
+      "Write the Dockerfile",
+      "Build the image",
+      "Give it an exact version",
+      "Push it to a registry",
+      "Your friend starts a container"
+     ],
+     "fa": [
+      "Dockerfile رو بنویس",
+      "image رو بساز",
+      "یه نسخه دقیق بهش بده",
+      "بفرستش به مخزن",
+      "دوستت یه container راه می‌ندازه"
+     ]
+    },
+    "why": {
+     "en": "The recipe, the box, and then the guest.",
+     "fa": "دستور پخت، جعبه، بعد هم مهمون."
+    }
+   }
+  ]
+ },
+ "links": {
+  "devops-for-bioinformatics": {
+   "en": "Pack one yourself: [build a box](conda-docker.html#build-a-box).",
+   "fa": "یکی رو خودت ببند: [جعبه بساز](conda-docker.html#build-a-box)."
+  },
+  "workflow-management-systems": {
+   "en": "Ride it yourself: [your first pipeline](nextflow-run.html).",
+   "fa": "خودت سوارش شو: [اولین پایپ‌لاینت](nextflow-run.html)."
+  }
+ }
 }

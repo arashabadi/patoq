@@ -27,12 +27,12 @@
   "en": [
    "Copy a whole donor twice, not just one row.",
    "There are 1,100 rows, but still 2 donors and 1,000 different cells.",
-   "Counting rows is the easiest mistake, for people and for agents. Ask for the number of independent things."
+   "Counting rows is the easiest mistake, for people and for AI. Ask for the number of independent things."
   ],
   "fa": [
    "به‌جای یه ردیف، یه اهداکننده رو کامل دو بار کپی کن.",
    "۱۱۰۰ ردیف داری، ولی هنوز ۲ اهداکننده و ۱۰۰۰ سلول متفاوت.",
-   "شمردن ردیف‌ها راحت‌ترین اشتباهه، هم برای آدم هم برای ایجنت. تعداد چیزهای مستقل رو بپرس."
+   "شمردن ردیف‌ها راحت‌ترین اشتباهه، هم برای آدم هم برای هوش مصنوعی. تعداد چیزهای مستقل رو بپرس."
   ]
  }
 ]

@@ -3,7 +3,7 @@
 A lesson is one folder, book/<part>/<number>-<id>/. The number is its place in the part, the id its address on the web.
 
     text.qmd           the text, in both languages. Its line "name:" is the name in the contents
-    mirza.json         what Mirza says: notes, checklist, jokes, questions
+    mirza.json         what Mirza says: notes, checklist, links, jokes, questions, the game
     code/              one file for each section, with the name of the section
     explain.json       what each line of code does, [English, Persian]
     experiments.json   what the reader changes at the end

@@ -79,7 +79,9 @@ def main():
     question = {'section': 'first-section', 'en': ['TODO question', 'the right answer', 'a wrong one', 'a wrong one'], 'fa': ['TODO سوال', 'جواب درست', 'غلط', 'غلط']}
     for name, data in {
         'mirza.json': {'notes': {'first-section': both(2)}, 'checklist': {'first-section': both(3)},
-                       'jokes': {'hello': {'en': 'TODO', 'fa': 'TODO'}, 'end': {'en': 'TODO', 'fa': 'TODO'}}, 'questions': [question] * 3},
+                       'jokes': {'hello': {'en': 'TODO', 'fa': 'TODO'}, 'end': {'en': 'TODO', 'fa': 'TODO'}}, 'questions': [question] * 3,
+                       'game': {'kind': 'pick', 'name': {'en': 'TODO', 'fa': 'TODO'}, 'start': {'en': 'TODO', 'fa': 'TODO'}, 'end': {'en': 'TODO', 'fa': 'TODO'},
+                                'rounds': [{'ask': {'en': 'TODO', 'fa': 'TODO'}, 'options': both(3), 'why': {'en': 'TODO', 'fa': 'TODO'}}] * 3}},
         'explain.json': {},
         'experiments.json': [{'file': 'first-section.py', 'swap': ['[1, 2, 3]', '[1, 2, 4]'], 'expect': 'sum: 7', **both(3)}],
     }.items():

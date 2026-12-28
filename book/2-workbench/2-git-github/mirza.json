@@ -315,5 +315,80 @@
     "با --force بفرستی"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "order",
+  "code": true,
+  "name": {
+   "en": "Write the diary",
+   "fa": "دفتر خاطرات رو بنویس"
+  },
+  "start": {
+   "en": "Press them in the order you would type them.",
+   "fa": "به همون ترتیبی که می‌نویسی روشون بزن."
+  },
+  "end": {
+   "en": "Small steps, clear notes. Your future self says thanks.",
+   "fa": "قدم‌های کوچیک، یادداشت روشن. خود آینده‌ات تشکر می‌کنه."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "You repaired a line. Look at it, save it, send it.",
+     "fa": "یه خط رو درست کردی. نگاهش کن، ثبتش کن، بفرستش."
+    },
+    "steps": [
+     "git diff",
+     "git add analysis.py",
+     "git commit -m \"Remove mouse 7, wrong tissue\"",
+     "git push"
+    ],
+    "why": {
+     "en": "Read, choose, photograph, send.",
+     "fa": "بخون، انتخاب کن، عکس بگیر، بفرست."
+    }
+   },
+   {
+    "ask": {
+     "en": "You want to try a wild idea without fear.",
+     "fa": "می‌خوای یه فکر عجیب رو بی‌ترس امتحان کنی."
+    },
+    "steps": [
+     "git switch -c try-filter",
+     "git commit -am \"Try a stricter filter\"",
+     "git switch main",
+     "git merge try-filter"
+    ],
+    "why": {
+     "en": "Out on your own road, and home again.",
+     "fa": "رفتی توی راه خودت و برگشتی خونه."
+    }
+   },
+   {
+    "ask": {
+     "en": "A commit was wrong, and others already have it.",
+     "fa": "یه کامیت اشتباه بوده و بقیه هم گرفتنش."
+    },
+    "steps": [
+     "git log --oneline",
+     "git revert ef86f39",
+     "git push"
+    ],
+    "why": {
+     "en": "Never tear out a page that others have read.",
+     "fa": "صفحه‌ای که بقیه خوندن رو پاره نکن."
+    }
+   }
+  ]
+ },
+ "links": {
+  "your-computer": {
+   "en": "A door for the terminal: [open it here](terminal.html#your-computer).",
+   "fa": "در ترمینال از اینجا باز می‌شه: [بازش کن](terminal.html#your-computer)."
+  },
+  "start-a-diary": {
+   "en": "The idea alone, with a handle to pull: [save every step](computer_science_fundamentals.html#git).",
+   "fa": "فقط ایده‌اش، با یه دستگیره: [هر قدم رو نگه دار](computer_science_fundamentals.html#git)."
+  }
+ }
 }

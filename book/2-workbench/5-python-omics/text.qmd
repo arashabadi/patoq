@@ -12,7 +12,7 @@ page-layout: custom
 
 # [The script ran. How do you know that it is right?]{lang=en} [اسکریپت اجرا شد. از کجا می‌دونی درسته؟]{lang=fa}
 
-[This lesson reads the code that agents write for omics tables: arrays, joins, AnnData and the usual Scanpy steps. Each part shows one mistake that gives no error. If Python is new to you, spend half an hour with [Read Python](python.qmd) first.]{lang=en} [این درس کدهایی رو می‌خونه که ایجنت‌ها برای جدول‌های اومیکس می‌نویسن: آرایه، وصل کردن جدول‌ها، AnnData و قدم‌های همیشگی اسکن‌پای. هر بخش یه اشتباه رو نشون می‌ده که هیچ خطایی نمی‌ده. اگه پایتون برات تازه‌ست، اول نیم ساعت [پایتون رو بخون](python.qmd).]{lang=fa}
+[This lesson reads the code that AI writes for omics tables: arrays, joins, AnnData and the usual Scanpy steps. Each part shows one mistake that gives no error. If Python is new to you, spend half an hour with [Read Python](python.qmd) first.]{lang=en} [این درس کدهایی رو می‌خونه که هوش مصنوعی برای جدول‌های اومیکس می‌نویسه: آرایه، وصل کردن جدول‌ها، AnnData و قدم‌های همیشگی اسکن‌پای. هر بخش یه اشتباه رو نشون می‌ده که هیچ خطایی نمی‌ده. اگه پایتون برات تازه‌ست، اول نیم ساعت [پایتون رو بخون](python.qmd).]{lang=fa}
 
 :::::
 
@@ -92,7 +92,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[The order matters. Normalize after the filter, take the logarithm after normalizing. And look at the numbers in brackets: `min_genes`, `n_top_genes`, `n_neighbors`, `resolution`. They are decisions, and an agent often takes them from a tutorial about blood. `resolution` alone decides whether you get five groups or fifteen. So a group is a suggestion of the algorithm, not yet a kind of cell.]{lang=en} [ترتیب مهمه. نرمال‌سازی بعد از صافی، لگاریتم بعد از نرمال‌سازی. و به عددهای توی پرانتز نگاه کن: `min_genes`، `n_top_genes`، `n_neighbors`، `resolution`. این‌ها تصمیمن و ایجنت خیلی وقت‌ها از یه آموزش درباره خون برشون می‌داره. فقط `resolution` تعیین می‌کنه پنج گروه بگیری یا پونزده تا. پس گروه، پیشنهاد الگوریتمه و هنوز یه نوع سلول نیست.]{lang=fa}
+[The order matters. Normalize after the filter, take the logarithm after normalizing. And look at the numbers in brackets: `min_genes`, `n_top_genes`, `n_neighbors`, `resolution`. They are decisions, and AI often takes them from a tutorial about blood. `resolution` alone decides whether you get five groups or fifteen. So a group is a suggestion of the algorithm, not yet a kind of cell.]{lang=en} [ترتیب مهمه. نرمال‌سازی بعد از صافی، لگاریتم بعد از نرمال‌سازی. و به عددهای توی پرانتز نگاه کن: `min_genes`، `n_top_genes`، `n_neighbors`، `resolution`. این‌ها تصمیمن و هوش مصنوعی خیلی وقت‌ها از یه آموزش درباره خون برشون می‌داره. فقط `resolution` تعیین می‌کنه پنج گروه بگیری یا پونزده تا. پس گروه، پیشنهاد الگوریتمه و هنوز یه نوع سلول نیست.]{lang=fa}
 
 :::
 
@@ -112,7 +112,7 @@ page-layout: custom
 
 [Three questions tell them apart. Are there negative numbers? Then it was scaled. Are all numbers whole? Then it is raw. Does every cell add up to the same total when you undo the logarithm? Then it was logged once.]{lang=en} [سه تا سوال از هم جداشون می‌کنه. عدد منفی داره؟ پس مقیاس‌بندی (scale) شده. همه عددها صحیحن؟ پس خامه. اگه لگاریتم رو برگردونی، جمع همه سلول‌ها یکی می‌شه؟ پس یه بار لگاریتم گرفته شده.]{lang=fa}
 
-[Agents often log a second time, because they cannot see that a file was already logged. The plots still look fine. This small function finds it.]{lang=en} [ایجنت‌ها خیلی وقت‌ها دوباره لگاریتم می‌گیرن، چون نمی‌بینن فایل از قبل لگاریتمی بوده. نمودارها هنوز خوب به نظر میان. این تابع کوچیک پیداش می‌کنه.]{lang=fa}
+[AI often logs a second time, because it cannot see that a file was already logged. The plots still look fine. This small function finds it.]{lang=en} [هوش مصنوعی خیلی وقت‌ها دوباره لگاریتم می‌گیره، چون نمی‌بینه فایل از قبل لگاریتمی بوده. نمودارها هنوز خوب به نظر میان. این تابع کوچیک پیداش می‌کنه.]{lang=fa}
 
 :::
 
@@ -142,7 +142,7 @@ page-layout: custom
 
 ::::: {.plain}
 
-## [Ask the agent for this]{lang=en} [از ایجنت این رو بخواه]{lang=fa} {#ask}
+## [Ask the AI for this]{lang=en} [از هوش مصنوعی این رو بخواه]{lang=fa} {#ask}
 
 [You do not have to write the script. You have to ask for the lines that make it possible to check. Copy this into your next request:]{lang=en} [لازم نیست اسکریپت رو خودت بنویسی. باید خط‌هایی رو بخوای که بشه باهاشون بررسیش کرد. این رو توی درخواست بعدیت کپی کن:]{lang=fa}
 

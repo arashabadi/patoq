@@ -139,5 +139,138 @@
     "دیگه اندازه نگیر"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "pick",
+  "name": {
+   "en": "Question Big Brain",
+   "fa": "بازجویی از مخ اعظم"
+  },
+  "start": {
+   "en": "My cousin Big Brain, the AI, is very sure of itself. Which question do you ask?",
+   "fa": "پسرخاله‌ام مخ اعظم خیلی از خودش مطمئنه. کدوم سوال رو ازش می‌پرسی؟"
+  },
+  "end": {
+   "en": "It answers fast. You ask well. A good team!",
+   "fa": "اون تند جواب می‌ده، تو خوب می‌پرسی. تیم خوبیه!"
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "“We have 1,000 cells, so 1,000 independent samples!”",
+     "fa": "«۱۰۰۰ تا سلول داریم، پس ۱۰۰۰ تا نمونه مستقل!»"
+    },
+    "options": {
+     "en": [
+      "From how many people?",
+      "Can we get 2,000?",
+      "Which colour for the plot?"
+     ],
+     "fa": [
+      "از چند تا آدم؟",
+      "نمی‌شه ۲۰۰۰ تا بشه؟",
+      "نمودارش چه رنگی باشه؟"
+     ]
+    },
+    "why": {
+     "en": "Cells of one person are not strangers.",
+     "fa": "سلول‌های یه نفر با هم غریبه نیستن."
+    }
+   },
+   {
+    "ask": {
+     "en": "“My model scores 0.95!”",
+     "fa": "«مدلم نمره ۰٫۹۵ گرفته!»"
+    },
+    "options": {
+     "en": [
+      "Compared with what?",
+      "Why not 0.96?",
+      "How many layers does it have?"
+     ],
+     "fa": [
+      "در مقایسه با چی؟",
+      "چرا ۰٫۹۶ نه؟",
+      "چند تا لایه داره؟"
+     ]
+    },
+    "why": {
+     "en": "Perhaps the lazy guess scores 0.94.",
+     "fa": "شاید حدس تنبلانه هم ۰٫۹۴ بگیره."
+    }
+   },
+   {
+    "ask": {
+     "en": "“99% correct for a disease that 1 in 100 has!”",
+     "fa": "«برای بیماری‌ای که از هر ۱۰۰ نفر ۱ نفر داره، ۹۹ درصد درست گفتم!»"
+    },
+    "options": {
+     "en": [
+      "How many of the ill did you find?",
+      "Can you round it to 100?",
+      "Is it faster now?"
+     ],
+     "fa": [
+      "چند تا از بیمارها رو پیدا کردی؟",
+      "می‌شه گردش کنی به ۱۰۰؟",
+      "حالا تندتر شده؟"
+     ]
+    },
+    "why": {
+     "en": "“Nobody is ill” is also right 99 times in 100.",
+     "fa": "«هیچ‌کس بیمار نیست» هم ۹۹ بار از ۱۰۰ درسته."
+    }
+   },
+   {
+    "ask": {
+     "en": "“I tested it on cells it has never seen.”",
+     "fa": "«روی سلول‌هایی امتحانش کردم که هیچ‌وقت ندیده.»"
+    },
+    "options": {
+     "en": [
+      "Had it seen their patients?",
+      "Were they nice cells?",
+      "How many graphics cards?"
+     ],
+     "fa": [
+      "بیمارهاشون رو چی، دیده بود؟",
+      "سلول‌های خوبی بودن؟",
+      "چند تا کارت گرافیک؟"
+     ]
+    },
+    "why": {
+     "en": "Otherwise it may recognise the person, not the disease.",
+     "fa": "وگرنه شاید خود آدم رو می‌شناسه، نه بیماری رو."
+    }
+   },
+   {
+    "ask": {
+     "en": "“The code ran without an error.”",
+     "fa": "«کد بدون خطا اجرا شد.»"
+    },
+    "options": {
+     "en": [
+      "What result would show that it is wrong?",
+      "Then we can publish, yes?",
+      "Can you make it shorter?"
+     ],
+     "fa": [
+      "چه نتیجه‌ای نشون می‌ده که غلطه؟",
+      "پس چاپش کنیم، نه؟",
+      "می‌شه کوتاه‌ترش کنی؟"
+     ]
+    },
+    "why": {
+     "en": "No error is where the checking begins.",
+     "fa": "خطا ندادن تازه اول بررسیه."
+    }
+   }
+  ]
+ },
+ "links": {
+  "check-ai": {
+   "en": "Rows are not people: [500 invented studies](python-omics.html#cells-are-not-patients).",
+   "fa": "ردیف‌ها آدم نیستن: [۵۰۰ تا مطالعه ساختگی](python-omics.html#cells-are-not-patients)."
+  }
+ }
 }

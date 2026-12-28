@@ -209,8 +209,8 @@
    "fa": "کپی کن، بچسبون، حس هکرها رو بگیر!"
   },
   "a-way-to-work": {
-   "en": "Trust the agent. But count the spoons.",
-   "fa": "به ایجنت اعتماد کن، ولی قاشق‌ها رو هم بشمر!"
+   "en": "Trust cousin Big Brain, the AI. But count the spoons.",
+   "fa": "به مخ اعظم اعتماد کن، ولی قاشق‌ها رو هم بشمر!"
   },
   "agents": {
    "en": "Another robot? Fine. I still have the better moustache.",
@@ -267,5 +267,127 @@
     "یه صفحه ویدیو"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "sort",
+  "name": {
+   "en": "Mirza’s kitchen",
+   "fa": "آشپزخونه میرزا"
+  },
+  "ask": {
+   "en": "My kitchen runs like Nextflow. Which word is this?",
+   "fa": "آشپزخونه من مثل Nextflow کار می‌کنه. این کدوم کلمه‌ست؟"
+  },
+  "start": {
+   "en": "A thousand guests tonight. Do not panic.",
+   "fa": "امشب هزار تا مهمون داریم. نترس!"
+  },
+  "end": {
+   "en": "Five words, and dinner is ready.",
+   "fa": "پنج تا کلمه، و شام حاضره."
+  },
+  "baskets": [
+   "process",
+   "channel",
+   "workflow",
+   "config",
+   {
+    "en": "work folder",
+    "fa": "پوشه work"
+   }
+  ],
+  "items": [
+   {
+    "show": {
+     "en": "The cook who only chops onions",
+     "fa": "آشپزی که فقط پیاز خرد می‌کنه"
+    },
+    "in": 0,
+    "why": {
+     "en": "One step: something in, something out.",
+     "fa": "یه قدم: یه چیز میاد تو، یه چیز می‌ره بیرون."
+    }
+   },
+   {
+    "show": {
+     "en": "The belt on which the plates travel, one by one",
+     "fa": "نواری که بشقاب‌ها یکی یکی روش می‌رن"
+    },
+    "in": 1,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "The plan on the wall: who follows whom",
+     "fa": "نقشه روی دیوار: کی بعد از کیه"
+    },
+    "in": 2,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "The note: “large oven, four burners”",
+     "fa": "یادداشت: «فر بزرگ، چهار شعله»"
+    },
+    "in": 3,
+    "why": {
+     "en": "How much room, and where.",
+     "fa": "چقدر جا، و کجا."
+    }
+   },
+   {
+    "show": {
+     "en": "The small tray of each job, with its leftovers",
+     "fa": "سینی کوچیک هر کار، با ته‌مونده‌هاش"
+    },
+    "in": 4,
+    "why": {
+     "en": "When it burns, look here first.",
+     "fa": "اگه سوخت، اول اینجا رو نگاه کن."
+    }
+   },
+   {
+    "show": {
+     "en": "The oven: dough in, bread out",
+     "fa": "تنور: خمیر می‌ره تو، نون میاد بیرون"
+    },
+    "in": 0,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "“At my aunt’s, use the gas cooker instead”",
+     "fa": "«خونه خاله با اجاق گاز بپز»"
+    },
+    "in": 3,
+    "why": {
+     "en": "Another place, other settings, the same recipe.",
+     "fa": "جای دیگه، تنظیم دیگه، همون دستور پخت."
+    }
+   }
+  ]
+ },
+ "links": {
+  "the-language": {
+   "en": "Two languages in one file: [whose dollar is it?](bash-groovy.html#two-kinds-of-dollar)",
+   "fa": "دو تا زبون توی یه فایل: [این دلار مال کیه؟](bash-groovy.html#two-kinds-of-dollar)"
+  },
+  "one-pipeline-many-places": {
+   "en": "Tools have to travel too: [the box](conda-docker.html#first-box).",
+   "fa": "ابزارها هم باید سفر کنن: [جعبه](conda-docker.html#first-box)."
+  },
+  "a-way-to-work": {
+   "en": "How to check what comes back: [read what AI wrote](python.html#read-what-an-agent-wrote).",
+   "fa": "چطور جوابش رو بررسی کنی: [کد هوش مصنوعی رو بخون](python.html#read-what-an-agent-wrote)."
+  }
+ }
 }

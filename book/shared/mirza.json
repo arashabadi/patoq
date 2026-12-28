@@ -70,5 +70,315 @@
    "en": "We made it! Now tell it to a friend.",
    "fa": "رسیدیم! حالا برو برای یه رفیق تعریفش کن."
   }
+ },
+ "moments": {
+  "hello": [
+   {
+    "en": "I am Mirza! Come, I know the way.",
+    "fa": "من میرزام! بیا، راه رو بلدم."
+   },
+   {
+    "en": "Welcome! I am Mirza. The moustache is real, the rest is tin.",
+    "fa": "خوش اومدی! من میرزام. سبیلم واقعیه، بقیه‌ام حلبیه."
+   }
+  ],
+  "memory": [
+   {
+    "en": "I remember where you stopped reading. Only here, in your own browser. I tell nobody, not even my moustache.",
+    "fa": "یادم می‌مونه کجا خوندن رو ول کردی. فقط همین‌جا، توی مرورگر خودت. به هیچ‌کس نمی‌گم، حتی به سبیلم!"
+   }
+  ],
+  "memory-off": [
+   {
+    "en": "I remember nothing about you. Shall I start again? It stays in your browser.",
+    "fa": "هیچی ازت یادم نیست. دوباره یادم بمونه؟ فقط توی مرورگر خودت می‌مونه."
+   }
+  ],
+  "forgot": [
+   {
+    "en": "Forgotten! Nice to meet you, I am Mirza.",
+    "fa": "فراموش شد! از آشناییت خوشبختم، من میرزام."
+   }
+  ],
+  "remembers": [
+   {
+    "en": "Good. I have tied a knot in my moustache.",
+    "fa": "باشه! یه گره زدم به سبیلم که یادم بمونه."
+   }
+  ],
+  "welcome-back": [
+   {
+    "en": "There you are! We stopped at “{page}”. I kept your place warm.",
+    "fa": "اومدی! تا «{page}» رفته بودیم. جات رو نگه داشتم."
+   },
+   {
+    "en": "Hello again! “{page}” is still open where you left it.",
+    "fa": "سلام دوباره! «{page}» همون‌جا که ولش کردی منتظره."
+   }
+  ],
+  "long-time": [
+   {
+    "en": "Long time! My tea went cold. We were at “{page}”.",
+    "fa": "چه عجب! چاییم یخ کرد. توی «{page}» بودیم."
+   }
+  ],
+  "here-before": [
+   {
+    "en": "Last time you came as far as “{part}”.",
+    "fa": "دفعه قبل تا «{part}» اومده بودی."
+   },
+   {
+    "en": "I put a bookmark at “{part}”.",
+    "fa": "لای «{part}» نشونه گذاشتم."
+   }
+  ],
+  "offer-scroll": [
+   {
+    "en": "Come down with me!",
+    "fa": "با من بیا پایین!"
+   }
+  ],
+  "offer-language": [
+   {
+    "en": "I speak Persian too.",
+    "fa": "انگلیسی هم بلدم."
+   }
+  ],
+  "offer-persian": [
+   {
+    "en": "‏فارسی هم بلدم!‏",
+    "fa": "انگلیسی هم بلدم."
+   }
+  ],
+  "offer-light": [
+   {
+    "en": "Too dark?",
+    "fa": "تاریکه؟"
+   }
+  ],
+  "offer-dark": [
+   {
+    "en": "Too bright?",
+    "fa": "نورش زیاده؟"
+   }
+  ],
+  "offer-size": [
+   {
+    "en": "Text size?",
+    "fa": "اندازه متن خوبه؟"
+   }
+  ],
+  "offer-me": [
+   {
+    "en": "Need me? Press me any time.",
+    "fa": "کاری داشتی؟ هر وقت خواستی روی من بزن."
+   }
+  ],
+  "to-language": [
+   {
+    "en": "Now in English!",
+    "fa": "حالا فارسی حرف می‌زنیم!"
+   }
+  ],
+  "to-day": [
+   {
+    "en": "Good morning!",
+    "fa": "صبح بخیر!"
+   },
+   {
+    "en": "Ah, there is the floor.",
+    "fa": "عه، زمین اینجا بود!"
+   }
+  ],
+  "to-night": [
+   {
+    "en": "Dark now. Good for the evening.",
+    "fa": "تاریک شد. برای شب خوبه."
+   },
+   {
+    "en": "Who turned off the light? Ah, you.",
+    "fa": "کی چراغ رو خاموش کرد؟ آها، خودت!"
+   }
+  ],
+  "to-small": [
+   {
+    "en": "More fits on the page now.",
+    "fa": "حالا بیشتر جا می‌شه."
+   }
+  ],
+  "to-medium": [
+   {
+    "en": "Just right.",
+    "fa": "همین خوبه."
+   }
+  ],
+  "to-large": [
+   {
+    "en": "Now even I can read it without glasses!",
+    "fa": "حالا من هم بی‌عینک می‌خونم!"
+   }
+  ],
+  "stuck": [
+   {
+    "en": "Is this part hard? Press me, I have an example.",
+    "fa": "اینجاش سخته؟ روی من بزن، یه مثال دارم."
+   },
+   {
+    "en": "I had to read this twice too. Press me.",
+    "fa": "من هم این رو دو بار خوندم. روی من بزن."
+   },
+   {
+    "en": "Shall I say it with tea and sugar? Press me.",
+    "fa": "می‌خوای با چایی و قند بگمش؟ روی من بزن."
+   }
+  ],
+  "bored": [
+   {
+    "en": "A little tired? Press me, I have a short game.",
+    "fa": "حوصله‌ات سر رفته؟ روی من بزن، یه بازی کوتاه دارم."
+   },
+   {
+    "en": "Your scrolling sounds like a yawn. Press me for a game.",
+    "fa": "اسکرولت داره خمیازه می‌کشه! بزن روی من، بازی کنیم."
+   }
+  ],
+  "back": [
+   {
+    "en": "You are back! We were at “{part}”.",
+    "fa": "برگشتی! توی «{part}» بودیم."
+   },
+   {
+    "en": "I did not touch anything. We were at “{part}”.",
+    "fa": "به هیچی دست نزدم. توی «{part}» بودیم."
+   }
+  ],
+  "late": [
+   {
+    "en": "It is late. The code will still be here tomorrow, and so will the bugs.",
+    "fa": "دیروقته. کد فردا هم همین‌جاست، باگ‌هاش هم!"
+   },
+   {
+    "en": "Half my screws are asleep already.",
+    "fa": "نصف پیچ‌هام خوابیدن."
+   }
+  ],
+  "copied": [
+   {
+    "en": "Copied? Read it once before you run it.",
+    "fa": "کپی کردی؟ قبل از اجرا یه بار بخونش."
+   },
+   {
+    "en": "Take it. But ask first what it should print.",
+    "fa": "ببرش. فقط اول بگو قراره چی چاپ کنه."
+   },
+   {
+    "en": "Did my cousin Big Brain, the AI, write that? Then look twice.",
+    "fa": "این رو پسرخاله‌ام مخ اعظم نوشته؟ پس دو بار نگاهش کن."
+   }
+  ],
+  "offline": [
+   {
+    "en": "The internet is gone. This page stays with us.",
+    "fa": "اینترنت رفت. این صفحه پیشمون می‌مونه."
+   }
+  ],
+  "online": [
+   {
+    "en": "The internet is back. It says it was only getting bread.",
+    "fa": "اینترنت برگشت. می‌گه رفته بود نون بگیره."
+   }
+  ],
+  "the-end": [
+   {
+    "en": "We made it! What now?",
+    "fa": "رسیدیم! حالا چی کار کنیم؟"
+   }
+  ],
+  "tickle": [
+   {
+    "en": "Hihi! That is my ticklish side.",
+    "fa": "هی هی! اونجام قلقلکیه."
+   },
+   {
+    "en": "Careful, I am full of tea!",
+    "fa": "یواش، پر از چاییم!"
+   }
+  ],
+  "enough": [
+   {
+    "en": "I am a robot, not a doorbell.",
+    "fa": "من رباتم، زنگ در نیستم!"
+   },
+   {
+    "en": "One more, and my moustache falls off.",
+    "fa": "یکی دیگه بزنی سبیلم می‌افته!"
+   }
+  ],
+  "poked-game": [
+   {
+    "en": "All right, you win. A game?",
+    "fa": "باشه، تو بردی. بازی کنیم؟"
+   }
+  ],
+  "right": [
+   {
+    "en": "Yes!",
+    "fa": "آفرین!"
+   },
+   {
+    "en": "Exactly.",
+    "fa": "دقیقا."
+   },
+   {
+    "en": "My moustache agrees.",
+    "fa": "سبیلم هم موافقه."
+   },
+   {
+    "en": "That was quick!",
+    "fa": "چه تند!"
+   },
+   {
+    "en": "Bravo.",
+    "fa": "باریکلا."
+   }
+  ],
+  "wrong": [
+   {
+    "en": "Not that one. Look again.",
+    "fa": "این نبود. یه بار دیگه نگاه کن."
+   },
+   {
+    "en": "Close, but the tea is still cold.",
+    "fa": "نزدیک بود، ولی چایی هنوز سرده."
+   },
+   {
+    "en": "Hmm. I fell for that one too.",
+    "fa": "هوم. من هم همین‌جا گول خوردم."
+   },
+   {
+    "en": "Not yet. Try the other one.",
+    "fa": "هنوز نه. اون یکی رو امتحان کن."
+   }
+  ],
+  "far": [
+   {
+    "en": "A brave guess!",
+    "fa": "چه حدس شجاعانه‌ای!"
+   },
+   {
+    "en": "Most people guess like you.",
+    "fa": "بیشتر آدم‌ها مثل تو حدس می‌زنن."
+   }
+  ],
+  "won": [
+   {
+    "en": "All of them! I will tell everybody at the bakery.",
+    "fa": "همه رو زدی! توی صف نونوایی برای همه تعریف می‌کنم."
+   },
+   {
+    "en": "Well played. Tea is on me.",
+    "fa": "خوب بازی کردی. چایی مهمون من."
+   }
+  ]
  }
 }

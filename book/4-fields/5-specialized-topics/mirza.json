@@ -179,5 +179,108 @@
     "آزمایش به درد نمی‌خوره"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "guess",
+  "name": {
+   "en": "Doctor Mirza",
+   "fa": "دکتر میرزا"
+  },
+  "start": {
+   "en": "I have a white coat, but no licence. Only sums today!",
+   "fa": "روپوش سفید دارم ولی مدرک نه. امروز فقط حساب می‌کنیم!"
+  },
+  "end": {
+   "en": "Always ask how common it is. And for your own health, ask a real doctor.",
+   "fa": "همیشه بپرس چقدر شایعه. برای سلامتی خودت هم از دکتر واقعی بپرس."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "10 of 1,000 people are ill. The test finds 90% of them and is wrong for 5% of the healthy. You are positive. How likely is it that you are ill?",
+     "fa": "از ۱۰۰۰ نفر ۱۰ نفر بیمارن. تست ۹۰ درصدشون رو پیدا می‌کنه و برای ۵ درصد سالم‌ها اشتباه می‌گه. جوابت مثبته. چند درصد احتمال داره بیمار باشی؟"
+    },
+    "from": 0,
+    "to": 100,
+    "step": 1,
+    "answer": 15,
+    "near": 8,
+    "unit": {
+     "en": "%",
+     "fa": "درصد"
+    },
+    "why": {
+     "en": "Count people: 9 ill, about 50 healthy.",
+     "fa": "آدم بشمار: ۹ تا بیمار، حدود ۵۰ تا سالم."
+    }
+   },
+   {
+    "ask": {
+     "en": "A second, independent test of the same kind is positive too. And now?",
+     "fa": "یه تست دوم مستقل، به همون خوبی، هم مثبت شد. حالا چی؟"
+    },
+    "from": 0,
+    "to": 100,
+    "step": 1,
+    "answer": 77,
+    "near": 10,
+    "unit": {
+     "en": "%",
+     "fa": "درصد"
+    },
+    "why": {
+     "en": "That is why a positive test is followed by another.",
+     "fa": "برای همین بعد از تست مثبت، یکی دیگه هم می‌گیرن."
+    }
+   },
+   {
+    "ask": {
+     "en": "The same first test, but 100 of 1,000 are ill.",
+     "fa": "همون تست اول، ولی از ۱۰۰۰ نفر ۱۰۰ نفر بیمارن."
+    },
+    "from": 0,
+    "to": 100,
+    "step": 1,
+    "answer": 67,
+    "near": 10,
+    "unit": {
+     "en": "%",
+     "fa": "درصد"
+    },
+    "why": {
+     "en": "The test did not change. The crowd did.",
+     "fa": "تست عوض نشد، جمعیت عوض شد."
+    }
+   },
+   {
+    "ask": {
+     "en": "One body clears a drug half as fast. Same pill. Its steady level, in % of the usual one?",
+     "fa": "یه بدن دارو رو با نصف سرعت پاک می‌کنه. همون قرص. سطح ثابتش چند درصد معموله؟"
+    },
+    "from": 50,
+    "to": 400,
+    "step": 5,
+    "answer": 200,
+    "near": 25,
+    "unit": {
+     "en": "%",
+     "fa": "درصد"
+    },
+    "why": {
+     "en": "The basin again: half the exit, twice the water.",
+     "fa": "باز هم همون حوض: راه خروج نصف، آب دو برابر."
+    }
+   }
+  ]
+ },
+ "links": {
+  "personalized-medicine": {
+   "en": "The basin that explains it: [water in, water out](modeling-simulation.html#steady-state).",
+   "fa": "حوضی که توضیحش می‌ده: [آب میاد، آب می‌ره](modeling-simulation.html#steady-state)."
+  },
+  "artificial-intelligence": {
+   "en": "And now against a lazy rival: [compared with what?](research-directions.html#the-lazy-guess)",
+   "fa": "حالا جلوی یه رقیب تنبل: [در مقایسه با چی؟](research-directions.html#the-lazy-guess)"
+  }
+ }
 }

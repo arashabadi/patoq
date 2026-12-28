@@ -267,5 +267,119 @@
     "uniq فایل نمی‌خونه"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "sort",
+  "code": true,
+  "name": {
+   "en": "Cut the red wire?",
+   "fa": "سیم قرمز رو ببرم؟"
+  },
+  "ask": {
+   "en": "What does this command do to your files?",
+   "fa": "این دستور با فایل‌هات چی کار می‌کنه؟"
+  },
+  "start": {
+   "en": "Nothing runs here. My moustache is insured anyway.",
+   "fa": "اینجا هیچی اجرا نمی‌شه. سبیلم هم بیمه‌ست."
+  },
+  "end": {
+   "en": "When you are not sure: ls first, then rm.",
+   "fa": "شک داشتی، اول ls بعد rm."
+  },
+  "baskets": [
+   {
+    "en": "Only looks",
+    "fa": "فقط نگاه می‌کنه"
+   },
+   {
+    "en": "Makes something new",
+    "fa": "یه چیز نو می‌سازه"
+   },
+   {
+    "en": "Something is gone for good",
+    "fa": "یه چیزی برای همیشه می‌ره"
+   }
+  ],
+  "items": [
+   {
+    "show": "head -4 reads.fastq",
+    "in": 0,
+    "why": {
+     "en": "Four lines, nothing more.",
+     "fa": "چهار خط، همین."
+    }
+   },
+   {
+    "show": "grep -c '^>' genes.fasta",
+    "in": 0,
+    "why": {
+     "en": "With the quotation marks it only counts.",
+     "fa": "با علامت نقل قول فقط می‌شمره."
+    }
+   },
+   {
+    "show": "grep -c > genes.fasta",
+    "in": 2,
+    "why": {
+     "en": "Without them, > empties your file first.",
+     "fa": "بی علامت نقل قول، > اول فایلت رو خالی می‌کنه."
+    }
+   },
+   {
+    "show": "sort a.txt > a.txt",
+    "in": 2,
+    "why": {
+     "en": "The arrow empties a.txt before sort can read it.",
+     "fa": "فلش پیش از اینکه sort بخونه، a.txt رو خالی می‌کنه."
+    }
+   },
+   {
+    "show": "mkdir results",
+    "in": 1,
+    "why": {
+     "en": "An empty room, ready.",
+     "fa": "یه اتاق خالی، آماده."
+    }
+   },
+   {
+    "show": "ls data/*.fastq",
+    "in": 0,
+    "why": {
+     "en": "Always do this before rm.",
+     "fa": "قبل از rm همیشه همین رو بزن."
+    }
+   },
+   {
+    "show": "rm -r work",
+    "in": 2,
+    "why": {
+     "en": "rm has no bin. Not even a small one.",
+     "fa": "rm سطل آشغال نداره. حتی کوچیکش!"
+    }
+   },
+   {
+    "show": "cp -r data copy_of_data",
+    "in": 1,
+    "why": {
+     "en": "Now there are two.",
+     "fa": "حالا دو تا داری."
+    }
+   }
+  ]
+ },
+ "links": {
+  "your-own-command": {
+   "en": "Three words that save a night: [a careful script](bash-groovy.html#a-careful-script).",
+   "fa": "سه کلمه که یه شب رو نجات می‌دن: [اسکریپت محتاط](bash-groovy.html#a-careful-script)."
+  },
+  "many-files": {
+   "en": "More loops, with real sample names: [Bash](bash-groovy.html#a-loop-over-samples).",
+   "fa": "حلقه بیشتر، با اسم نمونه واقعی: [بش](bash-groovy.html#a-loop-over-samples)."
+  },
+  "read-the-error": {
+   "en": "Tool not installed? [Make a room for it](conda-docker.html#make-a-room).",
+   "fa": "ابزار نصب نیست؟ [یه اتاق براش بساز](conda-docker.html#make-a-room)."
+  }
+ }
 }

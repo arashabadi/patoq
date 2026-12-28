@@ -19,18 +19,19 @@ Every section of every lesson has the same order, so a reader never has to go ba
 
 1. **The idea**, in everyday words, with an example from ordinary life (not from the theme of the book). Text in both languages.
 2. **A picture or a terminal** that the reader can move. It shows the idea, not decoration.
-3. **Mirza's note**, only where a reader without the background would stop: one plain sentence from daily life, and an example.
-4. **The code** that does exactly this, open and complete, as an engineer would write it.
-5. **What it printed** when we ran it.
+3. **The code** that does exactly this, open and complete, as an engineer would write it.
+4. **What it printed** when we ran it.
 
-A lesson ends with its **notebook** and with **experiments**: change this line, guess, run, compare.
+Mirza waits at the foot of the page. Press a line of the code, and he explains it there. Press him, and he tells the section in plain words with an example from daily life. Nothing of his stands between the text and the code.
+
+A lesson ends with its **notebook**, with **experiments** (change this line, guess, run, compare) and with **a game of its own**.
 
 All of it lies in one folder, [`book/<part>/<number>-<address>/`](book/):
 
 | File | What it holds |
 | --- | --- |
 | `text.qmd` | the text. Every sentence twice: `[English]{lang=en} [فارسی]{lang=fa}`. Its line `name:` is the name in the contents |
-| `mirza.json` | everything Mirza says: `notes`, `checklist`, `jokes`, and three `questions` (the first answer is the right one) |
+| `mirza.json` | everything Mirza says: `notes`, `checklist`, `links`, `jokes`, three `questions` (the first answer is the right one) and the `game` of the lesson |
 | `code/` | one file for each section |
 | `explain.json` | what each line of code does: `[English, Persian]` |
 | `experiments.json` | what the reader changes at the end |
@@ -44,7 +45,7 @@ python3 tools/new-lesson.py 4-fields single-cell "Single cells" "سلول به �
 
  The contents, the search, the downloads and the notebook find it by themselves. The part after the number is the address on the web: choose it well, because it never changes.
 
-On a phone these five stand under each other and nothing is pinned to the screen. On a computer the picture stands beside the text, and Mirza's words beside the code.
+On a phone these four stand under each other and nothing is pinned to the screen. On a computer the picture stands beside the text.
 
 ## Code
 
@@ -86,14 +87,17 @@ Code that needs Docker, a cluster or a model key is welcome. The page then says 
 
 | His words | Where | Rule |
 | --- | --- | --- |
-| Notes under hard passages | `notes` in `mirza.json` | one sentence, at most 170 signs, from daily life; then an example. `"section+1"` stands under the second step |
-| Aim, do, check | `checklist` in `mirza.json` | [the rules of a pilot's checklist](https://arashabadi.github.io/patoq/contributors.html#clear-words) |
+| His card: the plain words | `notes` in `mirza.json` | one sentence, at most 170 signs, from daily life; then an example. `"section+1"` belongs to the second step |
+| His card: what it is, try it, how to know it is right | `checklist` in `mirza.json` | three short sentences, [written strictly](https://arashabadi.github.io/patoq/contributors.html#clear-words) |
+| His card: a link | `links` in `mirza.json` | one sentence with `[words](terminal.html#section)` or a good page outside. Only where it helps |
 | Jokes | `jokes` in `mirza.json` | kind, short, never about a person or a group |
+| The game of the lesson | `game` in `mirza.json` | about two minutes, only for this lesson, a reason for every answer. The kinds are at the top of `site/scripts/games.js` |
+| What he says when something happens | `moments` in `book/shared/mirza.json` | a few funny variants for each. When he says them: `site/scripts/mirza-life.js` |
 | What each line of code does | `explain.json` | `[English, Persian]`, each at most 95 signs. Where only the Persian is there, the English page shows the code alone; `tools/check-explain.py --add` writes the empty lines for you |
 
 Words that fit every lesson are in `book/shared/`. **He teaches a way of thinking, not only a word.** Begin with a decision from a real project: what do we want to find out, what was measured, which comparison answers it? Let the reader guess, change one thing, and say which result would change our mind.
 
-He explains. He never replaces the correct text, and he never moves while the reader scrolls.
+He explains. He never replaces the correct text, and **he is only ever at the foot of the page**. Who he is, how he jokes and what he may do on his own: [AGENTS.md](AGENTS.md#mirza).
 
 ## Words
 

@@ -12,7 +12,7 @@ page-layout: custom
 
 # [Why are there two kinds of dollar sign?]{lang=en} [چرا دو جور علامت دلار داریم؟]{lang=fa}
 
-[Python and R calculate. Bash starts the big tools and moves files, and Groovy is the language in which Nextflow is written. Agents mix the two in one file, and that is where most of the strange mistakes live. If the black window is new to you, begin with [the terminal](terminal.qmd).]{lang=en} [پایتون و R حساب می‌کنن. بش ابزارهای بزرگ رو راه می‌اندازه و فایل‌ها رو جابه‌جا می‌کنه، و گرووی زبانیه که نکست فلو باهاش نوشته می‌شه. ایجنت‌ها این دو تا رو توی یه فایل قاطی می‌کنن و بیشتر اشتباه‌های عجیب همون‌جان. اگه پنجره سیاه برات تازه‌ست، از [ترمینال](terminal.qmd) شروع کن.]{lang=fa}
+[Python and R calculate. Bash starts the big tools and moves files, and Groovy is the language in which Nextflow is written. AI mixes the two in one file, and that is where most of the strange mistakes live. If the black window is new to you, begin with [the terminal](terminal.qmd).]{lang=en} [پایتون و R حساب می‌کنن. بش ابزارهای بزرگ رو راه می‌اندازه و فایل‌ها رو جابه‌جا می‌کنه، و گرووی زبانیه که نکست فلو باهاش نوشته می‌شه. هوش مصنوعی این دو تا رو توی یه فایل قاطی می‌کنه و بیشتر اشتباه‌های عجیب همون‌جان. اگه پنجره سیاه برات تازه‌ست، از [ترمینال](terminal.qmd) شروع کن.]{lang=fa}
 
 :::::
 
@@ -70,7 +70,7 @@ page-layout: custom
 
 [Mouse 2 has no partner. A careful loop says so and goes on with the next one. A careless one starts the tool with a file that is not there.]{lang=en} [موش ۲ جفت نداره. حلقه با دقت این رو می‌گه و می‌ره سراغ بعدی. حلقه بی‌دقت ابزار رو با فایلی راه می‌اندازه که وجود نداره.]{lang=fa}
 
-[Before you run a loop that an agent wrote, put `echo` in front of the real command. Then it only prints what it would do. Read two of the lines, and take `echo` away. Do this always when you see `rm`.]{lang=en} [قبل از اجرای حلقه‌ای که ایجنت نوشته، جلوی دستور اصلی `echo` بذار. اون‌وقت فقط چاپ می‌کنه چی کار می‌خواد بکنه. دو تا از خط‌ها رو بخون و بعد `echo` رو بردار. هر وقت `rm` دیدی، همیشه همین کار رو بکن.]{lang=fa}
+[Before you run a loop that AI wrote, put `echo` in front of the real command. Then it only prints what it would do. Read two of the lines, and take `echo` away. Do this always when you see `rm`.]{lang=en} [قبل از اجرای حلقه‌ای که هوش مصنوعی نوشته، جلوی دستور اصلی `echo` بذار. اون‌وقت فقط چاپ می‌کنه چی کار می‌خواد بکنه. دو تا از خط‌ها رو بخون و بعد `echo` رو بردار. هر وقت `rm` دیدی، همیشه همین کار رو بکن.]{lang=fa}
 
 :::
 
@@ -122,7 +122,7 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Repair what an agent wrote.]{lang=en} [چیزی رو که ایجنت نوشته درست کن.]{lang=fa} {#repair-a-process}
+## [Repair what AI wrote.]{lang=en} [چیزی رو که هوش مصنوعی نوشته درست کن.]{lang=fa} {#repair-a-process}
 
 [Read a process from outside to inside. `input:` says what goes in, `output:` what comes out, `script:` how. In the first version every sample wrote a file called `counts.txt`. With one sample that worked. With two, Nextflow stopped at the next step: `input file name collision`.]{lang=en} [یه process رو از بیرون به داخل بخون. `input:` می‌گه چی می‌ره تو، `output:` چی درمیاد و `script:` چطوری. توی نسخه اول هر نمونه فایلی به اسم `counts.txt` می‌نوشت. با یه نمونه کار می‌کرد. با دو تا، نکست فلو سر قدم بعدی ایستاد: `input file name collision`.]{lang=fa}
 
@@ -132,7 +132,7 @@ page-layout: custom
 
 [The repair is two words in two places: the name of the sample goes into the output and into the script. The two must agree, letter by letter. A small map called `meta` travels with each file and remembers whose it is. The community pipelines of [nf-core](https://nf-co.re/docs/) do it in the same way.]{lang=en} [تعمیرش یه تغییر کوچیک توی دو جاست: اسم نمونه می‌ره توی output و توی script. این دو باید حرف به حرف یکی باشن. یه map کوچیک به اسم `meta` همراه هر فایل سفر می‌کنه و یادشه مال کیه. پایپ‌لاین‌های [nf-core](https://nf-co.re/docs/) هم همین کار رو می‌کنن.]{lang=fa}
 
-[So test an agent's pipeline with two samples, never with one.]{lang=en} [پس پایپ‌لاین ایجنت رو با دو تا نمونه امتحان کن، هیچ‌وقت با یکی.]{lang=fa}
+[So test a pipeline from an AI with two samples, never with one.]{lang=en} [پس پایپ‌لاینی رو که هوش مصنوعی ساخته با دو تا نمونه امتحان کن، هیچ‌وقت با یکی.]{lang=fa}
 
 :::
 
@@ -152,7 +152,7 @@ page-layout: custom
 | Groovy | `{ x -> … }`, `def`, `[id: 1]` | [Braces with an arrow]{lang=en} [آکولاد با یه فلش]{lang=fa} |
 | Nextflow | `process`, `workflow`, `channel` | [Groovy outside, Bash between three quotes]{lang=en} [بیرونش گرووی، بین سه تا نقل قول بش]{lang=fa} |
 
-[Now open any script an agent gave you and find one line that you do not understand. Ask it: “What does this line do, what goes in, what comes out, and what happens if I remove it?” Then remove it and see.]{lang=en} [حالا یکی از اسکریپت‌هایی رو که ایجنت بهت داده باز کن و یه خط پیدا کن که نمی‌فهمی. ازش بپرس: «این خط چی کار می‌کنه، چی می‌ره تو، چی درمیاد و اگه برش دارم چی می‌شه؟» بعد برش دار و ببین.]{lang=fa}
+[Now open any script an AI gave you and find one line that you do not understand. Ask it: “What does this line do, what goes in, what comes out, and what happens if I remove it?” Then remove it and see.]{lang=en} [حالا یکی از اسکریپت‌هایی رو که هوش مصنوعی بهت داده باز کن و یه خط پیدا کن که نمی‌فهمی. ازش بپرس: «این خط چی کار می‌کنه، چی می‌ره تو، چی درمیاد و اگه برش دارم چی می‌شه؟» بعد برش دار و ببین.]{lang=fa}
 
 :::::
 

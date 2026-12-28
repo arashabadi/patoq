@@ -110,7 +110,7 @@
   const next = document.createElement('nav'); next.className = 'bk-next';
   if (page && here !== 'index.html') {
     const main = atlas || book || $('main.content'); (book || atlas ? main : $('#quarto-content')).after(next);
-    if (page[3] !== 'maps') put('patoq-last', here);
+    if (page[3] !== 'maps' && !/"off":true/.test(get('patoq-mirza', ''))) put('patoq-last', here); // unless the reader asked Mirza to forget
   }
   ($('.nav-footer .nav-footer-center') && !book && !atlas ? $('.nav-footer .nav-footer-center') : $('#living-book footer, #atlas .at-footer'))?.append(signs);
   function around() {

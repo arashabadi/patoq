@@ -141,7 +141,7 @@
   function bench(box, steps, inText, signal) {
     const view = document.createElement('div'); view.className = 'bench-view';
     view.innerHTML = `<svg viewBox="0 0 640 ${H}" role="img"></svg><div class="peek" hidden></div><div class="screen" dir="ltr"><pre class="code" tabindex="0" hidden></pre><div class="term"><div class="lines" tabindex="0" role="log" aria-live="off"></div><form><label><span>$</span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Command"></label><button type="submit" aria-label="Run">↵</button></form></div></div>`; box[inText ? 'append' : 'prepend'](view);
-    const guide = window.mirzaGuide(null), b = { svg: view.querySelector('svg'), peek: view.querySelector('.peek'), code: view.querySelector('.code'), term: view.querySelector('.term'), lines: view.querySelector('.lines'), input: view.querySelector('input'), form: view.querySelector('form'), pick: {}, tok: {}, w: world(), t: 0, end: 0, on: false, typed: '', st: -1 }; (inText ? view.lastChild : b.svg).after(guide.row);
+    const guide = window.caption(null), b = { svg: view.querySelector('svg'), peek: view.querySelector('.peek'), code: view.querySelector('.code'), term: view.querySelector('.term'), lines: view.querySelector('.lines'), input: view.querySelector('input'), form: view.querySelector('form'), pick: {}, tok: {}, w: world(), t: 0, end: 0, on: false, typed: '', st: -1 }; (inText ? view.lastChild : b.svg).after(guide.row);
     // what to take away from this lab, and the next step: beside the bench, or under the reading on a narrow screen
     const advice = document.createElement('div'); advice.className = 'advice'; advice.setAttribute('aria-live', 'polite');
     view.append(advice);

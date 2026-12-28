@@ -2,7 +2,7 @@
 //   Before:  tools/build.sh, and have Playwright (npm install playwright). With no address it serves docs/ itself.
 //            To use the Chrome you already have: CHANNEL=chrome node tools/check-pages.cjs
 //   Checks:  every page in both languages, on a desktop and on a phone. No script errors, nothing wider than the screen, no dead inner link,
-//            the code on a page equals its file, one Mirza at a time, and the reading rule: plain scrolling reaches the end and never opens a question or a game.
+//            the code on a page equals its file, one Mirza at the foot of the page, and the reading rule: plain scrolling reaches the end and never opens a question or a game.
 const { chromium } = require('playwright'), fs = require('node:fs'), path = require('node:path');
 const docs = path.join(__dirname, '..', '.build', 'docs'), pages = fs.readdirSync(path.join(docs, 'en')).filter((f) => f.endsWith('.html')), faults = [];
 // Serve docs/ here, unless an address is given. One less thing to set up before the check.
@@ -42,6 +42,19 @@ async function address(browser) {
   want('still nothing', await where(''), 'en/ en ltr'); await page.close();
 }
 
+// One Mirza, one place: whatever is pressed, his only bubble opens at the foot of the page, and only one line is lit
+async function mirza(browser, width, height) {
+  const page = await browser.newPage({ viewport: { width, height } }), at = `Mirza ${width}`, look = () => page.evaluate(() => { const all = [...document.querySelectorAll('.mz-say')], on = all.filter((e) => e.checkVisibility({ visibilityProperty: true })), r = on[0]?.getBoundingClientRect(); return { all: all.length, on: on.length, kind: on[0]?.dataset.kind, foot: r ? innerHeight - r.bottom : 0, top: r ? r.top : 0, him: document.querySelectorAll('.mz').length, lit: document.querySelectorAll('.lit').length }; });
+  page.on('pageerror', (e) => faults.push(`${at}: ${e.message}`));
+  const good = async (what, kind) => { await sleep(500); const q = await look(); if (q.all !== 1 || q.him !== 1 || q.on !== 1 || q.kind !== kind) faults.push(`${at}, ${what}: ${JSON.stringify(q)}`); if (q.foot < 0 || q.foot > 110 || q.top < 0) faults.push(`${at}, ${what}: his words are not at the foot of the page (${Math.round(q.foot)} px)`); if (q.lit > 3) faults.push(`${at}, ${what}: ${q.lit} lines are lit`); };
+  for (const to of ['fa/python.html', 'en/python.html']) {
+    await page.goto(base + to); await page.waitForSelector('.told .ln'); await page.evaluate(() => document.querySelector('.told').scrollIntoView({ block: 'start', behavior: 'instant' })); await sleep(300);
+    await page.locator('.told .ln').first().click(); await good(`${to}, a line`, 'read'); await page.locator('.mz-say .step').nth(1).click(); await good(`${to}, the next line`, 'read');
+    await page.locator('.mz-say .shut').click(); await sleep(300); if ((await look()).lit) faults.push(`${at}, ${to}: a line stays lit after ×`); await page.evaluate(() => { const b = document.querySelector('.mz-ask'); (b?.checkVisibility() ? b : document.querySelector('.mz')).click(); }); await good(`${to}, pressed`, 'card');
+  }
+  await page.close();
+}
+
 // The code a reader copies must be the code of the file, letter by letter
 function code() {
   const text = (t) => t.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').trimEnd(), book = path.join(__dirname, '..', 'book'); let n = 0;
@@ -55,6 +68,6 @@ function code() {
 
 (async () => {
   code(); if (!base) base = await serve();
-  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser)]); await browser.close(); server?.close();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();

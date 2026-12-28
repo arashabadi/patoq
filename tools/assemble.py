@@ -15,6 +15,7 @@ import time
 import lessons as L
 
 # site/<folder> -> where the pages look for it
+NAMES = {'GAMES': 'own-games'}  # games.js is the script that plays them
 FLAT = {'scripts': 'assets', 'figures': 'assets', 'terminals': 'assets', 'fonts': 'assets/fonts', 'pictures': 'images'}
 ROOTS = {'styles.css', 'theme-dark.scss', 'theme-light.scss', '_quarto.yml', 'site.webmanifest', 'references.bib'}
 KEEP = {'.build/docs', '.build/.quarto'}  # what Quarto writes
@@ -28,7 +29,9 @@ def words():
     """What Mirza says, from every mirza.json, in the shape that the scripts of the site read"""
     shared, both = L.load(L.BOOK / 'shared' / 'mirza.json'), lambda d: {k: [v['en'], v['fa']] for k, v in d.items()}
     every = [('any', shared)] + [(p.id, p.mirza) for p in L.PAGES]
-    out = {name: {i: both(m[part]) for i, m in every if part in m} for name, part in (('BRIEF', 'checklist'), ('JOKES', 'jokes'), ('SIMPLE', 'notes'))}
+    out = {name: {i: both(m[part]) for i, m in every if part in m} for name, part in (('BRIEF', 'checklist'), ('JOKES', 'jokes'), ('SIMPLE', 'notes'), ('LINKS', 'links'))}
+    out['GAMES'] = {i: m['game'] for i, m in every if 'game' in m}
+    out['MOMENTS'] = {k: [[q['en'], q['fa']] for q in v] for k, v in shared['moments'].items()}
     out['QUIZ'] = {i: [[q['section'], q['en'][0], q['en'][1:], q['fa'][0], q['fa'][1:]] for q in m['questions']] for i, m in every if 'questions' in m}
     return out
 
@@ -52,7 +55,7 @@ def wanted():
     """path in .build -> its text, or the file to copy"""
     out = {f'{p.id}.qmd': L.assembled(p) for p in L.PAGES}
     for name, data in words().items():
-        out[f'assets/{name.lower()}.js'] = f'window.{name} = {js(data)};\n'
+        out[f'assets/{NAMES.get(name, name.lower())}.js'] = f'window.{name} = {js(data)};\n'
     out['assets/explain/shared.json'] = L.BOOK / 'shared' / 'explain.json'
     for p in L.LESSONS:
         out[f'assets/explain/{p.id}.json'] = p.folder / 'explain.json'

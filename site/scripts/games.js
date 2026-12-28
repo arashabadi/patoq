@@ -1,6 +1,13 @@
-// Mirza's games. They live behind a click on him, so a reader who only wants to read never meets them.
+// Mirza's games. Every lesson has one of its own, at its end or behind a press on him. A reader who only wants to read never meets them.
+//   The words of a game are in the mirza.json of its lesson, under "game". Its "kind" says how it is played:
+//     sort    one thing at a time: which basket?          { baskets, items: [{ show, in, why }] }
+//     pick    one question, one right answer, the first   { rounds: [{ ask, show, options, why }] }, "code": true for lines of code
+//     order   press the pieces in the right order         { rounds: [{ ask, steps, why }] }
+//     guess   pull to your guess, then see the answer     { rounds: [{ ask, from, to, answer, near, unit, why }] }
+//     higher  Mirza thinks of a number and you ask        { most, tries }
+//     hunt, twins: the two old games, catching letters (biology) and finding the odd strand (the first lesson)
 //   PROGRESS         seals, points and records of this reader. Saved in this browser only, never sent anywhere.
-//   patoqGames(api)  returns { finished, hunt, odd }. mirza.js hands over his body, his speech bubble and a few helpers.
+//   patoqGames(api)  returns { finished, question, sealed, game, gameName }. mirza.js hands over his body, his speech bubble and a few helpers.
 // Reading helps playing: three right answers at the end of a lesson earn its seal, and four seals add a life.
 (() => {
   'use strict';
@@ -22,6 +29,7 @@
 
   window.patoqGames = (api) => {
     const { me, hero, say, words, picks, tr, fa, num, any, clamp, mix, spin, still } = api, here = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
+    const GAME = window.GAMES?.[here], L = (q) => typeof q === 'string' ? q : q?.[fa() ? 'fa' : 'en'] ?? '', gameName = () => L(GAME.name), mix_ = (list) => list.map((q) => [Math.random(), q]).sort((a, b) => a[0] - b[0]).map((q) => q[1]), cheer = (name) => { const list = window.MOMENTS?.[name] || [['', '']]; return any(list)[fa() ? 1 : 0]; };
     const pageName = (page) => { const p = window.patoq.PAGES.find((q) => q[0] === page + '.html'); return p ? p[fa() ? 2 : 1] : page; };
     const ask = (q) => { const k = fa() ? 1 : 0, all = k ? q[4] : q[2]; return { text: window.keepLatin(k ? q[3] : q[1]), right: all[0], options: [...all].sort(() => Math.random() - .5) }; };
     const button = (text, run) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = (e) => { e.stopPropagation(); run(b); }; return b; };
@@ -43,21 +51,21 @@
     function door() {
       const next = document.querySelector('.bk-next'); if (!QUIZ[here] || !next) return; next.querySelector('.bk-seal')?.remove(); const line = document.createElement('p'); line.className = 'bk-seal';
       if (sealed()) line.innerHTML = `${window.SEAL} ${tr('You have the seal of this lesson', 'مهر این درس رو داری')}`; else line.append(button(tr('Three questions for the seal of this lesson', 'سه تا سوال برای مهر این درس'), question));
-      line.append(button(tr('A game: catch the letters', 'بازی: شکار حرف‌ها'), hunt)); next.insertBefore(line, next.querySelector('p'));
+      if (GAME) line.append(button(tr('A game: ', 'بازی: ') + gameName(), game)); next.insertBefore(line, next.querySelector('p'));
     }
     addEventListener('patoq:change', door); door();
     function question() {
-      const q = QUIZ[here][at], { text, right, options } = ask(q); clean = true; api.tell(`${num(at + 1)}. ${text}`); say.classList.add('quiz');
+      const q = QUIZ[here][at], { text, right, options } = ask(q); clean = true; api.tell(`${num(at + 1)}. ${text}`); api.feel('think');
       for (const option of options) picks.append(button(option, (b) => {
-        if (option !== right) { clean = false; b.disabled = true; note(170, .16); words.replaceChildren(tr('Not that one. ', 'این نبود. ')); const a = document.createElement('a'); a.href = '#' + q[0]; a.textContent = tr('It is in this part.', 'جوابش توی این بخشه.'); words.append(a); api.place(); return; }
-        note(660); note(880, .2); change((p) => { p.points += clean ? 10 : 4; }); at++; at < 3 ? question() : stamp();
+        if (option !== right) { clean = false; b.disabled = true; note(170, .16); api.feel('fret', 2500); api.act('no'); words.replaceChildren(tr('Not that one. ', 'این نبود. ')); const a = document.createElement('a'); a.href = '#' + q[0]; a.textContent = tr('It is in this part.', 'جوابش توی این بخشه.'); words.append(a); api.place(); return; }
+        note(660); note(880, .2); api.act('hop'); change((p) => { p.points += clean ? 10 : 4; }); at++; at < 3 ? question() : stamp();
       })); api.place();
     }
     function stamp() {
       const p = change((q) => { add(q.seals, here); q.points += 50; }), more = 4 - p.seals.length % 4, next = nextLesson(); at = 0; [523, 659, 784].forEach((n, i) => setTimeout(() => note(n, .25), i * 90));
-      api.tell(more === 4 ? tr('Stamped! And one more life in the game.', 'مهر شد! یه جون هم توی بازی گرفتی.') : tr(`Stamped! ${more} more and you get a life in the game.`, `مهر شد! ${num(more)} تا دیگه بگیری، یه جون توی بازی داری.`)); say.classList.add('quiz');
+      api.tell(more === 4 ? tr('Stamped! And one more life in the game.', 'مهر شد! یه جون هم توی بازی گرفتی.') : tr(`Stamped! ${more} more and you get a life in the game.`, `مهر شد! ${num(more)} تا دیگه بگیری، یه جون توی بازی داری.`)); api.feel('glad', 6000); api.act('dance');
       const mark = document.createElement('div'); mark.className = 'stamp'; mark.innerHTML = window.SEAL; document.body.append(mark); (still ? mark.animate([{ opacity: 1 }, { opacity: 0 }], 1600) : mark.animate([{ transform: 'scale(4) rotate(-30deg)', opacity: 0 }, { transform: 'scale(1) rotate(-8deg)', opacity: 1, offset: .22 }, { transform: 'scale(1) rotate(-8deg)', opacity: 1, offset: .75 }, { transform: 'scale(.9) rotate(-8deg)', opacity: 0 }], 1900)).onfinish = () => mark.remove();
-      if (next) picks.append(button(tr(`Next: ${pageName(next)}`, `بعدی: ${pageName(next)}`), () => { location.href = next + '.html'; })); picks.append(button(tr('Catch the letters', 'شکار حرف‌ها'), hunt), button(tr('Odd one out', 'اون یکی فرق داره'), () => odd())); api.place(); door(); dispatchEvent(new Event('patoq:progress'));
+      if (next) picks.append(button(tr(`Next: ${pageName(next)}`, `بعدی: ${pageName(next)}`), () => { location.href = next + '.html'; })); if (GAME) picks.append(button(gameName(), game)); api.place(); door(); dispatchEvent(new Event('patoq:progress'));
     }
 
     /* ---------- Small game: one of three strands is different, and they grow longer ---------- */
@@ -71,7 +79,7 @@
           streak++; note(500 + streak * 30); const { top, fresh } = window.PROGRESS.beat('twins', streak); b.innerHTML = mine.map((q, z) => z === i ? `<mark>${q}</mark>` : q).join('');
           words.textContent = streak < 3 ? tr('Good eye! That is a mutation.', 'چه چشمی داری! به این می‌گن جهش.') : fresh ? tr(`Record: ${streak} in a row!`, `رکورد: ${num(streak)} تا پشت سر هم!`) : tr(`Your record is ${top}.`, `رکوردت ${num(top)} تاست.`); setTimeout(() => { if (b.isConnected) odd(from); }, 1100);
         }); b.className = 'strand'; picks.append(b);
-      } api.place();
+      } const shut = button('×', () => api.calm()); shut.className = 'shut'; shut.setAttribute('aria-label', tr('Close', 'بستن')); picks.append(shut); api.place();
     }
 
     /* ---------- Big game: catch the right letter, level after level ----------
@@ -142,6 +150,35 @@
       addEventListener('keydown', down, true); addEventListener('keyup', up, true); for (const n of ['pointermove', 'pointerdown']) box.addEventListener(n, (e) => { aim = e.clientX; });
       $('.out').onclick = out; $('.sound').onclick = () => { change((p) => { p.sound = !p.sound; }); sign(); note(660, .2); }; hud(); announce(); requestAnimationFrame(go);
     }
-    return { finished, hunt, odd };
+
+    /* ---------- The game of this lesson ---------- */
+    function game() { api.calm(); if (GAME.kind === 'hunt') hunt(); else if (GAME.kind === 'twins') { streak = 0; odd(); } else board(); }
+    // One table for all of them. The question stands on it, Mirza stands on his line below and answers what you do
+    function board() {
+      const html = document.documentElement, box = document.createElement('div'), old = document.activeElement; box.className = 'game'; box.dir = fa() ? 'rtl' : 'ltr'; box.lang = window.patoq.lang; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', gameName());
+      box.innerHTML = '<div class="g-top"><b></b><span class="g-count"></span><button type="button" class="g-out">×</button></div><div class="g-table"><p class="g-ask"></p><div class="g-play"></div></div>'; const $ = (q) => box.querySelector(q), ask_ = $('.g-ask'), play = $('.g-play'); $('.g-top b').textContent = gameName(); $('.g-out').setAttribute('aria-label', tr('Close', 'بستن'));
+      document.body.append(box); html.classList.add('hunting'); hero.classList.add('playing'); me.game = true; me.fall = null; const say_ = (text, ms = 0) => api.tell(text, ms);
+      const out = () => { box.remove(); html.classList.remove('hunting'); hero.classList.remove('playing'); me.game = false; removeEventListener('keydown', esc, true); api.feel(''); api.calm(); api.wake(); old?.focus?.({ preventScroll: true }); }, esc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); out(); } }; addEventListener('keydown', esc, true); $('.g-out').onclick = out;
+      const all = GAME.kind === 'sort' ? mix_(GAME.items) : GAME.rounds || [0]; let i = 0, right = 0, first = true;
+      const words_ = (text) => GAME.code ? [text] : api.rich(text), put = (text, run, cls = '') => { const b = button('', run); b.className = cls; b.append(...words_(text)); return b; }, count = () => { $('.g-count').textContent = all.length > 1 ? tr(`${Math.min(i + 1, all.length)} of ${all.length}`, `${num(Math.min(i + 1, all.length))} از ${num(all.length)}`) : ''; };
+      const good = (why) => { if (first) right++; note(660); note(880, .2); api.feel('glad', 2600); api.act(first ? 'cheer' : 'hop'); say_([cheer('right'), L(why)].filter(Boolean).join(' ')); }, bad = (hint) => { first = false; note(170, .16); api.feel('think', 3200); api.act('no'); say_(hint || cheer('wrong')); };
+      const next = () => { const b = put(i + 1 < all.length ? tr('Next', 'بعدی') : tr('Finish', 'تمام'), () => { i++; i < all.length ? deal() : end(); }, 'g-next'); play.append(b); b.focus({ preventScroll: true }); };
+      const KINDS = {
+        sort(q) { ask_.textContent = L(GAME.ask); const thing = document.createElement('p'); thing.className = 'g-thing' + (GAME.code ? ' code' : ''); thing.textContent = L(q.show); const row = document.createElement('div'); row.className = 'g-baskets'; GAME.baskets.forEach((name, k) => row.append(put(L(name), (b) => { if (k !== q.in) { b.disabled = true; bad(); return; } for (const e of row.children) e.disabled = true; b.classList.add('yes'); good(q.why); next(); }))); play.append(thing, row); },
+        pick(q) { ask_.textContent = L(q.ask); if (q.show) { const thing = document.createElement('p'); thing.className = 'g-thing code'; thing.textContent = q.show; play.append(thing); } const row = document.createElement('div'), list = Array.isArray(q.options) ? q.options : q.options[fa() ? 'fa' : 'en'], yes = list[0]; row.className = 'g-options' + (GAME.code ? ' code' : ''); for (const text of q.fixed ? [...list].sort() : mix_(list)) row.append(put(text, (b) => { if (text !== yes) { b.disabled = true; bad(); return; } for (const e of row.children) e.disabled = true; b.classList.add('yes'); good(q.why); next(); })); play.append(row); },
+        order(q) { ask_.textContent = L(q.ask); const line = document.createElement('ol'), row = document.createElement('div'), list = Array.isArray(q.steps) ? q.steps : q.steps[fa() ? 'fa' : 'en']; line.className = 'g-line' + (GAME.code ? ' code' : ''); row.className = 'g-options' + (GAME.code ? ' code' : ''); let at_ = 0; let deck = mix_(list); if (deck.join() === list.join()) deck.reverse(); for (const text of deck) row.append(put(text, (b) => { if (text !== list[at_]) { bad(); if (!still) b.animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 220); return; } note(420 + at_ * 60); at_++; const li = document.createElement('li'); li.append(...words_(text)); line.append(li); b.remove(); api.act('hop'); if (at_ === list.length) { good(q.why); next(); } })); play.append(line, row); },
+        guess(q) { ask_.textContent = L(q.ask); const row = document.createElement('div'), pull = document.createElement('input'), out_ = document.createElement('output'), unit = L(q.unit); row.className = 'g-guess'; pull.type = 'range'; pull.min = q.from; pull.max = q.to; pull.step = q.step || 1; pull.value = Math.round((+q.from + +q.to) / 2); pull.setAttribute('aria-label', L(q.ask)); const show = () => { out_.textContent = `${num(+pull.value)} ${unit}`; }; pull.oninput = show; show(); const go = put(tr('This is my guess', 'حدسم اینه'), () => { const off = Math.abs(pull.value - q.answer); pull.disabled = true; go.remove(); const truth = document.createElement('p'); truth.className = 'g-truth'; truth.textContent = tr(`It is ${q.answer} ${unit}`, `جوابش: ${num(q.answer)} ${unit}`); row.append(truth); if (off > q.near) { bad(cheer('far') + ' ' + L(q.why)); } else good(q.why); next(); }, 'g-next'); row.append(out_, pull, go); play.append(row); },
+        higher() { const secret = 1 + Math.floor(Math.random() * GAME.most), form = document.createElement('form'), field = document.createElement('input'), log = document.createElement('p'); let low = 1, high = GAME.most, used = 0; ask_.textContent = L(GAME.ask); form.className = 'g-guess'; field.type = 'number'; field.inputMode = 'numeric'; field.min = 1; field.max = GAME.most; field.setAttribute('aria-label', L(GAME.ask)); log.className = 'g-thing'; const range = () => { log.textContent = tr(`between ${low} and ${high}`, `بین ${num(low)} و ${num(high)}`); $('.g-count').textContent = tr(`${GAME.tries - used} questions left`, `${num(GAME.tries - used)} سوال مونده`); }; range(); const go = document.createElement('button'); go.className = 'g-next'; go.textContent = tr('Ask', 'بپرس'); form.append(log, field, go); play.append(form); field.focus({ preventScroll: true });
+          form.onsubmit = (e) => { e.preventDefault(); const v = Math.round(+field.value); if (!v || v < 1 || v > GAME.most) return; used++; field.value = ''; if (v === secret) { go.remove(); field.remove(); log.textContent = num(secret); first = used <= GAME.tries; good(GAME.why); next(); return; } if (v < secret) low = Math.max(low, v + 1); else high = Math.min(high, v - 1); range(); const wild = v < low - 1 || v > high + 1; if (used >= GAME.tries) { go.remove(); field.remove(); log.textContent = num(secret); first = false; api.feel('fret', 3000); say_(L(GAME.lost)); next(); return; } note(300); api.act('hop'); say_(wild ? tr('We knew that already!', 'این رو که می‌دونستیم!') : v < secret ? tr('Higher!', 'بیشتر!') : tr('Lower!', 'کمتر!')); field.focus({ preventScroll: true }); }; },
+      };
+      function deal() { first = true; count(); play.replaceChildren(); KINDS[GAME.kind](all[i]); if (!i) say_(L(GAME.start)); }
+      function end() {
+        window.PROGRESS.beat('own-' + here, right); change((p) => { p.points += right * 2; }); dispatchEvent(new Event('patoq:progress')); $('.g-count').textContent = ''; ask_.textContent = all.length > 1 ? tr(`${right} of ${all.length} at the first try`, `${num(right)} تا از ${num(all.length)} تا، بار اول درست`) : right ? tr('Found it!', 'پیداش کردی!') : tr('This time I won.', 'این بار من بردم.'); play.replaceChildren(); const row = document.createElement('div'); row.className = 'g-options'; const to = nextLesson();
+        row.append(put(tr('Once more', 'یه بار دیگه'), () => { i = 0; right = 0; if (GAME.kind === 'sort') all.splice(0, all.length, ...mix_(GAME.items)); deal(); })); if (!sealed() && QUIZ[here]) row.append(put(tr('Three questions for the seal', 'سه تا سوال برای مهر'), () => { out(); question(); })); if (to) row.append(put(tr(`Next: ${pageName(to)}`, `بعدی: ${pageName(to)}`), () => { location.href = to + '.html'; })); play.append(row); row.firstChild.focus({ preventScroll: true });
+        api.feel('glad', 6000); api.act('dance'); say_(right === all.length ? cheer('won') : L(GAME.end) || cheer('won'));
+      }
+      requestAnimationFrame(deal);
+    }
+    return { finished, question, sealed, game: GAME ? game : null, gameName };
   };
 })();

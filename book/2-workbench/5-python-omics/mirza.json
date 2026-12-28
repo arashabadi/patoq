@@ -157,8 +157,8 @@
    "fa": "من یه نظر دارم، ولی توی هزار تا سلول!"
   },
   "end": {
-   "en": "Now you may ask the agent difficult questions.",
-   "fa": "حالا می‌تونی از ایجنت سوال‌های سخت بپرسی!"
+   "en": "Now you may ask cousin Big Brain, the AI, difficult questions.",
+   "fa": "حالا می‌تونی از پسرخاله‌ام مخ اعظم سوال‌های سخت بپرسی!"
   }
  },
  "questions": [
@@ -207,5 +207,116 @@
     "۲۰۰ تا"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "pick",
+  "code": true,
+  "name": {
+   "en": "No error, still wrong",
+   "fa": "خطا نمی‌ده، ولی غلطه"
+  },
+  "start": {
+   "en": "Cells in rows, genes in columns. All of these look fine. That is the trap.",
+   "fa": "سلول‌ها توی سطرن، ژن‌ها توی ستون. همه‌شون قشنگ به نظر میان. تله همینه!"
+  },
+  "end": {
+   "en": "The nicest mistakes are the silent ones. Print the shape.",
+   "fa": "بدترین اشتباه‌ها بی‌صدان. اندازه جدول رو چاپ کن."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "One total for each cell",
+     "fa": "یه جمع برای هر سلول"
+    },
+    "options": [
+     "X.sum(axis=1)",
+     "X.sum(axis=0)",
+     "X.sum()"
+    ],
+    "why": {
+     "en": "Along the row, one number for each cell.",
+     "fa": "در طول سطر، برای هر سلول یه عدد."
+    }
+   },
+   {
+    "ask": {
+     "en": "Divide each cell by its own total",
+     "fa": "هر سلول رو بر جمع خودش تقسیم کن"
+    },
+    "options": [
+     "X / X.sum(axis=1, keepdims=True)",
+     "X / X.sum(axis=1)",
+     "X / X.sum(axis=0)"
+    ],
+    "why": {
+     "en": "keepdims makes the totals stand as a column.",
+     "fa": "با keepdims جمع‌ها مثل ستون می‌ایستن."
+    }
+   },
+   {
+    "ask": {
+     "en": "Bring in the ages, and stop if a patient stands twice",
+     "fa": "سن‌ها رو بیار، و اگه بیماری دو بار اومده بایست"
+    },
+    "options": [
+     "cells.merge(people, on=\"sample\", validate=\"many_to_one\")",
+     "cells.merge(people, on=\"sample\")",
+     "pd.concat([cells, people], axis=1)"
+    ],
+    "why": {
+     "en": "validate is a doorman.",
+     "fa": "validate دربون دم دره."
+    }
+   },
+   {
+    "ask": {
+     "en": "Keep the raw counts safe",
+     "fa": "شمارش خام رو جای امن نگه دار"
+    },
+    "options": [
+     "adata.layers[\"counts\"] = adata.X.copy()",
+     "adata.layers[\"counts\"] = adata.X",
+     "adata.X = adata.X.copy()"
+    ],
+    "why": {
+     "en": "Without copy(), both names may mean the same table.",
+     "fa": "بی copy() شاید هر دو اسم یه جدول باشن."
+    }
+   },
+   {
+    "ask": {
+     "en": "Take the first 100 cells",
+     "fa": "۱۰۰ سلول اول رو بردار"
+    },
+    "options": [
+     "adata[:100, :]",
+     "adata[:, :100]",
+     "adata.var[:100]"
+    ],
+    "why": {
+     "en": "Cells first, then genes.",
+     "fa": "اول سلول، بعد ژن."
+    }
+   }
+  ]
+ },
+ "links": {
+  "rows-and-columns": {
+   "en": "Rusty on names and rows? [Half an hour of Python](python.html#many-in-a-row).",
+   "fa": "اسم و ردیف یادت رفته؟ [نیم ساعت پایتون](python.html#many-in-a-row)."
+  },
+  "the-box-called-anndata": {
+   "en": "All ten drawers, one by one: [the lesson on boxes](data-structures.html#ten-drawers).",
+   "fa": "هر ده تا کشو، یکی یکی: [درس جعبه‌ها](data-structures.html#ten-drawers)."
+  },
+  "the-usual-script": {
+   "en": "What does PCA look for? [Turn the cloud yourself](mathematics_fundamentals.html#pca).",
+   "fa": "PCA دنبال چی می‌گرده؟ [ابر رو خودت بچرخون](mathematics_fundamentals.html#pca)."
+  },
+  "cells-are-not-patients": {
+   "en": "The same trap in a tissue: [cells or animals?](spatial-python.html#cells-or-animals)",
+   "fa": "همین تله توی بافت: [سلول یا حیوون؟](spatial-python.html#cells-or-animals)"
+  }
+ }
 }

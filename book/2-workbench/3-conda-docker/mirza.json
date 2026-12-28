@@ -315,5 +315,132 @@
     "اسم فایل رو عوض کنی"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "sort",
+  "name": {
+   "en": "Room or box?",
+   "fa": "اتاق یا جعبه؟"
+  },
+  "ask": {
+   "en": "Is this Conda, the room, or Docker, the box?",
+   "fa": "این Conda ـه، همون اتاق، یا Docker، همون جعبه؟"
+  },
+  "start": {
+   "en": "I live in a box myself, so no mistakes please.",
+   "fa": "خودم توی جعبه زندگی می‌کنم، پس حواست باشه!"
+  },
+  "end": {
+   "en": "A room for every day, a box for a journey.",
+   "fa": "اتاق برای هر روز، جعبه برای سفر."
+  },
+  "baskets": [
+   "Conda",
+   "Docker"
+  ],
+  "items": [
+   {
+    "show": {
+     "en": "It brings its own small Linux.",
+     "fa": "لینوکس کوچیک خودش رو میاره."
+    },
+    "in": 1,
+    "why": {
+     "en": "Everything except the kernel.",
+     "fa": "همه چیز جز هسته سیستم."
+    }
+   },
+   {
+    "show": {
+     "en": "It puts its folder at the front of PATH.",
+     "fa": "پوشه‌اش رو میذاره اول PATH."
+    },
+    "in": 0,
+    "why": {
+     "en": "That is the whole magic of activate.",
+     "fa": "کل جادوی activate همینه."
+    }
+   },
+   {
+    "show": {
+     "en": "It cannot see your files until you lend it a folder.",
+     "fa": "تا پوشه‌ای بهش قرض ندی، فایل‌هات رو نمی‌بینه."
+    },
+    "in": 1,
+    "why": {
+     "en": "-v opens the window.",
+     "fa": "-v پنجره رو باز می‌کنه."
+    }
+   },
+   {
+    "show": {
+     "en": "Its recipe is called environment.yml.",
+     "fa": "اسم دستور پختش environment.yml ـه."
+    },
+    "in": 0,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "Its recipe is called Dockerfile.",
+     "fa": "اسم دستور پختش Dockerfile ـه."
+    },
+    "in": 1,
+    "why": {
+     "en": "That one gave it away!",
+     "fa": "این یکی رو خودش لو داد!"
+    }
+   },
+   {
+    "show": {
+     "en": "Its shelves are called channels.",
+     "fa": "به قفسه‌هاش می‌گن channel."
+    },
+    "in": 0,
+    "why": {
+     "en": "conda-forge first, bioconda second.",
+     "fa": "اول conda-forge، بعد bioconda."
+    }
+   },
+   {
+    "show": {
+     "en": "Close it with --rm, and what it wrote inside is gone.",
+     "fa": "با --rm که ببندیش، هر چی داخلش نوشته می‌ره."
+    },
+    "in": 1,
+    "why": {
+     "en": "Write into the lent folder.",
+     "fa": "توی پوشه قرضی بنویس."
+    }
+   },
+   {
+    "show": {
+     "en": "Two versions of pandas live in two rooms.",
+     "fa": "دو نسخه pandas توی دو تا اتاقن."
+    },
+    "in": 0,
+    "why": {
+     "en": "And they never fight.",
+     "fa": "و هیچ‌وقت دعواشون نمی‌شه."
+    }
+   }
+  ]
+ },
+ "links": {
+  "walk-in": {
+   "en": "PATH, the famous list: [the terminal knows it](terminal.html#read-the-error).",
+   "fa": "PATH، اون فهرست معروف: [ترمینال می‌شناسدش](terminal.html#read-the-error)."
+  },
+  "write-the-recipe": {
+   "en": "Put it in the diary: [Git](git-github.html#take-the-photo).",
+   "fa": "بذارش توی دفتر خاطرات: [گیت](git-github.html#take-the-photo)."
+  },
+  "the-right-shelf": {
+   "en": "Is your tool on the shelf? [Look in Bioconda](https://bioconda.github.io/).",
+   "fa": "ابزارت توی قفسه هست؟ [توی Bioconda ببین](https://bioconda.github.io/)."
+  }
+ }
 }

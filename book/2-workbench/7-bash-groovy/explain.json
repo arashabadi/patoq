@@ -1,6 +1,6 @@
 {
  "# echo first: it shows the command and does not run it": "اول echo: دستور رو نشون می‌ده و اجراش نمی‌کنه.",
- "// An agent wrote countGenes. The first version called every output \"counts.txt\"": "این رو یه ایجنت نوشته. توی نسخه اولش همه فایل‌ها هم‌اسم بودن.",
+ "// An agent wrote countGenes. The first version called every output \"counts.txt\"": "این رو مخ اعظم نوشته. توی نسخه اولش همه فایل‌ها هم‌اسم بودن.",
  "// Groovy, the language under Nextflow. Braces hold a small recipe, the arrow says what goes in": "گرووی، زبان زیر نکست فلو. توی آکولاد یه دستور پخت کوچیکه.",
  "// One file, two languages. Who fills the gap, and when?": "یه فایل، دو تا زبان. کی جای خالی رو پر می‌کنه؟",
  "[ \"$reads\" -ge \"$least\" ] && echo \"$file: $reads reads\"": "اگه خوانش‌ها کافی بودن، بگو چند تاست.",

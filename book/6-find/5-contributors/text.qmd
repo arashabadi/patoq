@@ -98,20 +98,47 @@ page-layout: custom
 
 1. [**The idea** in everyday words, with an example.]{lang=en} [**ایده** به زبون ساده، با یه مثال.]{lang=fa}
 2. [**A picture or a terminal** that the reader can move.]{lang=en} [**عکس یا ترمینالی** که خواننده بتونه تکونش بده.]{lang=fa}
-3. [**Mirza’s note**, only where the text is hard: one sentence from daily life, and an example.]{lang=en} [**یادداشت میرزا**، فقط جایی که سخته: یه جمله از زندگی روزمره و یه مثال.]{lang=fa}
-4. [**The code** that does exactly this, open and complete.]{lang=en} [**کدی** که دقیقا همون کار رو می‌کنه، باز و کامل.]{lang=fa}
-5. [**What it printed** when we ran it.]{lang=en} [**خروجی واقعی**، وقتی خودمون اجراش کردیم.]{lang=fa}
+3. [**The code** that does exactly this, open and complete.]{lang=en} [**کدی** که دقیقا همون کار رو می‌کنه، باز و کامل.]{lang=fa}
+4. [**What it printed** when we ran it.]{lang=en} [**خروجی واقعی**، وقتی خودمون اجراش کردیم.]{lang=fa}
 
-[The lesson ends with its notebook and with experiments: change a line, guess, run, compare.]{lang=en} [آخر درس نوت‌بوکشه با چند تا دستکاری: یه خط رو عوض کن، حدس بزن، اجرا کن، مقایسه کن.]{lang=fa}
+[The lesson ends with its notebook, with experiments (change a line, guess, run, compare) and with a game that belongs only to this lesson.]{lang=en} [آخر درس نوت‌بوکشه، چند تا دستکاری (یه خط رو عوض کن، حدس بزن، اجرا کن، مقایسه کن) و یه بازی که فقط مال همون درسه.]{lang=fa}
+
+[Mirza stays at the foot of the page, always. The page holds the text, the picture and the code. He holds the explanation: press a line, or press him.]{lang=en} [میرزا همیشه پایین صفحه می‌مونه. متن و شکل و کد توی صفحه‌ان و توضیح پیش میرزاست: روی یه خط بزن، یا روی خودش.]{lang=fa}
 
 ### [How Mirza thinks]{lang=en} [میرزا چطور فکر می‌کنه؟]{lang=fa} {#mirza-thinks}
 
-[He teaches a way of thinking, not only a word. When you write for him:]{lang=en} [اون فقط یه کلمه یاد نمی‌ده، راه فکر کردن رو یاد می‌ده. وقتی براش می‌نویسی:]{lang=fa}
+[He does not give away the answer. He shows the way to it. Take one example: an AI writes for you “the gene is higher in patients, p = 0.0001”. This is how he goes on:]{lang=en} [جواب رو حاضر و آماده نمی‌ذاره توی دستت، راهش رو نشون می‌ده. یه مثال: هوش مصنوعی برات نوشته «این ژن توی بیمارها بالاتره، p = 0.0001». میرزا این‌جوری جلو می‌ره:]{lang=fa}
 
-- [**Begin with a real decision.** What do we want to find out, what was measured, and which comparison answers it?]{lang=en} [**از یه تصمیم واقعی شروع کن.** چی رو می‌خوایم بفهمیم، چی اندازه گرفته شده و کدوم مقایسه جوابش رو می‌ده؟]{lang=fa}
-- [**Guess first.** Change one thing, run it, and say which result would change our mind.]{lang=en} [**اول حدس بزن.** یه چیز رو عوض کن، اجراش کن و بگو کدوم نتیجه نظرمون رو عوض می‌کنه.]{lang=fa}
-- [**Check the agent.** Look at its code, its settings and the control run, and compare them with the question.]{lang=en} [**ایجنت رو بررسی کن.** کدش، تنظیم‌هاش و اجرای شاهد رو ببین و با سوال اصلی مقایسه کن.]{lang=fa}
-- [**Keep the reason.** The decision, why we made it and the evidence stay beside the analysis, so another person can go on.]{lang=en} [**دلیلش رو نگه دار.** تصمیم، دلیلش و شاهدش کنار تحلیل بمونن تا یکی دیگه بتونه ادامه بده.]{lang=fa}
+1. [**What do we want to know?** Whether patients differ from healthy people. Not whether cells differ.]{lang=en} [**چی می‌خوایم بدونیم؟** اینکه آدم‌های بیمار با سالم‌ها فرق دارن یا نه. نه اینکه سلول‌ها فرق دارن.]{lang=fa}
+2. [**What was measured?** 9,000 cells, but only from six people.]{lang=en} [**چی اندازه گرفته شده؟** ۹۰۰۰ تا سلول، ولی فقط از شش نفر.]{lang=fa}
+3. [**Guess first.** What happens to p if we compare six people and not 9,000 cells?]{lang=en} [**اول حدس بزن.** اگه به جای ۹۰۰۰ سلول، شش نفر رو مقایسه کنیم p چی می‌شه؟]{lang=fa}
+4. [**Change one thing and run it.** Only one, or you will not know what did it.]{lang=en} [**یه چیز رو عوض کن و اجرا کن.** فقط یکی، وگرنه نمی‌فهمی کار کدوم بود.]{lang=fa}
+5. [**What would change our mind?** Say it before you look at the result.]{lang=en} [**چی نظرمون رو عوض می‌کنه؟** قبل از دیدن نتیجه بگو.]{lang=fa}
+6. [**Keep the reason.** The decision, why we made it and the evidence stay beside the analysis, so another person can go on.]{lang=en} [**دلیلش رو نگه دار.** تصمیم، دلیلش و شاهدش کنار تحلیل می‌مونن تا یکی دیگه بتونه ادامه بده.]{lang=fa}
+
+[When you write a card for him, answer three questions: what is this for, what do I do now, and how do I know it is right? Then add an example from a kitchen, a bus or a school bag. If a neighbour would understand it, it is ready.]{lang=en} [وقتی براش کارت می‌نویسی، به سه سوال جواب بده: این به چه درد می‌خوره؟ الان چی کار کنم؟ از کجا بفهمم درسته؟ بعد یه مثال از آشپزخونه، اتوبوس یا کیف مدرسه بذار. اگه همسایه‌تون هم بفهمدش، آماده‌ست.]{lang=fa}
+
+[And he is funny. Seriously. The joke is short and kind, it is mostly about himself, and it never interrupts an explanation. He may also send you to an earlier lesson or to a good page outside the book, and when you look bored he offers a game.]{lang=en} [و شوخه، خیلی هم جدی! شوخیش کوتاه و مهربونه، بیشتر سر به سر خودش می‌ذاره و وسط توضیح نمی‌پره. می‌تونه بفرستدت سراغ یه درس قبلی یا یه صفحه خوب بیرون کتاب، و اگه حوصله‌ات سر رفته باشه بازی پیشنهاد می‌ده.]{lang=fa}
+
+### [How the code is run]{lang=en} [کدها چطور اجرا می‌شن؟]{lang=fa} {#how-code-runs}
+
+[No number in this book is a guess. This is the way of one piece of code:]{lang=en} [هیچ عددی توی این کتاب حدسی نیست. راه یه تکه کد اینه:]{lang=fa}
+
+1. [**You write it** in one file, for example `code/again-and-only-if.py`. It makes its own small data, so it runs anywhere.]{lang=en} [**می‌نویسیش** توی یه فایل، مثلا `code/again-and-only-if.py`. داده کوچیکش رو هم خودش می‌سازه، پس همه‌جا اجرا می‌شه.]{lang=fa}
+2. [**A tool makes the notebook** of the lesson from all its files.]{lang=en} [**یه ابزار** از همه فایل‌های درس، **نوت‌بوکش رو می‌سازه**.]{lang=fa}
+3. [**The notebook runs from the first line to the last,** and what it prints is saved in `results.json`. Nobody types a result by hand.]{lang=en} [**نوت‌بوک از خط اول تا آخر اجرا می‌شه** و هر چی چاپ کنه توی `results.json` می‌مونه. هیچ‌کس نتیجه رو با دست نمی‌نویسه.]{lang=fa}
+4. [**The page is built** from the same file and the same result. So page, notebook and output cannot disagree.]{lang=en} [**صفحه از روی همون فایل** و همون نتیجه ساخته می‌شه. برای همین صفحه و نوت‌بوک و خروجی همیشه با هم می‌خونن.]{lang=fa}
+5. [**The experiments run too.** If changing 500 to 50 gives another answer than we wrote, the check fails.]{lang=en} [**دستکاری‌ها هم اجرا می‌شن.** اگه با عوض کردن ۵۰۰ به ۵۰ جوابی غیر از نوشته ما دربیاد، بررسی قبول نمی‌شه.]{lang=fa}
+6. [**GitHub runs it again** on a clean Linux computer. It works there, not only on ours.]{lang=en} [**گیت‌هاب یه بار دیگه** روی یه لینوکس تمیز اجراش می‌کنه، تا فقط روی کامپیوتر ما کار نکنه.]{lang=fa}
+
+### [How the book is written]{lang=en} [کتاب چطور نوشته می‌شه؟]{lang=fa} {#how-we-write}
+
+1. [**A question from a real project,** not a chapter title. “The script ran. How do you know that it is right?”]{lang=en} [**یه سوال از یه کار واقعی،** نه عنوان فصل. «اسکریپت اجرا شد. از کجا می‌دونی درسته؟»]{lang=fa}
+2. [**The source first.** We read the paper or the documentation, and link it where you need it.]{lang=en} [**اول منبع.** مقاله یا راهنمای اصلی رو می‌خونیم و لینکش رو همون‌جا می‌ذاریم که لازمت می‌شه.]{lang=fa}
+3. [**A picture you can move,** because you remember what you tried yourself.]{lang=en} [**شکلی که تکون می‌خوره،** چون چیزی که خودت امتحان کردی یادت می‌مونه.]{lang=fa}
+4. [**Two originals.** The Persian is not translated. We say the same thing to a friend, once in each language.]{lang=en} [**دو تا متن اصلی.** فارسیش ترجمه نیست. یه حرف رو به هر زبون، همون‌جوری می‌گیم که به یه دوست می‌گیم.]{lang=fa}
+5. [**Somebody reads it on a phone** and stops at every place where they had to read twice. We write that place again.]{lang=en} [**یکی روی گوشی می‌خوندش** و هر جا مجبور شد دو بار بخونه، نشون می‌ده. اونجا رو از نو می‌نویسیم.]{lang=fa}
+6. [**AI helps, and people answer for it.** It writes and checks quickly. Every sentence and number is still ours to prove.]{lang=en} [**هوش مصنوعی کمک می‌کنه، ولی جوابش با آدم‌هاست.** تند می‌نویسه و بررسی می‌کنه، اما درستی هر جمله و هر عدد با ماست.]{lang=fa}
 
 ### [Add a lesson]{lang=en} [یه درس تازه اضافه کن]{lang=fa} {#new-lesson}
 
@@ -133,7 +160,7 @@ page-layout: custom
 - [**Alone:** it makes its own small data and runs in less than ten seconds. No path from your computer.]{lang=en} [**مستقل:** داده کوچیک خودش رو می‌سازه و زیر ده ثانیه اجرا می‌شه. آدرسی از کامپیوتر تو توش نیست.]{lang=fa}
 - [**Answer:** it prints something short, and the text of the lesson names the same numbers.]{lang=en} [**جواب:** یه چیز کوتاه چاپ می‌کنه و متن درس هم همون عددها رو می‌گه.]{lang=fa}
 - [**First clear, then fast:** one name for one thing, about 40 lines at most, a fixed seed for chance. If you make it faster, write the time before and after.]{lang=en} [**اول روشن، بعد سریع:** هر چیز یه اسم، حداکثر حدود ۴۰ خط، و برای شانس یه عدد شروع ثابت (seed). اگه سریع‌ترش کردی، زمان قبل و بعد رو بنویس.]{lang=fa}
-- [**English:** the code and its comments, for both languages. In the Persian pages Mirza explains it piece by piece.]{lang=en} [**انگلیسی:** کد و کامنت‌هاش، برای هر دو زبان. توی صفحه‌های فارسی میرزا تکه‌به‌تکه توضیحش می‌ده.]{lang=fa}
+- [**English:** the code and its comments, for both languages. Mirza explains it line by line, in the language of the page.]{lang=en} [**انگلیسی:** کد و کامنت‌هاش، برای هر دو زبان. میرزا خط به خط، به زبون همون صفحه، توضیحش می‌ده.]{lang=fa}
 - [**Experiments:** we run every one of them. Do not guess a result.]{lang=en} [**دستکاری‌ها:** همه‌شون رو واقعا اجرا می‌کنیم. نتیجه رو حدسی ننویس.]{lang=fa}
 
 [**With Colab only:** fork [the repository](https://github.com/arashabadi/patoq), open the notebook of the lesson in Colab, change a cell and run all of it. Then File, “Save a copy in GitHub”: your fork, a new branch, the same path. We bring it into the lesson.]{lang=en} [**فقط با کولب:** [مخزن](https://github.com/arashabadi/patoq) رو Fork کن، نوت‌بوک درس رو توی کولب باز کن، یه خونه رو عوض کن و همه‌اش رو اجرا کن. بعد از منوی File گزینه Save a copy in GitHub: نسخه Fork خودت، یه شاخه تازه، همون آدرس. بردنش به درس با ما.]{lang=fa}
@@ -201,6 +228,8 @@ page-layout: custom
 
 ### [Privacy]{lang=en} [حریم خصوصی]{lang=fa} {#privacy}
 
+[**When you read:** no account, no cookie, no tracking. Mirza remembers your last place and what he already told you, only in your own browser. Say “Forget it”, and he does.]{lang=en} [**وقتی می‌خونی:** نه حساب کاربری داریم، نه کوکی، نه ردیابی. میرزا آخرین جایی که بودی و حرف‌هایی که بهت زده یادش می‌مونه، فقط توی مرورگر خودت. بگو «فراموش کن»، فراموش می‌کنه.]{lang=fa}
+
 [Everything here is public, and it stays public, also in the history. These rules are the same for everybody:]{lang=en} [اینجا همه‌چیز عمومیه و عمومی می‌مونه، حتی توی تاریخچه. این قانون‌ها برای همه یکیه:]{lang=fa}
 
 - [**People:** no phone number, address, grade, photo or private message. The makers appear with a first name and one page that they chose.]{lang=en} [**آدم‌ها:** شماره، نشونی، نمره، عکس و پیام خصوصی نذار. سازنده‌ها با اسم کوچیک میان و یه صفحه که خودشون انتخاب کردن.]{lang=fa}
@@ -256,9 +285,9 @@ Read AGENTS.md, then tell me your plan.
 
 ::::: {.plain}
 
-## [Write as if a pilot will read it]{lang=en} [طوری بنویس که انگار خلبان می‌خوندش]{lang=fa} {#clear-words}
+## [Write so that nobody can misunderstand]{lang=en} [طوری بنویس که کسی اشتباه نفهمه]{lang=fa} {#clear-words}
 
-[Click Mirza anywhere in the book. He gives a short briefing: the aim, what to do, and what to check. For these we follow the ideas of ASD-STE100, also called Simplified Technical English.]{lang=en} [هر جای کتاب روی میرزا بزن. یه توضیح کوتاه می‌ده: هدف چیه، چی کار کنی و چی رو بررسی کنی. این متن‌ها رو با ایده‌های ASD-STE100 می‌نویسیم که بهش انگلیسی فنی ساده‌شده (Simplified Technical English) هم می‌گن.]{lang=fa}
+[Press Mirza anywhere in the book. He says what this part is, what to try and how you know it is right. For these three sentences we follow the ideas of ASD-STE100, also called Simplified Technical English.]{lang=en} [هر جای کتاب روی میرزا بزن. می‌گه این بخش چیه، چی رو امتحان کنی و از کجا بفهمی درسته. این سه تا جمله رو با ایده‌های ASD-STE100 می‌نویسیم که بهش انگلیسی فنی ساده‌شده (Simplified Technical English) هم می‌گن.]{lang=fa}
 
 [**What is it?** A controlled form of English. European airlines wanted aircraft manuals that every technician could understand, also in a second language. The first guide came out in 1985. The aerospace association ASD owns it and keeps it up to date.]{lang=en} [**چیه؟** یه جور انگلیسی با قانون‌های مشخص. شرکت‌های هوایی اروپا راهنمای تعمیر هواپیمایی می‌خواستن که هر تکنسینی بفهمه، حتی اگه انگلیسی زبان دومش باشه. اولین راهنما سال ۱۹۸۵ منتشر شد. صاحبش انجمن هوافضای ASD هست و خودش هم به‌روزش می‌کنه.]{lang=fa}
 
@@ -283,9 +312,9 @@ Read AGENTS.md, then tell me your plan.
 
 [**After:** “Set the brightness scale first. Use the same scale for all slides. Then start the segmentation.”]{lang=en} [**بعد:** «اول مقیاس روشنی رو تعیین کن. برای همه لام‌ها همون مقیاس رو به کار ببر. بعد تفکیک رو شروع کن.»]{lang=fa}
 
-### [Add a briefing]{lang=en} [یه توضیح اضافه کن]{lang=fa}
+### [Write a card for Mirza]{lang=en} [یه کارت برای میرزا بنویس]{lang=fa}
 
-[They are in the `mirza.json` of each lesson, under `checklist`. Each section has three lines in English and three in Persian. Then run this check. It finds long sentences, contractions, “-ing” verbs and sections without a briefing:]{lang=en} [توی `mirza.json` هر درسن، زیر `checklist`. هر بخش سه خط انگلیسی داره و سه خط فارسی. بعد این بررسی رو اجرا کن. جمله‌های بلند، شکل‌های کوتاه، فعل‌های -ing دار و بخش‌های بدون توضیح رو پیدا می‌کنه:]{lang=fa}
+[They are in the `mirza.json` of each lesson, under `checklist`. Each section has three lines in English and three in Persian. Then run this check. It finds long sentences, contractions, “-ing” verbs and sections without these lines:]{lang=en} [توی `mirza.json` هر درسن، زیر `checklist`. هر بخش سه خط انگلیسی داره و سه خط فارسی. بعد این بررسی رو اجرا کن. جمله‌های بلند، شکل‌های کوتاه، فعل‌های -ing دار و بخش‌های بدون توضیح رو پیدا می‌کنه:]{lang=fa}
 
 ```bash
 tools/check.sh --quick
@@ -293,7 +322,7 @@ tools/check.sh --quick
 
 </details>
 
-[Two honest notes. The standard is made for English, so the Persian follows its ideas, not its dictionary. And our script checks a few writing rules only. It does not compare words with the official dictionary, so we do not call these texts certified STE. The lessons themselves stay warm and free. Only the briefings are this strict.]{lang=en} [دو تا نکته صادقانه. این استاندارد برای انگلیسیه، پس فارسی ما از ایده‌هاش پیروی می‌کنه، نه از واژه‌نامه‌اش. اسکریپت ما هم فقط چند تا از قانون‌های نوشتن رو بررسی می‌کنه و واژه‌ها رو با واژه‌نامه رسمی مقایسه نمی‌کنه. برای همین نمی‌گیم این متن‌ها STE تاییدشده‌ان. متن خود درس‌ها گرم و آزاد می‌مونه. فقط توضیح‌های میرزا این‌قدر دقیقن.]{lang=fa}
+[Two honest notes. The standard is made for English, so the Persian follows its ideas, not its dictionary. And our script checks a few writing rules only. It does not compare words with the official dictionary, so we do not call these texts certified STE. The lessons themselves stay warm and free. Only these three sentences are this strict.]{lang=en} [دو تا نکته صادقانه. این استاندارد برای انگلیسیه، پس فارسی ما از ایده‌هاش پیروی می‌کنه، نه از واژه‌نامه‌اش. اسکریپت ما هم فقط چند تا از قانون‌های نوشتن رو بررسی می‌کنه و واژه‌ها رو با واژه‌نامه رسمی مقایسه نمی‌کنه. برای همین نمی‌گیم این متن‌ها STE تاییدشده‌ان. متن خود درس‌ها گرم و آزاد می‌مونه. فقط توضیح‌های میرزا این‌قدر دقیقن.]{lang=fa}
 
 [The full standard is free. You ask for a copy at [asd-ste100.org](https://www.asd-ste100.org/). It is a copyright and a trade mark of ASD, Brussels, so we link to it and do not copy its dictionary here. A good first read is [Simplified Technical English on Wikipedia](https://en.wikipedia.org/wiki/Simplified_Technical_English), our source for the facts above.]{lang=en} [متن کامل استاندارد رایگانه و از [asd-ste100.org](https://www.asd-ste100.org/) درخواستش می‌کنی. حق نشر و نشان تجاریش مال ASD در بروکسله. برای همین فقط بهش لینک می‌دیم و واژه‌نامه‌اش رو اینجا کپی نمی‌کنیم. برای شروع، [صفحه ویکی‌پدیاش](https://en.wikipedia.org/wiki/Simplified_Technical_English) خوبه. اطلاعات بالا رو هم از همون‌جا گرفتیم.]{lang=fa}
 

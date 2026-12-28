@@ -9,12 +9,12 @@
   "en": [
    "Measure all control mice on day 1 and all treated ones on day 2.",
    "The drug now seems to add 7.3 instead of 2. In the second model its line is gone, without an error: R could not separate it from the day.",
-   "No formula repairs such an experiment. Show an agent the table of batch and group first, or it reports 7.3 with a very small p-value."
+   "No formula repairs such an experiment. Show the AI the table of batch and group first, or it reports 7.3 with a very small p-value."
   ],
   "fa": [
    "همه موش‌های شاهد رو روز ۱ و همه دارو گرفته‌ها رو روز ۲ اندازه بگیر.",
    "حالا انگار دارو به‌جای ۲ تا، ۷٫۳ تا اضافه می‌کنه. توی مدل دوم خطش بدون هیچ خطایی غیب شده: R نتونسته از روز جداش کنه.",
-   "هیچ فرمولی چنین آزمایشی رو درست نمی‌کنه. اول جدول batch و group رو به ایجنت نشون بده، وگرنه ۷٫۳ رو با یه p خیلی کوچیک گزارش می‌کنه."
+   "هیچ فرمولی چنین آزمایشی رو درست نمی‌کنه. اول جدول batch و group رو به هوش مصنوعی نشون بده، وگرنه ۷٫۳ رو با یه p خیلی کوچیک گزارش می‌کنه."
   ]
  },
  {
@@ -27,12 +27,12 @@
   "en": [
    "Put a # before the line with relevel, so that R skips it.",
    "The levels stay aspirin, placebo. There is no warning.",
-   "With this order a test reports placebo compared with aspirin, and every sign is turned around. An agent sees only your names, so tell it which group is the reference."
+   "With this order a test reports placebo compared with aspirin, and every sign is turned around. AI sees only your names, so tell it which group is the reference."
   ],
   "fa": [
    "قبل از خط relevel یه # بذار تا R ازش بگذره.",
    "سطح‌ها همون aspirin و placebo می‌مونن. هیچ هشداری هم نمیاد.",
-   "با این ترتیب، آزمون placebo رو نسبت به aspirin گزارش می‌کنه و همه علامت‌ها برعکس می‌شن. ایجنت فقط اسم‌ها رو می‌بینه، پس بهش بگو کدوم گروه مرجعه."
+   "با این ترتیب، آزمون placebo رو نسبت به aspirin گزارش می‌کنه و همه علامت‌ها برعکس می‌شن. هوش مصنوعی فقط اسم‌ها رو می‌بینه، پس بهش بگو کدوم گروه مرجعه."
   ]
  }
 ]

@@ -197,5 +197,117 @@
     "یه اسم بلندتر"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "pick",
+  "code": true,
+  "name": {
+   "en": "What does R say?",
+   "fa": "R چی جواب می‌ده؟"
+  },
+  "start": {
+   "en": "R thinks in its own way. A bit like my uncle.",
+   "fa": "R برای خودش یه جور فکر می‌کنه. مثل عموم."
+  },
+  "end": {
+   "en": "If it surprised you here, it will not surprise you in your data.",
+   "fa": "اینجا که غافلگیرت کرد، دیگه توی داده‌ات نمی‌کنه."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "What does R answer?",
+     "fa": "R چی جواب می‌ده؟"
+    },
+    "options": [
+     "4",
+     "0",
+     "9"
+    ],
+    "why": {
+     "en": "R counts from 1, like people.",
+     "fa": "R از ۱ می‌شمره، مثل آدم‌ها."
+    },
+    "show": "x <- c(4, 0, 9)\nx[1]"
+   },
+   {
+    "ask": {
+     "en": "What does R answer?",
+     "fa": "R چی جواب می‌ده؟"
+    },
+    "options": [
+     "0 9",
+     "9",
+     "4 0"
+    ],
+    "why": {
+     "en": "Minus means: all but this one.",
+     "fa": "منفی یعنی: همه جز این یکی."
+    },
+    "show": "x <- c(4, 0, 9)\nx[-1]"
+   },
+   {
+    "ask": {
+     "en": "What does R answer?",
+     "fa": "R چی جواب می‌ده؟"
+    },
+    "options": [
+     "NA",
+     "48.33",
+     "0"
+    ],
+    "why": {
+     "en": "One unknown, and the mean is unknown. Honest!",
+     "fa": "یکی معلوم نباشه، میانگین هم معلوم نیست. چه صادق!"
+    },
+    "show": "mean(c(50, 61, NA, 34))"
+   },
+   {
+    "ask": {
+     "en": "What does R answer?",
+     "fa": "R چی جواب می‌ده؟"
+    },
+    "options": [
+     "0 1 2",
+     "1 2",
+     "1 2 3"
+    ],
+    "why": {
+     "en": "First 1 to 3, then one less from each.",
+     "fa": "اول ۱ تا ۳، بعد یکی از هر کدوم کم."
+    },
+    "show": "n <- 3\n1:n - 1"
+   },
+   {
+    "ask": {
+     "en": "Which one is the reference?",
+     "fa": "کدوم مرجع می‌شه؟"
+    },
+    "options": [
+     "aspirin",
+     "placebo",
+     "NA"
+    ],
+    "why": {
+     "en": "The alphabet decides, not the doctor.",
+     "fa": "الفبا تصمیم می‌گیره، نه دکتر."
+    },
+    "show": "levels(factor(c(\"placebo\", \"aspirin\")))[1]"
+   }
+  ]
+ },
+ "links": {
+  "the-arrow-and-the-row": {
+   "en": "New to all this? [Read Python](python.html) first. The ideas are the same.",
+   "fa": "کلا تازه‌واردی؟ اول [پایتون رو بخون](python.html). ایده‌ها همونن."
+  },
+  "the-formula": {
+   "en": "Why noise can hide a gap: [luck or not?](mathematics_fundamentals.html#signal-and-noise)",
+   "fa": "چرا شلوغی، فرق رو قایم می‌کنه؟ [شانسه یا نه](mathematics_fundamentals.html#signal-and-noise)"
+  },
+  "genes-in-rows": {
+   "en": "Who lies on which side: [two teachers, one class](data-structures.html#side-by-side).",
+   "fa": "کی از کدوم طرف خوابیده؟ [دو تا معلم، یه کلاس](data-structures.html#side-by-side)."
+  }
+ }
 }

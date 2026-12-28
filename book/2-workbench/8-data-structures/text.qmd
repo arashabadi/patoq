@@ -156,7 +156,7 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [The lines that agents still write.]{lang=en} [خط‌هایی که ایجنت‌ها هنوز می‌نویسن.]{lang=fa} {#old-lines}
+## [The old lines that AI still writes.]{lang=en} [خط‌های قدیمی‌ای که هوش مصنوعی هنوز می‌نویسه.]{lang=fa} {#old-lines}
 
 [An AI model learned from years of old scripts, so it often writes lines that no longer exist. Each line in this picture stopped with an error on our computer, and its new form ran. The error is your friend. It names the line, and the repair is short.]{lang=en} [مدل هوش مصنوعی از سال‌ها اسکریپت قدیمی یاد گرفته، برای همین خیلی وقت‌ها خطی می‌نویسه که دیگه وجود نداره. هر خط این شکل روی کامپیوتر ما با خطا ایستاد و شکل تازه‌اش اجرا شد. خطا رفیقته. می‌گه کدوم خط، و تعمیرش کوتاهه.]{lang=fa}
 
@@ -166,7 +166,7 @@ page-layout: custom
 
 [Worse are changes that give no error. In Seurat 6 the main steps were rewritten to be faster, so a UMAP or the number of clusters may differ a little from the same script in version 5. So write the versions beside your results: `sessionInfo()` in R, `pip freeze` in Python.]{lang=en} [بدتر، تغییرهایی‌ان که خطا نمی‌دن. توی Seurat 6 قدم‌های اصلی از نو نوشته شدن تا سریع‌تر باشن، پس ممکنه UMAP یا تعداد خوشه‌ها با همون اسکریپت توی نسخه ۵ یه کم فرق کنه. پس نسخه‌ها رو کنار نتیجه‌هات بنویس: `sessionInfo()` توی R و `pip freeze` توی پایتون.]{lang=fa}
 
-[And tell the agent at the start: “Use anndata 0.14 and Seurat 6. Read the changelog before you write.”]{lang=en} [به ایجنت هم از همون اول بگو: «از anndata 0.14 و Seurat 6 استفاده کن. قبل از نوشتن، فهرست تغییرها رو بخون.»]{lang=fa}
+[And tell the AI at the start: “Use anndata 0.14 and Seurat 6. Read the changelog before you write.”]{lang=en} [به هوش مصنوعی هم از همون اول بگو: «از anndata 0.14 و Seurat 6 استفاده کن. قبل از نوشتن، فهرست تغییرها رو بخون.»]{lang=fa}
 
 :::
 

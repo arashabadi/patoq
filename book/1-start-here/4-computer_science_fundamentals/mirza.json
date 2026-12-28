@@ -127,5 +127,34 @@
     "دکمه پاک کردن"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "higher",
+  "name": {
+   "en": "Ten questions",
+   "fa": "ده تا سوال"
+  },
+  "most": 1000,
+  "tries": 10,
+  "ask": {
+   "en": "I am thinking of a number from 1 to 1000. Find it with ten questions.",
+   "fa": "یه عدد از ۱ تا ۱۰۰۰ توی سرمه. با ده تا سوال پیداش کن."
+  },
+  "start": {
+   "en": "Do not count one by one, or the tea gets cold.",
+   "fa": "یکی یکی نشمری ها، چایی یخ می‌کنه!"
+  },
+  "why": {
+   "en": "Always the middle: every question throws half away.",
+   "fa": "همیشه از وسط: هر سوال نصفش رو دور می‌ریزه."
+  },
+  "lost": {
+   "en": "Out of questions! Next time ask in the middle, always.",
+   "fa": "سوال‌هات تموم شد! دفعه بعد همیشه وسطش رو بپرس."
+  },
+  "end": {
+   "en": "With the middle, ten are always enough.",
+   "fa": "اگه از وسط بپرسی، ده تا همیشه بسه."
+  }
+ }
 }

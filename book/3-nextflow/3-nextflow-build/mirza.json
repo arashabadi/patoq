@@ -403,5 +403,133 @@
     "زیادی طول کشیده"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "pick",
+  "code": true,
+  "name": {
+   "en": "Which word did it?",
+   "fa": "کار کدومشون بود؟"
+  },
+  "start": {
+   "en": "Left goes in, right comes out.",
+   "fa": "چپ می‌ره تو، راست میاد بیرون."
+  },
+  "end": {
+   "en": "When you are lost, put .view() in between and look.",
+   "fa": "گم شدی، یه .view() بذار وسط و نگاه کن."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "Which word opened the packet?",
+     "fa": "کدوم کلمه بسته رو باز کرد؟"
+    },
+    "options": [
+     ".flatten()",
+     ".collect()",
+     ".filter { … }"
+    ],
+    "why": {
+     "en": "One packet became three things.",
+     "fa": "یه بسته شد سه تا چیز."
+    },
+    "show": "[a, b, c]   →   a   b   c"
+   },
+   {
+    "ask": {
+     "en": "And which one closed it?",
+     "fa": "و کدوم بستش؟"
+    },
+    "options": [
+     ".collect()",
+     ".flatten()",
+     ".map { … }"
+    ],
+    "why": {
+     "en": "It waits until everybody is there.",
+     "fa": "صبر می‌کنه تا همه برسن."
+    },
+    "show": "a   b   c   →   [a, b, c]"
+   },
+   {
+    "ask": {
+     "en": "Every one changed",
+     "fa": "همه‌شون عوض شدن"
+    },
+    "options": [
+     ".map { … }",
+     ".filter { … }",
+     ".join(…)"
+    ],
+    "why": {
+     "en": "Three in, three out.",
+     "fa": "سه تا رفت، سه تا اومد."
+    },
+    "show": "a   b   c   →   A   B   C"
+   },
+   {
+    "ask": {
+     "en": "Some stayed at home",
+     "fa": "چند تاشون نیومدن"
+    },
+    "options": [
+     ".filter { … }",
+     ".map { … }",
+     ".collect()"
+    ],
+    "why": {
+     "en": "Like the bouncer at a wedding.",
+     "fa": "مثل دربون عروسی."
+    },
+    "show": "1   2   3   4   →   2   4"
+   },
+   {
+    "ask": {
+     "en": "Two belts met by name",
+     "fa": "دو تا نوار با اسم به هم رسیدن"
+    },
+    "options": [
+     ".join(…)",
+     ".groupTuple()",
+     ".flatten()"
+    ],
+    "why": {
+     "en": "The shared name comes first.",
+     "fa": "اسم مشترک اول میاد."
+    },
+    "show": "[m1, reads] + [m1, age]\n→ [m1, reads, age]"
+   },
+   {
+    "ask": {
+     "en": "One belt, tidied by name",
+     "fa": "یه نوار که با اسم مرتب شد"
+    },
+    "options": [
+     ".groupTuple()",
+     ".join(…)",
+     ".map { … }"
+    ],
+    "why": {
+     "en": "Everything with the same name goes into one bag.",
+     "fa": "هر چی اسمش یکیه، می‌ره توی یه کیسه."
+    },
+    "show": "[m1, a]  [m2, b]  [m1, c]\n→ [m1, [a, c]]  [m2, [b]]"
+   }
+  ]
+ },
+ "links": {
+  "a-process": {
+   "en": "First time? [Run one](nextflow-run.html#hello) before you build one.",
+   "fa": "بار اولته؟ قبل از ساختن، [یکی رو اجرا کن](nextflow-run.html#hello)."
+  },
+  "an-input": {
+   "en": "The backslash and its dollar: [here](bash-groovy.html#two-kinds-of-dollar).",
+   "fa": "بک‌اسلش و دلارش: [اینجا](bash-groovy.html#two-kinds-of-dollar)."
+  },
+  "where-to-run": {
+   "en": "Twelve workers are not twelve times faster: [see why](integrated-platforms.html#high-performance-computing-hpc).",
+   "fa": "دوازده تا کارگر، دوازده برابر سریع‌تر نیست: [ببین چرا](integrated-platforms.html#high-performance-computing-hpc)."
+  }
+ }
 }

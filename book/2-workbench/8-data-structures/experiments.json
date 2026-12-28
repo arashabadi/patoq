@@ -9,12 +9,12 @@
   "en": [
    "In the protein box, call the last cell c4-1 instead of c4. Many machines add such an ending.",
    "MuData now counts five cells, and only c1 and c2 seem to have both. There is no error.",
-   "An agent joins the boxes and goes on. The sign is small: more cells than before. Ask for the number of shared names before every join."
+   "AI joins the boxes and goes on. The sign is small: more cells than before. Ask for the number of shared names before every join."
   ],
   "fa": [
    "توی جعبه پروتئین اسم سلول آخر رو به‌جای c4 بذار c4-1. خیلی از دستگاه‌ها چنین دنباله‌ای اضافه می‌کنن.",
    "MuData حالا پنج تا سلول می‌شمره و انگار فقط c1 و c2 هر دو رو دارن. خطایی هم نیست.",
-   "ایجنت جعبه‌ها رو وصل می‌کنه و می‌ره جلو. نشونه‌اش کوچیکه: سلول بیشتر از قبل. قبل از هر وصل کردن، تعداد اسم‌های مشترک رو بخواه."
+   "هوش مصنوعی جعبه‌ها رو وصل می‌کنه و می‌ره جلو. نشونه‌اش کوچیکه: سلول بیشتر از قبل. قبل از هر وصل کردن، تعداد اسم‌های مشترک رو بخواه."
   ]
  },
  {
@@ -45,12 +45,12 @@
   "en": [
    "Make the corner wider: x up to 16 instead of 10.",
    "Now two rows are left, c1 and c2. You cut the map, and the table followed.",
-   "If an agent cuts the table and the picture separately, the two can disagree. Ask for one cut of the whole box."
+   "If AI cuts the table and the picture separately, the two can disagree. Ask for one cut of the whole box."
   ],
   "fa": [
    "گوشه رو پهن‌تر کن: x تا ۱۶ به‌جای ۱۰.",
    "حالا دو تا سطر می‌مونه، c1 و c2. تو نقشه رو بریدی و جدول دنبالش اومد.",
-   "اگه ایجنت جدول و عکس رو جدا ببره، ممکنه با هم نخونن. بخواه که کل جعبه یه‌جا بریده بشه."
+   "اگه هوش مصنوعی جدول و عکس رو جدا ببره، ممکنه با هم نخونن. بخواه که کل جعبه یه‌جا بریده بشه."
   ]
  }
 ]

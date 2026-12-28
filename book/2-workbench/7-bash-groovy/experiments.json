@@ -9,12 +9,12 @@
   "en": [
    "In the last line, take pipefail away: only set -eu.",
    "It prints 0 and goes on, although the file does not exist.",
-   "A pipe reports only its last program. Agents often write set -e alone, and that does not see a broken first step."
+   "A pipe reports only its last program. AI often writes set -e alone, and that does not see a broken first step."
   ],
   "fa": [
    "توی خط آخر pipefail رو بردار: فقط set -eu.",
    "چاپ می‌کنه ۰ و می‌ره جلو، با اینکه فایل وجود نداره.",
-   "لوله فقط از آخرین برنامه‌اش خبر می‌ده. ایجنت‌ها خیلی وقت‌ها فقط set -e می‌نویسن و اون، خرابی قدم اول رو نمی‌بینه."
+   "لوله فقط از آخرین برنامه‌اش خبر می‌ده. هوش مصنوعی خیلی وقت‌ها فقط set -e می‌نویسه و اون، خرابی قدم اول رو نمی‌بینه."
   ],
   "gone": "stopped, number 1"
  },

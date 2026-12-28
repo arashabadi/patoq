@@ -1,19 +1,25 @@
-// Mirza and his one line. The ground at the bottom never leaves: it shows how much of the page is left.
-// He is never stiff: he blinks, looks around, drinks tea, dances (see “He is alive”). He has one place in the whole book: this line.
-// On the first page he says hello, offers his help, one thing at a time (see “What he offers”), and walks along while you scroll.
-// In a lesson he stands beside the mark of the part you are reading. While you scroll he stays where he is; when you stop in another part, he walks there once. The tip of a picture stands under the picture (lesson.js).
-// Click him in a lesson for this part in plain words, with one link to its checklist (mirza.json). On the first page each click shows one thing the page can do. Drag him to throw him. The games (games.js) wait at the end of a lesson. Nothing here blocks scrolling.
+// Mirza: his one place, his one voice, and his faces. When he does what is decided in mirza-life.js.
+//
+// ONE MIRZA, ONE PLACE. In the whole book he stands on the line at the bottom, and only there. His words, his buttons and his face are there too.
+// Nothing in a page may draw a second one. A picture, a terminal or a line of code that wants an explanation asks him: window.mirza.read(source, i).
+//
+//   mirza.talk(kind, words, { keys, stay })   says one thing. A weaker kind never interrupts a stronger one (see RANK)
+//   mirza.hush(kind)                          ends it
+//   mirza.read(source, i)                     walks through code line by line: source = { el, all, words(i), light(i), off(), rect(i), feel(i) }
+//   mirza.feel(face, ms)  mirza.act(name)     a face (read, happy, worry, cross, think, sleepy) and a short movement (see ACTS)
+//   mirza.card()                              the part you are reading in plain words: what it is, an example from daily life, what to try, how to know it is right
+// His words may hold a link, [like this](python.html#a-table). An address of the book stays in the book, one from outside opens beside it.
 addEventListener('DOMContentLoaded', () => {
-  'use strict';
+  'use strict'; const PAGE = document.documentElement;
   const book = document.querySelector('#living-book'), FLOW = window.FLOW; if (!book || !window.patoq) return;
   const home = book.querySelector('#home'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, fa = () => window.patoq.lang === 'fa', tr = (en, f) => fa() ? f : en;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, num = (n) => fa() ? n.toLocaleString('fa-IR') : String(n), any = (a) => a[Math.floor(Math.random() * a.length)];
-  const BODY = window.MIRZA_WALKING;
+  const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
 
   /* ---------- The ground ---------- */
   const ground = document.createElement('div'), hero = document.createElement('button'), say = document.createElement('div');
   ground.className = 'ground'; ground.innerHTML = '<div class="soil" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div><p><button type="button"></button><span></span></p><button type="button" class="mz-ask"></button>';
-  hero.type = 'button'; hero.className = 'mz'; hero.innerHTML = BODY; say.className = 'mz-say'; say.innerHTML = '<p role="status"></p><div></div>';
+  hero.type = 'button'; hero.className = 'mz'; hero.innerHTML = window.MIRZA_WALKING; say.className = 'mz-say'; say.innerHTML = '<p role="status"></p><div></div>';
   document.body.append(ground, hero, say);
   const soil = ground.firstChild, ask = ground.lastChild, wet = soil.querySelector('i'), marks = soil.querySelector('b'), where = ground.querySelector('button'), left = ground.querySelector('span'), words = say.firstChild, picks = say.lastChild, legs = hero.querySelectorAll('.leg'), body = hero.querySelector('.body');
   where.onclick = () => document.querySelector('.bk-head [data-contents]')?.click();
@@ -33,7 +39,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- Where he belongs: on the ground, at the mark of the part you are reading ---------- */
   // On a phone he waits at the start of the line, so that his words have room beside him
   const mark = (p) => { if (p > .985) return 1; let a = 0; for (const [q] of heads) if (q <= p + .004) a = Math.max(a, q); return a; };
-  const spot = () => { if (home) { const p = clamp(scrollY / long); return { x: mix(size / 2 + 8, W - size / 2 - 30, fa() ? 1 - p : p) + (fa() ? 22 * (1 - p) : 0), y: floor }; } if (FLOW.matches) return { x: W - size / 2 - 18, y: floor }; const p = W < 900 ? 0 : mark(clamp(scrollY / long)); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
+  const spot = () => { if (voice?.kind === 'read' && ready) return { x: me.x, y: floor }; if (home) { const p = clamp(scrollY / long); return { x: mix(size / 2 + 8, W - size / 2 - 30, fa() ? 1 - p : p) + (fa() ? 22 * (1 - p) : 0), y: floor }; } if (FLOW.matches) return { x: W - size / 2 - 18, y: floor }; const p = W < 900 ? 0 : mark(clamp(scrollY / long)); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
   // The step of a picture that is on the screen now, for his briefing
   function reading() {
     const head = parseFloat(getComputedStyle(document.body).paddingTop) || 70;
@@ -44,7 +50,7 @@ addEventListener('DOMContentLoaded', () => {
   const me = { x: 0, y: 0, face: 1, step: 0, held: false, fall: null, game: false }; let frame = 0, last = 0, ready = false;
   // Where he should be and what he should say are only asked when the page stands still
   let goal = null, resting = 0; const settle = () => { clearTimeout(resting); resting = setTimeout(arrive, 160); };
-  function arrive() { goal = spot(); if (!me.game && !me.held && !me.fall) speak(); wake(); }
+  function arrive() { goal = spot(); if (follow) { const q = follow.el.getBoundingClientRect(); if (q.bottom < top() + 20 || q.top > foot()) hush('read'); } life('rest'); wake(); }
   function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function pose(moving, air) {
     legs.forEach((l, i) => { const a = me.step + i * Math.PI, hx = i ? 27.5 : 16.5, on = moving && !air; l.setAttribute('d', `M${hx} 34L${(hx + (air ? (i ? 4 : -4) : on ? Math.sin(a) * 6 : 0)).toFixed(1)} ${(47.4 - (air ? 3 : on ? Math.max(0, Math.cos(a)) * 5 : 0)).toFixed(1)}`); });
@@ -69,44 +75,72 @@ addEventListener('DOMContentLoaded', () => {
     let name = title; for (const q of heads) if (q[0] <= p + .004) name = q[2]; if (named !== name) named = where.textContent = name;
   }
 
-  /* ---------- What he offers: what a page can do, said once, with the button beside the words ---------- */
-  // He never asks twice: what he has offered or what you have used is remembered on this device only. Between two offers he is quiet, and scrolling ends them
-  const TOP = document.querySelector('.bk-head'), press = (q) => TOP?.querySelector(q)?.click(), KEY = 'patoq-offers', dark = () => document.documentElement.dataset.theme !== 'day';
-  let known = []; try { known = JSON.parse(localStorage.getItem(KEY)) || []; } catch { /* storage is off */ }
-  const learn = (id) => { if (known.includes(id)) return; known.push(id); try { localStorage.setItem(KEY, JSON.stringify(known)); } catch { /* storage is off */ } };
-  let greeted = false, later = 0, pause = 0, open = ''; const start = () => home && scrollY / long < .004, utter = (pair) => aside(pair[fa() ? 1 : 0]);
-  function greet() { if (told === 'start') { if (!open && !later) offers(6000); return; } told = 'start'; if (greeted) { hide(); offers(5000); return; } greeted = true; utter(['I am Mirza! Come, I know the way.', 'من میرزام! بیا، راه رو بلدم.']); offers(4200); }
-  if (home) addEventListener('scroll', () => { if (!me.game) { goal = spot(); wake(); } }, { passive: true }); // he walks along. This reads one number and measures nothing
-  const reads = (l) => (navigator.languages || []).some((q) => q.startsWith(l)); // what the reader's own device is set to
-  const OFFERS = [ // [name, his words, [what the button says, what it does], the button at the top]
-    ['scroll', () => ['Come down with me!', 'با من بیا پایین!'], () => [[tr('Let’s go ↓', 'بریم ↓'), () => book.querySelector('.part')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })]]],
-    ['language', () => [reads('fa') ? '\u200fفارسی هم بلدم!\u200f' : 'I speak Persian too.', 'انگلیسی هم بلدم.'], () => [[tr('فارسی', 'English'), () => press('[data-language]')]], '[data-language]'],
-    ['light', () => dark() ? ['Too dark?', 'تاریکه؟'] : ['Too bright?', 'نورش زیاده؟'], () => [[dark() ? tr('Make it light', 'روشنش کن') : tr('Make it dark', 'تاریکش کن'), () => press('[data-theme-switch]')]], '[data-theme-switch]'],
-    ['size', () => ['Text size?', 'اندازه متن خوبه؟'], () => sized(), '[data-size-menu]'],
-    ['me', () => ['Need me? Press me any time.', 'کاری داشتی؟ هر وقت خواستی روی من بزن.'], () => []],
-  ];
-  const key = (text, run, cls = 'do') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = text; b.onclick = (e) => { e.stopPropagation(); run(); }; return b; };
-  const sized = () => [['small', 'Small', 'کوچیک', '.9rem'], ['medium', 'Medium', 'متوسط', '1.2rem'], ['large', 'Large', 'بزرگ', '1.6rem']].map(([to, en, f, rem]) => [`<i style="font-size:${rem}">${tr('A', 'آ')}</i><span>${tr(en, f)}</span>`, () => press(`[data-size-to="${to}"]`), document.documentElement.dataset.size === to]);
-  if (!fa() && reads('fa')) OFFERS.unshift(...OFFERS.splice(1, 1)); // a Persian reader on an English page hears it first
-  TOP?.addEventListener('click', (e) => { for (const [q, id] of [['[data-language]', 'language'], ['[data-theme-switch]', 'light'], ['[data-size-to]', 'size']]) if (e.target.closest(q)) learn(id); }); // you found it yourself: no need to tell you
-  // The real button shines. On a phone it lives in the menu, so the menu shines
-  function point(q) { const b = [q, '[data-menu]'].map((s) => TOP?.querySelector(s)).find((e) => e?.checkVisibility?.()); if (!b) return; b.classList.add('here'); setTimeout(() => b.classList.remove('here'), 2400); }
-  function offers(wait) { clearTimeout(later); later = setTimeout(() => offer(), wait); }
-  function quiet() { clearTimeout(later); later = 0; clearTimeout(pause); if (!open) return; open = ''; picks.replaceChildren(); say.classList.remove('on', 'offer'); }
-  let asked = 0; // every press on the first page shows the next one
-  function offer(again) {
-    later = 0; if (!again && !start()) return; if (document.hidden || me.held || me.fall || picks.children.length || document.querySelector('dialog[open], .bk-menu:not([hidden]), .bk-size:not([hidden])') || say.matches(':focus-within')) { offers(4000); return; }
-    const next = again ? OFFERS.slice(0, -1)[asked++ % (OFFERS.length - 1)] : OFFERS.find(([id]) => !known.includes(id)); if (!next) { hide(); later = -1; return; }
-    const [id, text, buttons, top] = next; learn(id); utter(text()); open = id; say.classList.add('offer');
-    picks.replaceChildren(...buttons().map(([label, run, on]) => { const b = key(label, () => { quiet(); run(); react(id); }, on === undefined ? 'do' : 'set'); if (on !== undefined) b.setAttribute('aria-pressed', on); return b; })); sizes = null; place(); if (top) point(top);
-    if (!still) { if (id === 'scroll' && W > 700) ACTS.beckon[1](); else hop(2, 8); } // on a phone there is no room to walk ahead
-    pause = setTimeout(function end() { if (say.matches(':hover, :focus-within')) { pause = setTimeout(end, 2000); return; } quiet(); if (start()) offers(9000); }, 9000); // enough to read it slowly
+  /* ---------- His one voice ---------- */
+  // One thing at a time. What the reader asked for wins over what the page would like to say, and a joke waits for everybody
+  const RANK = { joke: 1, news: 2, offer: 3, card: 4, read: 5, quiz: 6 }, ASKED = new Set(['card', 'read', 'quiz']);
+  let voice = null, timer = 0, follow = null, line_ = 0;
+  const same = (q) => q && voice?.kind === q;
+  // [words](address) in his sentences becomes a real link. Everything else is only text
+  function rich(text) {
+    const out = []; let at = 0; const plain = (s) => { if (s) out.push(window.keepLatin(s)); };
+    for (const m of String(text).matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) { plain(text.slice(at, m.index)); at = m.index + m[0].length; const a = document.createElement('a'); a.href = m[2]; a.textContent = m[1]; if (/^https:/.test(m[2])) { a.target = '_blank'; a.rel = 'noopener'; a.className = 'out'; } out.push(a); }
+    plain(String(text).slice(at)); return out;
   }
-  // He answers what you chose. The page draws itself again first
-  const ANSWERS = { language: ['Now in English!', 'حالا فارسی حرف می‌زنیم!'], day: ['Good morning!', 'صبح بخیر!'], night: ['Dark now. Good for the evening.', 'تاریک شد. برای شب خوبه.'], small: ['More fits on the page now.', 'حالا بیشتر جا می‌شه.'], medium: ['Just right.', 'همین خوبه.'], large: ['Now even I can read it without glasses!', 'حالا من هم بی‌عینک می‌خونم!'] };
-  function react(id) {
-    const line = id === 'language' ? 'language' : id === 'light' ? (dark() ? 'night' : 'day') : id === 'size' ? document.documentElement.dataset.size : ''; if (!line) return;
-    setTimeout(() => { if (picks.children.length) return; if (start()) { utter(ANSWERS[line]); told = 'start'; offers(12000); clearTimeout(pause); pause = setTimeout(() => { if (!picks.children.length) say.classList.remove('on'); }, 5000); } if (!still && !me.fall) { hop(2, 10); if (line === 'day' || line === 'night') spin_(eyes, T_('scaleY(1)', 'scaleY(.1)', 'scaleY(.1)', 'scaleY(1)'), 700); } }, 260);
+  const key = (text, run, cls = 'do') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = text; b.onclick = (e) => { e.stopPropagation(); run(b); }; return b; };
+  function talk(kind, content, { keys = [], stay = 0 } = {}) {
+    if (me.game && kind !== 'quiz' || voice && RANK[voice.kind] > RANK[kind]) return false;
+    if (voice?.kind === 'read' && kind !== 'read') release(); clearTimeout(timer); const fresh = voice?.kind !== kind; voice = { kind, y: scrollY }; if (kind !== 'card') idle_();
+    say.className = 'mz-say on'; say.dataset.kind = kind; say.style.width = say.style.maxWidth = ''; sizes = null; words.replaceChildren(...(Array.isArray(content) ? content : rich(content))); words.scrollTop = 0; if (kind !== 'read' || fresh) picks.replaceChildren(...keys);
+    place(); if (stay) timer = setTimeout(function end() { if (say.matches(':hover, :focus-within')) { timer = setTimeout(end, 1500); return; } hush(kind); }, stay); return true;
+  }
+  function release() { const f = follow; follow = null; f?.off(); hero.dataset.face === 'read' && feel(''); }
+  function hush(kind) {
+    if (!voice || kind && !same(kind)) return; clearTimeout(timer); const was = voice; voice = null; if (was.kind === 'read') release(); say.classList.remove('on'); picks.replaceChildren(); life('hush', was.kind); settle();
+  }
+  const shut = () => { const b = key('×', () => hush(), 'shut'); b.setAttribute('aria-label', tr('Close', 'بستن')); return b; };
+
+  /* ---------- Code, one line at a time ---------- */
+  // The line lights up in the page. He puts on his glasses and says what it does, down here. “Next” brings the next line into view
+  let back = null, count = null, on = null;
+  function read(source, i, keys) {
+    if (me.game || i < 0 || i >= source.all) return; if (follow && follow !== source) release();
+    const again = follow === source; follow = source; line_ = i; source.light(i); const pair = source.words(i);
+    if (!again || !back?.isConnected) { back = key('', () => read(follow, line_ - 1), 'step'); on = key('', () => read(follow, line_ + 1), 'step'); count = document.createElement('span'); }
+    if (!talk('read', pair?.[fa() ? 1 : 0] || pair?.[1] || '', { keys: [back, count, on, shut()] })) return;
+    if (!back.isConnected) picks.replaceChildren(back, count, on, shut());
+    back.textContent = tr('Back', 'قبلی'); on.textContent = tr('Next', 'بعدی'); count.textContent = tr(`${i + 1} of ${source.all}`, `${num(i + 1)} از ${num(source.all)}`); back.disabled = i === 0; on.disabled = i === source.all - 1;
+    feel(source.feel?.(i) || 'read'); look(source.el); show(source.rect(i)); life('read', source, i); if (keys) on.focus({ preventScroll: true });
+  }
+  const top = () => (parseFloat(getComputedStyle(document.body).paddingTop) || 70) + 12, foot = () => (FLOW.matches && voice && !home ? say.getBoundingClientRect().top : line - lane) - 12;
+  function show(r) { // never under the header, never under his words
+    if (!r) return; const a = top(), b = foot(), d = r.bottom > b ? Math.min(r.bottom - b, r.top - a) : r.top < a ? r.top - a : 0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: still ? 'instant' : 'smooth' });
+  }
+  function place() { // beside him and on his line, on the side with more room. On a small screen book.css puts his words right above the bar
+    if (!voice || FLOW.matches && !home) return; const kind = voice.kind, gap = size / 2 + 13, right = me.x < W / 2, room = Math.min(kind === 'read' ? 700 : kind === 'card' ? 760 : kind === 'quiz' ? 460 : 680, Math.round(Math.max(120, (right ? W - me.x : me.x) - gap - 12)));
+    if (!sizes || Math.abs(room - sizes.room) > 1 && (room < sizes.w || sizes.h > 44)) { say.style.maxWidth = room + 'px'; say.style.width = kind === 'read' ? room + 'px' : ''; sizes = { w: say.offsetWidth, h: say.offsetHeight, room }; } const { w, h } = sizes;
+    say.dataset.side = right ? 'right' : 'left'; say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${(floor - 6 - h - Math.max(0, (lane - 8 - h) / 2)).toFixed(1)}px,0)`;
+  }
+
+  /* ---------- One card for each part: what it is, an example, what to try, how to know it is right ---------- */
+  // From `checklist` (three sentences) and `notes` (an example from daily life) of mirza.json, and `links` where another page helps
+  function section(has) { // the last heading above the reading line that is in the list
+    let id = ''; for (const [, , , q, y] of heads) if (y - scrollY < H * .72 && (!has || has[q])) id = q; return id;
+  }
+  const NOTES = Object.entries(window.SIMPLE?.[page] || {}).map(([name, [en, f]]) => { // 'uncertainty+1' is the second step of that section
+    const [id, n] = name.split('+'), h = book.querySelector(`#${CSS.escape(id)}`)?.querySelector('h2') || book.querySelector(`h2#${CSS.escape(id)}`); let e = h && (h.closest('.step') || h.parentElement); for (let i = 0; e && i < (+n || 0); i++) e = e.nextElementSibling; return { id, el: e, en, f };
+  }).filter((q) => q.el);
+  const note = (id) => { const near = NOTES.filter((q) => q.id === id); return near.findLast((q) => q.el.getBoundingClientRect().top < H * .72) || near[0]; };
+  function briefing() {
+    const own = window.BRIEF?.[page] || {}, all = window.BRIEF?.any || {}; let id = '';
+    const now = reading(); if (now) for (let i = now.i; i >= 0 && !id; i--) id = idOf(now.t.steps[i]?.querySelector('h2')); if (!id) id = section();
+    const lines = own[id] || all[id] || own.page || all.page; return { id, lines: lines?.[fa() ? 1 : 0] };
+  }
+  function card() {
+    const { id, lines } = briefing(), hard = note(id), more = window.LINKS?.[page]?.[id]; if (!lines) return false;
+    const row = (name, text, cls = '') => { const e = document.createElement('span'); e.className = cls; if (name) { const b = document.createElement('b'); b.textContent = name; e.append(b, ' '); } e.append(...rich(text)); return e; };
+    const rows = [row('', lines[0], 'is')]; if (hard) rows.push(row('', hard[fa() ? 'f' : 'en'].join(' '), 'like'));
+    rows.push(row(tr('Try it:', 'امتحان کن:'), lines[1]), row(tr('How do you know it is right?', 'از کجا بفهمی درسته؟'), lines[2])); if (more) rows.push(row('', more[fa() ? 1 : 0], 'more'));
+    return talk('card', rows, { keys: [shut()] });
   }
 
   /* ---------- He is alive ---------- */
@@ -114,8 +148,16 @@ addEventListener('DOMContentLoaded', () => {
   const eyes = hero.querySelector('.eyes'), lip = hero.querySelector('.lip'); let next = 0, acts = [], alone = 0, mine = [];
   body.insertAdjacentHTML('beforeend', '<g class="tea"><path d="M34 27.5h7.4c0 3-1.7 3.4-1.7 5.2s1.4 2.4 1.4 5h-6.8c0-2.6 1.4-3.2 1.4-5S34 30.500 34 27.500Z" fill="#fff" opacity=".55"/><path d="M35 30h5.400c-.4 1.200-1.200 1.600-1.200 2.700 0 1.700 1.200 2.300 1.300 4.300h-5.600c.1-2 1.300-2.600 1.300-4.300 0-1.100-.8-1.500-1.200-2.700Z" fill="#b04a1c"/></g><g class="zz"><path d="M35 8h5l-5 6h5M42-1h4l-4 5h4"/></g>');
   const spin_ = (el, frames, ms, times = 1) => { const a = el.animate(frames, { duration: ms, iterations: times, easing: 'ease-in-out' }); mine.push(a); return a; };
-  const T_ = (...list) => list.map((transform) => ({ transform })), svg = hero.firstChild, tea = hero.querySelector('.tea'), zz = hero.querySelector('.zz');
+  // His faces are in the drawing from the start. A face is one word on the button (feel), and book.css shows the pieces that belong to it
+  body.insertAdjacentHTML('beforeend', `<g class="specs" fill="none" stroke="#e8b64c" stroke-width="1.5"><circle cx="19" cy="19.8" r="4.5"/><circle cx="27" cy="19.8" r="4.5"/><path d="M14.5 19H11.500M31.500 19H34"/></g>
+    <path class="glad" d="M16.4 21.400q2.600-4.600 5.200 0M24.400 21.400q2.600-4.600 5.200 0" fill="none" stroke="#f4efe6" stroke-width="2" stroke-linecap="round"/>
+    <path class="fret" d="M16 17.200L20.600 15.500M25.400 15.500L30 17.200" fill="none" stroke="#f4efe6" stroke-width="1.700" stroke-linecap="round"/><path class="grim" d="M16 15.600L20.800 17.500M25.200 17.500L30 15.600" fill="none" stroke="#f4efe6" stroke-width="1.700" stroke-linecap="round"/>
+    <g class="hand"><path d="M36.500 27Q42 25 42.500 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="42.500" cy="16.500" r="2.600" fill="currentColor"/></g>
+    <g class="dots" fill="currentColor"><circle cx="33" cy="7" r="1.300"/><circle cx="37.500" cy="4.500" r="1.700"/><circle cx="42.500" cy="1.500" r="2.200"/></g>
+    <g class="cap"><path d="M8 12.500Q13 1.500 25 1Q37 1.500 42 13L37.500 12.500Q36 9 33.500 8.500L36 12.500Z" fill="#46669f"/><path d="M7.500 12.800H36.500" stroke="#f4efe6" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="14" r="2.500" fill="#f4efe6"/></g>`);
+  const T_ = (...list) => list.map((transform) => ({ transform })), svg = hero.firstChild, hand = hero.querySelector('.hand'), tea = hero.querySelector('.tea'), zz = hero.querySelector('.zz');
   const blink = () => { if (!still && !document.hidden) eyes.animate(T_('scaleY(1)', 'scaleY(.12)', 'scaleY(1)'), { duration: 170 }); setTimeout(blink, 2200 + Math.random() * 3200); };
+  const idle_ = () => { if (['nap', 'beckon', 'dance', 'copter'].includes(hero.dataset.act)) { stop(); delete hero.dataset.act; } };
   const hop = (n = 1, h = 9) => spin_(svg, T_('none', 'translateY(2px) scale(1.06,.93)', `translateY(${-h}px) scale(.97,1.04)`, 'none'), 360, n);
   const stroll = (dx, wait, then) => { const at0 = me.x; goal = { x: clamp(at0 + dx, size / 2 + 4, W - size / 2 - 4), y: floor }; wake(); setTimeout(() => { if (me.held || me.fall) return; then?.(); setTimeout(() => { goal = spot(); wake(); }, wait); }, 520); };
   const ahead = () => fa() ? -1 : 1; // the way of reading
@@ -123,6 +165,10 @@ addEventListener('DOMContentLoaded', () => {
     beckon: [3400, () => { stroll(ahead() * 60, 1500, () => { me.face = -ahead(); wake(); hop(3, 11); spin_(eyes, T_('none', 'translateX(-3px)', 'translateX(-3px)', 'none'), 1300); }); }],
     look: [2600, () => spin_(eyes, T_('none', 'translateX(3.4px)', 'translateX(3.4px)', 'translateX(-3.4px)', 'translateX(-3.4px)', 'none'), 2500)],
     sip: [4200, () => { spin_(tea, [{ opacity: 0, transform: 'translate(3px,6px)' }, { opacity: 1, transform: 'translate(0,2px)', offset: .15 }, { opacity: 1, transform: 'translate(-9px,-5px) rotate(-24deg)', offset: .4 }, { opacity: 1, transform: 'translate(-9px,-5px) rotate(-30deg)', offset: .58 }, { opacity: 1, transform: 'translate(0,2px)', offset: .8 }, { opacity: 0, transform: 'translate(3px,6px)' }], 4000); spin_(lip, T_('none', 'none', 'none', 'scaleY(1.14)', 'scaleY(.94)', 'none', 'none'), 4000); spin_(eyes, T_('scaleY(1)', 'scaleY(1)', 'scaleY(.2)', 'scaleY(.2)', 'scaleY(1)', 'scaleY(1)'), 4000); }],
+    wave: [2200, () => { hero.classList.add('waving'); spin_(hand, T_('rotate(0)', 'rotate(22deg)', 'rotate(-8deg)', 'rotate(22deg)', 'rotate(0)'), 1900); setTimeout(() => hero.classList.remove('waving'), 2100); }],
+    yawn: [2600, () => { spin_(eyes, T_('none', 'scaleY(.12)', 'scaleY(.12)', 'none'), 2300); spin_(lip, T_('none', 'translateY(1px) scaleY(1.9)', 'translateY(1px) scaleY(1.9)', 'none'), 2300); spin_(svg, T_('none', 'rotate(-6deg)', 'rotate(-6deg)', 'none'), 2300); }],
+    no: [900, () => spin_(svg, T_('none', 'translateX(-4px)', 'translateX(4px)', 'translateX(-3px)', 'none'), 620)],
+    cheer: [1500, () => { hop(3, 16); spin_(lip, T_('none', 'scaleY(1.35)', 'none'), 300, 4); }],
     hop: [1000, () => hop(2, 8)],
     lean: [2200, () => spin_(svg, T_('none', 'rotate(-7deg)', 'rotate(-7deg)', 'rotate(6deg)', 'none'), 2100)],
     dance: [3000, () => { spin_(svg, T_('none', 'translate(-6px,-3px) rotate(-9deg)', 'none', 'translate(6px,-3px) rotate(9deg)', 'none'), 720, 4); spin_(lip, T_('none', 'scaleY(1.2)', 'none'), 360, 8); }],
@@ -131,65 +177,37 @@ addEventListener('DOMContentLoaded', () => {
     sneeze: [1700, () => { spin_(svg, [{ transform: 'none' }, { transform: 'rotate(-9deg)', offset: .6 }, { transform: 'translateX(-5px) rotate(15deg)', offset: .68 }, { transform: 'none' }], 1600); spin_(lip, [{ transform: 'none' }, { transform: 'scaleY(.9)', offset: .6 }, { transform: 'scaleY(1.9)', offset: .68 }, { transform: 'scaleY(.8)', offset: .8 }, { transform: 'none' }], 1600); }],
     nap: [8000, () => { spin_(svg, [{ transform: 'none' }, { transform: 'translateY(3px) scale(1.05,.92)', offset: .1 }, { transform: 'translateY(3px) scale(1.05,.94)', offset: .94 }, { transform: 'none' }], 7800); spin_(eyes, [{ transform: 'none' }, { transform: 'scaleY(.1)', offset: .08 }, { transform: 'scaleY(.1)', offset: .95 }, { transform: 'none' }], 7800); spin_(zz, [{ opacity: 0, transform: 'none' }, { opacity: 1, offset: .3 }, { opacity: 0, transform: 'translate(4px,-9px)' }], 2400, 3); }],
   };
-  const free = () => ready && !frame && !me.game && !me.held && !me.fall && !picks.children.length && !document.hidden && !hero.hidden;
+  const free = () => ready && !frame && !me.game && !me.held && !me.fall && !voice && !document.hidden && !hero.hidden;
   function stop() { for (const a of mine) a.cancel(); mine = []; }
-  function live() { // choose the next act. More on the first page, less beside a text
-    clearTimeout(next); if (still) return; const small = !home, rest = home ? 2400 + Math.random() * 2600 : 6500 + Math.random() * 6500;
+  function act(name) { if (still || !ACTS[name] || me.held || me.fall) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
+  function live() { // choose the next act. More on the first page, few and small beside a text
+    clearTimeout(next); if (still) return; const late = PAGE.classList.contains('mz-late'), rest = home ? 2600 + Math.random() * 2600 : 13000 + Math.random() * 14000;
     next = setTimeout(() => {
-      if (!free()) { live(); return; } mine = []; alone++; if (!acts.length) acts = (small ? ['look', 'sip', 'lean', 'look', 'hop', 'sneeze'] : ['look', 'sip', 'dance', 'copter', 'lean', 'flip', 'sneeze', 'hop']).sort(() => Math.random() - .5);
-      const name = home && alone % 4 === 2 ? 'beckon' : alone > (small ? 7 : 14) && alone % 4 === 0 ? 'nap' : acts.pop(), [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms);
+      if (!free()) { live(); return; } alone++; if (!acts.length) acts = (home ? ['look', 'sip', 'dance', 'copter', 'lean', 'flip', 'sneeze', 'hop'] : ['look', 'sip', late ? 'yawn' : 'lean', 'sneeze']).sort(() => Math.random() - .5);
+      act(home && alone % 4 === 2 ? 'beckon' : alone > (home ? 14 : 7) && alone % 4 === 0 ? 'nap' : acts.pop());
     }, rest);
   }
-  addEventListener('scroll', () => { alone = 0; if (hero.dataset.act === 'nap') { stop(); live(); } }, { passive: true });
+  addEventListener('scroll', () => { alone = 0; if (hero.dataset.act === 'nap') { stop(); delete hero.dataset.act; live(); } }, { passive: true });
   if (!still) { setTimeout(blink, 1500); live(); }
+
+  /* ---------- His faces ---------- */
+  let faced = 0;
+  function feel(face = '', ms = 0) { clearTimeout(faced); if (face) hero.dataset.face = face; else delete hero.dataset.face; if (ms) faced = setTimeout(() => feel(follow ? 'read' : ''), ms); }
+  // He looks at what you touched. This moves two small shapes, once
+  function look(at) {
+    if (still) return; const r = at.getBoundingClientRect ? at.getBoundingClientRect() : { left: at.x, width: 0, top: at.y, height: 0 }, dx = r.left + r.width / 2 - me.x, dy = r.top + r.height / 2 - me.y;
+    eyes.style.translate = `${(clamp(dx / 260, -1, 1) * 2.6 * me.face).toFixed(1)}px ${(clamp(dy / 400, -1, 1) * 1.6).toFixed(1)}px`; clearTimeout(looked); looked = setTimeout(() => { eyes.style.translate = ''; }, 1600);
+  } let looked = 0;
+  addEventListener('pointerdown', (e) => { if (!me.game && !hero.contains(e.target)) look({ x: e.clientX, y: e.clientY }); }, { passive: true });
 
   /* ---------- Fast scrolling: he puts on his headband and runs, as in the running part of Arash's own site ---------- */
   for (const b of document.querySelectorAll('.mz .body')) b.insertAdjacentHTML('beforeend', '<g class="band"><rect x="6.6" y="11" width="30.8" height="3"/><path d="M7 12.4Q2 11-4 13M7 12.8Q3 15-2 18"/></g>');
-  const run = document.documentElement.classList; let y0 = scrollY, t0 = 0, rested = 0;
+  const run = PAGE.classList; let y0 = scrollY, t0 = 0, rested = 0;
   addEventListener('scroll', () => { // only a class changes here, so it costs nothing while the page moves
     const t = performance.now(), dt = t - t0; if (dt < 40) return; const speed = Math.abs(scrollY - y0) / dt * 1000; y0 = scrollY; t0 = t;
     if (dt < 250 && speed > H * 2.2 && !me.game) { if (!run.contains('running')) run.add('running'); clearTimeout(rested); rested = setTimeout(() => run.remove('running'), 900); wake(); }
   }, { passive: true });
 
-  /* ---------- What he says ---------- */
-  let told = '', timer = 0, at = null;
-  const hide = () => { if (picks.children.length) return; say.classList.remove('on'); };
-  function tell(text, stay = 0) { clearTimeout(timer); at = null; say.classList.remove('quiz', 'brief', 'lane', 'offer'); say.style.maxWidth = ''; sizes = null; words.textContent = text; picks.replaceChildren(); say.classList.toggle('on', !!text); place(); if (stay) timer = setTimeout(hide, stay); }
-  // What he says while you read stays on his own strip of the ground, never on the text
-  const aside = (text) => { tell(text); say.classList.add('lane'); sizes = null; place(); };
-  // Where you read code, he stands beside the line he explains (code.js, lesson.js) and not on his own. There is only one Mirza, and he speaks of what is in front of you
-  let away = null; const inside = new Set(), PAGE = document.documentElement.classList;
-  const seen = new IntersectionObserver((list) => {
-    for (const e of list) e.isIntersecting ? inside.add(e.target) : inside.delete(e.target); const now = [...inside].filter((e) => e.checkVisibility?.() ?? true).at(-1) || null; if (now === away) return;
-    away?.classList.remove('with-mirza'); away = now; away?.classList.add('with-mirza'); PAGE.toggle('mz-away', !!away); if (!picks.children.length && !me.game) { told = '?'; if (away) hide(); } settle();
-  }, { rootMargin: '-32% 0px -32% 0px' });
-  const watch = () => { seen.disconnect(); inside.clear(); for (const e of document.querySelectorAll('[data-mirza]')) seen.observe(e); };
-  watch(); addEventListener('mirza:cards', watch); FLOW.addEventListener('change', () => setTimeout(watch));
-  function speak() {
-    if (picks.children.length || me.game) return; if (away) { hide(); return; }
-    if (start()) { greet(); return; } if (FLOW.matches && !home) { aloud(); return; }
-    const p = scrollY / long, k = p < .004 ? 0 : p > .985 ? 2 : 1, jokes = window.JOKES?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, id = k === 1 ? section(jokes) : '', key = 'g' + k + id;
-    const line = k === 0 ? (jokes.hello || window.JOKES?.any?.hello)?.[fa() ? 1 : 0] : k === 2 ? (jokes.end || window.JOKES?.any?.end)?.[fa() ? 1 : 0] : jokes[id]?.[fa() ? 1 : 0];
-    if (told !== key) { told = key; if (k === 2) finished(); if (line) aside(line); else hide(); }
-  }
-  // On a small screen he waits in the bar. He speaks when you press him; his notes and jokes stand in the text itself
-  let part = null;
-  function aloud() {
-    if (scrollY / long > .985 && part !== 'end') { part = 'end'; finished(); }
-    const id = section(); if (part !== 'end' && id !== part) { if (part !== null) spin(hero.firstChild, [{ transform: 'none' }, { transform: 'translateY(-7px)' }, { transform: 'none' }], 320); part = id; } // a small hop: a new part begins
-  }
-  function place() {
-    if (FLOW.matches && !(home && say.classList.contains('lane'))) return; // book.css puts his words above the bar
-    if (say.classList.contains('lane')) { // beside him, on the side with more room
-      const gap = size / 2 + 13, right = me.x < W / 2, room = Math.min(680, Math.round(Math.max(120, (right ? W - me.x : me.x) - gap - 12))), y = floor - 1;
-      if (!sizes || room < sizes.w || (room > sizes.room && sizes.h > 44)) { say.style.maxWidth = room + 'px'; sizes = { w: say.offsetWidth, h: say.offsetHeight, room }; } const { w, h } = sizes;
-      say.dataset.side = right ? 'right' : 'left'; say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${(y - 5 - h - Math.max(0, (lane - 8 - h) / 2)).toFixed(1)}px,0)`; return;
-    }
-    const r = at ? at() : { x: me.x, y: me.y }, w = say.offsetWidth, h = say.offsetHeight, gap = size / 2 + 13, room = [r.x + gap + w < W - 8, r.x - gap - w > 8], right = fa() ? !room[1] && room[0] : room[0] || !room[1]; let x = right ? r.x + gap : r.x - gap - w, y = r.y - Math.max(h + 6, size * .5 + h / 2); const over = !room[0] && !room[1];
-    if (over) { x = clamp(r.x - w / 2, 8, W - w - 8); y = r.y - size * 1.2 - h - 8; } say.dataset.side = over ? 'over' : right ? 'right' : 'left'; say.style.transform = `translate3d(${x.toFixed(1)}px,${Math.max(8, y).toFixed(1)}px,0)`;
-  }
-
-  /* ---------- Tricks: every click is a different one ---------- */
   const spin = (el, frames, ms) => still ? null : el.animate(frames, { duration: ms, easing: 'cubic-bezier(.3,.1,.3,1)' });
   const TRICKS = [
     [(e) => spin(e, [{ transform: 'none' }, { transform: 'translateY(6px) scale(1.12,.84)', offset: .15 }, { transform: 'translateY(-90px) scale(.94,1.08)', offset: .5 }, { transform: 'translateY(4px) scale(1.1,.88)', offset: .88 }, { transform: 'none' }], 820), 'Almost touched the stars!', 'یه ذره مونده بود دستم به ستاره‌ها برسه!'],
@@ -199,58 +217,33 @@ addEventListener('DOMContentLoaded', () => {
     [(e) => spin(e, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ transform: `translateX(${i % 2 ? 9 : i % 4 ? -9 : 0}px) translateY(${i % 2 ? -7 : 0}px) rotate(${i % 2 ? 9 : i % 4 ? -9 : 0}deg)` })), 1900), 'This is how a double helix dances.', 'مارپیچ دوتایی این‌جوری می‌رقصه.'],
     [(e) => spin(e, [{ transform: 'none' }, { transform: 'scale(3)', offset: .25 }, { transform: 'scale(3)', offset: .7 }, { transform: 'none' }], 1800), 'Overexpressed. Give me a second.', 'زیادی بیان شدم! یه لحظه صبر کن.'],
   ];
-  /* ---------- A click: one trick, and the briefing of the section you are reading (the checklists in mirza.json) ---------- */
-  function section(has) { // the last heading above the reading line that is in the list
-    let id = ''; for (const [, , , q, y] of heads) if (y - scrollY < H * .72 && (!has || has[q])) id = q; return id;
-  }
-  function briefing() {
-    const page = window.BRIEF?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, any = window.BRIEF?.any || {}; let id = '';
-    const now = reading(); if (now) for (let i = now.i; i >= 0 && !id; i--) id = idOf(now.t.steps[i]?.querySelector('h2'));
-    if (!id) for (const h of parts()) if (h.getBoundingClientRect().top < H * .72) id = idOf(h);
-    const lines = page[id] || any[id] || page.page || any.page; return lines ? lines[fa() ? 1 : 0] : null;
-  }
-  /* ---------- His notes under the hard passages (the notes in mirza.json) ---------- */
-  const NOTES = window.SIMPLE?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, cards = [], both = (en, f, cls = '') => `<p class="${cls}" lang="en">${en}</p><p class="${cls}" lang="fa">${window.keepLatin(f)}</p>`;
-  for (const [key, [en, f]] of Object.entries(NOTES)) { // 'uncertainty+1' is the second step of that section
-    const [id, n] = key.split('+'), h = book.querySelector(`#${CSS.escape(id)}`)?.querySelector('h2') || book.querySelector(`h2#${CSS.escape(id)}`); if (!h) continue; let e = h.closest('.step') || h.parentElement; for (let i = 0; i < (+n || 0); i++) e = e.nextElementSibling; if (!e) continue;
-    const card = document.createElement('div'); card.className = 'mz-note'; card.innerHTML = `${window.MIRZA_STANDING}<div>${both(en[0], f[0], 'plainly')}</div><details${FLOW.matches ? '' : ' open'}><summary><span class="more"><span lang="en">Show me an example</span><span lang="fa">نشونم بده</span></span><span class="less"><span lang="en">Close</span><span lang="fa">بستن</span></span></summary>${both(en[1], f[1])}</details>`;
-    const last = [...e.children].find((q) => q.matches('.bench-view')); last ? last.before(card) : e.append(card); cards.push({ id, card, en, f });
-  }
-  FLOW.addEventListener('change', () => { for (const { card } of cards) card.querySelector('details').open = !FLOW.matches; told = ''; say.classList.remove('on'); ready = false; measure(); });
-  // His jokes stand at the end of their section on a small screen. On a wide one he tells them himself
-  const JOKES = window.JOKES?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {};
-  if (!home) for (const [id, pair] of Object.entries(JOKES)) {
-    const h = [...book.querySelectorAll('h2')].find((q) => idOf(q) === id); if (!h || h.closest('details, .code-pack, .papers')) continue; let e = h.closest('.step') || h.parentElement; if (e.matches('.step')) while (e.nextElementSibling?.matches('.step') && !e.nextElementSibling.querySelector('h2')) e = e.nextElementSibling;
-    const row = document.createElement('div'); row.className = 'mz-joke'; row.innerHTML = window.MIRZA_STANDING + both(pair[0], pair[1]); e.append(row);
-  }
-  let turn = 0;
-  // On the first page he shows one thing the page can do. In a lesson he says the part you are reading in plain words, and the checklist is one press away. Nothing else
-  function trick(el) {
-    const [go, en, f] = TRICKS[turn++ % TRICKS.length]; quiet(); picks.replaceChildren(); go(el); if (home) { told = '?'; offer(true); return; }
-    const check = briefing(), id = section(), near = cards.filter((q) => q.id === id), card = near.findLast((q) => q.card.getBoundingClientRect().top < H * .9) || near[0]; tell(''); told = '?'; if (!card && !check) { tell(tr(en, f), 4000); return; } say.classList.add('on', 'brief'); PAGE.add('mz-asked');
-    const row = (name, text) => { const e = document.createElement('span'); if (name) { const b = document.createElement('b'); b.textContent = name; e.append(b, ' '); } e.append(window.keepLatin(text)); return e; };
-    const plain = () => card ? card[fa() ? 'f' : 'en'].map((q, i) => row(i ? tr('For example', 'مثلا') : '', q)) : [row('', check[0]), row(tr('Try', 'امتحان کن'), check[1])], list = () => check.map((q, i) => row([tr('Aim', 'هدف'), tr('Do', 'انجام بده'), tr('Check', 'بررسی کن')][i], q));
-    const choice = (text, run) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = (e) => { e.stopPropagation(); run(); }; return b; }, shut = choice('×', calm); shut.className = 'shut'; shut.setAttribute('aria-label', tr('Close', 'بستن'));
-    const show = (first) => { words.replaceChildren(...(first ? plain() : list())); words.scrollTop = 0; other.textContent = first ? tr('Checklist', 'چک‌لیست') : tr('In plain words', 'ساده بگو'); other.onclick = (e) => { e.stopPropagation(); show(!first); }; place(); }, other = choice('', () => {}); other.className = 'other'; other.hidden = !check;
-    const r = card?.card.getBoundingClientRect(), open_ = r && r.top > 60 && r.bottom < H && !FLOW.matches; // his note is on the screen already: say the other thing
-    picks.append(other, shut); show(!(open_ && check));
-  }
-  document.addEventListener('click', (e) => { if (e.target.closest?.('.mz-card .who') && !me.game) { e.stopPropagation(); trick(hero.firstChild); } }, true); // the Mirza beside the code answers too
-  ask.onclick = (e) => { e.stopPropagation(); if (say.classList.contains('brief') && say.classList.contains('on')) calm(); else if (!me.game) trick(hero.firstChild); };
-  function calm() { quiet(); PAGE.remove('mz-asked'); if (!picks.children.length) return; picks.replaceChildren(); say.classList.remove('on'); told = ''; at = null; settle(); }
+
+  /* ---------- A press, a throw, and the end of a conversation ---------- */
+  const pressed = () => { if (me.game) return; life('press'); };
+  ask.onclick = (e) => { e.stopPropagation(); pressed(); };
   let from = null;
   hero.addEventListener('pointerdown', (e) => { if (me.game || e.button || FLOW.matches) return; from = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, id: e.pointerId }; hero.setPointerCapture(e.pointerId); });
-  hero.addEventListener('pointermove', (e) => { if (!from) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; calm(); hide(); hero.classList.add('held'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
+  hero.addEventListener('pointermove', (e) => { if (!from) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; hush(); hero.classList.add('held'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
   const drop = () => { if (me.held) { me.held = false; hero.classList.remove('held'); me.fall = { x: clamp(from.vx, -1600, 1600), y: clamp(from.vy, -1700, 1700) }; hero.dataset.thrown = '1'; setTimeout(() => delete hero.dataset.thrown, 60); wake(); } from = null; };
   hero.addEventListener('pointerup', drop); hero.addEventListener('pointercancel', drop);
-  hero.addEventListener('click', () => { if (!hero.dataset.thrown && !me.game) trick(hero.firstChild); });
-  addEventListener('click', (e) => { if (!say.contains(e.target) && !hero.contains(e.target)) calm(); });
+  hero.addEventListener('click', (e) => { e.stopPropagation(); if (!hero.dataset.thrown) pressed(); });
+  addEventListener('click', (e) => { if (voice && !me.game && !say.contains(e.target) && !follow?.el.contains(e.target)) hush(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && voice && !me.game) hush(); });
+  // Reading always wins: when the reader scrolls on, he stops talking. Only the walk through code stays while its code is on the screen
+  addEventListener('scroll', () => { if (voice && !me.game && voice.kind !== 'read' && Math.abs(scrollY - voice.y) > (ASKED.has(voice.kind) ? H * .3 : 30)) hush(); settle(); if (home && !me.game) goal = spot(); wake(); }, { passive: true });
+
+  /* ---------- What the other scripts may ask of him ---------- */
+  let life = () => {}; const cue = (text) => { ask.classList.toggle('cue', !!text); ask.textContent = text || tr('Explain', 'ساده بگو'); };
+  window.mirza = { talk, hush, read, card, feel, act, look, cue, section, note, rich, key, still, home, page, fa, tr, num, any, TRICKS, trick: (i) => { TRICKS[i % TRICKS.length][0](svg); return TRICKS[i % TRICKS.length][fa() ? 2 : 1]; }, hop, wide: () => !FLOW.matches,
+    get voice() { return voice?.kind || ''; }, get playing() { return me.game; }, get busy() { return me.held || !!me.fall || me.game; }, get at() { return clamp(scrollY / long); }, get seen() { return heads.filter(([, , , , y]) => y - scrollY < H * .72).length; }, get heads() { return heads.map(([, , name, id, y]) => ({ name, id, y })); }, onlife(run) { life = run; }, measure };
 
   /* ---------- The games live in games.js and borrow his body and his voice ---------- */
-  const { finished, hunt, odd } = window.patoqGames({ me, hero, say, words, picks, home, still, tr, fa, num, any, clamp, mix, spin, pose, wake: arrive, calm, hide, place, room: () => ({ W, H, floor: line, size }), tell: (text, stay, from) => { tell(text, stay); at = from || null; told = '?'; } });
+  Object.assign(window.mirza, window.patoqGames({ me, hero, say, words, picks, home, still, tr, fa, num, any, clamp, mix, spin, pose, rich, feel, act, wake: arrive, calm: () => hush(), hide: () => hush(), place: () => { sizes = null; place(); }, room: () => ({ W, H, floor: line, size }), tell: (text, stay) => talk('quiz', text, { stay, keys: [] }) }));
 
-  function change() { hero.setAttribute('aria-label', tr('Ask Mirza', 'از میرزا بپرس')); ask.textContent = tr('Explain', 'ساده بگو'); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; } picks.replaceChildren(); say.classList.remove('on'); told = ''; ready = false; measure(); }
-  // Reading always wins: a bubble with buttons closes by itself when the reader scrolls on
-  let since = scrollY; new MutationObserver(() => { since = scrollY; }).observe(picks, { childList: true });
-  addEventListener('scroll', () => { if (!me.game && picks.children.length && Math.abs(scrollY - since) > H * .3) { picks.replaceChildren(); hide(); } calm(); settle(); wake(); }, { passive: true }); addEventListener('resize', measure); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
+  function change() {
+    hero.setAttribute('aria-label', tr('Ask Mirza', 'از میرزا بپرس')); cue(''); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; }
+    const f = follow, i = line_; measure(); if (f) read(f, i); else hush();
+  }
+  FLOW.addEventListener('change', () => { hush(); ready = false; measure(); }); addEventListener('resize', measure); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
+  dispatchEvent(new Event('mirza:ready'));
 });

@@ -241,5 +241,89 @@
     "بمیره"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "guess",
+  "name": {
+   "en": "How small is small?",
+   "fa": "چقدر ریزه؟"
+  },
+  "start": {
+   "en": "My eyes are two lamps, so I have to calculate.",
+   "fa": "چشم‌های من دو تا لامپن، پس باید حساب کنم."
+  },
+  "end": {
+   "en": "Before you trust a map, know how big one of its dots is.",
+   "fa": "قبل از اعتماد به نقشه، ببین هر نقطه‌اش چقدر بزرگه."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "A spot is 55 micrometres wide, a cell 10. Tightly packed, how many cells could lie under one spot?",
+     "fa": "یه نقطه ۵۵ میکرومتر پهنا داره، یه سلول ۱۰. اگه تنگ هم باشن، زیر یه نقطه چند تا سلول جا می‌شه؟"
+    },
+    "from": 1,
+    "to": 100,
+    "step": 1,
+    "answer": 30,
+    "near": 8,
+    "unit": {
+     "en": "cells",
+     "fa": "سلول"
+    },
+    "why": {
+     "en": "In real tissue it is often one to ten.",
+     "fa": "توی بافت واقعی بیشتر وقت‌ها یک تا ده تاست."
+    }
+   },
+   {
+    "ask": {
+     "en": "A cell is 20 micrometres wide, a pixel half a micrometre. How many pixels wide is the cell?",
+     "fa": "یه سلول ۲۰ میکرومتر پهنا داره و هر پیکسل نیم میکرومتره. سلول چند پیکسله؟"
+    },
+    "from": 5,
+    "to": 100,
+    "step": 1,
+    "answer": 40,
+    "near": 3,
+    "unit": {
+     "en": "pixels",
+     "fa": "پیکسل"
+    },
+    "why": {
+     "en": "So tiles must look at least that far past their edge.",
+     "fa": "پس هر تکه باید دست‌کم همین‌قدر اون‌ور لبه‌اش رو ببینه."
+    }
+   },
+   {
+    "ask": {
+     "en": "Spots 55 wide stand 100 apart, like honeycomb. What share of the tissue lies under them?",
+     "fa": "نقطه‌های ۵۵ میکرومتری، مثل کندو، ۱۰۰ تا از هم فاصله دارن. چند درصد بافت زیرشونه؟"
+    },
+    "from": 1,
+    "to": 100,
+    "step": 1,
+    "answer": 27,
+    "near": 8,
+    "unit": {
+     "en": "%",
+     "fa": "درصد"
+    },
+    "why": {
+     "en": "Three quarters are never seen!",
+     "fa": "سه چهارمش اصلا دیده نمی‌شه!"
+    }
+   }
+  ]
+ },
+ "links": {
+  "why-space": {
+   "en": "The table without the map: [single cells](omics-data.html#transcriptomics).",
+   "fa": "جدول بدون نقشه: [تک‌سلولی](omics-data.html#transcriptomics)."
+  },
+  "first-python": {
+   "en": "Nine ideas are enough: [Read Python](python.html).",
+   "fa": "نه تا ایده بسه: [پایتون رو بخون](python.html)."
+  }
+ }
 }

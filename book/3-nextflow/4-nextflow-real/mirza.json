@@ -255,5 +255,104 @@
     "سوالی که کسی نپرسیده"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "order",
+  "name": {
+   "en": "It broke! What first?",
+   "fa": "خراب شد! اول چی؟"
+  },
+  "start": {
+   "en": "Tea first. That one does not count.",
+   "fa": "اول چایی. اون حساب نیست!"
+  },
+  "end": {
+   "en": "Cheap looks first, expensive ones later.",
+   "fa": "اول نگاه‌های ارزون، بعد گرون‌ها."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "The screen is red. In which order?",
+     "fa": "صفحه قرمز شده. به چه ترتیبی؟"
+    },
+    "steps": {
+     "en": [
+      "Read the first error",
+      "Open the work folder it names",
+      "Fix one thing",
+      "Run again with -resume"
+     ],
+     "fa": [
+      "اولین خطا رو بخون",
+      "پوشه work که اسم برده رو باز کن",
+      "یه چیز رو درست کن",
+      "با -resume دوباره اجرا کن"
+     ]
+    },
+    "why": {
+     "en": "One thing at a time. Fix three, and you never know which it was.",
+     "fa": "هر بار یه چیز. سه تا رو با هم درست کنی، نمی‌فهمی کدوم بود."
+    }
+   },
+   {
+    "ask": {
+     "en": "A borrowed pipeline, and your own samples",
+     "fa": "یه پایپ‌لاین قرضی و نمونه‌های خودت"
+    },
+    "steps": {
+     "en": [
+      "Run the test profile",
+      "Write your sample table",
+      "Run it with your data",
+      "Open the MultiQC report"
+     ],
+     "fa": [
+      "پروفایل test رو اجرا کن",
+      "جدول نمونه‌هات رو بنویس",
+      "با داده خودت اجراش کن",
+      "گزارش MultiQC رو باز کن"
+     ]
+    },
+    "why": {
+     "en": "If the test fails, it is the computer and not your samples.",
+     "fa": "اگه تست خراب شد، از کامپیوتره نه از نمونه‌هات."
+    }
+   },
+   {
+    "ask": {
+     "en": "One huge sample is killed again and again",
+     "fa": "یه نمونه گنده هی کشته می‌شه"
+    },
+    "steps": {
+     "en": [
+      "See exit code 137",
+      "Suspect the memory",
+      "Ask for more with task.attempt",
+      "Set a ceiling with resourceLimits"
+     ],
+     "fa": [
+      "کد خروج ۱۳۷ رو ببین",
+      "به حافظه شک کن",
+      "با task.attempt بیشتر بخواه",
+      "با resourceLimits سقف بذار"
+     ]
+    },
+    "why": {
+     "en": "Only the one that failed gets more.",
+     "fa": "فقط به همونی که افتاد بیشتر می‌دیم."
+    }
+   }
+  ]
+ },
+ "links": {
+  "samplesheet": {
+   "en": "The shelf we borrow from: [nf-core](https://nf-co.re/pipelines).",
+   "fa": "قفسه‌ای که ازش قرض می‌گیریم: [nf-core](https://nf-co.re/pipelines)."
+  },
+  "memory": {
+   "en": "Repair a process first in small: [here](bash-groovy.html#repair-a-process).",
+   "fa": "اول یه پروسه کوچیک رو تعمیر کن: [اینجا](bash-groovy.html#repair-a-process)."
+  }
+ }
 }

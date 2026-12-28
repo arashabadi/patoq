@@ -30,7 +30,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[Two traps wait for people and for agents that come from Python. `counts[-1]` is the last one in Python; in R it means everything without the first. And `1:n - 1` first makes 1 to n and then takes one away from each, so it begins at 0. Most people mean `1:(n - 1)`.]{lang=en} [دو تا تله منتظر آدم‌ها و ایجنت‌هاییه که از پایتون میان. `counts[-1]` توی پایتون آخریه؛ توی R یعنی همه به جز اولی. و `1:n - 1` اول ۱ تا n رو می‌سازه و بعد از هرکدوم یکی کم می‌کنه، پس از صفر شروع می‌شه. بیشتر آدم‌ها منظورشون `1:(n - 1)` هست.]{lang=fa}
+[Two traps wait for people who come from Python, and for AI. `counts[-1]` is the last one in Python; in R it means everything without the first. And `1:n - 1` first makes 1 to n and then takes one away from each, so it begins at 0. Most people mean `1:(n - 1)`.]{lang=en} [دو تا تله منتظر کساییه که از پایتون میان، و منتظر هوش مصنوعی. `counts[-1]` توی پایتون آخریه؛ توی R یعنی همه به جز اولی. و `1:n - 1` اول ۱ تا n رو می‌سازه و بعد از هرکدوم یکی کم می‌کنه، پس از صفر شروع می‌شه. بیشتر آدم‌ها منظورشون `1:(n - 1)` هست.]{lang=fa}
 
 :::
 

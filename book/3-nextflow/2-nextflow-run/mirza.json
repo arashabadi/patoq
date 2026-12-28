@@ -397,5 +397,108 @@
     "که جا کمتر بگیره"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "guess",
+  "name": {
+   "en": "Count before you run",
+   "fa": "قبل از اجرا بشمار"
+  },
+  "start": {
+   "en": "How many tasks will run? If you know that, half of the mistakes are caught.",
+   "fa": "چند تا کار اجرا می‌شه؟ این رو بدونی، نصف اشتباه‌ها رو گرفتی."
+  },
+  "end": {
+   "en": "Count first. If the screen says something else, stop and look.",
+   "fa": "اول بشمار. اگه صفحه چیز دیگه گفت، بایست و نگاه کن."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "Three greetings, one step. How many tasks?",
+     "fa": "سه تا سلام، یه قدم. چند تا کار اجرا می‌شه؟"
+    },
+    "from": 1,
+    "to": 20,
+    "step": 1,
+    "answer": 3,
+    "near": 0,
+    "unit": {
+     "en": "tasks",
+     "fa": "کار"
+    },
+    "why": {
+     "en": "One for each greeting.",
+     "fa": "برای هر سلام یکی."
+    }
+   },
+   {
+    "ask": {
+     "en": "Now five greetings. Three were done before, and you wrote -resume.",
+     "fa": "حالا پنج تا سلام. سه تاش قبلا انجام شده و -resume زدی."
+    },
+    "from": 1,
+    "to": 20,
+    "step": 1,
+    "answer": 2,
+    "near": 0,
+    "unit": {
+     "en": "tasks",
+     "fa": "کار"
+    },
+    "why": {
+     "en": "It remembers. Like me!",
+     "fa": "یادش می‌مونه. مثل من!"
+    }
+   },
+   {
+    "ask": {
+     "en": "Three greetings, four steps. The last two steps wait for everyone and run once.",
+     "fa": "سه تا سلام، چهار قدم. دو قدم آخر منتظر همه می‌مونن و یه بار اجرا می‌شن."
+    },
+    "from": 1,
+    "to": 20,
+    "step": 1,
+    "answer": 8,
+    "near": 0,
+    "unit": {
+     "en": "tasks",
+     "fa": "کار"
+    },
+    "why": {
+     "en": "3 + 3 + 1 + 1.",
+     "fa": "۳ + ۳ + ۱ + ۱."
+    }
+   },
+   {
+    "ask": {
+     "en": "The same four steps with five greetings, from the beginning.",
+     "fa": "همون چهار قدم با پنج تا سلام، از اول اول."
+    },
+    "from": 1,
+    "to": 20,
+    "step": 1,
+    "answer": 12,
+    "near": 0,
+    "unit": {
+     "en": "tasks",
+     "fa": "کار"
+    },
+    "why": {
+     "en": "5 + 5 + 1 + 1.",
+     "fa": "۵ + ۵ + ۱ + ۱."
+    }
+   }
+  ]
+ },
+ "links": {
+  "hello": {
+   "en": "What a step and a channel are: [the five words](nextflow-intro.html#five-words).",
+   "fa": "قدم و کانال یعنی چی؟ [پنج تا کلمه](nextflow-intro.html#five-words)."
+  },
+  "settings": {
+   "en": "What Docker does here: [a room in a box](conda-docker.html#first-box).",
+   "fa": "داکر اینجا چی کار می‌کنه؟ [اتاقی توی جعبه](conda-docker.html#first-box)."
+  }
+ }
 }

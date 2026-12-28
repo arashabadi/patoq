@@ -9,12 +9,12 @@
   "en": [
    "Make the mitochondria limit stricter: 0.05 instead of 0.20.",
    "Three of four cells are gone, and donor B has none left. The table with the means looks as tidy as before.",
-   "A limit from a paper is not a law of nature. An agent copies such numbers from other studies, so look at what yours throws away."
+   "A limit from a paper is not a law of nature. AI copies such numbers from other studies, so look at what yours throws away."
   ],
   "fa": [
    "حد میتوکندری رو سخت‌تر کن: ۰٫۰۵ به‌جای ۰٫۲۰.",
    "سه تا از چهار سلول رفتن و از اهداکننده B هیچی نمونده. جدول میانگین‌ها به همون مرتبی قبله.",
-   "عدد یه مقاله، قانون طبیعت نیست. ایجنت این عددها رو از مطالعه‌های دیگه برمی‌داره، پس ببین مال تو چی رو دور می‌ریزه."
+   "عدد یه مقاله، قانون طبیعت نیست. هوش مصنوعی این عددها رو از مطالعه‌های دیگه برمی‌داره، پس ببین مال تو چی رو دور می‌ریزه."
   ]
  },
  {
@@ -27,12 +27,12 @@
   "en": [
    "Let the second treated mouse agree: 9 and 9 instead of 2 and 2.",
    "Now m1 is 9.67 and m2 is 9.00. The mean of the cells is 9.50 and the mean of the mice 9.33, both against 5.25.",
-   "When both ways agree, you may trust the result more. Ask an agent for the second way, not for a longer explanation of the first."
+   "When both ways agree, you may trust the result more. Ask the AI for the second way, not for a longer explanation of the first."
   ],
   "fa": [
    "بذار موش دوم هم موافق باشه: ۹ و ۹ به‌جای ۲ و ۲.",
    "حالا m1 می‌شه ۹٫۶۷ و m2 می‌شه ۹٫۰۰. میانگین سلول‌ها ۹٫۵۰ و میانگین موش‌ها ۹٫۳۳، هر دو در برابر ۵٫۲۵.",
-   "وقتی دو راه به یه جا می‌رسن، بیشتر می‌تونی به نتیجه اعتماد کنی. از ایجنت راه دوم رو بخواه، نه توضیح بلندتر راه اول."
+   "وقتی دو راه به یه جا می‌رسن، بیشتر می‌تونی به نتیجه اعتماد کنی. از هوش مصنوعی راه دوم رو بخواه، نه توضیح بلندتر راه اول."
   ]
  },
  {

@@ -12,7 +12,7 @@ page-layout: custom
 
 # [Can you learn to read Python in half an hour?]{lang=en} [می‌شه توی نیم ساعت خوندن پایتون رو یاد گرفت؟]{lang=fa}
 
-[To read it, yes. Nine ideas carry most of the code that an agent writes for you. You need no background, and you do not have to install anything. Press “Next” under each picture and watch one line at a time.]{lang=en} [خوندنش رو آره. ۹ تا ایده، بیشتر کدی رو می‌سازن که ایجنت برات می‌نویسه. هیچ پیش‌زمینه‌ای لازم نداری و چیزی هم نصب نمی‌کنی. زیر هر عکس «بعدی» رو بزن و خط به خط نگاه کن.]{lang=fa}
+[To read it, yes. Nine ideas carry most of the code that AI writes for you. You need no background, and you do not have to install anything. Press a line of the code, and Mirza tells you what it does.]{lang=en} [خوندنش رو آره. ۹ تا ایده، بیشتر کدی رو می‌سازن که هوش مصنوعی برات می‌نویسه. هیچ پیش‌زمینه‌ای لازم نداری و چیزی هم نصب نمی‌کنی. روی هر خط کد بزنی، میرزا می‌گه چی کار می‌کنه.]{lang=fa}
 
 :::::
 
@@ -50,7 +50,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[In biology this is a famous trap. A [BED file](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) counts like Python: from 0, without the end. A GTF file counts from 1, with the end. The same three letters are 3 to 6 in one and 4 to 6 in the other. If an agent joins two such files, look for the `- 1`.]{lang=en} [توی زیست‌شناسی این یه تله معروفه. [فایل BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) مثل پایتون می‌شمره: از صفر و بدون آخری. فایل GTF از یک می‌شمره و آخری رو هم حساب می‌کنه. همون سه حرف توی یکی ۳ تا ۶ هست و توی اون یکی ۴ تا ۶. اگه ایجنت دو تا از این فایل‌ها رو به هم وصل کرد، دنبال `- 1` بگرد.]{lang=fa}
+[In biology this is a famous trap. A [BED file](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) counts like Python: from 0, without the end. A GTF file counts from 1, with the end. The same three letters are 3 to 6 in one and 4 to 6 in the other. If AI joins two such files, look for the `- 1`.]{lang=en} [توی زیست‌شناسی این یه تله معروفه. [فایل BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) مثل پایتون می‌شمره: از صفر و بدون آخری. فایل GTF از یک می‌شمره و آخری رو هم حساب می‌کنه. همون سه حرف توی یکی ۳ تا ۶ هست و توی اون یکی ۴ تا ۶. اگه هوش مصنوعی دو تا از این فایل‌ها رو به هم وصل کرد، دنبال `- 1` بگرد.]{lang=fa}
 
 :::
 
@@ -90,7 +90,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[Agents like to write such a loop in one line: `[name for name, n in counts.items() if n >= 500]`. Read it from the middle: for each one, if it passes, keep the name. The number 500 is a decision about your data. Who made it, and what did it throw away?]{lang=en} [ایجنت‌ها دوست دارن چنین حلقه‌ای رو توی یه خط بنویسن: `[name for name, n in counts.items() if n >= 500]`. از وسط بخونش: برای هرکدوم، اگه قبول شد، اسمش رو نگه دار. عدد ۵۰۰ یه تصمیم درباره داده توئه. کی گرفتتش و چی رو دور ریخت؟]{lang=fa}
+[AI likes to write such a loop in one line: `[name for name, n in counts.items() if n >= 500]`. Read it from the middle: for each one, if it passes, keep the name. The number 500 is a decision about your data. Who made it, and what did it throw away?]{lang=en} [هوش مصنوعی دوست داره چنین حلقه‌ای رو توی یه خط بنویسه: `[name for name, n in counts.items() if n >= 500]`. از وسط بخونش: برای هرکدوم، اگه قبول شد، اسمش رو نگه دار. عدد ۵۰۰ یه تصمیم درباره داده توئه. کی گرفتتش و چی رو دور ریخت؟]{lang=fa}
 
 :::
 
@@ -150,7 +150,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[`groupby("donor")` makes one pile for each donor, and what follows is done for each pile. Most analyses are only this: choose rows, make piles, take a number from each. After every filter, print how many rows are left. An agent rarely does that by itself.]{lang=en} [`groupby("donor")` برای هر اهداکننده یه کپه درست می‌کنه و کار بعدی برای هر کپه انجام می‌شه. بیشتر تحلیل‌ها فقط همینن: سطر انتخاب کن، کپه درست کن، از هر کپه یه عدد بگیر. بعد از هر صافی، تعداد سطرهای مونده رو چاپ کن. ایجنت خودش کم این کار رو می‌کنه.]{lang=fa}
+[`groupby("donor")` makes one pile for each donor, and what follows is done for each pile. Most analyses are only this: choose rows, make piles, take a number from each. After every filter, print how many rows are left. AI rarely does that by itself.]{lang=en} [`groupby("donor")` برای هر اهداکننده یه کپه درست می‌کنه و کار بعدی برای هر کپه انجام می‌شه. بیشتر تحلیل‌ها فقط همینن: سطر انتخاب کن، کپه درست کن، از هر کپه یه عدد بگیر. بعد از هر صافی، تعداد سطرهای مونده رو چاپ کن. هوش مصنوعی خودش کم این کار رو می‌کنه.]{lang=fa}
 
 :::
 
@@ -170,7 +170,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[An error is the friendly case, because it stops you. Be careful with `try:` and `except: pass`. They tell Python to say nothing and go on. If an agent “repaired” an error in this way, the error is still there. You only stopped hearing it.]{lang=en} [خطا حالت مهربونشه، چون جلوت رو می‌گیره. مواظب `try:` و `except: pass` باش. به پایتون می‌گن هیچی نگو و برو جلو. اگه ایجنت خطا رو این‌جوری «درست» کرد، خطا هنوز هست. تو فقط دیگه صداش رو نمی‌شنوی.]{lang=fa}
+[An error is the friendly case, because it stops you. Be careful with `try:` and `except: pass`. They tell Python to say nothing and go on. If AI “repaired” an error in this way, the error is still there. You only stopped hearing it.]{lang=en} [خطا حالت مهربونشه، چون جلوت رو می‌گیره. مواظب `try:` و `except: pass` باش. به پایتون می‌گن هیچی نگو و برو جلو. اگه هوش مصنوعی خطا رو این‌جوری «درست» کرد، خطا هنوز هست. تو فقط دیگه صداش رو نمی‌شنوی.]{lang=fa}
 
 :::
 
@@ -180,7 +180,7 @@ page-layout: custom
 
 ::: {.step v="0"}
 
-## [Now read what an agent wrote.]{lang=en} [حالا کد یه ایجنت رو بخون.]{lang=fa} {#read-what-an-agent-wrote}
+## [Now read what AI wrote.]{lang=en} [حالا کدی رو بخون که هوش مصنوعی نوشته.]{lang=fa} {#read-what-an-agent-wrote}
 
 [The question was: do treated mice have more LYZ? The script runs, there is no error, and it prints 7.75 against 5.25. Would you believe it?]{lang=en} [سوال این بود: موش‌های دارو گرفته LYZ بیشتری دارن؟ اسکریپت اجرا می‌شه، خطایی هم نیست و چاپ می‌کنه ۷٫۷۵ در برابر ۵٫۲۵. باورش می‌کنی؟]{lang=fa}
 
@@ -202,7 +202,7 @@ page-layout: custom
 
 ## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
 
-[Ask an agent for ten lines of Python that count how often each letter occurs in a DNA text. Before you run it, say aloud what each line does. Then ask it what happens with small letters and with N. Was that in the code?]{lang=en} [از یه ایجنت ده خط پایتون بخواه که بشمره هر حرف چند بار توی یه متن دی‌ان‌ای اومده. قبل از اجرا، بلند بگو هر خط چی کار می‌کنه. بعد بپرس با حرف کوچیک و با N چی می‌شه. توی کد بود؟]{lang=fa}
+[Ask an AI for ten lines of Python that count how often each letter occurs in a DNA text. Before you run it, say aloud what each line does. Then ask it what happens with small letters and with N. Was that in the code?]{lang=en} [از هوش مصنوعی ده خط پایتون بخواه که بشمره هر حرف چند بار توی یه متن دی‌ان‌ای اومده. قبل از اجرا، بلند بگو هر خط چی کار می‌کنه. بعد بپرس با حرف کوچیک و با N چی می‌شه. توی کد بود؟]{lang=fa}
 
 [Ready for more? [Python for omics tables](python-omics.qmd) reads a real single-cell script line by line.]{lang=en} [آماده‌ای بیشتر بخونی؟ [پایتون برای جدول‌های اومیکس](python-omics.qmd) یه اسکریپت واقعی تک‌سلولی رو خط به خط می‌خونه.]{lang=fa}
 

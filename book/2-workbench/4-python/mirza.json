@@ -243,17 +243,125 @@
   {
    "section": "read-the-error-from-below",
    "en": [
-    "An agent repaired an error with except: pass. What happened?",
+    "AI repaired an error with except: pass. What happened?",
     "The error is still there, but silent",
     "The error is gone",
     "Python became faster"
    ],
    "fa": [
-    "ایجنت خطا رو با except: pass درست کرده. چی شده؟",
+    "هوش مصنوعی خطا رو با except: pass درست کرده. چی شده؟",
     "خطا هنوز هست، فقط ساکته",
     "خطا رفته",
     "پایتون سریع‌تر شده"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "pick",
+  "code": true,
+  "name": {
+   "en": "Be the computer",
+   "fa": "تو کامپیوتر باش"
+  },
+  "start": {
+   "en": "Do exactly what it says, not what it means.",
+   "fa": "دقیقا همون کاری رو بکن که نوشته، نه منظورش رو."
+  },
+  "end": {
+   "en": "The computer never knows what you meant. You do.",
+   "fa": "کامپیوتر هیچ‌وقت منظورت رو نمی‌دونه. خودت می‌دونی."
+  },
+  "rounds": [
+   {
+    "ask": {
+     "en": "What does it print?",
+     "fa": "چی چاپ می‌کنه؟"
+    },
+    "options": [
+     "20",
+     "10",
+     "30"
+    ],
+    "why": {
+     "en": "Python counts from 0.",
+     "fa": "پایتون از ۰ می‌شمره."
+    },
+    "show": "print([10, 20, 30][1])"
+   },
+   {
+    "ask": {
+     "en": "What does it print?",
+     "fa": "چی چاپ می‌کنه؟"
+    },
+    "options": [
+     "55",
+     "10",
+     "Error"
+    ],
+    "why": {
+     "en": "Between quotes, 5 is a word.",
+     "fa": "بین دو تا نقل قول، ۵ یه کلمه‌ست."
+    },
+    "show": "print(\"5\" + \"5\")"
+   },
+   {
+    "ask": {
+     "en": "What does it print?",
+     "fa": "چی چاپ می‌کنه؟"
+    },
+    "options": [
+     "ATT",
+     "GAT",
+     "ATTA"
+    ],
+    "why": {
+     "en": "From place 1 up to 4, without 4.",
+     "fa": "از جای ۱ تا ۴، بدون خود ۴."
+    },
+    "show": "print(\"GATTACA\"[1:4])"
+   },
+   {
+    "ask": {
+     "en": "What does it print?",
+     "fa": "چی چاپ می‌کنه؟"
+    },
+    "options": [
+     "[1, 2, 3]",
+     "[1, 2]",
+     "Error"
+    ],
+    "why": {
+     "en": "Two names, one list.",
+     "fa": "دو تا اسم، یه فهرست."
+    },
+    "show": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)"
+   },
+   {
+    "ask": {
+     "en": "What does it print?",
+     "fa": "چی چاپ می‌کنه؟"
+    },
+    "options": [
+     "False",
+     "True",
+     "0.3"
+    ],
+    "why": {
+     "en": "Tiny crumbs remain. Compare with math.isclose.",
+     "fa": "خرده‌های ریز می‌مونه. با math.isclose بسنج."
+    },
+    "show": "print(0.1 + 0.2 == 0.3)"
+   }
+  ]
+ },
+ "links": {
+  "read-the-error-from-below": {
+   "en": "The terminal complains in its own way: [“Command not found.”](terminal.html#read-the-error)",
+   "fa": "ترمینال هم به سبک خودش غر می‌زنه: [«Command not found.»](terminal.html#read-the-error)"
+  },
+  "read-what-an-agent-wrote": {
+   "en": "Next stop: [cells are not patients](python-omics.html#cells-are-not-patients).",
+   "fa": "ایستگاه بعدی: [سلول، بیمار نیست](python-omics.html#cells-are-not-patients)."
+  }
+ }
 }

@@ -50,7 +50,7 @@ When two good things pull against each other, the first one wins:
 1. **True before beautiful.** A source for every fact, a run for every number.
 2. **Reading before effects.** Nothing covers the text, follows it or moves while somebody reads.
 3. **The phone before the computer.** On a wide screen, use the space to keep more in view, not to add more things.
-4. **Simple words, complete content.** Never cut the correct explanation or the code to make it easy. Put the easy one beside it: that is Mirza’s job.
+4. **Simple words, complete content.** Never cut the correct explanation or the code to make it easy. The easy one is one press away: that is Mirza’s job.
 5. **One place, no going back.** Idea, picture, code and output of a thing stand together, open.
 6. **Both languages are originals.** The Persian is how a friend would say it, not a translation.
 7. **Fewer things.** Before you add a button, a page or a file, try to remove one.
@@ -59,9 +59,40 @@ When two good things pull against each other, the first one wins:
 
 **Examples** come from ordinary life today, in both languages: a kitchen, a bus, a school bag, a shared fridge, moving house. They need no knowledge of Iran or of history, and they do not have to fit the theme. The old Persian world lives in how the book looks and feels (its colours, gardens, home page and name), not in what an example is about.
 
-**Mirza** is the robot with the moustache: warm, short, a little funny. He makes hard things simple with an example from a kitchen, a shop or a wedding. He is always somewhere on the page and never in the way, and he never laughs at a reader, a person or a group.
+## Mirza
 
-**How Mirza thinks.** Start with a real decision in a project. Ask what the reader wants to find out, what was measured, and which comparison could answer the question. Let the reader make a guess before running the code, change one thing, and name the result that would change their mind. When an agent helps, show how to check the code, settings and control run against the original question. Keep the decision, its reason and the evidence with the analysis so another person can pick up the work. Use Mirza’s notes, checklists and questions to bring up these habits where the reader needs them.
+**Mandatory: one Mirza, one place.** On every page, the first one too, he stands on his line at the foot of the page and nowhere else. No second Mirza, no bubble, panel or button of his beside the text, the code or a picture. His place never changes. His look, his mood and his words do, with what the reader presses, where they are and what they do. He says one thing at a time, and while somebody reads he is quiet. `check-pages.cjs` counts him.
+
+**Who he is.** A robot with a moustache, tin, tea and a big heart. He seems alive because he notices things: a pressed line, a hard part, a long pause, a late night, a friend who comes back. He never says that he is a person or an AI.
+
+**Humour is part of him, not decoration.** One short, kind joke where there is room for it: a greeting, a mistake in a game, the end of a lesson. It comes from kitchens, buses, weddings and his own moustache. Never about a person, a group or a reader, never on an error that hurts, and never inside the explanation of a line of code. Give every moment a few variants, so that he does not repeat himself. In his own words an AI is his cousin مخ اعظم (Big Brain).
+
+**What he does**
+
+| When | What | Where the words are |
+| --- | --- | --- |
+| a line of code or of a code picture is pressed | that line lights up, and he says what it does, with Back and Next | `explain.json`; `says` in `site/figures/code-traces.js` |
+| he is pressed | one card: what it is, an example from daily life, try it, how you know it is right, and perhaps a link | `checklist`, `notes`, `links` in `mirza.json` |
+| he is pressed again and again | a joke, a trick, “I am not a doorbell”, a game | `jokes` in `mirza.json`; `moments` in `book/shared/mirza.json` |
+| something happens | a face and perhaps a word | `moments`; when and how often: `site/scripts/mirza-life.js` |
+| the lesson ends | three questions, and the game that belongs only to this lesson | `questions`, `game` in `mirza.json` |
+
+- **On his own** he speaks only when the page has stood still, at most once in 45 seconds, and never with buttons in a lesson. On a phone he opens nothing by himself: he waves, or his button changes its word.
+- **Links.** His card may send the reader to a lesson that should come first, or to one good page outside. One link, where it helps, with a reason in a few words.
+- **Games.** Every lesson has its own. It trains the idea of that lesson, takes about two minutes, and explains a wrong answer without blame. The kinds are listed at the top of `games.js`. He offers one once on a page, when two signs of boredom come together: skimming, scrolling up and down, leaving again and again, pressing him, or a long pause.
+- **Memory.** He remembers the last place, the visits and what he already offered, in the reader's own browser and nowhere else. He says so once, in a funny line with “Forget it” beside it. Never a name, never an answer, never a request to a server ([PRIVACY.md](PRIVACY.md#what-the-site-remembers)).
+
+**How Mirza thinks.** Start with a real decision in a project. Ask what the reader wants to find out, what was measured, and which comparison could answer the question. Let the reader make a guess before running the code, change one thing, and name the result that would change their mind. When an AI helps, show how to check the code, settings and control run against the original question. Keep the decision, its reason and the evidence with the analysis so another person can pick up the work.
+
+For every section he answers three things a pilot also asks before a flight. The reader sees no checklist, only a friend who tells it in one breath:
+
+1. **What is this for?** The aim, in one sentence.
+2. **What do I do?** One action, small enough to try now.
+3. **How do I know it is right?** Something the reader can see, count or compare. Never “make sure it is correct”.
+
+Write these strictly: one sentence, one instruction; at most 20 words; say who does it; the condition before the action, the warning before the step. Beside them stands one example from daily life, in his own warm voice.
+
+**The word for AI.** In the lessons write “AI” and هوش مصنوعی, also for the code it writes. Keep “agent” and ایجنت or عامل for the places where the difference matters: Nextflow with agents, and the pages for people who build. Explain it there once.
 
 ## What to do for each kind of work
 
@@ -69,8 +100,8 @@ When two good things pull against each other, the first one wins:
 | --- | --- | --- |
 | **Correct words** | `text.qmd` or `mirza.json` of the lesson | change both languages, `tools/check.sh --quick` |
 | **Change or add code** | `code/<section>.py` | run it → `check-notebooks.py --save <lesson>` → `notebooks.py` → `check-explain.py --add` and fill in the Persian |
-| **A new section** | the same lesson | heading with `{#section}`, picture or terminal, `code/<section>.*`, a checklist in `mirza.json`, a note if it is hard |
-| **A new lesson** | `book/<part>/<next number>-<address>/` | `python3 tools/new-lesson.py 4-fields single-cell "Single cells" "سلول به سلول"` makes the folder with everything in it. Fill in each TODO, then a card on the home page (`book/0-home/1-index/text.qmd`). The contents, the search, the downloads and the notebook find it by themselves |
+| **A new section** | the same lesson | heading with `{#section}`, picture or terminal, `code/<section>.*`, a checklist and a note with an example from daily life in `mirza.json` |
+| **A new lesson** | `book/<part>/<next number>-<address>/` | `python3 tools/new-lesson.py 4-fields single-cell "Single cells" "سلول به سلول"` makes the folder with everything in it. Fill in each TODO, also its own game, then a card on the home page (`book/0-home/1-index/text.qmd`). The contents, the search, the downloads and the notebook find it by themselves |
 | **A picture** | `site/figures/` | it must teach something when it is moved, and work at 360 pixels. For code that runs line by line, add a few lines to `code-traces.js` |
 | **The site** | `site/` | try it at 390 and 1440 pixels, `/en/` and `/fa/`, small and large text, day and night |
 | **A release** | see “Versions” | only for the maintainer’s agent, only when asked |
@@ -145,7 +176,7 @@ Open an issue before you begin.
 - Deeper lessons in the fields: real public datasets, small enough for a free Colab.
 - For every method: what an agent usually gets wrong with it, and how a reader notices.
 - More experiments, above all ones where the wrong result looks fine.
-- Mirza’s explanation of the code in English as well.
+- An example from daily life for every section, and more links between the lessons.
 - Old and slow phones, screen readers, printing.
 
 Not planned: accounts, tracking, advertising, comments on the pages, a server of our own.

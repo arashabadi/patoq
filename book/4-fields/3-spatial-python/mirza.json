@@ -227,5 +227,123 @@
     "ده هزار تا"
    ]
   }
- ]
+ ],
+ "game": {
+  "kind": "sort",
+  "name": {
+   "en": "Gossip or fact?",
+   "fa": "دیدی یا شنیدی؟"
+  },
+  "ask": {
+   "en": "Does the map show this, or is it only gossip so far?",
+   "fa": "این رو نقشه نشون می‌ده، یا فعلا فقط حرفه؟"
+  },
+  "start": {
+   "en": "Sitting side by side on a bus does not make you friends.",
+   "fa": "توی اتوبوس کنار هم نشستن یعنی دوستی؟ نه!"
+  },
+  "end": {
+   "en": "First what you saw. Then what it might mean. Then a test.",
+   "fa": "اول چیزی که دیدی. بعد معنی احتمالیش. بعد یه آزمایش."
+  },
+  "baskets": [
+   {
+    "en": "The map shows it",
+    "fa": "نقشه نشون می‌ده"
+   },
+   {
+    "en": "Needs one more test",
+    "fa": "یه آزمایش دیگه می‌خواد"
+   }
+  ],
+  "items": [
+   {
+    "show": {
+     "en": "These two cells are 8 micrometres apart.",
+     "fa": "این دو تا سلول ۸ میکرومتر از هم فاصله دارن."
+    },
+    "in": 0,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "The T cell is talking to the tumour cell.",
+     "fa": "سلول T داره با سلول تومور حرف می‌زنه."
+    },
+    "in": 1,
+    "why": {
+     "en": "You need a signal, a receiver and an experiment.",
+     "fa": "یه پیام، یه گیرنده و یه آزمایش لازمه."
+    }
+   },
+   {
+    "show": {
+     "en": "Inside this circle there are 12 B cells.",
+     "fa": "توی این دایره ۱۲ تا سلول B هست."
+    },
+    "in": 0,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   },
+   {
+    "show": {
+     "en": "B cells have many B neighbours, so they attract each other.",
+     "fa": "سلول‌های B کلی همسایه B دارن، پس هم رو جذب می‌کنن."
+    },
+    "in": 1,
+    "why": {
+     "en": "Shuffle the labels first.",
+     "fa": "اول برچسب‌ها رو قاطی کن."
+    }
+   },
+   {
+    "show": {
+     "en": "This cell shows T and B genes, so it is a new kind.",
+     "fa": "این سلول هم ژن T داره هم B، پس یه نوع تازه‌ست."
+    },
+    "in": 1,
+    "why": {
+     "en": "Check the wall between them.",
+     "fa": "دیوار بینشون رو نگاه کن."
+    }
+   },
+   {
+    "show": {
+     "en": "They overlap in the picture, so they touch.",
+     "fa": "توی عکس روی هم افتادن، پس به هم چسبیدن."
+    },
+    "in": 1,
+    "why": {
+     "en": "One may be on top, one at the bottom.",
+     "fa": "شاید یکی بالای برشه، یکی پایینش."
+    }
+   },
+   {
+    "show": {
+     "en": "In this spot we counted 5 molecules of CD3E.",
+     "fa": "توی این نقطه ۵ تا مولکول CD3E شمردیم."
+    },
+    "in": 0,
+    "why": {
+     "en": "",
+     "fa": ""
+    }
+   }
+  ]
+ },
+ "links": {
+  "mixed-spots": {
+   "en": "How large is one spot? [Compare them](spatial-intro.html#resolution).",
+   "fa": "هر نقطه چقدر بزرگه؟ [مقایسه‌شون کن](spatial-intro.html#resolution)."
+  },
+  "cells-or-animals": {
+   "en": "500 studies in which nothing happens: [the same trap](python-omics.html#cells-are-not-patients).",
+   "fa": "۵۰۰ تا مطالعه که توشون هیچ خبری نیست: [همون تله](python-omics.html#cells-are-not-patients)."
+  }
+ }
 }
