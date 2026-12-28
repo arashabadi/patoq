@@ -192,7 +192,7 @@ page-layout: custom
 
 ## [Give the groups a name.]{lang=en} [روی گروه‌ها اسم بذار.]{lang=fa} {#name-the-cells}
 
-[Now there are groups with numbers. To name them we look at marker genes, those that only one kind of cell uses. CD3D and CD3E together say T cell. One marker alone is weak, because a gene is often missed.]{lang=en} [حالا گروه‌هایی داریم با شماره. برای اسم گذاشتن، ژن‌های نشونه (marker) رو نگاه می‌کنیم، اون‌هایی که فقط یه نوع سلول ازشون استفاده می‌کنه. CD3D و CD3E با هم یعنی سلول T. یه نشونه تنها ضعیفه، چون خیلی وقت‌ها یه ژن دیده نمی‌شه.]{lang=fa}
+[Now there are groups with numbers. To name them we look at marker genes, those that only one kind of cell uses. CD3D and CD3E together say T cell. One marker alone is weak, because a gene is often missed, and because cells do not read our books. CD45 was the classic sign of blood cells, until it turned up in [some cells of the gut wall](https://doi.org/10.64898/2026.07.24.740376) (preprint).]{lang=en} [حالا گروه‌هایی داریم با شماره. برای اسم گذاشتن، ژن‌های نشونه (marker) رو نگاه می‌کنیم، اون‌هایی که فقط یه نوع سلول ازشون استفاده می‌کنه. CD3D و CD3E با هم یعنی سلول T. یه نشونه تنها ضعیفه، چون خیلی وقت‌ها یه ژن دیده نمی‌شه، و چون سلول‌ها کتاب‌های ما رو نخوندن. CD45 نشونه کلاسیک سلول‌های خون بود، تا اینکه توی [بعضی سلول‌های دیواره روده](https://doi.org/10.64898/2026.07.24.740376) هم پیدا شد (پیش‌چاپ).]{lang=fa}
 
 :::
 
