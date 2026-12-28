@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - run: pip install numpy==2.4.* pandas==2.2.* nbclient==0.10.* ipykernel==6.29.* nbformat
+      - run: pip install numpy==2.4.* pandas==2.2.* scipy==1.16.* scikit-learn==1.6.* nbclient==0.10.* ipykernel==6.29.* nbformat
       - uses: r-lib/actions/setup-r@v2   # the R of Colab. The one of Ubuntu is too old for anndataR
         with:
           r-version: '4.6'
