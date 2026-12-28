@@ -245,7 +245,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- The season: his clothes, what stands at the end of the line, and what falls on it ---------- */
   function dress() {
     const name = window.SEASONS.now(); year = window.SEASONS.ALL[name] || {}; acts = []; if (name) PAGE.dataset.season = name; else delete PAGE.dataset.season;
-    wear.innerHTML = year.wear || ''; stand.innerHTML = year.stand || ''; airy.replaceChildren(); const L = year.line, tile = (s) => s ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12">${s}</svg>`)}")` : 'none'; way.hidden = !L; ground.classList.toggle('feast', !!year.finish); ground.style.setProperty('--path', L ? L.path : 'var(--water)');
+    wear.innerHTML = year.wear || ''; stand.innerHTML = year.stand || ''; airy.replaceChildren(); const L = year.line, tile = (s) => s ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12">${s}</svg>`)}")` : 'none'; way.hidden = !L; ground.classList.toggle('feast', !!year.finish);
     if (L) { fresh_.firstChild.style.backgroundImage = tile(L.ahead); done_.firstChild.style.backgroundImage = tile(L.behind); heap.innerHTML = `<svg viewBox="0 0 24 12" width="24" height="12">${L.heap}</svg>`; fill(clamp(scrollY / long)); }
   }
   // It falls once and for a few seconds, only in the strip above the line. The browser moves the pieces without this script
