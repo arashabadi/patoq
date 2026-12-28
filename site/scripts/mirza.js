@@ -77,16 +77,16 @@ addEventListener('DOMContentLoaded', () => {
   }
   let shown = '', named = null;
   // The way he has gone. Four pieces are moved, nothing is measured or drawn again, so it costs nothing while the page scrolls.
-  // What lies ahead goes where the filled part begins, and what grows behind him ends there. Each picture is moved back by the same length, so it stands still while its window moves
-  let gone = 0, stepped = 0, kicked = 0;
+  // What he has cleared stays clear on this page, also when he walks back: snow, leaves and flowers begin and end at the farthest point he has reached (swept). Each picture is moved back by the same length, so it stands still while its window moves
+  let gone = 0, swept = 0, stepped = 0, kicked = 0;
   function fill(p) {
-    const d = fa() ? -1 : 1, q = (p * 100).toFixed(2), rest = ((1 - p) * 100).toFixed(2), move = (box, x) => { box.style.transform = `translateX(${x}%)`; box.firstChild.style.transform = `translateX(${-x}%)`; };
-    wet.style.transform = `scaleX(${p.toFixed(4)})`; if (year.line) { move(fresh_, d * q); move(done_, -d * rest); heap.style.transform = `translateX(${((d < 0 ? W * (1 - p) : W * p) + d * size * .34).toFixed(1)}px) scaleX(${d})`; heap.style.opacity = p > .004 && p < .96 && !asleep() ? 1 : 0; }
-    const way_ = (p - gone) * W; gone = p; if (Math.abs(way_) > W * .5) return; stepped += Math.abs(way_); if (stepped > 13) { stepped = 0; kick(p, Math.sign(way_)); }
+    const far = me.game ? p : swept = Math.max(swept, p), d = fa() ? -1 : 1, q = (far * 100).toFixed(2), rest = ((1 - far) * 100).toFixed(2), move = (box, x) => { box.style.transform = `translateX(${x}%)`; box.firstChild.style.transform = `translateX(${-x}%)`; };
+    wet.style.transform = `scaleX(${p.toFixed(4)})`; if (year.line) { move(fresh_, d * q); move(done_, -d * rest); heap.style.transform = `translateX(${((d < 0 ? W * (1 - far) : W * far) + d * size * .34).toFixed(1)}px) scaleX(${d})`; heap.style.opacity = far > .004 && far < .96 && !asleep() ? 1 : 0; }
+    const way_ = (p - gone) * W; gone = p; if (Math.abs(way_) > W * .5) return; if (p < far || way_ <= 0) return; stepped += way_; if (stepped > 13) { stepped = 0; kick(p); }
   }
-  // Snow, leaves, petals or drops fly up at his feet, only while he walks
-  function kick(p, to) {
-    const t = performance.now(); if (still || !year.line || t - kicked < 90 || asleep() || airy.childElementCount > 26) return; kicked = t; const [shape, colours] = year.line.kick, x = fa() ? W * (1 - p) : W * p, dir = (fa() ? -1 : 1) * to;
+  // Snow, leaves, petals or sand fly up at his feet, only while he clears the way
+  function kick(p) {
+    const t = performance.now(); if (still || !year.line || t - kicked < 90 || asleep() || airy.childElementCount > 26) return; kicked = t; const [shape, colours] = year.line.kick, x = fa() ? W * (1 - p) : W * p, dir = fa() ? -1 : 1;
     for (let i = 0; i < 2; i++) { const e = document.createElement('i'), px = 3 + Math.random() * 5, far = dir * (10 + Math.random() * 26), up = 9 + Math.random() * 17; e.className = 'bit'; e.innerHTML = `<svg viewBox="0 0 10 12" width="${px.toFixed(0)}">${shape}</svg>`; e.style.cssText = `left:${(x + dir * size * .4).toFixed(0)}px`; e.firstChild.style.fill = any(colours); airy.append(e); e.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(far * .55).toFixed(0)}px,${-up.toFixed(0)}px) rotate(120deg)`, opacity: 1, offset: .45 }, { transform: `translate(${far.toFixed(0)}px,3px) rotate(260deg)`, opacity: 0 }], { duration: 520 + Math.random() * 260, easing: 'ease-out' }).onfinish = () => e.remove(); }
   }
   function bar() {

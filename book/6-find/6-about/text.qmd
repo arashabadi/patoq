@@ -20,8 +20,6 @@ page-layout: custom
 
 ## [The people behind it]{lang=en} [کیا ساختنش؟]{lang=fa} {#people}
 
-[Some of us study biology. Some love mathematics. Others write code. We share one question: how can we use data and code to understand life?]{lang=en} [یکی از ما زیست‌شناسی خونده، یکی ریاضی، یکی هم با کد سر و کار داره. همه یه سوال داریم: چطور می‌شه با داده و کد، زندگی رو بهتر فهمید؟]{lang=fa}
-
 :::::
 
 :::::: {.plain .people}
@@ -346,7 +344,17 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.8.1**]{lang=en} [**نسخه ۱.۸.۱**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.8.2**]{lang=en} [**نسخه ۱.۸.۲**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 28 December 2026]{lang=en} [تاریخ: ۷ دی ۱۴۰۵]{lang=fa}
+
+- [What Mirza has cleared stays clear when you scroll back.]{lang=en} [راهی که میرزا پاک کرده، وقتی برمی‌گردی هم پاک می‌مونه.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.8.1**]{lang=en} [**نسخه ۱.۸.۱**]{lang=fa}
 
 [Date: 28 December 2026]{lang=en} [تاریخ: ۷ دی ۱۴۰۵]{lang=fa}
 

@@ -2,6 +2,11 @@
 
 The same history, in English and Persian, is at the end of the page [About](https://arashabadi.github.io/patoq/about.html#history).
 
+## 1.8.2, 28 December 2026
+
+- What Mirza has cleared on his line stays clear. When you scroll back, the snow, leaves or sand do not return.
+- The page About is a little shorter.
+
 ## 1.8.1, 28 December 2026
 
 - Fewer sounds, and each one says something. New: the pictures of the lessons and the numbers in the deep part on optimal transport answer when you pull them, and a command that fails is heard. Gone: his steps, and the sounds of windows and small acts. They are still off until you turn them on, and still no file.
