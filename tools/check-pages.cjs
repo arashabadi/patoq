@@ -68,12 +68,35 @@ async function senses(browser, lang, width, height) {
   want('asleep he talks on his own', await page.evaluate(() => !['news', 'joke', 'offer', 'hover'].some((kind) => window.mirza.talk(kind, 'x')))); want('asleep he does not answer', await page.evaluate(() => window.mirza.asked(() => window.mirza.card()))); await context.close();
 }
 
+// With the sounds on, everything a reader presses or pulls answers, also in the pictures and the terminals. With the sounds off nothing does
+async function sounds(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await context.newPage(); page.on('pageerror', (e) => faults.push(`sounds: ${e.message}`));
+  await page.addInitScript(() => { window.rung = []; let real; Object.defineProperty(window, 'PLAY', { get: () => real && ((...a) => { window.rung.push(a[0]); real(...a); }), set: (f) => { real = f; } }); });
+  const open = async (to, on) => { await page.goto(base + to); await page.waitForFunction(() => window.mirza); await page.evaluate((v) => window.patoq.choose('sound', v), on ? 'on' : 'off'); await sleep(300); };
+  const rings = async (what, go, names) => { await page.evaluate(() => { window.rung.length = 0; }); await go(); await sleep(450); const got = await page.evaluate(() => window.rung); if (names ? !names.some((n) => got.includes(n)) : got.length) faults.push(`sounds: ${what} rings ${got.join() || 'nothing'}, not ${names || 'nothing'}`); };
+  const middle = async (q) => { await page.locator(q).first().evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(900); };
+  const pull = async (q) => { const r = await page.locator(q).first().boundingBox(); await page.mouse.move(r.x + r.width * .3, r.y + r.height * .5); await page.mouse.down(); await page.mouse.move(r.x + r.width * .7, r.y + r.height * .5, { steps: 6 }); await page.mouse.up(); };
+  const PICTURE = '.scene-pic:not(.steps) svg';
+  await open('en/mathematics_fundamentals.html', true); await middle(PICTURE); await rings('a picture that is pulled', () => pull(PICTURE), ['slide']); await middle('.formula input[type="range"]'); await rings('a number of a formula', () => pull('.formula input[type="range"]'), ['slide']);
+  await rings('the settings', () => page.click('.bk-tools [data-settings]'), ['open']); await rings('a choice', () => page.click('#bk-settings [data-choose="size"][value="large"]'), ['tick', 'hop']); await rings('a window that closes', () => page.click('#bk-settings .bk-close'), ['shut']);
+  await open('en/terminal.html', true); await middle('.bench-view .tries button'); await rings('a command in the terminal', () => page.locator('.bench-view .tries button').first().click(), ['tick', 'hop', 'no']);
+  await open('en/nextflow-run.html', true); await middle('.bench-view form input'); await page.fill('.bench-view form input', 'nextflow nonsense'); await rings('a wrong Nextflow command', async () => { await page.press('.bench-view form input', 'Enter'); await sleep(1500); }, ['no']);
+  await open('en/optimal-transport.html', true); await page.evaluate(() => { for (let d = document.querySelector('.deep-range'); d; d = d.parentElement?.closest('details')) d.open = true; }); await middle('.deep-range input'); await rings('a number in the deep part', () => pull('.deep-range input'), ['slide']);
+  await open('en/mathematics_fundamentals.html', false); await middle(PICTURE); await rings('a silent picture', () => pull(PICTURE)); await rings('a silent window', () => page.click('.bk-tools [data-settings]')); await context.close();
+}
+
 // “Keep it on this device”: nothing is installed before somebody presses it, then every page opens without the internet, and one press takes it away
 async function offline(browser) {
   const context = await browser.newContext(), page = await context.newPage(), want = (what, good) => { if (!good) faults.push(`offline: ${what}`); }; await page.goto(`${base}fa/index.html`); await page.waitForFunction(() => window.mirza); want('something was installed although nobody asked', await page.evaluate(async () => !(await navigator.serviceWorker.getRegistrations()).length));
   await page.click('.bk-tools [data-download]'); await page.click('#bk-download [data-do="keep"]'); await page.waitForSelector('#bk-download [data-do="remove"]', { timeout: 60000 }); await context.setOffline(true);
   for (const to of pages.flatMap((f, i) => i % 3 ? [`fa/${f}`] : [`en/${f}`, `fa/${f}`])) try { await page.goto(base + to, { timeout: 8000 }); await page.waitForFunction(() => window.mirza, null, { timeout: 8000 }); } catch { faults.push(`offline: ${to} does not open without the internet`); }
-  await context.setOffline(false); await page.evaluate(() => window.patoq.load('offline').then(() => window.OFFLINE.remove())); want('it stays after “Remove it”', await page.evaluate(async () => !(await caches.keys()).length)); await context.close();
+  // A newer version: nothing comes by itself, the sign lights up, and only “Update” brings it
+  await context.setOffline(false); await page.goto(`${base}fa/index.html`); const older = () => page.evaluate(async () => { const shelf = await caches.open('patoq-book'), key = (await shelf.keys()).find((r) => r.url.endsWith('kept.json')), list = await (await shelf.match(key)).json(); { list.version = '1.0.0'; list.files['styles.css'][0] = 'old'; await shelf.put(key, new Response(JSON.stringify(list))); localStorage.setItem('patoq-offline', '1.0.0'); sessionStorage.removeItem('patoq-news'); } });
+  const version = () => page.evaluate(async () => (await (await (await caches.open('patoq-book')).match([...await (await caches.open('patoq-book')).keys()].find((r) => r.url.endsWith('kept.json')))).json()).version);
+  want('the sign is lit although nothing is new', await page.evaluate(() => !document.documentElement.hasAttribute('data-news'))); await older(); await page.reload(); try { await page.waitForSelector('html[data-news]', { timeout: 15000 }); } catch { faults.push('offline: a newer version, and the sign stays dark'); } want('a newer version came unasked', await version() === '1.0.0');
+  await page.click('.bk-tools [data-download]'); await page.click('#bk-download .main[data-do="keep"]'); await page.waitForSelector('#bk-download [data-do="open"]', { timeout: 30000 }); want('“Update” brought nothing', await version() !== '1.0.0'); want('the sign stays lit after the update', await page.evaluate(() => !document.documentElement.hasAttribute('data-news'))); await page.click('#bk-download [data-do="open"]'); await page.waitForFunction(() => window.mirza && !document.querySelector('dialog[open]'));
+  await page.click('.bk-tools [data-download]'); await page.click('#bk-download [data-do="look"]'); await sleep(1200); want('looking for a newer one says nothing', await page.evaluate(() => /newest|تازه‌ترینه/.test(document.querySelector('#bk-download [role="status"]')?.textContent)));
+  await page.evaluate(() => window.patoq.load('offline').then(() => window.OFFLINE.remove())); want('it stays after “Remove it”', await page.evaluate(async () => !(await caches.keys()).length)); await context.close();
 }
 
 // The code a reader copies must be the code of the file, letter by letter
@@ -89,6 +112,6 @@ function code() {
 
 (async () => {
   code(); if (!base) base = await serve();
-  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), offline(browser)]); await browser.close(); server?.close();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();

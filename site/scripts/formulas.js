@@ -37,8 +37,8 @@
       const answer = () => `${short(work(t.run, v), t.digits)}${t.unit ? ' ' + t.unit : ''}`;
       const inputs = Object.entries(t.move).map(([n, [k, from, to, step]]) => {
         const label = document.createElement('label'), name = document.createElement('span'), input = document.createElement('input'), out = document.createElement('output'), sub_ = k ? String(k).replace(/\d/g, (q) => '₀₁₂₃₄₅₆₇₈₉'[q]) : ''; name.textContent = t.names[n] + sub_; name.dir = 'ltr';
-        input.type = 'range'; input.min = from; input.max = to; input.step = step; input.value = k ? v[n][k - 1] : v[n]; input.setAttribute('aria-label', name.textContent); label.append(name, input, out); pulls.append(label); let rang = 0;
-        input.addEventListener('input', () => { if (k) v[n][k - 1] = +input.value; else v[n] = +input.value; draw(); if (now >= 0 && value(now)) window.mirza?.read(source, now); const q = Math.round((input.value - from) / (to - from) * 14); if (q !== rang) { rang = q; window.patoq?.sound('slide', q / 14); } }); return () => { out.textContent = digits(short(k ? v[n][k - 1] : v[n], 4)); };
+        input.type = 'range'; input.min = from; input.max = to; input.step = step; input.value = k ? v[n][k - 1] : v[n]; input.setAttribute('aria-label', name.textContent); label.append(name, input, out); pulls.append(label);
+        input.addEventListener('input', () => { if (k) v[n][k - 1] = +input.value; else v[n] = +input.value; draw(); if (now >= 0 && value(now)) window.mirza?.read(source, now); }); return () => { out.textContent = digits(short(k ? v[n][k - 1] : v[n], 4)); };
       });
       draw = () => {
         inputs.forEach((q) => q()); for (const [n, row] of Object.entries(t.means)) v[n] = v[row].reduce((p, q) => p + q, 0) / v[row].length;

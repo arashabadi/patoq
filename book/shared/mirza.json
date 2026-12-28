@@ -278,6 +278,16 @@
     "fa": "اینترنت برگشت. می‌گه رفته بود نون بگیره."
    }
   ],
+  "newer": [
+   {
+    "en": "A newer version of the book is here. The sign that shines at the top brings it.",
+    "fa": "نسخه تازه کتاب از تنور دراومد! آیکونی که اون بالا روشنه، برات میاردش."
+   },
+   {
+    "en": "The book grew a little. Press the sign that shines at the top, whenever you like.",
+    "fa": "کتاب یه کم قد کشیده! هر وقت خواستی، آیکون روشن بالا رو بزن."
+   }
+  ],
   "the-end": [
    {
     "en": "We made it! What now?",

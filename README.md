@@ -1,6 +1,6 @@
 # PATOQ · پاتوق
 
-**Version 1.8.0**, 28 December 2026 · [what is new](CHANGELOG.md) · [the newest version](https://github.com/arashabadi/patoq)
+**Version 1.8.1**, 28 December 2026 · [what is new](CHANGELOG.md) · [the newest version](https://github.com/arashabadi/patoq)
 
 A free, interactive book that teaches bioinformatics from zero, in English and Persian.
 

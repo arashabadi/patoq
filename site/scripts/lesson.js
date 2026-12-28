@@ -25,6 +25,13 @@
   // A link to something inside a closed reading opens it
   const reveal = () => { let e = null; try { e = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; } if (!e) return; let d = e.closest('details'), was = false; while (d) { if (!d.open) { d.open = true; was = true; } d = d.parentElement.closest('details'); } if (was) e.scrollIntoView(); };
   addEventListener('hashchange', reveal); reveal();
+  // A long history: the last three versions, two more that fade away, and a button for the rest. Without this script, on paper and in a search inside the page, everything is there
+  for (const log of document.querySelectorAll('.gitlog')) {
+    const old = [...log.children].slice(3), more = document.createElement('button'); if (old.length < 4) continue; more.type = 'button'; more.className = 'gitlog-more';
+    more.innerHTML = `<span lang="en">Show ${old.length} older versions</span><span lang="fa">${String(old.length).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d])} نسخه قدیمی‌تر رو نشون بده</span>`; log.classList.add('folded'); log.after(more);
+    const open = () => { log.classList.remove('folded'); for (const e of old) e.removeAttribute('hidden'); more.remove(); }; for (const e of old.slice(2)) { e.setAttribute('hidden', 'until-found'); e.addEventListener('beforematch', open); } addEventListener('beforeprint', open);
+    more.onclick = () => { open(); old[0].tabIndex = -1; old[0].focus({ preventScroll: true }); };
+  }
   // Lists that become shorter while you type
   for (const box of document.querySelectorAll('.findable')) {
     const input = document.createElement('input'), none = document.createElement('p'), fold = (q) => q.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\s]+/g, ' ').trim(); input.type = 'search'; input.className = 'find'; none.className = 'none'; none.hidden = true; none.setAttribute('role', 'status'); box.prepend(input, none);
@@ -68,13 +75,13 @@
     scenes.push(s);
     const point = (e) => { const r = svg.getBoundingClientRect(), turned = pic.classList.contains('big') && innerHeight > innerWidth, w = turned ? r.height : r.width, t = turned ? r.width : r.height, tall = fig.stops ? 430 : 480, a = turned ? e.clientY - r.top : e.clientX - r.left, b = turned ? r.right - e.clientX : e.clientY - r.top, z = Math.min(w / 640, t / tall); return [(a - (w - 640 * z) / 2) / z, (b - (t - tall * z) / 2) / z]; };
     if (fig.stops) walk(s, fig, point); else {
-    const move = (e) => { const [x, y] = point(e); s.goal = null; s.vel = 0; s.ready = true; box.classList.add('touched'); if (fig.grab && y < 415) fig.grab(s, x, y); else s.v = clamp((x - 70) / 500); wake(s); };
+    const move = (e) => { const [x, y] = point(e); s.goal = null; s.vel = 0; s.ready = true; box.classList.add('touched'); if (fig.grab && y < 415) fig.grab(s, x, y); else s.v = clamp((x - 70) / 500); wake(s); window.patoq?.slide(svg, clamp((x - 70) / 500)); };
     // A finger that only scrolls past must not move the picture: it counts after a clear pull to the side, or as a tap
     let from = null;
     svg.addEventListener('pointerdown', (e) => { if (e.button) return; if (e.pointerType === 'touch' && !pic.classList.contains('big')) { from = [e.clientX, e.clientY]; return; } s.held = true; svg.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') { e.preventDefault(); svg.focus({ preventScroll: true }); } move(e); });
     svg.addEventListener('pointermove', (e) => { if (from && Math.abs(e.clientX - from[0]) > 7) { from = null; s.held = true; svg.setPointerCapture(e.pointerId); } if (s.held) move(e); });
     svg.addEventListener('pointerup', (e) => { if (from) move(e); from = null; s.held = false; }); svg.addEventListener('pointercancel', () => { from = null; s.held = false; });
-    svg.addEventListener('keydown', (e) => { const d = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05 }[e.key]; if (!d) return; e.preventDefault(); s.goal = null; s.vel = 0; s.v = clamp(s.v + d); s.pos = null; wake(s); });
+    svg.addEventListener('keydown', (e) => { const d = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05 }[e.key]; if (!d) return; e.preventDefault(); s.goal = null; s.vel = 0; s.v = clamp(s.v + d); s.pos = null; wake(s); window.patoq?.slide(svg, s.v); });
     }
     if (!flow || fig.stops) return;
     // The whole screen for one picture. Held upright, the picture lies on its side, so it is about twice as large

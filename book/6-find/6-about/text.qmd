@@ -346,7 +346,18 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.8.0**]{lang=en} [**نسخه ۱.۸.۰**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.8.1**]{lang=en} [**نسخه ۱.۸.۱**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 28 December 2026]{lang=en} [تاریخ: ۷ دی ۱۴۰۵]{lang=fa}
+
+- [With the sounds on, the pictures, the practice terminals, the windows and the buttons answer too.]{lang=en} [صدا رو که روشن کنی، حالا شکل‌ها و ترمینال‌های تمرینی و پنجره‌ها و دکمه‌ها هم صدا دارن.]{lang=fa}
+- [A book kept on your device tells you when a newer version is here, and you decide when to update it.]{lang=en} [کتابی که روی دستگاهت نگه داشتی، خبر می‌ده که نسخه تازه اومده و خودت تصمیم می‌گیری کی به‌روز بشه.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.8.0**]{lang=en} [**نسخه ۱.۸.۰**]{lang=fa}
 
 [Date: 28 December 2026]{lang=en} [تاریخ: ۷ دی ۱۴۰۵]{lang=fa}
 

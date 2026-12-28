@@ -40,12 +40,12 @@
     box.innerHTML = `<div class="bk-top"><h2 id="bk-settings-title">${tr('Settings', 'تنظیمات')}</h2><button type="button" class="bk-close">${tr('Close', 'بستن')}</button></div>${ROWS().map(([title, rows]) => `<section><h3>${title}</h3>${rows.map(row).join('')}</section>`).join('')}${memory()}`;
     box.scrollTop = y; if (at) (box.querySelector(`button[data-choose="${at}"][value="${was}"]`) || box.querySelector(`select[data-choose="${at}"]`))?.focus({ preventScroll: true });
   }
-  const choose = (what, to) => { if (what === 'language') P.speak(to); else P.choose(what, to); if (to !== 'off') P.sound('tick'); sure = ''; draw(); };
+  const choose = (what, to) => { if (what === 'language') P.speak(to); else P.choose(what, to); sure = ''; draw(); };
   box.addEventListener('change', (e) => { if (e.target.matches('select')) choose(e.target.dataset.choose, e.target.value); });
   box.addEventListener('click', (e) => {
     if (e.target === box || e.target.closest('.bk-close')) { box.close(); return; } const b = e.target.closest('button'); if (!b) return; if (b.dataset.choose) { choose(b.dataset.choose, b.value); return; }
     const what = b.dataset.do; if (what === 'all' && sure !== 'all') sure = 'all';
-    else { sure = ''; if (what === 'all') { if (text('patoq-offline')) P.load('offline').then(() => window.OFFLINE.remove()); for (const [k, [first]] of Object.entries(P.CHOICES)) P.choose(k, first); for (const k of KEYS()) if (k !== 'patoq-lang') localStorage.removeItem(k); dispatchEvent(new Event('patoq:progress')); } dispatchEvent(new CustomEvent('patoq:memory', { detail: what })); }
+    else { sure = ''; if (what === 'all') { if (text('patoq-offline')) P.load('offline').then(() => window.OFFLINE.remove()).then(() => P.fresh(null)); for (const [k, [first]] of Object.entries(P.CHOICES)) P.choose(k, first); for (const k of KEYS()) if (k !== 'patoq-lang') localStorage.removeItem(k); dispatchEvent(new Event('patoq:progress')); } dispatchEvent(new CustomEvent('patoq:memory', { detail: what })); }
     draw(); box.querySelector(`[data-do="${what}"]`)?.focus({ preventScroll: true });
   });
   box.addEventListener('close', () => { sure = ''; if (from?.isConnected) from.focus({ preventScroll: true }); });

@@ -24,10 +24,20 @@
   // A part of the site that most pages never need comes when somebody asks for it: the settings, the sounds
   const loaded = {}, load_ = (file) => loaded[file] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${ROOT}assets/${file}.js`; s.onload = ok; s.onerror = () => { delete loaded[file]; no(); }; document.head.append(s); });
   // Silent for everybody until a reader turns the sounds on. Until then not one byte of them is loaded
-  const sound = (...what) => { if (choice('sound') === 'on') load_('sound').then(() => window.PLAY(...what)).catch(() => { /* no net: no sound */ }); };
+  let rang = 0; const sound = (...what) => { if (choice('sound') !== 'on') return; rang = performance.now(); load_('sound').then(() => window.PLAY(...what)).catch(() => { /* no net: no sound */ }); };
+  // Something is pulled: the note goes with it, one for each small step and not for every pixel
+  const pulled = new WeakMap(), slide = (at, v) => { const q = Math.round(v * 14); if (pulled.get(at) !== q) { pulled.set(at, q); sound('slide', q / 14); } };
   const settings = (at) => load_('settings').then(() => window.openSettings(at)).catch(() => { /* no net */ });
   const download = () => load_('offline').then(() => load_('download')).then(() => window.openDownload()).catch(() => { /* no net */ });
-  if (get('patoq-offline') && navigator.onLine) addEventListener('load', () => setTimeout(() => load_('offline').then(() => window.OFFLINE.fill()).catch(() => { /* the next time */ }), 6000)); // a kept book brings itself up to date
+  // A kept book looks whether there is a newer version when there is internet, at most once in an hour. It brings nothing by itself: the download sign lights up, Mirza says it once, and the reader decides in the window
+  let news = null; try { const q = JSON.parse(sessionStorage.getItem('patoq-news')); if (q && Date.now() - q.at < 36e5) news = q; } catch { /* storage is off */ }
+  const getName = () => news?.version ? tr('A newer version of the book is here', 'نسخه تازه کتاب اومده') : tr('Download the book', 'دانلود کتاب');
+  function fresh(q) { // q: { version, mb } or null
+    news = { ...q, at: Date.now() }; try { sessionStorage.setItem('patoq-news', JSON.stringify(news)); } catch { /* storage is off */ } html.toggleAttribute('data-news', !!news.version);
+    head.querySelectorAll('[data-download]').forEach((b) => { const s = $('span', b); if (s) s.textContent = getName(); else b.title = getName(); b.setAttribute('aria-label', getName()); }); if (news.version) dispatchEvent(new Event('patoq:news'));
+  }
+  const ask = () => { if ((get('patoq-offline') || navigator.serviceWorker?.controller) && navigator.onLine && !news) load_('offline').then(() => window.OFFLINE.can && window.OFFLINE.news().then(fresh)).catch(() => { /* the next time */ }); };
+  addEventListener('load', () => setTimeout(() => news?.version ? fresh(news) : ask(), 2500)); addEventListener('online', ask); html.toggleAttribute('data-news', !!news?.version);
 
   // The address follows the language, on the same page and at the same place. Both folders are equally deep, so relative links stay right
   // Quarto writes some links out in full while the page loads, with the language of that moment. After the button they must follow
@@ -55,8 +65,8 @@
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr'; const dayNight = theme === 'night' ? tr('Light colours', 'رنگ روشن') : tr('Dark colours', 'رنگ تاریک');
     head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خونه')}"><b lang="fa">پاتوق</b><span>PATOQ</span>${edition(lang)}</a>
 <nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}</nav>
-<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon bk-get" data-download aria-haspopup="dialog" title="${tr('Download the book', 'دانلود کتاب')}" aria-label="${tr('Download the book', 'دانلود کتاب')}">${ICON.download}</button><button type="button" class="bk-icon" data-theme-switch title="${dayNight}" aria-label="${dayNight}">${ICON[theme]}</button><button type="button" class="bk-icon bk-set" data-settings aria-haspopup="dialog" title="${tr('Settings', 'تنظیمات')}" aria-label="${tr('Settings', 'تنظیمات')}">${ICON.settings}</button><button type="button" class="bk-icon bk-burger" data-menu aria-expanded="false" aria-controls="bk-menu" aria-label="${tr('Menu', 'منو')}">${ICON.menu}</button></div>
-<nav class="bk-menu" id="bk-menu" aria-label="${tr('Menu', 'منو')}" hidden><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}<a href="${GITHUB}" target="_blank" rel="noopener">${ICON.github}${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}</a><button type="button" data-download aria-haspopup="dialog">${ICON.download}${tr('Download the book', 'دانلود کتاب')}</button><button type="button" data-theme-switch>${ICON[theme]}${dayNight}</button><button type="button" data-settings aria-haspopup="dialog">${ICON.settings}${tr('Settings', 'تنظیمات')}</button></nav>`;
+<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon bk-get" data-download aria-haspopup="dialog" title="${getName()}" aria-label="${getName()}">${ICON.download}</button><button type="button" class="bk-icon" data-theme-switch title="${dayNight}" aria-label="${dayNight}">${ICON[theme]}</button><button type="button" class="bk-icon bk-set" data-settings aria-haspopup="dialog" title="${tr('Settings', 'تنظیمات')}" aria-label="${tr('Settings', 'تنظیمات')}">${ICON.settings}</button><button type="button" class="bk-icon bk-burger" data-menu aria-expanded="false" aria-controls="bk-menu" aria-label="${tr('Menu', 'منو')}">${ICON.menu}</button></div>
+<nav class="bk-menu" id="bk-menu" aria-label="${tr('Menu', 'منو')}" hidden><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}<a href="${GITHUB}" target="_blank" rel="noopener">${ICON.github}${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}</a><button type="button" data-download aria-haspopup="dialog">${ICON.download}<span>${getName()}</span></button><button type="button" data-theme-switch>${ICON[theme]}${dayNight}</button><button type="button" data-settings aria-haspopup="dialog">${ICON.settings}${tr('Settings', 'تنظیمات')}</button></nav>`;
   }
   // Another size moves every line, so the line you were reading is put back where it was
   function resize(to) {
@@ -78,6 +88,16 @@
   function speak(to) { if (to === lang) return; const mine = own('language'); if (mine) mine.click(); else { lang = to; sync(); } }
   // A page turns: a link of the book is pressed
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin && a.pathname !== location.pathname && /\.html$|\/$/.test(a.pathname)) sound('page'); });
+
+  // Every other press and pull of the book, in one place. A press that already had a sound of its own (a line of code, a game, Mirza, a link) gets no second one
+  document.addEventListener('click', (e) => {
+    if (choice('sound') !== 'on' || performance.now() - rang < 60) return; const b = e.target.closest?.('button, summary, [data-task], [data-route]'); if (!b || b.matches('.bk-close')) return;
+    const opens = b.matches('summary') ? !b.parentElement.open : b.matches('.larger') ? !!b.closest('.big') : b.matches('[data-menu]') ? !$('.bk-menu', head).hidden : b.matches('.watch, [data-settings], [data-download], [data-contents], [data-find], [data-task]') || null;
+    sound(opens === null ? 'tick' : opens ? 'open' : 'shut');
+  });
+  document.addEventListener('close', () => sound('shut'), true); // a window closes, by a button or by Escape
+  document.addEventListener('change', (e) => { if (e.target.matches('select, [type="radio"], [type="checkbox"]')) sound('tick'); });
+  document.addEventListener('input', (e) => { const i = e.target; if (i.type === 'range') slide(i, (i.value - i.min) / (i.max - i.min)); });
 
   // The small copy sign on a block of commands. What a program printed needs none (book.css)
   document.addEventListener('click', async (e) => { const b = e.target.closest?.('.code-copy-button'); if (!b) return; const code = b.parentElement.querySelector('code') || b.previousElementSibling?.querySelector('code') || b.closest('.sourceCode')?.querySelector('code'); if (!code) return; try { await navigator.clipboard.writeText(code.textContent.trimEnd() + '\n'); b.classList.add('code-copy-button-checked'); setTimeout(() => b.classList.remove('code-copy-button-checked'), 1500); dispatchEvent(new Event('mirza:copied')); } catch { /* the browser said no */ } });
@@ -175,6 +195,6 @@
     drawHead(); where(); around(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
   }
   if (book && !plain && here !== 'index.html') new MutationObserver(sync).observe(book, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
-  window.patoq = { PAGES, CHOICES, ICON, VERSION, choice, choose, speak, sound, settings, load: load_, get lang() { return lang; }, get last() { return PAGES.find((p) => p[0] === get('patoq-last', '') && p[3] !== 'maps'); } };
+  window.patoq = { PAGES, CHOICES, ICON, VERSION, choice, choose, speak, sound, slide, settings, fresh, get news() { return news?.version ? news : null; }, load: load_, get lang() { return lang; }, get last() { return PAGES.find((p) => p[0] === get('patoq-last', '') && p[3] !== 'maps'); } };
   sync();
 })();

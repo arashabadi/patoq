@@ -2,6 +2,15 @@
 
 The same history, in English and Persian, is at the end of the page [About](https://arashabadi.github.io/patoq/about.html#history).
 
+## 1.8.1, 28 December 2026
+
+- With the sounds on, everything you press or pull now answers: the pictures of the lessons, the practice terminals, the numbers in the deep part on optimal transport, windows, menus and buttons. Before this only Mirza, the games, the code and the formulas did. Sounds are still off until you turn them on, and still no file.
+- A book you keep on your device tells you when a newer version is here: the download sign lights up, Mirza says it once, and you decide. “Update” brings only what changed. You can also look yourself, in the same window.
+- The download window now speaks to every phone, not only to the iPhone, and says what to do when the browser inside another app cannot keep the book. “To build with us” is just Fork and GitHub.
+- The history on the page About shows the last three versions. The older ones fade away under them, and one button opens them all.
+- In the Nextflow terminal Mirza now also hears how your command went, as he did in the other terminals.
+- For contributors: `book.js` hears every press and pull in one place, so a new button or slider needs nothing. `check-pages.cjs` tries it with the sounds on and off.
+
 ## 1.8.0, 28 December 2026
 
 - **Mirza has one place and one voice.** He stands only on his line at the foot of the page, on the first page too, and walks along it as it fills. Press him: one card says what the part is, an example from daily life, what to try, and how you know it is right.

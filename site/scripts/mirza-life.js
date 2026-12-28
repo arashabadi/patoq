@@ -144,6 +144,8 @@ addEventListener('mirza:ready', () => {
   let copied = 0; document.addEventListener('copy', () => copy()); addEventListener('mirza:copied', () => copy());
   function copy() { if (now() - copied < 4 * MIN) return; copied = now(); m.feel('read', 3000); aside('copied', {}, 0); }
   addEventListener('offline', () => { m.feel('fret', 5000); aside('offline', {}, 0); }); addEventListener('online', () => { m.feel('glad', 4000); aside('online', {}, 0); });
+  // A kept book has a newer version: he says it once, and the sign for the download shines
+  let toldOf = ''; const newer = (again_ = 0) => { const v = P.news?.version; if (!v || mem.news === v || toldOf === v) return; if (aside('newer', { stay: 8000 }, 0)) { toldOf = v; shine('[data-download]'); remember((q) => { q.news = v; }); } else if (again_ < 5) setTimeout(newer, 7000, again_ + 1); /* he is just saying something else */ }; addEventListener('patoq:news', () => setTimeout(newer, 4000));
   addEventListener('mirza:feel', (e) => { if (m.playing) return; m.feel(e.detail, 3200); m.act(e.detail === 'fret' ? 'no' : 'hop'); }); // a terminal tells him how it went
   document.querySelector('.bk-head [data-find]')?.addEventListener('click', () => m.feel('read', 2500));
   function night() { const h = new Date().getHours(), late = (h >= 23 || h < 5) && dark(); PAGE.classList.toggle('mz-late', late); return late; }
