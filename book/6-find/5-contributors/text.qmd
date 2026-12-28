@@ -307,7 +307,18 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.6.1**]{lang=en} [**نسخه ۱.۶.۱**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.7.0**]{lang=en} [**نسخه ۱.۷.۰**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
+
+- [Mirza welcomes you on the first page and shows, one thing at a time, how to change the language, the light and the text size.]{lang=en} [میرزا توی صفحه اول بهت خوش‌آمد می‌گه و یکی‌یکی نشونت می‌ده زبان، نور صفحه و اندازه متن رو چطور عوض کنی.]{lang=fa}
+- [Press him on any page and all the settings are in one place.]{lang=en} [توی هر صفحه‌ای روش بزنی، همه تنظیم‌ها یه جا جلوته.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.6.1**]{lang=en} [**نسخه ۱.۶.۱**]{lang=fa}
 
 [Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
 

@@ -2,6 +2,14 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.7.0, 27 December 2026
+
+- Mirza welcomes you on the first page and shows what the page can do: go down to the lessons, change the language, make the page light or dark, change the text size. He offers one thing at a time, only once, with the button beside his words. What he has offered is remembered in your own browser and goes nowhere.
+- Press Mirza on any page and open “Settings”: language, colours and text size in one place.
+- The buttons for colours and text size at the top say their name on a wide screen. Before this, the one for text size showed only two letters.
+- On the first page Mirza walks along the line at the bottom while you scroll. The photograph is the same.
+- For contributors: his offers and his acts are in `site/scripts/mirza.js`, and site/README.md says when he may move.
+
 ## 1.6.1, 27 December 2026
 
 - The notebook of “Boxes for single-cell data” now also installs Seurat. Without it, anndataR stopped in Colab with an error when it turned one box into the other.
