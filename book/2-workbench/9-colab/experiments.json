@@ -1,0 +1,56 @@
+[
+ {
+  "file": "run-in-order.py",
+  "swap": [
+   "2: \"count = count * 2\"",
+   "2: \"doubled = count * 2\""
+  ],
+  "expect": "cell 2 pressed twice: 11",
+  "en": [
+   "Give the second cell a new name for its result: doubled instead of count.",
+   "Now it does not matter how often you press it. The result of the last cell is 11 each time.",
+   "A cell that does not overwrite its own input can be pressed safely. Ask for this when an AI writes a notebook for you."
+  ],
+  "fa": [
+   "به سلول دوم یه اسم تازه برای نتیجه‌اش بده: doubled به‌جای count.",
+   "حالا مهم نیست چند بار بزنیش. نتیجه سلول آخر هر بار ۱۱ ـه.",
+   "سلولی که ورودی خودش رو عوض نمی‌کنه، با خیال راحت دوباره زده می‌شه. وقتی هوش مصنوعی برات نوت‌بوک می‌نویسه همین رو بخواه."
+  ]
+ },
+ {
+  "file": "whose-computer.py",
+  "swap": [
+   "table = 100_000 * 30_000 * 8 / 1024**3",
+   "table = 20_000 * 30_000 * 8 / 1024**3"
+  ],
+  "expect": "the table needs 4.5 GB: it fits",
+  "en": [
+   "Take 20,000 cells instead of 100,000.",
+   "4.5 GB fit into the free machine, even with every zero written out.",
+   "Before you pay for a larger machine, ask if a fifth of the cells answers the question too."
+  ],
+  "fa": [
+   "به‌جای ۱۰۰ هزار، ۲۰ هزار سلول بردار.",
+   "۴٫۵ گیگ توی دستگاه رایگان جا می‌شه، حتی با همه صفرها.",
+   "قبل از پول دادن برای دستگاه بزرگ‌تر، بپرس یک‌پنجم سلول‌ها هم جواب سوال رو می‌ده یا نه."
+  ]
+ },
+ {
+  "file": "your-drive-2.py",
+  "swap": [
+   "new = [s for s in samples if s not in done]",
+   "new = list(samples)"
+  ],
+  "expect": "next morning: 5 done, 5 in the diary",
+  "en": [
+   "Forget to look into the diary: take all samples as new.",
+   "The next morning does all five samples again. The first evening was for nothing.",
+   "Long jobs that an AI writes for you often save only at the end. Look for two lines: one that saves inside the loop, and one that asks what is already done."
+  ],
+  "fa": [
+   "یادت بره دفترچه رو نگاه کنی: همه نمونه‌ها رو تازه حساب کن.",
+   "صبح فردا هر پنج تا نمونه رو دوباره انجام می‌ده. شب اول به باد رفت.",
+   "کارهای بلندی که هوش مصنوعی برات می‌نویسه خیلی وقت‌ها فقط آخر کار ذخیره می‌کنن. دنبال دو تا خط بگرد: یکی که داخل حلقه ذخیره می‌کنه، و یکی که می‌پرسه چی قبلا انجام شده."
+  ]
+ }
+]

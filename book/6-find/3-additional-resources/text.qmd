@@ -264,6 +264,26 @@ page-layout: custom
 
   [A Swedish workshop, the same steps in several tools.]{lang=en} [یه کارگاه سوئدی، همون قدم‌ها با چند ابزار.]{lang=fa}
 
+- [Harvard single-cell course](https://hbctraining.github.io/Intro-to-scRNAseq/)
+
+  [A patient course with Seurat, lesson by lesson.]{lang=en} [یه دوره صبور با Seurat، درس به درس.]{lang=fa}
+
+- [A practical guide to spatial transcriptomics](https://doi.org/10.1016/j.tibtech.2025.08.020)
+
+  [What more than 1,000 samples taught two people.]{lang=en} [چیزی که بیشتر از ۱۰۰۰ نمونه به دو نفر یاد داد.]{lang=fa}
+
+- [Voyager](https://pachterlab.github.io/voyager/)
+
+  [Old tools of geography for new tissues, in R.]{lang=en} [ابزارهای قدیمی جغرافیا برای بافت‌های تازه، با R.]{lang=fa}
+
+- [An end-to-end workflow for multiplexed images](https://doi.org/10.1038/s41596-023-00881-0)
+
+  [From the photos of forty proteins to a table, step by step.]{lang=en} [از عکس چهل تا پروتئین تا یه جدول، قدم به قدم.]{lang=fa}
+
+- [CELLxGENE](https://cellxgene.cziscience.com/)
+
+  [Millions of published cells, to look at in the browser.]{lang=en} [میلیون‌ها سلول منتشرشده که توی مرورگر می‌بینیشون.]{lang=fa}
+
 - [Scanpy](https://scanpy.scverse.org/en/stable/)
 
   [The Python tool for single cells.]{lang=en} [ابزار پایتون برای تک‌سلول.]{lang=fa}

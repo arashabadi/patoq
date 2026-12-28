@@ -1,0 +1,520 @@
+{
+ "notes": {
+  "run-in-order": {
+   "en": [
+    "You salt the soup, forget it, and salt it again. The recipe still says “salt once”.",
+    "Start again with a clean pot, and follow the page from the top. Then the soup tells the truth."
+   ],
+   "fa": [
+    "سوپ رو نمک می‌زنی، یادت می‌ره، دوباره نمک می‌زنی. توی دستور هنوز نوشته «یه بار نمک».",
+    "با قابلمه تمیز از بالای صفحه شروع کن. اون‌وقت سوپ راستش رو می‌گه."
+   ]
+  },
+  "inside-the-file": {
+   "en": [
+    "You lend a friend your cookbook, and your shopping lists and a doctor’s letter are still in it.",
+    "The answers travel with the notebook. Shake it out before you lend it."
+   ],
+   "fa": [
+    "کتاب آشپزیت رو قرض می‌دی، لیست خرید و نامه دکتر هنوز لای صفحه‌هاشه.",
+    "جواب‌ها با نوت‌بوک سفر می‌کنن. قبل از قرض دادن بتکونش!"
+   ]
+  },
+  "how-it-came": {
+   "en": [
+    "Galileo drew one page each night: what he saw, when, and what he thought.",
+    "A good notebook does the same: the picture, the time, and the thought beside it."
+   ],
+   "fa": [
+    "گالیله هر شب یه صفحه می‌کشید: چی دید، کی، و چی فکر کرد.",
+    "نوت‌بوک خوب هم همینه: عکس، زمان، و فکر کنارش."
+   ]
+  },
+  "whose-computer": {
+   "en": [
+    "A hotel room: clean, ready, and tomorrow somebody else sleeps in it. Your suitcase does not stay.",
+    "The machine is the room, the Drive is your home. Carry the souvenirs home the same evening."
+   ],
+   "fa": [
+    "یه اتاق هتل: تمیز، آماده، و فردا یکی دیگه توش می‌خوابه. چمدونت نمی‌مونه!",
+    "دستگاه اتاق هتله، درایو خونه‌ات. سوغاتی رو همون شب ببر خونه."
+   ]
+  },
+  "free-today": {
+   "en": [
+    "A free buffet: nobody tells you how many plates. But take ten, and the waiter looks at you.",
+    "Take the small plate first. The big one is for those who are really hungry."
+   ],
+   "fa": [
+    "سلف رایگان: هیچ‌کس نمی‌گه چند تا بشقاب. ولی ده تا برداری، گارسون نگات می‌کنه!",
+    "اول بشقاب کوچیک رو بردار. بزرگه مال وقتیه که واقعا گرسنه‌ای."
+   ]
+  },
+  "your-drive": {
+   "en": [
+    "A bookmark. Without one you begin the thick novel again after every phone call.",
+    "Write after every chapter how far you are. In your own home, not in the hotel."
+   ],
+   "fa": [
+    "لای کتاب نشونه بذار. وگرنه بعد از هر تلفن، رمان کلفت رو باید از اول شروع کنی.",
+    "بعد از هر فصل بنویس تا کجا رسیدی. توی خونه خودت، نه توی هتل."
+   ]
+  },
+  "same-tools-tomorrow": {
+   "en": [
+    "You cook in a holiday flat. There is a pan, but never your spices.",
+    "So put a small bag of spices on top of the suitcase: one first cell that brings everything."
+   ],
+   "fa": [
+    "توی یه سوئیت مسافرتی آشپزی می‌کنی. قابلمه هست، ولی ادویه‌های تو هیچ‌وقت نیست.",
+    "پس یه کیسه کوچیک ادویه بذار روی چمدون: یه سلول اول که همه‌چیز رو میاره."
+   ]
+  },
+  "r-and-others": {
+   "en": [
+    "For bread you go to the baker, for a wardrobe not. And your diary you do not lend to either.",
+    "Small and open: Colab. Long: a server. Secret: home."
+   ],
+   "fa": [
+    "برای نون می‌ری نونوایی، برای کمد نه. دفتر خاطراتت رو هم به هیچ‌کدوم نمی‌دی!",
+    "کوچیک و باز: کولب. بلند: سرور. محرمانه: خونه."
+   ]
+  }
+ },
+ "checklist": {
+  "run-in-order": {
+   "en": [
+    "All cells share one memory. The order of your presses counts.",
+    "Go through the five steps. Watch the value of count.",
+    "Restart and run all cells. The result must stay the same."
+   ],
+   "fa": [
+    "همه سلول‌ها یه حافظه دارن. ترتیب زدن تو مهمه.",
+    "از پنج تا قدم رد شو. مقدار count رو نگاه کن.",
+    "از نو شروع کن و همه رو اجرا کن. نتیجه باید همون بمونه."
+   ]
+  },
+  "inside-the-file": {
+   "en": [
+    "An ipynb file is text with a list of cells and their answers.",
+    "Go to the last line of the figure. See where the answer lives.",
+    "Clear the outputs before you share. Open the file once more and look."
+   ],
+   "fa": [
+    "فایل ipynb متنه، با فهرستی از سلول‌ها و جواب‌هاشون.",
+    "برو روی خط آخر شکل. ببین جواب کجا زندگی می‌کنه.",
+    "قبل از فرستادن خروجی‌ها رو پاک کن. فایل رو یه بار دیگه باز کن و ببین."
+   ]
+  },
+  "how-it-came": {
+   "en": [
+    "Jupyter is the open program. Colab is a service of Google that uses the same files.",
+    "Read the years. Find the origin of the name ipynb.",
+    "Download a notebook from Colab. It opens in Jupyter too."
+   ],
+   "fa": [
+    "ژوپیتر برنامه آزاده. کولب سرویس گوگله که از همون فایل‌ها استفاده می‌کنه.",
+    "سال‌ها رو بخون. پیدا کن پسوند ipynb از کجا اومده.",
+    "یه نوت‌بوک رو از کولب دانلود کن. توی ژوپیتر هم باز می‌شه."
+   ]
+  },
+  "whose-computer": {
+   "en": [
+    "The machine is borrowed. The Drive is yours.",
+    "Pull the handle to the end of the night. Read what stays.",
+    "Before you close the page, find your result in the Drive."
+   ],
+   "fa": [
+    "دستگاه امانته. درایو مال خودته.",
+    "توی شکل بذار شب بگذره. بخون چی می‌مونه.",
+    "قبل از بستن صفحه، نتیجه‌ات رو توی درایو پیدا کن."
+   ]
+  },
+  "free-today": {
+   "en": [
+    "The free limits change. Only the 12 hours are written by Google.",
+    "Run the cell. Read the name of the card and the used memory.",
+    "If the used memory stays near zero, change back to CPU."
+   ],
+   "fa": [
+    "حدهای رایگان عوض می‌شن. فقط اون ۱۲ ساعت رو گوگل نوشته.",
+    "سلول رو اجرا کن. اسم کارت و حافظه مصرف‌شده رو بخون.",
+    "اگه مصرف نزدیک صفر موند، برگرد روی CPU."
+   ]
+  },
+  "your-drive": {
+   "en": [
+    "After the mount, the notebook can open your whole Drive.",
+    "Copy one packed file to the machine. Work there. Copy the result back.",
+    "Stop the job in the middle and start it again. It must not begin at zero."
+   ],
+   "fa": [
+    "مونت کردن کل درایوت رو برای نوت‌بوک باز می‌کنه.",
+    "یه فایل بسته‌بندی‌شده رو ببر روی دستگاه. همون‌جا کار کن. نتیجه رو برگردون.",
+    "کار رو وسطش نگه دار و دوباره شروع کن. نباید از صفر شروع کنه."
+   ]
+  },
+  "same-tools-tomorrow": {
+   "en": [
+    "Each new machine starts without your packages.",
+    "Write one first cell that installs the packages with their versions.",
+    "Start a new session and run all. No cell must stop."
+   ],
+   "fa": [
+    "هر دستگاه تازه بدون بسته‌های تو شروع می‌شه.",
+    "یه سلول اول بنویس که چیزهای غایب رو با نسخه نصب کنه.",
+    "یه نشست تازه باز کن و همه رو اجرا کن. هیچ سلولی نباید وایسه."
+   ]
+  },
+  "r-and-others": {
+   "en": [
+    "Colab is good for small and open work.",
+    "Find your task in the left column. Open the link beside it.",
+    "If your data is secret, no borrowed computer is the correct answer."
+   ],
+   "fa": [
+    "کولب برای کار کوچیک و باز خوبه.",
+    "کارت رو توی ستون اول پیدا کن. لینک کنارش رو باز کن.",
+    "اگه داده‌ات محرمانه‌ست، هیچ کامپیوتر امانتی جواب درست نیست."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "A free computer! Return it clean and by midnight, like Cinderella’s coach.",
+   "fa": "کامپیوتر مجانی! ولی مثل کالسکه سیندرلا، نصف شب غیب می‌شه!"
+  },
+  "run-in-order": {
+   "en": "I pressed it twice. Now we have two weddings.",
+   "fa": "دو بار زدم. حالا دو تا عروسی داریم!"
+  },
+  "inside-the-file": {
+   "en": "So many brackets. I hung my coat on one.",
+   "fa": "این همه کروشه! پالتوم رو به یکیش آویزون کردم."
+  },
+  "how-it-came": {
+   "en": "Galileo had no “Run all”. He had cold feet.",
+   "fa": "گالیله «Run all» نداشت. پاهاش یخ می‌کرد!"
+  },
+  "whose-computer": {
+   "en": "They cleaned the room. My variables were on the pillow.",
+   "fa": "اتاق رو تمیز کردن. متغیرهام روی بالش بود!"
+  },
+  "free-today": {
+   "en": "Free, but the waiter counts.",
+   "fa": "مجانیه، ولی گارسون می‌شمره!"
+  },
+  "your-drive": {
+   "en": "I gave a stranger my house key once. He watered the flowers. I was lucky.",
+   "fa": "یه بار کلید خونه رو دادم به یه غریبه. گل‌ها رو آب داد. شانس آوردم!"
+  },
+  "same-tools-tomorrow": {
+   "en": "Every morning a new kitchen, and nobody knows where the salt is.",
+   "fa": "هر صبح یه آشپزخونه تازه، و هیچ‌کس نمی‌دونه نمک کجاست!"
+  },
+  "r-and-others": {
+   "en": "I also speak R. After the second tea.",
+   "fa": "من هم R بلدم. بعد از چایی دوم!"
+  },
+  "end": {
+   "en": [
+    "The machine is gone, the notebook is still here. I wish my lunch worked like that.",
+    "Run all, from top to bottom. My mother cleaned the stairs in the same way."
+   ],
+   "fa": [
+    "دستگاه رفت، نوت‌بوک موند. کاش ناهارم هم همین‌طوری بود!",
+    "همه رو از بالا به پایین اجرا کن. مامانم پله‌ها رو هم همین‌جوری می‌شست!"
+   ]
+  }
+ },
+ "questions": [
+  {
+   "section": "run-in-order",
+   "en": [
+    "The page looks right, but the number at the end is strange. What do you do first?",
+    "Restart and run all",
+    "Press the last cell again",
+    "Change the title"
+   ],
+   "fa": [
+    "صفحه درست به نظر میاد، ولی عدد آخرش عجیبه. اول چی کار می‌کنی؟",
+    "از نو شروع کن و همه رو اجرا کن",
+    "سلول آخر رو دوباره بزن",
+    "عنوان رو عوض کن"
+   ]
+  },
+  {
+   "section": "whose-computer",
+   "en": [
+    "The session was closed over night. What is still there?",
+    "The notebook in your Drive",
+    "The variables",
+    "The installed packages"
+   ],
+   "fa": [
+    "نشست شب بسته شد. چی هنوز هست؟",
+    "نوت‌بوک توی درایوت",
+    "متغیرها",
+    "بسته‌های نصب‌شده"
+   ]
+  },
+  {
+   "section": "inside-the-file",
+   "en": [
+    "You send a notebook to a friend. What travels along without a word?",
+    "The old outputs",
+    "Your password for Google",
+    "The graphics card"
+   ],
+   "fa": [
+    "یه نوت‌بوک برای دوستت می‌فرستی. چی بی‌سروصدا همراهش می‌ره؟",
+    "خروجی‌های قدیمی",
+    "رمز گوگلت",
+    "کارت گرافیک"
+   ]
+  }
+ ],
+ "game": {
+  "kind": "guess",
+  "name": {
+   "en": "How much for nothing?",
+   "fa": "مجانی، ولی چقدر؟"
+  },
+  "start": {
+   "en": "Pull to your guess. Google does not tell, but I do.",
+   "fa": "دسته رو بکش روی حدست. گوگل نمی‌گه، ولی من می‌گم!"
+  },
+  "end": {
+   "en": "Borrowed is borrowed. Carry the result home the same evening.",
+   "fa": "امانت، امانته. نتیجه رو همون شب ببر خونه."
+  },
+  "rounds": [
+   {
+    "at": "free-today",
+    "ask": {
+     "en": "How many hours may a free session last at most?",
+     "fa": "یه نشست رایگان حداکثر چند ساعته؟"
+    },
+    "from": 1,
+    "to": 48,
+    "answer": 12,
+    "near": 3,
+    "unit": {
+     "en": "hours",
+     "fa": "ساعت"
+    },
+    "why": {
+     "en": "Twelve, and often less. Google writes “depending on availability”.",
+     "fa": "دوازده، و خیلی وقت‌ها کمتر. گوگل می‌نویسه «بسته به موجودی»."
+    }
+   },
+   {
+    "at": "whose-computer",
+    "ask": {
+     "en": "How much memory does a free machine have, about?",
+     "fa": "یه دستگاه رایگان حدودا چقدر رم داره؟"
+    },
+    "from": 2,
+    "to": 64,
+    "answer": 13,
+    "near": 4,
+    "unit": {
+     "en": "GB",
+     "fa": "گیگابایت"
+    },
+    "why": {
+     "en": "About 12 to 13. A hundred thousand cells fit, if nobody writes out the zeros.",
+     "fa": "حدود ۱۲ تا ۱۳. صد هزار سلول جا می‌شه، اگه کسی صفرها رو ننویسه."
+    }
+   },
+   {
+    "at": "how-it-came",
+    "ask": {
+     "en": "In which year did the notebook with the ending ipynb appear?",
+     "fa": "نوت‌بوک با پسوند ipynb چه سالی اومد؟"
+    },
+    "from": 1990,
+    "to": 2024,
+    "answer": 2011,
+    "near": 3,
+    "unit": {
+     "en": "",
+     "fa": ""
+    },
+    "why": {
+     "en": "2011, as the IPython Notebook. Jupyter got its name three years later.",
+     "fa": "۲۰۱۱، با اسم IPython Notebook. اسم Jupyter سه سال بعد اومد."
+    }
+   },
+   {
+    "at": "run-in-order",
+    "ask": {
+     "en": "count = 10, then “count = count * 2” is pressed three times. What is count?",
+     "fa": "count = 10، بعد «count = count * 2» سه بار زده می‌شه. count چنده؟"
+    },
+    "from": 10,
+    "to": 160,
+    "answer": 80,
+    "near": 5,
+    "unit": {
+     "en": "",
+     "fa": ""
+    },
+    "why": {
+     "en": "20, 40, 80. The page shows the line only once.",
+     "fa": "۲۰، ۴۰، ۸۰. صفحه این خط رو فقط یه بار نشون می‌ده."
+    }
+   }
+  ],
+  "more": [
+   {
+    "at": "inside-the-file",
+    "ask": {
+     "en": "What is an ipynb file, seen from inside?",
+     "fa": "فایل ipynb از داخل چیه؟"
+    },
+    "options": {
+     "en": [
+      "Text, with a list of cells",
+      "A picture of a page",
+      "A small Windows program"
+     ],
+     "fa": [
+      "متن، با یه فهرست سلول",
+      "عکس یه صفحه",
+      "یه برنامه کوچیک ویندوز"
+     ]
+    },
+    "why": {
+     "en": "Open it with a plain editor. Brackets, brackets, brackets.",
+     "fa": "با یه ویرایشگر ساده بازش کن. کروشه، کروشه، کروشه!"
+    }
+   },
+   {
+    "at": "your-drive",
+    "ask": {
+     "en": "A stranger’s notebook wants to mount your Drive. What do you do?",
+     "fa": "نوت‌بوک یه غریبه می‌خواد درایوت رو مونت کنه. چی کار می‌کنی؟"
+    },
+    "options": {
+     "en": [
+      "Read every cell first",
+      "Allow it, he seems nice",
+      "Allow it and close your eyes"
+     ],
+     "fa": [
+      "اول همه سلول‌ها رو بخون",
+      "اجازه بده، آدم خوبی به نظر میاد",
+      "اجازه بده و چشمت رو ببند"
+     ]
+    },
+    "why": {
+     "en": "The permission is for the whole house, not for one drawer.",
+     "fa": "اجازه برای کل خونه‌ست، نه یه کشو."
+    }
+   },
+   {
+    "at": "your-drive",
+    "ask": {
+     "en": "Ten thousand small files lie in your Drive. How do they get to the machine?",
+     "fa": "ده هزار تا فایل ریز توی درایوته. چطور برن روی دستگاه؟"
+    },
+    "options": {
+     "en": [
+      "Packed into one file",
+      "One after the other, with love",
+      "By post"
+     ],
+     "fa": [
+      "بسته‌بندی شده توی یه فایل",
+      "یکی‌یکی، با عشق",
+      "با پست"
+     ]
+    },
+    "why": {
+     "en": "One box travels faster than ten thousand letters.",
+     "fa": "یه جعبه تندتر از ده هزار تا نامه می‌رسه."
+    }
+   },
+   {
+    "at": "same-tools-tomorrow",
+    "ask": {
+     "en": "“ModuleNotFoundError”, and yesterday it worked. Why?",
+     "fa": "«ModuleNotFoundError»، ولی دیروز کار می‌کرد. چرا؟"
+    },
+    "options": {
+     "en": [
+      "Today is another machine",
+      "Python is offended",
+      "The package was eaten"
+     ],
+     "fa": [
+      "امروز یه دستگاه دیگه‌ست",
+      "پایتون قهر کرده",
+      "بسته رو خوردن"
+     ]
+    },
+    "why": {
+     "en": "Let the first cell bring everything along.",
+     "fa": "بذار سلول اول همه‌چیز رو با خودش بیاره."
+    }
+   },
+   {
+    "at": "r-and-others",
+    "ask": {
+     "en": "Data of real patients. Which borrowed computer?",
+     "fa": "داده بیمارهای واقعی. کدوم کامپیوتر امانتی؟"
+    },
+    "options": {
+     "en": [
+      "None of them",
+      "Colab, but quickly",
+      "The one with the best card"
+     ],
+     "fa": [
+      "هیچ‌کدوم",
+      "کولب، ولی سریع",
+      "اونی که کارتش بهتره"
+     ]
+    },
+    "why": {
+     "en": "Secret things stay at home or in the institute.",
+     "fa": "چیز محرمانه توی خونه یا موسسه می‌مونه."
+    }
+   },
+   {
+    "at": "free-today",
+    "ask": {
+     "en": "You run a usual Scanpy script. Which runtime?",
+     "fa": "یه اسکریپت معمولی Scanpy رو اجرا می‌کنی. کدوم runtime؟"
+    },
+    "options": {
+     "en": [
+      "CPU",
+      "T4 GPU, it looks faster",
+      "TPU, it has the best name"
+     ],
+     "fa": [
+      "CPU",
+      "T4 GPU، تندتر به نظر میاد",
+      "TPU، اسمش باکلاس‌تره"
+     ]
+    },
+    "why": {
+     "en": "A card that nobody uses only burns your free hours.",
+     "fa": "کارتی که کسی ازش استفاده نمی‌کنه فقط ساعت رایگانت رو می‌سوزونه."
+    }
+   }
+  ]
+ },
+ "links": {
+  "run-in-order": {
+   "en": "Never seen Python? [A name for a value](python.html#a-name-for-a-value).",
+   "fa": "تا حالا پایتون ندیدی؟ [یه اسم برای یه مقدار](python.html#a-name-for-a-value)."
+  },
+  "r-and-others": {
+   "en": "R looks strange? [Its arrow is friendly](r.html).",
+   "fa": "R عجیبه؟ [فلشش مهربونه](r.html)."
+  }
+ }
+}

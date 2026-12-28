@@ -1,0 +1,56 @@
+[
+ {
+  "file": "when-walls-leak.py",
+  "swap": [
+   "cells, molecules = 2000, 10",
+   "cells, molecules = 2000, 100"
+  ],
+  "expect": "5% of the molecules in the wrong cell: 99% of the T cells",
+  "en": [
+   "Take a busier gene: 100 molecules in each cell instead of 10.",
+   "With the same leak of 5%, now 99% of the T cells carry the B gene.",
+   "The stronger the neighbour’s gene, the more cells it dirties. If an AI reports a strong tumour gene in immune cells, ask for the number in the nuclei."
+  ],
+  "fa": [
+   "یه ژن پرکارتر بردار: توی هر سلول ۱۰۰ تا مولکول به‌جای ۱۰ تا.",
+   "با همون نشت ۵ درصد، حالا ۹۹ درصد سلول‌های T ژن B رو دارن.",
+   "هر چی ژن همسایه قوی‌تر، سلول‌های بیشتری رو کثیف می‌کنه. اگه هوش مصنوعی یه ژن قوی تومور رو توی سلول ایمنی گزارش کرد، عددش توی هسته رو بخواه."
+  ]
+ },
+ {
+  "file": "a-code-of-light.py",
+  "swap": [
+   "differences(dot, book[best]) <= 1",
+   "differences(dot, book[best]) <= 2"
+  ],
+  "expect": "11000000 -> CD3E",
+  "en": [
+   "Be generous: accept a dot with two mistakes.",
+   "The fourth dot now gets the name CD3E. But it is just as near to MS4A1. The program took the first one in the list.",
+   "More dots look like a better experiment. When an AI loosens a limit to save data, ask how many of the new names are only a coin toss."
+  ],
+  "fa": [
+   "دست‌ودل‌باز باش: نقطه‌ای با دو تا اشتباه رو هم قبول کن.",
+   "نقطه چهارم حالا اسم CD3E می‌گیره. ولی به MS4A1 هم همون‌قدر نزدیکه. برنامه اولی توی فهرست رو برداشت.",
+   "نقطه بیشتر شبیه آزمایش بهتره. وقتی هوش مصنوعی برای نگه داشتن داده یه حد رو شل می‌کنه، بپرس چند تا از اسم‌های تازه فقط شیر یا خطه."
+  ]
+ },
+ {
+  "file": "forty-proteins.py",
+  "swap": [
+   "time_before, time_after = 100, 200",
+   "time_before, time_after = 100, 100"
+  ],
+  "expect": "with it: ['T cell', 'red blood cell', 'T cell']",
+  "en": [
+   "Forget that the second photo took twice as long.",
+   "The red blood cell is back among the T cells, although we did take the glow away.",
+   "A correction with the wrong scale looks like a correction. Ask where the exposure times are written, and look at one red blood cell yourself."
+  ],
+  "fa": [
+   "یادت بره که عکس دوم دو برابر طول کشیده.",
+   "گلبول قرمز دوباره بین سلول‌های T نشسته، با اینکه درخشش رو کم کردیم.",
+   "اصلاح با مقیاس غلط، شبیه اصلاحه. بپرس زمان نوردهی کجا نوشته شده، و خودت یه گلبول قرمز رو نگاه کن."
+  ]
+ }
+]

@@ -1,0 +1,367 @@
+---
+name: ["Every layer in its place", "هر لایه سر جاش"]
+title: "Every layer in its place | هر لایه سر جاش"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="relief"}
+
+# [A tissue has many maps. Which one do you need?]{lang=en} [یه بافت نقشه‌های زیادی داره. کدومش رو لازم داری؟]{lang=fa}
+
+[RNA, proteins, sugars and fats, open DNA: today all of them can be measured in their places. This page walks the road from the picture to the answer. Its order follows the free book [OSTA](https://bioconductor.org/books/release/OSTA/). If the subject is new to you, begin with [who sits where](spatial-intro.qmd).]{lang=en} [RNA، پروتئین، قند و چربی، DNA باز: امروز همشون رو می‌شه سر جاشون اندازه گرفت. این صفحه راه رو از عکس تا جواب می‌ره و ترتیبش رو از کتاب رایگان [OSTA](https://bioconductor.org/books/release/OSTA/) گرفته. اگه موضوع برات تازه‌ست، از [کی کجا نشسته](spatial-intro.qmd) شروع کن.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Which map answers which question?]{lang=en} [کدوم نقشه، جواب کدوم سوال؟]{lang=fa} {#which-map}
+
+[A city has a street map, a map of the underground and a map of the rents. None is the true one. You take the one that fits your question, and it is the same with a tissue.]{lang=en} [یه شهر نقشه خیابون داره، نقشه مترو، و نقشه قیمت اجاره‌ها. هیچ‌کدوم «نقشه واقعی» نیست. اونی رو برمی‌داری که به سوالت می‌خوره. بافت هم همینه.]{lang=fa}
+
+| [Layer and method]{lang=en} [لایه و روش]{lang=fa} | [Good for]{lang=en} [به چه درد می‌خوره]{lang=fa} | [Its price]{lang=en} [هزینه‌اش]{lang=fa} |
+| --- | --- | --- |
+| [RNA, read by a sequencer]{lang=en} [RNA با توالی‌یاب]{lang=fa} `Visium`, `Visium HD`, `Slide-seq`, `Stereo-seq` | [Nearly every gene, when you do not know what to look for]{lang=en} [تقریبا همه ژن‌ها، وقتی نمی‌دونی دنبال چی بگردی]{lang=fa} | [A spot or square is not a cell]{lang=en} [نقطه یا خونه، سلول نیست]{lang=fa} |
+| [RNA, seen by a microscope]{lang=en} [RNA با میکروسکوپ]{lang=fa} `Xenium`, `CosMx`, `MERSCOPE` | [Single molecules inside cells]{lang=en} [تک‌تک مولکول‌ها توی سلول]{lang=fa} | [Only the genes on your list]{lang=en} [فقط ژن‌های فهرستت]{lang=fa} |
+| [Proteins, with light]{lang=en} [پروتئین با نور]{lang=fa} `COMET`, `PhenoCycler` (CODEX), `CyCIF` | [Who a cell is and what it does]{lang=en} [سلول کیه و چی کار می‌کنه]{lang=fa} | [Every antibody must be tested]{lang=en} [هر آنتی‌بادی باید امتحان بشه]{lang=fa} |
+| [Proteins, with metals]{lang=en} [پروتئین با فلز]{lang=fa} `IMC`, `MIBI` | [About 40 at once, without glow]{lang=en} [حدود ۴۰ تا با هم، بدون درخشش اضافی]{lang=fa} | [Small areas, slowly]{lang=en} [ناحیه کوچیک، و کند]{lang=fa} |
+| [Proteins, weighed]{lang=en} [پروتئین با وزن کردن]{lang=fa} [`Deep Visual Proteomics`](https://doi.org/10.1038/s41587-022-01302-5) | [Thousands of proteins without antibodies]{lang=en} [هزارها پروتئین بدون آنتی‌بادی]{lang=fa} | [Cut out cell by cell]{lang=en} [سلول‌ها رو باید یکی‌یکی برید]{lang=fa} |
+| [Metabolites and fats]{lang=en} [متابولیت و چربی]{lang=fa} `MALDI`, `DESI` | [What the tissue burns and builds]{lang=en} [بافت چی می‌سوزونه و چی می‌سازه]{lang=fa} | [A weight is not yet a name]{lang=en} [وزن، هنوز اسم نیست]{lang=fa} |
+| [Open DNA]{lang=en} [DNA باز]{lang=fa} [`spatial-ATAC-seq`](https://doi.org/10.1038/s41586-022-05094-1) | [Which switches are open, and where]{lang=en} [کدوم کلیدها بازن، و کجا]{lang=fa} | [Very few pieces in each square]{lang=en} [توی هر خونه تکه‌های خیلی کم]{lang=fa} |
+| [Two layers on one slice]{lang=en} [دو لایه روی یه برش]{lang=fa} [`spatial CITE-seq`](https://doi.org/10.1038/s41587-023-01676-0), `DBiT-seq` | [How RNA and protein agree]{lang=en} [RNA و پروتئین چقدر با هم می‌خونن]{lang=fa} | [Each layer is a little weaker]{lang=en} [هر لایه یه کم ضعیف‌تره]{lang=fa} |
+
+[Three words decide: how many things (plex), how small (resolution), how many of the real molecules are found (sensitivity). No machine wins in all three, and the brochures talk about the one where they win. [A comparison on the same tumours](https://doi.org/10.1038/s41467-025-63414-1) is worth more than three brochures.]{lang=en} [سه تا کلمه تصمیم می‌گیرن: چند تا چیز (plex)، چقدر ریز (resolution)، و چند تا از مولکول‌های واقعی پیدا می‌شن (sensitivity). هیچ دستگاهی توی هر سه برنده نیست، و بروشورها از همونی حرف می‌زنن که توش برنده‌ان. [یه مقایسه روی همون تومورها](https://doi.org/10.1038/s41467-025-63414-1) از سه تا بروشور بیشتر می‌ارزه.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="tissue-code"}
+
+::: {.step v="0"}
+
+## [A word made of light.]{lang=en} [کلمه‌ای از نور.]{lang=fa} {#a-code-of-light}
+
+[How does a microscope tell a thousand genes apart when it knows only a few colours? Like a lighthouse: not by its colour, but by its rhythm. The slide is photographed many times, and in each round every molecule is either on or off.]{lang=en} [میکروسکوپی که فقط چند تا رنگ بلده، چطور هزار تا ژن رو از هم جدا می‌کنه؟ مثل فانوس دریایی: نه با رنگ، با ریتم. از لام بارها عکس می‌گیرن و توی هر دور، هر مولکول یا روشنه یا خاموش.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The words are chosen far apart, so that one wrong light still leads to the right gene. In our small book each two words differ in four rounds. One mistake is repaired. Two mistakes and nobody knows, so the dot is thrown away.]{lang=en} [کلمه‌ها رو دور از هم انتخاب می‌کنن، تا با یه نور اشتباه هم به ژن درست برسیم. توی کتاب کوچیک ما هر دو تا کلمه توی چهار دور فرق دارن. یه اشتباه تعمیر می‌شه. دو تا اشتباه، دیگه هیچ‌کس نمی‌دونه، پس اون نقطه می‌ره کنار.]{lang=fa}
+
+[Some words belong to no gene at all. If they are “found”, you are counting your own mistakes, and that is wonderful: now you know how many there are. [Negative probes](https://bioconductor.org/books/release/OSTA/pages/img-introduction.html) do the same for sticking. A gene that is not clearly above these controls was not measured, whatever the table says.]{lang=en} [بعضی کلمه‌ها مال هیچ ژنی نیستن. اگه «پیدا» بشن، داری اشتباه‌های خودت رو می‌شمری، و این عالیه: حالا می‌دونی چند تان. [پروب‌های منفی](https://bioconductor.org/books/release/OSTA/pages/img-introduction.html) همین کار رو برای چسبیدن الکی می‌کنن. ژنی که واضح بالاتر از این کنترل‌ها نباشه اندازه گرفته نشده، هر چی هم جدول بگه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="tissue-glow"}
+
+::: {.step v="0"}
+
+## [Forty proteins, one slice.]{lang=en} [چهل پروتئین، یه برش.]{lang=fa} {#forty-proteins}
+
+[A protein is found by an antibody that carries a colour. But a camera separates only a few colours at a time. So machines such as [COMET](https://doi.org/10.1038/s41598-023-43435-w) work in turns: stain two proteins, take a photo, wash the antibodies off, stain the next two. Twenty turns make forty proteins, all on the same cells.]{lang=en} [پروتئین رو آنتی‌بادی‌ای پیدا می‌کنه که یه رنگ با خودش داره. ولی دوربین هر بار فقط چند تا رنگ رو از هم جدا می‌کنه. پس دستگاه‌هایی مثل [COMET](https://doi.org/10.1038/s41598-023-43435-w) نوبتی کار می‌کنن: دو تا پروتئین رو رنگ کن، عکس بگیر، آنتی‌بادی‌ها رو بشور، دو تای بعدی. بیست نوبت می‌شه چهل تا پروتئین، همه روی همون سلول‌ها.]{lang=fa}
+
+[Tissue also glows by itself, above all red blood cells, collagen and old, fatty cells. In the raw photo a red blood cell looks as if it had CD3.]{lang=en} [خود بافت هم می‌درخشه، از همه بیشتر گلبول قرمز و کلاژن و سلول‌های پیر و چرب. توی عکس خام، گلبول قرمز انگار CD3 داره.]{lang=fa}
+
+:::
+
+::: {.step v="0.667"}
+
+[That is why the first photo is taken without any antibody. Scale it to the exposure time and take it away. Pull further, and you remove too much: dark holes appear, and holes are as wrong as glow.]{lang=en} [واسه همین اولین عکس بدون هیچ آنتی‌بادی گرفته می‌شه. با زمان نوردهی هم‌اندازه‌اش کن و کمش کن. بیشتر بکشی، زیادی برداشتی: چاله‌های سیاه درست می‌شن، و چاله هم به اندازه درخشش غلطه.]{lang=fa}
+
+[Then look with your own eyes, protein by protein. Is the colour where biology expects it, CD3 on the skin of the cell and FOXP3 in the nucleus? Did the last photo of the round before really become dark? Did the tissue move or fold? A stain that fails gives no error. It gives a picture. The [workflow for such images](https://doi.org/10.1038/s41596-023-00881-0) and [MCMICRO](https://doi.org/10.1038/s41592-021-01308-y) show every step.]{lang=en} [بعد با چشم خودت نگاه کن، پروتئین به پروتئین. رنگ همون‌جاییه که زیست‌شناسی می‌گه؟ CD3 روی پوست سلول و FOXP3 توی هسته؟ عکس نوبت قبل واقعا خاموش شده بود؟ بافت جابه‌جا یا تا شده؟ رنگی که خراب بشه خطا نمی‌ده، عکس می‌ده! [این راهنمای تحلیل](https://doi.org/10.1038/s41596-023-00881-0) و [MCMICRO](https://doi.org/10.1038/s41592-021-01308-y) همه قدم‌ها رو نشون می‌دن.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: glow -->
+
+::::: {.scene fig="tissue-hills"}
+
+::: {.step v="0.05"}
+
+## [Two cells in a hug.]{lang=en} [دو تا سلول توی بغل هم.]{lang=fa} {#draw-the-cell}
+
+[Everything that follows depends on one drawing: where does each cell end? This is [segmentation](spatial-intro.qmd#picture-to-cells). When cells stand apart, it is easy. Whatever is connected is one cell.]{lang=en} [همه چیزهای بعدی به یه نقاشی بستگی داره: هر سلول کجا تموم می‌شه؟ به این می‌گن [سگمنتیشن (segmentation)](spatial-intro.qmd#picture-to-cells). وقتی سلول‌ها جدا وایسادن راحته: هر چی به هم وصله، یه سلوله.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[But in a lymph node they lie cheek to cheek. Then an old trick helps: ask each pixel how far it is from the dark. Cells become hills, and two tops mean two cells.]{lang=en} [ولی توی غده لنفی گونه به گونه‌ان. اون‌وقت یه کلک قدیمی کمک می‌کنه: از هر پیکسل بپرس چقدر از تاریکی دوره. سلول‌ها می‌شن تپه، و دو تا نوک یعنی دو تا سلول.]{lang=fa}
+
+:::
+
+::: {.step v="0.85"}
+
+[Push them closer and even the hills melt. Here models that have seen a million cells are better: [Cellpose](https://doi.org/10.1038/s41592-020-01018-x) and its newer form [Cellpose-SAM](https://doi.org/10.1101/2025.04.28.651001), [CellSAM](https://doi.org/10.1038/s41592-025-02879-w), or [Mesmer](https://doi.org/10.1038/s41587-021-01094-0), which was trained on tissue. If you have only nuclei, the machine draws a wider ring around each. In one common system this ring was 15 micrometres and is [now 5](https://bioconductor.org/books/release/OSTA/pages/img-segmentation.html). The same slide, two versions, two results!]{lang=en} [نزدیک‌ترشون کن، تپه‌ها هم یکی می‌شن. اینجا مدل‌هایی که یه میلیون سلول دیدن بهترن: [Cellpose](https://doi.org/10.1038/s41592-020-01018-x) و شکل تازه‌اش [Cellpose-SAM](https://doi.org/10.1101/2025.04.28.651001)، [CellSAM](https://doi.org/10.1038/s41592-025-02879-w)، یا [Mesmer](https://doi.org/10.1038/s41587-021-01094-0) که با بافت آموزش دیده. اگه فقط هسته داری، دستگاه دورش یه حلقه پهن‌تر می‌کشه. توی یه سیستم رایج این حلقه ۱۵ میکرومتر بود و [حالا ۵ تاست](https://bioconductor.org/books/release/OSTA/pages/img-segmentation.html). همون لام، دو تا نسخه، دو تا نتیجه!]{lang=fa}
+
+[With RNA there is one more witness: the molecules themselves. [Baysor](https://doi.org/10.1038/s41587-021-01044-w) and [Proseg](https://doi.org/10.1038/s41592-025-02697-0) move the wall until it explains the molecules best. Whatever you use, draw fifty cells by hand and compare. The overlap (IoU) says how well two drawings agree.]{lang=en} [با RNA یه شاهد دیگه هم داری: خود مولکول‌ها. [Baysor](https://doi.org/10.1038/s41587-021-01044-w) و [Proseg](https://doi.org/10.1038/s41592-025-02697-0) دیوار رو این‌قدر جابه‌جا می‌کنن تا مولکول‌ها رو بهتر توضیح بده. هر چی استفاده می‌کنی، پنجاه تا سلول رو با دست بکش و مقایسه کن. هم‌پوشانی (IoU) می‌گه دو تا نقاشی چقدر با هم می‌خونن.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: overlap -->
+
+::::: {.scene fig="tissue-leak"}
+
+::: {.step v="0"}
+
+## [When the walls leak.]{lang=en} [وقتی دیوار نشت می‌کنه.]{lang=fa} {#when-walls-leak}
+
+[No drawing is perfect, and a slice has cells above and below each other. So some molecules of a B cell are counted for the T cell next door.]{lang=en} [هیچ نقاشی‌ای کامل نیست، و توی یه برش سلول‌ها روی هم هم هستن. پس بعضی مولکول‌های یه سلول B به حساب سلول T همسایه نوشته می‌شن.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[How bad can that be? Let only 5% of the molecules lie in the wrong cell. With ten molecules of a gene in each cell, four of ten T cells now show a gene of B cells. No new cell type was born.]{lang=en} [مگه چقدر بد می‌شه؟ بذار فقط ۵ درصد مولکول‌ها توی سلول اشتباه باشن. با ده تا مولکول از یه ژن توی هر سلول، حالا از هر ده تا سلول T چهار تاش ژن سلول B رو نشون می‌ده. هیچ نوع تازه‌ای به دنیا نیومده!]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[It gets worse: T cells beside a tumour now “switch on” tumour genes. Compare T cells near and far from the tumour, and you find a hundred genes that are only the neighbours. [Mitchel and colleagues](https://doi.org/10.1038/s41588-025-02497-4) show this on real data.]{lang=en} [بدتر هم می‌شه: سلول‌های T کنار تومور حالا ژن‌های تومور رو «روشن» می‌کنن. سلول‌های T نزدیک و دور از تومور رو مقایسه کن، صد تا ژن پیدا می‌کنی که فقط مال همسایه‌هان. [میچل و همکارانش](https://doi.org/10.1038/s41588-025-02497-4) این رو روی داده واقعی نشون می‌دن.]{lang=fa}
+
+[First measure the leak: how many cells carry two genes that never live together? Then try the nuclei only, where walls matter less. Programs such as [SPLIT](https://doi.org/10.1038/s41592-026-03089-8), cellAdmix and [ResolVI](https://doi.org/10.1038/s41592-026-03212-9) take the foreign part away, mostly with the help of single-cell data. A result that survives both ways is a result.]{lang=en} [اول نشت رو اندازه بگیر: چند تا سلول دو تا ژن دارن که هیچ‌وقت با هم زندگی نمی‌کنن؟ بعد فقط با هسته‌ها امتحان کن، که دیوار کمتر مهمه. برنامه‌هایی مثل [SPLIT](https://doi.org/10.1038/s41592-026-03089-8) و cellAdmix و [ResolVI](https://doi.org/10.1038/s41592-026-03212-9) قسمت غریبه رو برمی‌دارن، بیشتر با کمک داده تک‌سلولی. نتیجه‌ای که از هر دو راه جون سالم به در ببره، نتیجه‌ست.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="tissue-limit"}
+
+::: {.step v="0.4"}
+
+## [Strange, or only from another street?]{lang=en} [عجیبه، یا فقط مال یه کوچه دیگه؟]{lang=fa} {#quality-on-the-map}
+
+[With [single cells](single-cell.qmd#who-stays) we threw out those with very few molecules. In a tissue that is dangerous, because quiet places can be healthy. In the brain, white matter has few cell bodies and few molecules. One limit for the whole slide deletes it, and leaves a neat hole in your map.]{lang=en} [توی [درس تک‌سلول](single-cell.qmd#who-stays) اون‌هایی رو که مولکول خیلی کمی داشتن بیرون کردیم. توی بافت این کار خطرناکه، چون جاهای ساکت ممکنه سالم باشن. توی مغز، ماده سفید بدنه سلول کم داره و مولکول کم. یه حد برای کل لام پاکش می‌کنه و یه سوراخ تر و تمیز توی نقشه‌ات می‌ذاره.]{lang=fa}
+
+:::
+
+::: {.step v="0.4"}
+
+[So compare each spot with its neighbours. Strange means: different from its own street. [SpotSweeper](https://doi.org/10.1038/s41592-025-02713-3) does this in R and Python. Draw what you remove on the tissue. Lost spots that form a shape are anatomy, or a scratch, a bubble, a fold. Your eye can tell which.]{lang=en} [پس هر نقطه رو با همسایه‌هاش مقایسه کن. عجیب یعنی: با کوچه خودش فرق داره. [SpotSweeper](https://doi.org/10.1038/s41592-025-02713-3) این کار رو توی R و پایتون می‌کنه. چیزی رو که برمی‌داری روی بافت بکش. نقطه‌های حذف‌شده‌ای که یه شکل می‌سازن یا آناتومی‌ان، یا خراش، حباب و تاخوردگی. چشمت می‌فهمه کدومه.]{lang=fa}
+
+[Images have questions of their own: how large is each cell, how many molecules for its size, how near is it to the edge of a photo? [OSTA has a chapter on it](https://bioconductor.org/books/release/OSTA/pages/img-quality-control.html), and [a study of many Xenium datasets](https://doi.org/10.1038/s41592-025-02617-2) says which steps matter.]{lang=en} [عکس‌ها سوال‌های خودشون رو دارن: هر سلول چقدر بزرگه، نسبت به اندازه‌اش چند تا مولکول داره، چقدر به لبه عکس نزدیکه؟ [OSTA یه فصل درباره‌اش داره](https://bioconductor.org/books/release/OSTA/pages/img-quality-control.html)، و [یه مطالعه روی کلی داده زنیوم](https://doi.org/10.1038/s41592-025-02617-2) می‌گه کدوم قدم‌ها مهمن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="tissue-moran"}
+
+::: {.step v="0"}
+
+## [Is there a pattern, or do I only see one?]{lang=en} [الگو هست، یا من خیال می‌کنم؟]{lang=fa} {#near-things-are-alike}
+
+[We see faces in clouds. So a pattern needs a number. The oldest one is from Moran: does a spot stand on the same side of the mean as its neighbours? If nearly always, the number comes close to 1.]{lang=en} [ما توی ابر هم صورت می‌بینیم. پس الگو یه عدد لازم داره. قدیمی‌ترینش مال مورانه: یه نقطه با همسایه‌هاش یه طرف میانگینن؟ اگه تقریبا همیشه آره، عدد نزدیک ۱ می‌شه.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[Now the same numbers, mixed. The mean is the same, and every test without a map gives the same answer as before. Only Moran’s number falls to about 0. That is why there are two lists of interesting genes: those that vary at all, and those that vary with the place (spatially variable genes).]{lang=en} [حالا همون عددها، ولی قاطی. میانگین همونه و هر آزمونی که نقشه نداره همون جواب قبلی رو می‌ده. فقط عدد موران می‌افته نزدیک صفر. واسه همین دو تا فهرست از ژن‌های جالب داریم: اون‌هایی که اصلا تغییر می‌کنن، و اون‌هایی که با جا تغییر می‌کنن (spatially variable genes).]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[And a chessboard gives -1: every neighbour is the opposite. The number also depends on whom you call a neighbour, so write it down. Many of the genes you find will only repeat where the cell types live. To learn more, ask inside one cell type or one region. `nnSVG` and `Voyager` do this in R, `Squidpy` in Python.]{lang=en} [و صفحه شطرنج می‌شه منفی یک: هر همسایه برعکسه. این عدد به این هم بستگی داره که به کی می‌گی همسایه، پس بنویسش. خیلی از ژن‌هایی که پیدا می‌کنی فقط تکرار می‌کنن هر نوع سلول کجاست. برای بیشتر دونستن، داخل یه نوع سلول یا یه ناحیه بپرس. `nnSVG` و `Voyager` توی R این کار رو می‌کنن، `Squidpy` توی پایتون.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: moran -->
+
+::::: {.scene fig="tissue-street"}
+
+::: {.step v="0"}
+
+## [From the cell to the street.]{lang=en} [از سلول تا کوچه.]{lang=fa} {#streets-and-cities}
+
+[Here are two regions. Both have both kinds of cells, only in another mix. Colour each cell by its own kind, and the border is hard to see.]{lang=en} [اینجا دو تا ناحیه هست. هر دو از هر دو نوع سلول دارن، فقط با ترکیب متفاوت. هر سلول رو با نوع خودش رنگ کنی، مرز سخت دیده می‌شه.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[Now ask ten neighbours too. The border appears, because one cell knows only its kind, but the street knows the city. This one idea stands behind most methods for tissue domains and niches: [BANKSY](https://doi.org/10.1038/s41588-024-01664-3), BayesSpace, [CellCharter](https://doi.org/10.1038/s41588-023-01588-4), and [UTAG](https://doi.org/10.1038/s41592-022-01657-2) for pictures of proteins.]{lang=en} [حالا از ده تا همسایه هم بپرس. مرز پیدا می‌شه، چون یه سلول فقط نوع خودش رو می‌دونه، ولی کوچه شهر رو می‌شناسه. همین یه ایده پشت بیشتر روش‌های پیدا کردن ناحیه (domain) و محله (niche) هست: [BANKSY](https://doi.org/10.1038/s41588-024-01664-3)، BayesSpace، [CellCharter](https://doi.org/10.1038/s41588-023-01588-4)، و [UTAG](https://doi.org/10.1038/s41592-022-01657-2) برای عکس پروتئین‌ها.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[More neighbours give a smoother map, and they swallow small things. A thin layer or a lone group of ten cells disappears into its surroundings. There is no best number and no best method for all tissues. Try two sizes, look which regions stay, and give each a name only after you have seen it on the H&E picture.]{lang=en} [همسایه بیشتر نقشه رو صاف‌تر می‌کنه، و چیزهای کوچیک رو قورت می‌ده. یه لایه نازک یا یه گروه تنهای ده‌تایی توی اطرافش گم می‌شه. نه بهترین عدد داریم، نه بهترین روش برای همه بافت‌ها. دو تا اندازه رو امتحان کن، ببین کدوم ناحیه‌ها می‌مونن، و فقط وقتی اسم بذار که روی عکس H&E هم دیدیشون.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="tissue-mass"}
+
+::: {.step v="0"}
+
+## [Sugars and fats have no barcode.]{lang=en} [قند و چربی بارکد ندارن.]{lang=fa} {#weigh-the-molecules}
+
+[A metabolite cannot be sequenced, and there is hardly an antibody for it. So it is weighed. In MALDI imaging a thin layer of helper crystals covers the slice. A laser walks over it, spot by spot, lifts molecules out, and a very fine balance weighs them. Each pixel becomes a list of weights.]{lang=en} [متابولیت رو نمی‌شه توالی‌یابی کرد و آنتی‌بادی هم تقریبا نداره. پس وزنش می‌کنن. توی تصویربرداری MALDI یه لایه نازک کریستال کمکی روی برش می‌کشن. لیزر نقطه به نقطه راه می‌ره، مولکول‌ها رو بلند می‌کنه و یه ترازوی خیلی دقیق وزنشون می‌کنه. هر پیکسل می‌شه یه فهرست از وزن‌ها.]{lang=fa}
+
+:::
+
+::: {.step v="0.55"}
+
+[A weight is not yet a name. With a coarse balance, a sugar and an asthma drug are the same. With a fine one the drug drops out. How far off you may be is given in parts per million, ppm.]{lang=en} [وزن هنوز اسم نیست. با یه ترازوی زمخت، قند و داروی آسم یکی‌ان. با یه دقیق، دارو می‌افته بیرون. اینکه چقدر خطا قبوله رو با قسمت در میلیون می‌گن، ppm.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[And glucose and fructose stay together for ever, because they are built of the same atoms. So a paper should write “a hexose” and not “glucose”, unless a second experiment took the molecule apart. [METASPACE](https://doi.org/10.1038/nmeth.4072) looks up the weights and tests with impossible molecules how often it would be wrong.]{lang=en} [و گلوکز و فروکتوز تا ابد با هم می‌مونن، چون از همون اتم‌ها ساخته شدن. پس مقاله باید بنویسه «یه هگزوز»، نه «گلوکز»، مگر اینکه یه آزمایش دوم مولکول رو تکه‌تکه کرده باشه. [METASPACE](https://doi.org/10.1038/nmeth.4072) وزن‌ها رو پیدا می‌کنه و با مولکول‌های غیرممکن امتحان می‌کنه چند وقت یه بار اشتباه می‌گه.]{lang=fa}
+
+[Three more habits of this layer. Metabolites change within seconds, so freeze the tissue at once. A weak spot may only mean that something else took the charge. And a pixel is often larger than a cell. In R, [Cardinal](https://doi.org/10.1038/s41592-023-02070-z) reads such data. The next steps, from normalization to regions, you know already.]{lang=en} [سه تا عادت دیگه این لایه. متابولیت‌ها توی چند ثانیه عوض می‌شن، پس بافت رو فوری یخ بزن. نقطه ضعیف شاید فقط یعنی یکی دیگه بار الکتریکی رو برداشته. و پیکسل خیلی وقت‌ها از سلول بزرگ‌تره. توی R، [Cardinal](https://doi.org/10.1038/s41592-023-02070-z) این داده‌ها رو می‌خونه. قدم‌های بعدی رو، از نرمال‌سازی تا ناحیه، خودت بلدی.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: ppm -->
+
+::::: {.scene fig="tissue-layers"}
+
+::: {.step v="0"}
+
+## [The order is not the dinner.]{lang=en} [سفارش، شام نیست.]{lang=fa} {#rna-is-not-protein}
+
+[Now put two layers on one map, RNA and protein of the same gene. Cell by cell they hardly agree, and many papers conclude that RNA is useless. Careful! We caught only one or two molecules in each cell. Small numbers jump.]{lang=en} [حالا دو تا لایه رو بذار روی یه نقشه، RNA و پروتئین یه ژن. سلول به سلول تقریبا با هم نمی‌خونن، و خیلی‌ها نتیجه می‌گیرن RNA به درد نمی‌خوره. صبر کن! از هر سلول فقط یکی دو تا مولکول گرفتیم. عددهای کوچیک بالا و پایین می‌پرن.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Let fifty cells of a region speak together, and the two layers agree well. What still disagrees now is interesting: a protein that lives for weeks after its RNA is gone, or one that was made elsewhere and swam here.]{lang=en} [بذار پنجاه تا سلول یه ناحیه با هم حرف بزنن، دو تا لایه خوب با هم می‌خونن. چیزی که هنوز نمی‌خونه حالا جالبه: پروتئینی که بعد از رفتن RNA اش هفته‌ها زنده می‌مونه، یا یکی که جای دیگه ساخته شده و شنا کرده تا اینجا.]{lang=fa}
+
+[Best are both layers from the same slice. From two neighbouring slices you must first [lay one over the other](spatial-python.qmd#line-up-two-slices), and then compare regions and not cells, because the next slice cut other cells. With only an H&E picture, models can guess genes. [A test of many such models](https://arxiv.org/abs/2609.05956) is a good place to see how far that goes, gene by gene.]{lang=en} [بهترینش اینه که هر دو لایه از یه برش باشن. برای دو تا برش همسایه اول باید [یکی رو روی اون یکی بذاری](spatial-python.qmd#line-up-two-slices)، بعد ناحیه‌ها رو مقایسه کنی نه سلول‌ها رو، چون برش بعدی سلول‌های دیگه‌ای رو بریده. فقط با عکس H&E هم مدل‌ها می‌تونن ژن‌ها رو حدس بزنن. [یه آزمون از کلی مدل](https://arxiv.org/abs/2609.05956) جای خوبیه که ببینی این کار تا کجا جواب می‌ده، ژن به ژن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="depth"}
+
+::: {.step v="0"}
+
+## [Neighbours in the photo, strangers in the house.]{lang=en} [توی عکس همسایه، توی ساختمون غریبه.]{lang=fa} {#flat-or-deep}
+
+[A slice has a thickness, and a photo has none. Two cells can lie on top of each other and look like a couple. You met this [in the lesson before](spatial-python.qmd#flat-pictures). Now a number for it.]{lang=en} [برش ضخامت داره، عکس نداره. دو تا سلول می‌تونن روی هم باشن و مثل یه زوج به نظر بیان. این رو [توی درس قبلی](spatial-python.qmd#flat-pictures) دیدی. حالا یه عدد براش.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[In a usual slice of 5 micrometres nearly all neighbours of the photo are real. At 30 micrometres more than half of them are not. So a thick slice needs depth: photos at many heights, or it tells you fairy tales.]{lang=en} [توی یه برش معمولی ۵ میکرومتری، تقریبا همه همسایه‌های توی عکس واقعی‌ان. توی ۳۰ میکرومتر بیشتر از نصفشون نیستن. پس برش کلفت عمق می‌خواد: عکس از ارتفاع‌های مختلف، وگرنه برات قصه می‌گه.]{lang=fa}
+
+[Three roads lead to whole tissue. Cut a hundred thin slices and stack them again in the computer, as [CODA](https://doi.org/10.1038/s41592-022-01650-9) does. Photograph thick slices at many heights: [proteins in tumours, in slices eight to ten times thicker](https://doi.org/10.1038/s41592-025-02824-x), or [RNA through a block of tissue](https://doi.org/10.1038/s41592-025-02867-0). Or make the organ clear like glass and light it from the side with a sheet of light: a whole lung, but only a few colours. And always write down in which direction the organ was cut.]{lang=en} [سه تا راه به بافت کامل می‌رسه. صد تا برش نازک ببر و توی کامپیوتر دوباره روی هم بچین، مثل [CODA](https://doi.org/10.1038/s41592-022-01650-9). از برش‌های کلفت توی ارتفاع‌های مختلف عکس بگیر: [پروتئین‌های تومور، توی برش‌های هشت تا ده برابر کلفت‌تر](https://doi.org/10.1038/s41592-025-02824-x)، یا [RNA توی یه بلوک بافت](https://doi.org/10.1038/s41592-025-02867-0). یا اندام رو مثل شیشه شفاف کن و با یه ورقه نور از پهلو روشنش کن: یه ریه کامل، ولی فقط با چند تا رنگ. و همیشه بنویس اندام رو توی کدوم جهت بریدی.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [The road and its tools.]{lang=en} [راه و ابزارهاش.]{lang=fa} {#toolbox}
+
+[These are the stops of OSTA, with a tool for each side. Its [chapter on R and Python together](https://bioconductor.org/books/release/OSTA/pages/bkg-python-interoperability.html) shows how to walk with one foot in each.]{lang=en} [این‌ها ایستگاه‌های OSTA هستن، با ابزار هر دو طرف. [فصل R و پایتون با هم](https://bioconductor.org/books/release/OSTA/pages/bkg-python-interoperability.html) نشون می‌ده چطور با یه پا توی هرکدوم راه بری.]{lang=fa}
+
+| [Stop]{lang=en} [ایستگاه]{lang=fa} | R | Python |
+| --- | --- | --- |
+| [The box]{lang=en} [جعبه]{lang=fa} | [`SpatialExperiment`](https://bioconductor.org/packages/SpatialExperiment), `Giotto`, `Seurat` | [`SpatialData`](https://spatialdata.scverse.org/), `AnnData` |
+| [Look at the picture]{lang=en} [دیدن عکس]{lang=fa} | `cytomapper`, `ggspavis` | [`napari`](https://napari.org/), [`QuPath`](https://qupath.github.io/) |
+| [Draw the cells]{lang=en} [کشیدن سلول‌ها]{lang=fa} | [see OSTA](https://bioconductor.org/books/release/OSTA/pages/img-segmentation.html) | [`Cellpose`](https://www.cellpose.org/), `CellSAM`, `Mesmer`, `Baysor`, `Proseg` |
+| [From image to table]{lang=en} [از عکس تا جدول]{lang=fa} | `SpatialExperimentIO` | [`Sopa`](https://doi.org/10.1038/s41467-024-48981-z), `MCMICRO` |
+| [Quality]{lang=en} [کیفیت]{lang=fa} | `SpotSweeper`, `SpaceTrooper` | `Squidpy`, `SpotSweeper-py` |
+| [Leaks]{lang=en} [نشت]{lang=fa} | `SPLIT`, `cellAdmix` | `ResolVI`, `segger` |
+| [What is in a spot]{lang=en} [توی هر نقطه چیه]{lang=fa} | `spacexr` (RCTD), `SPOTlight` | [`cell2location`](https://doi.org/10.1038/s41587-021-01139-4), `Tangram` |
+| [Genes with a pattern]{lang=en} [ژن‌های الگودار]{lang=fa} | `nnSVG`, `DESpace`, [`Voyager`](https://pachterlab.github.io/voyager/) | `Squidpy`, `SpatialDE` |
+| [Regions and niches]{lang=en} [ناحیه و محله]{lang=fa} | `BANKSY`, `BayesSpace`, `imcRtools` | `CellCharter`, `NicheCompass`, `UTAG` |
+| [Who talks]{lang=en} [کی با کی حرف می‌زنه]{lang=fa} | `CellChat` | `COMMOT`, `LIANA+` |
+| [Compare people]{lang=en} [مقایسه آدم‌ها]{lang=fa} | `spicyR`, `smoothclust` | `Squidpy`, `statsmodels` |
+| [Metabolites]{lang=en} [متابولیت‌ها]{lang=fa} | `Cardinal` | [`METASPACE`](https://metaspace2020.org/) |
+
+[Spots with many cells have a lesson part of their own: [one spot, many cells](spatial-python.qmd#mixed-spots). For all methods there is [a large comparison](https://doi.org/10.1038/s41467-023-37168-7). And the last stop is always the same: give each person or animal one number, and compare those, because [more cells are not more animals](spatial-python.qmd#cells-or-animals).]{lang=en} [نقطه‌هایی که چند تا سلول دارن بخش خودشون رو دارن: [یه نقطه، چند سلول](spatial-python.qmd#mixed-spots). برای همه روش‌ها [یه مقایسه بزرگ](https://doi.org/10.1038/s41467-023-37168-7) هست. و ایستگاه آخر همیشه یکیه: به هر آدم یا حیوون یه عدد بده و اون‌ها رو مقایسه کن، چون [سلول بیشتر، حیوون بیشتر نیست](spatial-python.qmd#cells-or-animals).]{lang=fa}
+
+[The pictures are heavy. One slide can be larger than your whole laptop. Learn on a small cut-out, keep the raw picture untouched, and write down the version of every program, also of the one inside the machine.]{lang=en} [عکس‌ها سنگینن. یه لام می‌تونه از کل لپ‌تاپت بزرگ‌تر باشه. روی یه تکه کوچیک یاد بگیر، عکس خام رو دست نزن، و نسخه همه برنامه‌ها رو بنویس، حتی اونی که توی خود دستگاهه.]{lang=fa}
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Take a paper with a picture of proteins in a tissue. Look for four things in the methods: who drew the cells, how the glow of the tissue was removed, how thick the slice was, and how many people are behind the picture. Then find one sentence with the word “interact”. Which of the four could break it?]{lang=en} [یه مقاله با عکس پروتئین توی بافت بردار. توی روش‌ها دنبال چهار چیز بگرد: سلول‌ها رو کی کشیده، درخشش بافت رو چطور برداشتن، برش چقدر کلفت بوده و چند نفر پشت عکسن. بعد یه جمله پیدا کن که توش نوشته «برهم‌کنش دارن». کدوم یکی از این چهار تا می‌تونه خرابش کنه؟]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [Orchestrating Spatial Transcriptomics Analysis with Bioconductor](https://bioconductor.org/books/release/OSTA/)
+
+  [Crowell, Robinson, Hicks, Weber and others. Bioconductor, 2026]{.by}
+
+  [The free book behind the order of this page. Its code runs.]{lang=en} [کتاب رایگانی که ترتیب این صفحه از اونه. کدهاش اجرا می‌شن.]{lang=fa}
+
+- [A practical guide to spatial transcriptomics: lessons from over 1000 samples](https://doi.org/10.1016/j.tibtech.2025.08.020)
+
+  [Grases and Porta-Pardo. Trends in Biotechnology, 2026]{.by}
+
+  [What goes wrong before the computer is even on.]{lang=en} [چی خراب می‌شه، قبل از اینکه کامپیوتر اصلا روشن بشه.]{lang=fa}
+
+- [Method of the Year 2024: spatial proteomics](https://doi.org/10.1038/s41592-024-02565-3)
+
+  [Nature Methods, 2024]{.by}
+
+  [Two pages that explain why proteins in place matter.]{lang=en} [دو صفحه که می‌گه چرا پروتئین سر جای خودش مهمه.]{lang=fa}
+
+- [Fully automated sequential immunofluorescence (seqIF) for hyperplex spatial proteomics](https://doi.org/10.1038/s41598-023-43435-w)
+
+  [Rivest and others. Scientific Reports, 2023]{.by}
+
+  [How COMET works, written by its makers. Read it with that in mind.]{lang=en} [COMET چطور کار می‌کنه، به قلم سازنده‌هاش. با همین نگاه بخونش.]{lang=fa}
+
+- [Impact and correction of segmentation errors in spatial transcriptomics](https://doi.org/10.1038/s41588-025-02497-4)
+
+  [Mitchel and others. Nature Genetics, 2026]{.by}
+
+  [How far a wrong wall travels into the results.]{lang=en} [یه دیوار غلط تا کجای نتیجه‌ها می‌ره.]{lang=fa}
+
+- [FDR-controlled metabolite annotation for high-resolution imaging mass spectrometry](https://doi.org/10.1038/nmeth.4072)
+
+  [Palmer and others. Nature Methods, 2017]{.by}
+
+  [How impossible molecules keep us honest.]{lang=en} [مولکول‌های غیرممکن چطور راستگو نگهمون می‌دارن.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Where this comes from]{lang=en} [این درس از کجا اومده]{lang=fa} {#credit}
+
+[The order of the stops comes from [OSTA](https://bioconductor.org/books/release/OSTA/), and we name it where we use a fact from it. The words, pictures, invented data and code are our own. The authors of OSTA did not check or approve this page. OSTA works in R. A Python road through the same stops is in the spatial chapters of [Single-cell best practices](https://www.sc-best-practices.org/spatial/introduction).]{lang=en} [ترتیب ایستگاه‌ها از [OSTA](https://bioconductor.org/books/release/OSTA/) اومده و هر جا حقیقتی ازش برداشتیم اسمش رو نوشتیم. متن، شکل‌ها، داده‌های ساختگی و کد کار خودمونه. نویسنده‌های OSTA این صفحه رو بررسی یا تایید نکردن. OSTA با R کار می‌کنه. راه پایتونی همین ایستگاه‌ها توی فصل‌های فضایی [Single-cell best practices](https://www.sc-best-practices.org/spatial/introduction) هست.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/tissue-figures.js" defer></script><script src="assets/lesson.js" defer></script>
+```

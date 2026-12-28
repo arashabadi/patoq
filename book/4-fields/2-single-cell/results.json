@@ -1,0 +1,15 @@
+{
+ "one-cell-one-drop-py": "AAC CD3E: reads 4, molecules 2\nAAC LYZ: reads 1, molecules 1\nGGT LYZ: reads 3, molecules 2",
+ "two-in-one-drop-py": "0.05 cells per drop: 95% of the drops empty, 2.5% of the full ones shared\n0.1 cells per drop: 90% of the drops empty, 4.9% of the full ones shared\n0.3 cells per drop: 74% of the drops empty, 14.3% of the full ones shared",
+ "soup-in-every-drop-py": "the soup: {'HBB': 0.6, 'CD3E': 0.1, 'LYZ': 0.3}\nsoup in this drop: 20%\nthe cell alone: {'HBB': 0, 'CD3E': 80, 'LYZ': 0}",
+ "who-stays-py": "one limit of 5% for all: 100% of the healthy heart is thrown away\na limit from the heart itself: 0% healthy cells lost, 5 of 5 dying ones found",
+ "pca-step-by-step-py": "recipe of PC1: {'CD3D': 0.51, 'CD3E': 0.47, 'MS4A1': -0.51, 'CD79A': -0.51}\ncells on PC1: [4.1, 4.1, 5.6, -3.9, -4.4, -5.4]\nshare of the spread: [0.95, 0.04, 0.01, 0.0]",
+ "a-map-is-not-a-ruler-py": "real distances, longest to shortest: 1.1\non the flat map: 3.1",
+ "two-days-py": "as measured: T cells differ by 3.0\nboth days forced to one mean: -2.4\nlike compared with like: 0.0",
+ "name-the-cells-py": "group 0: T cell\ngroup 1: B cell\ngroup 2: unknown. Look at its own top genes\ngroup 3: B cell and T cell. Two cells in one drop?",
+ "more-or-fewer-py": "T cell: 50% -> 28%, but in truth 500 -> 500\nB cell: 30% -> 17%, but in truth 300 -> 300\nmonocyte: 20% -> 56%, but in truth 200 -> 1000\nT cells for each B cell: 1.67 -> 1.67",
+ "a-road-not-a-clock-py": "hour 3.3: young 8.7, finished 8.0, velocity +2.8\nhour 14.7: young 0.6, finished 8.0, velocity -2.1",
+ "who-talks-py": "a signal of its own: score 13, luck does as well in 0% of the shuffles\ngenes that all cells use: score 77, luck does as well in 27% of the shuffles",
+ "every-layer-py": "open DNA: CD4 seen in 20% of the cells, at most 2 in one\nRNA: CD4 seen in 37% of the cells, at most 3 in one\nprotein: CD4 seen in 100% of the cells, at most 157 in one",
+ "will-my-laptop-do-py": "   10,000 cells: 0.1 GB, or 2 GB with every zero written out\n  100,000 cells: 1.2 GB, or 24 GB with every zero written out\n1,000,000 cells: 12.0 GB, or 240 GB with every zero written out"
+}

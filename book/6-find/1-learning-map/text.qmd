@@ -65,6 +65,9 @@ page-layout: custom
 - [[What do obs, var and obsm mean?]{lang=en} [obs و var و obsm یعنی چی؟]{lang=fa}](data-structures.qmd#ten-drawers)
 - [[Which drawer of Seurat is that in AnnData?]{lang=en} [این کشوی Seurat توی AnnData کدومه؟]{lang=fa}](data-structures.qmd#side-by-side)
 - [[Conda or Docker?]{lang=en} [کاندا یا داکر؟]{lang=fa}](conda-docker.qmd#which-one)
+- [[What does Colab give me for free today?]{lang=en} [کولب امروز چی رو رایگان می‌ده؟]{lang=fa}](colab.qmd#free-today)
+- [[Must I install my packages again every time?]{lang=en} [باید هر بار بسته‌هام رو از نو نصب کنم؟]{lang=fa}](colab.qmd#same-tools-tomorrow)
+- [[Is 16 GB of memory enough for single cells?]{lang=en} [۱۶ گیگ رم برای تک‌سلول بسه؟]{lang=fa}](single-cell.qmd#will-my-laptop-do)
 - [[Why does it work on your computer and not on mine?]{lang=en} [چرا روی کامپیوتر تو کار می‌کنه و روی مال من نه؟]{lang=fa}](integrated-platforms.qmd#devops-for-bioinformatics)
 - [[Do more computers finish faster?]{lang=en} [کامپیوتر بیشتر یعنی زودتر تموم شدن؟]{lang=fa}](integrated-platforms.qmd#high-performance-computing-hpc)
 - [[How do I manage a very long analysis?]{lang=en} [یه تحلیل خیلی طولانی رو چطور مدیریت کنم؟]{lang=fa}](integrated-platforms.qmd)
@@ -88,12 +91,21 @@ page-layout: custom
 - [[Where does one cell end and the next begin?]{lang=en} [یه سلول کجا تموم می‌شه و بعدی کجا شروع؟]{lang=fa}](spatial-python.qmd#spatial-foundation-labs)
 - [[Do I need more cells or more animals?]{lang=en} [سلول بیشتر لازم دارم یا حیوون بیشتر؟]{lang=fa}](spatial-python.qmd#cells-or-animals)
 - [[How does a crowd of cells change from day to day?]{lang=en} [جمعیت سلول‌ها از روزی به روز دیگه چطور تغییر می‌کنه؟]{lang=fa}](optimal-transport.qmd)
+- [[Is this a new cell type, or two cells in one drop?]{lang=en} [این یه نوع سلول تازه‌ست، یا دو تا سلول توی یه قطره؟]{lang=fa}](single-cell.qmd#two-in-one-drop)
+- [[May I measure distances on a UMAP?]{lang=en} [می‌شه روی UMAP فاصله اندازه گرفت؟]{lang=fa}](single-cell.qmd#a-map-is-not-a-ruler)
+- [[How do I join data from two days?]{lang=en} [داده دو روز مختلف رو چطور کنار هم بذارم؟]{lang=fa}](single-cell.qmd#two-days)
+- [[Which layer answers my question: RNA, protein or open DNA?]{lang=en} [کدوم لایه جواب سوالم رو می‌ده: RNA، پروتئین یا DNA باز؟]{lang=fa}](single-cell.qmd#layer-table)
+- [[How does a machine see forty proteins on one slice?]{lang=en} [یه دستگاه چطور چهل تا پروتئین رو روی یه برش می‌بینه؟]{lang=fa}](spatial-omics.qmd#forty-proteins)
+- [[How do I separate two cells that touch?]{lang=en} [دو تا سلول چسبیده رو چطور از هم جدا کنم؟]{lang=fa}](spatial-omics.qmd#draw-the-cell)
+- [[Can I map sugars and fats too?]{lang=en} [می‌شه از قند و چربی هم نقشه کشید؟]{lang=fa}](spatial-omics.qmd#weigh-the-molecules)
 
 ## [AI]{lang=en} [هوش مصنوعی]{lang=fa}
 
 - [[Did the model learn, or only memorise?]{lang=en} [مدل یاد گرفته یا فقط حفظ کرده؟]{lang=fa}](specialized-topics.qmd#artificial-intelligence)
 - [[If AI does the work, what should I learn?]{lang=en} [اگه هوش مصنوعی کار رو انجام می‌ده، من چی یاد بگیرم؟]{lang=fa}](research-directions.qmd)
 - [[How do I test a clever model?]{lang=en} [یه مدل باهوش رو چطور امتحان کنم؟]{lang=fa}](research-directions.qmd#the-lazy-guess)
+- [[Can an AI run on my laptop, without the internet?]{lang=en} [هوش مصنوعی می‌تونه بدون اینترنت روی لپ‌تاپم کار کنه؟]{lang=fa}](local-llm.qmd)
+- [[Why does it forget what I said?]{lang=en} [چرا یادش می‌ره چی گفتم؟]{lang=fa}](local-llm.qmd#it-forgets)
 
 ::::
 

@@ -1,0 +1,292 @@
+---
+name: ["A model of your own", "مدلی مال خودت"]
+title: "A language model on your own computer | مدل زبانی روی کامپیوتر خودت"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="sheet"}
+
+# [Can an AI live in my laptop, without the internet?]{lang=en} [هوش مصنوعی می‌تونه توی لپ‌تاپ من زندگی کنه، بدون اینترنت؟]{lang=fa}
+
+[Yes. A language model is a file, and some of these files are free. This page shows what fits, why it gets slow, why it forgets, and which work you may give it. You need no maths, only a little patience and some free gigabytes.]{lang=en} [آره. مدل زبانی یه فایله، و بعضی از این فایل‌ها رایگانن. این صفحه نشون می‌ده چی جا می‌شه، چرا کند می‌شه، چرا یادش می‌ره، و چه کاری رو می‌شه بهش سپرد. ریاضی لازم نداری، فقط یه کم صبر و چند گیگ جای خالی.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Why keep one at home?]{lang=en} [چرا یکی توی خونه نگه داریم؟]{lang=fa} {#why-at-home}
+
+[Most days a large model on somebody’s server is better and faster. A garden does not replace the market either. Still, there are good reasons to grow something at home.]{lang=en} [بیشتر روزها یه مدل بزرگ روی سرور یکی دیگه بهتر و تندتره. باغچه هم جای میوه‌فروشی رو نمی‌گیره. ولی دلیل‌های خوبی هست که یه چیزی توی خونه بکاری.]{lang=fa}
+
+- [**Nothing leaves the house.** Patient data, an unpublished table, a review you promised to keep secret: with a model on your own computer the text stays there. First ask if the rules of your hospital or university allow even that.]{lang=en} [**هیچی از خونه بیرون نمی‌ره.** داده بیمار، جدول منتشرنشده، داوری‌ای که قول دادی محرمانه بمونه: با مدلی روی کامپیوتر خودت، متن همون‌جا می‌مونه. ولی اول بپرس قانون بیمارستان یا دانشگاهت همین رو هم اجازه می‌ده یا نه.]{lang=fa}
+- [**It works without the internet,** on a train, in a village, or on a day when the net is down.]{lang=en} [**بدون اینترنت کار می‌کنه،** توی قطار، توی روستا، یا روزی که اینترنت قطعه.]{lang=fa}
+- [**It does not change overnight.** A service can be replaced or closed. The file on your disk is the same next year, so an analysis can be repeated.]{lang=en} [**یه‌شبه عوض نمی‌شه.** یه سرویس ممکنه عوض یا تعطیل بشه. فایل روی دیسکت سال بعد هم همونه، پس می‌شه یه تحلیل رو تکرار کرد.]{lang=fa}
+- [**You learn how it works.** That helps with every other model too.]{lang=en} [**یاد می‌گیری چطور کار می‌کنه.** این برای هر مدل دیگه‌ای هم به درد می‌خوره.]{lang=fa}
+
+[And reasons against it: a weak computer, a hard task, a deadline. A small model writes a clean short script, sorts notes and explains an error. It gets lost in a large project, and it tells you so with full confidence.]{lang=en} [و دلیل‌های مخالف: کامپیوتر ضعیف، کار سخت، وقت کم. یه مدل کوچیک یه اسکریپت کوتاه تمیز می‌نویسه، یادداشت مرتب می‌کنه و یه خطا رو توضیح می‌ده. توی یه پروژه بزرگ گم می‌شه، و با اعتمادبه‌نفس کامل هم بهت جواب می‌ده.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="own-fit"}
+
+::: {.step v="0"}
+
+## [Will it fit?]{lang=en} [جا می‌شه؟]{lang=fa} {#will-it-fit}
+
+[A model is a very long list of numbers, called weights. “9B” means nine billion of them. To answer you, the computer must hold the whole list in its memory, beside the system, the browser and your talk.]{lang=en} [مدل یه فهرست خیلی بلند از عدده که بهشون می‌گن وزن. «9B» یعنی نه میلیارد تا. کامپیوتر برای جواب دادن باید کل فهرست رو توی حافظه نگه داره، کنار سیستم و مرورگر و گفت‌وگوی تو.]{lang=fa}
+
+[With 16 bits for each number, nine billion of them need 18 GB. That does not go into a computer with 16.]{lang=en} [با ۱۶ بیت برای هر عدد، نه میلیارد تا می‌شه ۱۸ گیگابایت. این توی کامپیوتری با ۱۶ گیگ جا نمی‌شه.]{lang=fa}
+
+:::
+
+::: {.step v="0.8"}
+
+[Write each number with about 5 bits, and the file shrinks to 5.5 GB. Now there is room. If your computer has a graphics card, its own memory counts, because that is where the work is fast. On a Mac with an M chip both share one memory.]{lang=en} [هر عدد رو با حدود ۵ بیت بنویس، فایل می‌شه ۵٫۵ گیگ. حالا جا هست. اگه کامپیوترت کارت گرافیک داره، حافظه خود کارت مهمه، چون کار اونجا تنده. توی مک‌های سری M هر دو از یه حافظه استفاده می‌کنن.]{lang=fa}
+
+[Never fill it to the edge. When memory runs out, the computer writes to the disk, everything crawls, and the disk wears.]{lang=en} [هیچ‌وقت تا لبه پرش نکن. وقتی حافظه تموم بشه، کامپیوتر روی دیسک می‌نویسه، همه‌چیز می‌خزه و دیسک هم فرسوده می‌شه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: size -->
+
+::::: {.scene fig="own-bits"}
+
+::: {.step v="0"}
+
+## [The same numbers, with a coarser ruler.]{lang=en} [همون عددها، با خط‌کش زمخت‌تر.]{lang=fa} {#fewer-bits}
+
+[Making the numbers shorter is called quantization. Think of a ruler. With many lines on it you read 7.3 centimetres, with few lines you say “about 7”. Each weight jumps to the nearest line.]{lang=en} [به کوتاه کردن عددها می‌گن کوانتیزه کردن (quantization). یه خط‌کش رو تصور کن. اگه خط زیاد داشته باشه می‌خونی ۷٫۳ سانتی‌متر، اگه کم داشته باشه می‌گی «حدود ۷». هر وزن می‌پره روی نزدیک‌ترین خط.]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[With 4 bits there are only 15 lines. The numbers in our code are then wrong by about 9%, and the model still speaks well, because the small mistakes go in all directions. Each little group of weights gets a ruler of its own, so one giant does not spoil the rest. File names tell you all this: [`Q4_K_M`](https://huggingface.co/docs/hub/en/gguf) means about 4 to 5 bits in such groups, and it is a good first choice.]{lang=en} [با ۴ بیت فقط ۱۵ تا خط داری. عددهای کد ما اون‌وقت حدود ۹ درصد خطا دارن، ولی مدل هنوز خوب حرف می‌زنه، چون خطاهای ریز به همه طرف می‌رن. هر دسته کوچیک از وزن‌ها خط‌کش خودش رو داره، پس یه غول بقیه رو خراب نمی‌کنه. اسم فایل همین‌ها رو می‌گه: [`Q4_K_M`](https://huggingface.co/docs/hub/en/gguf) یعنی حدود ۴ تا ۵ بیت توی همین دسته‌ها، و برای شروع انتخاب خوبیه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[With 2 bits, three lines are left, and it begins to talk nonsense. So if you must choose: a smaller model with good numbers is better than a large one with ruined numbers. The use of tools and strict forms breaks first.]{lang=en} [با ۲ بیت سه تا خط می‌مونه و شروع می‌کنه به چرت گفتن. پس اگه مجبوری انتخاب کنی: مدل کوچیک‌تر با عددهای خوب بهتر از یه بزرگه با عددهای داغون. اول از همه هم کار با ابزار و فرم‌های دقیق خراب می‌شه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="own-desk"}
+
+::: {.step v="0.1"}
+
+## [A small desk, and everything on it.]{lang=en} [یه میز کوچیک، و همه‌چیز روش.]{lang=fa} {#the-desk}
+
+[Here is the greatest surprise: the model remembers nothing. For every answer the program lays the whole talk in front of it again: the instructions, your files, all that you both said. This is the context, and it lies on a desk of a fixed size.]{lang=en} [بزرگ‌ترین غافلگیری اینه: مدل هیچی یادش نمی‌مونه. برای هر جواب، برنامه کل گفت‌وگو رو دوباره می‌ذاره جلوش: دستورها، فایل‌هات، هر چی هر دو گفتین. به این می‌گن زمینه (context)، و روی میزی با اندازه ثابت قرار می‌گیره.]{lang=fa}
+
+:::
+
+::: {.step v="0.5"}
+
+[The desk costs memory. For each piece of a word (a token, about three quarters of an English word, and often less in Persian) the model keeps notes in every layer. In a well-known model with 8 billion weights this is 128 KB for one token. A talk of 32,768 tokens takes 4.3 GB, on top of the model.]{lang=en} [میز هم حافظه می‌خواد. برای هر تکه کلمه (توکن، حدود سه‌چهارم یه کلمه انگلیسی، و توی فارسی خیلی وقت‌ها کمتر) مدل توی هر لایه یادداشت نگه می‌داره. توی یه مدل معروف با ۸ میلیارد وزن، این می‌شه ۱۲۸ کیلوبایت برای یه توکن. گفت‌وگویی با ۳۲۷۶۸ توکن ۴٫۳ گیگ می‌گیره، جدا از خود مدل.]{lang=fa}
+
+:::
+
+::: {.step v="0.9"}
+
+[So programs keep the desk small unless you ask. [Ollama gives only 4,000 tokens](https://docs.ollama.com/context-length) when the graphics memory is small. Put a long paper in, and its beginning falls off without a word. You then get a fine summary of the last pages.]{lang=en} [پس برنامه‌ها میز رو کوچیک نگه می‌دارن، مگر اینکه خودت بخوای. [Ollama فقط ۴۰۰۰ توکن می‌ده](https://docs.ollama.com/context-length) وقتی حافظه گرافیک کمه. یه مقاله بلند بذار، اولش بی‌سروصدا می‌افته. بعد یه خلاصه عالی از صفحه‌های آخر می‌گیری!]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: desk -->
+
+::::: {.scene fig="own-time"}
+
+::: {.step v="0.0"}
+
+## [Why do I wait?]{lang=en} [چرا منتظرم؟]{lang=fa} {#where-the-time-goes}
+
+[Two things take time. First it reads all that lies on the desk, then it writes, one token after the other. Reading is quick, writing is slow. In our example it reads 300 and writes 30 in a second.]{lang=en} [دو تا چیز وقت می‌گیره. اول همه چیزهای روی میز رو می‌خونه، بعد می‌نویسه، توکن به توکن. خوندن تنده، نوشتن کند. توی مثال ما ثانیه‌ای ۳۰۰ تا می‌خونه و ۳۰ تا می‌نویسه.]{lang=fa}
+
+:::
+
+::: {.step v="0.0"}
+
+[Many models think before they answer. That is writing too, only hidden. Two thousand tokens of thinking cost more than a minute. For small tasks choose “low” or “off”, and test if the answers stay good.]{lang=en} [خیلی از مدل‌ها قبل از جواب فکر می‌کنن. این هم نوشتنه، فقط پنهونه. دو هزار توکن فکر بیشتر از یه دقیقه خرج داره. برای کارهای کوچیک «کم» یا «خاموش» رو انتخاب کن و امتحان کن جواب‌ها هنوز خوبن یا نه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[And a long file in front costs time before the first word. Good programs remember what they have read, as long as you only add at the end. Change something at the beginning, and it reads everything again.]{lang=en} [و یه فایل بلند، قبل از اولین کلمه وقت می‌گیره. برنامه‌های خوب یادشون می‌مونه چی خوندن، تا وقتی فقط به آخرش اضافه کنی. اولش رو عوض کنی، همه رو از نو می‌خونه.]{lang=fa}
+
+[One more riddle: a model with 35 billion weights can be faster than one with 27. In the first, a “mixture of experts”, only about 3 billion work on each token, and the others have a day off. For each token all working weights must travel through the memory, and that road is the narrow place. So a big file is not always a slow one, but it always needs its room.]{lang=en} [یه معمای دیگه: مدلی با ۳۵ میلیارد وزن می‌تونه از یکی با ۲۷ میلیارد تندتر باشه. توی اولی که بهش می‌گن «ترکیب متخصص‌ها» (mixture of experts)، برای هر توکن فقط حدود ۳ میلیارد کار می‌کنن و بقیه مرخصی‌ان. برای هر توکن، همه وزن‌های شاغل باید از حافظه رد بشن، و تنگ‌ترین جا همین راهه. پس فایل بزرگ همیشه کند نیست، ولی همیشه جا می‌خواد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Now ask it something.]{lang=en} [حالا یه چیزی ازش بپرس.]{lang=fa} {#ask-it}
+
+[The easiest way in is a program with a window: [LM Studio](https://lmstudio.ai/) or [Ollama](https://ollama.com/). You choose a model, wait for the download, switch the internet off and talk. If you like the [terminal](terminal.qmd), these lines do the same.]{lang=en} [راحت‌ترین در، یه برنامه با پنجره‌ست: [LM Studio](https://lmstudio.ai/) یا [Ollama](https://ollama.com/). یه مدل انتخاب می‌کنی، صبر می‌کنی دانلود بشه، اینترنت رو قطع می‌کنی و حرف می‌زنی. اگه [ترمینال](terminal.qmd) رو دوست داری، این خط‌ها همون کار رو می‌کنن.]{lang=fa}
+
+[The last command matters for research. A program sends the question and gets a fixed form back, without a chat window. The temperature is 0, so the model takes its best guess each time, and `num_ctx` sets the size of the desk. The address is `localhost`: your own computer.]{lang=en} [فرمان آخر برای پژوهش مهمه. یه برنامه سوال رو می‌فرسته و یه فرم ثابت پس می‌گیره، بدون پنجره چت. دما (temperature) صفره، پس مدل هر بار بهترین حدسش رو می‌گه، و `num_ctx` اندازه میز رو تعیین می‌کنه. آدرسش `localhost` ـه: کامپیوتر خودت.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Which one shall I take?]{lang=en} [کدوم رو بردارم؟]{lang=fa} {#which-model}
+
+[This table gets old quickly. We read the sizes on 28 December 2026 in the [library of Ollama](https://ollama.com/library). “Memory” is our own estimate: the file, a talk of middle length and a little air.]{lang=en} [این جدول زود قدیمی می‌شه. اندازه‌ها رو ۷ دی ۱۴۰۵ از [کتابخونه Ollama](https://ollama.com/library) خوندیم. ستون «رم» تخمین خودمونه: فایل، یه گفت‌وگوی متوسط و یه کم هوا.]{lang=fa}
+
+| [Model]{lang=en} [مدل]{lang=fa} | [File]{lang=en} [فایل]{lang=fa} | [Memory]{lang=en} [رم]{lang=fa} | [For]{lang=en} [برای]{lang=fa} |
+| --- | --- | --- | --- |
+| `qwen3.5:4b` | 3.3 GB | 8 GB | [A first try, short texts]{lang=en} [امتحان اول، متن کوتاه]{lang=fa} |
+| `gemma4:e4b` | 6.6 GB | 12 GB | [Text and pictures]{lang=en} [متن و عکس]{lang=fa} |
+| `qwen3.5:9b` | 6.6 GB | 16 GB | [Small scripts, notes, forms]{lang=en} [اسکریپت کوچیک، یادداشت، فرم]{lang=fa} |
+| `gemma4:26b` | 16 GB | 32 GB | [Longer work, only some weights active]{lang=en} [کار بلندتر، فقط بعضی وزن‌ها فعالن]{lang=fa} |
+| `medgemma2:e4b` | 6.6 GB | 12 GB | [Medical text and pictures, for research and never for a diagnosis]{lang=en} [متن و عکس پزشکی، برای پژوهش و هیچ‌وقت برای تشخیص]{lang=fa} |
+| `embeddinggemma` | 0.6 GB | 2 GB | [Writes nothing. Finds texts with the same meaning]{lang=en} [چیزی نمی‌نویسه. متن‌های هم‌معنی رو پیدا می‌کنه]{lang=fa} |
+
+[Do not choose by the points on a poster. Take ten small tasks from your own week, with answers you know, and let two models do them. In Persian test more: many small models understand it better than they write it. And read the licence, because “free to download” does not always mean free for every use.]{lang=en} [با امتیاز روی پوستر انتخاب نکن. ده تا کار کوچیک از هفته خودت بردار که جوابشون رو می‌دونی، و بده دو تا مدل انجام بدن. فارسی رو بیشتر امتحان کن: خیلی از مدل‌های کوچیک بهتر می‌فهمنش تا بنویسنش. و مجوزش رو بخون، چون «دانلود رایگان» همیشه یعنی آزاد برای هر کاری؟ نه.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="own-forget"}
+
+::: {.step v="0.1"}
+
+## [“But I told you that!”]{lang=en} [«ولی من که گفته بودم!»]{lang=fa} {#it-forgets}
+
+[You begin with a rule: install nothing without asking me. Then you work for two hours.]{lang=en} [با یه قانون شروع می‌کنی: بدون اجازه من چیزی نصب نکن. بعد دو ساعت کار می‌کنی.]{lang=fa}
+
+:::
+
+::: {.step v="0.9"}
+
+[The desk fills up. Now the program either drops the oldest lines or lets the model write a summary of them ([OpenCode does this](https://opencode.ai/docs/compaction/), others too). In a summary the big picture stays and the small print goes. Your rule was small print.]{lang=en} [میز پر می‌شه. حالا برنامه یا قدیمی‌ترین خط‌ها رو می‌ندازه، یا می‌ذاره مدل ازشون یه خلاصه بنویسه ([OpenCode همین کار رو می‌کنه](https://opencode.ai/docs/compaction/)، بقیه هم). توی خلاصه، تصویر کلی می‌مونه و ریزه‌کاری می‌ره. قانون تو ریزه‌کاری بود.]{lang=fa}
+
+[Three things help, and none needs a larger model. Write rules and decisions into a file that is read at every start, such as `AGENTS.md` or `NOTES.md`. Begin a new talk for every task. And if everything was kept somewhere, the old lines can be searched and laid on the desk again. Our code looks for shared words. An embedding model also finds lines that mean the same with other words, and across two languages.]{lang=en} [سه تا چیز کمک می‌کنه، و هیچ‌کدوم مدل بزرگ‌تر نمی‌خواد. قانون‌ها و تصمیم‌ها رو توی فایلی بنویس که هر بار اول کار خونده می‌شه، مثل `AGENTS.md` یا `NOTES.md`. برای هر کار یه گفت‌وگوی تازه باز کن. و اگه همه‌چیز جایی نگه داشته شده باشه، می‌شه خط‌های قدیمی رو جست‌وجو کرد و دوباره گذاشت روی میز. کد ما دنبال کلمه مشترک می‌گرده. یه مدل امبدینگ (embedding) خط‌هایی رو هم پیدا می‌کنه که همون معنی رو با کلمه‌های دیگه می‌گن، حتی بین دو تا زبون.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="own-chain"}
+
+::: {.step v="0"}
+
+## [Ten good steps make one bad day.]{lang=en} [ده تا قدم خوب، یه روز بد.]{lang=fa} {#ten-steps}
+
+[Give it tools, so that it can read files and run commands, and the chat becomes an agent. The program around the model that holds the tools, asks for permission and runs the tests is called a harness.]{lang=en} [بهش ابزار بده تا بتونه فایل بخونه و فرمان اجرا کنه، چت می‌شه ایجنت (agent). به برنامه دور مدل که ابزارها رو نگه می‌داره، اجازه می‌گیره و آزمون‌ها رو اجرا می‌کنه می‌گن هارنس (harness).]{lang=fa}
+
+:::
+
+::: {.step v="0.23"}
+
+[Say each step goes well in 95 of 100 cases. That sounds fine. After ten steps only 60% of the jobs are still without a mistake, after thirty 21%.]{lang=en} [فرض کن هر قدم از ۱۰۰ بار ۹۵ بار خوب پیش می‌ره. خوبه، نه؟ بعد از ده قدم فقط ۶۰ درصد کارها هنوز بی‌اشتباهن، بعد از سی قدم ۲۱ درصد.]{lang=fa}
+
+:::
+
+::: {.step v="0.74"}
+
+[Now let every step be checked by something that is not the model, and let it try once more. Thirty steps then hold in 93%. A test, a type check, a look at `git diff`: these small things do more than a cleverer model. In one [experiment by its maker](https://itayinbarr.substack.com/p/honey-i-shrunk-the-coding-agent), the same small model solved 19% of the exercises in an ordinary harness and 46% in one built for small models.]{lang=en} [حالا بذار هر قدم رو چیزی چک کنه که خود مدل نیست، و یه بار دیگه امتحان کنه. اون‌وقت سی قدم توی ۹۳ درصد دووم میاره. یه آزمون، یه بررسی نوع، یه نگاه به `git diff`: این چیزهای کوچیک از یه مدل باهوش‌تر بیشتر کمک می‌کنن. توی یه [آزمایش از سازنده خودش](https://itayinbarr.substack.com/p/honey-i-shrunk-the-coding-agent)، همون مدل کوچیک توی یه هارنس معمولی ۱۹ درصد تمرین‌ها رو حل کرد و توی یکی که برای مدل کوچیک ساخته شده بود ۴۶ درصد.]{lang=fa}
+
+[So give small jobs: the goal, the files it may touch, and the command that proves it is done. Let it ask before it changes or installs something, and forbid what cannot be undone. And read “done” as “please check”.]{lang=en} [پس کار کوچیک بده: هدف، فایل‌هایی که حق داره بهشون دست بزنه، و فرمانی که ثابت می‌کنه تموم شده. بذار قبل از تغییر یا نصب اجازه بگیره، و کارهای برگشت‌ناپذیر رو ممنوع کن. و «تموم شد» رو بخون «لطفا چک کن».]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: chain -->
+
+::::: {.plain}
+
+## [Always the same answer is not the right answer.]{lang=en} [جواب ثابت، جواب درست نیست.]{lang=fa} {#check-the-answer}
+
+[Say you let the model name two hundred groups of cells. Before you trust it, take twenty that an expert has named, ask five times each, and count three things: does it keep to the form, does it say the same every time, and is it right?]{lang=en} [فرض کن می‌ذاری مدل روی دویست گروه سلول اسم بذاره. قبل از اعتماد، بیست تا بردار که یه متخصص اسم گذاشته، هرکدوم رو پنج بار بپرس و سه چیز رو بشمار: فرم رو رعایت می‌کنه؟ هر بار همون رو می‌گه؟ و درست می‌گه؟]{lang=fa}
+
+[Look at the third line of the output. Five times “monocyte”, perfectly steady, perfectly wrong. Temperature 0 makes a model repeat itself. It does not make it wise.]{lang=en} [خط سوم خروجی رو ببین. پنج بار «monocyte»، کاملا ثابت، کاملا غلط. دمای صفر باعث می‌شه مدل خودش رو تکرار کنه. داناش نمی‌کنه.]{lang=fa}
+
+[For a paper there is a better rule still: [keep the model off the road that your data take](https://doi.org/10.1016/j.patter.2026.101644). Let it help you write code, read that code, and let the code make the numbers. If the model itself must decide something, use one with open weights, write down its name, version and settings, and keep every answer.]{lang=en} [برای مقاله یه قانون بهتر هم هست: [مدل رو از راهی که داده‌هات می‌رن دور نگه دار](https://doi.org/10.1016/j.patter.2026.101644). بذار توی نوشتن کد کمکت کنه، کد رو بخون، و بذار کد عددها رو بسازه. اگه خود مدل باید چیزی رو تصمیم بگیره، یکی با وزن‌های باز بردار، اسم و نسخه و تنظیماتش رو بنویس، و همه جواب‌ها رو نگه دار.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [The programs, and a few cares.]{lang=en} [برنامه‌ها، و چند تا مراقبت.]{lang=fa} {#toolbox}
+
+| [Program]{lang=en} [برنامه]{lang=fa} | [What it is]{lang=en} [چیه]{lang=fa} | [Take it if]{lang=en} [کی برش داری]{lang=fa} |
+| --- | --- | --- |
+| [`Ollama`](https://ollama.com/) | [Downloads and runs models, with a small window]{lang=en} [مدل رو دانلود و اجرا می‌کنه، با یه پنجره ساده]{lang=fa} | [You want to start in five minutes]{lang=en} [می‌خوای پنج دقیقه‌ای شروع کنی]{lang=fa} |
+| [`LM Studio`](https://lmstudio.ai/) | [The same with more buttons]{lang=en} [همون، با دکمه‌های بیشتر]{lang=fa} | [You like to see every setting]{lang=en} [دوست داری همه تنظیم‌ها رو ببینی]{lang=fa} |
+| [`llama.cpp`](https://github.com/ggml-org/llama.cpp) | [The engine inside many of them]{lang=en} [موتوری که توی خیلی‌هاشونه]{lang=fa} | [You want full control]{lang=en} [کنترل کامل می‌خوای]{lang=fa} |
+| [`OpenCode`](https://opencode.ai/) | [An agent for files and code. It can use a local model]{lang=en} [ایجنتی برای فایل و کد، که با مدل محلی هم کار می‌کنه]{lang=fa} | [You want more than a chat]{lang=en} [چیزی بیشتر از چت می‌خوای]{lang=fa} |
+| [`Colab`](colab.qmd) | [A borrowed graphics card]{lang=en} [یه کارت گرافیک امانتی]{lang=fa} | [Your computer is too small, and the text is not secret]{lang=en} [کامپیوترت کوچیکه، و متن محرمانه نیست]{lang=fa} |
+
+- [**“Local” ends where a tool begins.** A web search, a plugin or an account can send your text away. Look at what is switched on, and try once with the net off.]{lang=en} [**«محلی» جایی تموم می‌شه که یه ابزار شروع می‌شه.** جست‌وجوی وب، افزونه یا حساب کاربری می‌تونه متنت رو بفرسته بیرون. ببین چی روشنه، و یه بار با اینترنت قطع امتحان کن.]{lang=fa}
+- [**Heat.** Long answers and long thinking keep the chip busy. A saving mode of the battery, less thinking and shorter talks help the most. Let the model leave the memory when nobody asks.]{lang=en} [**گرما.** جواب بلند و فکر بلند تراشه رو مشغول نگه می‌داره. حالت کم‌مصرف باتری، فکر کمتر و گفت‌وگوی کوتاه‌تر بیشتر از همه کمک می‌کنن. بذار مدل وقتی کسی سوالی نداره از رم بره بیرون.]{lang=fa}
+- [**One at a time.** Three agents on one small computer do not work three times as fast. They stand in a queue.]{lang=en} [**یکی‌یکی.** سه تا ایجنت روی یه کامپیوتر کوچیک سه برابر تند کار نمی‌کنن. توی صف وایمیسن.]{lang=fa}
+- [**Change one thing.** Another model, other settings, another harness: never all on one evening, or you will not know what helped.]{lang=en} [**یه چیز رو عوض کن.** مدل دیگه، تنظیم دیگه، هارنس دیگه: هیچ‌وقت همه رو توی یه شب، وگرنه نمی‌فهمی چی کمک کرد.]{lang=fa}
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Take ten small jobs from your last week, with answers you know. Give them to a model on your computer and to a large one outside. Only use texts that may leave the house. Count: how many were right, how long you waited, and how many of the wrong ones sounded right. Would you give it the eleventh job?]{lang=en} [ده تا کار کوچیک از هفته پیشت بردار که جوابشون رو می‌دونی. بده به یه مدل روی کامپیوترت و به یه مدل بزرگ بیرون. فقط متن‌هایی که اجازه دارن از خونه برن بیرون. بشمار: چند تا درست بود، چقدر منتظر موندی، و چند تا از غلط‌ها درست به نظر می‌رسیدن. کار یازدهم رو بهش می‌دی؟]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [Designing reproducible large-language-model-assisted scientific analyses](https://doi.org/10.1016/j.patter.2026.101644)
+
+  [Dunn, Schultz and Musser. Patterns, 2026]{.by}
+
+  [Six short rules for science with a model. The first one: keep it off the road of the data.]{lang=en} [شش تا قانون کوتاه برای علم با مدل. اولیش: از راه داده دور نگهش دار.]{lang=fa}
+
+- [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html)
+
+  [Birgitta Böckeler. martinfowler.com, 2026]{.by}
+
+  [Guides before the work, sensors after it. A calm text about the program around the model.]{lang=en} [راهنما قبل از کار، حسگر بعد از کار. یه متن آروم درباره برنامه دور مدل.]{lang=fa}
+
+- [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+
+  [Anthropic]{.by}
+
+  [Why a list of tasks in a file helps more than a longer memory.]{lang=en} [چرا یه فهرست کار توی فایل بیشتر از حافظه بلندتر کمک می‌کنه.]{lang=fa}
+
+- [GGUF](https://huggingface.co/docs/hub/en/gguf)
+
+  [Hugging Face documentation]{.by}
+
+  [What the letters in the names of the files mean.]{lang=en} [حرف‌های اسم فایل‌ها یعنی چی.]{lang=fa}
+
+- [Context length](https://docs.ollama.com/context-length)
+
+  [Ollama documentation]{.by}
+
+  [How large the desk is, and how to make it larger.]{lang=en} [میز چقدره، و چطور بزرگ‌ترش کنی.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/code-figures.js" defer></script><script src="assets/machine-figures.js" defer></script><script src="assets/lesson.js" defer></script>
+```

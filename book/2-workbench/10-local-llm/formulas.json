@@ -1,0 +1,179 @@
+{
+ "size": {
+  "name": {
+   "en": "How large is the file?",
+   "fa": "فایل چقدره؟"
+  },
+  "tex": "G = \\frac{n \\times b}{8}",
+  "whole": {
+   "en": "Billions of weights, times the bits of each. Eight bits are one byte, so divide by eight.",
+   "fa": "میلیارد وزن، ضربدر بیت هرکدوم. هشت بیت یه بایته، پس تقسیم بر هشت."
+  },
+  "parts": [
+   {
+    "of": "n",
+    "en": "How many billion weights. The “9” in 9B.",
+    "fa": "چند میلیارد وزن. همون ۹ توی 9B."
+   },
+   {
+    "of": "b",
+    "en": "How many bits each weight may use.",
+    "fa": "هر وزن حق داره چند بیت داشته باشه."
+   },
+   {
+    "of": "8",
+    "en": "Eight bits make a byte. It was always so.",
+    "fa": "هشت بیت می‌شه یه بایت. همیشه همین بوده."
+   },
+   {
+    "of": "G",
+    "en": "The size in gigabytes. Compare it with your memory!",
+    "fa": "اندازه به گیگابایت. با رمت مقایسه‌اش کن!"
+   }
+  ],
+  "try": {
+   "n": [
+    9,
+    1,
+    70
+   ],
+   "b": [
+    4.9,
+    2,
+    16,
+    0.1
+   ]
+  },
+  "answer": 5.5,
+  "digits": 1,
+  "unit": "GB",
+  "notice": {
+   "en": "Move b from 16 to 5. That is the whole trick.",
+   "fa": "b رو از ۱۶ ببر روی ۵. کل ترفند همینه."
+  }
+ },
+ "desk": {
+  "name": {
+   "en": "What a long talk costs",
+   "fa": "یه گفت‌وگوی بلند چقدر خرج داره"
+  },
+  "tex": "K = \\frac{2 \\times l \\times h \\times d \\times c \\times t}{10^{9}}",
+  "whole": {
+   "en": "For each token two notes, in every layer and every head. Then times the length of the talk.",
+   "fa": "برای هر توکن دو تا یادداشت، توی هر لایه و هر سر. بعد ضربدر طول گفت‌وگو."
+  },
+  "parts": [
+   {
+    "of": "t",
+    "en": "How many tokens lie on the desk.",
+    "fa": "چند تا توکن روی میزه."
+   },
+   {
+    "of": "l",
+    "en": "The layers of the model. The text goes through all of them.",
+    "fa": "لایه‌های مدل. متن از همشون رد می‌شه."
+   },
+   {
+    "of": "h",
+    "en": "The heads in each layer. Each one watches for something else.",
+    "fa": "سرهای هر لایه. هرکدوم حواسش به یه چیز دیگه‌ست."
+   },
+   {
+    "of": "d",
+    "en": "How many numbers one note has.",
+    "fa": "هر یادداشت چند تا عدد داره."
+   },
+   {
+    "of": "2",
+    "en": "A key and a value: what is it about, and what does it say.",
+    "fa": "یه کلید و یه مقدار: درباره چیه، و چی می‌گه."
+   },
+   {
+    "of": "c",
+    "en": "How many bytes each number takes.",
+    "fa": "هر عدد چند بایت جا می‌گیره."
+   },
+   {
+    "of": "10^{9}",
+    "en": "A billion bytes make one gigabyte.",
+    "fa": "یه میلیارد بایت می‌شه یه گیگابایت."
+   },
+   {
+    "of": "K",
+    "en": "The memory for the talk, in gigabytes. It comes on top of the model.",
+    "fa": "حافظه گفت‌وگو به گیگابایت. جدا از خود مدل."
+   }
+  ],
+  "try": {
+   "l": 32,
+   "h": 8,
+   "d": 128,
+   "c": 2,
+   "t": [
+    32768,
+    1024,
+    131072,
+    1024
+   ]
+  },
+  "answer": 4.3,
+  "digits": 1,
+  "unit": "GB",
+  "notice": {
+   "en": "Twice the talk, twice the memory. There is no discount for long friendships.",
+   "fa": "گفت‌وگو دو برابر، حافظه دو برابر. برای رفاقت قدیمی تخفیف نمی‌دن!"
+  }
+ },
+ "chain": {
+  "name": {
+   "en": "Will the whole chain hold?",
+   "fa": "کل زنجیر دووم میاره؟"
+  },
+  "tex": "P = p^{n}",
+  "whole": {
+   "en": "Every step must go well, so multiply the chances with each other.",
+   "fa": "همه قدم‌ها باید خوب پیش برن، پس شانس‌ها رو در هم ضرب کن."
+  },
+  "parts": [
+   {
+    "of": "p",
+    "en": "The chance that one step goes well.",
+    "fa": "شانس اینکه یه قدم خوب پیش بره."
+   },
+   {
+    "of": "n",
+    "en": "How many steps the job has.",
+    "fa": "کار چند تا قدم داره."
+   },
+   {
+    "of": "p^{n}",
+    "en": "p times p times p, once for each step.",
+    "fa": "p ضربدر p ضربدر p، برای هر قدم یه بار."
+   },
+   {
+    "of": "P",
+    "en": "The chance that nothing went wrong at all.",
+    "fa": "شانس اینکه اصلا هیچی خراب نشه."
+   }
+  ],
+  "try": {
+   "p": [
+    0.95,
+    0.8,
+    0.999,
+    0.001
+   ],
+   "n": [
+    10,
+    1,
+    40
+   ]
+  },
+  "answer": 0.6,
+  "digits": 2,
+  "notice": {
+   "en": "Give p only 0.99. How many steps may you take now?",
+   "fa": "به p فقط ۰٫۹۹ بده. حالا چند قدم می‌تونی بری؟"
+  }
+ }
+}

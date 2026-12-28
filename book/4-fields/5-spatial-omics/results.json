@@ -1,0 +1,12 @@
+{
+ "a-code-of-light-py": "11110000 -> CD3E\n11010000 -> CD3E\n10101011 -> LYZ\n11000000 -> thrown away\n00111100 -> blank",
+ "forty-proteins-py": "without the first photo: ['T cell', 'red blood cell', 'T cell']\nwith it: ['T cell', 'T cell']",
+ "draw-the-cell-py": "connected pixels: 1 cell\nhills: 2 cells\noverlap with the truth: [0.98, 0.98]",
+ "when-walls-leak-py": "1% of the molecules in the wrong cell: 9% of the T cells look like B cells too\n5% of the molecules in the wrong cell: 41% of the T cells look like B cells too\n20% of the molecules in the wrong cell: 86% of the T cells look like B cells too",
+ "quality-on-the-map-py": "one limit for all: 41 spots thrown away\ncompared with the neighbours: 1 spot thrown away",
+ "near-things-are-alike-py": "gradient: Moran's I = +0.89, mean 4.5\nshuffled: Moran's I = +0.09, mean 4.5\nchessboard: Moran's I = -1.00, mean 0.5",
+ "streets-and-cities-py": " 0 neighbours: 75% of the cells in the right region\n10 neighbours: 95% of the cells in the right region\n30 neighbours: 98% of the cells in the right region",
+ "weigh-the-molecules-py": "within 10 ppm: ['glucose', 'fructose', 'theophylline']\nwithin 3 ppm: ['glucose', 'fructose']",
+ "rna-is-not-protein-py": "cell by cell: 0.28\nregion by region: 0.94",
+ "flat-or-deep-py": "5 µm thick: 96% of the neighbours in the photo really are\n10 µm thick: 89% of the neighbours in the photo really are\n30 µm thick: 44% of the neighbours in the photo really are"
+}

@@ -1,0 +1,413 @@
+---
+name: ["Single cells", "سلول به سلول"]
+title: "Single cells | سلول به سلول"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="tablet"}
+
+# [Ten thousand cells went in. Which numbers can you believe?]{lang=en} [ده هزار سلول رفتن تو. کدوم عددها رو می‌شه باور کرد؟]{lang=fa}
+
+[This is the whole road of a single-cell study, from the drop to the last figure. At every stop we ask one thing: what could look like biology here, and is not? A little [Python](python.qmd) helps. The boxes that hold the data have [a lesson of their own](data-structures.qmd).]{lang=en} [این کل راه یه مطالعه تک‌سلولیه، از قطره تا آخرین شکل. توی هر ایستگاه یه چیز می‌پرسیم: اینجا چی ممکنه شبیه زیست‌شناسی باشه، ولی نباشه؟ یه کم [پایتون](python.qmd) کمکت می‌کنه. جعبه‌هایی که داده توشون می‌ره [درس خودشون](data-structures.qmd) رو دارن.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="cell-umi"}
+
+::: {.step v="0"}
+
+## [One cell, one drop.]{lang=en} [یه سلول، یه قطره.]{lang=fa} {#one-cell-one-drop}
+
+[Think of a post office on a busy day. Thousands of parcels, all thrown onto one belt. That works only because every parcel has a label.]{lang=en} [یه اداره پست شلوغ رو تصور کن. هزار تا بسته روی یه نوار. این فقط وقتی کار می‌کنه که هر بسته برچسب داشته باشه.]{lang=fa}
+
+[In the [droplet method](https://doi.org/10.1016/j.cell.2015.05.002) a small machine closes each cell into its own drop of water in oil, together with a bead. The bead carries thousands of short DNA labels. They all share one word, the barcode of this drop. So everything that is caught here says: I come from drop AAC.]{lang=en} [توی [روش قطره‌ای](https://doi.org/10.1016/j.cell.2015.05.002) یه دستگاه کوچیک هر سلول رو توی قطره آب خودش، وسط روغن، با یه دونه (bead) زندانی می‌کنه. روی دونه هزارها برچسب کوتاه DNA هست. همشون یه کلمه مشترک دارن، بارکد همین قطره. پس هر چیزی که اینجا گیر بیفته می‌گه: من مال قطره AAC هستم.]{lang=fa}
+
+:::
+
+::: {.step v="0.48"}
+
+[After that all drops are broken and read together. The barcode sorts them again, cell by cell.]{lang=en} [بعد همه قطره‌ها رو می‌شکنن و یه‌جا می‌خونن. بارکد دوباره سلول به سلول جداشون می‌کنه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[To have enough to read, the machine copies every molecule many times. Some are copied more often than others, only by luck. The second label, the UMI, was put on before the copying. Same cell, same gene, same UMI: that is one molecule, seen again. Count it once.]{lang=en} [برای اینکه چیزی برای خوندن باشه، دستگاه هر مولکول رو بارها کپی می‌کنه. بعضی‌ها فقط از روی شانس بیشتر کپی می‌شن. برچسب دوم، یعنی UMI، قبل از کپی چسبیده. همون سلول، همون ژن، همون UMI: یعنی یه مولکول که دوباره دیدیش. یه بار بشمارش.]{lang=fa}
+
+[There are other roads too. In a plate each cell has its own small well: few cells, but the whole length of each RNA. In [split and pool](https://doi.org/10.1126/science.aam8940) the cells are mixed and labelled again and again, without any drops. And when a tissue is frozen or hard to take apart, people read only the nuclei. The later steps are nearly the same, but nuclei hold more unfinished RNA, so say which one you used.]{lang=en} [راه‌های دیگه هم هست. توی پلیت هر سلول چاهک خودش رو داره: سلول کمتر، ولی کل طول هر RNA. توی روش [تقسیم و مخلوط](https://doi.org/10.1126/science.aam8940) سلول‌ها چند بار قاطی می‌شن و برچسب می‌خورن، بدون قطره. و وقتی بافت یخ زده‌ست یا سخت از هم باز می‌شه، فقط هسته‌ها رو می‌خونن. قدم‌های بعدی تقریبا همونه، ولی هسته RNA نیمه‌کاره بیشتری داره، پس بگو کدوم رو استفاده کردی.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="cell-load"}
+
+::: {.step v="0.12"}
+
+## [When two cells share a drop.]{lang=en} [وقتی دو تا سلول توی یه قطره‌ان.]{lang=fa} {#two-in-one-drop}
+
+[Nobody can push exactly one cell into each drop. They fall in by luck, like raisins into cake. If you want hardly any pieces with two raisins, most pieces must have none.]{lang=en} [هیچ‌کس نمی‌تونه دقیقا یه سلول بندازه توی هر قطره. شانسی می‌افتن، مثل کشمش توی کیک. اگه می‌خوای تقریبا هیچ تکه‌ای دو تا کشمش نداشته باشه، باید بیشتر تکه‌ها بی‌کشمش باشن.]{lang=fa}
+
+:::
+
+::: {.step v="0.75"}
+
+[So you choose. Load more cells, and you get more for your money, and more shared drops. These are called doublets. In one [comparison by the maker of a common machine](https://cdn.10xgenomics.com/image/upload/v1660261286/support-documents/CG000422_ChroumiumNextGEM_SingleCell3-_HT_v3.1_Reagent__Workflow___Data_Overview_Rev_A_.pdf), the usual kit gave about 0.8% doublets for every thousand cells recovered. With ten thousand cells that is about 8%.]{lang=en} [پس باید انتخاب کنی. سلول بیشتر بریزی، با همون پول سلول بیشتری داری و قطره شریکی بیشتری هم. به این‌ها می‌گن دابلت (doublet). توی یه [مقایسه از سازنده یه دستگاه رایج](https://cdn.10xgenomics.com/image/upload/v1660261286/support-documents/CG000422_ChroumiumNextGEM_SingleCell3-_HT_v3.1_Reagent__Workflow___Data_Overview_Rev_A_.pdf)، کیت معمولی برای هر هزار سلول حدود ۰٫۸ درصد دابلت داشت. با ده هزار سلول می‌شه حدود ۸ درصد.]{lang=fa}
+
+[A doublet of a T cell and a B cell looks like a wonderful new cell that is both. Programs such as [Scrublet](https://doi.org/10.1016/j.cels.2018.11.005) find them with a trick: they add real cells together by twos and look which cells lie near these invented pairs. Run them on each sample alone, because two cells from different tubes cannot meet in a drop. And they cannot see a T cell with a T cell. Nobody can.]{lang=en} [دابلت یه سلول T و یه سلول B شبیه یه سلول تازه و شگفت‌انگیزه که هر دوئه. برنامه‌هایی مثل [Scrublet](https://doi.org/10.1016/j.cels.2018.11.005) با یه کلک پیداشون می‌کنن: سلول‌های واقعی رو دو تا دو تا با هم جمع می‌زنن و نگاه می‌کنن کدوم سلول‌ها نزدیک این جفت‌های ساختگی‌ان. روی هر نمونه جدا اجراشون کن، چون دو تا سلول از دو تا لوله جدا نمی‌تونن توی یه قطره به هم برسن. و سلول T با سلول T رو نمی‌بینن. هیچ‌کس نمی‌تونه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: shared-drops -->
+
+::::: {.scene fig="cell-soup"}
+
+::: {.step v="0"}
+
+## [There is soup in every drop.]{lang=en} [توی هر قطره سوپ هست.]{lang=fa} {#soup-in-every-drop}
+
+[When a tissue is taken apart, some cells burst. Their RNA floats in the water, and a little of it gets into every drop, also into the empty ones. People call it ambient RNA. I call it soup.]{lang=en} [وقتی یه بافت رو از هم باز می‌کنی، بعضی سلول‌ها می‌ترکن. RNA شون توی آب شناور می‌شه و یه کمش می‌ره توی همه قطره‌ها، حتی خالی‌ها. بهش می‌گن RNA محیطی (ambient). من می‌گم سوپ.]{lang=fa}
+
+[That is why a T cell in blood may show the gene of haemoglobin. It is not a T cell with a secret.]{lang=en} [واسه همینه که یه سلول T توی خون ممکنه ژن هموگلوبین نشون بده. راز پنهونی نداره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The empty drops tell us the recipe of the soup, because there is nothing else in them. Then take a gene that this cell surely does not make. All of it must be soup. From that you know how much soup there is, and you can take it away from every gene. [SoupX](https://doi.org/10.1093/gigascience/giaa151) works like this, and CellBender learns it from the data.]{lang=en} [قطره‌های خالی دستور پخت سوپ رو لو می‌دن، چون چیز دیگه‌ای توشون نیست. بعد ژنی رو بردار که این سلول حتما نمی‌سازه. همه‌اش باید سوپ باشه. از همین می‌فهمی چقدر سوپ هست و می‌تونی از همه ژن‌ها کمش کنی. [SoupX](https://doi.org/10.1093/gigascience/giaa151) همین کار رو می‌کنه و CellBender از خود داده یادش می‌گیره.]{lang=fa}
+
+[The same empty drops help with another question: which barcodes are cells at all? A small cell and a rich soup can have the same number of molecules. [EmptyDrops](https://doi.org/10.1186/s13059-019-1662-y) therefore asks if the mix of genes differs from the soup, and not only if there is much of it.]{lang=en} [همین قطره‌های خالی به یه سوال دیگه هم کمک می‌کنن: اصلا کدوم بارکدها سلولن؟ یه سلول کوچیک و یه سوپ غلیظ ممکنه همون‌قدر مولکول داشته باشن. پس [EmptyDrops](https://doi.org/10.1186/s13059-019-1662-y) می‌پرسه ترکیب ژن‌ها با سوپ فرق داره یا نه، نه اینکه فقط چقدر زیاده.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="cell-limit"}
+
+::: {.step v="0.05"}
+
+## [Who may stay?]{lang=en} [کی بمونه؟]{lang=fa} {#who-stays}
+
+[Now some barcodes must go. We look at three numbers for each: how many molecules, how many different genes, and which share comes from mitochondria. When the wall of a cell breaks, its RNA flows out, but the mitochondria are too large and stay. So a very high share often means a dying cell.]{lang=en} [حالا بعضی بارکدها باید برن. برای هرکدوم سه تا عدد رو نگاه می‌کنیم: چند تا مولکول، چند تا ژن مختلف، و چه سهمی از میتوکندری اومده. وقتی دیوار سلول پاره می‌شه، RNA اش می‌ریزه بیرون، ولی میتوکندری بزرگه و می‌مونه. پس سهم خیلی بالا معمولا یعنی سلول در حال مرگ.]{lang=fa}
+
+[Tutorials write “below 5%”. That number was made for blood.]{lang=en} [آموزش‌ها می‌نویسن «زیر ۵ درصد». این عدد برای خون ساخته شده.]{lang=fa}
+
+:::
+
+::: {.step v="0.55"}
+
+[A heart cell works all day and is full of mitochondria. With the rule for blood you throw a healthy heart into the bin. So do not copy a limit. Ask the data: what is usual here, and how far from it is this cell? A common choice is five typical distances (MAD) from the middle.]{lang=en} [سلول قلب کل روز کار می‌کنه و پر از میتوکندریه. با قانون خون، یه قلب سالم رو می‌ندازی توی سطل. پس حد رو کپی نکن. از خود داده بپرس: اینجا چی معموله، و این سلول چقدر ازش دوره؟ یه انتخاب رایج، پنج برابر فاصله معمول (MAD) از وسطه.]{lang=fa}
+
+[Draw the numbers before you cut, one sample at a time. Be gentle at first: you can throw a cell out later, but you cannot bring it back. The [chapter on quality in the best-practices book](https://www.sc-best-practices.org/preprocessing_visualization/quality_control.html) goes through it with real data.]{lang=en} [قبل از بریدن، عددها رو بکش، هر نمونه جدا. اولش ملایم باش: بعدا می‌شه یه سلول رو بیرون کرد، ولی برش نمی‌شه گردوند. [فصل کیفیت توی کتاب best practices](https://www.sc-best-practices.org/preprocessing_visualization/quality_control.html) با داده واقعی قدم‌به‌قدم می‌ره.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="cell-axis"}
+
+::: {.step v="0"}
+
+## [PCA, step by step.]{lang=en} [PCA، قدم به قدم.]{lang=fa} {#pca-step-by-step}
+
+[Every cell is now a row with thousands of genes. Many of them say the same thing: where CD3D is high, CD3E is high too. Why keep two words for one idea? PCA writes a shorter text with fewer words. [The idea with a picture](mathematics_fundamentals.qmd#pca) is in the lesson on numbers. Here we do it by hand.]{lang=en} [هر سلول حالا یه ردیفه با هزارها ژن. خیلی‌هاشون یه حرف رو می‌زنن: هر جا CD3D بالاست، CD3E هم بالاست. چرا برای یه حرف دو تا کلمه نگه داریم؟ PCA همون متن رو با کلمه‌های کمتر می‌نویسه. [خود ایده با شکل](mathematics_fundamentals.qmd#pca) توی درس عددهاست. اینجا با دست انجامش می‌دیم.]{lang=fa}
+
+[Each dot is a cell. Its shadow falls on the line. On a bad line all shadows lie in one heap.]{lang=en} [هر نقطه یه سلوله. سایه‌اش می‌افته روی خط. روی یه خط بد، همه سایه‌ها یه‌جا جمعن.]{lang=fa}
+
+:::
+
+::: {.step v="0.48"}
+
+[Turn it until the shadows spread most. This line is the first component, PC1. The next one stands at a right angle to it and takes the most of what is left. And so on.]{lang=en} [بچرخونش تا سایه‌ها بیشتر از همه پخش بشن. این خط مولفه اوله، PC1. بعدی عمود بر اون وایمیسه و بیشترین چیزی رو که مونده برمی‌داره. و همین‌طور تا آخر.]{lang=fa}
+
+[Four steps, then: take the mean of each gene away, find the directions, let every cell fall onto them, and look at how much each one explains. The recipe of a direction is a list of weights, one for each gene. Read it! In our small table PC1 gives plus to the T genes and minus to the B genes. Nobody told it what a T cell is.]{lang=en} [پس چهار قدم: میانگین هر ژن رو کم کن، جهت‌ها رو پیدا کن، هر سلول رو بنداز روشون، و ببین هر جهت چقدر توضیح می‌ده. دستور هر جهت یه فهرست از وزن‌هاست، برای هر ژن یکی. بخونش! توی جدول کوچیک ما، PC1 به ژن‌های T مثبت داده و به ژن‌های B منفی. هیچ‌کس بهش نگفته بود سلول T چیه.]{lang=fa}
+
+[How many components should you keep? Often 10 to 50. Draw the shares and look where the curve becomes flat, then try a few more and a few less. If your answer depends on whether you took 20 or 25, it is not an answer yet. And read the genes behind each one: PC1 is often only “big cell or small cell”, or the day of the experiment.]{lang=en} [چند تا مولفه نگه داریم؟ معمولا ۱۰ تا ۵۰. سهم‌ها رو بکش و ببین منحنی از کجا صاف می‌شه، بعد چند تا بیشتر و چند تا کمتر رو هم امتحان کن. اگه جوابت به ۲۰ یا ۲۵ بستگی داره، هنوز جواب نیست. و ژن‌های پشت هرکدوم رو بخون: PC1 خیلی وقت‌ها فقط می‌گه «سلول بزرگ یا کوچیک»، یا روز آزمایشه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: pc-score -->
+
+::::: {.scene fig="cell-ruler"}
+
+::: {.step v="0"}
+
+## [A map is not a ruler.]{lang=en} [نقشه، خط‌کش نیست.]{lang=fa} {#a-map-is-not-a-ruler}
+
+[With the components we ask each cell for its nearest neighbours and draw a line to each. Where many lines cross, there is a group. That is how [Leiden](https://doi.org/10.1038/s41598-019-41695-z) finds clusters, on this net and not on the picture. How many groups there are depends on a number that you choose, the resolution. So a cluster is a suggestion.]{lang=en} [با این مولفه‌ها از هر سلول می‌پرسیم نزدیک‌ترین همسایه‌هاش کی‌ان و به هرکدوم یه خط می‌کشیم. هر جا خط‌ها توی هم پیچیدن، یه گروهه. [Leiden](https://doi.org/10.1038/s41598-019-41695-z) خوشه‌ها رو این‌جوری پیدا می‌کنه، روی همین تور، نه روی عکس. اینکه چند تا گروه می‌شه به عددی بستگی داره که خودت انتخاب می‌کنی، resolution. پس خوشه یه پیشنهاده.]{lang=fa}
+
+[Then comes the picture that everybody knows, the UMAP. It presses the net onto paper. Somebody takes a ruler and says: these two groups are close, so they are related.]{lang=en} [بعد می‌رسیم به عکسی که همه می‌شناسن، UMAP. تور رو روی کاغذ تخت می‌کنه. یکی خط‌کش برمی‌داره و می‌گه: این دو تا گروه نزدیکن، پس فامیلن.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Look at the same cells again, with another random start. In our invented data all kinds are equally far from each other. The map cannot show that, because paper has only two directions. So it keeps the close neighbours and gives up the long distances, the sizes and the shapes.]{lang=en} [حالا همون سلول‌ها رو با یه شروع تصادفی دیگه ببین. توی داده ساختگی ما همه نوع‌ها به یه اندازه از هم دورن. نقشه نمی‌تونه این رو نشون بده، چون کاغذ فقط دو تا جهت داره. پس همسایه‌های نزدیک رو نگه می‌داره و از فاصله‌های بلند و اندازه‌ها و شکل‌ها دست می‌کشه.]{lang=fa}
+
+[Use it as a place to colour things in, and nothing more. For “how far?”, “how many?” and “which first?” go back to the components or to the counts. [Chari and Pachter](https://doi.org/10.1371/journal.pcbi.1011288) show how large the mistake can be.]{lang=en} [ازش مثل یه دفتر رنگ‌آمیزی استفاده کن، نه بیشتر. برای «چقدر دور؟» و «چند تا؟» و «کدوم اول؟» برگرد سراغ مولفه‌ها یا شمارش‌ها. [چاری و پکتر](https://doi.org/10.1371/journal.pcbi.1011288) نشون می‌دن اشتباه چقدر می‌تونه بزرگ باشه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="cell-days"}
+
+::: {.step v="0"}
+
+## [Monday’s cells and Tuesday’s cells.]{lang=en} [سلول‌های دوشنبه، سلول‌های سه‌شنبه.]{lang=fa} {#two-days}
+
+[The same cells, measured on two days, do not agree. Another bottle, another hand, another temperature. On the map they make two islands, and it looks like two kinds of cells. This is a batch effect.]{lang=en} [همون سلول‌ها رو دو روز مختلف اندازه بگیری، با هم نمی‌خونن. یه شیشه دیگه، یه دست دیگه، یه دمای دیگه. روی نقشه دو تا جزیره می‌شن و انگار دو نوع سلولن. به این می‌گن اثر دسته (batch effect).]{lang=fa}
+
+[Normalization does not repair it. That only makes the baskets equally large. Here the balance itself is different.]{lang=en} [نرمال‌سازی این رو درست نمی‌کنه. اون فقط سبدها رو هم‌اندازه می‌کنه. اینجا خود ترازو فرق داره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The quick idea is to give both days the same mean. But on Monday came mostly T cells and on Tuesday mostly B cells. Force the means together, and T cells lie beside nobody. We have made a new mistake, and it looks tidy.]{lang=en} [فکر سریع اینه که به هر دو روز یه میانگین بدیم. ولی دوشنبه بیشتر سلول T اومده بود و سه‌شنبه بیشتر سلول B. میانگین‌ها رو زوری یکی کنی، سلول‌های T کنار هیچ‌کس نمی‌افتن. یه اشتباه تازه ساختیم که مرتب هم به نظر میاد.]{lang=fa}
+
+:::
+
+::: {.step v="0.56"}
+
+[Compare like with like instead. [Harmony](https://doi.org/10.1038/s41592-019-0619-0), scVI and the anchors of Seurat all do this, each in its own way: find cells that belong together, learn the shift from them, and remove only that.]{lang=en} [به‌جاش هم‌نوع رو با هم‌نوع مقایسه کن. [Harmony](https://doi.org/10.1038/s41592-019-0619-0) و scVI و لنگرهای Seurat همه همین کار رو می‌کنن، هرکدوم به روش خودش: سلول‌هایی رو پیدا کن که مال همن، جابه‌جایی رو از اون‌ها یاد بگیر و فقط همون رو بردار.]{lang=fa}
+
+[Two warnings. If all patients were measured on Monday and all healthy people on Tuesday, no program can help you: the day and the illness are one thing now. And use the corrected numbers for the map and the groups. To ask which genes differ, go back to the raw counts and tell the test which day it was.]{lang=en} [دو تا هشدار. اگه همه بیمارها رو دوشنبه اندازه گرفتی و همه سالم‌ها رو سه‌شنبه، هیچ برنامه‌ای کمکت نمی‌کنه: روز و بیماری حالا یه چیزن. و عددهای اصلاح‌شده رو برای نقشه و گروه‌ها استفاده کن. برای اینکه بپرسی کدوم ژن‌ها فرق دارن، برگرد سراغ شمارش خام و به آزمون بگو چه روزی بوده.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="cell-markers"}
+
+::: {.step v="0"}
+
+## [Give the groups a name.]{lang=en} [روی گروه‌ها اسم بذار.]{lang=fa} {#name-the-cells}
+
+[Now there are groups with numbers. To name them we look at marker genes, those that only one kind of cell uses. CD3D and CD3E together say T cell. One marker alone is weak, because a gene is often missed.]{lang=en} [حالا گروه‌هایی داریم با شماره. برای اسم گذاشتن، ژن‌های نشونه (marker) رو نگاه می‌کنیم، اون‌هایی که فقط یه نوع سلول ازشون استفاده می‌کنه. CD3D و CD3E با هم یعنی سلول T. یه نشونه تنها ضعیفه، چون خیلی وقت‌ها یه ژن دیده نمی‌شه.]{lang=fa}
+
+:::
+
+::: {.step v="0.67"}
+
+[And if nothing fits? Then say “unknown” and look at the genes that this group does use. In our example they belong to the walls of vessels, which nobody had put on the list. Programs such as CellTypist, SingleR or Azimuth compare your cells with a known collection. That is quick and good, but a cell that is not in the collection gets the name of its nearest relative.]{lang=en} [و اگه هیچی نخورد؟ بگو «نمی‌دونم» و ژن‌هایی رو ببین که این گروه واقعا داره. توی مثال ما مال دیواره رگن، که هیچ‌کس توی فهرست نذاشته بود. برنامه‌هایی مثل CellTypist و SingleR و Azimuth سلول‌هات رو با یه مجموعه شناخته‌شده مقایسه می‌کنن. سریع و خوبه، ولی سلولی که توی مجموعه نباشه اسم نزدیک‌ترین فامیلش رو می‌گیره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Two full names in one group? Think of doublets first and of a discovery last. AI models can suggest names from a list of genes too. Use them like a colleague who has read a lot: ask for the reason, and check the genes yourself.]{lang=en} [دو تا اسم کامل توی یه گروه؟ اول به دابلت فکر کن و آخر از همه به کشف. مدل‌های هوش مصنوعی هم می‌تونن از روی فهرست ژن‌ها اسم پیشنهاد بدن. مثل همکاری باهاشون رفتار کن که زیاد خونده: دلیلش رو بپرس و خودت ژن‌ها رو نگاه کن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="cell-pie"}
+
+::: {.step v="0"}
+
+## [More of them, or fewer of the others?]{lang=en} [این‌ها زیاد شدن، یا بقیه کم؟]{lang=fa} {#more-or-fewer}
+
+[With names we can compare people. First question: which kinds of cells became more? The machine gives you ten thousand cells from everybody, whether there were a thousand in the tube or a billion. So you only see shares.]{lang=en} [با اسم‌ها می‌شه آدم‌ها رو مقایسه کرد. سوال اول: کدوم نوع سلول زیاد شده؟ دستگاه از هر کسی ده هزار سلول می‌ده، چه توی لوله هزار تا بوده باشه چه یه میلیارد. پس تو فقط سهم‌ها رو می‌بینی.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[And shares hang together. In this ill person only the monocytes grew. Yet the T cells “fell” from 50% to 28%, although not one of them was lost. Tools such as [scCODA](https://doi.org/10.1038/s41467-021-27150-6) know this trap. A real count from the clinic, cells per litre of blood, solves it.]{lang=en} [و سهم‌ها به هم وصلن. توی این بیمار فقط مونوسیت‌ها زیاد شدن. ولی سلول‌های T از ۵۰ درصد «افتادن» به ۲۸ درصد، با اینکه حتی یکیشون هم کم نشده. ابزارهایی مثل [scCODA](https://doi.org/10.1038/s41467-021-27150-6) این تله رو می‌شناسن. شمارش واقعی آزمایشگاه، یعنی سلول در هر لیتر خون، حلش می‌کنه.]{lang=fa}
+
+[Second question: which genes changed inside one kind of cell? Here the witnesses are people, not cells. Add up the counts of each person and compare the persons: [a thousand cells are not a thousand patients](python-omics.qmd#cells-are-not-patients).]{lang=en} [سوال دوم: داخل یه نوع سلول کدوم ژن‌ها عوض شدن؟ اینجا شاهدها آدم‌ها هستن، نه سلول‌ها. شمارش‌های هر آدم رو جمع بزن و آدم‌ها رو مقایسه کن: [هزار تا سلول، هزار تا بیمار نیست](python-omics.qmd#cells-are-not-patients).]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="cell-velocity"}
+
+::: {.step v="0.165"}
+
+## [Where is this cell going?]{lang=en} [این سلول داره کجا می‌ره؟]{lang=fa} {#a-road-not-a-clock}
+
+[A single-cell dataset is a photograph. But cells in a tissue are not all at the same point of their life. Put them in a row from the most alike to the next most alike, and you get a road, from stem cell to blood cell. The place on this road is called pseudotime.]{lang=en} [داده تک‌سلولی یه عکسه. ولی سلول‌های یه بافت همه توی یه نقطه زندگیشون نیستن. از شبیه‌ترین به شبیه‌ترین بعدی پشت سر هم بچینشون، یه راه درمیاد، از سلول بنیادی تا سلول خون. به جای هر سلول روی این راه می‌گن شبه‌زمان (pseudotime).]{lang=fa}
+
+[It is a road and not a clock. The program does not know where the start is. You tell it, and if you choose the wrong end, everything runs backwards without an error. It will also draw a road between cells that never turn into each other. In a [large comparison](https://doi.org/10.1038/s41587-019-0071-9) no method was best everywhere, so try two.]{lang=en} [این راهه، نه ساعت. برنامه نمی‌دونه شروع کجاست. تو بهش می‌گی، و اگه سر اشتباهی رو انتخاب کنی همه‌چیز بدون هیچ خطایی برعکس می‌ره. بین سلول‌هایی هم که هیچ‌وقت به هم تبدیل نمی‌شن راه می‌کشه. توی یه [مقایسه بزرگ](https://doi.org/10.1038/s41587-019-0071-9) هیچ روشی همه‌جا بهترین نبود، پس دو تا رو امتحان کن.]{lang=fa}
+
+:::
+
+::: {.step v="0.735"}
+
+[Can the photo tell us the direction? A little. Fresh RNA still has its introns. Much fresh RNA and little finished RNA means: this gene was just switched on. That is [RNA velocity](https://doi.org/10.1038/s41586-018-0414-6). Our gene has the same amount of finished RNA at two moments, and the arrow points up at one and down at the other.]{lang=en} [عکس می‌تونه جهت رو بگه؟ یه کم. RNA تازه هنوز اینترون داره. RNA تازه زیاد و RNA کامل کم یعنی: این ژن تازه روشن شده. به این می‌گن [سرعت RNA (RNA velocity)](https://doi.org/10.1038/s41586-018-0414-6). ژن ما توی دو لحظه یه مقدار RNA کامل داره، ولی یه بار فلش بالا رو نشون می‌ده و یه بار پایین رو.]{lang=fa}
+
+[It looks only a few hours ahead, and it guesses speeds that nobody measured. The pretty arrows on a UMAP are smoothed on top of that. Believe a direction when a time course, a genetic mark or a known order of genes says the same.]{lang=en} [فقط چند ساعت جلوتر رو می‌بینه و سرعت‌هایی رو حدس می‌زنه که کسی اندازه نگرفته. فلش‌های خوشگل روی UMAP تازه صاف‌کاری هم شدن. وقتی یه جهت رو باور کن که یه آزمایش زمانی، یه نشونه ژنتیکی یا یه ترتیب شناخته‌شده از ژن‌ها هم همون رو بگه.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- formula: velocity -->
+
+::::: {.scene fig="cell-talk"}
+
+::: {.step v="0.1"}
+
+## [Who talks to whom?]{lang=en} [کی با کی حرف می‌زنه؟]{lang=fa} {#who-talks}
+
+[One cell sends a signal, another has the receiver. So people look for pairs: a signal gene high in monocytes, its receiver high in T cells. Multiply the two, and you have a score.]{lang=en} [یه سلول پیام می‌فرسته، یکی دیگه گیرنده‌اش رو داره. پس دنبال جفت می‌گردن: ژن پیام توی مونوسیت بالا، گیرنده‌اش توی سلول T بالا. ضربشون کن، یه امتیاز داری.]{lang=fa}
+
+:::
+
+::: {.step v="0.9"}
+
+[But a gene that everybody uses gives an even higher score, and it says nothing about these two. So shuffle the names of the cells and calculate again. Only what luck cannot reach is worth a second look.]{lang=en} [ولی ژنی که همه ازش استفاده می‌کنن امتیاز بالاتری هم می‌گیره و هیچی درباره این دو تا نمی‌گه. پس اسم سلول‌ها رو قاطی کن و دوباره حساب کن. فقط چیزی که شانس بهش نمی‌رسه ارزش نگاه دوباره داره.]{lang=fa}
+
+[Even then it is a possibility. RNA is not protein, and the two cells may live in different corners of the tissue. Different tools with different lists of pairs give different answers ([a good overview](https://doi.org/10.1038/s41576-023-00685-8)). Ask three things: are the cells near each other, is the protein there, and does the receiver change its genes?]{lang=en} [تازه این هم فقط یه احتماله. RNA پروتئین نیست، و شاید این دو تا سلول توی دو گوشه مختلف بافت باشن. ابزارهای مختلف با فهرست‌های مختلف جواب‌های مختلف می‌دن ([یه مرور خوب](https://doi.org/10.1038/s41576-023-00685-8)). سه چیز رو بپرس: سلول‌ها نزدیک همن؟ پروتئینش هست؟ و گیرنده ژن‌هاش رو عوض می‌کنه؟]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="cell-layers"}
+
+::: {.step v="0.4"}
+
+## [One cell, many layers.]{lang=en} [یه سلول، لایه‌های زیاد.]{lang=fa} {#every-layer}
+
+[So far we read only RNA, what the cell orders at this moment. The same drop can also read other layers, each with its own question.]{lang=en} [تا اینجا فقط RNA رو خوندیم، یعنی چیزی که سلول همین الان سفارش داده. همون قطره می‌تونه لایه‌های دیگه رو هم بخونه، هرکدوم با سوال خودش.]{lang=fa}
+
+:::
+
+::: {.step v="0.6"}
+
+[[CITE-seq](https://doi.org/10.1038/nmeth.4380) ties a short DNA label to an antibody, so that proteins on the surface are counted like RNA. This helps at once: the RNA of CD4 is often missed in helper T cells, and its protein nearly never.]{lang=en} [[CITE-seq](https://doi.org/10.1038/nmeth.4380) یه برچسب کوتاه DNA می‌بنده به آنتی‌بادی، تا پروتئین‌های سطح هم مثل RNA شمرده بشن. همون اول به درد می‌خوره: RNA مربوط به CD4 توی سلول‌های T کمکی خیلی وقت‌ها دیده نمی‌شه، ولی پروتئینش تقریبا همیشه هست.]{lang=fa}
+
+:::
+
+::: {.step v="0"}
+
+[Each layer has another kind of zero. Of DNA there are only two copies, so in scATAC-seq a zero mostly means “missed”. Do not treat it like RNA. And when two layers were read in the same cell, join them by the name of the cell. When they come from different cells, the partner is only a guess.]{lang=en} [هر لایه یه جور صفر دیگه داره. از DNA فقط دو تا نسخه هست، پس توی scATAC-seq صفر بیشتر یعنی «ندیدیمش». مثل RNA باهاش رفتار نکن. و وقتی دو تا لایه از همون سلول خونده شدن، با اسم سلول وصلشون کن. وقتی از سلول‌های مختلفن، جفتشون فقط یه حدسه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.plain}
+
+## [Which layer answers what?]{lang=en} [کدوم لایه جواب چی رو می‌ده؟]{lang=fa} {#layer-table}
+
+| [Layer and method]{lang=en} [لایه و روش]{lang=fa} | [Its question]{lang=en} [سوالش]{lang=fa} | [Look out]{lang=en} [حواست باشه]{lang=fa} |
+| --- | --- | --- |
+| RNA `scRNA-seq`, `snRNA-seq` | [What does the cell order now?]{lang=en} [سلول الان چی سفارش داده؟]{lang=fa} | [Soup, doublets, missed genes]{lang=en} [سوپ، دابلت، ژن‌های ندیده]{lang=fa} |
+| [Open DNA]{lang=en} [DNA باز]{lang=fa} `scATAC-seq` | [Which switches can be reached?]{lang=en} [دست به کدوم کلیدها می‌رسه؟]{lang=fa} | [Nearly all zeros]{lang=en} [تقریبا همش صفره]{lang=fa} |
+| [Marks on the DNA]{lang=en} [نشونه‌های DNA]{lang=fa} `snmC-seq`, `scCUT&Tag` | [What is kept silent or ready?]{lang=en} [چی ساکته و چی آماده؟]{lang=fa} | [Few cells, high price]{lang=en} [سلول کم، قیمت بالا]{lang=fa} |
+| [Surface proteins]{lang=en} [پروتئین سطح]{lang=fa} `CITE-seq` | [What does it show outside?]{lang=en} [بیرون چی نشون می‌ده؟]{lang=fa} | [Antibodies that stick anywhere]{lang=en} [آنتی‌بادی‌ای که همه‌جا می‌چسبه]{lang=fa} |
+| [All proteins]{lang=en} [همه پروتئین‌ها]{lang=fa} `SCoPE-MS` | [What works in there?]{lang=en} [اون تو کی کار می‌کنه؟]{lang=fa} | [Weighed, not copied, so few are seen]{lang=en} [وزن می‌شه، کپی نمی‌شه، پس کم دیده می‌شه]{lang=fa} |
+| [Receptors]{lang=en} [گیرنده‌ها]{lang=fa} `scTCR-seq`, `scBCR-seq` | [Which cells are one family?]{lang=en} [کدوم سلول‌ها یه خانواده‌ان؟]{lang=fa} | [Often only one of two chains]{lang=en} [خیلی وقت‌ها فقط یکی از دو زنجیره]{lang=fa} |
+| [Metabolites]{lang=en} [متابولیت‌ها]{lang=fa} `MALDI` | [What does it burn?]{lang=en} [چی می‌سوزونه؟]{lang=fa} | [They change in seconds]{lang=en} [توی چند ثانیه عوض می‌شن]{lang=fa} |
+| [A push]{lang=en} [یه هل]{lang=fa} `Perturb-seq` | [What follows from what?]{lang=en} [چی نتیجه چیه؟]{lang=fa} | [Did the push arrive in this cell?]{lang=en} [هل به این سلول رسید؟]{lang=fa} |
+| [Place]{lang=en} [جا]{lang=fa} [spatial methods]{lang=en} [روش‌های فضایی]{lang=fa} | [Who are its neighbours?]{lang=en} [همسایه‌هاش کی‌ان؟]{lang=fa} | [Edges of the cells]{lang=en} [مرز سلول‌ها]{lang=fa} |
+
+[Many kits read two layers of the same cell at once, most often RNA with open DNA, or RNA with proteins. [Hao and colleagues](https://doi.org/10.1016/j.cell.2021.04.048) show how both decide together who is a neighbour of whom. With [Perturb-seq](https://doi.org/10.1016/j.cell.2016.11.038) you do more than watch: you switch a gene off in each cell and see what follows. Place has [a lesson of its own](spatial-omics.qmd).]{lang=en} [خیلی از کیت‌ها دو تا لایه رو با هم از یه سلول می‌خونن، بیشتر وقت‌ها RNA با DNA باز، یا RNA با پروتئین. [هائو و همکارانش](https://doi.org/10.1016/j.cell.2021.04.048) نشون می‌دن چطور هر دو با هم تصمیم می‌گیرن کی همسایه کیه. با [Perturb-seq](https://doi.org/10.1016/j.cell.2016.11.038) فقط تماشا نمی‌کنی: توی هر سلول یه ژن رو خاموش می‌کنی و می‌بینی چی می‌شه. جا، [درس خودش](spatial-omics.qmd) رو داره.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Will my laptop do?]{lang=en} [لپ‌تاپ من کافیه؟]{lang=fa} {#will-my-laptop-do}
+
+[Everybody asks this first, so here is the sum. Nineteen of twenty numbers in the table are zero. A good format writes down only the others. Then a hundred thousand cells need about 1.2 GB. With every zero written out it is 24 GB, and the computer stops.]{lang=en} [همه اول همین رو می‌پرسن، پس بیا حسابش کنیم. از هر بیست تا عدد جدول، نوزده تاش صفره. یه قالب خوب فقط بقیه رو می‌نویسه. اون‌وقت صد هزار سلول حدود ۱٫۲ گیگابایت می‌خواد. اگه همه صفرها رو هم بنویسی می‌شه ۲۴ گیگ، و کامپیوتر وایمیسه.]{lang=fa}
+
+[So 8 GB of memory is fine for learning, and 16 GB for many real studies. Keep three to four times the size of the table free, because every step makes copies. What fills the memory is one careless line, such as scaling all genes instead of the 2,000 most variable ones. For an atlas use a server, or [Colab](colab.qmd) for a first look.]{lang=en} [پس ۸ گیگ رم برای یادگیری خوبه و ۱۶ گیگ برای خیلی از مطالعه‌های واقعی. سه تا چهار برابر اندازه جدول جا خالی نگه دار، چون هر قدم کپی می‌سازه. چیزی که رم رو پر می‌کنه یه خط بی‌دقته، مثل مقیاس کردن همه ژن‌ها به‌جای ۲۰۰۰ تا ژن متغیرتر. برای یه اطلس سرور بگیر، یا برای نگاه اول [کولب](colab.qmd).]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [Which tool for which stop?]{lang=en} [هر ایستگاه، کدوم ابزار؟]{lang=fa} {#toolbox}
+
+| [Stop]{lang=en} [ایستگاه]{lang=fa} | Python | R |
+| --- | --- | --- |
+| [Reads to counts]{lang=en} [از خوانش تا شمارش]{lang=fa} | `STARsolo`, `kb-python`, `alevin-fry` | [the same]{lang=en} [همون‌ها]{lang=fa} |
+| [The usual road]{lang=en} [راه معمول]{lang=fa} | [`Scanpy`](https://scanpy.readthedocs.io/) | [`Seurat`](https://satijalab.org/seurat/), [`scran`](https://bioconductor.org/packages/scran) |
+| [Soup]{lang=en} [سوپ]{lang=fa} | `CellBender` | `SoupX`, `DropletUtils` |
+| [Doublets]{lang=en} [دابلت]{lang=fa} | `Scrublet` | [`scDblFinder`](https://bioconductor.org/packages/scDblFinder) |
+| [Several days or studies]{lang=en} [چند روز یا چند مطالعه]{lang=fa} | [`scvi-tools`](https://scvi-tools.org/), `harmonypy` | `harmony`, `Seurat` |
+| [Names]{lang=en} [اسم گذاشتن]{lang=fa} | [`CellTypist`](https://www.celltypist.org/) | [`SingleR`](https://bioconductor.org/packages/SingleR), `Azimuth` |
+| [Which genes changed]{lang=en} [کدوم ژن‌ها عوض شدن]{lang=fa} | `PyDESeq2`, `decoupler` | `DESeq2`, `edgeR`, `muscat` |
+| [More or fewer cells]{lang=en} [سلول بیشتر یا کمتر]{lang=fa} | [`pertpy`](https://pertpy.readthedocs.io/) (`scCODA`) | [`miloR`](https://bioconductor.org/packages/miloR), `sccomp` |
+| [Roads and directions]{lang=en} [راه و جهت]{lang=fa} | `scVelo`, [`CellRank`](https://cellrank.readthedocs.io/) | `slingshot`, `monocle3` |
+| [Who talks]{lang=en} [کی با کی حرف می‌زنه]{lang=fa} | [`LIANA+`](https://liana-py.readthedocs.io/), `CellPhoneDB` | `CellChat`, `nichenetr` |
+| [Who gives the orders]{lang=en} [کی دستور می‌ده]{lang=fa} | `pySCENIC`, `SCENIC+` | `SCENIC` |
+| [Open DNA]{lang=en} [DNA باز]{lang=fa} | `SnapATAC2` | `Signac`, `ArchR` |
+| [Several layers]{lang=en} [چند لایه]{lang=fa} | [`muon`](https://muon.readthedocs.io/), `MOFA+` | `Seurat`, `MOFA2` |
+| [Receptors]{lang=en} [گیرنده‌ها]{lang=fa} | [`scirpy`](https://scirpy.scverse.org/) | `scRepertoire` |
+| [Very many cells]{lang=en} [سلول خیلی زیاد]{lang=fa} | [`rapids-singlecell`](https://rapids-singlecell.readthedocs.io/) (GPU) | `BPCells` |
+
+[Do not collect tools. Learn one road well, in the language that your group speaks. Three open books walk it with you: [Single-cell best practices](https://www.sc-best-practices.org/) (Python), [OSCA](https://bioconductor.org/books/release/OSCA/) (R and Bioconductor) and the [Harvard course](https://hbctraining.github.io/Intro-to-scRNAseq/) (Seurat). For a first dataset take one that is small and well known, such as the 3,000 blood cells of the Scanpy and Seurat tutorials. After that, choose a paper with open data, repeat one figure and compare. Data lives in [GEO](https://www.ncbi.nlm.nih.gov/geo/) and [CELLxGENE](https://cellxgene.cziscience.com/).]{lang=en} [ابزار جمع نکن. یه راه رو خوب یاد بگیر، به زبونی که گروهت حرف می‌زنه. سه تا کتاب آزاد همراهت میان: [Single-cell best practices](https://www.sc-best-practices.org/) با پایتون، [OSCA](https://bioconductor.org/books/release/OSCA/) با R و بایوکانداکتور، و [دوره هاروارد](https://hbctraining.github.io/Intro-to-scRNAseq/) با Seurat. برای اولین داده یه چیز کوچیک و معروف بردار، مثل ۳۰۰۰ تا سلول خون که توی آموزش Scanpy و Seurat هست. بعدش یه مقاله با داده باز انتخاب کن، یه شکلش رو تکرار کن و مقایسه کن. داده‌ها توی [GEO](https://www.ncbi.nlm.nih.gov/geo/) و [CELLxGENE](https://cellxgene.cziscience.com/) هستن.]{lang=fa}
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Take a paper with a UMAP that you like. Find four numbers: how many people, how many cells were thrown away, which limit was used for mitochondria, and how many doublets were removed. Then choose one sentence of the text that needs a distance on the map to be true. Would it survive without the map?]{lang=en} [یه مقاله بردار که از UMAP اش خوشت میاد. چهار تا عدد پیدا کن: چند نفر آدم، چند تا سلول دور ریخته شده، حد میتوکندری چی بوده و چند تا دابلت برداشتن. بعد یه جمله از متن رو انتخاب کن که درست بودنش به یه فاصله روی نقشه بستگی داره. بدون نقشه هم سر پا می‌مونه؟]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [Best practices for single-cell analysis across modalities](https://doi.org/10.1038/s41576-023-00586-w)
+
+  [Heumos and others. Nature Reviews Genetics, 2023]{.by}
+
+  [If you read only one: every step, with a reason.]{lang=en} [اگه فقط یکی می‌خونی، همین: هر قدم، با دلیل.]{lang=fa}
+
+- [Highly Parallel Genome-wide Expression Profiling of Individual Cells Using Nanoliter Droplets](https://doi.org/10.1016/j.cell.2015.05.002)
+
+  [Macosko and others. Cell, 2015]{.by}
+
+  [Drop-seq. One of the papers that put cells into drops.]{lang=en} [Drop-seq. یکی از مقاله‌هایی که سلول رو انداخت توی قطره.]{lang=fa}
+
+- [Massively parallel digital transcriptional profiling of single cells](https://doi.org/10.1038/ncomms14049)
+
+  [Zheng and others. Nature Communications, 2017]{.by}
+
+  [The machine that most laboratories use today, in its first version.]{lang=en} [نسخه اول دستگاهی که امروز بیشتر آزمایشگاه‌ها دارن.]{lang=fa}
+
+- [The specious art of single-cell genomics](https://doi.org/10.1371/journal.pcbi.1011288)
+
+  [Chari and Pachter. PLoS Computational Biology, 2023]{.by}
+
+  [Why flat maps mislead. Not everybody agrees with it, and that makes it worth reading.]{lang=en} [چرا نقشه‌های تخت گمراه می‌کنن. همه باهاش موافق نیستن، و همین خوندنیش می‌کنه.]{lang=fa}
+
+- [RNA velocity of single cells](https://doi.org/10.1038/s41586-018-0414-6)
+
+  [La Manno and others. Nature, 2018]{.by}
+
+  [Where the arrows come from.]{lang=en} [فلش‌ها از کجا اومدن.]{lang=fa}
+
+- [Over 1000 tools reveal trends in the single-cell RNA-seq analysis landscape](https://doi.org/10.1186/s13059-021-02519-4)
+
+  [Zappia and Theis. Genome Biology, 2021]{.by}
+
+  [For the evening when you feel that you must know all tools.]{lang=en} [برای شبی که حس می‌کنی باید همه ابزارها رو بلد باشی.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/cell-figures.js" defer></script><script src="assets/lesson.js" defer></script>
+```

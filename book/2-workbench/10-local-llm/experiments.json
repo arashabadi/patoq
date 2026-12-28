@@ -1,0 +1,56 @@
+[
+ {
+  "file": "will-it-fit.py",
+  "swap": [
+   "memory = 16",
+   "memory = 8"
+  ],
+  "expect": "4 billion, about 5 bits: file 2.5 GB, all together 8.9 of 8: too large",
+  "en": [
+   "Try the sum for a computer with 8 GB of memory.",
+   "Even the small model with 4 billion weights needs 8.9 GB with everything around it. Close the browser, and it fits.",
+   "An AI that recommends a model does not know what else is open on your computer. Do the sum yourself."
+  ],
+  "fa": [
+   "حساب رو برای کامپیوتری با ۸ گیگ رم امتحان کن.",
+   "حتی مدل کوچیک ۴ میلیاردی با همه چیزهای دورش ۸٫۹ گیگ می‌خواد. مرورگر رو ببند، جا می‌شه.",
+   "هوش مصنوعی‌ای که یه مدل رو پیشنهاد می‌ده نمی‌دونه دیگه چی روی کامپیوترت بازه. خودت حسابش کن."
+  ]
+ },
+ {
+  "file": "ten-steps.py",
+  "swap": [
+   "right = 0.95",
+   "right = 0.99"
+  ],
+  "expect": "30 steps: 74%",
+  "en": [
+   "Take a better model: each step goes well 99 times in 100.",
+   "Thirty steps now hold in 74% of the cases. The weaker model with a check held in 93%.",
+   "A check beats a better model. So before you ask for a stronger AI, ask what tests its work."
+  ],
+  "fa": [
+   "یه مدل بهتر بردار: هر قدم از ۱۰۰ بار ۹۹ بار خوب پیش می‌ره.",
+   "سی قدم حالا توی ۷۴ درصد دووم میاره. مدل ضعیف‌تر با چک، توی ۹۳ درصد دووم آورد.",
+   "چک از مدل بهتر برنده‌ست. پس قبل از اینکه هوش مصنوعی قوی‌تری بخوای، بپرس کی کارش رو امتحان می‌کنه."
+  ]
+ },
+ {
+  "file": "it-forgets.py",
+  "swap": [
+   "question = \"May I install a package to read the samples?\"",
+   "question = \"Am I allowed to add new software?\""
+  ],
+  "expect": "from the archive: ['Never install a package without asking me.'",
+  "en": [
+   "Ask the same thing with other words: “Am I allowed to add new software?”",
+   "No word is shared now. The rule comes back only because it stands first in the list, by luck. Every line has zero points.",
+   "A search for words misses the same meaning in other words. That is what embedding models are for. Ask your tool which of the two it uses."
+  ],
+  "fa": [
+   "همون سوال رو با کلمه‌های دیگه بپرس: «اجازه دارم نرم‌افزار تازه اضافه کنم؟»",
+   "حالا هیچ کلمه‌ای مشترک نیست. قانون فقط چون اول فهرسته برمی‌گرده، از روی شانس. امتیاز همه خط‌ها صفره.",
+   "جست‌وجوی کلمه، همون معنی با کلمه‌های دیگه رو نمی‌بینه. مدل‌های امبدینگ برای همینن. از ابزارت بپرس کدوم رو استفاده می‌کنه."
+  ]
+ }
+]

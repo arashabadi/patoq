@@ -1,0 +1,350 @@
+{
+ "\"Keep cells with at least 200 genes.\", \"Figure 5 shows the lungs.\",": [
+  "Then a number, then a figure.",
+  "بعد یه عدد، بعد یه شکل."
+ ],
+ "\"LYZ S100A8\": ([\"monocyte\", \"monocyte\", \"T cell\", \"monocyte\", \"unknown\"], \"monocyte\")}": [
+  "It changes its mind.",
+  "هر بار نظرش عوض می‌شه."
+ ],
+ "\"MS4A1 CD79A\": ([\"B cell\", \"B cell\", \"B lymphocyte\", \"B cell\", \"B-cell\"], \"B cell\"),": [
+  "It knows it, but it cannot keep to the form.",
+  "بلده، ولی فرم رو رعایت نمی‌کنه."
+ ],
+ "\"Make the title larger.\", \"Now make it blue.\", \"Thanks, that looks good.\"]": [
+  "And then a lot of small talk.",
+  "و بعد کلی حرف ریز."
+ ],
+ "\"PECAM1 VWF\": ([\"monocyte\"] * 5, \"unknown\"),": [
+  "Always the same, and wrong. Beware of this one!",
+  "همیشه یکی، و غلط. حواست به این باشه!"
+ ],
+ "\"format\": \"json\", \"stream\": false,": [
+  "The answer comes as a form, all at once.",
+  "جواب به شکل فرم میاد، یه‌جا."
+ ],
+ "\"model\": \"qwen3.5:4b\",": [
+  "Which model. Write it down, also in your paper.",
+  "کدوم مدل. یادداشتش کن، توی مقاله هم."
+ ],
+ "\"options\": {\"temperature\": 0, \"seed\": 0, \"num_ctx\": 8192}": [
+  "No dice, and a desk for 8,192 pieces.",
+  "بدون تاس، با میزی برای ۸۱۹۲ تکه."
+ ],
+ "\"prompt\": \"Markers: CD3D, CD3E. Which cell type? Answer as JSON with the key cell_type.\",": [
+  "The question, and the form of the answer.",
+  "سوال، و شکل جواب."
+ ],
+ "# A key and a value for every layer: that is the 2 in front": [
+  "For each word piece it keeps a key and a value. So times 2.",
+  "برای هر تکه کلمه یه کلید و یه مقدار نگه می‌داره. پس ضربدر ۲."
+ ],
+ "# Each small group gets its own ruler, so one large weight does not spoil all others": [
+  "Each group has its own ruler. One giant does not spoil all.",
+  "هر دسته خط‌کش خودش رو داره. یه غول کار بقیه رو خراب نمی‌کنه."
+ ],
+ "# For each piece it must carry all working weights through the memory once": [
+  "For each piece, all working weights travel through the memory.",
+  "برای هر تکه، همه وزن‌های شاغل باید یه بار از حافظه رد بشن."
+ ],
+ "# Llama 3.1 with 8 billion weights, from its public settings": [
+  "A well-known model, as its makers describe it.",
+  "یه مدل معروف، همون‌جور که سازنده‌هاش نوشتن."
+ ],
+ "# The same from a program: a fixed form, no luck, and enough room for the text": [
+  "Now without the chat window, so that a program can ask.",
+  "حالا بدون پنجره چت، تا یه برنامه بتونه بپرسه."
+ ],
+ "# This needs Ollama: https://ollama.com. It downloads 3.3 GB, once": [
+  "Get Ollama first. The model is 3.3 GB, but only the first time.",
+  "اول Ollama رو نصب کن. مدل ۳٫۳ گیگه، ولی فقط بار اول."
+ ],
+ "# What the model said in five runs, and what an expert says. Invented": [
+  "Five answers for each question, and the word of an expert.",
+  "برای هر سوال پنج تا جواب، و حرف یه متخصص."
+ ],
+ "(\"27 billion, about 5 bits\", 27, 4.9), (\"4 billion, about 5 bits\", 4, 4.9)]": [
+  "A large one and a small one.",
+  "یه بزرگ و یه کوچیک."
+ ],
+ "allowed = {\"T cell\", \"B cell\", \"monocyte\", \"unknown\"}": [
+  "The only words we accept.",
+  "تنها کلمه‌هایی که قبول می‌کنیم."
+ ],
+ "answers = {\"CD3D CD3E\": ([\"T cell\"] * 5, \"T cell\"),": [
+  "Always the same, and right. Lovely.",
+  "همیشه یکی، و درست. به‌به."
+ ],
+ "archive = sorted(talk, key=lambda line: len(words(line) & words(question)), reverse=True)": [
+  "But if everything was kept, we can look for shared words.",
+  "ولی اگه همه‌چیز رو نگه داشته باشیم، می‌شه دنبال کلمه مشترک گشت."
+ ],
+ "assert 0 < steady <= 1": [
+  "A share.",
+  "یه سهمه."
+ ],
+ "assert all_right(1) == right": [
+  "One step alone: 95%. As we said.",
+  "یه قدم تنها: ۹۵ درصد. همون که گفتیم."
+ ],
+ "assert error(8) < error(4) < error(2)": [
+  "Fewer bits, larger mistake. Always.",
+  "بیت کمتر، اشتباه بیشتر. همیشه."
+ ],
+ "assert one_token == 131_072": [
+  "128 KB for one little piece. The word “hello” is not cheap!",
+  "۱۲۸ کیلوبایت برای یه تکه کوچیک. «سلام» هم ارزون نیست!"
+ ],
+ "assert size(8, 8) == 8": [
+  "8 billion numbers of one byte each are 8 GB. Good.",
+  "۸ میلیارد عدد یک‌بایتی می‌شه ۸ گیگ. خوبه."
+ ],
+ "assert talk[0] not in desk": [
+  "The rule fell off the desk.",
+  "قانون از روی میز افتاد."
+ ],
+ "assert working < road": [
+  "Otherwise not even one piece in a second.",
+  "وگرنه توی یه ثانیه یه تکه هم درنمیاد."
+ ],
+ "correct = said.count(truth) / len(said)": [
+  "And how often was it right? That is another question!",
+  "و چند بار درست گفت؟ این یه سوال دیگه‌ست!"
+ ],
+ "curl -s http://localhost:11434/api/generate -d '{": [
+  "localhost: the letter never leaves your computer.",
+  "localhost یعنی نامه از کامپیوترت بیرون نمی‌ره."
+ ],
+ "def all_right(steps, tries=1):": [
+  "Will the whole chain hold?",
+  "کل زنجیر دووم میاره؟"
+ ],
+ "def error(bits):": [
+  "How wrong are the numbers now, on average?",
+  "عددها حالا به‌طور میانگین چقدر غلطن؟"
+ ],
+ "def pack(numbers, bits):": [
+  "Write each number with only a few bits.",
+  "هر عدد رو فقط با چند بیت بنویس."
+ ],
+ "def seconds(read, thought, answer):": [
+  "How long do you wait?",
+  "چقدر منتظر می‌مونی؟"
+ ],
+ "def size(billions, bits):": [
+  "How large is the file?",
+  "فایلش چقدره؟"
+ ],
+ "def words(line):": [
+  "The useful words of a line.",
+  "کلمه‌های به‌دردبخور یه خط."
+ ],
+ "desk = talk[-room:]": [
+  "It only sees what still lies on the desk.",
+  "فقط چیزی رو می‌بینه که هنوز روی میزه."
+ ],
+ "each_number = 2": [
+  "Each number takes 2 bytes.",
+  "هر عدد ۲ بایت جا می‌گیره."
+ ],
+ "f\"{all_right(steps, tries=2):.0%} if each step is checked and may try once more\")": [
+  "One small check is worth more than a cleverer model.",
+  "یه چک کوچیک از یه مدل باهوش‌تر بیشتر می‌ارزه."
+ ],
+ "for bits in (8, 4, 2):": [
+  "Pack it well, tightly, and brutally.",
+  "معمولی بسته‌بندی کن، سفت، و بی‌رحمانه."
+ ],
+ "for markers, (said, truth) in answers.items():": [
+  "One question after the other.",
+  "یکی‌یکی سوال‌ها."
+ ],
+ "for name, billions, bits in models:": [
+  "Try them all.",
+  "همه رو امتحان کن."
+ ],
+ "for name, working in {\"all 27 billion weights work\": 16.5, \"35 billion, but 3 of them work\": 1.8}.items():": [
+  "Two large models. In one of them most of the staff has a day off.",
+  "دو تا مدل بزرگ. توی یکیشون بیشتر کارمندها مرخصی‌ان."
+ ],
+ "for steps in (1, 10, 30):": [
+  "One step, a small job, a long job.",
+  "یه قدم، یه کار کوچیک، یه کار بلند."
+ ],
+ "for tokens in (4_096, 32_768, 131_072):": [
+  "A short talk, a long one, a whole book.",
+  "یه گپ کوتاه، یه بلند، یه کتاب کامل."
+ ],
+ "import numpy as np": [
+  "Numbers.",
+  "عددها."
+ ],
+ "import re": [
+  "A tool that finds words in a text.",
+  "ابزاری که کلمه‌ها رو توی متن پیدا می‌کنه."
+ ],
+ "layers, heads, width = 32, 8, 128": [
+  "32 layers, and in each one 8 heads with 128 numbers.",
+  "۳۲ لایه، و توی هر لایه ۸ تا سر با ۱۲۸ تا عدد."
+ ],
+ "memory = 16": [
+  "The memory of your computer, in GB. Put your own number here.",
+  "رم کامپیوترت، به گیگابایت. عدد خودت رو بذار."
+ ],
+ "models = [(\"9 billion, 16 bits each\", 9, 16), (\"9 billion, about 5 bits\", 9, 4.9),": [
+  "The same model twice: as it was born, and packed.",
+  "همون مدل دو بار: وقت تولد، و بسته‌بندی شده."
+ ],
+ "need = size(billions, bits) + talk + others": [
+  "The model, the talk, and the others who live here.",
+  "مدل، گفت‌وگو، و بقیه‌ای که اینجا زندگی می‌کنن."
+ ],
+ "ollama pull qwen3.5:4b": [
+  "Bring the model home.",
+  "مدل رو بیار خونه."
+ ],
+ "ollama run qwen3.5:4b \"Explain in one sentence what a UMI is.\"": [
+  "Ask something you already know. Then you can judge the answer.",
+  "چیزی بپرس که خودت بلدی. اون‌وقت می‌تونی جواب رو بسنجی."
+ ],
+ "one = 1 - (1 - right) ** tries": [
+  "With a check, a failed step may try again.",
+  "با یه چک، قدم خراب می‌تونه دوباره امتحان کنه."
+ ],
+ "one_token = 2 * layers * heads * width * each_number": [
+  "What a single piece of a word costs.",
+  "یه تکه کلمه چقدر خرج داره."
+ ],
+ "others = 5": [
+  "What the system and the browser want to keep.",
+  "چیزی که سیستم و مرورگر برای خودشون می‌خوان."
+ ],
+ "print(\"from the archive:\", archive[:2])": [
+  "Here it is, in your own words.",
+  "ایناهاش، با کلمه‌های خودت."
+ ],
+ "print(\"on the desk:\", desk)": [
+  "Blue titles and thanks. The rule? Never heard of it.",
+  "عنوان آبی و تشکر. قانون؟ یادش نمیاد!"
+ ],
+ "print(f\"short question, short answer: {seconds(200, 0, 300):.0f} s\")": [
+  "A quick word.",
+  "یه حرف سریع."
+ ],
+ "print(f\"the same, but it thinks first: {seconds(200, 2000, 300):.0f} s\")": [
+  "Two thousand pieces of thinking. Go and make tea.",
+  "دو هزار تکه فکر. برو چایی بذار."
+ ],
+ "print(f\"with a long file in front: {seconds(12000, 0, 300):.0f} s\")": [
+  "First it must read the whole file.",
+  "اول باید کل فایل رو بخونه."
+ ],
+ "print(f\"{bits} bits: file {bits / 16:.0%} of the size, numbers off by {error(bits):.1%}\")": [
+  "Down to 4 it is a bargain. At 2 it is a crime.",
+  "تا ۴ معامله خوبیه. توی ۲ جنایته!"
+ ],
+ "print(f\"{markers}: on the form {len(valid)} of 5, steady {steady:.0%}, right {correct:.0%}\")": [
+  "Steady is not right. Look at PECAM1.",
+  "ثابت بودن یعنی درست بودن؟ نه. PECAM1 رو ببین."
+ ],
+ "print(f\"{name}: at most {road / working:.0f} pieces a second\")": [
+  "The larger model is faster, because few of its weights work at a time.",
+  "مدل بزرگ‌تر تندتره، چون هر بار فقط چند تا از وزن‌هاش کار می‌کنن."
+ ],
+ "print(f\"{name}: file {size(billions, bits):.1f} GB, all together {need:.1f} of {memory}:\", \"fits\" if need <= memory else \"too large\")": [
+  "If it does not fit, it writes to the disk, and you wait.",
+  "جا نشه، روی دیسک می‌نویسه، و تو منتظر می‌مونی."
+ ],
+ "print(f\"{steps:>2} steps: {all_right(steps):.0%} go through without a mistake,\",": [
+  "Nobody made a big mistake. And still the chain breaks.",
+  "هیچ‌کس اشتباه بزرگی نکرد. ولی زنجیر پاره می‌شه."
+ ],
+ "print(f\"{tokens:>7,} tokens on the desk: {tokens * one_token / 1e9:.1f} GB\")": [
+  "This comes on top of the model. Now you know why it got slow.",
+  "این جدا از خود مدله. حالا فهمیدی چرا کند شد؟"
+ ],
+ "question = \"May I install a package to read the samples?\"": [
+  "Hours later the machine wonders.",
+  "چند ساعت بعد ماشین با خودش فکر می‌کنه."
+ ],
+ "reading, writing = 300, 30": [
+  "Pieces of words in a second, on an ordinary laptop. It reads faster than it writes.",
+  "تکه کلمه در ثانیه، روی یه لپ‌تاپ معمولی. تندتر می‌خونه تا بنویسه."
+ ],
+ "return billions * bits / 8": [
+  "Eight bits make one byte. That is the whole secret.",
+  "هشت بیت می‌شه یه بایت. کل رازش همینه."
+ ],
+ "return np.round(numbers / ruler) * ruler": [
+  "Go to the nearest step. What lies between is lost.",
+  "برو روی نزدیک‌ترین قدم. چیزی که بینشونه از دست می‌ره."
+ ],
+ "return np.sqrt(np.mean((pack(weights, bits) - weights) ** 2)) / weights.std()": [
+  "The mistake, compared with the size of the weights.",
+  "اشتباه، نسبت به اندازه خود وزن‌ها."
+ ],
+ "return one**steps": [
+  "Every single one must hold. So multiply.",
+  "همشون باید درست باشن. پس ضرب کن."
+ ],
+ "return read / reading + (thought + answer) / writing": [
+  "Thinking is writing too. You only do not see it.",
+  "فکر کردن هم نوشتنه. فقط نمی‌بینیش."
+ ],
+ "return set(re.findall(r\"[a-z]+\", line.lower())) - small": [
+  "Small letters, no dots, no small words.",
+  "حرف کوچیک، بدون نقطه، بدون کلمه‌های ریز."
+ ],
+ "right = 0.95": [
+  "Each step goes well 95 times in 100. That sounds good, doesn't it?",
+  "هر قدم از ۱۰۰ بار ۹۵ بار خوب پیش می‌ره. خوبه، نه؟"
+ ],
+ "rng = np.random.default_rng(0)": [
+  "The same luck.",
+  "همون شانس."
+ ],
+ "road = 120": [
+  "How much the memory can carry, in GB each second.",
+  "حافظه توی هر ثانیه چند گیگ می‌تونه ببره."
+ ],
+ "room = 3": [
+  "On the desk there is room for three lines only.",
+  "روی میز فقط جای سه خط هست."
+ ],
+ "ruler = np.abs(numbers).max(axis=1, keepdims=True) / top": [
+  "How long is one step on this ruler?",
+  "هر قدم این خط‌کش چقدره؟"
+ ],
+ "small = {\"the\", \"a\", \"is\", \"in\", \"me\", \"it\", \"to\", \"now\", \"may\", \"i\", \"with\", \"at\", \"of\"}": [
+  "Words that say nothing about the subject.",
+  "کلمه‌هایی که چیزی از موضوع نمی‌گن."
+ ],
+ "steady = max(said.count(a) for a in set(said)) / len(said)": [
+  "How often did it give its favourite answer?",
+  "جواب محبوبش رو چند بار داد؟"
+ ],
+ "talk = 1.5": [
+  "Room for the conversation itself. The next parts say why.",
+  "جا برای خود گفت‌وگو. بخش‌های بعد می‌گن چرا."
+ ],
+ "talk = [\"Never install a package without asking me.\", \"The raw samples are in the folder raw.\",": [
+  "At the very beginning you gave a rule.",
+  "همون اول یه قانون دادی."
+ ],
+ "top = 2 ** (bits - 1) - 1": [
+  "With 4 bits you can count from -7 to 7. That is all.",
+  "با ۴ بیت از ۷- تا ۷ می‌شه شمرد. همین."
+ ],
+ "valid = [a for a in said if a in allowed]": [
+  "Throw away what is not on the form.",
+  "هر چی توی فرم نیست بذار کنار."
+ ],
+ "weights = rng.normal(0, 0.02, (128, 32))": [
+  "Invented weights of a model, in little groups of 32.",
+  "وزن‌های ساختگی یه مدل، توی دسته‌های ۳۲ تایی."
+ ],
+ "}'": [
+  "Send it.",
+  "بفرستش."
+ ]
+}

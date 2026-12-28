@@ -1,0 +1,232 @@
+{
+ "glow": {
+  "name": {
+   "en": "Taking the glow of the tissue away",
+   "fa": "کم کردن درخشش بافت"
+  },
+  "tex": "S = R - \\frac{t_2}{t_1} \\times A",
+  "whole": {
+   "en": "The photo with the antibody, minus the photo before it, stretched to the same time.",
+   "fa": "عکس با آنتی‌بادی، منهای عکس قبلش که به همون زمان کشیده شده."
+  },
+  "parts": [
+   {
+    "of": "R",
+    "en": "What the camera saw with the antibody. R for raw.",
+    "fa": "چیزی که دوربین با آنتی‌بادی دید. R یعنی خام (raw)."
+   },
+   {
+    "of": "A",
+    "en": "The same pixel in the photo before. The tissue glowed all alone!",
+    "fa": "همون پیکسل توی عکس قبلی. بافت تنهایی می‌درخشید!"
+   },
+   {
+    "of": "t_1",
+    "en": "How long the first photo took.",
+    "fa": "عکس اول چقدر طول کشید."
+   },
+   {
+    "of": "t_2",
+    "en": "How long the second one took. Longer collects more light.",
+    "fa": "عکس دوم چقدر طول کشید. بیشتر باشه، نور بیشتری جمع می‌کنه."
+   },
+   {
+    "of": "\\frac{t_2}{t_1}",
+    "en": "How many times longer? Stretch the glow by this much.",
+    "fa": "چند برابر بیشتر؟ درخشش رو همین‌قدر بکش."
+   },
+   {
+    "of": "S",
+    "en": "The signal that belongs to the antibody.",
+    "fa": "سیگنالی که مال آنتی‌بادیه."
+   }
+  ],
+  "try": {
+   "R": 184,
+   "A": [
+    90,
+    10,
+    120
+   ],
+   "t_1": 100,
+   "t_2": [
+    200,
+    100,
+    300,
+    10
+   ]
+  },
+  "answer": 4,
+  "notice": {
+   "en": "Make t₂ longer. When does a real cell fall below zero?",
+   "fa": "t₂ رو بیشتر کن. کی یه سلول واقعی می‌ره زیر صفر؟"
+  }
+ },
+ "overlap": {
+  "name": {
+   "en": "How well two drawings of a cell agree",
+   "fa": "دو تا نقاشی از یه سلول چقدر با هم می‌خونن"
+  },
+  "tex": "J = \\frac{c}{a + b - c}",
+  "whole": {
+   "en": "What both drawings share, divided by all that they cover together.",
+   "fa": "چیزی که هر دو نقاشی مشترک دارن، تقسیم بر همه چیزی که با هم پوشوندن."
+  },
+  "parts": [
+   {
+    "of": "a",
+    "en": "Pixels in the drawing of the program.",
+    "fa": "پیکسل‌های نقاشی برنامه."
+   },
+   {
+    "of": "b",
+    "en": "Pixels in your drawing by hand.",
+    "fa": "پیکسل‌های نقاشی دستی تو."
+   },
+   {
+    "of": "c",
+    "en": "Pixels that lie in both.",
+    "fa": "پیکسل‌هایی که توی هر دو هستن."
+   },
+   {
+    "of": "a + b - c",
+    "en": "All pixels together. The shared ones were counted twice, so take them away once.",
+    "fa": "همه پیکسل‌ها با هم. مشترک‌ها دو بار شمرده شدن، پس یه بار کمشون کن."
+   },
+   {
+    "of": "J",
+    "en": "1 means the same drawing, 0 means they never met. People call it IoU.",
+    "fa": "۱ یعنی یه نقاشی، صفر یعنی اصلا هم رو ندیدن. بهش می‌گن IoU."
+   }
+  ],
+  "try": {
+   "a": [
+    700,
+    400,
+    1400,
+    10
+   ],
+   "b": 700,
+   "c": [
+    600,
+    0,
+    700,
+    10
+   ]
+  },
+  "answer": 0.75,
+  "digits": 2,
+  "notice": {
+   "en": "Let the program draw twice as large. J falls, although it covers the whole cell.",
+   "fa": "بذار برنامه دو برابر بزرگ بکشه. J می‌افته، با اینکه کل سلول رو پوشونده."
+  }
+ },
+ "moran": {
+  "name": {
+   "en": "Moran’s question to the neighbours",
+   "fa": "سوال موران از همسایه‌ها"
+  },
+  "tex": "I = \\frac{n}{p} \\times \\frac{C}{V}",
+  "whole": {
+   "en": "Are neighbours on the same side of the mean? And how strongly, compared with how much the numbers vary at all?",
+   "fa": "همسایه‌ها یه طرف میانگینن؟ و چقدر محکم، نسبت به اینکه عددها اصلا چقدر تغییر می‌کنن؟"
+  },
+  "parts": [
+   {
+    "of": "C",
+    "en": "For each pair of neighbours: the distance of one from the mean times that of the other. All added. Same side gives plus.",
+    "fa": "برای هر جفت همسایه: فاصله یکی از میانگین ضربدر فاصله اون یکی. همه رو جمع کن. هم‌طرف باشن مثبت می‌شه."
+   },
+   {
+    "of": "p",
+    "en": "How many pairs of neighbours there are, each counted from both sides.",
+    "fa": "چند تا جفت همسایه هست، هرکدوم از دو طرف شمرده شده."
+   },
+   {
+    "of": "V",
+    "en": "How much the numbers vary: all distances from the mean, squared and added.",
+    "fa": "عددها چقدر تغییر می‌کنن: همه فاصله‌ها از میانگین، به توان دو و جمع‌زده."
+   },
+   {
+    "of": "n",
+    "en": "How many spots.",
+    "fa": "چند تا نقطه."
+   },
+   {
+    "of": "I",
+    "en": "Near 1: alike. Near 0: no pattern. Below 0: opposites.",
+    "fa": "نزدیک ۱: شبیه. نزدیک صفر: بی‌الگو. زیر صفر: برعکس."
+   }
+  ],
+  "try": {
+   "n": 100,
+   "p": 360,
+   "C": [
+    2640,
+    -2970,
+    2970,
+    10
+   ],
+   "V": 825
+  },
+  "answer": 0.89,
+  "digits": 2,
+  "notice": {
+   "en": "Pull C through zero. There the neighbours know nothing about each other.",
+   "fa": "C رو از صفر رد کن. اونجا همسایه‌ها هیچی از هم نمی‌دونن."
+  }
+ },
+ "ppm": {
+  "name": {
+   "en": "How far off is the balance?",
+   "fa": "ترازو چقدر خطا داره؟"
+  },
+  "tex": "E = \\frac{m - t}{t} \\times 10^{6}",
+  "whole": {
+   "en": "The mistake, compared with the weight itself, counted in millionths.",
+   "fa": "خطا نسبت به خود وزن، با شمارش میلیونیم."
+  },
+  "parts": [
+   {
+    "of": "m",
+    "en": "The weight that the machine measured.",
+    "fa": "وزنی که دستگاه اندازه گرفت."
+   },
+   {
+    "of": "t",
+    "en": "The weight that the molecule should have. t for true.",
+    "fa": "وزنی که مولکول باید داشته باشه. t یعنی درست (true)."
+   },
+   {
+    "of": "m - t",
+    "en": "How far off we are.",
+    "fa": "چقدر فاصله داریم."
+   },
+   {
+    "of": "10^{6}",
+    "en": "One million. Otherwise the number would be too small to read.",
+    "fa": "یه میلیون. وگرنه عدد این‌قدر ریز می‌شد که خونده نمی‌شد."
+   },
+   {
+    "of": "E",
+    "en": "The mistake in ppm. Close to zero is good.",
+    "fa": "خطا به ppm. نزدیک صفر خوبه."
+   }
+  ],
+  "try": {
+   "m": [
+    181.0708,
+    181.069,
+    181.073,
+    0.0001
+   ],
+   "t": 181.070665
+  },
+  "answer": 0.75,
+  "digits": 2,
+  "notice": {
+   "en": "Move m by only 0.001. That is already five or six millionths.",
+   "fa": "m رو فقط ۰٫۰۰۱ جابه‌جا کن. همین می‌شه پنج شش میلیونیم."
+  }
+ }
+}

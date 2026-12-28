@@ -1,0 +1,56 @@
+[
+ {
+  "file": "two-in-one-drop.py",
+  "swap": [
+   "loads = [0.05, 0.1, 0.3]",
+   "loads = [0.05, 0.1, 1.0]"
+  ],
+  "expect": "41.8% of the full ones shared",
+  "en": [
+   "Load ten times as many cells: 1.0 for each drop instead of 0.1.",
+   "Now only 37% of the drops are empty, but 41.8% of the full ones hold two or more.",
+   "“More cells for the same price” is an offer with a hidden cost. Ask for the doublet rate before you accept it."
+  ],
+  "fa": [
+   "ده برابر سلول بریز: برای هر قطره ۱٫۰ به‌جای ۰٫۱.",
+   "حالا فقط ۳۷ درصد قطره‌ها خالین، ولی ۴۱٫۸ درصد قطره‌های پر دو تا یا بیشتر سلول دارن.",
+   "«سلول بیشتر با همون قیمت» یه پیشنهاده با هزینه پنهون. قبل از قبول کردن، نرخ دابلت رو بپرس."
+  ]
+ },
+ {
+  "file": "who-stays.py",
+  "swap": [
+   "dying = np.array([58, 61, 63, 66, 70])",
+   "dying = np.array([38, 40, 42, 44, 46])"
+  ],
+  "expect": "0 of 5 dying ones found",
+  "en": [
+   "Let the dying cells be less extreme: 38 to 46% instead of 58 to 70%.",
+   "The limit finds none of them any more. They hide among the healthy heart cells.",
+   "No limit is perfect. When an AI writes one into your script, ask which cells it can never catch, and look at other signs too, such as very few genes."
+  ],
+  "fa": [
+   "بذار سلول‌های در حال مرگ کمتر عجیب باشن: ۳۸ تا ۴۶ درصد به‌جای ۵۸ تا ۷۰.",
+   "حد دیگه هیچ‌کدوم رو پیدا نمی‌کنه. بین سلول‌های سالم قلب قایم شدن.",
+   "هیچ حدی کامل نیست. وقتی هوش مصنوعی یه حد توی اسکریپتت می‌نویسه، بپرس کدوم سلول‌ها رو هیچ‌وقت نمی‌گیره، و نشونه‌های دیگه رو هم ببین، مثل ژن خیلی کم."
+  ]
+ },
+ {
+  "file": "two-days.py",
+  "swap": [
+   "tuesday = np.repeat([\"T\", \"B\"], [40, 160])",
+   "tuesday = np.repeat([\"T\", \"B\"], [160, 40])"
+  ],
+  "expect": "both days forced to one mean: ",
+  "en": [
+   "Let the same mix of cells come on both days: 160 T and 40 B.",
+   "Now the quick repair works too: the T cells of the two days differ by about 0.",
+   "A simple correction is fine when the days have the same mix. So look at who came on which day before you, or an AI, choose a method."
+  ],
+  "fa": [
+   "بذار هر دو روز یه ترکیب بیاد: ۱۶۰ تا T و ۴۰ تا B.",
+   "حالا تعمیر سریع هم کار می‌کنه: سلول‌های T دو روز حدود صفر فرق دارن.",
+   "اصلاح ساده وقتی خوبه که ترکیب روزها یکی باشه. پس قبل از اینکه تو یا هوش مصنوعی روشی رو انتخاب کنین، ببین هر روز کی اومده."
+  ]
+ }
+]

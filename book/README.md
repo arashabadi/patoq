@@ -44,6 +44,8 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | [`6-r`](2-workbench/6-r/text.qmd) | Read R · R رو بخون | 1.8k | the-arrow-and-the-row, nothing-is-something, a-data-frame, groups-have-an-order, the-formula, genes-in-rows, two-languages |
 | [`7-bash-groovy`](2-workbench/7-bash-groovy/text.qmd) | Read Bash and Groovy · بش و گرووی رو بخون | 1.9k | one-word-or-two, a-careful-script, a-loop-over-samples, a-small-recipe-in-braces, two-kinds-of-dollar, repair-a-process, which-language |
 | [`8-data-structures`](2-workbench/8-data-structures/text.qmd) | Boxes for single-cell data · جعبه‌های داده تک‌سلولی | 2.9k | ten-drawers, cut-the-box, two-measurements, where-is-the-cell, the-seurat-cupboard, side-by-side, old-lines, which-box, what-changed |
+| [`9-colab`](2-workbench/9-colab/text.qmd) | Google Colab · گوگل کولب | 3.1k | run-in-order, inside-the-file, how-it-came, whose-computer, free-today, your-drive, same-tools-tomorrow, r-and-others, try |
+| [`10-local-llm`](2-workbench/10-local-llm/text.qmd) | A model of your own · مدلی مال خودت | 3.7k | why-at-home, will-it-fit, fewer-bits, the-desk, where-the-time-goes, ask-it, which-model, it-forgets, ten-steps, check-the-answer, toolbox, try |
 
 ## 3. Nextflow · نکست فلو
 
@@ -59,10 +61,12 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | Lesson | Name | Size | Sections |
 | --- | --- | --- | --- |
 | [`1-omics-data`](4-fields/1-omics-data/text.qmd) | Counting molecules · شمردن مولکول‌ها | 4.5k | transcriptomics, genomics, epigenomics, proteomics, metagenomics, network-and-pathway-analysis, try |
-| [`2-spatial-intro`](4-fields/2-spatial-intro/text.qmd) | Spatial biology · زیست‌شناسی فضایی | 3.2k | why-space, resolution, two-families, three-records, picture-to-cells, intensity-scale, tile-borders, design, first-python, road, try, credit |
-| [`3-spatial-python`](4-fields/3-spatial-python/text.qmd) | Inside a tissue · توی بافت | 3.0k | near-is-not-contact, lab, spatial-foundation-labs, flat-pictures, mixed-spots, line-up-two-slices, cells-or-animals, a-good-average, try |
-| [`4-modeling-simulation`](4-fields/4-modeling-simulation/text.qmd) | Models · مدل‌ها | 4.0k | steady-state, systems-biology, molecular-modeling-and-dynamics, computational-pharmacology-and-drug-design, computational-ecology-evolution-and-phylogenetics, mathematical-modeling-of-biological-systems, try |
-| [`5-specialized-topics`](4-fields/5-specialized-topics/text.qmd) | Designing life · طراحی زیستی | 3.9k | synthetic-biology, genetic-engineering, artificial-intelligence, clinical-bioinformatics, personalized-medicine, try |
+| [`2-single-cell`](4-fields/2-single-cell/text.qmd) | Single cells · سلول به سلول | 5.6k | one-cell-one-drop, two-in-one-drop, soup-in-every-drop, who-stays, pca-step-by-step, a-map-is-not-a-ruler, two-days, name-the-cells, more-or-fewer, a-road-not-a-clock, who-talks, every-layer, layer-table, will-my-laptop-do, toolbox, try |
+| [`3-spatial-intro`](4-fields/3-spatial-intro/text.qmd) | Spatial biology · زیست‌شناسی فضایی | 3.2k | why-space, resolution, two-families, three-records, picture-to-cells, intensity-scale, tile-borders, design, first-python, road, try, credit |
+| [`4-spatial-python`](4-fields/4-spatial-python/text.qmd) | Inside a tissue · توی بافت | 3.0k | near-is-not-contact, lab, spatial-foundation-labs, flat-pictures, mixed-spots, line-up-two-slices, cells-or-animals, a-good-average, try |
+| [`5-spatial-omics`](4-fields/5-spatial-omics/text.qmd) | Every layer in its place · هر لایه سر جاش | 5.0k | which-map, a-code-of-light, forty-proteins, draw-the-cell, when-walls-leak, quality-on-the-map, near-things-are-alike, streets-and-cities, weigh-the-molecules, rna-is-not-protein, flat-or-deep, toolbox, try, credit |
+| [`6-modeling-simulation`](4-fields/6-modeling-simulation/text.qmd) | Models · مدل‌ها | 4.0k | steady-state, systems-biology, molecular-modeling-and-dynamics, computational-pharmacology-and-drug-design, computational-ecology-evolution-and-phylogenetics, mathematical-modeling-of-biological-systems, try |
+| [`7-specialized-topics`](4-fields/7-specialized-topics/text.qmd) | Designing life · طراحی زیستی | 3.9k | synthetic-biology, genetic-engineering, artificial-intelligence, clinical-bioinformatics, personalized-medicine, try |
 
 ## 5. Go deeper · عمیق‌تر
 
@@ -76,11 +80,11 @@ One folder for each part, one for each lesson, in reading order. The name after 
 
 | Lesson | Name | Size | Sections |
 | --- | --- | --- | --- |
-| [`1-learning-map`](6-find/1-learning-map/text.qmd) | Questions · سوال‌ها | 1.5k | ask |
-| [`2-atlas`](6-find/2-atlas/text.qmd) | Words · واژه‌ها | 1.2k |  |
-| [`3-additional-resources`](6-find/3-additional-resources/text.qmd) | Library · کتابخونه | 5.5k | first-steps, persian-resources, courses, videos, biology-and-drawing, single-cells, genes-and-rna, molecules, python, r-and-statistics, lists, book-papers |
+| [`1-learning-map`](6-find/1-learning-map/text.qmd) | Questions · سوال‌ها | 1.7k | ask |
+| [`2-atlas`](6-find/2-atlas/text.qmd) | Words · واژه‌ها | 1.5k |  |
+| [`3-additional-resources`](6-find/3-additional-resources/text.qmd) | Library · کتابخونه | 5.7k | first-steps, persian-resources, courses, videos, biology-and-drawing, single-cells, genes-and-rna, molecules, python, r-and-statistics, lists, book-papers |
 | [`4-write-to-us`](6-find/4-write-to-us/text.qmd) | Write to us · برامون بنویس | 0.1k |  |
 | [`5-first-issue`](6-find/5-first-issue/text.qmd) | Your first note on GitHub · اولین یادداشتت توی گیت‌هاب | 0.4k | first-time, a-good-issue, issue-or-discussion |
 | [`6-about`](6-find/6-about/text.qmd) | About · درباره | 5.2k | people, join, clear-words, history |
 
-The whole book in English is about 84k tokens. On the web it is one file, with the code: <https://arashabadi.github.io/patoq/downloads/patoq-en.md>.
+The whole book in English is about 102k tokens. On the web it is one file, with the code: <https://arashabadi.github.io/patoq/downloads/patoq-en.md>.

@@ -192,6 +192,18 @@
     "fa": "یه کمد با ده تا کشو. جوراب‌ها توی obs هستن."
    }
   ],
+  "colab": [
+   {
+    "en": "A free computer. Bring it back before it turns into a pumpkin.",
+    "fa": "کامپیوتر مجانی! قبل از اینکه کدو بشه پسش بده."
+   }
+  ],
+  "local-llm": [
+   {
+    "en": "My cousin Big Brain, in your laptop. Hide the biscuits.",
+    "fa": "پسرخاله‌ام مخ اعظم، توی لپ‌تاپ تو. بیسکویت‌ها رو قایم کن!"
+   }
+  ],
   "part-nextflow": [
    {
     "en": "I say “go” once. A thousand samples stand up.",
@@ -234,10 +246,28 @@
     "fa": "همه‌چیز رو بشمری چی می‌شه؟ میز بزرگ‌تر لازم می‌شه!"
    }
   ],
+  "single-cell": [
+   {
+    "en": "Ten thousand cells, one by one. I brought a chair.",
+    "fa": "ده هزار تا سلول، یکی‌یکی. من صندلی آوردم!"
+   }
+  ],
   "spatial-intro": [
    {
     "en": "Who sits next to whom? Like a wedding, but with cells.",
     "fa": "کی کنار کی نشسته؟ مثل عروسیه، فقط با سلول."
+   }
+  ],
+  "spatial-python": [
+   {
+    "en": "Inside a tissue. Mind the wall, it moves.",
+    "fa": "توی بافت. مواظب دیوار باش، جابه‌جا می‌شه!"
+   }
+  ],
+  "spatial-omics": [
+   {
+    "en": "Same slice, forty photos. It is very patient.",
+    "fa": "یه برش، چهل تا عکس. خیلی صبوره!"
    }
   ],
   "modeling-simulation": [

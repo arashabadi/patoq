@@ -116,6 +116,10 @@ def not_run(file):
         return 'Docker', 'داکر'
     if file.suffix == '.sh' and 'sbatch' in text.lower():
         return 'a cluster', 'کلاستر'
+    if file.suffix == '.sh' and re.search(r'^ollama ', text, re.M):
+        return 'a model on your own computer', 'یه مدل روی کامپیوتر خودت'
+    if file.suffix == '.py' and 'google.colab' in text:
+        return 'Google Colab and a Drive', 'گوگل کولب و یه درایو'
     if file.suffix == '.nf' and re.search(r'^agent ', text, re.M):
         return 'a model and its key', 'یه مدل و کلیدش'
     if file.suffix == '.nf' and 'container' in text:
@@ -245,9 +249,10 @@ def ending(p):
                     f'  [{q["en"][1]}]{{lang=en}} [{q["fa"][1]}]{{lang=fa}}', '',
                     f'  [{q["en"][2]}]{{.why lang=en}} [{q["fa"][2]}]{{.why lang=fa}}', '']
         out += ['::::', '']
-    out += [f'[Colab is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/{p.id}.ipynb) '
+    know = ('Colab', 'کولب') if p.id == 'colab' else ('[Colab](colab.qmd)', '[کولب](colab.qmd)')
+    out += [f'[{know[0]} is free and needs only a Google account. The same [notebook](https://github.com/arashabadi/patoq/blob/main/notebooks/{p.id}.ipynb) '
             f'also runs in Jupyter. The files are in {folder}.{room_en} We ran them with {", ".join(names_used)}.]{{lang=en}} '
-            f'[کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/{p.id}.ipynb) '
+            f'[{know[1]} رایگانه و فقط یه حساب گوگل می‌خواد. همین [نوت‌بوک](https://github.com/arashabadi/patoq/blob/main/notebooks/{p.id}.ipynb) '
             f'توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی {folder} هستن.{room_fa} با این نسخه‌ها اجراشون کردیم: {"، ".join(names_used)}.]{{lang=fa}}', '',
             ':::::']
     return '\n'.join(out)

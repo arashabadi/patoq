@@ -1,0 +1,196 @@
+{
+ "shared-drops": {
+  "name": {
+   "en": "How many of the full drops are shared",
+   "fa": "چند تا از قطره‌های پر شریکی‌ان"
+  },
+  "tex": "S = 1 - \\frac{m \\times \\exp(-m)}{1 - \\exp(-m)}",
+  "whole": {
+   "en": "Of the drops that are not empty, take away those with exactly one cell. What is left is shared.",
+   "fa": "از قطره‌هایی که خالی نیستن، اون‌هایی رو که دقیقا یه سلول دارن بردار. چیزی که می‌مونه شریکیه."
+  },
+  "parts": [
+   {
+    "of": "m",
+    "en": "The mean number of cells for each drop. You choose it when you load the machine.",
+    "fa": "میانگین سلول توی هر قطره. وقتی دستگاه رو پر می‌کنی خودت انتخابش می‌کنی."
+   },
+   {
+    "of": "\\exp(-m)",
+    "en": "The share of empty drops. The more you load, the fewer stay empty.",
+    "fa": "سهم قطره‌های خالی. هر چی بیشتر بریزی، کمتر خالی می‌مونن."
+   },
+   {
+    "of": "m \\times \\exp(-m)",
+    "en": "The share of drops with exactly one cell. These are the ones we want!",
+    "fa": "سهم قطره‌هایی که دقیقا یه سلول دارن. ما همین‌ها رو می‌خوایم!"
+   },
+   {
+    "of": "1 - \\exp(-m)",
+    "en": "All drops with something inside. The machine sees only these.",
+    "fa": "همه قطره‌هایی که یه چیزی توشونه. دستگاه فقط این‌ها رو می‌بینه."
+   },
+   {
+    "of": "S",
+    "en": "The share of doublets among the full drops.",
+    "fa": "سهم دابلت بین قطره‌های پر."
+   }
+  ],
+  "try": {
+   "m": [
+    0.1,
+    0.02,
+    1
+   ]
+  },
+  "answer": 0.049,
+  "digits": 3,
+  "notice": {
+   "en": "Double m, and the doublets nearly double too. There is no free lunch!",
+   "fa": "m رو دو برابر کن، دابلت‌ها هم تقریبا دو برابر می‌شن. ناهار مجانی نداریم!"
+  }
+ },
+ "pc-score": {
+  "name": {
+   "en": "Where one cell stands on PC1",
+   "fa": "یه سلول روی PC1 کجا وایساده"
+  },
+  "tex": "z = \\sum_{g} w_g \\times (x_g - m_g)",
+  "whole": {
+   "en": "For each gene: how unusual is it in this cell, times how much this gene counts. Then add everything up.",
+   "fa": "برای هر ژن: توی این سلول چقدر غیرعادیه، ضربدر اینکه این ژن چقدر مهمه. بعد همه رو جمع بزن."
+  },
+  "parts": [
+   {
+    "of": "x_g",
+    "en": "How much of gene g we found in this cell.",
+    "fa": "توی این سلول چقدر از ژن g پیدا کردیم."
+   },
+   {
+    "of": "m_g",
+    "en": "The mean of this gene over all cells. What is ordinary.",
+    "fa": "میانگین این ژن توی همه سلول‌ها. یعنی معمولی چقدره."
+   },
+   {
+    "of": "(x_g - m_g)",
+    "en": "More or less than ordinary? Zero says: nothing special.",
+    "fa": "بیشتر از معمول یا کمتر؟ صفر یعنی چیز خاصی نیست."
+   },
+   {
+    "of": "w_g",
+    "en": "The weight of the gene in this direction. Plus pulls one way, minus the other.",
+    "fa": "وزن ژن توی این جهت. مثبت می‌کشه این‌ور، منفی اون‌ور."
+   },
+   {
+    "of": "\\sum_{g}",
+    "en": "Do this for every gene and add it all.",
+    "fa": "این کار رو برای همه ژن‌ها بکن و جمع بزن."
+   },
+   {
+    "of": "z",
+    "en": "One number instead of thousands: the place of the cell on this line.",
+    "fa": "یه عدد به‌جای هزارها عدد: جای سلول روی این خط."
+   }
+  ],
+  "try": {
+   "w": [
+    [
+     0.51,
+     0.47,
+     -0.51,
+     -0.51
+    ]
+   ],
+   "x": [
+    [
+     5,
+     4,
+     0,
+     1
+    ],
+    1,
+    0,
+    8
+   ],
+   "m": [
+    [
+     2.67,
+     2.5,
+     2.67,
+     2.67
+    ]
+   ]
+  },
+  "answer": 4.1,
+  "digits": 1,
+  "notice": {
+   "en": "Move the first gene. The cell walks along the line.",
+   "fa": "ژن اول رو جابه‌جا کن. سلول روی خط راه می‌ره."
+  }
+ },
+ "velocity": {
+  "name": {
+   "en": "Up or down in the next hours",
+   "fa": "توی ساعت‌های بعد بالا یا پایین"
+  },
+  "tex": "v = \\beta \\times u - \\gamma \\times s",
+  "whole": {
+   "en": "What comes in, minus what goes out. Like the water in a bath.",
+   "fa": "چیزی که میاد منهای چیزی که می‌ره. مثل آب توی وان."
+  },
+  "parts": [
+   {
+    "of": "u",
+    "en": "Young RNA with its introns still inside. u stands for unspliced.",
+    "fa": "RNA جوون که هنوز اینترون داره. u از unspliced میاد."
+   },
+   {
+    "of": "\\beta",
+    "en": "How fast young RNA is finished, for each hour.",
+    "fa": "RNA جوون توی هر ساعت با چه سرعتی کامل می‌شه."
+   },
+   {
+    "of": "\\beta \\times u",
+    "en": "What comes in: new finished RNA.",
+    "fa": "چیزی که میاد: RNA کامل تازه."
+   },
+   {
+    "of": "s",
+    "en": "Finished RNA, s for spliced.",
+    "fa": "RNA کامل. s از spliced میاد."
+   },
+   {
+    "of": "\\gamma",
+    "en": "How fast finished RNA breaks. Nobody measured it here, the program guesses it.",
+    "fa": "RNA کامل با چه سرعتی خراب می‌شه. اینجا کسی اندازه نگرفته، برنامه حدس می‌زنه."
+   },
+   {
+    "of": "\\gamma \\times s",
+    "en": "What goes out.",
+    "fa": "چیزی که می‌ره."
+   },
+   {
+    "of": "v",
+    "en": "The arrow. Plus: there will be more. Minus: less.",
+    "fa": "فلش. مثبت: بیشتر می‌شه. منفی: کمتر."
+   }
+  ],
+  "try": {
+   "\\beta": 0.6,
+   "u": [
+    8.7,
+    0,
+    10,
+    0.1
+   ],
+   "\\gamma": 0.3,
+   "s": 8
+  },
+  "answer": 2.8,
+  "digits": 1,
+  "notice": {
+   "en": "Pull u down. Where does the arrow turn round?",
+   "fa": "u رو بکش پایین. فلش کجا برمی‌گرده؟"
+  }
+ }
+}

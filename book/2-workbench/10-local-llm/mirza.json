@@ -1,0 +1,634 @@
+{
+ "notes": {
+  "why-at-home": {
+   "en": [
+    "A diary under your own pillow, and a letter you send to a stranger. Both are paper.",
+    "Ask of each text: may a stranger read it? If not, it stays at home."
+   ],
+   "fa": [
+    "دفتر خاطرات زیر بالش خودت، و نامه‌ای که برای یه غریبه می‌فرستی. هر دو کاغذن.",
+    "درباره هر متن بپرس: یه غریبه می‌تونه بخوندش؟ اگه نه، توی خونه می‌مونه."
+   ]
+  },
+  "will-it-fit": {
+   "en": [
+    "A piano fits through the door only without its legs. You screw them off, and it still plays.",
+    "Weights times bits, divided by eight. Do this sum before you download for two hours."
+   ],
+   "fa": [
+    "پیانو فقط بدون پایه از در رد می‌شه. پایه‌ها رو باز می‌کنی و هنوز می‌زنه.",
+    "تعداد وزن ضربدر بیت، تقسیم بر هشت. این رو قبل از دو ساعت دانلود حساب کن!"
+   ]
+  },
+  "fewer-bits": {
+   "en": [
+    "“About two spoons of sugar” still makes good tea. “Some white powder” does not.",
+    "Rounding is fine until the recipe falls apart. For most models that is below 4 bits."
+   ],
+   "fa": [
+    "«حدود دو قاشق شکر» هنوز چایی خوبی می‌ده. «یه کم پودر سفید» نه!",
+    "گرد کردن عیبی نداره، تا جایی که دستور پخت از هم نپاشه. برای بیشتر مدل‌ها این مرز زیر ۴ بیته."
+   ]
+  },
+  "the-desk": {
+   "en": [
+    "A brilliant clerk with no memory. Every morning you put the whole file on his desk again.",
+    "If the desk is full, the first pages lie on the floor. He does not mention it."
+   ],
+   "fa": [
+    "یه کارمند نابغه بدون حافظه. هر صبح باید کل پرونده رو دوباره بذاری روی میزش.",
+    "میز که پر بشه، صفحه‌های اول روی زمینن. خودش هم چیزی نمی‌گه!"
+   ]
+  },
+  "where-the-time-goes": {
+   "en": [
+    "A letter takes long because of three things: reading the old ones, thinking, and slow handwriting.",
+    "See which of the three it is. A faster pen does not help somebody who thinks for an hour."
+   ],
+   "fa": [
+    "جواب نامه به سه دلیل دیر می‌شه: خوندن قبلی‌ها، فکر کردن، و خط نوشتن کند.",
+    "ببین کدومشونه. برای کسی که یه ساعت فکر می‌کنه، خودکار تندتر فایده نداره."
+   ]
+  },
+  "where-the-time-goes+1": {
+   "en": [
+    "“Let me think about it,” says the waiter, and comes back after a minute with your water.",
+    "For water nobody has to think. Switch it off for small things."
+   ],
+   "fa": [
+    "گارسون می‌گه «بذار فکر کنم»، و یه دقیقه بعد با لیوان آبت برمی‌گرده!",
+    "برای آب آوردن فکر لازم نیست. برای کارهای ریز خاموشش کن."
+   ]
+  },
+  "ask-it": {
+   "en": [
+    "The first question to a new neighbour should be one whose answer you know.",
+    "“What is a UMI?” You learned it today. Now you can judge him."
+   ],
+   "fa": [
+    "اولین سوالی که از همسایه تازه می‌پرسی، چیزی باشه که جوابش رو بلدی.",
+    "«UMI چیه؟» امروز یاد گرفتی. حالا می‌تونی قضاوتش کنی."
+   ]
+  },
+  "which-model": {
+   "en": [
+    "You do not buy shoes by the number of stars. You put them on and walk to the door.",
+    "Ten tasks of your own are the walk to the door. The poster shows somebody else’s feet."
+   ],
+   "fa": [
+    "کفش رو با تعداد ستاره نمی‌خری. می‌پوشی و تا دم در راه می‌ری.",
+    "ده تا کار خودت همون راه رفتنه. پوستر پای یکی دیگه رو نشون می‌ده."
+   ]
+  },
+  "it-forgets": {
+   "en": [
+    "Grandpa tells the whole story of his journey. Where he put the keys, he does not know.",
+    "A summary is Grandpa. Keep the keys on a hook: a file that is read every time."
+   ],
+   "fa": [
+    "بابابزرگ کل قصه سفرش رو تعریف می‌کنه. کلید رو کجا گذاشته؟ یادش نیست.",
+    "خلاصه همون بابابزرگه. کلید رو بنداز به جاکلیدی: یه فایل که هر بار خونده می‌شه."
+   ]
+  },
+  "ten-steps": {
+   "en": [
+    "Whisper a message through ten friends. Each one is careful, and the end is about a goat.",
+    "Let each friend repeat it aloud before he passes it on. That is a test after every step."
+   ],
+   "fa": [
+    "یه پیغام رو در گوش ده تا رفیق بگو. همه حواسشون جمعه، ولی آخرش درباره یه بزه!",
+    "بذار هر کی قبل از رد کردن بلند تکرارش کنه. آزمون بعد از هر قدم یعنی همین."
+   ]
+  },
+  "check-the-answer": {
+   "en": [
+    "A stopped clock says the same every time. Twice a day it is even right.",
+    "So measure two things: does he repeat himself, and does he agree with somebody who knows?"
+   ],
+   "fa": [
+    "ساعت خوابیده هر بار همون رو می‌گه. روزی دو بار هم درسته!",
+    "پس دو تا چیز رو اندازه بگیر: خودش رو تکرار می‌کنه؟ و با کسی که بلده هم‌نظره؟"
+   ]
+  },
+  "toolbox": {
+   "en": [
+    "A guest who eats little, does not make noise, and leaves the kitchen when nobody is hungry.",
+    "Small talk, little thinking, one at a time. Then the laptop stays cool, and so do you."
+   ],
+   "fa": [
+    "مهمونی که کم می‌خوره، سروصدا نداره، و وقتی کسی گرسنه نیست از آشپزخونه می‌ره بیرون.",
+    "گفت‌وگوی کوتاه، فکر کم، یکی‌یکی. این‌جوری لپ‌تاپ خنک می‌مونه، خودت هم."
+   ]
+  }
+ },
+ "checklist": {
+  "why-at-home": {
+   "en": [
+    "A local model is a file that runs on your own computer.",
+    "Write down three tasks of this week. Mark the ones with secret data.",
+    "If no task is secret or offline, you do not need a local model today."
+   ],
+   "fa": [
+    "مدل محلی یه فایله که روی کامپیوتر خودت اجرا می‌شه.",
+    "سه تا کار این هفته رو بنویس. اون‌هایی رو که داده محرمانه دارن علامت بزن.",
+    "اگه هیچ کاری محرمانه یا بدون اینترنت نیست، امروز به مدل محلی نیاز نداری."
+   ]
+  },
+  "will-it-fit": {
+   "en": [
+    "The size of a model is its weights times the bits of each.",
+    "Pull the handle until the model fits. Read the size of the file.",
+    "The model, the talk and the system together stay below your memory."
+   ],
+   "fa": [
+    "اندازه مدل می‌شه تعداد وزن‌ها ضربدر بیت هرکدوم.",
+    "دسته رو بکش تا مدل جا بشه. اندازه فایل رو بخون.",
+    "مدل و گفت‌وگو و سیستم با هم کمتر از رم تو می‌مونن."
+   ]
+  },
+  "fewer-bits": {
+   "en": [
+    "Quantization writes each weight with fewer bits.",
+    "Go from 8 bits to 2 bits. Watch the orange lines.",
+    "Compare two file sizes of one model. Test both with your own question."
+   ],
+   "fa": [
+    "کوانتیزه کردن هر وزن رو با بیت کمتر می‌نویسه.",
+    "از ۸ بیت برو تا ۲ بیت. خط‌های نارنجی رو نگاه کن.",
+    "دو اندازه از یه مدل رو مقایسه کن. هر دو رو با سوال خودت امتحان کن."
+   ]
+  },
+  "the-desk": {
+   "en": [
+    "The context is all the text that the model sees at this moment.",
+    "Pull until the talk needs as much memory as the model.",
+    "Ask for a fact from the first page. If it is wrong, the desk was too small."
+   ],
+   "fa": [
+    "زمینه یعنی همه متنی که مدل همین الان می‌بینه.",
+    "بکش تا گفت‌وگو به اندازه خود مدل رم بخواد.",
+    "یه نکته از صفحه اول بپرس. اگه غلط گفت، میز کوچیک بوده."
+   ]
+  },
+  "where-the-time-goes": {
+   "en": [
+    "The time is made of three parts: read, think, write.",
+    "Pull from the short text to the long text. See which bar grows.",
+    "Measure one of your own questions with the clock. Name its largest part."
+   ],
+   "fa": [
+    "زمان سه تکه داره: خوندن، فکر کردن، نوشتن.",
+    "از متن کوتاه تا متن بلند بکش. ببین کدوم نوار بزرگ می‌شه.",
+    "یکی از سوال‌های خودت رو با ساعت اندازه بگیر. بزرگ‌ترین تکه‌اش رو بگو."
+   ]
+  },
+  "ask-it": {
+   "en": [
+    "The program runs the model and gives it a local address.",
+    "Ask three questions with known answers. Then switch the internet off and ask again.",
+    "The model answers offline. Its name and version are in your notes."
+   ],
+   "fa": [
+    "برنامه مدل رو اجرا می‌کنه و یه آدرس محلی بهش می‌ده.",
+    "سه تا سوال با جواب معلوم بپرس. بعد اینترنت رو قطع کن و دوباره بپرس.",
+    "مدل بدون اینترنت جواب می‌ده. اسم و نسخه‌اش توی یادداشتته."
+   ]
+  },
+  "which-model": {
+   "en": [
+    "The table shows size, memory and use on one day.",
+    "Find your own memory. Take the largest model that leaves some space.",
+    "Test it with ten tasks of your own. Write the points down."
+   ],
+   "fa": [
+    "جدول اندازه، رم و کاربرد رو توی یه روز نشون می‌ده.",
+    "رم خودت رو پیدا کن. بزرگ‌ترین مدلی رو بردار که یه کم جا می‌ذاره.",
+    "با ده تا کار خودت امتحانش کن. امتیازها رو بنویس."
+   ]
+  },
+  "it-forgets": {
+   "en": [
+    "A full desk loses old lines, or a summary replaces them.",
+    "Pull until your rule falls down. Count the lines on the desk.",
+    "Put your rules into a file. Ask the model to repeat them after a long talk."
+   ],
+   "fa": [
+    "میز پر، خط‌های قدیمی رو از دست می‌ده یا یه خلاصه جاشون رو می‌گیره.",
+    "بکش تا قانونت بیفته پایین. خط‌های روی میز رو بشمار.",
+    "قانون‌ها رو توی یه فایل بذار. بعد از یه گفت‌وگوی بلند بخواه تکرارشون کنه."
+   ]
+  },
+  "ten-steps": {
+   "en": [
+    "Small risks multiply over many steps.",
+    "Go to ten steps. Read both numbers.",
+    "Give one small job with a command that proves the result. Run the command yourself."
+   ],
+   "fa": [
+    "خطرهای کوچیک توی قدم‌های زیاد در هم ضرب می‌شن.",
+    "برو روی ده قدم. هر دو عدد رو بخون.",
+    "یه کار کوچیک بده با فرمانی که نتیجه رو ثابت می‌کنه. فرمان رو خودت اجرا کن."
+   ]
+  },
+  "check-the-answer": {
+   "en": [
+    "A steady answer and a correct answer are two different things.",
+    "Take 20 cases with known answers. Ask each one five times.",
+    "Report how often the model was correct, with the number of cases."
+   ],
+   "fa": [
+    "جواب ثابت و جواب درست دو چیز مختلفن.",
+    "۲۰ تا مورد با جواب معلوم بردار. هرکدوم رو پنج بار بپرس.",
+    "گزارش کن مدل چند بار درست گفته، همراه تعداد موردها."
+   ]
+  },
+  "toolbox": {
+   "en": [
+    "Each program needs a model file. Some also use the internet.",
+    "Install one program. Switch off all tools that use the web.",
+    "Ask a question with the internet off. If it answers, it is truly local."
+   ],
+   "fa": [
+    "هر برنامه یه فایل مدل می‌خواد. بعضی‌ها از اینترنت هم استفاده می‌کنن.",
+    "یه برنامه نصب کن. همه ابزارهایی رو که از وب استفاده می‌کنن خاموش کن.",
+    "با اینترنت قطع یه سوال بپرس. اگه جواب داد، واقعا محلیه."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Big Brain in your laptop? He takes the sofa and eats the memory.",
+   "fa": "مخ اعظم توی لپ‌تاپت؟ مبل رو می‌گیره و رم رو می‌خوره!"
+  },
+  "why-at-home": {
+   "en": "He knows my secrets now. Good that he forgets everything.",
+   "fa": "حالا رازهام رو می‌دونه. خوبه که همه‌چیز یادش می‌ره!"
+  },
+  "will-it-fit": {
+   "en": "He moved in with eighteen suitcases. We threw out twelve.",
+   "fa": "با هجده تا چمدون اومد. دوازده تاش رو ریختیم بیرون!"
+  },
+  "fewer-bits": {
+   "en": "I am made of tin. Rounded to one bit: tin, or not tin.",
+   "fa": "من از حلبی‌ام. با یه بیت: حلبی، یا نه حلبی!"
+  },
+  "the-desk": {
+   "en": "My desk is also full. Somewhere under there is a cat.",
+   "fa": "میز من هم پره. یه جایی اون زیر یه گربه‌ست!"
+  },
+  "where-the-time-goes": {
+   "en": "He thinks for two minutes and then says “Hello”.",
+   "fa": "دو دقیقه فکر می‌کنه، بعد می‌گه «سلام»!"
+  },
+  "ask-it": {
+   "en": "No internet, and he still has an opinion.",
+   "fa": "اینترنت نداره، ولی هنوز نظر داره!"
+  },
+  "which-model": {
+   "en": "The largest one looked at my laptop and laughed.",
+   "fa": "بزرگ‌ترینشون لپ‌تاپم رو دید و خندید!"
+  },
+  "it-forgets": {
+   "en": "He forgot my name, but he remembers that the title is blue.",
+   "fa": "اسمم یادش رفته، ولی یادشه عنوان آبیه!"
+  },
+  "ten-steps": {
+   "en": "“Done!” said my cousin. The house had no door.",
+   "fa": "پسرخاله‌ام گفت «تموم شد!» خونه در نداشت!"
+  },
+  "check-the-answer": {
+   "en": "Big Brain is never in doubt. That is how I recognise him.",
+   "fa": "مخ اعظم هیچ‌وقت شک نمی‌کنه. از همین می‌شناسمش!"
+  },
+  "toolbox": {
+   "en": "My tea stays warm on the laptop. A feature!",
+   "fa": "چاییم روی لپ‌تاپ گرم می‌مونه. این یه امکانه!"
+  },
+  "end": {
+   "en": [
+    "Big Brain lives with me now. He forgets my rules, but he pays no rent.",
+    "I packed my cousin into 4 bits. He still talks, only his moustache is a little square."
+   ],
+   "fa": [
+    "مخ اعظم حالا با من زندگی می‌کنه. قانون‌ها یادش می‌ره، اجاره هم نمی‌ده!",
+    "پسرخاله‌ام رو توی ۴ بیت جا دادم. هنوز حرف می‌زنه، فقط سبیلش یه کم چهارگوش شده!"
+   ]
+  }
+ },
+ "questions": [
+  {
+   "section": "will-it-fit",
+   "en": [
+    "A model has 8 billion weights with 4 bits each. How large is the file?",
+    "About 4 GB",
+    "About 32 GB",
+    "About 8 GB"
+   ],
+   "fa": [
+    "یه مدل ۸ میلیارد وزن ۴ بیتی داره. فایلش چقدره؟",
+    "حدود ۴ گیگ",
+    "حدود ۳۲ گیگ",
+    "حدود ۸ گیگ"
+   ]
+  },
+  {
+   "section": "the-desk",
+   "en": [
+    "You give it a long paper, and it knows only the last pages. Why?",
+    "The context was too small",
+    "It does not like the beginning",
+    "The paper is wrong"
+   ],
+   "fa": [
+    "یه مقاله بلند بهش دادی و فقط صفحه‌های آخر رو بلده. چرا؟",
+    "زمینه کوچیک بوده",
+    "از اولش خوشش نیومده",
+    "مقاله غلطه"
+   ]
+  },
+  {
+   "section": "check-the-answer",
+   "en": [
+    "It gives the same answer five times. What do you know?",
+    "That it is steady",
+    "That it is right",
+    "That you may stop checking"
+   ],
+   "fa": [
+    "پنج بار یه جواب می‌ده. چی می‌دونی؟",
+    "اینکه ثابته",
+    "اینکه درسته",
+    "اینکه دیگه لازم نیست چک کنی"
+   ]
+  }
+ ],
+ "game": {
+  "kind": "sort",
+  "name": {
+   "en": "Who gets this job?",
+   "fa": "این کار رو کی بکنه؟"
+  },
+  "ask": {
+   "en": "Who should do this one?",
+   "fa": "این یکی رو کی انجام بده؟"
+  },
+  "start": {
+   "en": "Three helpers wait at the door. One of them eats a lot.",
+   "fa": "سه تا کمکی دم درن. یکیشون خیلی می‌خوره!"
+  },
+  "end": {
+   "en": "Secrets stay at home, hard work goes out, and sums go to plain code.",
+   "fa": "رازها توی خونه، کار سخت بیرون، حساب‌کتاب با کد ساده."
+  },
+  "baskets": [
+   {
+    "en": "The one in my laptop",
+    "fa": "اونی که توی لپ‌تاپمه"
+   },
+   {
+    "en": "A large one outside",
+    "fa": "یه بزرگ بیرون از خونه"
+   },
+   {
+    "en": "Plain code, no model",
+    "fa": "کد ساده، بدون مدل"
+   }
+  ],
+  "items": [
+   {
+    "show": {
+     "en": "Tidy up notes with the names of patients",
+     "fa": "مرتب کردن یادداشت‌هایی با اسم بیمارها"
+    },
+    "in": 0,
+    "why": {
+     "en": "They must not leave the house.",
+     "fa": "نباید از خونه برن بیرون."
+    },
+    "at": "why-at-home"
+   },
+   {
+    "show": {
+     "en": "Add up 40,000 numbers",
+     "fa": "جمع زدن ۴۰ هزار تا عدد"
+    },
+    "in": 2,
+    "why": {
+     "en": "One line of Python. It is never tired.",
+     "fa": "یه خط پایتون. هیچ‌وقت هم خسته نمی‌شه."
+    },
+    "at": "will-it-fit"
+   },
+   {
+    "show": {
+     "en": "Plan a large open project with a hundred files",
+     "fa": "طراحی یه پروژه بزرگ و باز با صد تا فایل"
+    },
+    "in": 1,
+    "why": {
+     "en": "A small one gets lost in there.",
+     "fa": "کوچیکه اون تو گم می‌شه."
+    },
+    "at": "why-at-home"
+   },
+   {
+    "show": {
+     "en": "Explain an error on a train without internet",
+     "fa": "توضیح یه خطا، توی قطار بدون اینترنت"
+    },
+    "in": 0,
+    "why": {
+     "en": "",
+     "fa": ""
+    },
+    "at": "ask-it"
+   },
+   {
+    "show": {
+     "en": "Rename 500 files by a clear rule",
+     "fa": "عوض کردن اسم ۵۰۰ فایل با یه قانون روشن"
+    },
+    "in": 2,
+    "why": {
+     "en": "A clear rule needs a loop and no opinion.",
+     "fa": "قانون روشن، حلقه می‌خواد نه نظر!"
+    },
+    "at": "check-the-answer"
+   },
+   {
+    "show": {
+     "en": "Compare ten long public papers by tonight",
+     "fa": "مقایسه ده تا مقاله بلند عمومی تا امشب"
+    },
+    "in": 1,
+    "why": {
+     "en": "At home it would still be reading tomorrow.",
+     "fa": "توی خونه تا فردا هنوز داره می‌خونه."
+    },
+    "at": "where-the-time-goes"
+   },
+   {
+    "show": {
+     "en": "Sort your private diary by mood",
+     "fa": "مرتب کردن دفتر خاطراتت با حال و هواش"
+    },
+    "in": 0,
+    "why": {
+     "en": "Nobody else should read it.",
+     "fa": "کس دیگه‌ای نباید بخوندش."
+    },
+    "at": "which-model"
+   }
+  ],
+  "more": [
+   {
+    "at": "fewer-bits",
+    "ask": {
+     "en": "You have the choice: 9 billion weights with 5 bits, or 27 billion with 2 bits.",
+     "fa": "انتخاب با توئه: ۹ میلیارد وزن با ۵ بیت، یا ۲۷ میلیارد با ۲ بیت."
+    },
+    "options": {
+     "en": [
+      "The small one with good numbers",
+      "The large one, large is large",
+      "Both at the same time"
+     ],
+     "fa": [
+      "کوچیکه با عددهای خوب",
+      "بزرگه، بزرگ بزرگه!",
+      "هر دو با هم"
+     ]
+    },
+    "why": {
+     "en": "With 2 bits only three steps are left on the ruler.",
+     "fa": "با ۲ بیت فقط سه تا پله روی خط‌کش می‌مونه."
+    }
+   },
+   {
+    "at": "the-desk",
+    "ask": {
+     "en": "After a long talk the laptop becomes slow and full. What grew?",
+     "fa": "بعد از یه گفت‌وگوی بلند لپ‌تاپ کند و پر شده. چی بزرگ شده؟"
+    },
+    "options": {
+     "en": [
+      "The notes for the talk",
+      "The model itself",
+      "Its ego"
+     ],
+     "fa": [
+      "یادداشت‌های گفت‌وگو",
+      "خود مدل",
+      "اعتمادبه‌نفسش!"
+     ]
+    },
+    "why": {
+     "en": "The model never grows. The desk fills up.",
+     "fa": "مدل هیچ‌وقت بزرگ نمی‌شه. میزه که پر می‌شه."
+    }
+   },
+   {
+    "at": "where-the-time-goes",
+    "ask": {
+     "en": "It thinks for two minutes about the word “hello”. What do you do?",
+     "fa": "برای «سلام» دو دقیقه فکر می‌کنه. چی کار می‌کنی؟"
+    },
+    "options": {
+     "en": [
+      "Turn the thinking down",
+      "Buy a new laptop",
+      "Say hello more slowly"
+     ],
+     "fa": [
+      "فکر کردنش رو کم کن",
+      "لپ‌تاپ نو بخر",
+      "آروم‌تر سلام کن"
+     ]
+    },
+    "why": {
+     "en": "Thinking is writing that you do not see.",
+     "fa": "فکر کردن نوشتنیه که نمی‌بینی."
+    }
+   },
+   {
+    "at": "it-forgets",
+    "ask": {
+     "en": "Your rule is forgotten after two hours. Best home for a rule?",
+     "fa": "قانونت بعد از دو ساعت یادش رفته. بهترین خونه برای قانون؟"
+    },
+    "options": {
+     "en": [
+      "A file that is read at every start",
+      "The first message only",
+      "CAPITAL LETTERS"
+     ],
+     "fa": [
+      "فایلی که اول هر کار خونده می‌شه",
+      "فقط پیام اول",
+      "با حروف درشت"
+     ]
+    },
+    "why": {
+     "en": "What is not on the desk does not exist for him.",
+     "fa": "چیزی که روی میز نیست، براش وجود نداره."
+    }
+   },
+   {
+    "at": "ten-steps",
+    "ask": {
+     "en": "“All done!” How do you find out?",
+     "fa": "«همه‌اش تموم شد!» از کجا می‌فهمی؟"
+    },
+    "options": {
+     "en": [
+      "Run the test and read the diff",
+      "Ask him if he is sure",
+      "Clap"
+     ],
+     "fa": [
+      "آزمون رو اجرا کن و diff رو بخون",
+      "ازش بپرس مطمئنی؟",
+      "دست بزن"
+     ]
+    },
+    "why": {
+     "en": "He is always sure. The test is not polite, only honest.",
+     "fa": "همیشه مطمئنه. آزمون مودب نیست، فقط راستگوئه."
+    }
+   },
+   {
+    "at": "toolbox",
+    "ask": {
+     "en": "The model runs at home, and web search is on. Is your text still private?",
+     "fa": "مدل توی خونه‌ست و جست‌وجوی وب روشنه. متنت هنوز خصوصیه؟"
+    },
+    "options": {
+     "en": [
+      "Not surely, a tool can send it away",
+      "Yes, local is local",
+      "Only on Sundays"
+     ],
+     "fa": [
+      "معلوم نیست، ابزار می‌تونه بفرستدش بیرون",
+      "آره، محلی محلیه",
+      "فقط جمعه‌ها"
+     ]
+    },
+    "why": {
+     "en": "Local ends where a tool begins.",
+     "fa": "محلی جایی تموم می‌شه که ابزار شروع می‌شه."
+    }
+   }
+  ]
+ },
+ "links": {
+  "ask-it": {
+   "en": "What is a UMI? [One cell, one drop](single-cell.html#one-cell-one-drop).",
+   "fa": "UMI چیه؟ [یه سلول، یه قطره](single-cell.html#one-cell-one-drop)."
+  },
+  "check-the-answer": {
+   "en": "More habits for this: [check an AI answer](research-directions.html#check-ai).",
+   "fa": "عادت‌های بیشتر: [جوابش رو بسنج](research-directions.html#check-ai)."
+  }
+ }
+}

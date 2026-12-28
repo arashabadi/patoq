@@ -31,7 +31,7 @@ format:
 
 ::: {.step v="1"}
 
-[For [single-cell sequencing](omics-data.qmd) we first pull the tissue apart. I still know how many cells of each kind there were. But who sat beside whom? That is gone.]{lang=en} [برای [توالی‌یابی تک‌سلولی](omics-data.qmd) اول بافت رو از هم باز می‌کنیم. هنوز می‌دونم از هر نوع چند تا سلول داشتیم. ولی کی کنار کی بود؟ اون دیگه رفت.]{lang=fa}
+[For [single-cell sequencing](single-cell.qmd) we first pull the tissue apart. I still know how many cells of each kind there were. But who sat beside whom? That is gone.]{lang=en} [برای [توالی‌یابی تک‌سلولی](single-cell.qmd) اول بافت رو از هم باز می‌کنیم. هنوز می‌دونم از هر نوع چند تا سلول داشتیم. ولی کی کنار کی بود؟ اون دیگه رفت.]{lang=fa}
 
 [Spatial methods measure the genes while the cells are still in their places.]{lang=en} [روش‌های فضایی ژن‌ها رو وقتی اندازه می‌گیرن که سلول‌ها هنوز سر جاشونن.]{lang=fa}
 
@@ -207,11 +207,11 @@ for reach in (10, 30):
 
 ## [Where this road goes]{lang=en} [این راه به کجا می‌ره]{lang=fa} {#road}
 
-[We are building a full course here, in Python, for biologists. Two pages are ready. The rest will come one by one:]{lang=en} [داریم اینجا یه دوره کامل با پایتون برای زیست‌شناس‌ها می‌سازیم. دو صفحه‌اش آماده‌ست و بقیه یکی‌یکی میان:]{lang=fa}
+[We are building a full course here, in Python, for biologists. Three pages are ready. The rest will come one by one:]{lang=en} [داریم اینجا یه دوره کامل با پایتون برای زیست‌شناس‌ها می‌سازیم. سه صفحه‌اش آماده‌ست و بقیه یکی‌یکی میان:]{lang=fa}
 
-- [**Ready.** The map (this page) and [Inside a tissue](spatial-python.qmd): distance, borders, slices, replicates.]{lang=en} [**آماده.** نقشه (همین صفحه) و [توی بافت](spatial-python.qmd): فاصله، مرزها، برش‌ها و تکرار.]{lang=fa}
-- [**Next.** Opening a real dataset, checking its quality, and naming the cells.]{lang=en} [**بعدی.** باز کردن یه داده واقعی، بررسی کیفیتش و اسم گذاشتن روی سلول‌ها.]{lang=fa}
-- [**Later.** Neighbourhoods and tissue regions, genes with a pattern, unmixing spots, comparing many samples.]{lang=en} [**بعدتر.** محله‌ها و ناحیه‌های بافت، ژن‌هایی که الگو دارن، جدا کردن سلول‌های یه نقطه و مقایسه چند نمونه.]{lang=fa}
+- [**Ready.** The map (this page) and [Inside a tissue](spatial-python.qmd): distance, borders, slices, replicates. Then [Every layer in its place](spatial-omics.qmd): proteins, sugars, quality, patterns, regions and tools.]{lang=en} [**آماده.** نقشه (همین صفحه) و [توی بافت](spatial-python.qmd): فاصله، مرزها، برش‌ها و تکرار. بعد [هر لایه سر جاش](spatial-omics.qmd): پروتئین‌ها، قندها، کیفیت، الگوها، ناحیه‌ها و ابزارها.]{lang=fa}
+- [**Next.** One real public dataset, from the file to the figure.]{lang=en} [**بعدی.** یه داده واقعی و عمومی، از فایل تا شکل.]{lang=fa}
+- [**Later.** Unmixing spots, whole tissues in 3D, comparing many samples.]{lang=en} [**بعدتر.** جدا کردن سلول‌های یه نقطه، بافت کامل سه‌بعدی، و مقایسه چند نمونه.]{lang=fa}
 
 [You do not have to wait for us. [OSTA](https://lmweber.org/OSTA/) teaches the whole subject in R, and [Single-cell best practices](https://www.sc-best-practices.org/spatial/introduction) has spatial chapters in Python. Both are free.]{lang=en} [لازم نیست منتظر ما بمونی. [اوستا (OSTA)](https://lmweber.org/OSTA/) کل موضوع رو با آر (R) یاد می‌ده و [Single-cell best practices](https://www.sc-best-practices.org/spatial/introduction) فصل‌های فضایی با پایتون داره. هر دو رایگانن.]{lang=fa}
 

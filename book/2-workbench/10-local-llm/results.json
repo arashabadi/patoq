@@ -1,0 +1,9 @@
+{
+ "will-it-fit-py": "9 billion, 16 bits each: file 18.0 GB, all together 24.5 of 16: too large\n9 billion, about 5 bits: file 5.5 GB, all together 12.0 of 16: fits\n27 billion, about 5 bits: file 16.5 GB, all together 23.0 of 16: too large\n4 billion, about 5 bits: file 2.5 GB, all together 8.9 of 16: fits",
+ "fewer-bits-py": "8 bits: file 50% of the size, numbers off by 0.5%\n4 bits: file 25% of the size, numbers off by 9.5%\n2 bits: file 12% of the size, numbers off by 64.6%",
+ "the-desk-py": "  4,096 tokens on the desk: 0.5 GB\n 32,768 tokens on the desk: 4.3 GB\n131,072 tokens on the desk: 17.2 GB",
+ "where-the-time-goes-py": "short question, short answer: 11 s\nthe same, but it thinks first: 77 s\nwith a long file in front: 50 s\nall 27 billion weights work: at most 7 pieces a second\n35 billion, but 3 of them work: at most 67 pieces a second",
+ "it-forgets-py": "on the desk: ['Make the title larger.', 'Now make it blue.', 'Thanks, that looks good.']\nfrom the archive: ['Never install a package without asking me.', 'The raw samples are in the folder raw.']",
+ "ten-steps-py": " 1 steps: 95% go through without a mistake, 100% if each step is checked and may try once more\n10 steps: 60% go through without a mistake, 98% if each step is checked and may try once more\n30 steps: 21% go through without a mistake, 93% if each step is checked and may try once more",
+ "check-the-answer-py": "CD3D CD3E: on the form 5 of 5, steady 100%, right 100%\nMS4A1 CD79A: on the form 3 of 5, steady 60%, right 60%\nPECAM1 VWF: on the form 5 of 5, steady 100%, right 0%\nLYZ S100A8: on the form 5 of 5, steady 60%, right 60%"
+}

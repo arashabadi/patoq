@@ -1,0 +1,8 @@
+{
+ "run-in-order-py": "from top to bottom: 21\ncell 2 pressed twice: 41\ncell 2 forgotten: 11",
+ "inside-the-file-py": "markdown | # My first question | 0 output\ncode | print(len(patients)) | 1 output\nsafe to share: 337 letters",
+ "whose-computer-py": "memory: 12.7 GB, still free to use: 11.5\nthe table needs 22.4 GB: the session will crash",
+ "free-today-py": "No GPU here. In Colab: Runtime, Change runtime type, T4 GPU.",
+ "your-drive-2-py": "first evening: 3 done, 3 in the diary\nnext morning: 2 done, 5 in the diary",
+ "same-tools-tomorrow-py": "numpy: ready\npandas: ready\nscipy: ready\nin the first cell write: %pip install -q a-package-that-is-not-here"
+}

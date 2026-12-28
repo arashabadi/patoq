@@ -89,6 +89,22 @@ page-layout: custom
 
   [Finding out what a molecule is by weighing its pieces.]{lang=en} [شناختن مولکول با وزن کردن تکه‌هاش. (Mass spectrometry)]{lang=fa}
 
+- [**[Barcode, UMI]{lang=en} [بارکد، UMI]{lang=fa}**](single-cell.qmd#one-cell-one-drop)
+
+  [Two short labels: which cell a molecule came from, and which molecule it was.]{lang=en} [دو تا برچسب کوتاه: مولکول مال کدوم سلول بوده، و خودش کدوم مولکوله.]{lang=fa}
+
+- [**[Doublet]{lang=en} [دابلت (Doublet)]{lang=fa}**](single-cell.qmd#two-in-one-drop)
+
+  [Two cells that were counted as one.]{lang=en} [دو تا سلول که یکی حساب شدن.]{lang=fa}
+
+- [**[Batch effect]{lang=en} [اثر دسته (Batch effect)]{lang=fa}**](single-cell.qmd#two-days)
+
+  [A difference made by the day or the machine, not by life.]{lang=en} [فرقی که روز یا دستگاه ساخته، نه زندگی.]{lang=fa}
+
+- [**[Marker gene]{lang=en} [ژن نشونه (Marker)]{lang=fa}**](single-cell.qmd#name-the-cells)
+
+  [A gene that gives one kind of cell away.]{lang=en} [ژنی که یه نوع سلول رو لو می‌ده.]{lang=fa}
+
 - [**[Segmentation]{lang=en} [تفکیک سلول‌ها]{lang=fa}**](spatial-python.qmd#spatial-foundation-labs)
 
   [Drawing the border of each cell in a picture.]{lang=en} [کشیدن مرز هر سلول روی تصویر. (Segmentation)]{lang=fa}
@@ -119,6 +135,10 @@ page-layout: custom
 - [**[PCA]{lang=en} [تحلیل مولفه‌های اصلی (PCA)]{lang=fa}**](mathematics_fundamentals.qmd#pca)
 
   [Turning data until you see the side with the most spread.]{lang=en} [چرخوندن داده تا سمتی که بیشترین پراکندگی رو نشون بده.]{lang=fa}
+
+- [**[UMAP]{lang=en} [UMAP]{lang=fa}**](single-cell.qmd#a-map-is-not-a-ruler)
+
+  [A flat map that keeps near neighbours and gives up long distances.]{lang=en} [نقشه تختی که همسایه‌های نزدیک رو نگه می‌داره و از فاصله‌های بلند دست می‌کشه.]{lang=fa}
 
 - [**[Replicate]{lang=en} [تکرار زیستی]{lang=fa}**](spatial-python.qmd#cells-or-animals)
 
@@ -159,6 +179,18 @@ page-layout: custom
 
   [Examples hidden from the model until the very end.]{lang=en} [مثال‌هایی که تا آخر کار از مدل پنهان می‌مونن. (Test data)]{lang=fa}
 
+- [**[Local model]{lang=en} [مدل محلی]{lang=fa}**](local-llm.qmd)
+
+  [An AI model that runs on your own computer.]{lang=en} [مدل هوش مصنوعی که روی کامپیوتر خودت اجرا می‌شه.]{lang=fa}
+
+- [**[Context, token]{lang=en} [زمینه، توکن (Context, token)]{lang=fa}**](local-llm.qmd#the-desk)
+
+  [All the text that a model sees at this moment, counted in pieces of words.]{lang=en} [همه متنی که مدل همین الان می‌بینه، به شمارش تکه کلمه.]{lang=fa}
+
+- [**[Quantization]{lang=en} [کوانتیزه کردن (Quantization)]{lang=fa}**](local-llm.qmd#fewer-bits)
+
+  [Writing the numbers of a model with fewer bits, so that it fits.]{lang=en} [نوشتن عددهای مدل با بیت کمتر، تا جا بشه.]{lang=fa}
+
 - [**[Baseline]{lang=en} [مبنای ساده]{lang=fa}**](research-directions.qmd#the-lazy-guess)
 
   [The simplest method, kept as something to beat.]{lang=en} [ساده‌ترین روش، که مدل باید از اون بهتر باشه. (Baseline)]{lang=fa}
@@ -173,6 +205,10 @@ page-layout: custom
 - [**[Git]{lang=en} [گیت]{lang=fa}**](computer_science_fundamentals.qmd#git)
 
   [A tool that remembers every saved version of your work.]{lang=en} [ابزاری که همه نسخه‌های ذخیره‌شده کارت رو به یاد داره. (Git)]{lang=fa}
+
+- [**[Notebook, kernel]{lang=en} [نوت‌بوک، کرنل (Notebook, kernel)]{lang=fa}**](colab.qmd#run-in-order)
+
+  [A page with words, code and answers, and the worker behind it.]{lang=en} [صفحه‌ای با متن و کد و جواب، و کارگری که پشتشه.]{lang=fa}
 
 - [**[Pipeline]{lang=en} [گردش کار]{lang=fa}**](nextflow-intro.qmd)
 
