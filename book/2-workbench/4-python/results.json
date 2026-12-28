@@ -1,0 +1,11 @@
+{
+ "a-name-for-a-value-py": "CD3E 43\nCD3E: 43 molecules, 15% of the cell\n6 42\n<class 'int'> <class 'str'>",
+ "many-in-a-row-py": "CD3E NKG7\n['MS4A1', 'LYZ']\n5 genes\nATG 2\nGCC GCC",
+ "a-word-and-its-meaning-py": "T cell\nFalse\nnot a marker\nCD3E -> T cell\nMS4A1 -> B cell\nLYZ -> monocyte\nNKG7 -> NK cell",
+ "again-and-only-if-py": "leave out cell_2 with 95 genes\nkept: ['cell_1', 'cell_3']\nthe same: ['cell_1', 'cell_3']",
+ "a-recipe-with-a-name-py": "20.0\n20.0\n20.5\nNone",
+ "the-dot-py": "[10 20 40 80]\n(4,) 3.75\n6.0 3.0\n[('A', 3)]\n['CD3E', 'LYZ']",
+ "a-table-py": "(4, 4) ['cell', 'donor', 'genes', 'mito']\n[True, False, True, True]\n  cell donor  genes  mito\n0   c1     A   2100  0.04\n2   c3     B   1800  0.06\n3   c4     B   2600  0.05\ndonor\nA    2100.0\nB    2200.0\nName: genes, dtype: float64\nlost: 1 of 4",
+ "read-the-error-from-below-py": "CD3E -> 2.67\ncd3e -> KeyError: 'cd3e'\nLYZ -> TypeError: unsupported operand type(s) for +: 'int' and 'str'\nGNLY -> ZeroDivisionError: division by zero",
+ "read-what-an-agent-wrote-py": "group\ncontrol    5.25\ntreated    7.75\nName: lyz, dtype: float64\ngroup    mouse\ncontrol  m3       5.00\n         m4       5.50\ntreated  m1       9.67\n         m2       2.00\nName: lyz, dtype: float64\ngroup\ncontrol    5.25\ntreated    5.83\nName: lyz, dtype: float64"
+}

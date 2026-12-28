@@ -1,0 +1,39 @@
+[
+ {
+  "file": "a-careful-script.sh",
+  "swap": [
+   "bash -c 'set -euo pipefail; cat",
+   "bash -c 'set -eu; cat"
+  ],
+  "expect": "goes on, number 0\n0\ngoes on",
+  "en": [
+   "In the last line, take pipefail away: only set -eu.",
+   "It prints 0 and goes on, although the file does not exist.",
+   "A pipe reports only its last program. Agents often write set -e alone, and that does not see a broken first step."
+  ],
+  "fa": [
+   "توی خط آخر pipefail رو بردار: فقط set -eu.",
+   "چاپ می‌کنه ۰ و می‌ره جلو، با اینکه فایل وجود نداره.",
+   "لوله فقط از آخرین برنامه‌اش خبر می‌ده. ایجنت‌ها خیلی وقت‌ها فقط set -e می‌نویسن و اون، خرابی قدم اول رو نمی‌بینه."
+  ],
+  "gone": "stopped, number 1"
+ },
+ {
+  "file": "repair-a-process.nf",
+  "swap": [
+   "file -> file }.collect())",
+   "file -> file })"
+  ],
+  "expect": "oneTable (2)",
+  "en": [
+   "Take .collect() away before the last step.",
+   "oneTable now runs twice, once for each file, and not once for both.",
+   "Nothing is red, and a summary has become many small ones. Count how often a step ran: it must fit your idea."
+  ],
+  "fa": [
+   "قبل از قدم آخر .collect() رو بردار.",
+   "oneTable حالا دو بار اجرا می‌شه، برای هر فایل یه بار، نه یه بار برای هر دو.",
+   "هیچی قرمز نیست، ولی یه خلاصه شده چند تا خلاصه کوچیک. بشمار هر قدم چند بار اجرا شده: باید با فکر تو بخونه."
+  ]
+ }
+]

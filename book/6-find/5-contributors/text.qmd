@@ -307,7 +307,17 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.4.2**]{lang=en} [**نسخه ۱.۴.۲**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.5.0**]{lang=en} [**نسخه ۱.۵.۰**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
+
+- [Four lessons to read and repair the code that AI agents write for omics data: Python in half an hour, Python for omics, R, and Bash with Groovy. Their pictures run the code line by line.]{lang=en} [چهار تا درس برای خوندن و درست کردن کدی که ایجنت‌ها برای داده اومیکس می‌نویسن: پایتون توی نیم ساعت، پایتون برای اومیکس، R، و بش با گرووی. عکس‌هاشون کد رو خط به خط اجرا می‌کنن.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.4.2**]{lang=en} [**نسخه ۱.۴.۲**]{lang=fa}
 
 [Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
 

@@ -13,5 +13,8 @@ dependencies:
   - matplotlib-base=3.10
   - scikit-learn=1.6
   - pyyaml=6.0
+  - scanpy=1.11                     # for the lesson on Python for omics
+  - anndata=0.11
+  - leidenalg=0.10
   - nbclient=0.10                   # these two run the notebooks
   - ipykernel=6.29

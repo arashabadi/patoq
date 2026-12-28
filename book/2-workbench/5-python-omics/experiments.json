@@ -1,0 +1,56 @@
+[
+ {
+  "file": "the-usual-script.py",
+  "swap": [
+   "resolution=0.5",
+   "resolution=2"
+  ],
+  "expect": "leiden   0   1   2   3   4   5",
+  "en": [
+   "Raise the resolution from 0.5 to 2.",
+   "Now there are 12 groups instead of 3.",
+   "The cells are the same and there are still three kinds. The number of groups came from you, so never report it as a discovery."
+  ],
+  "fa": [
+   "resolution رو از ۰٫۵ ببر روی ۲.",
+   "حالا به‌جای ۳ گروه، ۱۲ تا داری.",
+   "سلول‌ها همونن و هنوز سه نوع بیشتر نیستن. تعداد گروه‌ها از تو اومده، پس هیچ‌وقت به عنوان کشف گزارشش نکن."
+  ]
+ },
+ {
+  "file": "cells-are-not-patients.py",
+  "swap": [
+   "rng.normal(5, 1, 6)",
+   "rng.normal(5, 0, 6)"
+  ],
+  "expect": "cells as samples:  7%",
+  "en": [
+   "Make all six people exactly alike: a spread of 0 between them.",
+   "Both ways are near 5% now: 7% and 5%.",
+   "The mistake of counting cells comes from the differences between people. In real life these never vanish, so an agent cannot assume them away."
+  ],
+  "fa": [
+   "هر شش نفر رو دقیقا عین هم کن: پراکندگی صفر بینشون.",
+   "حالا هر دو راه نزدیک ۵٪ هستن: ۷٪ و ۵٪.",
+   "اشتباه شمردن سلول‌ها از فرق آدم‌ها میاد. توی زندگی واقعی این فرق هیچ‌وقت صفر نمی‌شه، پس ایجنت نمی‌تونه نادیده‌اش بگیره."
+  ]
+ },
+ {
+  "file": "join-by-name.py",
+  "swap": [
+   "[\"s1\", \"s2\", \"s2\"]",
+   "[\"s1\", \"s2\", \"s3\"]"
+  ],
+  "expect": "after: 3",
+  "en": [
+   "Repair the table of people: s1, s2, s3.",
+   "Three cells stay three, nobody is without an age, and validate has nothing to say.",
+   "This is how a healthy join looks. Know it, and you see at once when a join is ill."
+  ],
+  "fa": [
+   "جدول آدم‌ها رو درست کن: s1، s2، s3.",
+   "سه تا سلول همون سه تا می‌مونن، کسی بی‌سن نیست و validate حرفی نداره.",
+   "وصل کردن سالم این شکلیه. بشناسش تا اگه خراب بود، زود بفهمی."
+  ]
+ }
+]

@@ -1,0 +1,259 @@
+{
+ "notes": {
+  "a-name-for-a-value": {
+   "en": [
+    "A name is a label on a jar, not the thing in the jar.",
+    "Pour the sugar out and fill in salt: the jar still says “sugar”. In Python too, a name keeps only what you put in last. If a result looks strange, print what is in the jar."
+   ],
+   "fa": [
+    "اسم، برچسب روی شیشه‌ست، نه چیزی که توشه.",
+    "شکر رو خالی کن و نمک بریز: روی شیشه هنوز نوشته شکر. توی پایتون هم اسم فقط آخرین چیزی رو داره که ریختی توش. اگه نتیجه عجیب بود، چاپ کن ببین توی شیشه چیه."
+   ]
+  },
+  "many-in-a-row+1": {
+   "en": [
+    "Which floor is the first one? In some countries it is the street level, in others one above.",
+    "Both are right, as long as everybody in the lift uses the same rule. BED and GTF are two such countries. Ask before you press the button."
+   ],
+   "fa": [
+    "طبقه اول کدومه؟ توی بعضی کشورها همون همکفه، توی بعضی‌ها یکی بالاتر.",
+    "هر دو درسته، به شرطی که همه توی آسانسور یه قانون داشته باشن. BED و GTF دو تا از همین کشورهان. قبل از زدن دکمه بپرس."
+   ]
+  },
+  "again-and-only-if": {
+   "en": [
+    "“For every guest: pour tea, bring sugar.” What stands under the sentence is done for each guest.",
+    "Write “wash the pot” under it too, and you wash the pot after every single glass. Write it further left, and you wash it once, when everybody has left."
+   ],
+   "fa": [
+    "«برای هر مهمون: چایی بریز، قند بیار.» هر چی زیر این جمله بیاد برای تک‌تک مهمون‌ها انجام می‌شه.",
+    "«قوری رو بشور» رو هم همون زیر بنویسی، بعد از هر لیوان باید قوری بشوری. بیاریش سمت چپ‌تر، یه بار می‌شوری، وقتی همه رفتن."
+   ]
+  },
+  "read-what-an-agent-wrote+1": {
+   "en": [
+    "Ask one family six times and another one twice. The loud family decides what “the city thinks”.",
+    "One voice for each family is fairer. For us a family is a mouse or a patient, and its members are the cells."
+   ],
+   "fa": [
+    "از یه خونواده شش بار بپرس و از یکی دیگه دو بار. خونواده پرسروصدا تعیین می‌کنه «شهر چی فکر می‌کنه».",
+    "از هر خونواده یه رای، منصفانه‌تره. برای ما خونواده یعنی موش یا بیمار، و اعضاش سلول‌ها هستن."
+   ]
+  }
+ },
+ "checklist": {
+  "a-name-for-a-value": {
+   "en": [
+    "A name keeps a value.",
+    "Find each = sign. Read the right side first.",
+    "Make sure that each number is a number and not text."
+   ],
+   "fa": [
+    "یه اسم، یه مقدار رو نگه می‌داره.",
+    "هر علامت = رو پیدا کن. اول سمت راست رو بخون.",
+    "مطمئن شو هر عدد واقعا عدده، نه متن."
+   ]
+  },
+  "many-in-a-row": {
+   "en": [
+    "A list keeps things in order.",
+    "Count from 0. Leave out the end of a slice.",
+    "Compare the length with your guess."
+   ],
+   "fa": [
+    "فهرست، چیزها رو به ترتیب نگه می‌داره.",
+    "از صفر بشمار. آخر برش رو حساب نکن.",
+    "طولش رو با حدس خودت مقایسه کن."
+   ]
+  },
+  "a-word-and-its-meaning": {
+   "en": [
+    "A dictionary finds a value with a word.",
+    "Look for .get. Read its second value.",
+    "Count the words that it did not find."
+   ],
+   "fa": [
+    "دیکشنری با یه کلمه مقدار رو پیدا می‌کنه.",
+    "دنبال .get بگرد. مقدار دومش رو بخون.",
+    "کلمه‌هایی رو که پیدا نکرده بشمار."
+   ]
+  },
+  "again-and-only-if": {
+   "en": [
+    "A loop does the same work for each thing.",
+    "Look at the space at the start of each line.",
+    "Print how many things passed the test."
+   ],
+   "fa": [
+    "حلقه یه کار رو برای هر چیز تکرار می‌کنه.",
+    "به فاصله اول هر خط نگاه کن.",
+    "چاپ کن چند تا از شرط رد شدن."
+   ]
+  },
+  "a-recipe-with-a-name": {
+   "en": [
+    "A function gives work a name.",
+    "Read the defaults in the first line. Then find return.",
+    "If you see None, look for the lost return."
+   ],
+   "fa": [
+    "تابع برای یه کار اسم می‌ذاره.",
+    "پیش‌فرض‌های خط اول رو بخون. بعد return رو پیدا کن.",
+    "اگه None دیدی، دنبال return جاافتاده بگرد."
+   ]
+  },
+  "the-dot": {
+   "en": [
+    "The dot asks a box or a value for something.",
+    "Read a chain from left to right.",
+    "Print the result after each dot if you are not sure."
+   ],
+   "fa": [
+    "نقطه از یه جعبه یا مقدار چیزی می‌خواد.",
+    "زنجیره رو از چپ به راست بخون.",
+    "اگه مطمئن نیستی، بعد از هر نقطه نتیجه رو چاپ کن."
+   ]
+  },
+  "a-table": {
+   "en": [
+    "A filter keeps the rows that say yes.",
+    "Read each question alone. Then join them.",
+    "Compare the number of rows before and after."
+   ],
+   "fa": [
+    "صافی، سطرهایی رو نگه می‌داره که می‌گن بله.",
+    "هر سوال رو جدا بخون. بعد به هم وصلشون کن.",
+    "تعداد سطرها رو قبل و بعد مقایسه کن."
+   ]
+  },
+  "read-the-error-from-below": {
+   "en": [
+    "An error tells you what is wrong and where.",
+    "Read the last line first. Then find your own file.",
+    "Do not accept a repair that only hides the error."
+   ],
+   "fa": [
+    "خطا می‌گه چی خرابه و کجا.",
+    "اول خط آخر رو بخون. بعد فایل خودت رو پیدا کن.",
+    "تعمیری رو که فقط خطا رو قایم می‌کنه قبول نکن."
+   ]
+  },
+  "read-what-an-agent-wrote": {
+   "en": [
+    "Code without an error can answer the wrong question.",
+    "Say what one row is. Say what was thrown away.",
+    "Do the main step in a second way. Compare the two results."
+   ],
+   "fa": [
+    "کد بدون خطا هم می‌تونه به سوال اشتباه جواب بده.",
+    "بگو هر سطر چیه. بگو چی دور ریخته شده.",
+    "قدم اصلی رو از یه راه دیگه هم برو. دو تا نتیجه رو مقایسه کن."
+   ]
+  },
+  "try": {
+   "en": [
+    "You read code before you run it.",
+    "Say aloud what each line does.",
+    "Run it. Compare the result with your words."
+   ],
+   "fa": [
+    "کد رو قبل از اجرا می‌خونی.",
+    "بلند بگو هر خط چی کار می‌کنه.",
+    "اجراش کن. نتیجه رو با حرف خودت مقایسه کن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "A snake that speaks English. Nothing to be afraid of.",
+   "fa": "یه مار که انگلیسی حرف می‌زنه. اصلا هم ترس نداره!"
+  },
+  "a-name-for-a-value": {
+   "en": "My name is a label too. Inside there is a moustache.",
+   "fa": "اسم من هم یه برچسبه. توش سبیله!"
+  },
+  "many-in-a-row": {
+   "en": "I am number 0 in every race. That means first.",
+   "fa": "من توی هر مسابقه‌ای نفر صفرم. یعنی اول!"
+  },
+  "a-word-and-its-meaning": {
+   "en": "I looked for my keys in the dictionary. KeyError.",
+   "fa": "توی دیکشنری دنبال کلیدم گشتم. KeyError!"
+  },
+  "again-and-only-if": {
+   "en": "For each biscuit in the box: eat. The loop ended too early.",
+   "fa": "برای هر بیسکویت توی جعبه: بخور. حلقه زود تموم شد!"
+  },
+  "a-recipe-with-a-name": {
+   "en": "A cook without return never brings the food to the table.",
+   "fa": "آشپز بدون return غذا رو هیچ‌وقت سر میز نمیاره!"
+  },
+  "the-dot": {
+   "en": "Such a small dot, and so much work behind it.",
+   "fa": "یه نقطه فسقلی، ولی چه کارها که نمی‌کنه!"
+  },
+  "a-table": {
+   "en": "Finally a table where nobody asks who pays.",
+   "fa": "بالاخره یه میز که کسی نمی‌پرسه کی حساب می‌کنه!"
+  },
+  "read-the-error-from-below": {
+   "en": "Red text is only Python in a loud voice.",
+   "fa": "متن قرمز فقط پایتونه که صداش رو برده بالا!"
+  },
+  "read-what-an-agent-wrote": {
+   "en": "It ran at once. That is what worried me.",
+   "fa": "بار اول اجرا شد. همین نگرانم کرد!"
+  },
+  "end": {
+   "en": "You read a language in half an hour. Go and tell somebody.",
+   "fa": "نیم‌ساعته یه زبان خوندی! برو برای یکی تعریف کن."
+  }
+ },
+ "questions": [
+  {
+   "section": "many-in-a-row",
+   "en": [
+    "genes has four names. Which one is genes[1]?",
+    "The second one",
+    "The first one",
+    "The last one"
+   ],
+   "fa": [
+    "genes چهار تا اسم داره. genes[1] کدومه؟",
+    "دومی",
+    "اولی",
+    "آخری"
+   ]
+  },
+  {
+   "section": "a-table",
+   "en": [
+    "A script filters the cells and goes on. What do you want to see first?",
+    "How many rows are left",
+    "A prettier plot",
+    "A faster computer"
+   ],
+   "fa": [
+    "یه اسکریپت سلول‌ها رو صاف می‌کنه و می‌ره جلو. اول چی رو می‌خوای ببینی؟",
+    "چند تا سطر مونده",
+    "نمودار قشنگ‌تر",
+    "کامپیوتر سریع‌تر"
+   ]
+  },
+  {
+   "section": "read-the-error-from-below",
+   "en": [
+    "An agent repaired an error with except: pass. What happened?",
+    "The error is still there, but silent",
+    "The error is gone",
+    "Python became faster"
+   ],
+   "fa": [
+    "ایجنت خطا رو با except: pass درست کرده. چی شده؟",
+    "خطا هنوز هست، فقط ساکته",
+    "خطا رفته",
+    "پایتون سریع‌تر شده"
+   ]
+  }
+ ]
+}

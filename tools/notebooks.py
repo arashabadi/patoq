@@ -36,6 +36,12 @@ if not shutil.which("nextflow"):
     os.environ["JAVA_HOME"] = f"{room}/lib/jvm"
     os.environ["PATH"] = f"{room}/lib/jvm/bin:{room}/bin:" + os.environ["PATH"]
 """
+SETUP_SCANPY = '''# Setup, once for this notebook. Colab has no Scanpy yet: about a minute
+import importlib.util
+
+if importlib.util.find_spec("scanpy") is None:
+    %pip install -q "scanpy[leiden]==SCANPY.*" "anndata==ANNDATA.*"
+'''
 SETUP_FOLDER = """
 # A folder for this lesson, with the small table it reads
 if os.path.basename(os.getcwd()) != "PAGE":
@@ -81,6 +87,8 @@ def code_cells(file, group):
                      f'```{lang}\n{code}\n```')]
     if file.suffix == '.py':
         return [cell('code', name, code)]
+    if file.suffix == '.R':  # Colab has R beside Python, and this line hands the cell to it
+        return [cell('code', name, f'%%script R --no-echo --vanilla\n{code}')]
     if file.suffix == '.sh':
         return [cell('code', name, f'%%bash -e\n{code}')]
     if file.suffix == '.nf':
@@ -113,6 +121,8 @@ def notebook(p):
         for a, b in (('NEXTFLOW', v['nextflow']), ('NFTEST', v['nf-test']), ('JAVA ', v['openjdk'] + ' '), ('=JAVA', '=' + v['openjdk']), ('PAGE', page)):
             setup = setup.replace(a, b)
         out.append(cell('code', 'setup', setup))
+    if re.search(r'^import (scanpy|anndata)\b', whole, re.M):
+        out.append(cell('code', 'setup', SETUP_SCANPY.replace('SCANPY', v['scanpy']).replace('ANNDATA', v['anndata'])))
     if any(f.suffix == '.test' for f in files):
         main = (L.page('nextflow-build').folder / 'code' / 'a-channel.nf').read_text()
         out.append(cell('code', 'main-to-test', f'%%writefile main.nf\n// The pipeline that the tests below look at, from "A queue of things"\n{main}'))
@@ -149,7 +159,7 @@ def take(p):
         if c['cell_type'] != 'code' or name in ('setup', 'main-to-test') or not source.strip() \
                 or (name.endswith('-run') and name[:-4] in known):
             continue
-        code = re.sub(r'^%%(bash|writefile)[^\n]*\n', '', source)
+        code = re.sub(r'^%%(bash|writefile|script)[^\n]*\n', '', source)
         m = re.search(r"<<'EOF'\n(.*?)\nEOF\n", code, re.S)
         file = known.get(name)
         if file and file.suffix in ('.config', '.test') and m:
@@ -157,7 +167,7 @@ def take(p):
         if not file:  # a new cell takes the name of the section above it
             if not section:
                 print('no section above this new cell, so I left it out:', source.splitlines()[0]); continue
-            end = '.sh' if source.startswith('%%bash') else '.nf' if re.match(r'%%writefile \S+\.nf\b', source) else '.py'
+            end = '.R' if source.startswith('%%script R') else '.sh' if source.startswith('%%bash') else '.nf' if re.match(r'%%writefile \S+\.nf\b', source) else '.py'
             n = next(n for n in range(1, 99) if not (folder / f'{section}{"-" + str(n) if n > 1 else ""}{end}').exists())
             file = folder / f'{section}{"-" + str(n) if n > 1 else ""}{end}'
         if not file.exists() or file.read_text().rstrip('\n') != code:

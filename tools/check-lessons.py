@@ -95,7 +95,7 @@ for page in L.PAGES:
     if en != fa:
         fault(where, f'{en} English texts and {fa} Persian ones')
 for file in (f for p in L.LESSONS for f in p.folder.rglob('*')):
-    if file.is_file() and file.suffix in ('.qmd', '.json', '.py', '.sh', '.nf') and re.search(r'\bTODO\b', file.read_text()):
+    if file.is_file() and file.suffix in ('.qmd', '.json', '.py', '.R', '.sh', '.nf') and re.search(r'\bTODO\b', file.read_text()):
         fault(file.relative_to(ROOT), 'a TODO is left')
 for part in L.PARTS:
     numbers = [L.number(p.folder) for p in L.PAGES if p.part == part]

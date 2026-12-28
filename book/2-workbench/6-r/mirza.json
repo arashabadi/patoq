@@ -1,0 +1,201 @@
+{
+ "notes": {
+  "nothing-is-something": {
+   "en": [
+    "“How old is your uncle?” “I do not know.” That is not the same as “zero”.",
+    "If you write 0, the family suddenly looks very young. If you leave him out, say so. R forces you to choose."
+   ],
+   "fa": [
+    "«عموت چند سالشه؟» «نمی‌دونم.» این با «صفر» یکی نیست.",
+    "اگه بنویسی صفر، میانگین سن فامیل یهو خیلی پایین میاد. اگه کنارش می‌ذاری، بگو. R مجبورت می‌کنه انتخاب کنی."
+   ]
+  },
+  "groups-have-an-order": {
+   "en": [
+    "“Is he taller?” Taller than whom?",
+    "If you compare him with his father, he is short. Compared with his son, he is tall. He did not change. Say first who the others are measured against."
+   ],
+   "fa": [
+    "«قدبلنده؟» نسبت به کی؟",
+    "کنار باباش کوتاهه و کنار پسرش بلند. خودش عوض نشده. اول بگو بقیه رو با کی می‌سنجی."
+   ]
+  },
+  "the-formula+1": {
+   "en": [
+    "A baker tests new flour on Monday and old flour on Friday. On Friday the oven was hotter.",
+    "If you tell the formula about the oven, it can still compare the flour. But only if both kinds were baked on both days."
+   ],
+   "fa": [
+    "یه نونوا آرد تازه رو دوشنبه امتحان می‌کنه و آرد قدیمی رو جمعه. جمعه فر داغ‌تر بوده.",
+    "اگه به فرمول بگی فر چطور بوده، باز می‌تونه آردها رو مقایسه کنه. ولی فقط اگه هر دو آرد توی هر دو روز پخته شده باشن."
+   ]
+  }
+ },
+ "checklist": {
+  "the-arrow-and-the-row": {
+   "en": [
+    "R counts from 1, and works on whole rows.",
+    "Look for a minus sign between square brackets.",
+    "Print the first value. Make sure that it is the correct one."
+   ],
+   "fa": [
+    "R از یک می‌شمره و روی کل ردیف کار می‌کنه.",
+    "دنبال علامت منفی توی کروشه بگرد.",
+    "مقدار اول رو چاپ کن. مطمئن شو درسته."
+   ]
+  },
+  "nothing-is-something": {
+   "en": [
+    "NA shows an unknown value.",
+    "Look for na.rm. Count the values that it removes.",
+    "After a filter, look for NA in the result."
+   ],
+   "fa": [
+    "NA یعنی مقدار نامعلوم.",
+    "دنبال na.rm بگرد. مقدارهایی رو که حذف می‌کنه بشمار.",
+    "بعد از صافی، توی نتیجه دنبال NA بگرد."
+   ]
+  },
+  "a-data-frame": {
+   "en": [
+    "A table has rows before the comma and columns after it.",
+    "Use str to see the object. Then read each pipe as “and then”.",
+    "Compare the number of rows after each step."
+   ],
+   "fa": [
+    "سطرهای جدول قبل از ویرگولن و ستون‌ها بعدش.",
+    "با str ببین چیه. بعد هر لوله رو بخون «و بعد».",
+    "بعد از هر قدم، تعداد سطرها رو مقایسه کن."
+   ]
+  },
+  "groups-have-an-order": {
+   "en": [
+    "The first level is the reference.",
+    "Print the levels before you read a result.",
+    "If the wrong group is first, use relevel."
+   ],
+   "fa": [
+    "سطح اول، مرجعه.",
+    "قبل از خوندن نتیجه، سطح‌ها رو چاپ کن.",
+    "اگه گروه اشتباهی اوله، از relevel استفاده کن."
+   ]
+  },
+  "the-formula": {
+   "en": [
+    "The formula is your question.",
+    "Read it aloud. Add the day of the experiment if it can matter.",
+    "Make a table of batch and group. Look for a zero."
+   ],
+   "fa": [
+    "فرمول همون سوال توئه.",
+    "بلند بخونش. اگه روز آزمایش ممکنه مهم باشه، اضافه‌اش کن.",
+    "جدول batch و group رو بساز. دنبال صفر بگرد."
+   ]
+  },
+  "genes-in-rows": {
+   "en": [
+    "In R, genes are in the rows.",
+    "Find each t in the script. Say which side the genes are on.",
+    "Make sure that the names of the columns and the people agree."
+   ],
+   "fa": [
+    "توی R ژن‌ها توی سطرن.",
+    "هر t رو توی اسکریپت پیدا کن. بگو ژن‌ها کدوم طرفن.",
+    "مطمئن شو اسم ستون‌ها و اسم آدم‌ها با هم می‌خونن."
+   ]
+  },
+  "two-languages": {
+   "en": [
+    "The two languages say the same things in different words.",
+    "Cover one column. Say the other one from memory.",
+    "Remember the two that hurt: the first place, and where the genes are."
+   ],
+   "fa": [
+    "این دو زبان یه چیز رو با کلمه‌های متفاوت می‌گن.",
+    "یه ستون رو بپوشون. اون یکی رو از حفظ بگو.",
+    "دو تای دردسرساز یادت باشه: جای اول، و جای ژن‌ها."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Only one letter, and still so many arrows.",
+   "fa": "فقط یه حرفه، ولی این همه فلش داره!"
+  },
+  "the-arrow-and-the-row": {
+   "en": "Finally somebody who counts like my grandmother: from one.",
+   "fa": "بالاخره یکی مثل مادربزرگم از یک می‌شمره!"
+  },
+  "nothing-is-something": {
+   "en": "What is in the fridge? NA. I have not looked.",
+   "fa": "توی یخچال چی هست؟ NA! هنوز نگاه نکردم."
+  },
+  "a-data-frame": {
+   "en": "One forgotten comma. One lost afternoon.",
+   "fa": "یه ویرگول جا موند، یه بعدازظهر رفت!"
+  },
+  "groups-have-an-order": {
+   "en": "In the alphabet I stand behind many people. It is not fair.",
+   "fa": "توی الفبا پشت خیلی‌ها می‌ایستم. انصاف نیست!"
+  },
+  "the-formula": {
+   "en": "My mood ~ coffee + sleep.",
+   "fa": "حال من ~ چایی + خواب!"
+  },
+  "genes-in-rows": {
+   "en": "The table lies down. I would like to do that too.",
+   "fa": "جدول دراز کشیده. من هم دلم می‌خواد!"
+  },
+  "end": {
+   "en": "Two languages in one day. Order the tea in R.",
+   "fa": "دو تا زبان توی یه روز! چایی رو به R سفارش بده."
+  }
+ },
+ "questions": [
+  {
+   "section": "groups-have-an-order",
+   "en": [
+    "Your groups are called aspirin and placebo. Which one is the reference if you say nothing?",
+    "aspirin",
+    "placebo",
+    "neither"
+   ],
+   "fa": [
+    "گروه‌هات aspirin و placebo هستن. اگه چیزی نگی کدوم مرجعه؟",
+    "aspirin",
+    "placebo",
+    "هیچ‌کدوم"
+   ]
+  },
+  {
+   "section": "the-formula",
+   "en": [
+    "Half of the mice were measured on another day. Which formula do you want to see?",
+    "~ batch + group",
+    "~ group",
+    "~ mouse"
+   ],
+   "fa": [
+    "نصف موش‌ها یه روز دیگه اندازه گرفته شدن. دوست داری کدوم فرمول رو ببینی؟",
+    "~ batch + group",
+    "~ group",
+    "~ mouse"
+   ]
+  },
+  {
+   "section": "genes-in-rows",
+   "en": [
+    "A Python table goes to an R tool. What do you look for in the script?",
+    "t(), which turns the table",
+    "A new colour",
+    "A longer name"
+   ],
+   "fa": [
+    "یه جدول پایتون می‌ره توی یه ابزار R. توی اسکریپت دنبال چی می‌گردی؟",
+    "t() که جدول رو می‌خوابونه",
+    "یه رنگ تازه",
+    "یه اسم بلندتر"
+   ]
+  }
+ ]
+}

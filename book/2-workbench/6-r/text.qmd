@@ -1,0 +1,184 @@
+---
+name: ["Read R", "R رو بخون"]
+title: "Read R | R رو بخون"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="sheet"}
+
+# [Why does so much of biology speak R?]{lang=en} [چرا این همه از زیست‌شناسی به زبان R حرف می‌زنه؟]{lang=fa}
+
+[Because statisticians made it, and many of the best tests for genes live there: DESeq2, edgeR, limma, Seurat. If you can read Python, you can read R after this page. If not, begin with [Read Python](python.qmd); the ideas are the same.]{lang=en} [چون آمارشناس‌ها ساختنش و خیلی از بهترین آزمون‌های ژن‌ها همون‌جان: DESeq2، edgeR، limma و Seurat. اگه پایتون رو می‌خونی، بعد از این صفحه R رو هم می‌خونی. اگه نه، از [پایتون رو بخون](python.qmd) شروع کن؛ ایده‌ها یکی‌ان.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="r-vector"}
+
+::: {.step v="0"}
+
+## [The arrow, and a row that starts at one.]{lang=en} [فلش، و ردیفی که از یک شروع می‌شه.]{lang=fa} {#the-arrow-and-the-row}
+
+[`gene <- "CD3E"` gives a name to a value, like `=` in Python. `c(4, 0, 9)` puts things in a row, called a vector. Everything in R is a vector, so `counts * 10` works on all numbers at once and you rarely see a loop.]{lang=en} [`gene <- "CD3E"` مثل `=` توی پایتون به یه مقدار اسم می‌ده. `c(4, 0, 9)` چیزها رو توی یه ردیف می‌ذاره که بهش می‌گن بردار (vector). توی R همه‌چیز برداره، پس `counts * 10` روی همه عددها یه‌جا کار می‌کنه و کم حلقه می‌بینی.]{lang=fa}
+
+[R counts from 1. The first thing is `counts[1]`.]{lang=en} [R از یک می‌شمره. چیز اول `counts[1]` هست.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Two traps wait for people and for agents that come from Python. `counts[-1]` is the last one in Python; in R it means everything without the first. And `1:n - 1` first makes 1 to n and then takes one away from each, so it begins at 0. Most people mean `1:(n - 1)`.]{lang=en} [دو تا تله منتظر آدم‌ها و ایجنت‌هاییه که از پایتون میان. `counts[-1]` توی پایتون آخریه؛ توی R یعنی همه به جز اولی. و `1:n - 1` اول ۱ تا n رو می‌سازه و بعد از هرکدوم یکی کم می‌کنه، پس از صفر شروع می‌شه. بیشتر آدم‌ها منظورشون `1:(n - 1)` هست.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="r-na"}
+
+::: {.step v="0"}
+
+## [Unknown is not zero.]{lang=en} [نامعلوم، صفر نیست.]{lang=fa} {#nothing-is-something}
+
+[`NA` means: we do not know. R takes this seriously. The mean of 50, 61, unknown and 34 is unknown. You must say `na.rm = TRUE` to leave the unknown out. That is a decision, so ask how many were left out.]{lang=en} [`NA` یعنی نمی‌دونیم. R این رو جدی می‌گیره. میانگین ۵۰، ۶۱، نامعلوم و ۳۴ می‌شه نامعلوم. باید بگی `na.rm = TRUE` تا نامعلوم رو کنار بذاره. این یه تصمیمه، پس بپرس چند تا کنار رفتن.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[`age == NA` never says yes, not even for the unknown one. How could it know? Use `is.na(age)`. And be careful with filters: `age[age > 40]` brings the unknown person along as `NA`. In a table of p-values this happens all the time, because genes without counts have none.]{lang=en} [`age == NA` هیچ‌وقت نمی‌گه بله، حتی برای خود نامعلوم. از کجا بدونه؟ از `is.na(age)` استفاده کن. مواظب صافی‌ها هم باش: `age[age > 40]` آدم نامعلوم رو هم به شکل `NA` با خودش میاره. توی جدول p همیشه پیش میاد، چون ژن‌های بدون شمارش p ندارن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="r-frame"}
+
+::: {.step v="0"}
+
+## [A table, and a pipe.]{lang=en} [یه جدول، و یه لوله.]{lang=fa} {#a-data-frame}
+
+[A `data.frame` is a table. `cells$genes` is one column. `cells[rows, columns]` takes a piece: rows before the comma, columns after it. If nothing stands behind the comma, you get all columns. Forget the comma, and R does something else.]{lang=en} [`data.frame` یه جدوله. `cells$genes` یه ستونه. `cells[rows, columns]` یه تکه برمی‌داره: سطرها قبل از ویرگول، ستون‌ها بعدش. اگه بعد از ویرگول چیزی نباشه، همه ستون‌ها رو می‌گیری. ویرگول رو یادت بره، R یه کار دیگه می‌کنه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The pipe `|>` hands a result to the next step. Read it as “and then”. Older code writes `%>%`, which does nearly the same. `package::function` says where a tool comes from, for example `dplyr::filter`. That matters, because several packages have a `filter`, and the one loaded last wins.]{lang=en} [لوله `|>` نتیجه رو می‌ده دست قدم بعدی. بخونش «و بعد». کدهای قدیمی‌تر `%>%` می‌نویسن که تقریبا همون کار رو می‌کنه. `package::function` می‌گه ابزار از کجا اومده، مثلا `dplyr::filter`. مهمه، چون چند تا بسته `filter` دارن و اونی که آخر بار شده برنده‌ست.]{lang=fa}
+
+[For any object you do not know, type `str(x)`. It tells you what it is made of.]{lang=en} [برای هر چیزی که نمی‌شناسی بنویس `str(x)`. می‌گه از چی ساخته شده.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="r-factor"}
+
+::: {.step v="0"}
+
+## [Groups have an order.]{lang=en} [گروه‌ها ترتیب دارن.]{lang=fa} {#groups-have-an-order}
+
+[Words that name groups are kept as a factor. Its levels stand in the order of the alphabet, and the first one is the reference: everybody else is compared with it. With `control` and `treated` you are lucky. With `aspirin` and `placebo` the drug becomes the reference.]{lang=en} [کلمه‌هایی که اسم گروهن به شکل فاکتور (factor) نگه داشته می‌شن. سطح‌هاش به ترتیب الفبان و اولی مرجعه: بقیه با اون مقایسه می‌شن. با `control` و `treated` شانس آوردی. با `aspirin` و `placebo` دارو می‌شه مرجع.]{lang=fa}
+
+[Then every sign is turned around: a gene that goes up under the drug is reported as going down.]{lang=en} [اون‌وقت همه علامت‌ها برعکس می‌شن: ژنی که با دارو بالا می‌ره، پایین‌رفته گزارش می‌شه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[One line repairs it: `relevel(drug, ref = "placebo")`. Before you read any result, print `levels(group)`. Another trap: `as.numeric()` on a factor gives the places in the list, 1 and 2, and not the doses 10 and 20.]{lang=en} [یه خط درستش می‌کنه: `relevel(drug, ref = "placebo")`. قبل از خوندن هر نتیجه‌ای `levels(group)` رو چاپ کن. یه تله دیگه: `as.numeric()` روی فاکتور، جای کلمه‌ها توی فهرست رو می‌ده، ۱ و ۲، نه دوزهای ۱۰ و ۲۰ رو.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="r-formula"}
+
+::: {.step v="0"}
+
+## [The little wave that decides everything.]{lang=en} [موج کوچیکی که همه‌چیز رو تعیین می‌کنه.]{lang=fa} {#the-formula}
+
+[`expression ~ group` is a formula. Read the wave as “is explained by”. DESeq2, edgeR, limma and Seurat all want such a line, often called the design. It is the most important line in the script, because it is your question.]{lang=en} [`expression ~ group` یه فرموله. موج رو بخون «توضیح داده می‌شه با». DESeq2، edgeR، limma و Seurat همه چنین خطی می‌خوان که خیلی وقت‌ها بهش می‌گن design. مهم‌ترین خط اسکریپته، چون همون سوال توئه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[We invented 12 mice. The drug adds 2, and the second day of the experiment adds 5. Explained by the group alone, the effect is 2.03 with p = 0.26: “nothing found”. With `~ batch + group` the effect is the same 2.03, and now p is far below 0.001. The day no longer hides it.]{lang=en} [۱۲ تا موش ساختیم. دارو ۲ تا اضافه می‌کنه و روز دوم آزمایش ۵ تا. اگه فقط با گروه توضیح بدی، اثر ۲٫۰۳ می‌شه با p = ۰٫۲۶: «چیزی پیدا نشد». با `~ batch + group` اثر همون ۲٫۰۳ هست و حالا p خیلی کمتر از ۰٫۰۰۱. روز آزمایش دیگه قایمش نمی‌کنه.]{lang=fa}
+
+[But if all treated mice are measured on day two, no formula can separate the two. Look at `table(batch, group)` first. A zero in a corner is a problem of the experiment, not of the code.]{lang=en} [ولی اگه همه موش‌های دارو گرفته روز دوم اندازه گرفته بشن، هیچ فرمولی نمی‌تونه این دو تا رو جدا کنه. اول `table(batch, group)` رو ببین. صفر توی یه خونه، مشکل آزمایشه نه کد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="r-rows"}
+
+::: {.step v="0"}
+
+## [In R the table lies on its side.]{lang=en} [توی R جدول به پهلو خوابیده.]{lang=fa} {#genes-in-rows}
+
+[The tools of [Bioconductor](https://bioconductor.org/) and Seurat keep genes in rows and samples in columns. Scanpy does the opposite. When a script carries data from one language to the other, look for `t()`, which turns a table on its side.]{lang=en} [ابزارهای [بایوکانداکتور](https://bioconductor.org/) و Seurat ژن‌ها رو توی سطر و نمونه‌ها رو توی ستون نگه می‌دارن. اسکن‌پای برعکسه. وقتی یه اسکریپت داده رو از یه زبان به اون یکی می‌بره، دنبال `t()` بگرد که جدول رو می‌خوابونه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[R divides down the columns. So `counts / colSums(counts)` gives no error and wrong numbers: our samples then add up to 55, 62 and 120 instead of 100. The right line turns the table, divides, and turns it back.]{lang=en} [R از بالا به پایین ستون‌ها تقسیم می‌کنه. پس `counts / colSums(counts)` خطا نمی‌ده و عدد غلط می‌ده: نمونه‌های ما به‌جای ۱۰۰ می‌شن ۵۵، ۶۲ و ۱۲۰. خط درست، جدول رو می‌خوابونه، تقسیم می‌کنه و برش می‌گردونه.]{lang=fa}
+
+[And the table of people must stand in the same order as the columns. Our names were the same and the order was not. `stopifnot(all(colnames(counts) == rownames(people)))` is the cheapest insurance in R.]{lang=en} [جدول آدم‌ها هم باید به همون ترتیب ستون‌ها باشه. اسم‌های ما یکی بودن و ترتیبشون نه. `stopifnot(all(colnames(counts) == rownames(people)))` ارزون‌ترین بیمه توی R هست.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [The same thing in two languages]{lang=en} [یه چیز به دو زبان]{lang=fa} {#two-languages}
+
+| | Python | R |
+| --- | --- | --- |
+| [Give a name]{lang=en} [اسم گذاشتن]{lang=fa} | `x = 5` | `x <- 5` |
+| [A row of things]{lang=en} [یه ردیف چیز]{lang=fa} | `[4, 0, 9]` | `c(4, 0, 9)` |
+| [The first one]{lang=en} [اولی]{lang=fa} | `x[0]` | `x[1]` |
+| [Unknown]{lang=en} [نامعلوم]{lang=fa} | `NaN` | `NA` |
+| [One column]{lang=en} [یه ستون]{lang=fa} | `d["n"]` | `d$n` |
+| [Some rows]{lang=en} [چند تا سطر]{lang=fa} | `d[d["n"] > 5]` | `d[d$n > 5, ]` |
+| [A function]{lang=en} [یه تابع]{lang=fa} | `def f(x):` | `function(x)` |
+| [Genes stand in]{lang=en} [ژن‌ها توی]{lang=fa} | [columns]{lang=en} [ستون]{lang=fa} | [rows]{lang=en} [سطر]{lang=fa} |
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [R for Data Science](https://r4ds.hadley.nz/)
+
+  [Wickham, Çetinkaya-Rundel and Grolemund]{.by}
+
+  [The friendly book, free on the web.]{lang=en} [کتاب خودمونی R، رایگان روی وب.]{lang=fa}
+
+- [A guide to creating design matrices for gene expression experiments](https://doi.org/10.12688/f1000research.27893.1)
+
+  [Law et al. F1000Research, 2020]{.by}
+
+  [Every formula you may need, with pictures.]{lang=en} [هر فرمولی که ممکنه لازمت بشه، با عکس.]{lang=fa}
+
+- [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)
+
+  [Love, Anders and Huber]{.by}
+
+  [Look for “factor levels” and “design”.]{lang=en} [دنبال «factor levels» و «design» بگرد.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/code-figures.js" defer></script><script src="assets/code-traces.js" defer></script><script src="assets/lesson.js" defer></script>
+```

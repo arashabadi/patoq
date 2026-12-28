@@ -1,0 +1,8 @@
+{
+ "the-arrow-and-the-row-R": "[1] 40  0 90 20\n[1] 4\n[1] 4 9 2\n[1] 0 9 2\nLYZ\n  9\n[1] 0 1 2 3\n[1] 1 2 3",
+ "nothing-is-something-R": "[1] NA\n[1] 48.33333\n[1] NA NA NA NA\n[1] FALSE FALSE  TRUE FALSE\n[1] 50 61 NA\n[1] 50 61",
+ "a-data-frame-R": "'data.frame':\t4 obs. of  3 variables:\n $ cell : chr  \"c1\" \"c2\" \"c3\" \"c4\"\n $ donor: chr  \"A\" \"A\" \"B\" \"B\"\n $ genes: num  2100 340 1800 2600\n[1] 2100  340 1800 2600\n  cell donor genes\n1   c1     A  2100\n3   c3     B  1800\n4   c4     B  2600\n  donor genes\n1     A  2100\n2     B  2200",
+ "groups-have-an-order-R": "[1] \"control\" \"treated\"\n[1] \"aspirin\" \"placebo\"\n[1] \"placebo\" \"aspirin\"\n[1] 1 2 1\n[1] 10 20 10",
+ "the-formula-R": "             Estimate Pr(>|t|)\n(Intercept)   12.6202   0.0000\ngrouptreated   2.0282   0.2579\n             Estimate Pr(>|t|)\n(Intercept)    9.9714        0\nbatchday2      5.2977        0\ngrouptreated   2.0282        0\n             Estimate Pr(>|t|)\n(Intercept)   11.9996        0\nbatchday2      5.2977        0\ngroupcontrol  -2.0282        0",
+ "genes-in-rows-R": "      s1 s2  s3\nCD3E  10 20  40\nMS4A1  0  5   0\nACTB  90 75 160\n s1  s2  s3\n100 100 200\n      s1 s2 s3\nCD3E  10 20 20\nMS4A1  0  5  0\nACTB  90 75 80\n s1  s2  s3\n 55  62 120\n[1] FALSE\n   age\ns1  50\ns2  34\ns3  61"
+}

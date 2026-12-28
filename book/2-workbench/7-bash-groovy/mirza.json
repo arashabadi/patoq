@@ -1,0 +1,201 @@
+{
+ "notes": {
+  "one-word-or-two": {
+   "en": [
+    "“Bring salt and pepper mill.” One thing or two?",
+    "A person guesses. Bash never guesses: it cuts at each space. Quotes are a bag around the words. What is in one bag is one thing."
+   ],
+   "fa": [
+    "«نمک و فلفل ساب رو بیار.» یه چیزه یا دو تا؟",
+    "آدم حدس می‌زنه. بش هیچ‌وقت حدس نمی‌زنه: سر هر فاصله می‌بره. نقل قول یه کیسه دور کلمه‌هاست. هر چی توی یه کیسه باشه، یه چیزه."
+   ]
+  },
+  "a-careful-script": {
+   "en": [
+    "A worker finds no bricks and still paints the wall that is not there.",
+    "In the evening he reports: finished. With set -euo pipefail he calls you at the first missing brick."
+   ],
+   "fa": [
+    "کارگری آجر پیدا نمی‌کنه و باز هم دیواری رو که نیست رنگ می‌زنه.",
+    "عصر هم گزارش می‌ده: تموم شد. با set -euo pipefail سر اولین آجری که نیست بهت زنگ می‌زنه."
+   ]
+  },
+  "two-kinds-of-dollar": {
+   "en": [
+    "You send a letter through a secretary. He fills in every blank that he can.",
+    "If a blank is meant for the person who gets the letter, write “leave this open” on it. The backslash is that remark."
+   ],
+   "fa": [
+    "نامه‌ای رو از طریق منشی می‌فرستی. هر جای خالی رو که بتونه پر می‌کنه.",
+    "اگه یه جای خالی مال گیرنده نامه‌ست، روش بنویس «این رو خالی بذار». بک‌اسلش همون یادداشته."
+   ]
+  }
+ },
+ "checklist": {
+  "one-word-or-two": {
+   "en": [
+    "Quotes hold a value together.",
+    "Look for a dollar without double quotes.",
+    "Paste the script into ShellCheck. Read what it says."
+   ],
+   "fa": [
+    "نقل قول، مقدار رو یه‌تکه نگه می‌داره.",
+    "دنبال دلاری بگرد که نقل قول دوتایی نداره.",
+    "اسکریپت رو توی ShellCheck بچسبون. حرفش رو بخون."
+   ]
+  },
+  "a-careful-script": {
+   "en": [
+    "A script must stop at the first error.",
+    "Look for set -euo pipefail at the top. Look for || true.",
+    "Give the script an empty file. It must complain."
+   ],
+   "fa": [
+    "اسکریپت باید سر اولین خطا بایسته.",
+    "اول فایل دنبال set -euo pipefail بگرد. دنبال || true هم بگرد.",
+    "یه فایل خالی بهش بده. باید غر بزنه."
+   ]
+  },
+  "a-loop-over-samples": {
+   "en": [
+    "One loop does the same work for all samples.",
+    "Put echo before the real command. Read two lines.",
+    "Compare the number of samples with your list."
+   ],
+   "fa": [
+    "یه حلقه همون کار رو برای همه نمونه‌ها می‌کنه.",
+    "جلوی دستور اصلی echo بذار. دو خط رو بخون.",
+    "تعداد نمونه‌ها رو با فهرست خودت مقایسه کن."
+   ]
+  },
+  "a-small-recipe-in-braces": {
+   "en": [
+    "A closure is a small function in braces.",
+    "Say what goes in before the arrow. Say what comes out.",
+    "Add .view() after the line. Look at the result."
+   ],
+   "fa": [
+    "closure یه تابع کوچیک توی آکولاده.",
+    "بگو قبل از فلش چی می‌ره تو. بگو چی درمیاد.",
+    "بعد از اون خط .view() بذار. نتیجه رو ببین."
+   ]
+  },
+  "two-kinds-of-dollar": {
+   "en": [
+    "Nextflow fills its dollars first. Bash gets the rest.",
+    "For each dollar, say who must fill it.",
+    "Open .command.sh. See what Bash received."
+   ],
+   "fa": [
+    "نکست فلو اول دلارهای خودش رو پر می‌کنه. بقیه مال بشه.",
+    "برای هر دلار بگو کی باید پرش کنه.",
+    "فایل .command.sh رو باز کن. ببین به بش چی رسیده."
+   ]
+  },
+  "repair-a-process": {
+   "en": [
+    "Each file needs the name of its sample.",
+    "Compare the name in output with the name in script.",
+    "Test with two samples, not with one."
+   ],
+   "fa": [
+    "هر فایل، اسم نمونه خودش رو لازم داره.",
+    "اسم توی output رو با اسم توی script مقایسه کن.",
+    "با دو تا نمونه امتحان کن، نه با یکی."
+   ]
+  },
+  "which-language": {
+   "en": [
+    "You can name the language from one line.",
+    "Look for the signs in the table.",
+    "Remove one line. See if you were right."
+   ],
+   "fa": [
+    "می‌تونی از روی یه خط بگی کدوم زبانه.",
+    "دنبال نشونه‌های جدول بگرد.",
+    "یه خط رو بردار. ببین درست گفته بودی یا نه."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Two dollars in one file, and I am still poor.",
+   "fa": "این همه دلار توی یه فایل، من هنوز بی‌پولم!"
+  },
+  "one-word-or-two": {
+   "en": "Mirza the Great without quotes: three strangers at the door.",
+   "fa": "میرزای بزرگ بدون نقل قول: دو تا غریبه دم در!"
+  },
+  "a-careful-script": {
+   "en": "I also stop at the first error. Then I drink tea.",
+   "fa": "من هم سر اولین خطا می‌ایستم. بعد چایی می‌خورم!"
+  },
+  "a-loop-over-samples": {
+   "en": "echo first, regret never.",
+   "fa": "اول echo، بعدش پشیمونی صفر!"
+  },
+  "a-small-recipe-in-braces": {
+   "en": "A recipe so small that it fits between two moustaches.",
+   "fa": "دستور پختی که بین دو تا سبیل جا می‌شه!"
+  },
+  "two-kinds-of-dollar": {
+   "en": "My dollar, your dollar. Families have broken up over less.",
+   "fa": "دلار من، دلار تو! سر کمتر از این هم دعوا شده."
+  },
+  "repair-a-process": {
+   "en": "Two children, both called counts.txt. Who gets the homework?",
+   "fa": "دو تا بچه، هر دو به اسم counts.txt! مشق مال کدومه؟"
+  },
+  "end": {
+   "en": "Four languages, one moustache.",
+   "fa": "چهار تا زبان، یه سبیل!"
+  }
+ },
+ "questions": [
+  {
+   "section": "one-word-or-two",
+   "en": [
+    "file=\"mouse 1.txt\". How do you write it safely?",
+    "rm \"$file\"",
+    "rm $file",
+    "rm '$file'"
+   ],
+   "fa": [
+    "file=\"mouse 1.txt\". کدوم امنه؟",
+    "rm \"$file\"",
+    "rm $file",
+    "rm '$file'"
+   ]
+  },
+  {
+   "section": "two-kinds-of-dollar",
+   "en": [
+    "In a Nextflow script you make a variable in Bash. How do you ask for it?",
+    "\\${part}",
+    "${part}",
+    "part"
+   ],
+   "fa": [
+    "توی اسکریپت نکست فلو یه متغیر توی بش ساختی. چطور می‌خونیش؟",
+    "\\${part}",
+    "${part}",
+    "part"
+   ]
+  },
+  {
+   "section": "repair-a-process",
+   "en": [
+    "Why test a pipeline with two samples?",
+    "Files with the same name then meet",
+    "It is faster",
+    "One sample is not allowed"
+   ],
+   "fa": [
+    "چرا پایپ‌لاین رو با دو تا نمونه امتحان کنیم؟",
+    "چون فایل‌های هم‌اسم به هم می‌رسن",
+    "چون سریع‌تره",
+    "چون با یکی اجازه نداریم"
+   ]
+  }
+ ]
+}

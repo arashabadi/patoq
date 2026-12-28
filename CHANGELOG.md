@@ -2,6 +2,12 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.5.0, 27 December 2026
+
+- Four new lessons in “Your workbench”, for people who never wrote code. After them you can read, check and repair most of the code that AI agents write for omics data: [Read Python](https://arashabadi.github.io/patoq/python.html), [Python for omics](https://arashabadi.github.io/patoq/python-omics.html), [Read R](https://arashabadi.github.io/patoq/r.html) and [Read Bash and Groovy](https://arashabadi.github.io/patoq/bash-groovy.html).
+- A new kind of picture runs code line by line and shows what the computer knows at that moment (`site/figures/code-figures.js`).
+- Notebooks can hold R code, and the ones that need Scanpy install it.
+
 ## 1.4.2, 27 December 2026
 
 - The contributors page explains how to add a lesson, how Mirza thinks, how to name a branch, and which files a tool writes.

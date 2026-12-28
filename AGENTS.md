@@ -69,7 +69,7 @@ When two good things pull against each other, the first one wins:
 | **Change or add code** | `code/<section>.py` | run it → `check-notebooks.py --save <lesson>` → `notebooks.py` → `check-explain.py --add` and fill in the Persian |
 | **A new section** | the same lesson | heading with `{#section}`, picture or terminal, `code/<section>.*`, a checklist in `mirza.json`, a note if it is hard |
 | **A new lesson** | `book/<part>/<next number>-<address>/` | `python3 tools/new-lesson.py 4-fields single-cell "Single cells" "سلول به سلول"` makes the folder with everything in it. Fill in each TODO, then a card on the home page (`book/0-home/1-index/text.qmd`). The contents, the search, the downloads and the notebook find it by themselves |
-| **A picture** | `site/figures/` | it must teach something when it is moved, and work at 360 pixels |
+| **A picture** | `site/figures/` | it must teach something when it is moved, and work at 360 pixels. For code that runs line by line, add a few lines to `code-traces.js` |
 | **The site** | `site/` | try it at 390 and 1440 pixels, `/en/` and `/fa/`, small and large text, day and night |
 | **A release** | see “Versions” | only for the maintainer’s agent, only when asked |
 

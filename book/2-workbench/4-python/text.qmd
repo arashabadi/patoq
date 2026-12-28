@@ -1,0 +1,239 @@
+---
+name: ["Read Python", "پایتون رو بخون"]
+title: "Read Python | پایتون رو بخون"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="sheet"}
+
+# [Can you learn to read Python in half an hour?]{lang=en} [می‌شه توی نیم ساعت خوندن پایتون رو یاد گرفت؟]{lang=fa}
+
+[To read it, yes. Nine ideas carry most of the code that an agent writes for you. You need no background, and you do not have to install anything. Pull the handle under each picture and watch one line at a time.]{lang=en} [خوندنش رو آره. ۹ تا ایده، بیشتر کدی رو می‌سازن که ایجنت برات می‌نویسه. هیچ پیش‌زمینه‌ای لازم نداری و چیزی هم نصب نمی‌کنی. دستگیره زیر هر عکس رو بکش و خط به خط نگاه کن.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="py-names"}
+
+::: {.step v="0"}
+
+## [A name for a value.]{lang=en} [یه اسم برای یه مقدار.]{lang=fa} {#a-name-for-a-value}
+
+[The sign `=` does not mean “is equal”. It means: put the thing on the right under the name on the left. So `count = count + 1` is not nonsense. Python first works out the right side, then keeps the answer under the old name.]{lang=en} [علامت `=` یعنی «مساویه»؟ نه. یعنی چیزی رو که سمت راسته، زیر اسم سمت چپ نگه دار. پس `count = count + 1` حرف عجیبی نیست. پایتون اول سمت راست رو حساب می‌کنه، بعد جواب رو زیر همون اسم می‌ذاره.]{lang=fa}
+
+[Every value has a kind, called its type. Text (`str`) stands in quotation marks. Whole numbers are `int`, numbers with a point are `float`, yes or no is `True` or `False`, and `None` means that there is nothing here.]{lang=en} [هر مقدار یه نوع (type) داره. متن (`str`) بین دو تا نقل قول میاد. عدد صحیح `int` هست، عدد اعشاری `float`، بله و نه می‌شن `True` و `False`، و `None` یعنی اینجا چیزی نیست.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The type decides what a sign does. `4 + 2` is 6, but `"4" + "2"` is the text `42`. A number that came from a file as text is one of the most common reasons why a script behaves strangely. Everything after `#` is a note for people. Python does not read it.]{lang=en} [نوع مقدار تعیین می‌کنه یه علامت چی کار کنه. `4 + 2` می‌شه ۶، ولی `"4" + "2"` می‌شه متن `42`. عددی که از فایل به شکل متن اومده، یکی از رایج‌ترین دلیل‌های رفتار عجیب یه اسکریپته. هر چی بعد از `#` بیاد یادداشتی برای آدم‌هاست و پایتون نمی‌خوندش.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="py-lists"}
+
+::: {.step v="0"}
+
+## [Many things in a row.]{lang=en} [چند تا چیز پشت سر هم.]{lang=fa} {#many-in-a-row}
+
+[Square brackets make a list. To take one thing out, write its place in brackets. Python counts from 0, so `genes[0]` is the first one. `genes[-1]` is the last one.]{lang=en} [کروشه یه فهرست (list) می‌سازه. برای برداشتن یه چیز، جاش رو توی کروشه بنویس. پایتون از صفر می‌شمره، پس `genes[0]` اولیه و `genes[-1]` آخری.]{lang=fa}
+
+[`genes[1:3]` takes a slice: from place 1 up to place 3, without place 3 itself. That looks odd and is practical, because 3 minus 1 tells you how many you get.]{lang=en} [`genes[1:3]` یه برش می‌زنه: از جای ۱ تا جای ۳، بدون خود ۳. عجیبه ولی به درد می‌خوره، چون ۳ منهای ۱ می‌گه چند تا گیرت میاد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[In biology this is a famous trap. A [BED file](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) counts like Python: from 0, without the end. A GTF file counts from 1, with the end. The same three letters are 3 to 6 in one and 4 to 6 in the other. If an agent joins two such files, look for the `- 1`.]{lang=en} [توی زیست‌شناسی این یه تله معروفه. [فایل BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) مثل پایتون می‌شمره: از صفر و بدون آخری. فایل GTF از یک می‌شمره و آخری رو هم حساب می‌کنه. همون سه حرف توی یکی ۳ تا ۶ هست و توی اون یکی ۴ تا ۶. اگه ایجنت دو تا از این فایل‌ها رو به هم وصل کرد، دنبال `- 1` بگرد.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="py-dict"}
+
+::: {.step v="0"}
+
+## [A word and its meaning.]{lang=en} [یه کلمه و معنیش.]{lang=fa} {#a-word-and-its-meaning}
+
+[Curly braces with colons make a dictionary: a word on the left, its meaning on the right. You ask with the word, not with a place. `marker["CD3E"]` gives you `T cell`.]{lang=en} [آکولاد با دو نقطه یه دیکشنری (dictionary) می‌سازه: کلمه سمت چپ، معنیش سمت راست. با خود کلمه می‌پرسی، نه با جاش. `marker["CD3E"]` بهت می‌گه `T cell`.]{lang=fa}
+
+[You meet it everywhere: the settings of a tool, the colours of a plot, the names that turn cluster 3 into “B cell”.]{lang=en} [همه‌جا بهش برمی‌خوری: تنظیم‌های یه ابزار، رنگ‌های یه نمودار، اسم‌هایی که خوشه ۳ رو می‌کنن «سلول B».]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Ask for a word that is not there and Python stops with a `KeyError`. `.get(word, "unknown")` does not stop; it gives you the second thing. That is friendly and dangerous: a misspelled gene then quietly becomes “unknown”. When you see `.get` in an analysis, ask how many were not found.]{lang=en} [اگه کلمه‌ای رو بپرسی که نیست، پایتون با `KeyError` می‌ایسته. `.get(word, "unknown")` نمی‌ایسته و چیز دوم رو می‌ده. هم مهربونه هم خطرناک: ژنی که اسمش غلط نوشته شده بی‌صدا می‌شه «unknown». هر جا توی تحلیل `.get` دیدی، بپرس چند تا پیدا نشدن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="py-loop"}
+
+::: {.step v="0"}
+
+## [Again, and only if.]{lang=en} [دوباره، و فقط اگه.]{lang=fa} {#again-and-only-if}
+
+[`for name in names:` means: do the following once for each. The lines that belong to it are moved to the right. This space is not decoration. In Python it is the grammar: move a line back to the left, and it runs only once, at the end.]{lang=en} [`for name in names:` یعنی کارهای بعدی رو برای هرکدوم یه بار انجام بده. خط‌هایی که مال اونن کمی می‌رن سمت راست. این فاصله تزئینی نیست. توی پایتون خود دستور زبانه: خط رو برگردون سمت چپ، فقط یه بار، آخر کار اجرا می‌شه.]{lang=fa}
+
+[`if` asks a question, and `else` is for everybody who said no. `==` asks “are they equal?”, and a single `=` gives a name.]{lang=en} [`if` یه سوال می‌پرسه و `else` مال اوناییه که گفتن نه. `==` می‌پرسه «برابرن؟» و یه `=` تنها اسم می‌ذاره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Agents like to write such a loop in one line: `[name for name, n in counts.items() if n >= 500]`. Read it from the middle: for each one, if it passes, keep the name. The number 500 is a decision about your data. Who made it, and what did it throw away?]{lang=en} [ایجنت‌ها دوست دارن چنین حلقه‌ای رو توی یه خط بنویسن: `[name for name, n in counts.items() if n >= 500]`. از وسط بخونش: برای هرکدوم، اگه قبول شد، اسمش رو نگه دار. عدد ۵۰۰ یه تصمیم درباره داده توئه. کی گرفتتش و چی رو دور ریخت؟]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="py-function"}
+
+::: {.step v="0"}
+
+## [A recipe with a name.]{lang=en} [یه دستور پخت با اسم.]{lang=fa} {#a-recipe-with-a-name}
+
+[`def` writes a recipe and does not cook. Nothing happens until somebody calls it with brackets: `per_10k(10, 5_000)`. The things in the brackets get the names from the first line. `digits=1` is a default: it counts if you say nothing.]{lang=en} [`def` دستور پخت رو می‌نویسه، ولی نمی‌پزه. تا کسی با پرانتز صداش نکنه خبری نیست: `per_10k(10, 5_000)`. چیزهای توی پرانتز، اسم‌های خط اول رو می‌گیرن. `digits=1` مقدار پیش‌فرضه: اگه چیزی نگی همون حساب می‌شه.]{lang=fa}
+
+[`return` hands the answer back. A function without it does its work and tells nobody; you get `None`.]{lang=en} [`return` جواب رو پس می‌ده. تابعی (function) که نداشته باشدش کارش رو می‌کنه و به کسی نمی‌گه؛ تو `None` می‌گیری.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Names inside a function live only there. That is a gift: you can read one function alone. Begin an unknown script at the bottom, where the functions are called, and go up only to those you need. Look at the defaults first. Many wrong results are a default that did not fit the data.]{lang=en} [اسم‌های داخل یه تابع فقط همون‌جا زنده‌ان. این یه هدیه‌ست: می‌تونی یه تابع رو تنهایی بخونی. اسکریپت ناآشنا رو از پایین شروع کن، جایی که تابع‌ها صدا زده می‌شن، و فقط سراغ اونایی برو که لازم داری. اول پیش‌فرض‌ها رو ببین. خیلی از نتیجه‌های غلط، پیش‌فرضی‌ان که به داده نمی‌خورده.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="py-dot"}
+
+::: {.step v="0"}
+
+## [What does the dot mean?]{lang=en} [نقطه یعنی چی؟]{lang=fa} {#the-dot}
+
+[`import numpy as np` fetches a box of tools and gives it a short name. The dot then says “from”: `np.log2` is the log2 from that box. After a value, the dot asks for something that belongs to it: `counts.mean()`.]{lang=en} [`import numpy as np` یه جعبه ابزار میاره و اسم کوتاهی روش می‌ذاره. بعد نقطه یعنی «از»: `np.log2` یعنی log2 از اون جعبه. بعد از یه مقدار، نقطه چیزی رو می‌خواد که مال خودشه: `counts.mean()`.]{lang=fa}
+
+[Brackets show the difference. `counts.shape` has none: it is something the array knows. `counts.mean()` has them: it is something the array does.]{lang=en} [فرقشون توی پرانتزه. `counts.shape` نداره: چیزیه که آرایه می‌دونه. `counts.mean()` داره: کاریه که آرایه می‌کنه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Long chains look frightening and are only a queue. Read `np.log2(counts).sum()` from left to right: take the logarithm, then add up. Three short names are nearly everywhere in omics: `np` for numbers, `pd` for tables, `sc` for single cells.]{lang=en} [زنجیره‌های بلند ترسناکن ولی فقط یه صفن. `np.log2(counts).sum()` رو از چپ به راست بخون: لگاریتم بگیر، بعد جمع بزن. سه تا اسم کوتاه توی اومیکس تقریبا همه‌جا هست: `np` برای عددها، `pd` برای جدول‌ها و `sc` برای تک‌سلولی.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="py-table"}
+
+::: {.step v="0"}
+
+## [A table, like the one in Excel.]{lang=en} [یه جدول، مثل همون اکسل.]{lang=fa} {#a-table}
+
+[[pandas](https://pandas.pydata.org/docs/user_guide/10min.html) keeps a table, called a DataFrame. `cells["genes"]` is one column. `cells["genes"] > 500` asks every row and gives a column of yes and no. Put that column back into the brackets, and only the rows with yes stay.]{lang=en} [[پانداس (pandas)](https://pandas.pydata.org/docs/user_guide/10min.html) جدول رو نگه می‌داره که بهش می‌گن DataFrame. `cells["genes"]` یه ستونه. `cells["genes"] > 500` از هر سطر می‌پرسه و یه ستون بله و نه می‌ده. همون ستون رو بذار توی کروشه، فقط سطرهای بله می‌مونن.]{lang=fa}
+
+[`&` means “and”, `|` means “or”, and each question needs its own brackets.]{lang=en} [`&` یعنی «و»، `|` یعنی «یا»، و هر سوال پرانتز خودش رو می‌خواد.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[`groupby("donor")` makes one pile for each donor, and what follows is done for each pile. Most analyses are only this: choose rows, make piles, take a number from each. After every filter, print how many rows are left. An agent rarely does that by itself.]{lang=en} [`groupby("donor")` برای هر اهداکننده یه کپه درست می‌کنه و کار بعدی برای هر کپه انجام می‌شه. بیشتر تحلیل‌ها فقط همینن: سطر انتخاب کن، کپه درست کن، از هر کپه یه عدد بگیر. بعد از هر صافی، تعداد سطرهای مونده رو چاپ کن. ایجنت خودش کم این کار رو می‌کنه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="py-error"}
+
+::: {.step v="0"}
+
+## [Read an error from below.]{lang=en} [خطا رو از پایین بخون.]{lang=fa} {#read-the-error-from-below}
+
+[When Python stops, it prints a long text called a traceback. Read the last line first: it says what is wrong. Then go up to the lowest line that is your own file: it says where. The rest is the way that led there.]{lang=en} [وقتی پایتون می‌ایسته، یه متن بلند چاپ می‌کنه که بهش می‌گن traceback. اول خط آخر رو بخون: می‌گه چی خرابه. بعد برو بالا تا پایین‌ترین خطی که از فایل خودته: می‌گه کجا. بقیه‌اش راهیه که به اونجا رسیده.]{lang=fa}
+
+[Four names cover most days. `KeyError`: this word or column is not there. `TypeError`: the wrong kind of value, often text instead of a number. `NameError`: nobody has given this name yet. `IndexError`: the list is shorter than you think.]{lang=en} [چهار تا اسم بیشتر روزها کافیه. `KeyError`: این کلمه یا ستون نیست. `TypeError`: نوع مقدار اشتباهه، خیلی وقت‌ها متن به‌جای عدد. `NameError`: هنوز کسی این اسم رو نذاشته. `IndexError`: فهرست از چیزی که فکر می‌کنی کوتاه‌تره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[An error is the friendly case, because it stops you. Be careful with `try:` and `except: pass`. They tell Python to say nothing and go on. If an agent “repaired” an error in this way, the error is still there. You only stopped hearing it.]{lang=en} [خطا حالت مهربونشه، چون جلوت رو می‌گیره. مواظب `try:` و `except: pass` باش. به پایتون می‌گن هیچی نگو و برو جلو. اگه ایجنت خطا رو این‌جوری «درست» کرد، خطا هنوز هست. تو فقط دیگه صداش رو نمی‌شنوی.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="py-agent"}
+
+::: {.step v="0"}
+
+## [Now read what an agent wrote.]{lang=en} [حالا کد یه ایجنت رو بخون.]{lang=fa} {#read-what-an-agent-wrote}
+
+[The question was: do treated mice have more LYZ? The script runs, there is no error, and it prints 7.75 against 5.25. Would you believe it?]{lang=en} [سوال این بود: موش‌های دارو گرفته LYZ بیشتری دارن؟ اسکریپت اجرا می‌شه، خطایی هم نیست و چاپ می‌کنه ۷٫۷۵ در برابر ۵٫۲۵. باورش می‌کنی؟]{lang=fa}
+
+[Three questions find most problems. What is one row? Here it is a cell, not a mouse. What was thrown away or joined? And which number would have to change to change my mind?]{lang=en} [سه تا سوال بیشتر مشکل‌ها رو پیدا می‌کنه. هر سطر چیه؟ اینجا سلوله، نه موش. چی دور ریخته شده یا به هم وصل شده؟ و کدوم عدد باید عوض بشه تا نظر من عوض بشه؟]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Mouse m1 gave six of the eight treated cells. One mean for each mouse says 9.67 for m1 and 2.00 for m2. The mean of the mice is 5.83, close to the control, and the two treated mice do not agree at all. The code was correct Python. It answered another question.]{lang=en} [موش m1 شش تا از هشت سلول گروه دارو رو داده. میانگین هر موش می‌گه ۹٫۶۷ برای m1 و ۲٫۰۰ برای m2. میانگین موش‌ها ۵٫۸۳ می‌شه، نزدیک گروه شاهد، و دو تا موش دارو گرفته اصلا با هم نمی‌خونن. کد، پایتون درستی بود. فقط به یه سوال دیگه جواب داد.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Try it yourself]{lang=en} [خودت امتحان کن]{lang=fa} {#try}
+
+[Ask an agent for ten lines of Python that count how often each letter occurs in a DNA text. Before you run it, say aloud what each line does. Then ask it what happens with small letters and with N. Was that in the code?]{lang=en} [از یه ایجنت ده خط پایتون بخواه که بشمره هر حرف چند بار توی یه متن دی‌ان‌ای اومده. قبل از اجرا، بلند بگو هر خط چی کار می‌کنه. بعد بپرس با حرف کوچیک و با N چی می‌شه. توی کد بود؟]{lang=fa}
+
+[Ready for more? [Python for omics tables](python-omics.qmd) reads a real single-cell script line by line.]{lang=en} [آماده‌ای بیشتر بخونی؟ [پایتون برای جدول‌های اومیکس](python-omics.qmd) یه اسکریپت واقعی تک‌سلولی رو خط به خط می‌خونه.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [The Python Tutorial](https://docs.python.org/3/tutorial/)
+
+  [Python documentation]{.by}
+
+  [The official one. Chapters 3 to 5 are this page, slower and complete.]{lang=en} [آموزش رسمی. فصل‌های ۳ تا ۵ همین صفحه‌ان، آروم‌تر و کامل.]{lang=fa}
+
+- [Plotting and Programming in Python](https://swcarpentry.github.io/python-novice-gapminder/)
+
+  [Software Carpentry]{.by}
+
+  [A free one-day course that begins with data.]{lang=en} [یه دوره رایگان یک‌روزه که از داده شروع می‌کنه.]{lang=fa}
+
+- [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)
+
+  [pandas documentation]{.by}
+
+  [Tables, with everything you will meet first.]{lang=en} [جدول‌ها، با هر چیزی که اول بهش برمی‌خوری.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/code-figures.js" defer></script><script src="assets/code-traces.js" defer></script><script src="assets/lesson.js" defer></script>
+```

@@ -1,0 +1,187 @@
+---
+name: ["Python for omics", "پایتون برای اومیکس"]
+title: "Python for omics | پایتون برای اومیکس"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="sheet"}
+
+# [The script ran. How do you know that it is right?]{lang=en} [اسکریپت اجرا شد. از کجا می‌دونی درسته؟]{lang=fa}
+
+[This lesson reads the code that agents write for omics tables: arrays, joins, AnnData and the usual Scanpy steps. Each part shows one mistake that gives no error. If Python is new to you, spend half an hour with [Read Python](python.qmd) first.]{lang=en} [این درس کدهایی رو می‌خونه که ایجنت‌ها برای جدول‌های اومیکس می‌نویسن: آرایه، وصل کردن جدول‌ها، AnnData و قدم‌های همیشگی اسکن‌پای. هر بخش یه اشتباه رو نشون می‌ده که هیچ خطایی نمی‌ده. اگه پایتون برات تازه‌ست، اول نیم ساعت [پایتون رو بخون](python.qmd).]{lang=fa}
+
+:::::
+
+::::: {.scene fig="om-axis"}
+
+::: {.step v="0"}
+
+## [Which way does the sum go?]{lang=en} [جمع از کدوم طرف می‌ره؟]{lang=fa} {#rows-and-columns}
+
+[Omics data is a large table of numbers. In Python the habit is: cells in rows, genes in columns. `axis=1` adds along a row and gives one number for each cell. `axis=0` adds down a column and gives one number for each gene.]{lang=en} [داده اومیکس یه جدول بزرگ عدده. توی پایتون رسم اینه: سلول‌ها توی سطر، ژن‌ها توی ستون. `axis=1` در طول سطر جمع می‌زنه و برای هر سلول یه عدد می‌ده. `axis=0` از بالا به پایین جمع می‌زنه و برای هر ژن یه عدد.]{lang=fa}
+
+[`shape` tells you which is which. If you have 3,000 cells and 20,000 genes, `(3000, 20000)` is what you want to see. Print it first, always.]{lang=en} [`shape` می‌گه کدوم کدومه. اگه ۳۰۰۰ سلول و ۲۰ هزار ژن داری، باید `(3000, 20000)` ببینی. همیشه اول همین رو چاپ کن.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[To divide each cell by its own total, the totals must stand as a column: `keepdims=True` does that. Without it NumPy divides each gene by the total of some cell. Usually the sizes do not fit and you get an error. In our small square table they fit, so the answer is simply wrong: the shares add up to 0.9, 0.8 and 1.8.]{lang=en} [برای تقسیم هر سلول بر کل خودش، کل‌ها باید مثل یه ستون بایستن: `keepdims=True` همین کار رو می‌کنه. بدون اون نامپای هر ژن رو بر کل یه سلول دیگه تقسیم می‌کنه. معمولا اندازه‌ها نمی‌خونن و خطا می‌گیری. توی جدول مربعی کوچیک ما می‌خونن، پس جواب فقط غلطه: سهم‌ها می‌شن ۰٫۹، ۰٫۸ و ۱٫۸.]{lang=fa}
+
+[The check is one line: after normalizing, the sum of every cell must be the same.]{lang=en} [بررسیش یه خطه: بعد از نرمال‌سازی، جمع همه سلول‌ها باید یکی باشه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="om-join"}
+
+::: {.step v="0"}
+
+## [Join by name, and count again.]{lang=en} [با اسم وصل کن و دوباره بشمار.]{lang=fa} {#join-by-name}
+
+[Your cells stand in one table, the age of the patients in another. `merge(on="sample")` finds the partner by name. That is good: never join two tables only because their rows happen to stand in the same order.]{lang=en} [سلول‌ها توی یه جدولن و سن بیمارها توی یکی دیگه. `merge(on="sample")` جفت رو با اسم پیدا می‌کنه. این خوبه: هیچ‌وقت دو تا جدول رو فقط چون سطرهاشون اتفاقی به یه ترتیبن به هم نچسبون.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[But here patient s2 stands twice in the second table. So cell c2 is copied: three cells became four. And s3 is missing, so c3 has no age. Both without a word from Python.]{lang=en} [ولی اینجا بیمار s2 توی جدول دوم دو بار اومده. پس سلول c2 کپی می‌شه: سه تا سلول شدن چهار تا. s3 هم نیست، پس c3 سن نداره. هر دو بدون اینکه پایتون چیزی بگه.]{lang=fa}
+
+[Two habits protect you. Print the number of rows before and after. And write `validate="many_to_one"`: many cells, one patient. Then pandas itself stops at a double name.]{lang=en} [دو تا عادت نجاتت می‌ده. تعداد سطرها رو قبل و بعد چاپ کن. و بنویس `validate="many_to_one"`: چند سلول، یه بیمار. اون‌وقت خود پانداس سر اسم تکراری می‌ایسته.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="om-anndata"}
+
+::: {.step v="0"}
+
+## [The box called AnnData.]{lang=en} [جعبه‌ای به اسم AnnData.]{lang=fa} {#the-box-called-anndata}
+
+[[AnnData](https://anndata.readthedocs.io/en/stable/) keeps things together that belong together. `X` is the table of numbers. `obs` says something about each cell, `var` about each gene. Cut the box, and all of them are cut in the same way, so no label can slip.]{lang=en} [[AnnData](https://anndata.readthedocs.io/en/stable/) چیزهایی رو که مال همن کنار هم نگه می‌داره. `X` جدول عددهاست. `obs` درباره هر سلول می‌گه و `var` درباره هر ژن. جعبه رو که ببری، همه‌شون یه‌جور بریده می‌شن و هیچ برچسبی جابه‌جا نمی‌شه.]{lang=fa}
+
+[You cut with `adata[cells, genes]`: first which cells, then which genes.]{lang=en} [با `adata[cells, genes]` می‌بری: اول کدوم سلول‌ها، بعد کدوم ژن‌ها.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The piece is a view, a window on the old box. If you want to change it, take a real one with `.copy()`. And before anything changes `X`, keep the raw numbers: `adata.layers["counts"] = adata.X.copy()`. Many later steps need them. If this line is missing in a script, that is the first thing to repair.]{lang=en} [تکه‌ای که می‌گیری یه view هست، یعنی پنجره‌ای رو به همون جعبه. اگه می‌خوای عوضش کنی، با `.copy()` یکی واقعی بردار. و قبل از اینکه چیزی `X` رو عوض کنه، عددهای خام رو نگه دار: `adata.layers["counts"] = adata.X.copy()`. خیلی از قدم‌های بعدی لازمشون دارن. اگه این خط توی یه اسکریپت نیست، اولین چیزیه که باید درست کنی.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="om-script"}
+
+::: {.step v="0"}
+
+## [The usual script, line by line.]{lang=en} [اسکریپت همیشگی، خط به خط.]{lang=fa} {#the-usual-script}
+
+[Nearly every single-cell analysis in Python has this skeleton, from the [Scanpy tutorial](https://scanpy.readthedocs.io/en/stable/tutorials/basics/clustering.html). Leave out poor cells. Keep the raw counts. Give each cell the same total. Take the logarithm. Choose the genes that differ most. Press them into a few directions with PCA. Find the neighbours. Make groups.]{lang=en} [تقریبا هر تحلیل تک‌سلولی توی پایتون همین اسکلت رو داره که از [آموزش اسکن‌پای](https://scanpy.readthedocs.io/en/stable/tutorials/basics/clustering.html) میاد. سلول‌های ضعیف رو کنار بذار. شمارش خام رو نگه دار. به همه سلول‌ها یه کل یکسان بده. لگاریتم بگیر. ژن‌هایی رو که بیشتر فرق دارن انتخاب کن. با PCA توی چند جهت فشرده‌شون کن. همسایه‌ها رو پیدا کن. گروه بساز.]{lang=fa}
+
+[Our 300 invented cells are of three kinds, and the script finds exactly three groups. With real tissue it is never so clean.]{lang=en} [۳۰۰ سلول ساختگی ما سه نوعن و اسکریپت دقیقا سه گروه پیدا می‌کنه. توی بافت واقعی هیچ‌وقت این‌قدر تمیز نیست.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The order matters. Normalize after the filter, take the logarithm after normalizing. And look at the numbers in brackets: `min_genes`, `n_top_genes`, `n_neighbors`, `resolution`. They are decisions, and an agent often takes them from a tutorial about blood. `resolution` alone decides whether you get five groups or fifteen. So a group is a suggestion of the algorithm, not yet a kind of cell.]{lang=en} [ترتیب مهمه. نرمال‌سازی بعد از صافی، لگاریتم بعد از نرمال‌سازی. و به عددهای توی پرانتز نگاه کن: `min_genes`، `n_top_genes`، `n_neighbors`، `resolution`. این‌ها تصمیمن و ایجنت خیلی وقت‌ها از یه آموزش درباره خون برشون می‌داره. فقط `resolution` تعیین می‌کنه پنج گروه بگیری یا پونزده تا. پس گروه، پیشنهاد الگوریتمه و هنوز یه نوع سلول نیست.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="om-raw"}
+
+::: {.step v="0"}
+
+## [Raw, logged, or logged twice?]{lang=en} [خام، لگاریتمی، یا دو بار لگاریتمی؟]{lang=fa} {#raw-or-not}
+
+[Tools want different numbers. A test for counts, as in DESeq2, wants raw whole numbers. A UMAP wants normalized and logged ones. Give a tool the wrong kind and it usually calculates without a complaint.]{lang=en} [ابزارها عددهای متفاوتی می‌خوان. آزمونی که با شمارش کار می‌کنه، مثل DESeq2، عدد صحیح خام می‌خواد. UMAP عدد نرمال و لگاریتمی می‌خواد. نوع اشتباه رو بهش بدی، معمولا بدون غر زدن حساب می‌کنه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Three questions tell them apart. Are there negative numbers? Then it was scaled. Are all numbers whole? Then it is raw. Does every cell add up to the same total when you undo the logarithm? Then it was logged once.]{lang=en} [سه تا سوال از هم جداشون می‌کنه. عدد منفی داره؟ پس مقیاس‌بندی (scale) شده. همه عددها صحیحن؟ پس خامه. اگه لگاریتم رو برگردونی، جمع همه سلول‌ها یکی می‌شه؟ پس یه بار لگاریتم گرفته شده.]{lang=fa}
+
+[Agents often log a second time, because they cannot see that a file was already logged. The plots still look fine. This small function finds it.]{lang=en} [ایجنت‌ها خیلی وقت‌ها دوباره لگاریتم می‌گیرن، چون نمی‌بینن فایل از قبل لگاریتمی بوده. نمودارها هنوز خوب به نظر میان. این تابع کوچیک پیداش می‌کنه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="om-people"}
+
+::: {.step v="0"}
+
+## [A thousand cells are not a thousand patients.]{lang=en} [هزار تا سلول، هزار تا بیمار نیست.]{lang=fa} {#cells-are-not-patients}
+
+[Ask for the genes that differ between healthy and ill, and many scripts compare all cells with all cells. The numbers become huge and the p-values tiny. But cells of one person are alike, so they are not independent witnesses.]{lang=en} [بگو ژن‌های متفاوت بین سالم و بیمار رو پیدا کن، خیلی از اسکریپت‌ها همه سلول‌ها رو با همه سلول‌ها مقایسه می‌کنن. عددها بزرگ می‌شن و p خیلی ریز. ولی سلول‌های یه آدم شبیه همن، پس شاهدهای مستقلی نیستن.]{lang=fa}
+
+[We invented 500 studies in which the disease does nothing. Counting cells as samples gave a “discovery” in 85% of them. One mean for each person gave 5%, as it should.]{lang=en} [ما ۵۰۰ تا مطالعه ساختیم که بیماری توشون هیچ کاری نمی‌کنه. شمردن سلول‌ها به‌جای نمونه، توی ۸۵٪ اون‌ها یه «کشف» داد. یه میانگین برای هر آدم ۵٪ داد، همون‌طور که باید.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The repair is called pseudobulk: add up the raw counts of each kind of cell for each person, and compare people. [Squair and colleagues](https://doi.org/10.1038/s41467-021-25960-2) showed on real data that this protects from false discoveries. When you read a test in a script, ask only one thing: how many people went in?]{lang=en} [اسم تعمیرش pseudobulk هست: شمارش خام هر نوع سلول رو برای هر آدم جمع بزن و آدم‌ها رو مقایسه کن. [اسکوایر و همکارانش](https://doi.org/10.1038/s41467-021-25960-2) روی داده واقعی نشون دادن این کار جلوی کشف‌های دروغی رو می‌گیره. وقتی توی یه اسکریپت به آزمون رسیدی، فقط یه چیز بپرس: چند تا آدم رفت توش؟]{lang=fa}
+
+:::
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Ask the agent for this]{lang=en} [از ایجنت این رو بخواه]{lang=fa} {#ask}
+
+[You do not have to write the script. You have to ask for the lines that make it possible to check. Copy this into your next request:]{lang=en} [لازم نیست اسکریپت رو خودت بنویسی. باید خط‌هایی رو بخوای که بشه باهاشون بررسیش کرد. این رو توی درخواست بعدیت کپی کن:]{lang=fa}
+
+[“Print the shape after each step and how many cells and genes were lost. Keep the raw counts in a layer. Join tables with validate. Set every random seed. List each number you chose, where it comes from, and what changes if I double it. Compare people, not cells.”]{lang=en} [«بعد از هر قدم shape رو چاپ کن و بگو چند سلول و ژن کم شد. شمارش خام رو توی یه layer نگه دار. جدول‌ها رو با validate وصل کن. برای هر چیز تصادفی seed بذار. هر عددی رو که انتخاب کردی فهرست کن، بگو از کجا اومده و اگه دو برابرش کنم چی عوض می‌شه. آدم‌ها رو مقایسه کن، نه سلول‌ها رو.»]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [Single-cell best practices](https://www.sc-best-practices.org/)
+
+  [Heumos, Schaar and colleagues]{.by}
+
+  [The free book behind most good single-cell scripts.]{lang=en} [کتاب رایگانی که پشت بیشتر اسکریپت‌های خوب تک‌سلولیه.]{lang=fa}
+
+- [Scanpy tutorials](https://scanpy.readthedocs.io/en/stable/tutorials/)
+
+  [Scanpy documentation]{.by}
+
+  [The source of the skeleton on this page.]{lang=en} [منبع اسکلت همین صفحه.]{lang=fa}
+
+- [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2)
+
+  [Squair et al. Nature Communications, 2021]{.by}
+
+  [Why people, and not cells, are the samples.]{lang=en} [چرا نمونه، آدم‌ها هستن نه سلول‌ها.]{lang=fa}
+
+- [NumPy: broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)
+
+  [NumPy documentation]{.by}
+
+  [The rule behind the wrong division in the first part.]{lang=en} [قانونی که پشت تقسیم غلط بخش اوله.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/code-figures.js" defer></script><script src="assets/code-traces.js" defer></script><script src="assets/lesson.js" defer></script>
+```

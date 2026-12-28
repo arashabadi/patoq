@@ -1,0 +1,8 @@
+{
+ "one-word-or-two-sh": "with quotes:    1 file\nwithout quotes: 2 files that nobody made\n$sample mouse 1\nmouse_1\nmouse_1_R2.fastq.gz\n5 signs",
+ "a-careful-script-sh": "good.fastq: 1 reads\nnothing in empty.fastq\nit stopped with number 1\ncount.sh: line 3: 1: give me a FASTQ file\nit stopped with number 1\n--- the same mistake with and without care\n0\ngoes on, number 0\n0\nstopped, number 1",
+ "a-loop-over-samples-sh": "bwa mem -t 4 genome.fa mouse_1_R1.fastq.gz mouse_1_R2.fastq.gz | samtools sort -o mouse_1.bam -\nmouse_2: no partner, left out",
+ "a-small-recipe-in-braces-nf-run": "N E X T F L O W  ~  version 26.10.9\nLaunching `a-small-recipe-in-braces.nf` [romantic_shaw] - revision: 743a4d05ff\nCD3E and 3 genes\n[cd3e, ms4a1, lyz]\n[CD3E, MS4A1]\nmouse_1, paired: true\n[id:mouse_1, paired:true, group:treated]\nzero counts as no\ntwo files",
+ "two-kinds-of-dollar-nf-run": "N E X T F L O W  ~  version 26.10.9\nLaunching `two-kinds-of-dollar.nf` [mighty_mestorf] - revision: c0b41f4a3f\n[1a/7e7756] Submitted process > countReads (1)\nmouse_1 part 1\nmouse_1 part 2",
+ "repair-a-process-nf-run": "N E X T F L O W  ~  version 26.10.9\nLaunching `repair-a-process.nf` [romantic_mcnulty] - revision: 1983ac52bb\n[09/b6485d] Submitted process > countGenes (mouse_1)\n[aa/e0e847] Submitted process > countGenes (mouse_2)\n[5d/5e094b] Submitted process > oneTable\nmouse_1.counts.txt 2\nmouse_2.counts.txt 3"
+}

@@ -1,0 +1,211 @@
+{
+ "notes": {
+  "rows-and-columns+1": {
+   "en": [
+    "Split the restaurant bill by table, not by dish.",
+    "If you divide the price of each dish by the total of some other table, the sums look like money and are nonsense. Afterwards each table must add up to its own bill."
+   ],
+   "fa": [
+    "صورتحساب رستوران رو برای هر میز حساب کن، نه برای هر غذا.",
+    "اگه قیمت هر غذا رو بر کل یه میز دیگه تقسیم کنی، عددها شبیه پولن ولی بی‌معنی. آخرش جمع هر میز باید بشه صورتحساب خودش."
+   ]
+  },
+  "join-by-name+1": {
+   "en": [
+    "Two people named Ali on the guest list, and one Ali at the door. Who gets the present?",
+    "The machine gives one to each Ali and copies the guest. So count the guests before and after, and make the list say each name once."
+   ],
+   "fa": [
+    "توی فهرست مهمون‌ها دو تا علی هست و دم در یه علی. هدیه مال کیه؟",
+    "ماشین به هر علی یکی می‌ده و مهمون رو کپی می‌کنه. پس قبل و بعد مهمون‌ها رو بشمار، و کاری کن هر اسم فقط یه بار توی فهرست باشه."
+   ]
+  },
+  "the-usual-script+1": {
+   "en": [
+    "The recipe says: 180 degrees, 40 minutes. It was written for another oven.",
+    "The steps are good. The numbers are a first try. Open the door and look before you serve it."
+   ],
+   "fa": [
+    "دستور پخت می‌گه ۱۸۰ درجه، ۴۰ دقیقه. برای یه فر دیگه نوشته شده.",
+    "قدم‌ها خوبن. عددها فقط یه شروعن. قبل از اینکه سر میز ببری، در فر رو باز کن و نگاه کن."
+   ]
+  },
+  "cells-are-not-patients": {
+   "en": [
+    "Taste the same soup a thousand times. You still know only one cook.",
+    "To say that cooks in one town use more salt, you need more cooks, not more spoons."
+   ],
+   "fa": [
+    "یه سوپ رو هزار بار بچش. هنوز فقط یه آشپز رو می‌شناسی.",
+    "برای اینکه بگی آشپزهای یه شهر نمک بیشتری می‌ریزن، آشپز بیشتری لازم داری، نه قاشق بیشتر."
+   ]
+  }
+ },
+ "checklist": {
+  "rows-and-columns": {
+   "en": [
+    "The axis tells the direction of a sum.",
+    "Print the shape. Then print one sum for each cell.",
+    "After normalization, all cells must have the same total."
+   ],
+   "fa": [
+    "axis می‌گه جمع از کدوم طرف می‌ره.",
+    "shape رو چاپ کن. بعد جمع هر سلول رو چاپ کن.",
+    "بعد از نرمال‌سازی، کل همه سلول‌ها باید یکی باشه."
+   ]
+  },
+  "join-by-name": {
+   "en": [
+    "A join adds columns. It must not add cells.",
+    "Count the rows. Join with validate. Count again.",
+    "Look for empty values in the new columns."
+   ],
+   "fa": [
+    "وصل کردن، ستون اضافه می‌کنه. نباید سلول اضافه کنه.",
+    "سطرها رو بشمار. با validate وصل کن. دوباره بشمار.",
+    "توی ستون‌های تازه دنبال جای خالی بگرد."
+   ]
+  },
+  "the-box-called-anndata": {
+   "en": [
+    "AnnData keeps the numbers and their labels together.",
+    "Find the line that keeps the raw counts.",
+    "If you do not find it, add it before the first change."
+   ],
+   "fa": [
+    "AnnData عددها و برچسب‌هاشون رو کنار هم نگه می‌داره.",
+    "خطی رو پیدا کن که شمارش خام رو نگه می‌داره.",
+    "اگه نیست، قبل از اولین تغییر اضافه‌اش کن."
+   ]
+  },
+  "the-usual-script": {
+   "en": [
+    "Eight steps turn counts into groups.",
+    "Read each number between brackets. Ask where it comes from.",
+    "Change the resolution. See if your answer stays the same."
+   ],
+   "fa": [
+    "هشت قدم، شمارش‌ها رو به گروه تبدیل می‌کنه.",
+    "هر عدد توی پرانتز رو بخون. بپرس از کجا اومده.",
+    "resolution رو عوض کن. ببین جوابت می‌مونه یا نه."
+   ]
+  },
+  "raw-or-not": {
+   "en": [
+    "Each tool needs one kind of numbers.",
+    "Look for negative numbers. Look for whole numbers.",
+    "Read in the manual which kind the tool needs."
+   ],
+   "fa": [
+    "هر ابزار یه نوع عدد لازم داره.",
+    "دنبال عدد منفی بگرد. دنبال عدد صحیح بگرد.",
+    "توی راهنما بخون ابزار کدوم نوع رو می‌خواد."
+   ]
+  },
+  "cells-are-not-patients": {
+   "en": [
+    "The sample is the person, not the cell.",
+    "Find the test in the script. Count the people in it.",
+    "If the script compares cells, add up the counts for each person first."
+   ],
+   "fa": [
+    "نمونه یعنی آدم، نه سلول.",
+    "آزمون رو توی اسکریپت پیدا کن. آدم‌های توش رو بشمار.",
+    "اگه سلول‌ها رو مقایسه می‌کنه، اول شمارش هر آدم رو جمع بزن."
+   ]
+  },
+  "ask": {
+   "en": [
+    "A good request makes the result easy to check.",
+    "Copy the text. Add your own question.",
+    "Check that the script prints each number you asked for."
+   ],
+   "fa": [
+    "درخواست خوب، بررسی نتیجه رو راحت می‌کنه.",
+    "متن رو کپی کن. سوال خودت رو اضافه کن.",
+    "ببین اسکریپت همه عددهایی رو که خواستی چاپ می‌کنه یا نه."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "Twenty thousand genes, three thousand cells, one coffee.",
+   "fa": "بیست هزار ژن، سه هزار سلول، یه قهوه!"
+  },
+  "rows-and-columns": {
+   "en": "I always add in the direction of the fridge.",
+   "fa": "من همیشه به سمت یخچال جمع می‌زنم!"
+  },
+  "join-by-name": {
+   "en": "I joined two guest lists. Now I have two uncles.",
+   "fa": "دو تا فهرست مهمون رو وصل کردم. حالا دو تا عمو دارم!"
+  },
+  "the-box-called-anndata": {
+   "en": "A box with labels on every side. My mother would like it.",
+   "fa": "جعبه‌ای که همه‌جاش برچسب داره. مامانم عاشقش می‌شه!"
+  },
+  "the-usual-script": {
+   "en": "Everybody uses this script. That is a reason to read it.",
+   "fa": "همه از این اسکریپت استفاده می‌کنن. همین دلیل خوبیه که بخونیش!"
+  },
+  "raw-or-not": {
+   "en": "Logged twice. Like tea boiled twice: it looks like tea.",
+   "fa": "دو بار لگاریتم! مثل چایی دوبار جوشیده: شبیه چاییه، فقط شبیه!"
+  },
+  "cells-are-not-patients": {
+   "en": "I have one opinion, but in a thousand cells.",
+   "fa": "من یه نظر دارم، ولی توی هزار تا سلول!"
+  },
+  "end": {
+   "en": "Now you may ask the agent difficult questions.",
+   "fa": "حالا می‌تونی از ایجنت سوال‌های سخت بپرسی!"
+  }
+ },
+ "questions": [
+  {
+   "section": "join-by-name",
+   "en": [
+    "You join 3,000 cells with a table of patients. Now there are 3,400 cells. Why?",
+    "A patient stands twice in the table",
+    "The cells divided",
+    "pandas is broken"
+   ],
+   "fa": [
+    "۳۰۰۰ سلول رو به جدول بیمارها وصل می‌کنی و می‌شن ۳۴۰۰ تا. چرا؟",
+    "یه بیمار دو بار توی جدوله",
+    "سلول‌ها تقسیم شدن",
+    "پانداس خرابه"
+   ]
+  },
+  {
+   "section": "raw-or-not",
+   "en": [
+    "A table has only whole numbers from 0 up. What is it?",
+    "Raw counts",
+    "Logged values",
+    "Scaled values"
+   ],
+   "fa": [
+    "یه جدول فقط عدد صحیح از صفر به بالا داره. این چیه؟",
+    "شمارش خام",
+    "عدد لگاریتمی",
+    "عدد مقیاس‌بندی‌شده"
+   ]
+  },
+  {
+   "section": "cells-are-not-patients",
+   "en": [
+    "Three healthy and three ill people, 200 cells each. How many samples do you compare?",
+    "Six",
+    "1,200",
+    "200"
+   ],
+   "fa": [
+    "سه آدم سالم و سه بیمار، هرکدوم ۲۰۰ سلول. چند تا نمونه رو مقایسه می‌کنی؟",
+    "شش تا",
+    "۱۲۰۰ تا",
+    "۲۰۰ تا"
+   ]
+  }
+ ]
+}

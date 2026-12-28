@@ -45,6 +45,9 @@ single() { # file, name
     *.py)
         [ -x "$py" ] || { no "$name" "no patoq-python room"; return; }
         out=$(cd "$work" && nice -n 15 "$py" "$root/$file" 2>&1); code=$? ;;
+    *.R)
+        command -v R > /dev/null || { no "$name" "no R on this computer"; return; }
+        out=$(cd "$work" && nice -n 15 R --no-echo --vanilla < "$root/$file" 2>&1); code=$? ;;
     *.sh)
         needs "$file" docker && { no "$name" "needs Docker"; return; }
         needs "$file" "sbatch\|SBATCH" && { no "$name" "needs a cluster"; return; }

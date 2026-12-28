@@ -22,7 +22,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install numpy==2.2.* nbclient==0.10.* ipykernel==6.29.* nbformat
+      - run: pip install numpy==2.2.* pandas==2.2.* nbclient==0.10.* ipykernel==6.29.* nbformat
+      - name: R, for the lesson on it
+        run: command -v R || sudo apt-get install -y --no-install-recommends r-base-core
       - name: Run every notebook
         run: python tools/check-notebooks.py
       - name: Make the changes of the experiments, and see that they do what we say

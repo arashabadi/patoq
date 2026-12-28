@@ -1,0 +1,193 @@
+---
+name: ["Read Bash and Groovy", "بش و گرووی رو بخون"]
+title: "Read Bash and Groovy | بش و گرووی رو بخون"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.opener symbol="sheet"}
+
+# [Why are there two kinds of dollar sign?]{lang=en} [چرا دو جور علامت دلار داریم؟]{lang=fa}
+
+[Python and R calculate. Bash starts the big tools and moves files, and Groovy is the language in which Nextflow is written. Agents mix the two in one file, and that is where most of the strange mistakes live. If the black window is new to you, begin with [the terminal](terminal.qmd).]{lang=en} [پایتون و R حساب می‌کنن. بش ابزارهای بزرگ رو راه می‌اندازه و فایل‌ها رو جابه‌جا می‌کنه، و گرووی زبانیه که نکست فلو باهاش نوشته می‌شه. ایجنت‌ها این دو تا رو توی یه فایل قاطی می‌کنن و بیشتر اشتباه‌های عجیب همون‌جان. اگه پنجره سیاه برات تازه‌ست، از [ترمینال](terminal.qmd) شروع کن.]{lang=fa}
+
+:::::
+
+::::: {.scene fig="sh-words"}
+
+::: {.step v="0"}
+
+## [One word, or two?]{lang=en} [یه کلمه، یا دو تا؟]{lang=fa} {#one-word-or-two}
+
+[In Bash `sample="mouse 1"` gives a name, without spaces around the `=`. The dollar asks for the value: `$sample`. Bash then cuts the line at every space. So `ls $sample.txt` looks for two files, `mouse` and `1.txt`, that nobody made.]{lang=en} [توی بش `sample="mouse 1"` اسم می‌ذاره، بدون فاصله دور `=`. دلار مقدار رو می‌خواد: `$sample`. بعد بش خط رو سر هر فاصله می‌بره. پس `ls $sample.txt` دنبال دو تا فایل می‌گرده، `mouse` و `1.txt`، که هیچ‌کس نساخته.]{lang=fa}
+
+[Double quotes hold it together: `"$sample.txt"`. Single quotes go further: nothing inside is replaced, so `'$sample'` stays a dollar and a word.]{lang=en} [نقل قول دوتایی کنار هم نگهش می‌داره: `"$sample.txt"`. نقل قول تکی جلوتر می‌ره: هیچی داخلش عوض نمی‌شه، پس `'$sample'` همون دلار و کلمه می‌مونه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Three short forms are in nearly every script. `${name%_R1.fastq.gz}` cuts an ending off. `${name/_R1/_R2}` changes one part for another. `$(command)` runs a command and puts its answer there. Paste any script into [ShellCheck](https://www.shellcheck.net/) and it shows you the missing quotes.]{lang=en} [سه تا شکل کوتاه تقریبا توی هر اسکریپتی هست. `${name%_R1.fastq.gz}` یه ته رو می‌بره. `${name/_R1/_R2}` یه تکه رو با یکی دیگه عوض می‌کنه. `$(command)` یه دستور رو اجرا می‌کنه و جوابش رو همون‌جا می‌ذاره. هر اسکریپتی رو توی [ShellCheck](https://www.shellcheck.net/) بچسبون، نقل قول‌های جاافتاده رو نشونت می‌ده.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="sh-careful"}
+
+::: {.step v="0"}
+
+## [A script that stops in time.]{lang=en} [اسکریپتی که به‌موقع می‌ایسته.]{lang=fa} {#a-careful-script}
+
+[Bash has a bad habit: when a command fails, it goes on with the next one. `set -euo pipefail` at the top changes that. `-e` stops at an error, `-u` stops at a name that nobody gave, and `pipefail` also notices an error in the middle of a pipe.]{lang=en} [بش یه عادت بد داره: وقتی یه دستور خراب می‌شه، می‌ره سراغ بعدی. `set -euo pipefail` اول فایل این رو عوض می‌کنه. `-e` سر خطا می‌ایسته، `-u` سر اسمی که کسی نذاشته، و `pipefail` خطای وسط لوله رو هم می‌بینه.]{lang=fa}
+
+[Without it, our script counted the lines of a file that does not exist, printed 0 and went on. A zero that looks like a result.]{lang=en} [بدون اون، اسکریپت ما خط‌های فایلی رو شمرد که وجود نداره، چاپ کرد ۰ و رفت جلو. صفری که شبیه نتیجه‌ست.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[`$1` is the first word after the name of the script, `${2:-1}` the second one or else 1. Inside `[ ]` stands a question: `-s` asks if a file has something in it, `-f` if it exists. Every program ends with a number: 0 is good, anything else is trouble. `&&` goes on after a 0, `||` after trouble. So `|| true` at the end of a line means: I do not want to hear about it. Ask why.]{lang=en} [`$1` اولین کلمه بعد از اسم اسکریپته، `${2:-1}` دومی یا اگه نبود ۱. داخل `[ ]` یه سوال هست: `-s` می‌پرسه فایل چیزی توش داره، `-f` می‌پرسه اصلا هست. هر برنامه با یه عدد تموم می‌شه: ۰ یعنی خوب، هر چیز دیگه یعنی دردسر. `&&` بعد از ۰ می‌ره جلو و `||` بعد از دردسر. پس `|| true` ته یه خط یعنی: نمی‌خوام چیزی درباره‌اش بشنوم. بپرس چرا.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="sh-loop"}
+
+::: {.step v="0"}
+
+## [The same work for every sample.]{lang=en} [همون کار برای همه نمونه‌ها.]{lang=fa} {#a-loop-over-samples}
+
+[This loop is in thousands of scripts. The star finds every file that ends in `_R1.fastq.gz`. The name of the sample is what remains when you cut the ending off, and the name of the second file is built from it.]{lang=en} [این حلقه توی هزاران اسکریپته. ستاره همه فایل‌هایی رو پیدا می‌کنه که آخرشون `_R1.fastq.gz` هست. اسم نمونه همونه که بعد از بریدن ته می‌مونه و اسم فایل دوم از روی اون ساخته می‌شه.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Mouse 2 has no partner. A careful loop says so and goes on with the next one. A careless one starts the tool with a file that is not there.]{lang=en} [موش ۲ جفت نداره. حلقه با دقت این رو می‌گه و می‌ره سراغ بعدی. حلقه بی‌دقت ابزار رو با فایلی راه می‌اندازه که وجود نداره.]{lang=fa}
+
+[Before you run a loop that an agent wrote, put `echo` in front of the real command. Then it only prints what it would do. Read two of the lines, and take `echo` away. Do this always when you see `rm`.]{lang=en} [قبل از اجرای حلقه‌ای که ایجنت نوشته، جلوی دستور اصلی `echo` بذار. اون‌وقت فقط چاپ می‌کنه چی کار می‌خواد بکنه. دو تا از خط‌ها رو بخون و بعد `echo` رو بردار. هر وقت `rm` دیدی، همیشه همین کار رو بکن.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="nf-braces"}
+
+::: {.step v="0"}
+
+## [Braces that hold a small recipe.]{lang=en} [آکولادی که یه دستور پخت کوچیک توشه.]{lang=fa} {#a-small-recipe-in-braces}
+
+[Groovy looks new and is mostly familiar. `def` gives a name. `['CD3E', 'LYZ']` is a list and counts from 0. `[id: 'mouse_1', paired: true]` is a map, the dictionary of Python, and `sample.id` asks it.]{lang=en} [گرووی تازه به نظر میاد ولی بیشترش آشناست. `def` اسم می‌ذاره. `['CD3E', 'LYZ']` یه فهرسته و از صفر می‌شمره. `[id: 'mouse_1', paired: true]` یه map هست، همون دیکشنری پایتون، و `sample.id` ازش می‌پرسه.]{lang=fa}
+
+[New is the closure: `{ gene -> gene.toLowerCase() }`. A small recipe in braces. What goes in stands before the arrow, what comes out stands after it. `.collect { … }` does it to each one, and `.findAll { … }` keeps those that say yes.]{lang=en} [چیز تازه‌اش closure هست: `{ gene -> gene.toLowerCase() }`. یه دستور پخت کوچیک توی آکولاد. چیزی که می‌ره تو قبل از فلشه و چیزی که درمیاد بعدش. `.collect { … }` روی هرکدوم انجامش می‌ده و `.findAll { … }` اونایی رو نگه می‌داره که می‌گن بله.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Two short forms: `a ? b : c` means “if a, then b, or else c”, and `a ?: b` means “a, or else b”. Careful with the second: for Groovy, 0 and an empty text also count as no. So `reads ?: 'unknown'` turns a sample with 0 reads into an unknown one.]{lang=en} [دو تا شکل کوتاه: `a ? b : c` یعنی «اگه a، پس b، وگرنه c» و `a ?: b` یعنی «a، وگرنه b». مواظب دومی باش: برای گرووی صفر و متن خالی هم یعنی نه. پس `reads ?: 'unknown'` نمونه‌ای رو که ۰ خوانش داره می‌کنه نامعلوم.]{lang=fa}
+
+[In a Nextflow file you see closures after `.map`, `.filter` and `.branch`. They work on what flows through a [channel](nextflow-channels.qmd).]{lang=en} [توی فایل نکست فلو، closure رو بعد از `.map`، `.filter` و `.branch` می‌بینی. روی چیزی کار می‌کنن که توی [کانال](nextflow-channels.qmd) جریان داره.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="nf-dollar"}
+
+::: {.step v="0"}
+
+## [Whose dollar is it?]{lang=en} [این دلار مال کیه؟]{lang=fa} {#two-kinds-of-dollar}
+
+[Between the three quotes of a Nextflow process stands a Bash script. But Nextflow reads it first and fills in its own names. `${sample}` belongs to Nextflow: it is replaced before Bash starts. `\${part}` has a backslash. It says “not yours”, and Nextflow leaves it for Bash.]{lang=en} [بین سه تا نقل قول یه process توی نکست فلو، یه اسکریپت بش هست. ولی اول نکست فلو می‌خوندش و اسم‌های خودش رو پر می‌کنه. `${sample}` مال نکست فلوئه: قبل از شروع بش جاش پر می‌شه. `\${part}` یه بک‌اسلش داره. می‌گه «مال تو نیست» و نکست فلو برای بش نگهش می‌داره.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[Forget the backslash and Nextflow stops with `part is not defined`. That is the good case. If both languages know the name, nobody complains and you get the wrong value.]{lang=en} [بک‌اسلش رو یادت بره، نکست فلو می‌ایسته و می‌گه `part is not defined`. این حالت خوبشه. اگه هر دو زبان اون اسم رو بشناسن، کسی غر نمی‌زنه و مقدار اشتباه می‌گیری.]{lang=fa}
+
+[To see what Bash really got, open `.command.sh` in the [folder of the task](nextflow-build.qmd). There all gaps are filled. It is the best place to look when a process fails.]{lang=en} [برای دیدن اینکه بش واقعا چی گرفته، `.command.sh` رو توی [پوشه همون کار](nextflow-build.qmd) باز کن. اونجا همه جاهای خالی پر شدن. وقتی یه process خراب می‌شه، بهترین جا برای نگاه کردنه.]{lang=fa}
+
+:::
+
+:::::
+
+::::: {.scene fig="nf-repair"}
+
+::: {.step v="0"}
+
+## [Repair what an agent wrote.]{lang=en} [چیزی رو که ایجنت نوشته درست کن.]{lang=fa} {#repair-a-process}
+
+[Read a process from outside to inside. `input:` says what goes in, `output:` what comes out, `script:` how. In the first version every sample wrote a file called `counts.txt`. With one sample that worked. With two, Nextflow stopped at the next step: `input file name collision`.]{lang=en} [یه process رو از بیرون به داخل بخون. `input:` می‌گه چی می‌ره تو، `output:` چی درمیاد و `script:` چطوری. توی نسخه اول هر نمونه فایلی به اسم `counts.txt` می‌نوشت. با یه نمونه کار می‌کرد. با دو تا، نکست فلو سر قدم بعدی ایستاد: `input file name collision`.]{lang=fa}
+
+:::
+
+::: {.step v="1"}
+
+[The repair is two words in two places: the name of the sample goes into the output and into the script. The two must agree, letter by letter. A small map called `meta` travels with each file and remembers whose it is. The community pipelines of [nf-core](https://nf-co.re/docs/) do it in the same way.]{lang=en} [تعمیرش یه تغییر کوچیک توی دو جاست: اسم نمونه می‌ره توی output و توی script. این دو باید حرف به حرف یکی باشن. یه map کوچیک به اسم `meta` همراه هر فایل سفر می‌کنه و یادشه مال کیه. پایپ‌لاین‌های [nf-core](https://nf-co.re/docs/) هم همین کار رو می‌کنن.]{lang=fa}
+
+[So test an agent's pipeline with two samples, never with one.]{lang=en} [پس پایپ‌لاین ایجنت رو با دو تا نمونه امتحان کن، هیچ‌وقت با یکی.]{lang=fa}
+
+:::
+
+:::::
+
+<!-- experiments -->
+
+::::: {.plain}
+
+## [Which language is this?]{lang=en} [این کدوم زبانه؟]{lang=fa} {#which-language}
+
+| | [Signs]{lang=en} [نشونه‌ها]{lang=fa} | [How it looks]{lang=en} [قیافه‌اش]{lang=fa} |
+| --- | --- | --- |
+| Python | `def f(x):`, `import`, `None` | [Colons, and space at the start of a line]{lang=en} [دو نقطه، و فاصله اول خط]{lang=fa} |
+| R | `<-`, `library()`, `$`, `~` | [Arrows and a dollar inside a name]{lang=en} [فلش، و دلار وسط اسم]{lang=fa} |
+| Bash | `$name`, `fi`, `done` | [A dollar in front, blocks end with a word]{lang=en} [دلار اول اسم، بسته شدن با یه کلمه]{lang=fa} |
+| Groovy | `{ x -> … }`, `def`, `[id: 1]` | [Braces with an arrow]{lang=en} [آکولاد با یه فلش]{lang=fa} |
+| Nextflow | `process`, `workflow`, `channel` | [Groovy outside, Bash between three quotes]{lang=en} [بیرونش گرووی، بین سه تا نقل قول بش]{lang=fa} |
+
+[Now open any script an agent gave you and find one line that you do not understand. Ask it: “What does this line do, what goes in, what comes out, and what happens if I remove it?” Then remove it and see.]{lang=en} [حالا یکی از اسکریپت‌هایی رو که ایجنت بهت داده باز کن و یه خط پیدا کن که نمی‌فهمی. ازش بپرس: «این خط چی کار می‌کنه، چی می‌ره تو، چی درمیاد و اگه برش دارم چی می‌شه؟» بعد برش دار و ببین.]{lang=fa}
+
+:::::
+
+::::: {.plain .papers}
+
+## [Read the source]{lang=en} [منبع رو بخون]{lang=fa} {#papers}
+
+- [The Missing Semester: Shell tools and scripting](https://missing.csail.mit.edu/2020/shell-tools/)
+
+  [MIT]{.by}
+
+  [One lecture with everything a working person needs from Bash.]{lang=en} [یه جلسه، با هر چیزی که یه آدم اهل کار از بش لازم داره.]{lang=fa}
+
+- [ShellCheck](https://www.shellcheck.net/)
+
+  [ShellCheck]{.by}
+
+  [Paste a script and see its mistakes explained.]{lang=en} [اسکریپت رو بچسبون و اشتباه‌هاش رو با توضیح ببین.]{lang=fa}
+
+- [Closures](https://groovy-lang.org/closures.html)
+
+  [Apache Groovy documentation]{.by}
+
+  [Long and exact. The first two parts are enough.]{lang=en} [بلند و دقیق. دو بخش اولش کافیه.]{lang=fa}
+
+- [Nextflow scripts](https://docs.seqera.io/nextflow/script)
+
+  [Nextflow documentation]{.by}
+
+  [What Nextflow takes from Groovy, and what it does in its own way.]{lang=en} [اینکه نکست فلو چی رو از گرووی گرفته و چی رو به سبک خودش انجام می‌ده.]{lang=fa}
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/code-figures.js" defer></script><script src="assets/code-traces.js" defer></script><script src="assets/lesson.js" defer></script>
+```

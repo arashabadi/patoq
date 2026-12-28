@@ -314,3 +314,7 @@ html[data-size='small'] { font-size: 15px; } html[data-size='large'] { font-size
 @media (max-width: 810px) { :root { --head: 66px; } .bk-tools :is(.bk-people, .bk-github) { display: none !important; } .bk-head a, .bk-head button { font-size: 15.5px; } .bk-tools { gap: 2px; } .bk-tools .bk-icon, .bk-tools .bk-aa { min-width: 40px; width: 40px; } }
 @media (max-width: 370px) { .bk-head { gap: 10px; padding-inline: 12px; } .bk-head .bk-brand { font-size: 19px; } .bk-head .bk-brand b { font-size: 19px; } .bk-head a, .bk-head button { font-size: 14.5px; } .bk-tools .bk-icon, .bk-tools .bk-aa { min-width: 34px; width: 34px; } }
 @media (max-height: 560px) { :root { --head: 54px; } .scene-pic:not(.big) > svg { aspect-ratio: auto; height: calc(100svh - var(--head) - var(--ground) - 1rem); min-height: 13rem; } }
+/* A table of code on a phone: smaller signs and less air, so that all columns are seen at once */
+@media (max-width: 640px) { #living-book .plain table td, #living-book .plain table th { padding-inline: 5px; } #living-book .plain table code { font-size: .8em; padding-inline: 4px; } }
+/* Code reads from left to right in a Persian line too: without this a lone <- would be drawn as -> */
+#living-book code { direction: ltr; unicode-bidi: isolate; }
