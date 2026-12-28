@@ -1,49 +1,190 @@
 {
- "# The wall: read the mark, place the brick, take the next one": "دیوار رو بساز: نشونه رو بخون، آجر رو بذار، بعدی رو بردار.",
- "pile = [(\"lion\", 3), (\"flower\", 1), (\"archer\", 4), (\"wing\", 2), (\"broken\", None)]": "کپه آجرها، هرکدوم با شماره‌اش. یکی هم نشونه نداره، طفلک.",
- "wall, aside = {}, []": "یه دیوار خالی، و یه گوشه برای آجرهای بی‌نشونه.",
- "for brick, mark in pile:": "آجرها رو یکی‌یکی بردار.",
- "if mark is None:": "نشونه نداره؟",
- "aside.append(brick)": "بذارش کنار، بعدا فکرش رو می‌کنیم.",
- "wall[mark] = brick": "نشونه داره؟ بذارش سر جای خودش.",
- "print([wall[m] for m in sorted(wall)], \"aside:\", aside)": "دیوار رو به ترتیب نشون بده، با کنارگذاشته‌ها.",
- "# The same idea in biology: the share of G and C in a DNA text": "همین فکر توی زیست‌شناسی: سهم G و C توی یه متن دی‌ان‌ای.",
- "def gc_share(seq):": "ابزارمون یه متن می‌گیره.",
- "known = [letter for letter in seq.upper() if letter in \"ACGT\"]": "فقط حرف‌های شناخته‌شده رو نگه دار؛ N یعنی «نمی‌دونم».",
- "if not known:                   # an empty text, or only N": "هیچی نموند؟ یعنی متن خالی بود یا همه‌اش N.",
- "return sum(letter in \"GC\" for letter in known) / len(known)": "G و C ها رو بشمار و تقسیم بر کل کن.",
- "for seq in (\"GATTACA\", \"GGNNCC\", \"\"):": "سه تا امتحان، یکیش هم عمدا خالی.",
- "print(repr(seq), gc_share(seq))": "متن و سهمش رو چاپ کن.",
- "def one_by_one(names, wanted):": "راه اول: یکی‌یکی بگرد، مثل گشتن دنبال کلید.",
- "for looks, name in enumerate(names, 1):": "از اولین اسم شروع کن و نگاه‌ها رو بشمار.",
- "if name == wanted:": "خودشه؟",
- "return looks": "بگو چند بار نگاه کردی.",
- "def halving(names, wanted):": "راه دوم: هر بار فهرست رو نصف کن.",
- "low, high, looks = 0, len(names) - 1, 0": "از سر تا ته فهرست، و هنوز صفر سوال.",
- "while low < high:": "تا وقتی بیشتر از یه اسم مونده:",
- "middle = (low + high) // 2": "وسط فهرست رو پیدا کن.",
- "looks += 1                  # one question: is it after the middle?": "یه سوال بپرس: بعد از وسطه؟",
- "if wanted > names[middle]:": "اگه آره،",
- "low = middle + 1": "نیمه اول رو بنداز دور.",
- "high = middle": "اگه نه، نیمه دوم رو بنداز دور.",
- "return looks if names[low] == wanted else None": "پیداش کردیم؟ تعداد سوال‌ها رو بگو.",
- "for size in (1024, 1_000_000):": "یه بار با هزار و خرده‌ای اسم، یه بار با یه میلیون.",
- "names = [f\"gene_{i:07}\" for i in range(size)]       # already sorted": "اسم‌های مرتب بساز؛ بدون مرتب بودن این ترفند کار نمی‌کنه.",
- "most = max(halving(names, names[0]), halving(names, names[-1]))": "بدترین حالت رو بردار: اولین و آخرین اسم.",
- "print(f\"{size:,} names: up to {one_by_one(names, names[-1]):,} looks, or {most} questions\")": "مقایسه کن: یه میلیون نگاه، یا فقط ۲۰ سوال!",
- "# A safe place: a new, empty folder": "یه جای امن: پوشه تازه و خالی.",
- "cd \"$(mktemp -d)\"": "یه پوشه موقت بساز و برو توش.",
- "echo \"threshold = 10\" > settings.txt": "تنظیم رو توی فایل بنویس: آستانه ۱۰.",
- "git add settings.txt": "فایل رو برای عکس گرفتن آماده کن.",
- "git commit -qm \"Start with threshold 10\"": "عکس بگیر و بگو این چیه.",
- "# Try an idea on its own road": "یه فکر تازه رو توی جاده خودش امتحان کن.",
- "git switch -qc stricter": "جاده stricter رو بساز و برو توش.",
- "echo \"threshold = 20\" > settings.txt": "آستانه رو بکن ۲۰.",
- "git commit -qam \"Use 20, because 10 keeps empty drops\"": "عکس دوم، با دلیلش. «چون» رو همیشه بنویس!",
- "# Back to the main road: the file is the old one again": "برگرد جاده اصلی: فایل دوباره همون قدیمیه.",
- "cat settings.txt": "فایل رو نشون بده. دیدی؟ باز ۱۰ شد.",
- "# The idea worked, so join the roads": "فکرمون جواب داد، پس جاده‌ها رو یکی کن.",
- "git merge -q stricter": "جاده stricter رو بیار توی main.",
- "# See every step, and read an old version without changing anything": "همه قدم‌ها رو ببین، و نسخه قدیمی رو بدون دست‌زدن بخون.",
- "git show HEAD~1:settings.txt": "فایل تنظیمات، یه قدم قبل‌تر. ماشین زمان واقعی!"
+ "# The wall: read the mark, place the brick, take the next one": [
+  "Build the wall: read the mark, place the brick, take the next one.",
+  "دیوار رو بساز: نشونه رو بخون، آجر رو بذار، بعدی رو بردار."
+ ],
+ "pile = [(\"lion\", 3), (\"flower\", 1), (\"archer\", 4), (\"wing\", 2), (\"broken\", None)]": [
+  "The pile of bricks, each with its number. One has no mark, poor thing.",
+  "کپه آجرها، هرکدوم با شماره‌اش. یکی هم نشونه نداره، طفلک."
+ ],
+ "wall, aside = {}, []": [
+  "An empty wall, and a corner for bricks without a mark.",
+  "یه دیوار خالی، و یه گوشه برای آجرهای بی‌نشونه."
+ ],
+ "for brick, mark in pile:": [
+  "Pick up the bricks one by one.",
+  "آجرها رو یکی‌یکی بردار."
+ ],
+ "if mark is None:": [
+  "No mark on it?",
+  "نشونه نداره؟"
+ ],
+ "aside.append(brick)": [
+  "Put it aside, we will think about it later.",
+  "بذارش کنار، بعدا فکرش رو می‌کنیم."
+ ],
+ "wall[mark] = brick": [
+  "It has a mark? Then put it in its place.",
+  "نشونه داره؟ بذارش سر جای خودش."
+ ],
+ "print([wall[m] for m in sorted(wall)], \"aside:\", aside)": [
+  "Show the wall in order, and what we put aside.",
+  "دیوار رو به ترتیب نشون بده، با کنارگذاشته‌ها."
+ ],
+ "# The same idea in biology: the share of G and C in a DNA text": [
+  "The same idea in biology: how much of a DNA text is G and C?",
+  "همین فکر توی زیست‌شناسی: سهم G و C توی یه متن دی‌ان‌ای."
+ ],
+ "def gc_share(seq):": [
+  "Our tool takes one text.",
+  "ابزارمون یه متن می‌گیره."
+ ],
+ "known = [letter for letter in seq.upper() if letter in \"ACGT\"]": [
+  "Keep only the letters we know. N means “I do not know”.",
+  "فقط حرف‌های شناخته‌شده رو نگه دار؛ N یعنی «نمی‌دونم»."
+ ],
+ "if not known:                   # an empty text, or only N": [
+  "Nothing left? Then the text was empty, or it was all N.",
+  "هیچی نموند؟ یعنی متن خالی بود یا همه‌اش N."
+ ],
+ "return sum(letter in \"GC\" for letter in known) / len(known)": [
+  "Count the Gs and Cs and divide by all of them.",
+  "G و C ها رو بشمار و تقسیم بر کل کن."
+ ],
+ "for seq in (\"GATTACA\", \"GGNNCC\", \"\"):": [
+  "Three tests, and one of them is empty on purpose.",
+  "سه تا امتحان، یکیش هم عمدا خالی."
+ ],
+ "print(repr(seq), gc_share(seq))": [
+  "Print the text and its share.",
+  "متن و سهمش رو چاپ کن."
+ ],
+ "def one_by_one(names, wanted):": [
+  "The first way: one after the other, like looking for your keys.",
+  "راه اول: یکی‌یکی بگرد، مثل گشتن دنبال کلید."
+ ],
+ "for looks, name in enumerate(names, 1):": [
+  "Start at the first name and count every look.",
+  "از اولین اسم شروع کن و نگاه‌ها رو بشمار."
+ ],
+ "if name == wanted:": [
+  "Is this the one?",
+  "خودشه؟"
+ ],
+ "return looks": [
+  "Say how many looks it took.",
+  "بگو چند بار نگاه کردی."
+ ],
+ "def halving(names, wanted):": [
+  "The second way: cut the list in half each time.",
+  "راه دوم: هر بار فهرست رو نصف کن."
+ ],
+ "low, high, looks = 0, len(names) - 1, 0": [
+  "From the top of the list to the bottom, with zero questions so far.",
+  "از سر تا ته فهرست، و هنوز صفر سوال."
+ ],
+ "while low < high:": [
+  "As long as more than one name is left:",
+  "تا وقتی بیشتر از یه اسم مونده:"
+ ],
+ "middle = (low + high) // 2": [
+  "find the middle of the list.",
+  "وسط فهرست رو پیدا کن."
+ ],
+ "looks += 1                  # one question: is it after the middle?": [
+  "Ask one question: does it come after the middle?",
+  "یه سوال بپرس: بعد از وسطه؟"
+ ],
+ "if wanted > names[middle]:": [
+  "If yes,",
+  "اگه آره،"
+ ],
+ "low = middle + 1": [
+  "throw away the first half.",
+  "نیمه اول رو بنداز دور."
+ ],
+ "high = middle": [
+  "If not, throw away the second half.",
+  "اگه نه، نیمه دوم رو بنداز دور."
+ ],
+ "return looks if names[low] == wanted else None": [
+  "Did we find it? Say how many questions it took.",
+  "پیداش کردیم؟ تعداد سوال‌ها رو بگو."
+ ],
+ "for size in (1024, 1_000_000):": [
+  "Once with about a thousand names, once with a million.",
+  "یه بار با هزار و خرده‌ای اسم، یه بار با یه میلیون."
+ ],
+ "names = [f\"gene_{i:07}\" for i in range(size)]       # already sorted": [
+  "Make names that are already in order. Without order this trick fails.",
+  "اسم‌های مرتب بساز؛ بدون مرتب بودن این ترفند کار نمی‌کنه."
+ ],
+ "most = max(halving(names, names[0]), halving(names, names[-1]))": [
+  "Take the worse of two cases: the first name and the last one.",
+  "بدترین حالت رو بردار: اولین و آخرین اسم."
+ ],
+ "print(f\"{size:,} names: up to {one_by_one(names, names[-1]):,} looks, or {most} questions\")": [
+  "Compare: a million looks, or only 20 questions!",
+  "مقایسه کن: یه میلیون نگاه، یا فقط ۲۰ سوال!"
+ ],
+ "# A safe place: a new, empty folder": [
+  "A safe place: a folder that is new and empty.",
+  "یه جای امن: پوشه تازه و خالی."
+ ],
+ "cd \"$(mktemp -d)\"": [
+  "Make a folder for the moment and walk into it.",
+  "یه پوشه موقت بساز و برو توش."
+ ],
+ "echo \"threshold = 10\" > settings.txt": [
+  "Write the setting into the file: a threshold of 10.",
+  "تنظیم رو توی فایل بنویس: آستانه ۱۰."
+ ],
+ "git add settings.txt": [
+  "Get the file ready for the photo.",
+  "فایل رو برای عکس گرفتن آماده کن."
+ ],
+ "git commit -qm \"Start with threshold 10\"": [
+  "Take the photo and say what it shows.",
+  "عکس بگیر و بگو این چیه."
+ ],
+ "# Try an idea on its own road": [
+  "Try a new idea on a road of its own.",
+  "یه فکر تازه رو توی جاده خودش امتحان کن."
+ ],
+ "git switch -qc stricter": [
+  "Make the road called stricter and walk onto it.",
+  "جاده stricter رو بساز و برو توش."
+ ],
+ "echo \"threshold = 20\" > settings.txt": [
+  "Set the threshold to 20.",
+  "آستانه رو بکن ۲۰."
+ ],
+ "git commit -qam \"Use 20, because 10 keeps empty drops\"": [
+  "The second photo, with its reason. Always write the “because”!",
+  "عکس دوم، با دلیلش. «چون» رو همیشه بنویس!"
+ ],
+ "# Back to the main road: the file is the old one again": [
+  "Back to the main road, and the file is the old one again.",
+  "برگرد جاده اصلی: فایل دوباره همون قدیمیه."
+ ],
+ "cat settings.txt": [
+  "Show the file. You see? It says 10 again.",
+  "فایل رو نشون بده. دیدی؟ باز ۱۰ شد."
+ ],
+ "# The idea worked, so join the roads": [
+  "The idea worked, so let us join the roads.",
+  "فکرمون جواب داد، پس جاده‌ها رو یکی کن."
+ ],
+ "git merge -q stricter": [
+  "Bring the road called stricter into main.",
+  "جاده stricter رو بیار توی main."
+ ],
+ "# See every step, and read an old version without changing anything": [
+  "Look at every step, and read the old version without touching anything.",
+  "همه قدم‌ها رو ببین، و نسخه قدیمی رو بدون دست‌زدن بخون."
+ ],
+ "git show HEAD~1:settings.txt": [
+  "The settings file, one step earlier. A real time machine!",
+  "فایل تنظیمات، یه قدم قبل‌تر. ماشین زمان واقعی!"
+ ]
 }

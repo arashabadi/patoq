@@ -1,84 +1,330 @@
 {
- "\"\"\"Three healthy and three ill people, 200 cells each. The disease does nothing here.\"\"\"": "سه تا سالم و سه تا بیمار، هرکدوم ۲۰۰ سلول. بیماری هیچ اثری نداره.",
- "\"\"\"Three questions tell most tables apart.\"\"\"": "سه تا سوال بیشتر جدول‌ها رو از هم جدا می‌کنه.",
- "# 300 invented cells of three kinds, and 15 that are nearly empty": "۳۰۰ سلول ساختگی از سه نوع و ۱۵ تای تقریبا خالی.",
- "# Rows are cells, columns are genes. That is the habit in Python": "سلول‌ها سطرن و ژن‌ها ستون. رسم پایتون اینه.",
- "# Say what you expect, and pandas checks it for you": "بگو چی انتظار داری، پانداس خودش حواسش هست.",
- "X=counts,": "X همون جدول عددهاست.",
- "[0, 3, 2],": "سلول دوم: جمعش ۵.",
- "[8, 0, 2]])": "سلول سوم: جمعش ۱۰، یعنی دو برابر بقیه.",
- "adata = ad.AnnData(": "جعبه رو بساز و همه‌چیز رو بذار توش.",
- "adata = ad.AnnData(counts, obs=pd.DataFrame({\"kind\": [*kind, *[\"empty\"] * 15]}, index=[f\"c{i}\" for i in range(315)]),": "جعبه با ۳۱۵ سلول، نوع هرکدوم، و اسمشون از c0 به بعد.",
- "adata.layers[\"counts\"] = adata.X.copy()           # 2. keep the raw counts": "قدم ۲: شمارش خام رو نگه دار. بعدا دعاش می‌کنی!",
- "adata.layers[\"counts\"] = adata.X.copy()   # keep the raw numbers before anything changes them": "قبل از هر تغییری یه کپی از عددهای خام نگه دار.",
- "adata.obs[\"total\"] = adata.X.sum(axis=1)  # a new column about each cell": "کل هر سلول، به شکل یه ستون تازه کنار اسمش.",
- "by_cell = lambda x: stats.ttest_ind(x[:3].ravel(), x[3:].ravel()).pvalue": "آزمون با همه سلول‌ها: ۶۰۰ در برابر ۶۰۰. اشتباه همین‌جاست.",
- "by_person = lambda x: stats.ttest_ind(x[:3].mean(axis=1), x[3:].mean(axis=1)).pvalue": "آزمون با آدم‌ها: از هر نفر یه میانگین، سه در برابر سه.",
- "cells = pd.DataFrame({\"cell\": [\"c1\", \"c2\", \"c3\"], \"sample\": [\"s1\", \"s2\", \"s3\"]})": "سه تا سلول از سه تا نمونه.",
- "cells.merge(people, on=\"sample\", how=\"left\", validate=\"many_to_one\")": "چند سلول، یه بیمار. اگه بیمار تکراری بود، بایست.",
- "counts = np.array([[4, 0, 1],": "جدول کوچیک: سه سلول، سه ژن. این سلول اوله.",
- "counts = np.array([[4, 0, 1], [0, 3, 2], [8, 0, 2], [0, 5, 0]], dtype=float)": "چهار سلول و سه ژن. عددها اعشاری نگه داشته می‌شن.",
- "counts = np.vstack([rng.poisson(mean), rng.poisson(0.05, (15, 200))]).astype(float)": "سلول‌های خوب و زیرشون ۱۵ تای تقریبا خالی.",
- "def false_alarms(test, studies=500):": "۵۰۰ بار مطالعه کن و بشمار چند بار الکی خوشحال شدیم.",
- "def study():": "یه مطالعه ساختگی کامل.",
- "def what_is_this(x):": "به این تابع یه جدول بده، می‌گه چه جوریه.",
- "except pd.errors.MergeError as error:": "پانداس ایستاد، چون یه اسم دو بار اومده بود.",
- "for k, name in enumerate([\"T\", \"B\", \"mono\"]):": "برای هر نوع سلول، با شماره‌اش.",
- "for name, x in [(\"raw\", raw), (\"once\", once), (\"twice\", np.log1p(once)), (\"scaled\", once - once.mean(axis=0))]:": "چهار شکل یه جدول: خام، یه بار، دو بار، مقیاس‌بندی‌شده.",
- "from scipy import stats": "آزمون‌های آماری رو بیار.",
- "from_a = adata[adata.obs[\"donor\"] == \"A\", [\"CD3E\", \"ACTB\"]]   # [which cells, which genes]": "بیرون آوردن یه تکه: اول کدوم سلول‌ها، بعد کدوم ژن‌ها.",
- "if (x < 0).any():": "حتی یه عدد منفی هست؟",
- "if np.allclose(totals, totals[0]):": "جمع همه سلول‌ها یکیه؟",
- "if np.allclose(x, np.round(x)):": "همه عددها صحیحن؟",
- "import anndata as ad": "AnnData رو بیار و بهش بگو ad.",
- "import scanpy as sc": "اسکن‌پای رو بیار. همه بهش می‌گن sc.",
- "import warnings": "هشدارها رو می‌شناسه.",
- "joined = cells.merge(people, on=\"sample\", how=\"left\")": "سن رو با اسم نمونه بیار. left یعنی همه سلول‌ها بمونن.",
- "kind = np.repeat([\"T\", \"B\", \"mono\"], 100)": "از هر نوع صد تا.",
- "mean = np.full((300, 200), 0.6)": "هر ژن به‌طور معمول ۰٫۶ مولکول داره.",
- "mean[kind == name, k * 20:(k + 1) * 20] = 4": "هر نوع سلول بیست تا ژن پرکار خودش رو داره.",
- "obs=pd.DataFrame({\"donor\": [\"A\", \"A\", \"B\", \"B\"]}, index=[\"c1\", \"c2\", \"c3\", \"c4\"]),": "obs درباره سلول‌هاست: هرکدوم از کدوم اهداکننده‌ست.",
- "once = np.log1p(raw / raw.sum(axis=1, keepdims=True) * 1e4)": "سهم، ضربدر ده هزار، بعد لگاریتم. یه بار و بس!",
- "people = pd.DataFrame({\"sample\": [\"s1\", \"s2\", \"s2\"], \"age\": [50, 61, 16]})   # s2 twice, s3 missing": "s2 دو بار اومده و s3 نیست. بیا دردسر!",
- "people = rng.normal(5, 1, 6)                       # people differ from each other": "آدم‌ها با هم فرق دارن. این عدد، همین فرقه.",
- "print(\"a view:\", from_a.is_view)          # a window on the old box, not a new box": "این یه پنجره‌ست به همون جعبه، نه یه جعبه تازه.",
- "print(\"cells before:\", len(cells), \" after:\", len(joined))": "سطرها رو قبل و بعد بشمار. سه تا شدن چهار تا!",
- "print(\"cells left:\", adata.n_obs, \"of 315\")": "چند تا سلول از صافی رد شدن؟",
- "print(\"shape:\", counts.shape)": "اول اندازه جدول.",
- "print(\"shares of a cell add up to:\", right.sum(axis=1).round(2), \"and, wrong:\", wrong.sum(axis=1).round(2))": "جمع سهم‌های هر سلول باید ۱ باشه. دومی رو ببین!",
- "print(\"stopped:\", str(error).split(\";\")[0])": "پیام خطا، فقط تکه اولش.",
- "print(\"total of each cell:\", counts.sum(axis=1))   # along the columns: one number for each row": "در طول سطر جمع بزن: برای هر سلول یه عدد.",
- "print(\"total of each gene:\", counts.sum(axis=0))   # down the rows: one number for each column": "از بالا به پایین جمع بزن: برای هر ژن یه عدد.",
- "print(\"without an age:\", joined[\"age\"].isna().sum())": "چند نفر سن ندارن؟",
- "print(adata.n_obs, \"cells and\", adata.n_vars, \"genes\")": "چند سلول، چند ژن. جای این دو تا رو اشتباه نگیر.",
- "print(adata.obs)": "هر چی درباره سلول‌ها می‌دونیم.",
- "print(f\"cells as samples:  {false_alarms(by_cell):.0%} false alarms\")": "با سلول‌ها: ۸۵٪ کشف دروغی. فاجعه‌ست!",
- "print(f\"people as samples: {false_alarms(by_person):.0%} false alarms\")": "با آدم‌ها: ۵٪، همون‌قدر که باید.",
- "print(f\"{name:7}\", what_is_this(x))": "هرکدوم رو نشونش بده و جوابش رو بخون.",
- "print(from_a.X)": "عددهای تکه‌ای که بیرون آوردیم.",
- "print(joined)": "c2 رو ببین: دو تا شده، با دو تا سن!",
- "print(pd.crosstab(adata.obs[\"kind\"].astype(str), adata.obs[\"leiden\"]))": "گروه‌ها رو با نوع واقعی مقایسه کن. توی بافت واقعی این جواب رو نداری.",
- "raw = rng.poisson(2, (5, 50))": "شمارش خام ساختگی: پنج سلول، پنجاه ژن.",
- "return \"changed, but not in the usual way. Ask before you use it\"": "یه بلایی سرش اومده. قبل از استفاده بپرس.",
- "return \"raw counts: only whole numbers\"": "فقط عدد صحیح: پس خامه.",
- "return \"scaled: it has negative numbers\"": "عدد منفی داره: پس مقیاس‌بندی شده.",
- "return f\"normalized and logged once: every cell adds up to {totals[0]:,.0f}\"": "یه بار نرمال و یه بار لگاریتمی. همون که UMAP می‌خواد.",
- "return np.mean([test(study()) < 0.05 for _ in range(studies)])": "چند درصد مطالعه‌ها p کمتر از ۰٫۰۵ دادن؟",
- "return rng.normal(people[:, None], 1, (6, 200))    # and so do the cells inside a person": "سلول‌های هر آدم هم کمی با هم فرق دارن.",
- "right = counts / counts.sum(axis=1, keepdims=True)": "هر سلول تقسیم بر کل خودش. keepdims کل‌ها رو ستون نگه می‌داره.",
- "rng = np.random.default_rng(4)": "تاس با شماره ثابت، تا هر بار همون نتیجه بیاد.",
- "sc.pp.filter_cells(adata, min_genes=30)           # 1. leave out nearly empty cells": "قدم ۱: سلول‌های تقریبا خالی، خداحافظ. چرا ۳۰؟",
- "sc.pp.highly_variable_genes(adata, n_top_genes=60)": "شصت ژنی که بیشتر از همه بین سلول‌ها فرق دارن.",
- "sc.pp.log1p(adata)                                # 4. calm the very busy genes": "قدم ۴: لگاریتم، تا ژن‌های پرسروصدا آروم بشن.",
- "sc.pp.neighbors(adata, n_neighbors=15, random_state=0)": "برای هر سلول، ۱۵ همسایه شبیهش رو پیدا کن.",
- "sc.pp.normalize_total(adata, target_sum=1e4)      # 3. the same total for every cell": "قدم ۳: به همه سلول‌ها یه کل یکسان بده.",
- "sc.pp.pca(adata, n_comps=10, random_state=0)      # 5. from many genes to a few directions": "قدم ۵: از کلی ژن به ده تا جهت.",
- "sc.tl.leiden(adata, resolution=0.5, flavor=\"igraph\", n_iterations=2, random_state=0)": "همسایه‌ها رو گروه کن. resolution تعداد گروه‌ها رو تعیین می‌کنه!",
- "totals = np.expm1(x).sum(axis=1)": "لگاریتم رو برگردون و هر سلول رو جمع بزن.",
- "try:": "امتحان می‌کنیم. می‌دونیم خراب می‌شه!",
- "var=pd.DataFrame(index=[\"CD3E\", \"MS4A1\", \"ACTB\"]),": "var درباره ژن‌هاست: اینجا فقط اسمشون.",
- "var=pd.DataFrame(index=[f\"gene_{i}\" for i in range(200)]))": "دویست تا ژن، با اسم‌های خیلی خلاقانه.",
- "warnings.filterwarnings(\"ignore\")": "هشدارها رو ساکت کن. توی کار واقعی اول بخونشون.",
- "wrong = counts / counts.sum(axis=1)                 # no error, because this table is square": "خطا نمی‌ده، چون جدول مربعه. ولی جواب غلطه!",
- "x = np.asarray(x, float)": "هر چی گرفتی، بکنش جدول عددی."
+ "\"\"\"Three healthy and three ill people, 200 cells each. The disease does nothing here.\"\"\"": [
+  "Three healthy and three ill people, 200 cells each. The illness does nothing.",
+  "سه تا سالم و سه تا بیمار، هرکدوم ۲۰۰ سلول. بیماری هیچ اثری نداره."
+ ],
+ "\"\"\"Three questions tell most tables apart.\"\"\"": [
+  "Three questions are enough to tell most tables apart.",
+  "سه تا سوال بیشتر جدول‌ها رو از هم جدا می‌کنه."
+ ],
+ "# 300 invented cells of three kinds, and 15 that are nearly empty": [
+  "300 invented cells of three kinds, and 15 that are nearly empty.",
+  "۳۰۰ سلول ساختگی از سه نوع و ۱۵ تای تقریبا خالی."
+ ],
+ "# Rows are cells, columns are genes. That is the habit in Python": [
+  "Cells are rows, genes are columns. That is the custom in Python.",
+  "سلول‌ها سطرن و ژن‌ها ستون. رسم پایتون اینه."
+ ],
+ "# Say what you expect, and pandas checks it for you": [
+  "Say what you expect, and pandas keeps an eye on it for you.",
+  "بگو چی انتظار داری، پانداس خودش حواسش هست."
+ ],
+ "X=counts,": [
+  "X is simply the table of numbers.",
+  "X همون جدول عددهاست."
+ ],
+ "[0, 3, 2],": [
+  "The second cell: it adds up to 5.",
+  "سلول دوم: جمعش ۵."
+ ],
+ "[8, 0, 2]])": [
+  "The third cell: it adds up to 10, twice as much as the others.",
+  "سلول سوم: جمعش ۱۰، یعنی دو برابر بقیه."
+ ],
+ "adata = ad.AnnData(": [
+  "Build the box and put everything into it.",
+  "جعبه رو بساز و همه‌چیز رو بذار توش."
+ ],
+ "adata = ad.AnnData(counts, obs=pd.DataFrame({\"kind\": [*kind, *[\"empty\"] * 15]}, index=[f\"c{i}\" for i in range(315)]),": [
+  "A box with 315 cells, the kind of each one, and names from c0 on.",
+  "جعبه با ۳۱۵ سلول، نوع هرکدوم، و اسمشون از c0 به بعد."
+ ],
+ "adata.layers[\"counts\"] = adata.X.copy()           # 2. keep the raw counts": [
+  "Step 2: keep the raw counts. Later you will thank yourself!",
+  "قدم ۲: شمارش خام رو نگه دار. بعدا دعاش می‌کنی!"
+ ],
+ "adata.layers[\"counts\"] = adata.X.copy()   # keep the raw numbers before anything changes them": [
+  "Before anything changes, keep a copy of the raw numbers.",
+  "قبل از هر تغییری یه کپی از عددهای خام نگه دار."
+ ],
+ "adata.obs[\"total\"] = adata.X.sum(axis=1)  # a new column about each cell": [
+  "The total of each cell, as a new column beside its name.",
+  "کل هر سلول، به شکل یه ستون تازه کنار اسمش."
+ ],
+ "by_cell = lambda x: stats.ttest_ind(x[:3].ravel(), x[3:].ravel()).pvalue": [
+  "The test with all the cells: 600 against 600. Here is the mistake.",
+  "آزمون با همه سلول‌ها: ۶۰۰ در برابر ۶۰۰. اشتباه همین‌جاست."
+ ],
+ "by_person = lambda x: stats.ttest_ind(x[:3].mean(axis=1), x[3:].mean(axis=1)).pvalue": [
+  "The test with people: one average for each, three against three.",
+  "آزمون با آدم‌ها: از هر نفر یه میانگین، سه در برابر سه."
+ ],
+ "cells = pd.DataFrame({\"cell\": [\"c1\", \"c2\", \"c3\"], \"sample\": [\"s1\", \"s2\", \"s3\"]})": [
+  "Three cells from three samples.",
+  "سه تا سلول از سه تا نمونه."
+ ],
+ "cells.merge(people, on=\"sample\", how=\"left\", validate=\"many_to_one\")": [
+  "Many cells, one patient. If a patient comes twice, stop.",
+  "چند سلول، یه بیمار. اگه بیمار تکراری بود، بایست."
+ ],
+ "counts = np.array([[4, 0, 1],": [
+  "A small table: three cells, three genes. This is the first cell.",
+  "جدول کوچیک: سه سلول، سه ژن. این سلول اوله."
+ ],
+ "counts = np.array([[4, 0, 1], [0, 3, 2], [8, 0, 2], [0, 5, 0]], dtype=float)": [
+  "Four cells and three genes, kept as decimal numbers.",
+  "چهار سلول و سه ژن. عددها اعشاری نگه داشته می‌شن."
+ ],
+ "counts = np.vstack([rng.poisson(mean), rng.poisson(0.05, (15, 200))]).astype(float)": [
+  "The good cells, and below them 15 that are almost empty.",
+  "سلول‌های خوب و زیرشون ۱۵ تای تقریبا خالی."
+ ],
+ "def false_alarms(test, studies=500):": [
+  "Do the study 500 times and count how often we cheered for nothing.",
+  "۵۰۰ بار مطالعه کن و بشمار چند بار الکی خوشحال شدیم."
+ ],
+ "def study():": [
+  "One complete invented study.",
+  "یه مطالعه ساختگی کامل."
+ ],
+ "def what_is_this(x):": [
+  "Give this function a table, and it says what kind it is.",
+  "به این تابع یه جدول بده، می‌گه چه جوریه."
+ ],
+ "except pd.errors.MergeError as error:": [
+  "pandas stopped, because one name came twice.",
+  "پانداس ایستاد، چون یه اسم دو بار اومده بود."
+ ],
+ "for k, name in enumerate([\"T\", \"B\", \"mono\"]):": [
+  "For each kind of cell, with its number.",
+  "برای هر نوع سلول، با شماره‌اش."
+ ],
+ "for name, x in [(\"raw\", raw), (\"once\", once), (\"twice\", np.log1p(once)), (\"scaled\", once - once.mean(axis=0))]:": [
+  "Four shapes of one table: raw, logged once, logged twice, scaled.",
+  "چهار شکل یه جدول: خام، یه بار، دو بار، مقیاس‌بندی‌شده."
+ ],
+ "from scipy import stats": [
+  "Fetch the statistical tests.",
+  "آزمون‌های آماری رو بیار."
+ ],
+ "from_a = adata[adata.obs[\"donor\"] == \"A\", [\"CD3E\", \"ACTB\"]]   # [which cells, which genes]": [
+  "Take out a piece: first which cells, then which genes.",
+  "بیرون آوردن یه تکه: اول کدوم سلول‌ها، بعد کدوم ژن‌ها."
+ ],
+ "if (x < 0).any():": [
+  "Is there even one negative number?",
+  "حتی یه عدد منفی هست؟"
+ ],
+ "if np.allclose(totals, totals[0]):": [
+  "Do all cells add up to the same total?",
+  "جمع همه سلول‌ها یکیه؟"
+ ],
+ "if np.allclose(x, np.round(x)):": [
+  "Are all the numbers whole?",
+  "همه عددها صحیحن؟"
+ ],
+ "import anndata as ad": [
+  "Fetch AnnData and call it ad.",
+  "AnnData رو بیار و بهش بگو ad."
+ ],
+ "import scanpy as sc": [
+  "Fetch Scanpy. Everybody calls it sc.",
+  "اسکن‌پای رو بیار. همه بهش می‌گن sc."
+ ],
+ "import warnings": [
+  "It knows all about warnings.",
+  "هشدارها رو می‌شناسه."
+ ],
+ "joined = cells.merge(people, on=\"sample\", how=\"left\")": [
+  "Fetch the age by the name of the sample. left means: every cell stays.",
+  "سن رو با اسم نمونه بیار. left یعنی همه سلول‌ها بمونن."
+ ],
+ "kind = np.repeat([\"T\", \"B\", \"mono\"], 100)": [
+  "A hundred of each kind.",
+  "از هر نوع صد تا."
+ ],
+ "mean = np.full((300, 200), 0.6)": [
+  "A normal gene has 0.6 molecules in a cell.",
+  "هر ژن به‌طور معمول ۰٫۶ مولکول داره."
+ ],
+ "mean[kind == name, k * 20:(k + 1) * 20] = 4": [
+  "Each kind of cell has twenty busy genes of its own.",
+  "هر نوع سلول بیست تا ژن پرکار خودش رو داره."
+ ],
+ "obs=pd.DataFrame({\"donor\": [\"A\", \"A\", \"B\", \"B\"]}, index=[\"c1\", \"c2\", \"c3\", \"c4\"]),": [
+  "obs is about the cells: which donor each of them came from.",
+  "obs درباره سلول‌هاست: هرکدوم از کدوم اهداکننده‌ست."
+ ],
+ "once = np.log1p(raw / raw.sum(axis=1, keepdims=True) * 1e4)": [
+  "The share, times ten thousand, then the logarithm. Once, and that is it!",
+  "سهم، ضربدر ده هزار، بعد لگاریتم. یه بار و بس!"
+ ],
+ "people = pd.DataFrame({\"sample\": [\"s1\", \"s2\", \"s2\"], \"age\": [50, 61, 16]})   # s2 twice, s3 missing": [
+  "s2 comes twice and s3 is missing. Come in, trouble!",
+  "s2 دو بار اومده و s3 نیست. بیا دردسر!"
+ ],
+ "people = rng.normal(5, 1, 6)                       # people differ from each other": [
+  "People differ from each other. This number is that difference.",
+  "آدم‌ها با هم فرق دارن. این عدد، همین فرقه."
+ ],
+ "print(\"a view:\", from_a.is_view)          # a window on the old box, not a new box": [
+  "This is a window onto the same box, not a new box.",
+  "این یه پنجره‌ست به همون جعبه، نه یه جعبه تازه."
+ ],
+ "print(\"cells before:\", len(cells), \" after:\", len(joined))": [
+  "Count the rows before and after. Three have become four!",
+  "سطرها رو قبل و بعد بشمار. سه تا شدن چهار تا!"
+ ],
+ "print(\"cells left:\", adata.n_obs, \"of 315\")": [
+  "How many cells came through the sieve?",
+  "چند تا سلول از صافی رد شدن؟"
+ ],
+ "print(\"shape:\", counts.shape)": [
+  "First, the size of the table.",
+  "اول اندازه جدول."
+ ],
+ "print(\"shares of a cell add up to:\", right.sum(axis=1).round(2), \"and, wrong:\", wrong.sum(axis=1).round(2))": [
+  "The shares of a cell must add up to 1. Look at the second one!",
+  "جمع سهم‌های هر سلول باید ۱ باشه. دومی رو ببین!"
+ ],
+ "print(\"stopped:\", str(error).split(\";\")[0])": [
+  "The error message, only its first part.",
+  "پیام خطا، فقط تکه اولش."
+ ],
+ "print(\"total of each cell:\", counts.sum(axis=1))   # along the columns: one number for each row": [
+  "Add along the row: one number for each cell.",
+  "در طول سطر جمع بزن: برای هر سلول یه عدد."
+ ],
+ "print(\"total of each gene:\", counts.sum(axis=0))   # down the rows: one number for each column": [
+  "Add from top to bottom: one number for each gene.",
+  "از بالا به پایین جمع بزن: برای هر ژن یه عدد."
+ ],
+ "print(\"without an age:\", joined[\"age\"].isna().sum())": [
+  "How many of them have no age?",
+  "چند نفر سن ندارن؟"
+ ],
+ "print(adata.n_obs, \"cells and\", adata.n_vars, \"genes\")": [
+  "How many cells, how many genes. Do not mix up these two.",
+  "چند سلول، چند ژن. جای این دو تا رو اشتباه نگیر."
+ ],
+ "print(adata.obs)": [
+  "Everything we know about the cells.",
+  "هر چی درباره سلول‌ها می‌دونیم."
+ ],
+ "print(f\"cells as samples:  {false_alarms(by_cell):.0%} false alarms\")": [
+  "With cells: 85% false discoveries. A catastrophe!",
+  "با سلول‌ها: ۸۵٪ کشف دروغی. فاجعه‌ست!"
+ ],
+ "print(f\"people as samples: {false_alarms(by_person):.0%} false alarms\")": [
+  "With people: 5%, just as it should be.",
+  "با آدم‌ها: ۵٪، همون‌قدر که باید."
+ ],
+ "print(f\"{name:7}\", what_is_this(x))": [
+  "Show it each table and read the answer.",
+  "هرکدوم رو نشونش بده و جوابش رو بخون."
+ ],
+ "print(from_a.X)": [
+  "The numbers of the piece we took out.",
+  "عددهای تکه‌ای که بیرون آوردیم."
+ ],
+ "print(joined)": [
+  "Look at c2: now there are two of it, with two ages!",
+  "c2 رو ببین: دو تا شده، با دو تا سن!"
+ ],
+ "print(pd.crosstab(adata.obs[\"kind\"].astype(str), adata.obs[\"leiden\"]))": [
+  "Compare the groups with the true kinds. In real tissue you do not have this answer.",
+  "گروه‌ها رو با نوع واقعی مقایسه کن. توی بافت واقعی این جواب رو نداری."
+ ],
+ "raw = rng.poisson(2, (5, 50))": [
+  "Invented raw counts: five cells, fifty genes.",
+  "شمارش خام ساختگی: پنج سلول، پنجاه ژن."
+ ],
+ "return \"changed, but not in the usual way. Ask before you use it\"": [
+  "Something happened to this table. Ask before you use it.",
+  "یه بلایی سرش اومده. قبل از استفاده بپرس."
+ ],
+ "return \"raw counts: only whole numbers\"": [
+  "Only whole numbers: so it is raw.",
+  "فقط عدد صحیح: پس خامه."
+ ],
+ "return \"scaled: it has negative numbers\"": [
+  "It has negative numbers: so it was scaled.",
+  "عدد منفی داره: پس مقیاس‌بندی شده."
+ ],
+ "return f\"normalized and logged once: every cell adds up to {totals[0]:,.0f}\"": [
+  "Normalized once and logged once. Just what the next steps want.",
+  "یه بار نرمال و یه بار لگاریتمی. همون که UMAP می‌خواد."
+ ],
+ "return np.mean([test(study()) < 0.05 for _ in range(studies)])": [
+  "What share of the studies gave a p below 0.05?",
+  "چند درصد مطالعه‌ها p کمتر از ۰٫۰۵ دادن؟"
+ ],
+ "return rng.normal(people[:, None], 1, (6, 200))    # and so do the cells inside a person": [
+  "The cells of one person also differ a little from each other.",
+  "سلول‌های هر آدم هم کمی با هم فرق دارن."
+ ],
+ "right = counts / counts.sum(axis=1, keepdims=True)": [
+  "Each cell divided by its own total. keepdims keeps the totals in a column.",
+  "هر سلول تقسیم بر کل خودش. keepdims کل‌ها رو ستون نگه می‌داره."
+ ],
+ "rng = np.random.default_rng(4)": [
+  "A dice with a fixed number, so the same result comes every time.",
+  "تاس با شماره ثابت، تا هر بار همون نتیجه بیاد."
+ ],
+ "sc.pp.filter_cells(adata, min_genes=30)           # 1. leave out nearly empty cells": [
+  "Step 1: goodbye, nearly empty cells. But why 30?",
+  "قدم ۱: سلول‌های تقریبا خالی، خداحافظ. چرا ۳۰؟"
+ ],
+ "sc.pp.highly_variable_genes(adata, n_top_genes=60)": [
+  "The sixty genes that differ most from cell to cell.",
+  "شصت ژنی که بیشتر از همه بین سلول‌ها فرق دارن."
+ ],
+ "sc.pp.log1p(adata)                                # 4. calm the very busy genes": [
+  "Step 4: the logarithm, so that the loud genes calm down.",
+  "قدم ۴: لگاریتم، تا ژن‌های پرسروصدا آروم بشن."
+ ],
+ "sc.pp.neighbors(adata, n_neighbors=15, random_state=0)": [
+  "For each cell, find the 15 neighbours most like it.",
+  "برای هر سلول، ۱۵ همسایه شبیهش رو پیدا کن."
+ ],
+ "sc.pp.normalize_total(adata, target_sum=1e4)      # 3. the same total for every cell": [
+  "Step 3: give every cell the same total.",
+  "قدم ۳: به همه سلول‌ها یه کل یکسان بده."
+ ],
+ "sc.pp.pca(adata, n_comps=10, random_state=0)      # 5. from many genes to a few directions": [
+  "Step 5: from many genes to ten directions.",
+  "قدم ۵: از کلی ژن به ده تا جهت."
+ ],
+ "sc.tl.leiden(adata, resolution=0.5, flavor=\"igraph\", n_iterations=2, random_state=0)": [
+  "Group the neighbours. It is resolution that decides how many groups you get!",
+  "همسایه‌ها رو گروه کن. resolution تعداد گروه‌ها رو تعیین می‌کنه!"
+ ],
+ "totals = np.expm1(x).sum(axis=1)": [
+  "Undo the logarithm and add up each cell.",
+  "لگاریتم رو برگردون و هر سلول رو جمع بزن."
+ ],
+ "try:": [
+  "We try it. We already know that it will break!",
+  "امتحان می‌کنیم. می‌دونیم خراب می‌شه!"
+ ],
+ "var=pd.DataFrame(index=[\"CD3E\", \"MS4A1\", \"ACTB\"]),": [
+  "var is about the genes: here, only their names.",
+  "var درباره ژن‌هاست: اینجا فقط اسمشون."
+ ],
+ "var=pd.DataFrame(index=[f\"gene_{i}\" for i in range(200)]))": [
+  "Two hundred genes, with very creative names.",
+  "دویست تا ژن، با اسم‌های خیلی خلاقانه."
+ ],
+ "warnings.filterwarnings(\"ignore\")": [
+  "Silence the warnings. In real work, read them first.",
+  "هشدارها رو ساکت کن. توی کار واقعی اول بخونشون."
+ ],
+ "wrong = counts / counts.sum(axis=1)                 # no error, because this table is square": [
+  "No error, because the table is square. But the answer is wrong!",
+  "خطا نمی‌ده، چون جدول مربعه. ولی جواب غلطه!"
+ ],
+ "x = np.asarray(x, float)": [
+  "Whatever you were given, turn it into a table of numbers.",
+  "هر چی گرفتی، بکنش جدول عددی."
+ ]
 }

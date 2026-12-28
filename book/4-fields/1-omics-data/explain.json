@@ -1,88 +1,346 @@
 {
- "# Every number is the place of one ATAC-seq cut. The numbers are invented": "هر عدد جای یه برش ATAC-seq هست. عددها ساختگی‌ان.",
- "cuts = [12, 95, 210, 404, 409, 411, 417, 420, 422, 428, 433, 436, 441, 447, 610, 790]": "جای برش‌ها روی دی‌ان‌ای. ببین کجا شلوغ شده!",
- "window = 50": "دی‌ان‌ای رو پنجره‌پنجره می‌کنیم، هرکدوم ۵۰ حرف.",
- "piles = {}": "برای هر پنجره یه کپه خالی.",
- "for cut in cuts:": "برش‌ها رو یکی‌یکی بردار.",
- "start = cut // window * window": "این برش مال کدوم پنجره‌ست؟",
- "piles[start] = piles.get(start, 0) + 1": "یکی به کپه همون پنجره اضافه کن.",
- "average = len(cuts) / (800 / window)": "اگه برش‌ها یکنواخت پخش بودن، به هر پنجره چندتا می‌رسید؟",
- "for start in range(0, 800, window):": "حالا از اول تا آخر پنجره‌ها رو برو.",
- "n = piles.get(start, 0)": "توی این پنجره چندتا برش هست؟",
- "print(f\"{start:3}-{start + window - 1:3} {'#' * n:12} {'open' if n > 5 * average else ''}\")": "براش ستاره‌بارون کن. پنج برابر میانگین؟ پس این صفحه بازه!",
- "from collections import Counter": "شمارنده آماده پایتون رو بیار.",
- "from math import comb": "ابزار «چند جور می‌شه انتخاب کرد» رو بیار.",
- "reference = \"GATTACA\"": "متن مرجع، همون نقشه راه.",
- "reads = [\"GATTACA\", \"GATCACA\", \"GATCACA\", \"GATTACA\", \"GATCACA\", \"GCTTACA\",": "یازده خوانش از یه جای ژنوم.",
- "\"GATCACA\", \"GATTACA\", \"GATCACA\", \"GATTACA\", \"GATCACA\"]": "بقیه خوانش‌ها. ببین کدوم حرف هی فرق می‌کنه.",
- "for i, ref in enumerate(reference):": "ستون به ستون جلو برو، حرف به حرف مرجع.",
- "seen = Counter(read[i] for read in reads)": "توی این ستون از هر حرف چندتا دیدیم؟",
- "other, n = max(((b, k) for b, k in seen.items() if b != ref),": "از حرف‌هایی که با مرجع فرق دارن،",
- "key=lambda q: q[1], default=(\"-\", 0))": "پرتکرارترینش رو بردار. نبود؟ یه خط تیره بذار.",
- "share = n / len(reads)": "چه سهمی از خوانش‌ها این حرف تازه رو دارن؟",
- "call = \"a real difference?\" if share > 0.2 else \"a mistake\" if n else \"\"": "بیشتر از ۲۰ درصد؟ شاید واقعی باشه. یکی دوتا؟ به گمونم اشتباهه.",
- "print(i + 1, ref, dict(seen), call)": "نتیجه این ستون رو چاپ کن.",
- "# Six or more machine errors in 11 reads, with one error in 1,000 letters (Q30)": "شش اشتباه ماشین یا بیشتر، توی ۱۱ خوانش؛ شانس چقدره؟",
- "error = 10 ** (-30 / 10)": "Q30 یعنی یه اشتباه توی هزار حرف.",
- "luck = sum(comb(11, k) * error**k * (1 - error)**(11 - k) for k in range(6, 12))": "احتمال شش تا، هفت تا، تا یازده تا رو با هم جمع کن.",
- "print(f\"by luck: {luck:.1e}\")": "عددش این‌قدر کوچیکه که شانس رو از لیست مظنون‌ها خط بزن.",
- "names = [\"orange\", \"gold\", \"green\", \"blue\"]": "چهار میکروب، به رنگ‌هاشون صداشون می‌کنیم.",
- "before = np.array([100, 100, 100, 100])": "قبل: از هرکدوم صدتا.",
- "after  = np.array([700, 100, 100, 100])     # only the first one grew": "بعد: فقط نارنجی زیاد شد، شد ۷۰۰ تا.",
- "for name, b, a in zip(names, before / before.sum(), after / after.sum()):": "برای هرکدوم، سهم قبل و سهم بعد رو بردار.",
- "print(f\"{name:7} share {b:.0%} -> {a:.0%}\")": "چاپش کن. انگار بقیه کم شدن، نه؟",
- "# Shares fell for three microbes that did not change. Their ratio did not": "سه تا میکروب هیچ تغییری نکردن، فقط سهمشون افتاد. نسبتشون ثابته.",
- "print(\"gold / green:\", before[1] / before[2], \"->\", after[1] / after[2])": "نسبت طلایی به سبز، قبل و بعد: یکیه! حقیقت اینجاست.",
- "# A known amount of foreign DNA brings the real numbers back": "یه مقدار معلوم دی‌ان‌ای غریبه، عدد واقعی رو برمی‌گردونه.",
- "spike = 50": "پنجاه تا مهمون غریبه می‌ریزیم توی نمونه.",
- "seen = np.append(after, spike) / (after.sum() + spike)      # what sequencing gives": "دستگاه فقط سهم‌ها رو می‌بینه، مثل این.",
- "print(\"real amounts:\", np.round(seen[:-1] / seen[-1] * spike))": "از روی مهمون معلوم، بقیه رو به عدد واقعی برگردون.",
- "edges = [(\"hub\", \"a\"), (\"hub\", \"b\"), (\"hub\", \"c\"), (\"hub\", \"d\"), (\"hub\", \"e\"),": "هر جفت یعنی این دوتا با هم کار می‌کنن. hub همه رو می‌شناسه!",
- "(\"a\", \"b\"), (\"d\", \"f\")]": "دو تا رابطه هم بدون اون.",
- "def neighbours(edges, gone=()):": "ابزار: همسایه‌های هر نقطه رو پیدا کن. gone یعنی اونایی که رفتن.",
- "links = {p: set() for e in edges for p in e if p not in gone}": "برای هر نقطه‌ای که هنوز هست، یه لیست خالی باز کن.",
- "for p, q in edges:": "رابطه‌ها رو یکی‌یکی ببین.",
- "if p in links and q in links:": "هر دو سرش هنوز هستن؟",
- "links[p].add(q)": "پس q دوست p هست،",
- "links[q].add(p)": "و p هم دوست q. دوستی دوطرفه‌ست.",
- "return links": "لیست دوستی‌ها رو بده.",
- "def pieces(links):": "ابزار: شبکه چند تکه شده؟",
- "left, found = set(links), []": "همه نقطه‌ها هنوز مونده‌ان و تکه‌ای پیدا نکردیم.",
- "while left:": "تا وقتی نقطه‌ای مونده:",
- "group, queue = set(), [left.pop()]": "یکی رو بردار و یه گروه تازه باهاش شروع کن.",
- "while queue:": "تا وقتی کسی توی صفه:",
- "p = queue.pop()": "نفر بعدی رو صدا کن.",
- "group.add(p)": "بیارش توی گروه.",
- "queue += links[p] - group": "دوستاش رو هم که هنوز نیومدن بفرست توی صف.",
- "left -= group": "این گروه رو از باقی‌مونده‌ها کم کن.",
- "found.append(sorted(group))": "گروه رو یادداشت کن.",
- "return sorted(found)": "همه تکه‌ها رو مرتب تحویل بده.",
- "links = neighbours(edges)": "شبکه کامل رو بساز.",
- "print(\"degree:\", {p: len(q) for p, q in links.items()})": "هر نقطه چندتا رابطه داره؟ به این می‌گن درجه.",
- "print(\"all points:     \", pieces(links))": "با همه: یه تکه یکپارچه.",
- "print(\"without the hub:\", pieces(neighbours(edges, gone={\"hub\"})))": "بدون hub: از هم پاشید! دلم گرفت.",
- "print(\"without f:      \", pieces(neighbours(edges, gone={\"f\"})))": "بدون f: آب از آب تکون نخورد.",
- "# Weights of the blocks (monoisotopic, in daltons)": "وزن بلوک‌های پروتئین، به دالتون.",
- "mass = {\"G\": 57.021, \"A\": 71.037, \"S\": 87.032, \"P\": 97.053, \"V\": 99.068, \"T\": 101.048,": "ترازوی مولکولی ما: هر بلوک و وزنش.",
- "\"L/I\": 113.084, \"N\": 114.043, \"D\": 115.027, \"Q\": 128.059, \"K\": 128.095, \"E\": 129.043,": "لوسین و ایزولوسین هم‌وزنن، دوقلوهای دردسرساز.",
- "\"M\": 131.040, \"H\": 137.059, \"F\": 147.068, \"R\": 156.101, \"Y\": 163.063, \"W\": 186.079}": "بقیه بلوک‌ها.",
- "# Each piece is one block longer than the one before": "هر تکه یه بلوک از قبلی بلندتره.",
- "ladder = [0.0, 87.03, 158.07, 257.14, 386.18]": "وزن تکه‌ها، مثل پله‌های نردبون.",
- "steps = [b - a for a, b in zip(ladder, ladder[1:])]": "بلندی هر پله رو حساب کن: بعدی منهای قبلی.",
- "read = [min(mass, key=lambda block: abs(mass[block] - step)) for step in steps]": "برای هر پله، نزدیک‌ترین وزن رو توی جدول پیدا کن.",
- "print([round(s, 2) for s in steps], \"->\", \"\".join(read))": "پله‌ها رو بخون: S، A، V، E. نجاتمون داد!",
- "# Trypsin cuts after K and R, but not when P comes next": "تریپسین بعد از K و R می‌بره، مگه اینکه بعدش P باشه.",
- "protein = \"MASVEKLLRPGTRSAVEK\"": "پروتئینی که قراره قیچی بشه.",
- "print(re.findall(r\".*?(?:[KR](?!P)|$)\", protein)[:-1])": "با همین قانون ببرش و تکه‌ها رو نشون بده.",
- "# rows are cells, columns are genes": "سطرها سلولن، ستون‌ها ژن.",
- "cells = [\"A\", \"B\"]": "دو تا سلول داریم.",
- "genes = [\"gene_1\", \"all_other_genes\"]": "یه ژن که برامون مهمه، و همه بقیه با هم.",
- "counts = np.array([[10, 4990],": "شمارش سلول A: ده تا از ژن ما.",
- "[40, 19960]])": "سلول B: چهل تا. یعنی چهار برابر؟ صبر کن!",
- "total = counts.sum(axis=1, keepdims=True)": "کل مولکول‌های هر سلول رو جمع بزن.",
- "per_10k = counts / total * 10_000": "تقسیم بر کل، ضربدر ده هزار. حالا عادلانه شد.",
- "logged = np.log1p(per_10k)": "لگاریتم بگیر تا ژن‌های پرسروصدا همه‌چیز رو نگیرن.",
- "for i, cell in enumerate(cells):": "سلول به سلول:",
- "print(f\"cell {cell}: total {total[i, 0]:6}  raw {counts[i, 0]:3}  \"": "عدد خام رو چاپ کن،",
- "f\"per 10,000 {per_10k[i, 0]:.0f}  log {logged[i, 0]:.2f}\")": "و کنارش عدد عادلانه رو. دیدی؟ هر دو ۲۰!"
+ "# Every number is the place of one ATAC-seq cut. The numbers are invented": [
+  "Each number is the place of one ATAC-seq cut. The numbers are invented.",
+  "هر عدد جای یه برش ATAC-seq هست. عددها ساختگی‌ان."
+ ],
+ "cuts = [12, 95, 210, 404, 409, 411, 417, 420, 422, 428, 433, 436, 441, 447, 610, 790]": [
+  "The places of the cuts on the DNA. See where it gets crowded!",
+  "جای برش‌ها روی دی‌ان‌ای. ببین کجا شلوغ شده!"
+ ],
+ "window = 50": [
+  "We cut the DNA into windows of 50 letters each.",
+  "دی‌ان‌ای رو پنجره‌پنجره می‌کنیم، هرکدوم ۵۰ حرف."
+ ],
+ "piles = {}": [
+  "An empty pile for each window.",
+  "برای هر پنجره یه کپه خالی."
+ ],
+ "for cut in cuts:": [
+  "Pick up the cuts one by one.",
+  "برش‌ها رو یکی‌یکی بردار."
+ ],
+ "start = cut // window * window": [
+  "Which window does this cut belong to?",
+  "این برش مال کدوم پنجره‌ست؟"
+ ],
+ "piles[start] = piles.get(start, 0) + 1": [
+  "Add one to the pile of that window.",
+  "یکی به کپه همون پنجره اضافه کن."
+ ],
+ "average = len(cuts) / (800 / window)": [
+  "If the cuts were spread evenly, how many would each window get?",
+  "اگه برش‌ها یکنواخت پخش بودن، به هر پنجره چندتا می‌رسید؟"
+ ],
+ "for start in range(0, 800, window):": [
+  "Now walk through the windows from start to end.",
+  "حالا از اول تا آخر پنجره‌ها رو برو."
+ ],
+ "n = piles.get(start, 0)": [
+  "How many cuts are in this window?",
+  "توی این پنجره چندتا برش هست؟"
+ ],
+ "print(f\"{start:3}-{start + window - 1:3} {'#' * n:12} {'open' if n > 5 * average else ''}\")": [
+  "Draw a row of # signs. More than five times the average? Then this page is open!",
+  "براش ستاره‌بارون کن. پنج برابر میانگین؟ پس این صفحه بازه!"
+ ],
+ "from collections import Counter": [
+  "Fetch Python’s ready-made counter.",
+  "شمارنده آماده پایتون رو بیار."
+ ],
+ "from math import comb": [
+  "Fetch the tool for “in how many ways can I choose?”.",
+  "ابزار «چند جور می‌شه انتخاب کرد» رو بیار."
+ ],
+ "reference = \"GATTACA\"": [
+  "The reference text, our road map.",
+  "متن مرجع، همون نقشه راه."
+ ],
+ "reads = [\"GATTACA\", \"GATCACA\", \"GATCACA\", \"GATTACA\", \"GATCACA\", \"GCTTACA\",": [
+  "Eleven reads from one place in the genome.",
+  "یازده خوانش از یه جای ژنوم."
+ ],
+ "\"GATCACA\", \"GATTACA\", \"GATCACA\", \"GATTACA\", \"GATCACA\"]": [
+  "The rest of the reads. See which letter keeps changing.",
+  "بقیه خوانش‌ها. ببین کدوم حرف هی فرق می‌کنه."
+ ],
+ "for i, ref in enumerate(reference):": [
+  "Go column by column, along the letters of the reference.",
+  "ستون به ستون جلو برو، حرف به حرف مرجع."
+ ],
+ "seen = Counter(read[i] for read in reads)": [
+  "How many of each letter did we see in this column?",
+  "توی این ستون از هر حرف چندتا دیدیم؟"
+ ],
+ "other, n = max(((b, k) for b, k in seen.items() if b != ref),": [
+  "Of the letters that differ from the reference,",
+  "از حرف‌هایی که با مرجع فرق دارن،"
+ ],
+ "key=lambda q: q[1], default=(\"-\", 0))": [
+  "take the most common one. None there? Then put a dash.",
+  "پرتکرارترینش رو بردار. نبود؟ یه خط تیره بذار."
+ ],
+ "share = n / len(reads)": [
+  "What share of the reads has this new letter?",
+  "چه سهمی از خوانش‌ها این حرف تازه رو دارن؟"
+ ],
+ "call = \"a real difference?\" if share > 0.2 else \"a mistake\" if n else \"\"": [
+  "More than 20 percent? Perhaps it is real. One or two? A mistake, I guess.",
+  "بیشتر از ۲۰ درصد؟ شاید واقعی باشه. یکی دوتا؟ به گمونم اشتباهه."
+ ],
+ "print(i + 1, ref, dict(seen), call)": [
+  "Print the result of this column.",
+  "نتیجه این ستون رو چاپ کن."
+ ],
+ "# Six or more machine errors in 11 reads, with one error in 1,000 letters (Q30)": [
+  "Six or more machine errors in 11 reads: how likely is that?",
+  "شش اشتباه ماشین یا بیشتر، توی ۱۱ خوانش؛ شانس چقدره؟"
+ ],
+ "error = 10 ** (-30 / 10)": [
+  "Q30 means one mistake in a thousand letters.",
+  "Q30 یعنی یه اشتباه توی هزار حرف."
+ ],
+ "luck = sum(comb(11, k) * error**k * (1 - error)**(11 - k) for k in range(6, 12))": [
+  "Add up the chance of six, of seven, and so on up to eleven.",
+  "احتمال شش تا، هفت تا، تا یازده تا رو با هم جمع کن."
+ ],
+ "print(f\"by luck: {luck:.1e}\")": [
+  "The number is so small that you can cross luck off the list of suspects.",
+  "عددش این‌قدر کوچیکه که شانس رو از لیست مظنون‌ها خط بزن."
+ ],
+ "names = [\"orange\", \"gold\", \"green\", \"blue\"]": [
+  "Four microbes. We call them by their colours.",
+  "چهار میکروب، به رنگ‌هاشون صداشون می‌کنیم."
+ ],
+ "before = np.array([100, 100, 100, 100])": [
+  "Before: a hundred of each.",
+  "قبل: از هرکدوم صدتا."
+ ],
+ "after  = np.array([700, 100, 100, 100])     # only the first one grew": [
+  "After: only the orange one grew, to 700.",
+  "بعد: فقط نارنجی زیاد شد، شد ۷۰۰ تا."
+ ],
+ "for name, b, a in zip(names, before / before.sum(), after / after.sum()):": [
+  "For each one, take the share before and the share after.",
+  "برای هرکدوم، سهم قبل و سهم بعد رو بردار."
+ ],
+ "print(f\"{name:7} share {b:.0%} -> {a:.0%}\")": [
+  "Print it. It looks as if the others got fewer, does it not?",
+  "چاپش کن. انگار بقیه کم شدن، نه؟"
+ ],
+ "# Shares fell for three microbes that did not change. Their ratio did not": [
+  "Three microbes did not change at all, only their share fell. Their ratio is steady.",
+  "سه تا میکروب هیچ تغییری نکردن، فقط سهمشون افتاد. نسبتشون ثابته."
+ ],
+ "print(\"gold / green:\", before[1] / before[2], \"->\", after[1] / after[2])": [
+  "The ratio of gold to green, before and after: the same! Here is the truth.",
+  "نسبت طلایی به سبز، قبل و بعد: یکیه! حقیقت اینجاست."
+ ],
+ "# A known amount of foreign DNA brings the real numbers back": [
+  "A known amount of foreign DNA brings back the real numbers.",
+  "یه مقدار معلوم دی‌ان‌ای غریبه، عدد واقعی رو برمی‌گردونه."
+ ],
+ "spike = 50": [
+  "We pour fifty foreign guests into the sample.",
+  "پنجاه تا مهمون غریبه می‌ریزیم توی نمونه."
+ ],
+ "seen = np.append(after, spike) / (after.sum() + spike)      # what sequencing gives": [
+  "The machine sees only shares, like these.",
+  "دستگاه فقط سهم‌ها رو می‌بینه، مثل این."
+ ],
+ "print(\"real amounts:\", np.round(seen[:-1] / seen[-1] * spike))": [
+  "The guests are known, so they turn the others back into real numbers.",
+  "از روی مهمون معلوم، بقیه رو به عدد واقعی برگردون."
+ ],
+ "edges = [(\"hub\", \"a\"), (\"hub\", \"b\"), (\"hub\", \"c\"), (\"hub\", \"d\"), (\"hub\", \"e\"),": [
+  "Each pair means: these two work together. The hub knows everybody!",
+  "هر جفت یعنی این دوتا با هم کار می‌کنن. hub همه رو می‌شناسه!"
+ ],
+ "(\"a\", \"b\"), (\"d\", \"f\")]": [
+  "And two links without it.",
+  "دو تا رابطه هم بدون اون."
+ ],
+ "def neighbours(edges, gone=()):": [
+  "A tool: find the neighbours of each point. gone are those who have left.",
+  "ابزار: همسایه‌های هر نقطه رو پیدا کن. gone یعنی اونایی که رفتن."
+ ],
+ "links = {p: set() for e in edges for p in e if p not in gone}": [
+  "Open an empty list for each point that is still here.",
+  "برای هر نقطه‌ای که هنوز هست، یه لیست خالی باز کن."
+ ],
+ "for p, q in edges:": [
+  "Look at the links one by one.",
+  "رابطه‌ها رو یکی‌یکی ببین."
+ ],
+ "if p in links and q in links:": [
+  "Are both of its ends still here?",
+  "هر دو سرش هنوز هستن؟"
+ ],
+ "links[p].add(q)": [
+  "Then q is a friend of p,",
+  "پس q دوست p هست،"
+ ],
+ "links[q].add(p)": [
+  "and p is a friend of q. Friendship works both ways.",
+  "و p هم دوست q. دوستی دوطرفه‌ست."
+ ],
+ "return links": [
+  "Hand over the lists of friends.",
+  "لیست دوستی‌ها رو بده."
+ ],
+ "def pieces(links):": [
+  "A tool: into how many pieces did the network fall?",
+  "ابزار: شبکه چند تکه شده؟"
+ ],
+ "left, found = set(links), []": [
+  "All the points are still waiting, and we have found no piece yet.",
+  "همه نقطه‌ها هنوز مونده‌ان و تکه‌ای پیدا نکردیم."
+ ],
+ "while left:": [
+  "As long as a point is left:",
+  "تا وقتی نقطه‌ای مونده:"
+ ],
+ "group, queue = set(), [left.pop()]": [
+  "take one and start a new group with it.",
+  "یکی رو بردار و یه گروه تازه باهاش شروع کن."
+ ],
+ "while queue:": [
+  "As long as somebody stands in the queue:",
+  "تا وقتی کسی توی صفه:"
+ ],
+ "p = queue.pop()": [
+  "call the next one.",
+  "نفر بعدی رو صدا کن."
+ ],
+ "group.add(p)": [
+  "Take it into the group.",
+  "بیارش توی گروه."
+ ],
+ "queue += links[p] - group": [
+  "Send its friends, those not here yet, into the queue as well.",
+  "دوستاش رو هم که هنوز نیومدن بفرست توی صف."
+ ],
+ "left -= group": [
+  "Take this group away from those still waiting.",
+  "این گروه رو از باقی‌مونده‌ها کم کن."
+ ],
+ "found.append(sorted(group))": [
+  "Write the group down.",
+  "گروه رو یادداشت کن."
+ ],
+ "return sorted(found)": [
+  "Hand over all the pieces, in order.",
+  "همه تکه‌ها رو مرتب تحویل بده."
+ ],
+ "links = neighbours(edges)": [
+  "Build the complete network.",
+  "شبکه کامل رو بساز."
+ ],
+ "print(\"degree:\", {p: len(q) for p, q in links.items()})": [
+  "How many links does each point have? This is called its degree.",
+  "هر نقطه چندتا رابطه داره؟ به این می‌گن درجه."
+ ],
+ "print(\"all points:     \", pieces(links))": [
+  "With everybody: one whole piece.",
+  "با همه: یه تکه یکپارچه."
+ ],
+ "print(\"without the hub:\", pieces(neighbours(edges, gone={\"hub\"})))": [
+  "Without the hub: it fell apart! That makes me sad.",
+  "بدون hub: از هم پاشید! دلم گرفت."
+ ],
+ "print(\"without f:      \", pieces(neighbours(edges, gone={\"f\"})))": [
+  "Without f: nobody even noticed.",
+  "بدون f: آب از آب تکون نخورد."
+ ],
+ "# Weights of the blocks (monoisotopic, in daltons)": [
+  "The weights of the protein blocks, in daltons.",
+  "وزن بلوک‌های پروتئین، به دالتون."
+ ],
+ "mass = {\"G\": 57.021, \"A\": 71.037, \"S\": 87.032, \"P\": 97.053, \"V\": 99.068, \"T\": 101.048,": [
+  "Our molecular scale: each block and its weight.",
+  "ترازوی مولکولی ما: هر بلوک و وزنش."
+ ],
+ "\"L/I\": 113.084, \"N\": 114.043, \"D\": 115.027, \"Q\": 128.059, \"K\": 128.095, \"E\": 129.043,": [
+  "Leucine and isoleucine weigh the same. Troublesome twins.",
+  "لوسین و ایزولوسین هم‌وزنن، دوقلوهای دردسرساز."
+ ],
+ "\"M\": 131.040, \"H\": 137.059, \"F\": 147.068, \"R\": 156.101, \"Y\": 163.063, \"W\": 186.079}": [
+  "The rest of the blocks.",
+  "بقیه بلوک‌ها."
+ ],
+ "# Each piece is one block longer than the one before": [
+  "Each piece is one block longer than the one before.",
+  "هر تکه یه بلوک از قبلی بلندتره."
+ ],
+ "ladder = [0.0, 87.03, 158.07, 257.14, 386.18]": [
+  "The weights of the pieces, like the steps of a ladder.",
+  "وزن تکه‌ها، مثل پله‌های نردبون."
+ ],
+ "steps = [b - a for a, b in zip(ladder, ladder[1:])]": [
+  "Work out the height of each step: the next one minus this one.",
+  "بلندی هر پله رو حساب کن: بعدی منهای قبلی."
+ ],
+ "read = [min(mass, key=lambda block: abs(mass[block] - step)) for step in steps]": [
+  "For each step, find the nearest weight in the table.",
+  "برای هر پله، نزدیک‌ترین وزن رو توی جدول پیدا کن."
+ ],
+ "print([round(s, 2) for s in steps], \"->\", \"\".join(read))": [
+  "Read the steps: S, A, V, E. We are saved!",
+  "پله‌ها رو بخون: S، A، V، E. نجاتمون داد!"
+ ],
+ "# Trypsin cuts after K and R, but not when P comes next": [
+  "Trypsin cuts after K and R, but not when a P comes next.",
+  "تریپسین بعد از K و R می‌بره، مگه اینکه بعدش P باشه."
+ ],
+ "protein = \"MASVEKLLRPGTRSAVEK\"": [
+  "The protein that will meet the scissors.",
+  "پروتئینی که قراره قیچی بشه."
+ ],
+ "print(re.findall(r\".*?(?:[KR](?!P)|$)\", protein)[:-1])": [
+  "Cut it by this rule and show the pieces.",
+  "با همین قانون ببرش و تکه‌ها رو نشون بده."
+ ],
+ "# rows are cells, columns are genes": [
+  "Rows are cells, columns are genes.",
+  "سطرها سلولن، ستون‌ها ژن."
+ ],
+ "cells = [\"A\", \"B\"]": [
+  "We have two cells.",
+  "دو تا سلول داریم."
+ ],
+ "genes = [\"gene_1\", \"all_other_genes\"]": [
+  "One gene that we care about, and all the others together.",
+  "یه ژن که برامون مهمه، و همه بقیه با هم."
+ ],
+ "counts = np.array([[10, 4990],": [
+  "The counts of cell A: ten of our gene.",
+  "شمارش سلول A: ده تا از ژن ما."
+ ],
+ "[40, 19960]])": [
+  "Cell B: forty. So four times as much? Wait!",
+  "سلول B: چهل تا. یعنی چهار برابر؟ صبر کن!"
+ ],
+ "total = counts.sum(axis=1, keepdims=True)": [
+  "Add up all the molecules of each cell.",
+  "کل مولکول‌های هر سلول رو جمع بزن."
+ ],
+ "per_10k = counts / total * 10_000": [
+  "Divided by the total, times ten thousand. Now it is fair.",
+  "تقسیم بر کل، ضربدر ده هزار. حالا عادلانه شد."
+ ],
+ "logged = np.log1p(per_10k)": [
+  "Take the logarithm, so that the loud genes do not take over everything.",
+  "لگاریتم بگیر تا ژن‌های پرسروصدا همه‌چیز رو نگیرن."
+ ],
+ "for i, cell in enumerate(cells):": [
+  "Cell by cell:",
+  "سلول به سلول:"
+ ],
+ "print(f\"cell {cell}: total {total[i, 0]:6}  raw {counts[i, 0]:3}  \"": [
+  "print the raw number,",
+  "عدد خام رو چاپ کن،"
+ ],
+ "f\"per 10,000 {per_10k[i, 0]:.0f}  log {logged[i, 0]:.2f}\")": [
+  "and beside it the fair one. You see? Both are 20!",
+  "و کنارش عدد عادلانه رو. دیدی؟ هر دو ۲۰!"
+ ]
 }

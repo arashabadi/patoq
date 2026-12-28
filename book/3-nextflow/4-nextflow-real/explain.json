@@ -1,73 +1,286 @@
 {
- "// nextflow.config for a cluster with Slurm": "تنظیم برای کلاستری که Slurm داره.",
- "queue = 'long'                  // ask your own cluster for its queue names": "اسم صف رو از کلاستر خودت بپرس.",
- "memory = { 16.GB * task.attempt }": "بار اول ۱۶ گیگ، بار دوم ۳۲، همین‌طور بیشتر.",
- "time = { 20.h * task.attempt }": "زمان هم با هر بار امتحان بیشتر می‌شه.",
- "errorStrategy = 'retry'": "خراب شد؟ دوباره امتحان کن.",
- "maxRetries = 2": "ولی حداکثر دو بار دیگه. سماجت هم حدی داره.",
- "resourceLimits = [ cpus: 32, memory: 128.GB, time: 48.h ]   // never ask for more than this": "هرچی شد، بیشتر از این نخواه.",
- "// nextflow.config. The model on your computer must speak the same protocol as OpenAI's": "مدل روی کامپیوترت باید زبون OpenAI رو بلد باشه.",
- "agent {": "تنظیم عامل:",
- "runner = 'langchain4j'": "موتوری که عامل رو اجرا می‌کنه.",
- "baseUrl = 'http://localhost:8000/v1'": "آدرس مدل: همین کامپیوتر خودت. داده جایی نمی‌ره.",
- "apiKey = 'not-needed'           // many local servers accept any word here": "سرورهای خونگی معمولا به هر کلمه‌ای راضی‌ان.",
- "requestTimeout = 120.s": "دو دقیقه برای جواب صبر کن.",
- "// The big sample \"is killed\" on the first try, to show what a second try does": "نمونه بزرگ بار اول «کشته» می‌شه تا ببینیم بار دوم چی می‌شه.",
- "process sortReads {": "قدم مرتب کردن.",
- "tag \"${name}\"": "اسم نمونه رو کنار کار بنویس که گم نشیم.",
- "memory { 1.GB * task.attempt }": "بار اول یه گیگ، بار دوم دو گیگ.",
- "errorStrategy { task.exitStatus in 137..140 ? 'retry' : 'finish' }": "عدد پایان بین ۱۳۷ و ۱۴۰ بود؟ دوباره. وگرنه مودبانه تموم کن.",
- "maxRetries 2": "حداکثر دو بار دیگه.",
- "val name": "اسم نمونه.",
- "path \"sorted_${name}.txt\"": "فایل مرتب‌شده.",
- "if [ \"${name}\" = \"HUGE\" ] && [ ${task.attempt} -lt 2 ]; then": "اگه HUGE بود و بار اولش بود،",
- "exit 137": "ادای کمبود حافظه دربیار و بمیر. بازیگر خوبیه!",
- "echo \"${name} was sorted with ${task.memory}, try ${task.attempt}\" > sorted_${name}.txt": "بنویس با چقدر حافظه و بار چندم تموم شد.",
- "sortReads(channel.of('small', 'medium', 'HUGE'))": "سه نمونه: کوچیک، متوسط و غول.",
- "sortReads.out.view { file -> file.text.trim() }": "پیام هرکدوم رو نشون بده.",
- "// Save as tests/main.sayhello.nf.test. main.nf is the file from \"A queue of things\"": "با این اسم ذخیره‌اش کن. main.nf همون فایل درس قبله.",
- "// Run it with: nf-test test tests/main.sayhello.nf.test": "با این فرمان اجراش کن.",
- "nextflow_process {": "یه آزمون برای یه قدم تنها:",
- "name \"Test Process sayHello\"": "اسم آزمون.",
- "script \"main.nf\"": "کدوم فایل؟",
- "process \"sayHello\"": "کدوم قدم؟",
- "test(\"Writes my word into a file\") {": "حرف من رو توی فایل می‌نویسه یا نه؟",
- "when {": "وقتی که",
- "input[0] = \"hello\"": "ورودی اول hello باشه،",
- "then {": "باید:",
- "assert process.success": "کار بدون خطا تموم بشه،",
- "assert path(process.out[0][0]).readLines().contains('hello')": "و توی فایل واقعا hello نوشته باشه.",
- "// Save as tests/main.sayhello.snapshot.nf.test": "با این اسم ذخیره‌اش کن.",
- "// The first run writes the photograph, a file that ends with .snap. Read it, then commit it": "بار اول عکس می‌گیره، توی فایل snap. خوب نگاهش کن، بعد ثبتش کن.",
- "// You changed the output on purpose? nf-test test --update-snapshot": "خروجی رو عمدا عوض کردی؟ عکس رو تازه کن.",
- "name \"Snapshot of sayHello\"": "اسم آزمون.",
- "test(\"The output is the same as last time\") {": "خروجی همونیه که دفعه پیش بود؟",
- "assertAll(": "همه این‌ها باید درست باشه:",
- "{ assert process.success },": "بدون خطا تموم بشه،",
- "{ assert snapshot(process.out).match() }": "و با عکس قبلی مو نزنه.",
- "# Run the pipeline first; it needs Docker": "اول گردش کار رو اجرا کن؛ داکر می‌خواد.",
- "ls demo-results": "چی دستمون اومد؟",
- "ls demo-results/multiqc             # open the HTML report here first": "اول گزارش اینجا رو باز کن.",
- "ls demo-results/pipeline_info       # versions, times, memory: keep this folder for your paper": "نسخه‌ها و زمان‌ها اینجاست. برای مقاله نگهش دار.",
- "# Write the table from the files in a folder, and check it before you run anything": "جدول رو از روی فایل‌ها بنویس، و قبل از اجرا نگاهش کن.",
- "reads=${1:-fastq}                   # a folder with NAME_R1.fastq.gz and NAME_R2.fastq.gz": "پوشه خوانش‌ها. نگفتی؟ fastq.",
- "# No such folder yet? Then make a small example, to see what the table looks like": "همچین پوشه‌ای نداری؟ یه نمونه کوچیک می‌سازیم تا جدول رو ببینی.",
- "if [ ! -d \"$reads\" ]; then": "پوشه نیست؟",
- "mkdir -p \"$reads\"": "بسازش.",
- "touch \"$reads\"/mouse_1_R1.fastq.gz \"$reads\"/mouse_1_R2.fastq.gz \"$reads\"/mouse_2_R1.fastq.gz": "سه فایل خالی بذار توش. موش ۲ جفت نداره!",
- "echo \"sample,fastq_1,fastq_2\" > samplesheet.csv": "عنوان ستون‌ها رو بنویس.",
- "for one in \"$reads\"/*_R1.fastq.gz; do": "هر فایل R1 رو به نوبت بردار.",
- "[ -f \"$one\" ] || { echo \"no *_R1.fastq.gz in $reads\"; break; }": "هیچی نبود؟ بگو و بیا بیرون.",
- "two=${one%_R1.fastq.gz}_R2.fastq.gz": "اسم جفتش باید این باشه.",
- "[ -f \"$two\" ] || { echo \"no partner for $one\"; two=\"\"; }": "جفتش نیست؟ خبر بده و جاش رو خالی بذار.",
- "name=$(basename \"$one\" _R1.fastq.gz)": "اسم نمونه رو از اسم فایل دربیار.",
- "echo \"$name,$(realpath \"$one\"),${two:+$(realpath \"$two\")}\" >> samplesheet.csv": "یه سطر با آدرس کامل بنویس.",
- "cat samplesheet.csv": "جدول رو نگاه کن.",
- "echo \"names that come twice (their reads would be joined):\"": "اسم‌های تکراری؛ خوانش‌هاشون قاطی می‌شه.",
- "cut -d, -f1 samplesheet.csv | sort | uniq -d": "هر اسمی که دو بار اومده رو نشون بده. باید خالی باشه.",
- "# 1. The small dataset that comes with the pipeline. Needs Docker": "۱. داده کوچیکی که همراه خودش میاد. داکر می‌خواد.",
- "nextflow run nf-core/demo -r 1.2.0 -profile test,docker --outdir demo-results": "با نسخه مشخص و داده آزمایشی اجراش کن.",
- "# 2. The same with your own table": "۲. همون، ولی با جدول خودت.",
- "nextflow run nf-core/demo -r 1.2.0 -profile docker \\": "بدون test این بار،",
- "--input samplesheet.csv --outdir my-results -resume": "جدول خودت رو بده. -resume هم یعنی از سر خط نرو."
+ "// nextflow.config for a cluster with Slurm": [
+  "Settings for a cluster that has Slurm.",
+  "تنظیم برای کلاستری که Slurm داره."
+ ],
+ "queue = 'long'                  // ask your own cluster for its queue names": [
+  "Ask your own cluster for the name of the queue.",
+  "اسم صف رو از کلاستر خودت بپرس."
+ ],
+ "memory = { 16.GB * task.attempt }": [
+  "The first time 16 gigabytes, the second time 32, and so on.",
+  "بار اول ۱۶ گیگ، بار دوم ۳۲، همین‌طور بیشتر."
+ ],
+ "time = { 20.h * task.attempt }": [
+  "The time also grows with every try.",
+  "زمان هم با هر بار امتحان بیشتر می‌شه."
+ ],
+ "errorStrategy = 'retry'": [
+  "It failed? Try again.",
+  "خراب شد؟ دوباره امتحان کن."
+ ],
+ "maxRetries = 2": [
+  "But two more times at most. Even stubbornness has its limits.",
+  "ولی حداکثر دو بار دیگه. سماجت هم حدی داره."
+ ],
+ "resourceLimits = [ cpus: 32, memory: 128.GB, time: 48.h ]   // never ask for more than this": [
+  "Whatever happens, never ask for more than this.",
+  "هرچی شد، بیشتر از این نخواه."
+ ],
+ "// nextflow.config. The model on your computer must speak the same protocol as OpenAI's": [
+  "The model on your computer must speak the language of OpenAI.",
+  "مدل روی کامپیوترت باید زبون OpenAI رو بلد باشه."
+ ],
+ "agent {": [
+  "The settings for Big Brain:",
+  "تنظیم عامل:"
+ ],
+ "runner = 'langchain4j'": [
+  "The engine that runs him.",
+  "موتوری که عامل رو اجرا می‌کنه."
+ ],
+ "baseUrl = 'http://localhost:8000/v1'": [
+  "The address of the model: your own computer. The data goes nowhere.",
+  "آدرس مدل: همین کامپیوتر خودت. داده جایی نمی‌ره."
+ ],
+ "apiKey = 'not-needed'           // many local servers accept any word here": [
+  "Servers at home are usually happy with any word.",
+  "سرورهای خونگی معمولا به هر کلمه‌ای راضی‌ان."
+ ],
+ "requestTimeout = 120.s": [
+  "Wait two minutes for an answer.",
+  "دو دقیقه برای جواب صبر کن."
+ ],
+ "// The big sample \"is killed\" on the first try, to show what a second try does": [
+  "The big sample gets “killed” the first time, so we see what a second try does.",
+  "نمونه بزرگ بار اول «کشته» می‌شه تا ببینیم بار دوم چی می‌شه."
+ ],
+ "process sortReads {": [
+  "The step that sorts.",
+  "قدم مرتب کردن."
+ ],
+ "tag \"${name}\"": [
+  "Write the name of the sample beside the task, so that we do not get lost.",
+  "اسم نمونه رو کنار کار بنویس که گم نشیم."
+ ],
+ "memory { 1.GB * task.attempt }": [
+  "One gigabyte the first time, two the second.",
+  "بار اول یه گیگ، بار دوم دو گیگ."
+ ],
+ "errorStrategy { task.exitStatus in 137..140 ? 'retry' : 'finish' }": [
+  "An exit number from 137 to 140? Again. Anything else: finish politely.",
+  "عدد پایان بین ۱۳۷ و ۱۴۰ بود؟ دوباره. وگرنه مودبانه تموم کن."
+ ],
+ "maxRetries 2": [
+  "Two more times at most.",
+  "حداکثر دو بار دیگه."
+ ],
+ "val name": [
+  "The name of the sample.",
+  "اسم نمونه."
+ ],
+ "path \"sorted_${name}.txt\"": [
+  "The sorted file.",
+  "فایل مرتب‌شده."
+ ],
+ "if [ \"${name}\" = \"HUGE\" ] && [ ${task.attempt} -lt 2 ]; then": [
+  "If it is HUGE, and this is its first try,",
+  "اگه HUGE بود و بار اولش بود،"
+ ],
+ "exit 137": [
+  "pretend that the memory ran out, and die. A great actor!",
+  "ادای کمبود حافظه دربیار و بمیر. بازیگر خوبیه!"
+ ],
+ "echo \"${name} was sorted with ${task.memory}, try ${task.attempt}\" > sorted_${name}.txt": [
+  "Write how much memory it took, and on which try it was done.",
+  "بنویس با چقدر حافظه و بار چندم تموم شد."
+ ],
+ "sortReads(channel.of('small', 'medium', 'HUGE'))": [
+  "Three samples: small, medium and a giant.",
+  "سه نمونه: کوچیک، متوسط و غول."
+ ],
+ "sortReads.out.view { file -> file.text.trim() }": [
+  "Show the message of each one.",
+  "پیام هرکدوم رو نشون بده."
+ ],
+ "// Save as tests/main.sayhello.nf.test. main.nf is the file from \"A queue of things\"": [
+  "Save it under this name. main.nf is the file from the lesson before.",
+  "با این اسم ذخیره‌اش کن. main.nf همون فایل درس قبله."
+ ],
+ "// Run it with: nf-test test tests/main.sayhello.nf.test": [
+  "Run it with this command.",
+  "با این فرمان اجراش کن."
+ ],
+ "nextflow_process {": [
+  "A test for one single step:",
+  "یه آزمون برای یه قدم تنها:"
+ ],
+ "name \"Test Process sayHello\"": [
+  "The name of the test.",
+  "اسم آزمون."
+ ],
+ "script \"main.nf\"": [
+  "Which file?",
+  "کدوم فایل؟"
+ ],
+ "process \"sayHello\"": [
+  "Which step?",
+  "کدوم قدم؟"
+ ],
+ "test(\"Writes my word into a file\") {": [
+  "Does it write my word into a file or not?",
+  "حرف من رو توی فایل می‌نویسه یا نه؟"
+ ],
+ "when {": [
+  "When",
+  "وقتی که"
+ ],
+ "input[0] = \"hello\"": [
+  "the first input is hello,",
+  "ورودی اول hello باشه،"
+ ],
+ "then {": [
+  "then:",
+  "باید:"
+ ],
+ "assert process.success": [
+  "the work must finish without an error,",
+  "کار بدون خطا تموم بشه،"
+ ],
+ "assert path(process.out[0][0]).readLines().contains('hello')": [
+  "and the word hello must really be in the file.",
+  "و توی فایل واقعا hello نوشته باشه."
+ ],
+ "// Save as tests/main.sayhello.snapshot.nf.test": [
+  "Save it under this name.",
+  "با این اسم ذخیره‌اش کن."
+ ],
+ "// The first run writes the photograph, a file that ends with .snap. Read it, then commit it": [
+  "The first run takes a photo, in a snap file. Look at it well, then commit it.",
+  "بار اول عکس می‌گیره، توی فایل snap. خوب نگاهش کن، بعد ثبتش کن."
+ ],
+ "// You changed the output on purpose? nf-test test --update-snapshot": [
+  "You changed the output on purpose? Then take a new photo.",
+  "خروجی رو عمدا عوض کردی؟ عکس رو تازه کن."
+ ],
+ "name \"Snapshot of sayHello\"": [
+  "The name of the test.",
+  "اسم آزمون."
+ ],
+ "test(\"The output is the same as last time\") {": [
+  "Is the output the same as last time?",
+  "خروجی همونیه که دفعه پیش بود؟"
+ ],
+ "assertAll(": [
+  "All of these must be true:",
+  "همه این‌ها باید درست باشه:"
+ ],
+ "{ assert process.success },": [
+  "it finishes without an error,",
+  "بدون خطا تموم بشه،"
+ ],
+ "{ assert snapshot(process.out).match() }": [
+  "and it matches the old photo to the last hair.",
+  "و با عکس قبلی مو نزنه."
+ ],
+ "# Run the pipeline first; it needs Docker": [
+  "Run the pipeline first. It needs Docker.",
+  "اول گردش کار رو اجرا کن؛ داکر می‌خواد."
+ ],
+ "ls demo-results": [
+  "What did we get?",
+  "چی دستمون اومد؟"
+ ],
+ "ls demo-results/multiqc             # open the HTML report here first": [
+  "Open the report in here first.",
+  "اول گزارش اینجا رو باز کن."
+ ],
+ "ls demo-results/pipeline_info       # versions, times, memory: keep this folder for your paper": [
+  "The versions and times are here. Keep them for your paper.",
+  "نسخه‌ها و زمان‌ها اینجاست. برای مقاله نگهش دار."
+ ],
+ "# Write the table from the files in a folder, and check it before you run anything": [
+  "Write the table from the files, and look at it before you run anything.",
+  "جدول رو از روی فایل‌ها بنویس، و قبل از اجرا نگاهش کن."
+ ],
+ "reads=${1:-fastq}                   # a folder with NAME_R1.fastq.gz and NAME_R2.fastq.gz": [
+  "The folder with the reads. Not given? Then fastq.",
+  "پوشه خوانش‌ها. نگفتی؟ fastq."
+ ],
+ "# No such folder yet? Then make a small example, to see what the table looks like": [
+  "No such folder? We make a small example, so you can see the table.",
+  "همچین پوشه‌ای نداری؟ یه نمونه کوچیک می‌سازیم تا جدول رو ببینی."
+ ],
+ "if [ ! -d \"$reads\" ]; then": [
+  "Is the folder missing?",
+  "پوشه نیست؟"
+ ],
+ "mkdir -p \"$reads\"": [
+  "Make it.",
+  "بسازش."
+ ],
+ "touch \"$reads\"/mouse_1_R1.fastq.gz \"$reads\"/mouse_1_R2.fastq.gz \"$reads\"/mouse_2_R1.fastq.gz": [
+  "Put three empty files into it. Mouse 2 has no partner!",
+  "سه فایل خالی بذار توش. موش ۲ جفت نداره!"
+ ],
+ "echo \"sample,fastq_1,fastq_2\" > samplesheet.csv": [
+  "Write the names of the columns.",
+  "عنوان ستون‌ها رو بنویس."
+ ],
+ "for one in \"$reads\"/*_R1.fastq.gz; do": [
+  "Take each R1 file in turn.",
+  "هر فایل R1 رو به نوبت بردار."
+ ],
+ "[ -f \"$one\" ] || { echo \"no *_R1.fastq.gz in $reads\"; break; }": [
+  "Nothing there? Say it and come out.",
+  "هیچی نبود؟ بگو و بیا بیرون."
+ ],
+ "two=${one%_R1.fastq.gz}_R2.fastq.gz": [
+  "This is what its partner should be called.",
+  "اسم جفتش باید این باشه."
+ ],
+ "[ -f \"$two\" ] || { echo \"no partner for $one\"; two=\"\"; }": [
+  "No partner? Report it and leave the place empty.",
+  "جفتش نیست؟ خبر بده و جاش رو خالی بذار."
+ ],
+ "name=$(basename \"$one\" _R1.fastq.gz)": [
+  "Get the name of the sample out of the name of the file.",
+  "اسم نمونه رو از اسم فایل دربیار."
+ ],
+ "echo \"$name,$(realpath \"$one\"),${two:+$(realpath \"$two\")}\" >> samplesheet.csv": [
+  "Write one row, with the full addresses.",
+  "یه سطر با آدرس کامل بنویس."
+ ],
+ "cat samplesheet.csv": [
+  "Look at the table.",
+  "جدول رو نگاه کن."
+ ],
+ "echo \"names that come twice (their reads would be joined):\"": [
+  "Names that come twice. Their reads would be mixed together.",
+  "اسم‌های تکراری؛ خوانش‌هاشون قاطی می‌شه."
+ ],
+ "cut -d, -f1 samplesheet.csv | sort | uniq -d": [
+  "Show each name that appears twice. This should be empty.",
+  "هر اسمی که دو بار اومده رو نشون بده. باید خالی باشه."
+ ],
+ "# 1. The small dataset that comes with the pipeline. Needs Docker": [
+  "1. The small dataset that comes along with it. It needs Docker.",
+  "۱. داده کوچیکی که همراه خودش میاد. داکر می‌خواد."
+ ],
+ "nextflow run nf-core/demo -r 1.2.0 -profile test,docker --outdir demo-results": [
+  "Run it with a fixed version and the test data.",
+  "با نسخه مشخص و داده آزمایشی اجراش کن."
+ ],
+ "# 2. The same with your own table": [
+  "2. The same, but with your own table.",
+  "۲. همون، ولی با جدول خودت."
+ ],
+ "nextflow run nf-core/demo -r 1.2.0 -profile docker \\": [
+  "This time without test,",
+  "بدون test این بار،"
+ ],
+ "--input samplesheet.csv --outdir my-results -resume": [
+  "give it your own table. -resume means: do not start from the top.",
+  "جدول خودت رو بده. -resume هم یعنی از سر خط نرو."
+ ]
 }

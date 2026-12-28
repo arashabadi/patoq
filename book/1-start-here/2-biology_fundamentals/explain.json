@@ -1,44 +1,170 @@
 {
- "# The standard genetic code, in the order T, C, A, G": "جدول رمز زندگی، به ترتیب T و C و A و G.",
- "letters = \"TCAG\"": "چهار حرف الفبای ما.",
- "blocks = \"FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG\"": "برای هر سه‌حرفی یه بلوک پروتئین. ستاره یعنی: تموم شد، وایسا.",
- "code = {\"\".join(c): b for c, b in zip(product(letters, repeat=3), blocks)}": "هر سه‌حرفی رو به بلوک خودش وصل کن: یه فرهنگ لغت ۶۴ واژه‌ای.",
- "def translate(dna):": "مترجم رو می‌سازیم: دی‌ان‌ای بگیر، پروتئین بده.",
- "protein = \"\"": "از یه زنجیر خالی شروع کن.",
- "for i in range(0, len(dna) - 2, 3):": "سه‌تا سه‌تا جلو برو، درست مثل ریبوزوم.",
- "block = code[dna[i:i + 3]]": "سه حرف بعدی رو توی فرهنگ لغت پیدا کن.",
- "if block == \"*\":          # stop": "رسیدی به ستاره؟",
- "break": "پس ترجمه تمومه، بزن بیرون.",
- "protein += block": "وگرنه بلوک تازه رو ته زنجیر بچسبون.",
- "return protein": "زنجیر آماده رو تحویل بده.",
- "healthy = \"ATGGTGCATCTGACTCCTGAGGAG\"   # the start of beta globin": "اول ژن بتاگلوبین، نسخه سالم.",
- "sickle  = \"ATGGTGCATCTGACTCCTGTGGAG\"   # one letter is different": "همون، فقط یه حرفش فرق داره. پیداش کردی؟",
- "print(translate(healthy))": "پروتئین سالم رو چاپ کن.",
- "print(translate(sickle))": "و اون یکی رو.",
- "for i, (a, b) in enumerate(zip(translate(healthy), translate(sickle))):": "دو زنجیر رو کنار هم، بلوک به بلوک مقایسه کن.",
- "if a != b:": "هرجا یکی نبودن:",
- "print(f\"{a} became {b}: place {i} without the first M, {i + 1} with it\")": "بگو چی جای چی اومده. جاش رو هم به هر دو شیوه شمردن بنویس.",
- "print(\"words:\", len(code), \" stops:\", blocks.count(\"*\"))": "بشمار: ۶۴ واژه، و سه تاشون یعنی ایست.",
- "# Copies are made at a fixed speed and lost as a share of what is there": "نسخه‌ها با سرعت ثابت ساخته می‌شن و هر ساعت سهمی‌شون از بین می‌ره.",
- "def settle(made_per_hour, lost_share, hours=200):": "ابزارمون: بگو چندتا می‌سازی و چه سهمی گم می‌شه، من می‌گم کجا آروم می‌گیره.",
- "copies = 0.0": "اول کار هیچ نسخه‌ای نداریم.",
- "for _ in range(hours):": "ساعت به ساعت جلو برو.",
- "copies += made_per_hour - lost_share * copies": "تازه‌ها رو اضافه کن، ازدست‌رفته‌ها رو کم کن.",
- "return round(copies)": "عدد آخر رو گرد کن و بده.",
- "print(\"make 10, lose 10%:\", settle(10, 0.10))": "ده تا بساز، ده درصد گم کن: می‌شه ۱۰۰.",
- "print(\"make 20, lose 10%:\", settle(20, 0.10))": "دو برابر بساز: می‌شه ۲۰۰.",
- "print(\"make 10, lose  5%:\", settle(10, 0.05))": "همون ده تا رو بساز، ولی نصف قبل گم کن: باز ۲۰۰!",
- "# The last two give the same count for two different reasons": "دو تای آخر یه عدد دادن، با دو دلیل متفاوت. حواست باشه.",
- "# The same eight genes in two cells. The numbers are invented": "هشت ژن توی دو سلول. عددها ساختگی‌ان، از خودم درآوردم.",
- "genes  = [\"SNAP25\", \"SYT1\", \"NEFL\", \"ACTB\", \"GAPDH\", \"MYH1\", \"ACTA1\", \"CKM\"]": "اسم ژن‌ها.",
- "nerve  = [90, 75, 60, 50, 55, 0, 1, 2]": "سلول عصبی چقدر از هرکدوم استفاده می‌کنه.",
- "muscle = [1, 0, 2, 55, 70, 85, 95, 80]": "و سلول ماهیچه.",
- "for gene, n, m in zip(genes, nerve, muscle):": "ژن به ژن، دو سلول رو کنار هم بذار.",
- "where = \"both\" if min(n, m) > 20 else \"nerve\" if n > m else \"muscle\"": "هر دو پرکارن؟ اگه نه، کدوم بیشتر؟",
- "print(f\"{gene:7} nerve {n:3}  muscle {m:3}  busy in: {where}\")": "برای هر ژن یه خط مرتب چاپ کن.",
- "# A piece of tissue mixes the cells into one number": "حالا یه تکه بافت: همه سلول‌ها قاطی می‌شن توی یه عدد.",
- "for share in (0.02, 0.10):": "یه بار با ۲ درصد سلول عصبی، یه بار با ۱۰ درصد.",
- "mix = share * nerve[0] + (1 - share) * muscle[0]": "میانگین قاطی‌شده: سهم عصب به‌اضافه سهم ماهیچه.",
- "print(f\"{share:.0%} nerve cells in the piece: SNAP25 = {mix:.1f}\")": "ببین SNAP25 چقدر بالا رفت.",
- "# SNAP25 went up, but no cell changed. There were only more nerve cells": "هیچ سلولی عوض نشد، فقط تعداد عصبی‌ها بیشتر شد. گول نخوری!"
+ "# The standard genetic code, in the order T, C, A, G": [
+  "The code table of life, in the order T, C, A, G.",
+  "جدول رمز زندگی، به ترتیب T و C و A و G."
+ ],
+ "letters = \"TCAG\"": [
+  "The four letters of our alphabet.",
+  "چهار حرف الفبای ما."
+ ],
+ "blocks = \"FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG\"": [
+  "One protein block for every three letters. A star means: finished, stop.",
+  "برای هر سه‌حرفی یه بلوک پروتئین. ستاره یعنی: تموم شد، وایسا."
+ ],
+ "code = {\"\".join(c): b for c, b in zip(product(letters, repeat=3), blocks)}": [
+  "Tie each three letters to their block. A dictionary with 64 words.",
+  "هر سه‌حرفی رو به بلوک خودش وصل کن: یه فرهنگ لغت ۶۴ واژه‌ای."
+ ],
+ "def translate(dna):": [
+  "We build the translator: DNA goes in, protein comes out.",
+  "مترجم رو می‌سازیم: دی‌ان‌ای بگیر، پروتئین بده."
+ ],
+ "protein = \"\"": [
+  "Begin with an empty chain.",
+  "از یه زنجیر خالی شروع کن."
+ ],
+ "for i in range(0, len(dna) - 2, 3):": [
+  "Walk three letters at a time, just like the ribosome.",
+  "سه‌تا سه‌تا جلو برو، درست مثل ریبوزوم."
+ ],
+ "block = code[dna[i:i + 3]]": [
+  "Look up the next three letters in the dictionary.",
+  "سه حرف بعدی رو توی فرهنگ لغت پیدا کن."
+ ],
+ "if block == \"*\":          # stop": [
+  "Did we reach a star?",
+  "رسیدی به ستاره؟"
+ ],
+ "break": [
+  "Then the translation is over. Leave the loop.",
+  "پس ترجمه تمومه، بزن بیرون."
+ ],
+ "protein += block": [
+  "If not, hang the new block on the end of the chain.",
+  "وگرنه بلوک تازه رو ته زنجیر بچسبون."
+ ],
+ "return protein": [
+  "Hand over the finished chain.",
+  "زنجیر آماده رو تحویل بده."
+ ],
+ "healthy = \"ATGGTGCATCTGACTCCTGAGGAG\"   # the start of beta globin": [
+  "The start of the beta globin gene, the healthy version.",
+  "اول ژن بتاگلوبین، نسخه سالم."
+ ],
+ "sickle  = \"ATGGTGCATCTGACTCCTGTGGAG\"   # one letter is different": [
+  "The same, with one letter changed. Did you find it?",
+  "همون، فقط یه حرفش فرق داره. پیداش کردی؟"
+ ],
+ "print(translate(healthy))": [
+  "Print the healthy protein.",
+  "پروتئین سالم رو چاپ کن."
+ ],
+ "print(translate(sickle))": [
+  "And the other one.",
+  "و اون یکی رو."
+ ],
+ "for i, (a, b) in enumerate(zip(translate(healthy), translate(sickle))):": [
+  "Lay the two chains side by side and compare block by block.",
+  "دو زنجیر رو کنار هم، بلوک به بلوک مقایسه کن."
+ ],
+ "if a != b:": [
+  "Wherever they differ:",
+  "هرجا یکی نبودن:"
+ ],
+ "print(f\"{a} became {b}: place {i} without the first M, {i + 1} with it\")": [
+  "Say what took whose place, and count the place in both of the usual ways.",
+  "بگو چی جای چی اومده. جاش رو هم به هر دو شیوه شمردن بنویس."
+ ],
+ "print(\"words:\", len(code), \" stops:\", blocks.count(\"*\"))": [
+  "Count them: 64 words, and three of them mean stop.",
+  "بشمار: ۶۴ واژه، و سه تاشون یعنی ایست."
+ ],
+ "# Copies are made at a fixed speed and lost as a share of what is there": [
+  "Copies are made at a steady speed, and every hour a share of them is lost.",
+  "نسخه‌ها با سرعت ثابت ساخته می‌شن و هر ساعت سهمی‌شون از بین می‌ره."
+ ],
+ "def settle(made_per_hour, lost_share, hours=200):": [
+  "Tell me how many you make and what share gets lost. I say where it settles.",
+  "ابزارمون: بگو چندتا می‌سازی و چه سهمی گم می‌شه، من می‌گم کجا آروم می‌گیره."
+ ],
+ "copies = 0.0": [
+  "In the beginning there are no copies at all.",
+  "اول کار هیچ نسخه‌ای نداریم."
+ ],
+ "for _ in range(hours):": [
+  "Go on hour by hour.",
+  "ساعت به ساعت جلو برو."
+ ],
+ "copies += made_per_hour - lost_share * copies": [
+  "Add the new ones, take away the lost ones.",
+  "تازه‌ها رو اضافه کن، ازدست‌رفته‌ها رو کم کن."
+ ],
+ "return round(copies)": [
+  "Round the last number and hand it over.",
+  "عدد آخر رو گرد کن و بده."
+ ],
+ "print(\"make 10, lose 10%:\", settle(10, 0.10))": [
+  "Make ten, lose ten percent: it settles at 100.",
+  "ده تا بساز، ده درصد گم کن: می‌شه ۱۰۰."
+ ],
+ "print(\"make 20, lose 10%:\", settle(20, 0.10))": [
+  "Make twice as many: 200.",
+  "دو برابر بساز: می‌شه ۲۰۰."
+ ],
+ "print(\"make 10, lose  5%:\", settle(10, 0.05))": [
+  "Make the same ten, but lose half as much: 200 again!",
+  "همون ده تا رو بساز، ولی نصف قبل گم کن: باز ۲۰۰!"
+ ],
+ "# The last two give the same count for two different reasons": [
+  "The last two give one number for two different reasons. Keep that in mind.",
+  "دو تای آخر یه عدد دادن، با دو دلیل متفاوت. حواست باشه."
+ ],
+ "# The same eight genes in two cells. The numbers are invented": [
+  "Eight genes in two cells. I made the numbers up, and I admit it.",
+  "هشت ژن توی دو سلول. عددها ساختگی‌ان، از خودم درآوردم."
+ ],
+ "genes  = [\"SNAP25\", \"SYT1\", \"NEFL\", \"ACTB\", \"GAPDH\", \"MYH1\", \"ACTA1\", \"CKM\"]": [
+  "The names of the genes.",
+  "اسم ژن‌ها."
+ ],
+ "nerve  = [90, 75, 60, 50, 55, 0, 1, 2]": [
+  "How much the nerve cell uses each of them.",
+  "سلول عصبی چقدر از هرکدوم استفاده می‌کنه."
+ ],
+ "muscle = [1, 0, 2, 55, 70, 85, 95, 80]": [
+  "And the muscle cell.",
+  "و سلول ماهیچه."
+ ],
+ "for gene, n, m in zip(genes, nerve, muscle):": [
+  "Gene by gene, put the two cells next to each other.",
+  "ژن به ژن، دو سلول رو کنار هم بذار."
+ ],
+ "where = \"both\" if min(n, m) > 20 else \"nerve\" if n > m else \"muscle\"": [
+  "Busy in both? If not, in which one more?",
+  "هر دو پرکارن؟ اگه نه، کدوم بیشتر؟"
+ ],
+ "print(f\"{gene:7} nerve {n:3}  muscle {m:3}  busy in: {where}\")": [
+  "Print one tidy line for each gene.",
+  "برای هر ژن یه خط مرتب چاپ کن."
+ ],
+ "# A piece of tissue mixes the cells into one number": [
+  "Now a piece of tissue: all cells are stirred into one number.",
+  "حالا یه تکه بافت: همه سلول‌ها قاطی می‌شن توی یه عدد."
+ ],
+ "for share in (0.02, 0.10):": [
+  "Once with 2 percent nerve cells, once with 10 percent.",
+  "یه بار با ۲ درصد سلول عصبی، یه بار با ۱۰ درصد."
+ ],
+ "mix = share * nerve[0] + (1 - share) * muscle[0]": [
+  "The mixed average: the nerve’s share plus the muscle’s share.",
+  "میانگین قاطی‌شده: سهم عصب به‌اضافه سهم ماهیچه."
+ ],
+ "print(f\"{share:.0%} nerve cells in the piece: SNAP25 = {mix:.1f}\")": [
+  "See how far SNAP25 went up.",
+  "ببین SNAP25 چقدر بالا رفت."
+ ],
+ "# SNAP25 went up, but no cell changed. There were only more nerve cells": [
+  "No cell changed. There were only more nerve cells. Do not fall for it!",
+  "هیچ سلولی عوض نشد، فقط تعداد عصبی‌ها بیشتر شد. گول نخوری!"
+ ]
 }

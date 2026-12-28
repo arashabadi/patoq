@@ -1,66 +1,258 @@
 {
- "# five cells: where they are (in micrometres) and what they are": "پنج تا سلول: کجا نشستن و چی هستن.",
- "where = np.array([[10, 10], [18, 12], [25, 30], [60, 55], [66, 50]])": "جای هرکدوم، به میکرومتر.",
- "kind = np.array([\"T\", \"B\", \"B\", \"T\", \"B\"])": "نوع هرکدوم: T یا B.",
- "# the distance from every cell to every other cell": "فاصله هر سلول تا همه سلول‌های دیگه.",
- "for reach in (10, 30):": "یه بار با شعاع ۱۰، یه بار با ۳۰ میکرومتر.",
- "print(reach, \"µm:\", close[kind == \"T\"][:, kind == \"B\"].sum(axis=1))": "دور هر T چندتا B هست؟ جواب به شعاع بنده!",
- "tissue = rng.normal(400, 80, 10_000)              # pixels of cells": "پیکسل‌های بافت، حدود ۴۰۰.",
- "glass = rng.normal(100, 5, 40_000)                # empty glass around them": "شیشه خالی دورشون، حدود ۱۰۰. تاریک و حوصله‌سربر.",
- "def scale(pixels, based_on):": "ابزار مقیاس روشنی: بر اساس کدوم پیکسل‌ها؟",
- "low, high = np.percentile(based_on, [1, 99])": "یک درصد پایین بشه سیاه، ۹۹ درصد بشه سفید.",
- "return np.clip((pixels - low) / (high - low), 0, 1)": "بقیه رو بین صفر و یک بکش، و از دو طرف بیرون نزن.",
- "print(\"tissue only:       \", scale(tissue, tissue).mean().round(2))": "فقط با خود بافت.",
- "print(\"with a lot of glass:\", scale(tissue, np.concatenate([tissue, glass])).mean().round(2))": "با کلی شیشه: همون سلول‌ها روشن‌تر شدن!",
- "# The cells did not change. Only the pixels that set the scale did": "سلول‌ها عوض نشدن. فقط پیکسل‌هایی که مقیاس رو می‌سازن عوض شدن.",
- "spot = math.pi * (55 / 2) ** 2": "مساحت یه نقطه با قطر ۵۵ میکرومتر. سلام، عدد پی!",
- "cell = math.pi * (10 / 2) ** 2": "مساحت یه سلول با قطر ۱۰.",
- "print(f\"spot {spot:.0f} µm², cell {cell:.0f} µm², at most about {spot / cell:.0f} cells under a spot\")": "تقسیم کن: تا حدود ۳۰ سلول زیر یه نقطه جا می‌شه.",
- "# 300 cells in a square of 200 µm. A small group near one corner is of another kind": "۳۰۰ سلول توی یه مربع، و یه گروه کوچیک متفاوت کنار یه گوشه.",
- "where = rng.uniform(0, 200, (300, 2))": "سلول‌ها رو تصادفی بپاش.",
- "rare = np.linalg.norm(where - [150, 150], axis=1) < 15": "اونایی که نزدیک گوشه‌ان می‌شن نوع کمیاب.",
- "for width in (100, 50, 10):": "خونه‌های بزرگ، متوسط و کوچیک رو امتحان کن.",
- "square = (where // width).astype(int)": "هر سلول توی کدوم خونه می‌افته؟",
- "ids = square[:, 0] * 1000 + square[:, 1]": "به هر خونه یه شماره بده.",
- "purest = max(rare[ids == i].mean() for i in np.unique(ids))": "خالص‌ترین خونه: چند درصدش نوع کمیابه؟",
- "per = len(where) / len(np.unique(ids))": "میانگین چند سلول توی هر خونه‌ست؟",
- "print(f\"squares of {width:3} µm: {per:5.1f} cells in each, the rare kind fills at most {purest:.0%} of one\")": "چاپش کن. خونه بزرگ، گروه کوچیک رو قورت می‌ده!",
- "# Three records of the same cells, joined by the number of the cell": "سه تا دفتر از همون سلول‌ها، که شماره سلول به هم وصلشون می‌کنه.",
- "picture = np.zeros((40, 40), int)                 # each pixel holds a cell number, 0 is empty": "دفتر اول، عکس: توی هر پیکسل شماره سلول نوشته، صفر یعنی خالی.",
- "picture[5:12, 6:14] = 1": "سلول شماره ۱ رو توی عکس بکش.",
- "picture[20:30, 18:26] = 2": "سلول شماره ۲ رو هم.",
- "table = {1: {\"CD3E\": 7, \"MS4A1\": 0}, 2: {\"CD3E\": 0, \"MS4A1\": 9}}": "دفتر دوم، جدول: هر سلول از هر ژن چندتا داره.",
- "place_um = {1: (4.75, 4.0), 2: (10.75, 12.25)}    # x, y in micrometres": "دفتر سوم: جای هر سلول، به میکرومتر.",
- "pixel_um = 0.5": "هر پیکسل نیم میکرومتره. اگه یادت بره، نقشه‌ات کج می‌شه!",
- "for cell in table:": "سلول به سلول چک کن.",
- "rows, cols = np.nonzero(picture == cell)": "پیکسل‌های این سلول رو پیدا کن.",
- "centre = (float(cols.mean() * pixel_um), float(rows.mean() * pixel_um))": "وسطشون کجاست؟ به میکرومتر تبدیلش کن.",
- "miss = np.hypot(centre[0] - place_um[cell][0], centre[1] - place_um[cell][1])": "با جایی که توی دفتر نوشته چقدر فرق داره؟",
- "print(f\"cell {cell}: {table[cell]}  picture {centre}  table {place_um[cell]}  miss {miss:.2f} µm\")": "هر سه دفتر رو کنار هم چاپ کن. فاصله باید صفر باشه.",
- "assert set(np.unique(picture)) - {0} == set(table) == set(place_um), \"the records do not fit\"": "اگه شماره‌ها جور نبودن، همین‌جا داد بزن و وایسا.",
- "# Cells of 20 µm on a strip of 1,000 pixels, cut into tiles of 250. One pixel is 0.5 µm": "سلول‌های ۲۰ میکرومتری روی یه نوار، که کاشی‌کاشی شده.",
- "centres = [60, 130, 245, 252, 330, 495, 505, 610, 748, 760, 880]": "وسط هر سلول روی کدوم پیکسله.",
- "half_cell, tile, overlap = 20, 250, 40": "نصف سلول، پهنای کاشی، و مقداری که هر کاشی اون‌ورتر رو می‌بینه.",
- "def tiles_that_see(centre):": "کدوم کاشی‌ها این سلول رو می‌بینن؟",
- "return [t for t in range(4)": "چهار کاشی رو یکی‌یکی امتحان کن.",
- "if centre + half_cell <= (t + 1) * tile + overlap and centre - half_cell >= t * tile - overlap]": "کل سلول باید توی دید کاشی باشه، از دو طرف.",
- "seen = [(c, t) for c in centres for t in tiles_that_see(c)]": "همه دیدن‌ها رو بنویس؛ سلول مرزی دو بار میاد.",
- "kept = [(c, t) for c, t in seen if t * tile <= c < (t + 1) * tile]    # the tile with the centre keeps it": "قانون: وسطش مال هر کاشی بود، همون نگهش می‌داره.",
- "print(\"real cells:\", len(centres))": "سلول‌های واقعی: ۱۱ تا.",
- "print(\"seen by all tiles together:\", len(seen))": "با شمارش همه کاشی‌ها: ۱۷ تا! از کجا اومدن؟",
- "print(\"after the rule:\", len(kept))": "بعد از قانون: باز ۱۱ تا. آخیش.",
- "assert [c for c, _ in kept] == centres": "مطمئن شو دقیقا همون سلول‌ها مونده‌ان.",
- "# The same cells in two tissues: 1 is an orange cell, 0 a gold one": "همون سلول‌ها توی دو بافت: ۱ نارنجی، صفر طلایی.",
- "together = np.array([[0, 0, 0, 0, 0],": "بافت اول، ردیف بالا: همه طلایی.",
- "[0, 1, 1, 1, 0],": "نارنجی‌ها وسط، کنار هم نشستن.",
- "[0, 0, 0, 0, 0]])": "ردیف پایین هم طلایی.",
- "mixed = np.random.default_rng(1).permutation(together.ravel()).reshape(5, 5)": "بافت دوم: همون سلول‌ها، ولی به‌هم‌ریخته.",
- "def orange_beside_orange(tissue):": "نارنجی‌ها چقدر کنار نارنجی نشستن؟",
- "t = np.pad(tissue, 1)": "دور بافت یه حاشیه خالی بذار که لبه‌ها دردسر نشن.",
- "around = t[:-2, 1:-1] + t[2:, 1:-1] + t[1:-1, :-2] + t[1:-1, 2:]": "برای هر خونه، بالا و پایین و چپ و راستش رو جمع بزن.",
- "return (around * tissue).sum() / (4 * tissue.sum())": "سهم همسایه‌های نارنجی، دور هر نارنجی.",
- "for name, tissue in ((\"together\", together), (\"mixed\", mixed)):": "هر دو بافت رو امتحان کن.",
- "share = orange_beside_orange(tissue)": "سهم رو حساب کن.",
- "print(f\"{name:8}  orange cells: {tissue.sum()}  orange neighbours of orange: {share:.0%}\")": "تعداد نارنجی‌ها یکیه، ولی همسایه‌هاشون نه!",
- "# Pull the tissue apart and only the first number is left": "بافت رو از هم باز کنی، فقط عدد اول می‌مونه. حیف!"
+ "# five cells: where they are (in micrometres) and what they are": [
+  "Five cells: where they sit and what they are.",
+  "پنج تا سلول: کجا نشستن و چی هستن."
+ ],
+ "where = np.array([[10, 10], [18, 12], [25, 30], [60, 55], [66, 50]])": [
+  "The place of each one, in micrometres.",
+  "جای هرکدوم، به میکرومتر."
+ ],
+ "kind = np.array([\"T\", \"B\", \"B\", \"T\", \"B\"])": [
+  "The kind of each one: T or B.",
+  "نوع هرکدوم: T یا B."
+ ],
+ "# the distance from every cell to every other cell": [
+  "The distance from each cell to all the other cells.",
+  "فاصله هر سلول تا همه سلول‌های دیگه."
+ ],
+ "for reach in (10, 30):": [
+  "Once with a reach of 10, once of 30 micrometres.",
+  "یه بار با شعاع ۱۰، یه بار با ۳۰ میکرومتر."
+ ],
+ "print(reach, \"µm:\", close[kind == \"T\"][:, kind == \"B\"].sum(axis=1))": [
+  "How many B cells are around each T? The answer depends on the reach!",
+  "دور هر T چندتا B هست؟ جواب به شعاع بنده!"
+ ],
+ "tissue = rng.normal(400, 80, 10_000)              # pixels of cells": [
+  "The pixels of the tissue, around 400.",
+  "پیکسل‌های بافت، حدود ۴۰۰."
+ ],
+ "glass = rng.normal(100, 5, 40_000)                # empty glass around them": [
+  "The empty glass around it, about 100. Dark and boring.",
+  "شیشه خالی دورشون، حدود ۱۰۰. تاریک و حوصله‌سربر."
+ ],
+ "def scale(pixels, based_on):": [
+  "A tool for the brightness scale: based on which pixels?",
+  "ابزار مقیاس روشنی: بر اساس کدوم پیکسل‌ها؟"
+ ],
+ "low, high = np.percentile(based_on, [1, 99])": [
+  "The lowest percent turns black, the highest turns white.",
+  "یک درصد پایین بشه سیاه، ۹۹ درصد بشه سفید."
+ ],
+ "return np.clip((pixels - low) / (high - low), 0, 1)": [
+  "Stretch the rest between zero and one, and never go beyond the ends.",
+  "بقیه رو بین صفر و یک بکش، و از دو طرف بیرون نزن."
+ ],
+ "print(\"tissue only:       \", scale(tissue, tissue).mean().round(2))": [
+  "With nothing but the tissue.",
+  "فقط با خود بافت."
+ ],
+ "print(\"with a lot of glass:\", scale(tissue, np.concatenate([tissue, glass])).mean().round(2))": [
+  "With a lot of glass: the very same cells got brighter!",
+  "با کلی شیشه: همون سلول‌ها روشن‌تر شدن!"
+ ],
+ "# The cells did not change. Only the pixels that set the scale did": [
+  "The cells did not change. Only the pixels that make the scale did.",
+  "سلول‌ها عوض نشدن. فقط پیکسل‌هایی که مقیاس رو می‌سازن عوض شدن."
+ ],
+ "spot = math.pi * (55 / 2) ** 2": [
+  "The area of a spot 55 micrometres wide. Hello, pi!",
+  "مساحت یه نقطه با قطر ۵۵ میکرومتر. سلام، عدد پی!"
+ ],
+ "cell = math.pi * (10 / 2) ** 2": [
+  "The area of a cell 10 micrometres wide.",
+  "مساحت یه سلول با قطر ۱۰."
+ ],
+ "print(f\"spot {spot:.0f} µm², cell {cell:.0f} µm², at most about {spot / cell:.0f} cells under a spot\")": [
+  "Divide them: up to about 30 cells fit under one spot.",
+  "تقسیم کن: تا حدود ۳۰ سلول زیر یه نقطه جا می‌شه."
+ ],
+ "# 300 cells in a square of 200 µm. A small group near one corner is of another kind": [
+  "300 cells in a square, and a small group of another kind near one corner.",
+  "۳۰۰ سلول توی یه مربع، و یه گروه کوچیک متفاوت کنار یه گوشه."
+ ],
+ "where = rng.uniform(0, 200, (300, 2))": [
+  "Scatter the cells at random.",
+  "سلول‌ها رو تصادفی بپاش."
+ ],
+ "rare = np.linalg.norm(where - [150, 150], axis=1) < 15": [
+  "Those near that corner become the rare kind.",
+  "اونایی که نزدیک گوشه‌ان می‌شن نوع کمیاب."
+ ],
+ "for width in (100, 50, 10):": [
+  "Try large, medium and small squares.",
+  "خونه‌های بزرگ، متوسط و کوچیک رو امتحان کن."
+ ],
+ "square = (where // width).astype(int)": [
+  "Which square does each cell fall into?",
+  "هر سلول توی کدوم خونه می‌افته؟"
+ ],
+ "ids = square[:, 0] * 1000 + square[:, 1]": [
+  "Give each square a number.",
+  "به هر خونه یه شماره بده."
+ ],
+ "purest = max(rare[ids == i].mean() for i in np.unique(ids))": [
+  "The purest square: what share of it is the rare kind?",
+  "خالص‌ترین خونه: چند درصدش نوع کمیابه؟"
+ ],
+ "per = len(where) / len(np.unique(ids))": [
+  "How many cells are in a square, on average?",
+  "میانگین چند سلول توی هر خونه‌ست؟"
+ ],
+ "print(f\"squares of {width:3} µm: {per:5.1f} cells in each, the rare kind fills at most {purest:.0%} of one\")": [
+  "Print it. A large square swallows the small group whole!",
+  "چاپش کن. خونه بزرگ، گروه کوچیک رو قورت می‌ده!"
+ ],
+ "# Three records of the same cells, joined by the number of the cell": [
+  "Three notebooks about the same cells, tied together by the cell number.",
+  "سه تا دفتر از همون سلول‌ها، که شماره سلول به هم وصلشون می‌کنه."
+ ],
+ "picture = np.zeros((40, 40), int)                 # each pixel holds a cell number, 0 is empty": [
+  "Notebook one, the picture: each pixel holds a cell number, zero is empty.",
+  "دفتر اول، عکس: توی هر پیکسل شماره سلول نوشته، صفر یعنی خالی."
+ ],
+ "picture[5:12, 6:14] = 1": [
+  "Draw cell number 1 into the picture.",
+  "سلول شماره ۱ رو توی عکس بکش."
+ ],
+ "picture[20:30, 18:26] = 2": [
+  "And cell number 2.",
+  "سلول شماره ۲ رو هم."
+ ],
+ "table = {1: {\"CD3E\": 7, \"MS4A1\": 0}, 2: {\"CD3E\": 0, \"MS4A1\": 9}}": [
+  "Notebook two, the table: how much of each gene each cell has.",
+  "دفتر دوم، جدول: هر سلول از هر ژن چندتا داره."
+ ],
+ "place_um = {1: (4.75, 4.0), 2: (10.75, 12.25)}    # x, y in micrometres": [
+  "Notebook three: the place of each cell, in micrometres.",
+  "دفتر سوم: جای هر سلول، به میکرومتر."
+ ],
+ "pixel_um = 0.5": [
+  "Each pixel is half a micrometre. Forget it, and your map goes crooked!",
+  "هر پیکسل نیم میکرومتره. اگه یادت بره، نقشه‌ات کج می‌شه!"
+ ],
+ "for cell in table:": [
+  "Check it cell by cell.",
+  "سلول به سلول چک کن."
+ ],
+ "rows, cols = np.nonzero(picture == cell)": [
+  "Find the pixels of this cell.",
+  "پیکسل‌های این سلول رو پیدا کن."
+ ],
+ "centre = (float(cols.mean() * pixel_um), float(rows.mean() * pixel_um))": [
+  "Where is their middle? Turn it into micrometres.",
+  "وسطشون کجاست؟ به میکرومتر تبدیلش کن."
+ ],
+ "miss = np.hypot(centre[0] - place_um[cell][0], centre[1] - place_um[cell][1])": [
+  "How far is that from the place written in the notebook?",
+  "با جایی که توی دفتر نوشته چقدر فرق داره؟"
+ ],
+ "print(f\"cell {cell}: {table[cell]}  picture {centre}  table {place_um[cell]}  miss {miss:.2f} µm\")": [
+  "Print the three notebooks side by side. The distance should be zero.",
+  "هر سه دفتر رو کنار هم چاپ کن. فاصله باید صفر باشه."
+ ],
+ "assert set(np.unique(picture)) - {0} == set(table) == set(place_um), \"the records do not fit\"": [
+  "If the numbers do not match, shout right here and stop.",
+  "اگه شماره‌ها جور نبودن، همین‌جا داد بزن و وایسا."
+ ],
+ "# Cells of 20 µm on a strip of 1,000 pixels, cut into tiles of 250. One pixel is 0.5 µm": [
+  "Cells of 20 micrometres on a strip that is cut into tiles.",
+  "سلول‌های ۲۰ میکرومتری روی یه نوار، که کاشی‌کاشی شده."
+ ],
+ "centres = [60, 130, 245, 252, 330, 495, 505, 610, 748, 760, 880]": [
+  "On which pixel the middle of each cell lies.",
+  "وسط هر سلول روی کدوم پیکسله."
+ ],
+ "half_cell, tile, overlap = 20, 250, 40": [
+  "Half a cell, the width of a tile, and how far each tile looks over its border.",
+  "نصف سلول، پهنای کاشی، و مقداری که هر کاشی اون‌ورتر رو می‌بینه."
+ ],
+ "def tiles_that_see(centre):": [
+  "Which tiles see this cell?",
+  "کدوم کاشی‌ها این سلول رو می‌بینن؟"
+ ],
+ "return [t for t in range(4)": [
+  "Try the four tiles one by one.",
+  "چهار کاشی رو یکی‌یکی امتحان کن."
+ ],
+ "if centre + half_cell <= (t + 1) * tile + overlap and centre - half_cell >= t * tile - overlap]": [
+  "The whole cell must be in view of the tile, on both sides.",
+  "کل سلول باید توی دید کاشی باشه، از دو طرف."
+ ],
+ "seen = [(c, t) for c in centres for t in tiles_that_see(c)]": [
+  "Write down every sighting. A cell on a border comes twice.",
+  "همه دیدن‌ها رو بنویس؛ سلول مرزی دو بار میاد."
+ ],
+ "kept = [(c, t) for c, t in seen if t * tile <= c < (t + 1) * tile]    # the tile with the centre keeps it": [
+  "The rule: the tile that has the middle keeps the cell.",
+  "قانون: وسطش مال هر کاشی بود، همون نگهش می‌داره."
+ ],
+ "print(\"real cells:\", len(centres))": [
+  "The real cells: 11.",
+  "سلول‌های واقعی: ۱۱ تا."
+ ],
+ "print(\"seen by all tiles together:\", len(seen))": [
+  "Counted by all the tiles: 17! Where did they come from?",
+  "با شمارش همه کاشی‌ها: ۱۷ تا! از کجا اومدن؟"
+ ],
+ "print(\"after the rule:\", len(kept))": [
+  "After the rule: 11 again. What a relief.",
+  "بعد از قانون: باز ۱۱ تا. آخیش."
+ ],
+ "assert [c for c, _ in kept] == centres": [
+  "Make sure that exactly the same cells are left.",
+  "مطمئن شو دقیقا همون سلول‌ها مونده‌ان."
+ ],
+ "# The same cells in two tissues: 1 is an orange cell, 0 a gold one": [
+  "The same cells in two tissues: 1 is orange, 0 is gold.",
+  "همون سلول‌ها توی دو بافت: ۱ نارنجی، صفر طلایی."
+ ],
+ "together = np.array([[0, 0, 0, 0, 0],": [
+  "The first tissue, top row: all gold.",
+  "بافت اول، ردیف بالا: همه طلایی."
+ ],
+ "[0, 1, 1, 1, 0],": [
+  "The orange ones sit in the middle, side by side.",
+  "نارنجی‌ها وسط، کنار هم نشستن."
+ ],
+ "[0, 0, 0, 0, 0]])": [
+  "The bottom row is gold too.",
+  "ردیف پایین هم طلایی."
+ ],
+ "mixed = np.random.default_rng(1).permutation(together.ravel()).reshape(5, 5)": [
+  "The second tissue: the same cells, but shuffled.",
+  "بافت دوم: همون سلول‌ها، ولی به‌هم‌ریخته."
+ ],
+ "def orange_beside_orange(tissue):": [
+  "How often does an orange cell sit beside an orange one?",
+  "نارنجی‌ها چقدر کنار نارنجی نشستن؟"
+ ],
+ "t = np.pad(tissue, 1)": [
+  "Put an empty border around the tissue, so the edges make no trouble.",
+  "دور بافت یه حاشیه خالی بذار که لبه‌ها دردسر نشن."
+ ],
+ "around = t[:-2, 1:-1] + t[2:, 1:-1] + t[1:-1, :-2] + t[1:-1, 2:]": [
+  "For each square, add up the ones above, below, left and right.",
+  "برای هر خونه، بالا و پایین و چپ و راستش رو جمع بزن."
+ ],
+ "return (around * tissue).sum() / (4 * tissue.sum())": [
+  "The share of orange neighbours around each orange cell.",
+  "سهم همسایه‌های نارنجی، دور هر نارنجی."
+ ],
+ "for name, tissue in ((\"together\", together), (\"mixed\", mixed)):": [
+  "Try both tissues.",
+  "هر دو بافت رو امتحان کن."
+ ],
+ "share = orange_beside_orange(tissue)": [
+  "Work out the share.",
+  "سهم رو حساب کن."
+ ],
+ "print(f\"{name:8}  orange cells: {tissue.sum()}  orange neighbours of orange: {share:.0%}\")": [
+  "The number of orange cells is the same, but not their neighbours!",
+  "تعداد نارنجی‌ها یکیه، ولی همسایه‌هاشون نه!"
+ ],
+ "# Pull the tissue apart and only the first number is left": [
+  "Take the tissue apart, and only the first number is left. What a pity!",
+  "بافت رو از هم باز کنی، فقط عدد اول می‌مونه. حیف!"
+ ]
 }

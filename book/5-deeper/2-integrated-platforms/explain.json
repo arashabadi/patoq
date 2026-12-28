@@ -1,84 +1,330 @@
 {
- "values = {\"A\": 96, \"B\": 98}": "دو عدد نزدیک به هم: ۹۶ و ۹۸.",
- "for start in (0, 95):": "محور یه بار از صفر، یه بار از ۹۵.",
- "heights = {k: v - start for k, v in values.items()}": "بلندی هر میله از شروع محور.",
- "ratio = heights[\"B\"] / heights[\"A\"]": "B چند برابر A دیده می‌شه؟",
- "print(f\"axis from {start}: B looks {ratio:.2f} times as tall as A\")": "عددها همونن، ولی چشم گول می‌خوره.",
- "for k, h in heights.items():": "میله‌ها رو یکی‌یکی بکش.",
- "print(\"  \", k, \"#\" * round(40 * h / max(heights.values())))": "با # یه نمودار دستی. هنر مدرن!",
- "# The same mean, two different stories": "میانگین یکی، ماجرا دو تا.",
- "close = [49, 50, 50, 50, 51]": "پنج عدد نزدیک به هم.",
- "one_high = [30, 30, 30, 30, 130]": "چهار عدد کم و یکی خیلی زیاد.",
- "print(sum(close) / 5, sum(one_high) / 5)": "هر دو میانگین ۵۰. پس نقطه‌ها رو هم نشون بده!",
- "# Save this as \"Dockerfile\" beside a file called analysis.py, then:": "با اسم Dockerfile کنار analysis.py ذخیره‌اش کن، بعد:",
- "#   docker build -t my-analysis:1.0 .": "جعبه رو با اسم و نسخه بساز.",
- "#   docker run --rm -v \"$PWD\":/work -w /work my-analysis:1.0": "و اجراش کن، با پوشه خودت.",
- "RUN pip install --no-cache-dir numpy==2.2.3 pandas==2.2.3": "ابزارها رو با نسخه دقیق نصب کن. «آخرین نسخه» نداریم!",
- "COPY analysis.py /app/analysis.py": "کد تحلیلت رو بذار توی جعبه.",
- "CMD [\"python\", \"/app/analysis.py\"]": "جعبه که باز شد، این رو اجرا کن.",
- "# Write down what an answer depends on: tools, versions, data and the starting number": "بنویس جواب به چی بنده: ابزار، نسخه، داده و عدد شروع.",
- "import hashlib": "ابزار اثرانگشت گرفتن.",
- "import json": "ابزار نوشتن به شکل JSON.",
- "import platform": "از پایتون بپرس کدوم نسخه‌ای.",
- "import random": "تاس پایتون.",
- "from importlib import metadata": "از پکیج‌ها هم نسخه‌شون رو بپرس.",
- "data = \"sample,count\\nmouse_1,12\\nmouse_2,7\\n\"": "داده ما، کوچیک و جمع‌وجور.",
- "seed = 42": "عدد شروع تاس. چرا ۴۲؟ شوخی قدیمی کامپیوتری‌هاست.",
- "def version(tool):": "ابزار: نسخه این پکیج چنده؟",
- "try:": "امتحان کن:",
- "return metadata.version(tool)": "نسخه‌اش رو بده.",
- "except metadata.PackageNotFoundError:": "اگه نصب نبود،",
- "return \"not installed\"": "همین رو بگو، قاطی نکن.",
- "random.seed(seed)": "تاس رو روی عدد شروع بذار.",
- "record = {": "شناسنامه تحلیل:",
- "\"python\": platform.python_version(),": "نسخه پایتون.",
- "\"tools\": {tool: version(tool) for tool in (\"numpy\", \"pandas\")},": "نسخه ابزارها.",
- "\"data\": hashlib.sha256(data.encode()).hexdigest()[:12],": "اثرانگشت داده؛ یه حرفش عوض بشه، این هم عوض می‌شه.",
- "\"seed\": seed,": "عدد شروع.",
- "\"answer\": round(random.gauss(0, 1), 4),": "و خود جواب.",
- "print(json.dumps(record, indent=2))": "شناسنامه رو مرتب چاپ کن. کنار نتیجه نگهش دار.",
- "def hours(workers, alone=6, shared=24):": "ابزار: با این تعداد کارگر چند ساعت؟",
- "\"\"\"Amdahl's law: a part nobody can share, and a part that is divided.\"\"\"": "قانون آمدال: یه بخش تقسیم می‌شه، یه بخش نه.",
- "return alone + shared / workers": "کار تنهایی، به‌اضافه کار تقسیم‌شده.",
- "for workers in (1, 2, 4, 12, 24, 1_000_000):": "از یه کارگر تا یه میلیون!",
- "t = hours(workers)": "زمانش رو حساب کن.",
- "print(f\"{workers:9,} workers: {t:5.1f} hours, {hours(1) / t:.2f} times faster\")": "یه میلیون کارگر هم زیر ۶ ساعت نمی‌رسن.",
- "# A tiny workflow manager: do a step only when its input or its text has changed": "یه مدیر گردش کار فسقلی: فقط وقتی چیزی عوض شده کار کن.",
- "import pathlib": "ابزار کار با پوشه و فایل.",
- "import tempfile": "ابزار پوشه موقت.",
- "folder = pathlib.Path(tempfile.mkdtemp())": "یه پوشه موقت بساز.",
- "(folder / \"reads.txt\").write_text(\"GATTACA\\nGGNNCC\\nTTTTAA\\n\")": "سه تا خوانش بریز توش. وسطی N داره.",
- "diary = {}": "دفتر خاطرات: چه کاری قبلا انجام شده.",
- "steps = [": "سه قدم ما:",
- "(\"check\",  \"reads.txt\",  \"clean.txt\",  lambda t, v: \"\\n\".join(r for r in t.split() if \"N\" not in r)),": "check: خوانش‌هایی که N دارن رو بنداز بیرون.",
- "(\"count\",  \"clean.txt\",  \"counts.txt\", lambda t, v: json.dumps({r: len(r) if v == 1 else r.count(\"G\") + r.count(\"C\") for r in t.split()})),": "count: طول هر خوانش، یا توی نسخه دو تعداد G و C.",
- "(\"report\", \"counts.txt\", \"report.txt\", lambda t, v: f\"{len(json.loads(t))} good reads\"),": "report: بگو چندتا خوانش خوب داریم.",
- "def run(versions):": "ابزار: همه قدم‌ها رو اجرا کن.",
- "for name, source, target, work in steps:": "قدم به قدم.",
- "text = (folder / source).read_text()": "ورودی این قدم رو بخون.",
- "version = versions.get(name, 1)": "نسخه این قدم؛ نگفتی یعنی ۱.",
- "mark = hashlib.sha256(f\"{name}{version}{text}\".encode()).hexdigest()": "از اسم و نسخه و ورودی اثرانگشت بگیر.",
- "if diary.get(name) == mark:": "همین اثرانگشت توی دفتر هست؟",
- "print(f\"  {name}: already done\")": "قبلا انجام شده، دوباره زحمت نکش.",
- "continue": "برو قدم بعدی.",
- "(folder / target).write_text(work(text, version))": "وگرنه کار رو بکن و نتیجه رو بنویس.",
- "diary[name] = mark": "اثرانگشت رو توی دفتر ثبت کن.",
- "print(f\"  {name}: running\")": "و بگو اجرا شد.",
- "print(\"first run\");                      run({})": "بار اول: هر سه قدم اجرا می‌شن.",
- "print(\"again\");                          run({})": "بار دوم: هیچ کاری نمونده. کیف کردم!",
- "print(\"count G and C instead\");         run({\"count\": 2})": "فقط count عوض شد، پس count و report دوباره اجرا می‌شن.",
- "print((folder / \"report.txt\").read_text())": "گزارش آخر رو بخون.",
- "# Save as count.sbatch and send it with: sbatch count.sbatch": "با این اسم ذخیره‌اش کن و با sbatch بفرست.",
- "# This one only runs on a cluster, so our own check skips it": "این فقط روی کلاستر اجرا می‌شه.",
- "# It needs a cluster with Slurm. Ask yours for the names of its queues": "یه کلاستر با Slurm می‌خواد. اسم صف‌ها رو از مدیرش بپرس.",
- "#SBATCH --job-name=count": "اسم کار: count.",
- "#SBATCH --array=1-24": "۲۴ کار هم‌شکل، از ۱ تا ۲۴.",
- "#SBATCH --cpus-per-task=1": "هرکدوم یه هسته.",
- "#SBATCH --mem=2G": "هرکدوم دو گیگابایت حافظه.",
- "#SBATCH --time=01:15:00": "حداکثر یک ساعت و ربع.",
- "#SBATCH --output=logs/%x-%A-%a.out": "پیام‌های هر کار بره توی فایل خودش.",
- "# samples.txt has one FASTQ file on each line, 24 lines. Make the folder logs first": "توی samples.txt هر خط یه فایله، ۲۴ خط. پوشه logs رو اول بساز.",
- "file=$(sed -n \"${SLURM_ARRAY_TASK_ID}p\" samples.txt)": "کار شماره چند هستم؟ همون خط رو بردار.",
- "mkdir -p counts": "پوشه نتیجه رو بساز، اگه نیست.",
- "echo \"$file,$(( $(gzip -dc \"$file\" | wc -l) / 4 ))\" > \"counts/${SLURM_ARRAY_TASK_ID}.csv\"": "خط‌ها رو بشمار، تقسیم بر چهار کن، می‌شه تعداد خوانش."
+ "values = {\"A\": 96, \"B\": 98}": [
+  "Two numbers close to each other: 96 and 98.",
+  "دو عدد نزدیک به هم: ۹۶ و ۹۸."
+ ],
+ "for start in (0, 95):": [
+  "The axis starts once at zero, once at 95.",
+  "محور یه بار از صفر، یه بار از ۹۵."
+ ],
+ "heights = {k: v - start for k, v in values.items()}": [
+  "The height of each bar from the start of the axis.",
+  "بلندی هر میله از شروع محور."
+ ],
+ "ratio = heights[\"B\"] / heights[\"A\"]": [
+  "How many times as tall as A does B look?",
+  "B چند برابر A دیده می‌شه؟"
+ ],
+ "print(f\"axis from {start}: B looks {ratio:.2f} times as tall as A\")": [
+  "The numbers are the same, but the eye is fooled.",
+  "عددها همونن، ولی چشم گول می‌خوره."
+ ],
+ "for k, h in heights.items():": [
+  "Draw the bars one by one.",
+  "میله‌ها رو یکی‌یکی بکش."
+ ],
+ "print(\"  \", k, \"#\" * round(40 * h / max(heights.values())))": [
+  "A chart made by hand from # signs. Modern art!",
+  "با # یه نمودار دستی. هنر مدرن!"
+ ],
+ "# The same mean, two different stories": [
+  "One average, two stories.",
+  "میانگین یکی، ماجرا دو تا."
+ ],
+ "close = [49, 50, 50, 50, 51]": [
+  "Five numbers close together.",
+  "پنج عدد نزدیک به هم."
+ ],
+ "one_high = [30, 30, 30, 30, 130]": [
+  "Four low numbers and one very high one.",
+  "چهار عدد کم و یکی خیلی زیاد."
+ ],
+ "print(sum(close) / 5, sum(one_high) / 5)": [
+  "Both have an average of 50. So show the points as well!",
+  "هر دو میانگین ۵۰. پس نقطه‌ها رو هم نشون بده!"
+ ],
+ "# Save this as \"Dockerfile\" beside a file called analysis.py, then:": [
+  "Save it as Dockerfile next to analysis.py, then:",
+  "با اسم Dockerfile کنار analysis.py ذخیره‌اش کن، بعد:"
+ ],
+ "#   docker build -t my-analysis:1.0 .": [
+  "build the box, with a name and a version.",
+  "جعبه رو با اسم و نسخه بساز."
+ ],
+ "#   docker run --rm -v \"$PWD\":/work -w /work my-analysis:1.0": [
+  "And run it, with your own folder.",
+  "و اجراش کن، با پوشه خودت."
+ ],
+ "RUN pip install --no-cache-dir numpy==2.2.3 pandas==2.2.3": [
+  "Install the tools in exact versions. “The latest” is not a version!",
+  "ابزارها رو با نسخه دقیق نصب کن. «آخرین نسخه» نداریم!"
+ ],
+ "COPY analysis.py /app/analysis.py": [
+  "Put your analysis into the box.",
+  "کد تحلیلت رو بذار توی جعبه."
+ ],
+ "CMD [\"python\", \"/app/analysis.py\"]": [
+  "When the box opens, run this.",
+  "جعبه که باز شد، این رو اجرا کن."
+ ],
+ "# Write down what an answer depends on: tools, versions, data and the starting number": [
+  "Write down what the answer hangs on: tools, versions, data and the starting number.",
+  "بنویس جواب به چی بنده: ابزار، نسخه، داده و عدد شروع."
+ ],
+ "import hashlib": [
+  "The tool that takes fingerprints.",
+  "ابزار اثرانگشت گرفتن."
+ ],
+ "import json": [
+  "The tool that writes JSON.",
+  "ابزار نوشتن به شکل JSON."
+ ],
+ "import platform": [
+  "Ask Python which version it is.",
+  "از پایتون بپرس کدوم نسخه‌ای."
+ ],
+ "import random": [
+  "Python’s own dice.",
+  "تاس پایتون."
+ ],
+ "from importlib import metadata": [
+  "Ask the packages for their versions too.",
+  "از پکیج‌ها هم نسخه‌شون رو بپرس."
+ ],
+ "data = \"sample,count\\nmouse_1,12\\nmouse_2,7\\n\"": [
+  "Our data, small and neat.",
+  "داده ما، کوچیک و جمع‌وجور."
+ ],
+ "seed = 42": [
+  "The starting number of the dice. Why 42? An old joke among computer people.",
+  "عدد شروع تاس. چرا ۴۲؟ شوخی قدیمی کامپیوتری‌هاست."
+ ],
+ "def version(tool):": [
+  "A tool: which version is this package?",
+  "ابزار: نسخه این پکیج چنده؟"
+ ],
+ "try:": [
+  "Try it:",
+  "امتحان کن:"
+ ],
+ "return metadata.version(tool)": [
+  "hand over its version.",
+  "نسخه‌اش رو بده."
+ ],
+ "except metadata.PackageNotFoundError:": [
+  "If it is not installed,",
+  "اگه نصب نبود،"
+ ],
+ "return \"not installed\"": [
+  "just say so, and stay calm.",
+  "همین رو بگو، قاطی نکن."
+ ],
+ "random.seed(seed)": [
+  "Set the dice to the starting number.",
+  "تاس رو روی عدد شروع بذار."
+ ],
+ "record = {": [
+  "The identity card of the analysis:",
+  "شناسنامه تحلیل:"
+ ],
+ "\"python\": platform.python_version(),": [
+  "The version of Python.",
+  "نسخه پایتون."
+ ],
+ "\"tools\": {tool: version(tool) for tool in (\"numpy\", \"pandas\")},": [
+  "The versions of the tools.",
+  "نسخه ابزارها."
+ ],
+ "\"data\": hashlib.sha256(data.encode()).hexdigest()[:12],": [
+  "The fingerprint of the data. Change one letter and this changes too.",
+  "اثرانگشت داده؛ یه حرفش عوض بشه، این هم عوض می‌شه."
+ ],
+ "\"seed\": seed,": [
+  "The starting number.",
+  "عدد شروع."
+ ],
+ "\"answer\": round(random.gauss(0, 1), 4),": [
+  "And the answer itself.",
+  "و خود جواب."
+ ],
+ "print(json.dumps(record, indent=2))": [
+  "Print the card neatly. Keep it beside the result.",
+  "شناسنامه رو مرتب چاپ کن. کنار نتیجه نگهش دار."
+ ],
+ "def hours(workers, alone=6, shared=24):": [
+  "A tool: how many hours with this many workers?",
+  "ابزار: با این تعداد کارگر چند ساعت؟"
+ ],
+ "\"\"\"Amdahl's law: a part nobody can share, and a part that is divided.\"\"\"": [
+  "Amdahl’s law: one part can be shared out, one part cannot.",
+  "قانون آمدال: یه بخش تقسیم می‌شه، یه بخش نه."
+ ],
+ "return alone + shared / workers": [
+  "The work for one, plus the work that is shared out.",
+  "کار تنهایی، به‌اضافه کار تقسیم‌شده."
+ ],
+ "for workers in (1, 2, 4, 12, 24, 1_000_000):": [
+  "From one worker up to a million!",
+  "از یه کارگر تا یه میلیون!"
+ ],
+ "t = hours(workers)": [
+  "Work out the time.",
+  "زمانش رو حساب کن."
+ ],
+ "print(f\"{workers:9,} workers: {t:5.1f} hours, {hours(1) / t:.2f} times faster\")": [
+  "Not even a million workers get below 6 hours.",
+  "یه میلیون کارگر هم زیر ۶ ساعت نمی‌رسن."
+ ],
+ "# A tiny workflow manager: do a step only when its input or its text has changed": [
+  "A tiny workflow manager: it works only when something has changed.",
+  "یه مدیر گردش کار فسقلی: فقط وقتی چیزی عوض شده کار کن."
+ ],
+ "import pathlib": [
+  "The tool for folders and files.",
+  "ابزار کار با پوشه و فایل."
+ ],
+ "import tempfile": [
+  "The tool for folders you need only for a moment.",
+  "ابزار پوشه موقت."
+ ],
+ "folder = pathlib.Path(tempfile.mkdtemp())": [
+  "Make such a folder.",
+  "یه پوشه موقت بساز."
+ ],
+ "(folder / \"reads.txt\").write_text(\"GATTACA\\nGGNNCC\\nTTTTAA\\n\")": [
+  "Pour three reads into it. The middle one has an N.",
+  "سه تا خوانش بریز توش. وسطی N داره."
+ ],
+ "diary = {}": [
+  "A diary: which work is already done.",
+  "دفتر خاطرات: چه کاری قبلا انجام شده."
+ ],
+ "steps = [": [
+  "Our three steps:",
+  "سه قدم ما:"
+ ],
+ "(\"check\",  \"reads.txt\",  \"clean.txt\",  lambda t, v: \"\\n\".join(r for r in t.split() if \"N\" not in r)),": [
+  "check: throw out the reads that have an N.",
+  "check: خوانش‌هایی که N دارن رو بنداز بیرون."
+ ],
+ "(\"count\",  \"clean.txt\",  \"counts.txt\", lambda t, v: json.dumps({r: len(r) if v == 1 else r.count(\"G\") + r.count(\"C\") for r in t.split()})),": [
+  "count: the length of each read or, in version two, its Gs and Cs.",
+  "count: طول هر خوانش، یا توی نسخه دو تعداد G و C."
+ ],
+ "(\"report\", \"counts.txt\", \"report.txt\", lambda t, v: f\"{len(json.loads(t))} good reads\"),": [
+  "report: say how many good reads we have.",
+  "report: بگو چندتا خوانش خوب داریم."
+ ],
+ "def run(versions):": [
+  "A tool: run all the steps.",
+  "ابزار: همه قدم‌ها رو اجرا کن."
+ ],
+ "for name, source, target, work in steps:": [
+  "Step by step.",
+  "قدم به قدم."
+ ],
+ "text = (folder / source).read_text()": [
+  "Read the input of this step.",
+  "ورودی این قدم رو بخون."
+ ],
+ "version = versions.get(name, 1)": [
+  "The version of this step. Not given? Then 1.",
+  "نسخه این قدم؛ نگفتی یعنی ۱."
+ ],
+ "mark = hashlib.sha256(f\"{name}{version}{text}\".encode()).hexdigest()": [
+  "Take a fingerprint of the name, the version and the input.",
+  "از اسم و نسخه و ورودی اثرانگشت بگیر."
+ ],
+ "if diary.get(name) == mark:": [
+  "Is this same fingerprint in the diary?",
+  "همین اثرانگشت توی دفتر هست؟"
+ ],
+ "print(f\"  {name}: already done\")": [
+  "It is already done. Do not trouble yourself again.",
+  "قبلا انجام شده، دوباره زحمت نکش."
+ ],
+ "continue": [
+  "Go on to the next step.",
+  "برو قدم بعدی."
+ ],
+ "(folder / target).write_text(work(text, version))": [
+  "If not, do the work and write the result.",
+  "وگرنه کار رو بکن و نتیجه رو بنویس."
+ ],
+ "diary[name] = mark": [
+  "Write the fingerprint into the diary.",
+  "اثرانگشت رو توی دفتر ثبت کن."
+ ],
+ "print(f\"  {name}: running\")": [
+  "And say that it ran.",
+  "و بگو اجرا شد."
+ ],
+ "print(\"first run\");                      run({})": [
+  "The first time: all three steps run.",
+  "بار اول: هر سه قدم اجرا می‌شن."
+ ],
+ "print(\"again\");                          run({})": [
+  "The second time: nothing left to do. Lovely!",
+  "بار دوم: هیچ کاری نمونده. کیف کردم!"
+ ],
+ "print(\"count G and C instead\");         run({\"count\": 2})": [
+  "Only count changed, so count and report run again.",
+  "فقط count عوض شد، پس count و report دوباره اجرا می‌شن."
+ ],
+ "print((folder / \"report.txt\").read_text())": [
+  "Read the final report.",
+  "گزارش آخر رو بخون."
+ ],
+ "# Save as count.sbatch and send it with: sbatch count.sbatch": [
+  "Save it under this name and send it off with sbatch.",
+  "با این اسم ذخیره‌اش کن و با sbatch بفرست."
+ ],
+ "# This one only runs on a cluster, so our own check skips it": [
+  "This one runs only on a cluster.",
+  "این فقط روی کلاستر اجرا می‌شه."
+ ],
+ "# It needs a cluster with Slurm. Ask yours for the names of its queues": [
+  "It needs a cluster with Slurm. Ask the people who run yours for the queue names.",
+  "یه کلاستر با Slurm می‌خواد. اسم صف‌ها رو از مدیرش بپرس."
+ ],
+ "#SBATCH --job-name=count": [
+  "The name of the job: count.",
+  "اسم کار: count."
+ ],
+ "#SBATCH --array=1-24": [
+  "24 jobs of the same shape, from 1 to 24.",
+  "۲۴ کار هم‌شکل، از ۱ تا ۲۴."
+ ],
+ "#SBATCH --cpus-per-task=1": [
+  "One core for each.",
+  "هرکدوم یه هسته."
+ ],
+ "#SBATCH --mem=2G": [
+  "Two gigabytes of memory for each.",
+  "هرکدوم دو گیگابایت حافظه."
+ ],
+ "#SBATCH --time=01:15:00": [
+  "An hour and a quarter at most.",
+  "حداکثر یک ساعت و ربع."
+ ],
+ "#SBATCH --output=logs/%x-%A-%a.out": [
+  "The messages of each job go into a file of their own.",
+  "پیام‌های هر کار بره توی فایل خودش."
+ ],
+ "# samples.txt has one FASTQ file on each line, 24 lines. Make the folder logs first": [
+  "In samples.txt each line is one file, 24 lines. Make the folder logs first.",
+  "توی samples.txt هر خط یه فایله، ۲۴ خط. پوشه logs رو اول بساز."
+ ],
+ "file=$(sed -n \"${SLURM_ARRAY_TASK_ID}p\" samples.txt)": [
+  "Which job am I? Take the line with that number.",
+  "کار شماره چند هستم؟ همون خط رو بردار."
+ ],
+ "mkdir -p counts": [
+  "Make the folder for the results, if it is not there.",
+  "پوشه نتیجه رو بساز، اگه نیست."
+ ],
+ "echo \"$file,$(( $(gzip -dc \"$file\" | wc -l) / 4 ))\" > \"counts/${SLURM_ARRAY_TASK_ID}.csv\"": [
+  "Count the lines and divide by four. That is the number of reads.",
+  "خط‌ها رو بشمار، تقسیم بر چهار کن، می‌شه تعداد خوانش."
+ ]
 }

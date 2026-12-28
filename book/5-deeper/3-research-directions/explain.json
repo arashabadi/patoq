@@ -1,39 +1,150 @@
 {
- "# 1,000 signs. The machine says how sure it is, and it is usually right when it is sure": "هزار نشونه. ماشین می‌گه چقدر مطمئنه، و معمولا راست می‌گه.",
- "sure = rng.uniform(0.2, 1, 1000)": "اطمینانش برای هر نشونه.",
- "right = rng.uniform(size=1000) < sure": "هرچی مطمئن‌تر، احتمال درست بودن بیشتر.",
- "for limit in (0.0, 0.5, 0.8, 0.95):": "چهار جور سخت‌گیری رو امتحان کن.",
- "taken = sure >= limit": "فقط اونایی رو قبول کن که اطمینانشون به حد ما می‌رسه.",
- "precision = right[taken].mean()": "از قبول‌شده‌ها چند درصد درستن؟",
- "print(f\"accept above {limit:.2f}: reads {taken.sum():4} signs, \"": "چندتا رو خوند،",
- "f\"{precision:.0%} of them right, {(~taken).sum():4} go to a person\")": "چند درصدش درست بود، و چندتا موند برای آدم.",
- "# One row for each cell. The assistant counted rows, but the donors are the people": "هر سطر یه سلوله. دستیار سطرها رو شمرد، ولی اهداکننده یعنی آدم!",
- "cells = [(\"donor_1\", f\"cell_{i}\") for i in range(100)] + \\": "صد سلول از نفر اول.",
- "[(\"donor_2\", f\"cell_{i}\") for i in range(900)]": "نهصد سلول از نفر دوم.",
- "def count(cells):": "ابزار: از هر آدم چندتا سلول داریم؟",
- "donors = {}": "یه دفتر خالی.",
- "for donor, _ in cells:": "سطر به سطر، فقط اسم آدم رو نگاه کن.",
- "donors[donor] = donors.get(donor, 0) + 1": "یکی به حساب همون آدم بنویس.",
- "return donors": "دفتر رو بده.",
- "print(\"rows:\", len(cells), \" donors:\", len(count(cells)), count(cells))": "هزار سطر، ولی فقط دو آدم. هوش مصنوعی، شنیدی؟",
- "# Copy one row twice: the rows grow, the donors must not": "یه سطر رو دو بار بذار: سطرها زیاد می‌شن، آدم‌ها نباید بشن.",
- "copied = cells + [cells[0]]": "سلول اول رو یه بار دیگه ته فهرست بچسبون.",
- "print(\"rows:\", len(copied), \" donors:\", len(count(copied)), \" different cells:\", len(set(copied)))": "آدم‌ها هنوز دو تا. سلول تکراری هم لو رفت.",
- "# Pooled, the second person has nine times the weight. One mean per person is fair": "اگه همه رو بریزی روی هم، نفر دوم نه برابر زور داره. از هر نفر یه عدد بگیر.",
- "value = {\"donor_1\": 10, \"donor_2\": 20}": "عدد هر آدم.",
- "print(\"pooled mean:\", sum(value[d] for d, _ in cells) / len(cells))": "میانگین قاطی: ۱۹، چسبیده به نفر دوم.",
- "print(\"mean of the two people:\", sum(value.values()) / len(value))": "میانگین دو آدم: ۱۵. این یکی عادلانه‌ست.",
- "rng = np.random.default_rng(6)": "تاس قابل تکرار، با شروع ۶.",
- "experiments, genes = 50, 500": "پنجاه آزمایش، پونصد ژن.",
- "def score(shared_size):": "ابزار نمره دادن، بسته به بزرگی استرس مشترک.",
- "shared = rng.normal(0, shared_size, genes)            # the same stress every time": "استرسی که توی همه آزمایش‌ها یکیه.",
- "own = rng.normal(0, 1, (experiments, genes))          # what this gene really does": "کاری که هر ژن واقعا خودش می‌کنه.",
- "truth = shared + own": "واقعیت یعنی این دوتا روی هم.",
- "clever = truth + rng.normal(0, 1, truth.shape)        # a model that knows something": "مدل باهوش: واقعیت، با یه‌کم خطا.",
- "lazy = (truth.sum(axis=0) - truth) / (experiments - 1)  # the average of the others": "حدس تنبل: میانگین بقیه آزمایش‌ها. زحمت؟ صفر!",
- "corr = lambda a, b: np.mean([np.corrcoef(p, q)[0, 1] for p, q in zip(a, b)])": "نمره یعنی چقدر دو جواب با هم بالا و پایین می‌رن.",
- "return corr(clever, truth), corr(lazy, truth), corr(clever - lazy, truth - lazy)": "نمره باهوش، نمره تنبل، و نمره باهوش بدون سهم مشترک.",
- "for size in (0, 3):": "یه بار بدون استرس مشترک، یه بار با استرس زیاد.",
- "c, l, fair = score(size)": "نمره‌ها رو بگیر.",
- "print(f\"shared stress {size}: clever {c:.2f}  lazy {l:.2f}  clever without the shared part {fair:.2f}\")": "چاپ کن. ببین تنبل چطور یهو شاگرد اول شد!"
+ "# 1,000 signs. The machine says how sure it is, and it is usually right when it is sure": [
+  "A thousand signs. The machine says how sure it is, and mostly it is honest.",
+  "هزار نشونه. ماشین می‌گه چقدر مطمئنه، و معمولا راست می‌گه."
+ ],
+ "sure = rng.uniform(0.2, 1, 1000)": [
+  "How sure it is about each sign.",
+  "اطمینانش برای هر نشونه."
+ ],
+ "right = rng.uniform(size=1000) < sure": [
+  "The surer it is, the more often it is right.",
+  "هرچی مطمئن‌تر، احتمال درست بودن بیشتر."
+ ],
+ "for limit in (0.0, 0.5, 0.8, 0.95):": [
+  "Try four ways of being strict.",
+  "چهار جور سخت‌گیری رو امتحان کن."
+ ],
+ "taken = sure >= limit": [
+  "Accept only those where it is as sure as our limit.",
+  "فقط اونایی رو قبول کن که اطمینانشون به حد ما می‌رسه."
+ ],
+ "precision = right[taken].mean()": [
+  "What share of the accepted ones is right?",
+  "از قبول‌شده‌ها چند درصد درستن؟"
+ ],
+ "print(f\"accept above {limit:.2f}: reads {taken.sum():4} signs, \"": [
+  "How many did it read,",
+  "چندتا رو خوند،"
+ ],
+ "f\"{precision:.0%} of them right, {(~taken).sum():4} go to a person\")": [
+  "how many of those were right, and how many are left for a person?",
+  "چند درصدش درست بود، و چندتا موند برای آدم."
+ ],
+ "# One row for each cell. The assistant counted rows, but the donors are the people": [
+  "Each row is a cell. Big Brain counted the rows, but the donors are the people!",
+  "هر سطر یه سلوله. مخ اعظم سطرها رو شمرد، ولی اهداکننده یعنی آدم!"
+ ],
+ "cells = [(\"donor_1\", f\"cell_{i}\") for i in range(100)] + \\": [
+  "A hundred cells from the first person.",
+  "صد سلول از نفر اول."
+ ],
+ "[(\"donor_2\", f\"cell_{i}\") for i in range(900)]": [
+  "Nine hundred cells from the second person.",
+  "نهصد سلول از نفر دوم."
+ ],
+ "def count(cells):": [
+  "A tool: how many cells do we have from each person?",
+  "ابزار: از هر آدم چندتا سلول داریم؟"
+ ],
+ "donors = {}": [
+  "An empty notebook.",
+  "یه دفتر خالی."
+ ],
+ "for donor, _ in cells:": [
+  "Row by row, look only at the name of the person.",
+  "سطر به سطر، فقط اسم آدم رو نگاه کن."
+ ],
+ "donors[donor] = donors.get(donor, 0) + 1": [
+  "Write one more on the account of that person.",
+  "یکی به حساب همون آدم بنویس."
+ ],
+ "return donors": [
+  "Hand over the notebook.",
+  "دفتر رو بده."
+ ],
+ "print(\"rows:\", len(cells), \" donors:\", len(count(cells)), count(cells))": [
+  "A thousand rows, but only two people. Big Brain, did you hear that?",
+  "هزار سطر، ولی فقط دو آدم. مخ اعظم، شنیدی؟"
+ ],
+ "# Copy one row twice: the rows grow, the donors must not": [
+  "Put one row in twice: the rows grow, the people must not.",
+  "یه سطر رو دو بار بذار: سطرها زیاد می‌شن، آدم‌ها نباید بشن."
+ ],
+ "copied = cells + [cells[0]]": [
+  "Stick the first cell onto the end of the list once more.",
+  "سلول اول رو یه بار دیگه ته فهرست بچسبون."
+ ],
+ "print(\"rows:\", len(copied), \" donors:\", len(count(copied)), \" different cells:\", len(set(copied)))": [
+  "Still two people. And the cell that came twice has been caught.",
+  "آدم‌ها هنوز دو تا. سلول تکراری هم لو رفت."
+ ],
+ "# Pooled, the second person has nine times the weight. One mean per person is fair": [
+  "Pour all together, and person two has nine times the weight. Take one number each.",
+  "اگه همه رو بریزی روی هم، نفر دوم نه برابر زور داره. از هر نفر یه عدد بگیر."
+ ],
+ "value = {\"donor_1\": 10, \"donor_2\": 20}": [
+  "The number of each person.",
+  "عدد هر آدم."
+ ],
+ "print(\"pooled mean:\", sum(value[d] for d, _ in cells) / len(cells))": [
+  "The mixed average: 19, right beside the second person.",
+  "میانگین قاطی: ۱۹، چسبیده به نفر دوم."
+ ],
+ "print(\"mean of the two people:\", sum(value.values()) / len(value))": [
+  "The average of the two people: 15. This one is fair.",
+  "میانگین دو آدم: ۱۵. این یکی عادلانه‌ست."
+ ],
+ "rng = np.random.default_rng(6)": [
+  "A dice you can repeat, started with 6.",
+  "تاس قابل تکرار، با شروع ۶."
+ ],
+ "experiments, genes = 50, 500": [
+  "Fifty experiments, five hundred genes.",
+  "پنجاه آزمایش، پونصد ژن."
+ ],
+ "def score(shared_size):": [
+  "A tool that gives marks, depending on how large the shared stress is.",
+  "ابزار نمره دادن، بسته به بزرگی استرس مشترک."
+ ],
+ "shared = rng.normal(0, shared_size, genes)            # the same stress every time": [
+  "The stress that is the same in every experiment.",
+  "استرسی که توی همه آزمایش‌ها یکیه."
+ ],
+ "own = rng.normal(0, 1, (experiments, genes))          # what this gene really does": [
+  "What each gene really does by itself.",
+  "کاری که هر ژن واقعا خودش می‌کنه."
+ ],
+ "truth = shared + own": [
+  "The truth is these two on top of each other.",
+  "واقعیت یعنی این دوتا روی هم."
+ ],
+ "clever = truth + rng.normal(0, 1, truth.shape)        # a model that knows something": [
+  "The clever model: the truth, with a little error.",
+  "مدل باهوش: واقعیت، با یه‌کم خطا."
+ ],
+ "lazy = (truth.sum(axis=0) - truth) / (experiments - 1)  # the average of the others": [
+  "The lazy guess: the average of the other experiments. Effort? Zero!",
+  "حدس تنبل: میانگین بقیه آزمایش‌ها. زحمت؟ صفر!"
+ ],
+ "corr = lambda a, b: np.mean([np.corrcoef(p, q)[0, 1] for p, q in zip(a, b)])": [
+  "The mark says how well two answers rise and fall together.",
+  "نمره یعنی چقدر دو جواب با هم بالا و پایین می‌رن."
+ ],
+ "return corr(clever, truth), corr(lazy, truth), corr(clever - lazy, truth - lazy)": [
+  "The clever mark, the lazy mark, and the clever one without the shared part.",
+  "نمره باهوش، نمره تنبل، و نمره باهوش بدون سهم مشترک."
+ ],
+ "for size in (0, 3):": [
+  "Once without shared stress, once with a lot of it.",
+  "یه بار بدون استرس مشترک، یه بار با استرس زیاد."
+ ],
+ "c, l, fair = score(size)": [
+  "Get the marks.",
+  "نمره‌ها رو بگیر."
+ ],
+ "print(f\"shared stress {size}: clever {c:.2f}  lazy {l:.2f}  clever without the shared part {fair:.2f}\")": [
+  "Print them. See how the lazy one is suddenly top of the class!",
+  "چاپ کن. ببین تنبل چطور یهو شاگرد اول شد!"
+ ]
 }

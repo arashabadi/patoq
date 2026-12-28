@@ -1,21 +1,78 @@
 {
- "# Find the word that comes back, in the names of a royal inscription": "توی اسم‌های یه کتیبه شاهانه، دنبال واژه‌ای می‌گردیم که هی برمی‌گرده.",
- "text = \"great king king of kings king of Persia king of lands\"": "این متن ماست. نشمرده بگو: کدوم واژه از همه پرکارتره؟",
- "words = text.split()": "متن رو از جای فاصله‌ها ببر، تا یه فهرست واژه داشته باشیم.",
- "for word in sorted(set(words), key=words.count, reverse=True)[:3]:": "واژه‌ها رو از پرتکرار به کم‌تکرار بچین و سه تای اول رو بردار.",
- "print(word, words.count(word))": "هر واژه رو با تعدادش چاپ کن.",
- "# The pattern also hides inside a longer word": "الگو گاهی توی دل یه واژه بلندتر هم قایم می‌شه.",
- "print([w for w in words if \"king\" in w and w != \"king\"])": "واژه‌هایی که king توشونه ولی خود king نیستن. پیدات کردم، kings!",
- "dna = \"GCTATAAAGGCGTTACGTATAAACCGTAGGCATATAAAGC\"": "یه تکه دی‌ان‌ای، ۳۹ حرف. نفس عمیق بکش.",
- "motif = \"TATAAA\"": "واژه‌ای که دنبالشیم: همون جعبه TATA.",
- "def other_strand(seq):": "یه ابزار می‌سازیم که رشته روبه‌رویی رو بنویسه.",
- "\"\"\"The partner of each letter, read in its own direction.\"\"\"": "جفت هر حرف، ولی در جهت خوندن خودش.",
- "return seq.translate(str.maketrans(\"ACGT\", \"TGCA\"))[::-1]": "A با T، C با G عوض می‌شه؛ اون [::-1] آخر هم یعنی از ته به سر بخون.",
- "# (?=...) also finds copies that overlap": "این ترفند، نسخه‌هایی رو هم که روی هم افتادن پیدا می‌کنه.",
- "def places(motif, seq):": "ابزار بعدی: کجاها این واژه اومده؟",
- "return [m.start() for m in re.finditer(f\"(?={motif})\", seq)]": "از اول تا آخر بگرد و شماره جای هر پیدا شده رو بده.",
- "print(\"this strand: \", places(motif, dna))": "جاهاش روی همین رشته.",
- "print(\"other strand:\", places(other_strand(motif), dna))": "جاهاش روی رشته روبه‌رویی.",
- "print(\"expected by luck here:\", round((len(dna) - 5) / 4**6, 3))": "اگه فقط شانس بود، اینجا انتظار چندتا داشتیم؟ تقریبا هیچی!",
- "print(\"expected by luck in 3.1 billion letters:\", round(3.1e9 / 4**6))": "و توی کل ژنوم؟ بیشتر از ۷۰۰ هزار تا. شانس هم پشتکار داره."
+ "# Find the word that comes back, in the names of a royal inscription": [
+  "In the names of a royal inscription we look for the word that keeps coming back.",
+  "توی اسم‌های یه کتیبه شاهانه، دنبال واژه‌ای می‌گردیم که هی برمی‌گرده."
+ ],
+ "text = \"great king king of kings king of Persia king of lands\"": [
+  "This is our text. Guess before you count: which word works hardest?",
+  "این متن ماست. نشمرده بگو: کدوم واژه از همه پرکارتره؟"
+ ],
+ "words = text.split()": [
+  "Cut the text at every space. Now we have a list of words.",
+  "متن رو از جای فاصله‌ها ببر، تا یه فهرست واژه داشته باشیم."
+ ],
+ "for word in sorted(set(words), key=words.count, reverse=True)[:3]:": [
+  "Sort the words from many to few and take the first three.",
+  "واژه‌ها رو از پرتکرار به کم‌تکرار بچین و سه تای اول رو بردار."
+ ],
+ "print(word, words.count(word))": [
+  "Print each word with its count.",
+  "هر واژه رو با تعدادش چاپ کن."
+ ],
+ "# The pattern also hides inside a longer word": [
+  "Sometimes the pattern hides in the belly of a longer word.",
+  "الگو گاهی توی دل یه واژه بلندتر هم قایم می‌شه."
+ ],
+ "print([w for w in words if \"king\" in w and w != \"king\"])": [
+  "Words that contain king but are not king itself. Found you, kings!",
+  "واژه‌هایی که king توشونه ولی خود king نیستن. پیدات کردم، kings!"
+ ],
+ "dna = \"GCTATAAAGGCGTTACGTATAAACCGTAGGCATATAAAGC\"": [
+  "A piece of DNA, 39 letters. Take a deep breath.",
+  "یه تکه دی‌ان‌ای، ۳۹ حرف. نفس عمیق بکش."
+ ],
+ "motif = \"TATAAA\"": [
+  "The word we look for: the famous TATA box.",
+  "واژه‌ای که دنبالشیم: همون جعبه TATA."
+ ],
+ "def other_strand(seq):": [
+  "We build a tool that writes the opposite strand.",
+  "یه ابزار می‌سازیم که رشته روبه‌رویی رو بنویسه."
+ ],
+ "\"\"\"The partner of each letter, read in its own direction.\"\"\"": [
+  "The partner of every letter, but in the direction in which that strand is read.",
+  "جفت هر حرف، ولی در جهت خوندن خودش."
+ ],
+ "return seq.translate(str.maketrans(\"ACGT\", \"TGCA\"))[::-1]": [
+  "Swap A with T and C with G. The [::-1] at the end means: read it backwards.",
+  "A با T، C با G عوض می‌شه؛ اون [::-1] آخر هم یعنی از ته به سر بخون."
+ ],
+ "# (?=...) also finds copies that overlap": [
+  "This trick also finds copies that lie on top of each other.",
+  "این ترفند، نسخه‌هایی رو هم که روی هم افتادن پیدا می‌کنه."
+ ],
+ "def places(motif, seq):": [
+  "The next tool: where does this word appear?",
+  "ابزار بعدی: کجاها این واژه اومده؟"
+ ],
+ "return [m.start() for m in re.finditer(f\"(?={motif})\", seq)]": [
+  "Go from start to end and give the position of each find.",
+  "از اول تا آخر بگرد و شماره جای هر پیدا شده رو بده."
+ ],
+ "print(\"this strand: \", places(motif, dna))": [
+  "Its places on this strand.",
+  "جاهاش روی همین رشته."
+ ],
+ "print(\"other strand:\", places(other_strand(motif), dna))": [
+  "Its places on the opposite strand.",
+  "جاهاش روی رشته روبه‌رویی."
+ ],
+ "print(\"expected by luck here:\", round((len(dna) - 5) / 4**6, 3))": [
+  "If it were only luck, how many would we expect here? Almost none!",
+  "اگه فقط شانس بود، اینجا انتظار چندتا داشتیم؟ تقریبا هیچی!"
+ ],
+ "print(\"expected by luck in 3.1 billion letters:\", round(3.1e9 / 4**6))": [
+  "And in the whole genome? More than 700,000. Luck is a hard worker too.",
+  "و توی کل ژنوم؟ بیشتر از ۷۰۰ هزار تا. شانس هم پشتکار داره."
+ ]
 }

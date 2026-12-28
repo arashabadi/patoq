@@ -1,67 +1,262 @@
 {
- "grep treated samples.csv            # every line with this word": "هر خطی که واژه treated توشه نشون بده.",
- "grep -c treated samples.csv         # how many": "-c یعنی فقط بشمار چندتاست.",
- "grep -v treated samples.csv         # all the others": "-v یعنی برعکس: بقیه رو نشون بده.",
- "grep -n late notes.txt              # with the line number": "-n شماره خط رو هم می‌گه.",
- "printf '>gene_1\\nATGGCC\\n>gene_2\\nATGTTT\\n' > genes.fasta": "یه فایل FASTA با دو ژن بساز.",
- "grep -c '^>' genes.fasta            # sequences in a FASTA file. Keep the quotes!": "خط‌هایی که با > شروع می‌شن رو بشمار. گیومه یادت نره!",
- "# How many mice are in each group? Leave out the header, take column 2, sort, count": "توی هر گروه چند موش داریم؟ عنوان رو بنداز، ستون ۲ رو بردار، مرتب کن، بشمار.",
- "tail -n +2 samples.csv | cut -d, -f2 | sort | uniq -c": "چهار ابزار کوچیک، پشت هم. مثل خط تولید!",
- "# Without sort, uniq only sees neighbours": "بدون sort، ابزار uniq فقط کنار‌دستیش رو می‌بینه.",
- "tail -n +2 samples.csv | cut -d, -f2 | uniq -c": "ببین چطور اشتباه می‌شمره.",
- "grep treated samples.csv > treated.csv      # one arrow: a new file, the old text is lost": "یه فلش: فایل تازه، متن قبلی می‌پره.",
- "echo \"checked\" >> treated.csv               # two arrows: add at the end": "دو فلش: ته فایل اضافه کن.",
- "cat treated.csv": "فایل رو بخون.",
- "# Errors take another road. 2> sends them to their own file": "خطاها از یه راه دیگه می‌رن. 2> می‌فرستدشون توی فایل خودشون.",
- "ls no_such_file.txt > list.txt 2> errors.txt || true": "دنبال فایلی بگرد که نیست، و غرش رو نگه دار.",
- "cat errors.txt": "حالا غرها رو بخون.",
- "head -4 data/mouse_1.fastq        # the first read": "چهار خط اول، یعنی خوانش اول.",
- "tail -4 data/mouse_1.fastq        # the last one": "چهار خط آخر، یعنی خوانش آخر.",
- "# Four lines are one read": "هر چهار خط یه خوانشه.",
- "lines=$(wc -l < data/mouse_1.fastq)": "خط‌ها رو بشمار و توی lines نگه دار.",
- "echo \"$((lines / 4)) reads\"": "تقسیم بر چهار کن و بگو.",
- "# What does the quality sign I mean? Its place in the ASCII table minus 33": "نشونه I چه کیفیتیه؟ جاش توی جدول ASCII منهای ۳۳.",
- "echo \"I is Q$(( $(printf '%d' \"'I\") - 33 ))\"": "حساب کن: می‌شه Q40، یعنی یه اشتباه توی ده هزار تا.",
- "# First a rehearsal: echo prints the command and does nothing": "اول تمرین: echo فقط فرمان رو می‌نویسه، کاری نمی‌کنه.",
- "for f in data/*.fastq; do": "هر فایل FASTQ رو به نوبت بردار.",
- "echo gzip \"$f\"": "فقط بگو چه کار می‌خواستی بکنی.",
- "# Then for real: one line for each file": "حالا جدی: برای هر فایل یه خط.",
- "name=$(basename \"$f\" .fastq)": "اسم فایل، بدون پسوندش.",
- "reads=$(( $(wc -l < \"$f\") / 4 ))": "تعداد خوانش‌ها: خط‌ها تقسیم بر چهار.",
- "echo \"$name,$reads\"": "اسم و تعداد رو با یه ویرگول بنویس.",
- "done > reads.csv": "تموم شد؛ همه رو بریز توی reads.csv.",
- "cat reads.csv": "نتیجه رو ببین.",
- "mkdir -p results": "یه پوشه برای نتیجه‌ها بساز.",
- "cp samples.csv results/             # a copy, the old one stays": "یه کپی بذار اونجا؛ اصلیش سر جاشه.",
- "mv notes.txt results/notes_2026.txt # move and rename": "جابه‌جا کن و اسمش رو هم عوض کن.",
- "ls results": "ببین چی توشه.",
- "rm -i results/samples.csv < <(echo y)   # -i asks first. There is no bin": "-i اول می‌پرسه. سطل آشغالی در کار نیست، پس بپرسه بهتره!",
- "rmdir results 2> /dev/null || echo \"the folder is not empty, so it stays\"": "پوشه پر رو پاک نمی‌کنه. خدا خیرش بده.",
- "gzip data/mouse_1.fastq": "فایل رو فشرده کن تا جاش کمتر بشه.",
- "# Unpack into the pipe, not on the disk": "بازش کن، ولی توی لوله، نه روی دیسک.",
- "gzip -dc data/mouse_1.fastq.gz | head -4": "چهار خط اول رو از توی فایل فشرده بخون.",
- "echo \"$(( $(gzip -dc data/mouse_1.fastq.gz | wc -l) / 4 )) reads\"": "خوانش‌ها رو هم بدون باز کردن فایل بشمار.",
- "# 1. Is it the tool? Ask where it lives": "۱. مشکل از ابزاره؟ بپرس خونه‌اش کجاست.",
- "for tool in grep samtools; do": "دو ابزار رو امتحان کن.",
- "command -v \"$tool\" || echo \"$tool: not installed here\"": "آدرسش رو بده؛ نبود، بگو نصب نیست.",
- "# 2. Is it the path? Look before you use it": "۲. مشکل از آدرسه؟ قبل از استفاده نگاه کن.",
- "file=data/mouse_9.fastq": "موش شماره ۹. همچین موشی داریم اصلا؟",
- "[ -f \"$file\" ] || { echo \"no $file. I have:\"; ls data; }": "فایل هست؟ اگه نه، بگو چی داری.",
- "# 3. Every command leaves a number. 0 is fine, 127 is \"command not found\"": "۳. هر فرمان یه عدد جا می‌ذاره. ۰ یعنی خوب، ۱۲۷ یعنی پیداش نکردم.",
- "set +e": "فعلا با خطا واینسا؛ می‌خوایم عددش رو ببینیم.",
- "no_such_tool 2> /dev/null": "فرمانی که وجود نداره. عمدیه!",
- "echo \"exit code: $?\"": "عددش رو ببین: ۱۲۷.",
- "pwd                 # where am I?": "من کجام؟",
- "ls                  # what is here?": "اینجا چی هست؟",
- "ls -l data          # sizes and rights": "با جزییات: اندازه و اجازه‌ها.",
- "cd data && pwd      # walk in": "برو توی data و بگو کجایی.",
- "cd .. && pwd        # one folder up": "یه پوشه برگرد بالا.",
- "cat > count.sh <<'EOF'": "از اینجا تا EOF می‌ره توی فایل count.sh.",
- "# Counts the reads that hold a word.  Usage: ./count.sh file.fastq WORD": "کارش: خوانش‌هایی که یه واژه دارن رو می‌شمره.",
- "file=$1": "چیز اولی که کاربر می‌ده: اسم فایل.",
- "word=${2:-TATAAA}": "چیز دوم: واژه. نگفت؟ TATAAA.",
- "found=$(awk -v word=\"$word\" 'NR % 4 == 2 && index($0, word) { n++ } END { print n + 0 }' \"$file\")": "فقط خط حروف هر خوانش رو نگاه کن و بشمار.",
- "echo \"$file,$word,$found\"": "فایل، واژه و تعداد رو بنویس.",
- "chmod +x count.sh                   # now it may run": "بهش اجازه اجرا بده. برو پسرم!",
- "for f in data/*.fastq; do ./count.sh \"$f\" TATAAA; done": "برای هر فایل اجراش کن. مبارکه، ابزار خودت رو ساختی."
+ "grep treated samples.csv            # every line with this word": [
+  "Show every line that has the word treated in it.",
+  "هر خطی که واژه treated توشه نشون بده."
+ ],
+ "grep -c treated samples.csv         # how many": [
+  "-c means: do not show them, only count them.",
+  "-c یعنی فقط بشمار چندتاست."
+ ],
+ "grep -v treated samples.csv         # all the others": [
+  "-v means the opposite: show me all the others.",
+  "-v یعنی برعکس: بقیه رو نشون بده."
+ ],
+ "grep -n late notes.txt              # with the line number": [
+  "-n also tells you the number of the line.",
+  "-n شماره خط رو هم می‌گه."
+ ],
+ "printf '>gene_1\\nATGGCC\\n>gene_2\\nATGTTT\\n' > genes.fasta": [
+  "Make a FASTA file with two genes.",
+  "یه فایل FASTA با دو ژن بساز."
+ ],
+ "grep -c '^>' genes.fasta            # sequences in a FASTA file. Keep the quotes!": [
+  "Count the lines that begin with >. Without the quotes, > would empty your file!",
+  "خط‌هایی که با > شروع می‌شن رو بشمار. گیومه یادت نره!"
+ ],
+ "# How many mice are in each group? Leave out the header, take column 2, sort, count": [
+  "How many mice per group? Drop the header, take column 2, sort, count.",
+  "توی هر گروه چند موش داریم؟ عنوان رو بنداز، ستون ۲ رو بردار، مرتب کن، بشمار."
+ ],
+ "tail -n +2 samples.csv | cut -d, -f2 | sort | uniq -c": [
+  "Four small tools in a row. Like an assembly line!",
+  "چهار ابزار کوچیک، پشت هم. مثل خط تولید!"
+ ],
+ "# Without sort, uniq only sees neighbours": [
+  "Without sort, uniq only looks at the line next door.",
+  "بدون sort، ابزار uniq فقط کنار‌دستیش رو می‌بینه."
+ ],
+ "tail -n +2 samples.csv | cut -d, -f2 | uniq -c": [
+  "See how it counts wrong.",
+  "ببین چطور اشتباه می‌شمره."
+ ],
+ "grep treated samples.csv > treated.csv      # one arrow: a new file, the old text is lost": [
+  "One arrow: a new file, and the old text is gone.",
+  "یه فلش: فایل تازه، متن قبلی می‌پره."
+ ],
+ "echo \"checked\" >> treated.csv               # two arrows: add at the end": [
+  "Two arrows: add it at the end of the file.",
+  "دو فلش: ته فایل اضافه کن."
+ ],
+ "cat treated.csv": [
+  "Read the file.",
+  "فایل رو بخون."
+ ],
+ "# Errors take another road. 2> sends them to their own file": [
+  "Errors take another road. 2> sends them into a file of their own.",
+  "خطاها از یه راه دیگه می‌رن. 2> می‌فرستدشون توی فایل خودشون."
+ ],
+ "ls no_such_file.txt > list.txt 2> errors.txt || true": [
+  "Look for a file that does not exist, and keep the complaint.",
+  "دنبال فایلی بگرد که نیست، و غرش رو نگه دار."
+ ],
+ "cat errors.txt": [
+  "Now read the complaint.",
+  "حالا غرها رو بخون."
+ ],
+ "head -4 data/mouse_1.fastq        # the first read": [
+  "The first four lines, which is the first read.",
+  "چهار خط اول، یعنی خوانش اول."
+ ],
+ "tail -4 data/mouse_1.fastq        # the last one": [
+  "The last four lines, which is the last read.",
+  "چهار خط آخر، یعنی خوانش آخر."
+ ],
+ "# Four lines are one read": [
+  "Every four lines are one read.",
+  "هر چهار خط یه خوانشه."
+ ],
+ "lines=$(wc -l < data/mouse_1.fastq)": [
+  "Count the lines and keep the number in lines.",
+  "خط‌ها رو بشمار و توی lines نگه دار."
+ ],
+ "echo \"$((lines / 4)) reads\"": [
+  "Divide by four and say it.",
+  "تقسیم بر چهار کن و بگو."
+ ],
+ "# What does the quality sign I mean? Its place in the ASCII table minus 33": [
+  "How good is the sign I? Take its place in the ASCII table, minus 33.",
+  "نشونه I چه کیفیتیه؟ جاش توی جدول ASCII منهای ۳۳."
+ ],
+ "echo \"I is Q$(( $(printf '%d' \"'I\") - 33 ))\"": [
+  "Work it out: Q40. That is one mistake in ten thousand.",
+  "حساب کن: می‌شه Q40، یعنی یه اشتباه توی ده هزار تا."
+ ],
+ "# First a rehearsal: echo prints the command and does nothing": [
+  "First a rehearsal: echo only writes the command and does nothing.",
+  "اول تمرین: echo فقط فرمان رو می‌نویسه، کاری نمی‌کنه."
+ ],
+ "for f in data/*.fastq; do": [
+  "Take each FASTQ file in turn.",
+  "هر فایل FASTQ رو به نوبت بردار."
+ ],
+ "echo gzip \"$f\"": [
+  "Only say what you were about to do.",
+  "فقط بگو چه کار می‌خواستی بکنی."
+ ],
+ "# Then for real: one line for each file": [
+  "Now for real: one line for each file.",
+  "حالا جدی: برای هر فایل یه خط."
+ ],
+ "name=$(basename \"$f\" .fastq)": [
+  "The name of the file, without its ending.",
+  "اسم فایل، بدون پسوندش."
+ ],
+ "reads=$(( $(wc -l < \"$f\") / 4 ))": [
+  "The number of reads: lines divided by four.",
+  "تعداد خوانش‌ها: خط‌ها تقسیم بر چهار."
+ ],
+ "echo \"$name,$reads\"": [
+  "Write the name and the number with a comma between them.",
+  "اسم و تعداد رو با یه ویرگول بنویس."
+ ],
+ "done > reads.csv": [
+  "Done. Pour everything into reads.csv.",
+  "تموم شد؛ همه رو بریز توی reads.csv."
+ ],
+ "cat reads.csv": [
+  "Look at the result.",
+  "نتیجه رو ببین."
+ ],
+ "mkdir -p results": [
+  "Make a folder for the results.",
+  "یه پوشه برای نتیجه‌ها بساز."
+ ],
+ "cp samples.csv results/             # a copy, the old one stays": [
+  "Put a copy there. The original stays where it is.",
+  "یه کپی بذار اونجا؛ اصلیش سر جاشه."
+ ],
+ "mv notes.txt results/notes_2026.txt # move and rename": [
+  "Move it, and give it a new name on the way.",
+  "جابه‌جا کن و اسمش رو هم عوض کن."
+ ],
+ "ls results": [
+  "See what is inside.",
+  "ببین چی توشه."
+ ],
+ "rm -i results/samples.csv < <(echo y)   # -i asks first. There is no bin": [
+  "-i asks first. There is no bin here, so better let it ask!",
+  "-i اول می‌پرسه. سطل آشغالی در کار نیست، پس بپرسه بهتره!"
+ ],
+ "rmdir results 2> /dev/null || echo \"the folder is not empty, so it stays\"": [
+  "It refuses to remove a folder that is not empty. Bless it.",
+  "پوشه پر رو پاک نمی‌کنه. خدا خیرش بده."
+ ],
+ "gzip data/mouse_1.fastq": [
+  "Press the file together so that it needs less room.",
+  "فایل رو فشرده کن تا جاش کمتر بشه."
+ ],
+ "# Unpack into the pipe, not on the disk": [
+  "Unpack it, but into the pipe and not onto the disk.",
+  "بازش کن، ولی توی لوله، نه روی دیسک."
+ ],
+ "gzip -dc data/mouse_1.fastq.gz | head -4": [
+  "Read the first four lines out of the packed file.",
+  "چهار خط اول رو از توی فایل فشرده بخون."
+ ],
+ "echo \"$(( $(gzip -dc data/mouse_1.fastq.gz | wc -l) / 4 )) reads\"": [
+  "Count the reads too, without unpacking the file.",
+  "خوانش‌ها رو هم بدون باز کردن فایل بشمار."
+ ],
+ "# 1. Is it the tool? Ask where it lives": [
+  "1. Is it the tool? Ask where it lives.",
+  "۱. مشکل از ابزاره؟ بپرس خونه‌اش کجاست."
+ ],
+ "for tool in grep samtools; do": [
+  "Try two tools.",
+  "دو ابزار رو امتحان کن."
+ ],
+ "command -v \"$tool\" || echo \"$tool: not installed here\"": [
+  "Give me its address. No address? Then say it is not installed.",
+  "آدرسش رو بده؛ نبود، بگو نصب نیست."
+ ],
+ "# 2. Is it the path? Look before you use it": [
+  "2. Is it the path? Look before you use it.",
+  "۲. مشکل از آدرسه؟ قبل از استفاده نگاه کن."
+ ],
+ "file=data/mouse_9.fastq": [
+  "Mouse number 9. Do we have such a mouse at all?",
+  "موش شماره ۹. همچین موشی داریم اصلا؟"
+ ],
+ "[ -f \"$file\" ] || { echo \"no $file. I have:\"; ls data; }": [
+  "Is the file there? If not, say what you do have.",
+  "فایل هست؟ اگه نه، بگو چی داری."
+ ],
+ "# 3. Every command leaves a number. 0 is fine, 127 is \"command not found\"": [
+  "3. Every command leaves a number. 0 is fine, 127 means: I could not find it.",
+  "۳. هر فرمان یه عدد جا می‌ذاره. ۰ یعنی خوب، ۱۲۷ یعنی پیداش نکردم."
+ ],
+ "set +e": [
+  "Do not stop at an error for now. We want to see its number.",
+  "فعلا با خطا واینسا؛ می‌خوایم عددش رو ببینیم."
+ ],
+ "no_such_tool 2> /dev/null": [
+  "A command that does not exist. On purpose!",
+  "فرمانی که وجود نداره. عمدیه!"
+ ],
+ "echo \"exit code: $?\"": [
+  "See its number: 127.",
+  "عددش رو ببین: ۱۲۷."
+ ],
+ "pwd                 # where am I?": [
+  "Where am I?",
+  "من کجام؟"
+ ],
+ "ls                  # what is here?": [
+  "What is here?",
+  "اینجا چی هست؟"
+ ],
+ "ls -l data          # sizes and rights": [
+  "With the details: the sizes, and who may do what.",
+  "با جزییات: اندازه و اجازه‌ها."
+ ],
+ "cd data && pwd      # walk in": [
+  "Walk into data and say where you are.",
+  "برو توی data و بگو کجایی."
+ ],
+ "cd .. && pwd        # one folder up": [
+  "Go back up one folder.",
+  "یه پوشه برگرد بالا."
+ ],
+ "cat > count.sh <<'EOF'": [
+  "From here to EOF, everything goes into the file count.sh.",
+  "از اینجا تا EOF می‌ره توی فایل count.sh."
+ ],
+ "# Counts the reads that hold a word.  Usage: ./count.sh file.fastq WORD": [
+  "Its job: count the reads that hold a certain word.",
+  "کارش: خوانش‌هایی که یه واژه دارن رو می‌شمره."
+ ],
+ "file=$1": [
+  "The first thing the user gives: the name of the file.",
+  "چیز اولی که کاربر می‌ده: اسم فایل."
+ ],
+ "word=${2:-TATAAA}": [
+  "The second thing: the word. Nothing said? Then TATAAA.",
+  "چیز دوم: واژه. نگفت؟ TATAAA."
+ ],
+ "found=$(awk -v word=\"$word\" 'NR % 4 == 2 && index($0, word) { n++ } END { print n + 0 }' \"$file\")": [
+  "Look only at the letter line of each read, and count.",
+  "فقط خط حروف هر خوانش رو نگاه کن و بشمار."
+ ],
+ "echo \"$file,$word,$found\"": [
+  "Write the file, the word and the count.",
+  "فایل، واژه و تعداد رو بنویس."
+ ],
+ "chmod +x count.sh                   # now it may run": [
+  "Give it permission to run. Off you go, little one!",
+  "بهش اجازه اجرا بده. برو پسرم!"
+ ],
+ "for f in data/*.fastq; do ./count.sh \"$f\" TATAAA; done": [
+  "Run it on every file. Congratulations, you built your own tool.",
+  "برای هر فایل اجراش کن. مبارکه، ابزار خودت رو ساختی."
+ ]
 }

@@ -1,98 +1,386 @@
 {
- "words = {\"mirza\": \"GATTACAGATTACAGATTACA\",": "یه جمله که چهار نفر رونویسی کردن. من اولیشم!",
- "\"sara\":  \"GATTACAGATCACAGATTACA\",": "سارا یه جا حرف رو عوض نوشته.",
- "\"omid\":  \"GATTGCAGATTACACATTGCA\",": "امید چند جا حواسش پرت بوده.",
- "\"roya\":  \"GATTGCAGATTACACATCGCA\"}": "رویا از روی امید نوشته، با یه اشتباه تازه.",
- "def distance(a, b):": "ابزار: دو نسخه چقدر از هم دورن؟",
- "share = sum(x != y for x, y in zip(a, b)) / len(a)": "حرف‌های متفاوت رو بشمار و تقسیم بر کل کن.",
- "return -0.75 * math.log(1 - 4 / 3 * share)      # Jukes-Cantor: some places changed twice": "بعضی جاها دو بار عوض شدن؛ این فرمول جبرانش می‌کنه.",
- "# UPGMA: join the two closest groups, again and again": "هی دو گروه نزدیک‌تر رو به هم بچسبون.",
- "groups = {name: [name] for name in words}": "اول هرکس گروه خودشه.",
- "def gap(p, q):": "ابزار: فاصله دو گروه.",
- "pairs = [(a, b) for a in groups[p] for b in groups[q]]": "همه جفت‌های ممکن بین دو گروه رو بردار،",
- "return sum(distance(words[a], words[b]) for a, b in pairs) / len(pairs)": "و میانگین فاصله‌هاشون رو بده.",
- "while len(groups) > 1:": "تا وقتی بیشتر از یه گروه مونده:",
- "names = list(groups)": "اسم گروه‌های الان.",
- "d, p, q = min((gap(p, q), p, q) for i, p in enumerate(names) for q in names[i + 1:])": "نزدیک‌ترین دو گروه رو پیدا کن.",
- "print(f\"join {p} and {q} at {d:.3f}\")": "بگو کی با کی یکی شد.",
- "groups[f\"({p},{q})\"] = groups.pop(p) + groups.pop(q)": "دو گروه رو بذار توی یه پرانتز.",
- "print(\"tree:\", next(iter(groups)))": "این هم درخت خانوادگی ما!",
- "# The number of possible unrooted trees for n species": "برای n گونه، چند جور درخت می‌شه کشید؟",
- "for n in (4, 10):": "با ۴ گونه، و با ۱۰ گونه.",
- "print(n, \"species:\", math.prod(range(1, 2 * n - 4, 2)), \"trees\")": "از ۳ درخت می‌پره به دو میلیون! دستی نکش.",
- "# Lennard-Jones: a wall when too close, a pull when near, nothing when far": "زیادی نزدیک: دیوار. نزدیک: کشش. دور: هیچی.",
- "def energy(distance, size=3.4, depth=1.0):": "ابزار: انرژی توی هر فاصله.",
- "q = (size / distance) ** 6": "این نسبت با فاصله خیلی تند عوض می‌شه.",
- "return 4 * depth * (q * q - q)": "بخش اول هل می‌ده، بخش دوم می‌کشه.",
- "for r in (3.2, 3.4, 3.8, 5.0, 8.0):": "پنج فاصله رو امتحان کن.",
- "print(f\"{r} Å: {energy(r):6.2f}\")": "انرژی رو چاپ کن. هرچی منفی‌تر، راحت‌تر.",
- "r = np.linspace(3, 10, 7001)": "حالا هفت هزار فاصله رو یه‌جا.",
- "print(\"best distance:\", round(r[energy(r).argmin()], 2), \"Å\")": "راحت‌ترین فاصله کدومه؟",
- "# Kd is the concentration at which half of the pockets are full": "Kd غلظتیه که نصف جیب‌ها پر می‌شن.",
- "kd = 10": "اینجا Kd ده نانومولاره.",
- "for drug in (1, 10, 100, 1000):": "دارو رو کم‌کم زیاد کن.",
- "print(f\"{drug:4} nM: {drug / (drug + kd):.0%} of the pockets are full\")": "چند درصد جیب‌ها پر شد؟ توی ۱۰ دقیقا نصف.",
- "def wave(r0, days_ill=5, people=10_000, days=400, dt=0.1):": "ابزار: موج بیماری. r0 یعنی هر نفر چند نفر رو مبتلا می‌کنه.",
- "can_catch, ill, total_ill, peak = people - 10, 10.0, 10.0, 10.0": "اول ده نفر بیمارن، بقیه سالم.",
- "for _ in range(int(days / dt)):": "با قدم‌های کوچیک زمان جلو برو.",
- "new = r0 / days_ill * can_catch * ill / people * dt": "توی این قدم چند نفر تازه مبتلا می‌شن؟",
- "can_catch -= new": "از سالم‌ها کم کن.",
- "ill += new - ill / days_ill * dt": "به بیمارها اضافه کن، خوب‌شده‌ها رو کم کن.",
- "total_ill += new": "حساب کل مبتلاها رو هم داشته باش.",
- "peak = max(peak, ill)": "بلندترین نقطه موج رو یادت بمونه.",
- "return round(peak), round(total_ill)": "قله و کل رو بده.",
- "for r0 in (0.8, 1.5, 2.0, 4.0):": "چهار بیماری، از کم‌زور تا پرزور.",
- "peak, total = wave(r0)": "موجش رو بساز.",
- "immune = f\"{1 - 1 / r0:.0%}\" if r0 > 1 else \"none\"": "چند نفر باید ایمن باشن تا موج راه نیفته؟",
- "print(f\"R0 {r0}: at most {peak:5} ill at once, {total:5} in all, immune share needed: {immune}\")": "زیر یک، خودش می‌خوابه. بالای یک، بدو!",
- "# The question the model is good for: what do 20% fewer contacts change?": "سوالی که مدل براش خوبه: ۲۰ درصد تماس کمتر چی رو عوض می‌کنه؟",
- "print(\"R0 2.0 with 20% fewer contacts:\", wave(2.0 * 0.8))": "همون بیماری با ۲۰ درصد تماس کمتر. ببین قله نصف شد!",
- "# A chain on a grid. O avoids water, w likes it. Two O side by side win one point": "یه زنجیر روی خونه‌های شطرنجی. O از آب بدش میاد؛ دو تا O کنار هم یه امتیاز.",
- "chain = \"OwOwwOwO\"": "زنجیر ما: O چرب، w آب‌دوست.",
- "moves = {\"R\": (1, 0), \"L\": (-1, 0), \"U\": (0, 1), \"D\": (0, -1)}": "چهار حرکت: راست، چپ، بالا، پایین.",
- "def walk(path):": "ابزار: این مسیر رو قدم بزن.",
- "spots = [(0, 0)]": "از خونه وسط شروع کن.",
- "for m in path:": "حرکت‌ها رو یکی‌یکی برو.",
- "x, y = spots[-1]": "الان کجاییم؟",
- "spot = (x + moves[m][0], y + moves[m][1])": "خونه بعدی.",
- "if spot in spots:                      # two blocks cannot share a place": "دو بلوک توی یه خونه جا نمی‌شن. این شکل باطله!",
- "spots.append(spot)": "خونه تازه رو یادداشت کن.",
- "return spots": "کل مسیر رو بده.",
- "def points(spots):": "ابزار: این شکل چند امتیاز داره؟",
- "return sum(chain[i] == chain[j] == \"O\" and": "دو تا O که",
- "abs(spots[i][0] - spots[j][0]) + abs(spots[i][1] - spots[j][1]) == 1": "دقیقا کنار هم نشستن،",
- "for i in range(len(spots)) for j in range(i + 2, len(spots)))": "ولی توی خود زنجیر همسایه نیستن.",
- "shapes = [s for p in product(\"RLUD\", repeat=len(chain) - 2) if (s := walk(\"R\" + \"\".join(p)))]": "همه شکل‌های ممکن رو بساز. با حوصله!",
- "best = max(shapes, key=points)": "بهترین شکل رو بردار.",
- "print(len(shapes), \"possible shapes, straight chain:\", points(walk(\"R\" * 7)), \"best:\", points(best))": "۵۴۳ شکل. زنجیر صاف صفر امتیاز، بهترین سه امتیاز.",
- "for y in range(max(q[1] for q in best), min(q[1] for q in best) - 1, -1):": "بهترین شکل رو ردیف به ردیف بکش.",
- "print(\" \".join(chain[best.index((x, y))] if (x, y) in best else \".\"": "هر خونه یا یه بلوکه یا یه نقطه خالی.",
- "for x in range(min(q[0] for q in best), max(q[0] for q in best) + 1)))": "از چپ تا راست شکل.",
- "print(\"shapes of 100 blocks with 3 positions each:\", f\"{3**100:.0e}\")": "برای صد بلوک؟ عددی با ۴۸ رقم. پروتئین‌ها حتما راه میان‌بر دارن!",
- "def basin(inflow, k, level=0.0, hours=200, dt=0.1):": "ابزار: حوض آب. چقدر میاد و خروجی چقدر بازه.",
- "\"\"\"change = inflow - k * level\"\"\"": "تغییر یعنی آب ورودی منهای آب خروجی.",
- "path = [level]": "بلندی آب رو از اول یادداشت کن.",
- "level += (inflow - k * level) * dt": "یه‌کم آب بیاد، یه‌کم بره.",
- "path.append(level)": "بلندی تازه رو بنویس.",
- "return path": "کل ماجرا رو بده.",
- "print(\"k = 0.1 settles at\", round(basin(10, 0.1)[-1], 1))": "حوض روی ۱۰۰ آروم می‌گیره.",
- "print(\"k = 0.2 settles at\", round(basin(10, 0.2)[-1], 1))": "خروجی دو برابر باز شد: می‌شه ۵۰.",
- "# How long until half of the way? Only k decides": "تا نصف راه چقدر طول می‌کشه؟ فقط خروجی مهمه.",
- "for inflow, k in [(10, 0.1), (50, 0.1), (10, 0.2)]:": "سه حوض متفاوت.",
- "path = basin(inflow, k)": "هرکدوم رو پر کن.",
- "half = next(i for i, x in enumerate(path) if x >= path[-1] / 2) * 0.1": "اولین لحظه‌ای که از نصف رد شد کی بود؟",
- "print(f\"inflow {inflow}, k {k}: half way after {half:.1f} hours\")": "آب ورودی پنج برابر شد، ولی زمان عوض نشد. عجب!",
- "# The cell makes less when it sees much product. But it sees the level of some time ago": "سلول محصول زیاد ببینه کمتر می‌سازه، ولی خبر قدیمی می‌بینه.",
- "def loop(delay, steepness=6, hours=120, dt=0.05):": "ابزار: حلقه، با تاخیر دلخواه.",
- "level = [0.2]": "از یه مقدار کم شروع کن.",
- "for i in range(int(hours / dt)):": "قدم به قدم جلو برو.",
- "old = level[max(0, i - int(delay / dt))]": "سلول به خبر چند ساعت پیش نگاه می‌کنه. مثل پیک قدیم!",
- "made = 2 / (1 + old**steepness)": "هرچی محصول بیشتر، ساخت کمتر.",
- "level.append(level[-1] + (made - level[-1]) * dt)": "مقدار تازه رو حساب کن.",
- "return level": "کل مسیر رو بده.",
- "for delay, steepness in [(0, 6), (3, 6), (3, 1)]:": "بدون تاخیر، با تاخیر، و با واکنش شل.",
- "end = loop(delay, steepness)[-800:]           # the last 40 hours": "فقط ۴۰ ساعت آخر رو نگاه کن.",
- "wave = max(end) - min(end)": "بلندی موج: بیشترین منهای کمترین.",
- "print(f\"delay {delay} h, steepness {steepness}: level {min(end):.2f} to {max(end):.2f}\",": "کمترین و بیشترین رو چاپ کن.",
- "\"-> waves\" if wave > 0.05 else \"-> steady\")": "موج داره یا آرومه؟ تاخیر و تندی با هم لازمن."
+ "words = {\"mirza\": \"GATTACAGATTACAGATTACA\",": [
+  "One sentence, copied by four people. I was the first!",
+  "یه جمله که چهار نفر رونویسی کردن. من اولیشم!"
+ ],
+ "\"sara\":  \"GATTACAGATCACAGATTACA\",": [
+  "Sara wrote one letter differently.",
+  "سارا یه جا حرف رو عوض نوشته."
+ ],
+ "\"omid\":  \"GATTGCAGATTACACATTGCA\",": [
+  "Omid was thinking of something else in a few places.",
+  "امید چند جا حواسش پرت بوده."
+ ],
+ "\"roya\":  \"GATTGCAGATTACACATCGCA\"}": [
+  "Roya copied from Omid, and added a new mistake.",
+  "رویا از روی امید نوشته، با یه اشتباه تازه."
+ ],
+ "def distance(a, b):": [
+  "A tool: how far apart are two copies?",
+  "ابزار: دو نسخه چقدر از هم دورن؟"
+ ],
+ "share = sum(x != y for x, y in zip(a, b)) / len(a)": [
+  "Count the letters that differ and divide by all of them.",
+  "حرف‌های متفاوت رو بشمار و تقسیم بر کل کن."
+ ],
+ "return -0.75 * math.log(1 - 4 / 3 * share)      # Jukes-Cantor: some places changed twice": [
+  "Some places changed twice. This formula makes up for that.",
+  "بعضی جاها دو بار عوض شدن؛ این فرمول جبرانش می‌کنه."
+ ],
+ "# UPGMA: join the two closest groups, again and again": [
+  "Again and again, join the two groups that are closest.",
+  "هی دو گروه نزدیک‌تر رو به هم بچسبون."
+ ],
+ "groups = {name: [name] for name in words}": [
+  "At first everybody is a group of their own.",
+  "اول هرکس گروه خودشه."
+ ],
+ "def gap(p, q):": [
+  "A tool: the distance between two groups.",
+  "ابزار: فاصله دو گروه."
+ ],
+ "pairs = [(a, b) for a in groups[p] for b in groups[q]]": [
+  "Take every possible pair between the two groups,",
+  "همه جفت‌های ممکن بین دو گروه رو بردار،"
+ ],
+ "return sum(distance(words[a], words[b]) for a, b in pairs) / len(pairs)": [
+  "and give the average of their distances.",
+  "و میانگین فاصله‌هاشون رو بده."
+ ],
+ "while len(groups) > 1:": [
+  "As long as there is more than one group:",
+  "تا وقتی بیشتر از یه گروه مونده:"
+ ],
+ "names = list(groups)": [
+  "The names of the groups we have now.",
+  "اسم گروه‌های الان."
+ ],
+ "d, p, q = min((gap(p, q), p, q) for i, p in enumerate(names) for q in names[i + 1:])": [
+  "Find the two groups that are closest.",
+  "نزدیک‌ترین دو گروه رو پیدا کن."
+ ],
+ "print(f\"join {p} and {q} at {d:.3f}\")": [
+  "Say who joined whom.",
+  "بگو کی با کی یکی شد."
+ ],
+ "groups[f\"({p},{q})\"] = groups.pop(p) + groups.pop(q)": [
+  "Put the two groups into one pair of brackets.",
+  "دو گروه رو بذار توی یه پرانتز."
+ ],
+ "print(\"tree:\", next(iter(groups)))": [
+  "And here is our family tree!",
+  "این هم درخت خانوادگی ما!"
+ ],
+ "# The number of possible unrooted trees for n species": [
+  "For n species, how many different trees can you draw?",
+  "برای n گونه، چند جور درخت می‌شه کشید؟"
+ ],
+ "for n in (4, 10):": [
+  "With 4 species, and with 10 species.",
+  "با ۴ گونه، و با ۱۰ گونه."
+ ],
+ "print(n, \"species:\", math.prod(range(1, 2 * n - 4, 2)), \"trees\")": [
+  "From 3 trees it jumps to two million! Do not draw them by hand.",
+  "از ۳ درخت می‌پره به دو میلیون! دستی نکش."
+ ],
+ "# Lennard-Jones: a wall when too close, a pull when near, nothing when far": [
+  "Too close: a wall. Near: a pull. Far: nothing at all.",
+  "زیادی نزدیک: دیوار. نزدیک: کشش. دور: هیچی."
+ ],
+ "def energy(distance, size=3.4, depth=1.0):": [
+  "A tool: the energy at each distance.",
+  "ابزار: انرژی توی هر فاصله."
+ ],
+ "q = (size / distance) ** 6": [
+  "This ratio changes very fast with the distance.",
+  "این نسبت با فاصله خیلی تند عوض می‌شه."
+ ],
+ "return 4 * depth * (q * q - q)": [
+  "The first part pushes, the second part pulls.",
+  "بخش اول هل می‌ده، بخش دوم می‌کشه."
+ ],
+ "for r in (3.2, 3.4, 3.8, 5.0, 8.0):": [
+  "Try five distances.",
+  "پنج فاصله رو امتحان کن."
+ ],
+ "print(f\"{r} Å: {energy(r):6.2f}\")": [
+  "Print the energy. The more negative, the more comfortable.",
+  "انرژی رو چاپ کن. هرچی منفی‌تر، راحت‌تر."
+ ],
+ "r = np.linspace(3, 10, 7001)": [
+  "Now seven thousand distances in one go.",
+  "حالا هفت هزار فاصله رو یه‌جا."
+ ],
+ "print(\"best distance:\", round(r[energy(r).argmin()], 2), \"Å\")": [
+  "Which distance is the most comfortable?",
+  "راحت‌ترین فاصله کدومه؟"
+ ],
+ "# Kd is the concentration at which half of the pockets are full": [
+  "Kd is the concentration at which half of the pockets are full.",
+  "Kd غلظتیه که نصف جیب‌ها پر می‌شن."
+ ],
+ "kd = 10": [
+  "Here Kd is ten nanomolar.",
+  "اینجا Kd ده نانومولاره."
+ ],
+ "for drug in (1, 10, 100, 1000):": [
+  "Add more of the drug, little by little.",
+  "دارو رو کم‌کم زیاد کن."
+ ],
+ "print(f\"{drug:4} nM: {drug / (drug + kd):.0%} of the pockets are full\")": [
+  "What share of the pockets is full? At 10, exactly half.",
+  "چند درصد جیب‌ها پر شد؟ توی ۱۰ دقیقا نصف."
+ ],
+ "def wave(r0, days_ill=5, people=10_000, days=400, dt=0.1):": [
+  "A tool: the wave of an illness. r0 is how many people each ill person infects.",
+  "ابزار: موج بیماری. r0 یعنی هر نفر چند نفر رو مبتلا می‌کنه."
+ ],
+ "can_catch, ill, total_ill, peak = people - 10, 10.0, 10.0, 10.0": [
+  "At first ten people are ill and all the others are healthy.",
+  "اول ده نفر بیمارن، بقیه سالم."
+ ],
+ "for _ in range(int(days / dt)):": [
+  "Move time on in small steps.",
+  "با قدم‌های کوچیک زمان جلو برو."
+ ],
+ "new = r0 / days_ill * can_catch * ill / people * dt": [
+  "How many people catch it in this step?",
+  "توی این قدم چند نفر تازه مبتلا می‌شن؟"
+ ],
+ "can_catch -= new": [
+  "Take them away from the healthy ones.",
+  "از سالم‌ها کم کن."
+ ],
+ "ill += new - ill / days_ill * dt": [
+  "Add them to the ill ones, and take away those who got well.",
+  "به بیمارها اضافه کن، خوب‌شده‌ها رو کم کن."
+ ],
+ "total_ill += new": [
+  "Keep the total of all who caught it, too.",
+  "حساب کل مبتلاها رو هم داشته باش."
+ ],
+ "peak = max(peak, ill)": [
+  "Remember the highest point of the wave.",
+  "بلندترین نقطه موج رو یادت بمونه."
+ ],
+ "return round(peak), round(total_ill)": [
+  "Hand over the peak and the total.",
+  "قله و کل رو بده."
+ ],
+ "for r0 in (0.8, 1.5, 2.0, 4.0):": [
+  "Four illnesses, from weak to strong.",
+  "چهار بیماری، از کم‌زور تا پرزور."
+ ],
+ "peak, total = wave(r0)": [
+  "Build its wave.",
+  "موجش رو بساز."
+ ],
+ "immune = f\"{1 - 1 / r0:.0%}\" if r0 > 1 else \"none\"": [
+  "How many people must be immune so that no wave begins?",
+  "چند نفر باید ایمن باشن تا موج راه نیفته؟"
+ ],
+ "print(f\"R0 {r0}: at most {peak:5} ill at once, {total:5} in all, immune share needed: {immune}\")": [
+  "Below one it goes to sleep by itself. Above one: run!",
+  "زیر یک، خودش می‌خوابه. بالای یک، بدو!"
+ ],
+ "# The question the model is good for: what do 20% fewer contacts change?": [
+  "The question a model is good for: what do 20 percent fewer contacts change?",
+  "سوالی که مدل براش خوبه: ۲۰ درصد تماس کمتر چی رو عوض می‌کنه؟"
+ ],
+ "print(\"R0 2.0 with 20% fewer contacts:\", wave(2.0 * 0.8))": [
+  "The same illness with 20 percent fewer contacts. See how the peak fell!",
+  "همون بیماری با ۲۰ درصد تماس کمتر. ببین قله نصف شد!"
+ ],
+ "# A chain on a grid. O avoids water, w likes it. Two O side by side win one point": [
+  "A chain on squares. O dislikes water. Two Os side by side win a point.",
+  "یه زنجیر روی خونه‌های شطرنجی. O از آب بدش میاد؛ دو تا O کنار هم یه امتیاز."
+ ],
+ "chain = \"OwOwwOwO\"": [
+  "Our chain: O is oily, w loves water.",
+  "زنجیر ما: O چرب، w آب‌دوست."
+ ],
+ "moves = {\"R\": (1, 0), \"L\": (-1, 0), \"U\": (0, 1), \"D\": (0, -1)}": [
+  "Four moves: right, left, up, down.",
+  "چهار حرکت: راست، چپ، بالا، پایین."
+ ],
+ "def walk(path):": [
+  "A tool: walk along this path.",
+  "ابزار: این مسیر رو قدم بزن."
+ ],
+ "spots = [(0, 0)]": [
+  "Begin at the square in the middle.",
+  "از خونه وسط شروع کن."
+ ],
+ "for m in path:": [
+  "Make the moves one by one.",
+  "حرکت‌ها رو یکی‌یکی برو."
+ ],
+ "x, y = spots[-1]": [
+  "Where are we now?",
+  "الان کجاییم؟"
+ ],
+ "spot = (x + moves[m][0], y + moves[m][1])": [
+  "The next square.",
+  "خونه بعدی."
+ ],
+ "if spot in spots:                      # two blocks cannot share a place": [
+  "Two blocks do not fit into one square. This shape does not count!",
+  "دو بلوک توی یه خونه جا نمی‌شن. این شکل باطله!"
+ ],
+ "spots.append(spot)": [
+  "Write down the new square.",
+  "خونه تازه رو یادداشت کن."
+ ],
+ "return spots": [
+  "Hand over the whole path.",
+  "کل مسیر رو بده."
+ ],
+ "def points(spots):": [
+  "A tool: how many points does this shape have?",
+  "ابزار: این شکل چند امتیاز داره؟"
+ ],
+ "return sum(chain[i] == chain[j] == \"O\" and": [
+  "Two Os that",
+  "دو تا O که"
+ ],
+ "abs(spots[i][0] - spots[j][0]) + abs(spots[i][1] - spots[j][1]) == 1": [
+  "sit exactly side by side,",
+  "دقیقا کنار هم نشستن،"
+ ],
+ "for i in range(len(spots)) for j in range(i + 2, len(spots)))": [
+  "but are not neighbours in the chain itself.",
+  "ولی توی خود زنجیر همسایه نیستن."
+ ],
+ "shapes = [s for p in product(\"RLUD\", repeat=len(chain) - 2) if (s := walk(\"R\" + \"\".join(p)))]": [
+  "Build every possible shape. Be patient!",
+  "همه شکل‌های ممکن رو بساز. با حوصله!"
+ ],
+ "best = max(shapes, key=points)": [
+  "Take the best shape.",
+  "بهترین شکل رو بردار."
+ ],
+ "print(len(shapes), \"possible shapes, straight chain:\", points(walk(\"R\" * 7)), \"best:\", points(best))": [
+  "543 shapes. The straight chain has no points, the best one has three.",
+  "۵۴۳ شکل. زنجیر صاف صفر امتیاز، بهترین سه امتیاز."
+ ],
+ "for y in range(max(q[1] for q in best), min(q[1] for q in best) - 1, -1):": [
+  "Draw the best shape, row by row.",
+  "بهترین شکل رو ردیف به ردیف بکش."
+ ],
+ "print(\" \".join(chain[best.index((x, y))] if (x, y) in best else \".\"": [
+  "Each square is either a block or an empty dot.",
+  "هر خونه یا یه بلوکه یا یه نقطه خالی."
+ ],
+ "for x in range(min(q[0] for q in best), max(q[0] for q in best) + 1)))": [
+  "From the left to the right of the shape.",
+  "از چپ تا راست شکل."
+ ],
+ "print(\"shapes of 100 blocks with 3 positions each:\", f\"{3**100:.0e}\")": [
+  "For a hundred blocks? A number with 48 digits. Proteins must know a short cut!",
+  "برای صد بلوک؟ عددی با ۴۸ رقم. پروتئین‌ها حتما راه میان‌بر دارن!"
+ ],
+ "def basin(inflow, k, level=0.0, hours=200, dt=0.1):": [
+  "A tool: a basin. How much water comes in, and how open is the drain?",
+  "ابزار: حوض آب. چقدر میاد و خروجی چقدر بازه."
+ ],
+ "\"\"\"change = inflow - k * level\"\"\"": [
+  "The change is the water coming in minus the water going out.",
+  "تغییر یعنی آب ورودی منهای آب خروجی."
+ ],
+ "path = [level]": [
+  "Write down the height of the water from the beginning.",
+  "بلندی آب رو از اول یادداشت کن."
+ ],
+ "level += (inflow - k * level) * dt": [
+  "A little water comes, a little water goes.",
+  "یه‌کم آب بیاد، یه‌کم بره."
+ ],
+ "path.append(level)": [
+  "Write down the new height.",
+  "بلندی تازه رو بنویس."
+ ],
+ "return path": [
+  "Hand over the whole story.",
+  "کل ماجرا رو بده."
+ ],
+ "print(\"k = 0.1 settles at\", round(basin(10, 0.1)[-1], 1))": [
+  "The basin comes to rest at 100.",
+  "حوض روی ۱۰۰ آروم می‌گیره."
+ ],
+ "print(\"k = 0.2 settles at\", round(basin(10, 0.2)[-1], 1))": [
+  "The drain is twice as open: it becomes 50.",
+  "خروجی دو برابر باز شد: می‌شه ۵۰."
+ ],
+ "# How long until half of the way? Only k decides": [
+  "How long until half of the way? Only the drain matters.",
+  "تا نصف راه چقدر طول می‌کشه؟ فقط خروجی مهمه."
+ ],
+ "for inflow, k in [(10, 0.1), (50, 0.1), (10, 0.2)]:": [
+  "Three different basins.",
+  "سه حوض متفاوت."
+ ],
+ "path = basin(inflow, k)": [
+  "Fill each of them.",
+  "هرکدوم رو پر کن."
+ ],
+ "half = next(i for i, x in enumerate(path) if x >= path[-1] / 2) * 0.1": [
+  "At which moment did it first pass the half?",
+  "اولین لحظه‌ای که از نصف رد شد کی بود؟"
+ ],
+ "print(f\"inflow {inflow}, k {k}: half way after {half:.1f} hours\")": [
+  "Five times as much water, and the time did not change. How odd!",
+  "آب ورودی پنج برابر شد، ولی زمان عوض نشد. عجب!"
+ ],
+ "# The cell makes less when it sees much product. But it sees the level of some time ago": [
+  "A cell that sees much product makes less. But the news it sees is old.",
+  "سلول محصول زیاد ببینه کمتر می‌سازه، ولی خبر قدیمی می‌بینه."
+ ],
+ "def loop(delay, steepness=6, hours=120, dt=0.05):": [
+  "A tool: the loop, with any delay you like.",
+  "ابزار: حلقه، با تاخیر دلخواه."
+ ],
+ "level = [0.2]": [
+  "Begin with a small amount.",
+  "از یه مقدار کم شروع کن."
+ ],
+ "for i in range(int(hours / dt)):": [
+  "Go on step by step.",
+  "قدم به قدم جلو برو."
+ ],
+ "old = level[max(0, i - int(delay / dt))]": [
+  "The cell reads the news of some hours ago. Like the post in old times!",
+  "سلول به خبر چند ساعت پیش نگاه می‌کنه. مثل پیک قدیم!"
+ ],
+ "made = 2 / (1 + old**steepness)": [
+  "The more product, the less it makes.",
+  "هرچی محصول بیشتر، ساخت کمتر."
+ ],
+ "level.append(level[-1] + (made - level[-1]) * dt)": [
+  "Work out the new amount.",
+  "مقدار تازه رو حساب کن."
+ ],
+ "return level": [
+  "Hand over the whole path.",
+  "کل مسیر رو بده."
+ ],
+ "for delay, steepness in [(0, 6), (3, 6), (3, 1)]:": [
+  "Without a delay, with a delay, and with a lazy reaction.",
+  "بدون تاخیر، با تاخیر، و با واکنش شل."
+ ],
+ "end = loop(delay, steepness)[-800:]           # the last 40 hours": [
+  "Look only at the last 40 hours.",
+  "فقط ۴۰ ساعت آخر رو نگاه کن."
+ ],
+ "wave = max(end) - min(end)": [
+  "The height of the wave: the highest minus the lowest.",
+  "بلندی موج: بیشترین منهای کمترین."
+ ],
+ "print(f\"delay {delay} h, steepness {steepness}: level {min(end):.2f} to {max(end):.2f}\",": [
+  "Print the lowest and the highest.",
+  "کمترین و بیشترین رو چاپ کن."
+ ],
+ "\"-> waves\" if wave > 0.05 else \"-> steady\")": [
+  "Does it wave or rest? It takes both a delay and a sharp reaction.",
+  "موج داره یا آرومه؟ تاخیر و تندی با هم لازمن."
+ ]
 }

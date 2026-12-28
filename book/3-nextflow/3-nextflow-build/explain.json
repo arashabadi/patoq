@@ -1,82 +1,322 @@
 {
- "greeting_ch = channel.of('Hello', 'Bonjour', 'Hola')": "سه تا سلام بنداز توی صف.",
- "sayHello.out.view { file -> file.name }     // the order can change from run to run": "اسم فایل‌ها رو نشون بده؛ ترتیبشون هر بار ممکنه فرق کنه.",
- "echo 'Hello World!' > output.txt": "سلام دنیا رو توی فایل بنویس.",
- "sayHello()": "قدم رو صدا کن.",
- "sayHello.out.view { file -> \"written: ${file}\" }": "بگو فایل کجا نوشته شد.",
- "// nextflow run main.nf --input 'Salam!'": "با --input حرف خودت رو بهش بده.",
- "input: String = 'Hola mundo!'": "نگی، اسپانیایی سلام می‌کنه. باکلاسه!",
- "echo \"written in \\${PWD}\"       # the backslash leaves this one for Bash": "اون بک‌اسلش می‌گه: این یکی مال Bash هست، نکست فلو دست نزن.",
- "sayHello.out.view { file -> file.text }": "متن فایل رو نشون بده.",
- "// nextflow run main.nf   The result is copied to results/hello_world": "نتیجه کپی می‌شه توی results/hello_world.",
- "path 'hello_world'": "پوشه‌ای به اسم hello_world.",
- "// Or save this as nextflow.config, and leave out -with-docker": "یا این رو توی nextflow.config بذار و -with-docker رو ننویس.",
- "// Save as main.nf. Start Docker, then: nextflow run main.nf -with-docker": "داکر رو روشن کن، بعد این فرمان رو بزن.",
- "words = channel.of('Hello from a box!').collectFile(name: 'words.txt', newLine: true)": "یه جمله رو بریز توی فایل words.txt.",
- "cowpy(words, 'turkey')": "بده بوقلمون بخونه.",
- "cowpy.out.view { file -> file.text }": "هنرنمایی بوقلمون رو نشون بده.",
- "// Make the table first:  mkdir -p data": "اول جدول رو بساز.",
- "//   printf 'Hello,English,123\\nBonjour,French,456\\nHola,Spanish,789\\n' > data/greetings.csv": "این فرمان جدول رو می‌سازه.",
- ".splitCsv()                     // cut the file into rows": "فایل رو سطر به سطر ببر.",
- ".map { line -> line[0] }        // keep the first column": "ستون اول رو نگه دار.",
- "sayHello.out.view { file -> file.name }": "اسم فایل‌ها رو نشون بده.",
- "convertToUpper(sayHello.out)        // the result of one is the input of the next": "خروجی یکی، ورودی بعدیه. همین!",
- "convertToUpper.out.view { file -> file.text.trim() }": "متن‌ها رو نشون بده، با حرف بزرگ.",
- "// No process here: only look at what travels in the channel": "اینجا قدمی نداریم؛ فقط ببین توی کانال چی سفر می‌کنه.",
- "greetings_array = ['Hello', 'Bonjour', 'Hola']": "یه فهرست سه‌تایی.",
- "channel.of(greetings_array)": "کل فهرست رو یه‌جا بنداز توی کانال.",
- ".view { it -> \"one packet: ${it}\" }": "دیدی؟ فقط یه بسته رد شد.",
- ".flatten()": "در بسته رو باز کن.",
- ".view { it -> \"opened: ${it}\" }": "حالا سه تا چیز جدا رد می‌شن.",
- "// The other operators from the text": "بقیه عملگرهایی که توی متن گفتیم.",
- "counts = channel.of(['mouse_1', 12], ['mouse_2', 7], ['mouse_1', 15])": "موش‌ها با تعدادشون. موش ۱ دو بار اومده.",
- "groups = channel.of(['mouse_1', 'treated'], ['mouse_2', 'control'])": "و گروه هر موش.",
- "counts.filter { name, n -> n > 10 }.view { it -> \"filter: ${it}\" }": "filter: فقط بیشتر از ۱۰ها رد بشن.",
- "counts.map { name, n -> n * 2 }.collect().view { it -> \"map, then collect: ${it}\" }": "map دو برابر می‌کنه، collect همه رو یه بسته می‌کنه.",
- "counts.groupTuple().view { it -> \"groupTuple: ${it}\" }": "groupTuple: هم‌اسم‌ها رو کنار هم بذار.",
- "counts.groupTuple().join(groups).view { it -> \"join: ${it}\" }": "join: تعدادها و گروه‌ها رو از روی اسم موش وصل کن.",
- "// nextflow.config, then: nextflow run main.nf -profile my_laptop,test": "می‌تونی دو بسته رو با ویرگول با هم انتخاب کنی.",
- "my_laptop {": "تنظیم لپ‌تاپ من:",
- "univ_hpc {": "تنظیم کلاستر دانشگاه:",
- "process.resourceLimits = [ memory: 750.GB, cpus: 200, time: 30.d ]": "سقف درخواست؛ بیشتر از این هیچ‌وقت نخواه.",
- "batch: String = 'monday'": "اسم دسته: دوشنبه.",
- "path 'COLLECTED-output.txt'": "یه فایل برای همه.",
- "cat ${input_files} > COLLECTED-output.txt": "همه رو پشت هم توی یه فایل بریز.",
- "collectGreetings(convertToUpper.out.collect())      // wait for everyone, then run once": "صبر کن همه برسن، بعد فقط یه بار اجرا شو.",
- "collectGreetings.out.view { file -> file.text }": "فایل نهایی رو نشون بده.",
- "// nextflow.config for a cluster with Slurm. For your laptop, write 'local'": "این برای کلاستره. روی لپ‌تاپ بنویس local.",
- "queue = 'short'                 // ask your own cluster for its queue names": "اسم صف رو از کلاستر خودت بپرس.",
- "time = 1.h": "یک ساعت وقت.",
- "withLabel: 'heavy' {            // for every process that says: label 'heavy'": "هر قدمی که برچسب «سنگین» داره:",
- "memory = 32.GB": "۳۲ گیگابایت حافظه.",
- "executor {": "تنظیم فرستادن کارها:",
- "queueSize = 50                  // at most 50 jobs in the queue at once": "بیشتر از ۵۰ کار با هم توی صف نذار. بقیه هم آدمن!",
- "# This writes the whole project: three modules, main.nf and the table": "این کل پروژه رو می‌نویسه: سه ماژول، main.nf و جدول.",
- "mkdir -p hello-modules/modules hello-modules/data && cd hello-modules": "پوشه‌ها رو بساز و برو توش.",
- "cat > modules/sayHello.nf <<'EOF'": "ماژول اول، توی فایل خودش.",
- "cat > modules/convertToUpper.nf <<'EOF'": "ماژول دوم.",
- "cat > modules/collectGreetings.nf <<'EOF'": "ماژول سوم.",
- "cat > main.nf <<'EOF'": "و حالا main.nf، که همه رو صدا می‌کنه.",
- "include { sayHello } from './modules/sayHello.nf'": "sayHello رو از فایلش بیار.",
- "include { convertToUpper } from './modules/convertToUpper.nf'": "convertToUpper رو هم.",
- "include { collectGreetings } from './modules/collectGreetings.nf'": "collectGreetings رو هم. جمعمون جمعه!",
- "# The whole project: your script in bin, one module-like step, three small tables": "کل پروژه: اسکریپت خودت توی bin، یه قدم، و سه جدول کوچیک.",
- "mkdir -p count-cells/bin count-cells/data && cd count-cells": "پوشه‌ها رو بساز و برو توش.",
- "printf 'cell,cell_type\\nc1,T\\nc2,B\\nc3,T\\n' > \"data/mouse_$i.csv\"": "برای هر موش یه جدول سلول.",
- "cat > bin/count_cells.py <<'EOF'": "اسکریپت پایتون خودمون.",
- "#!/usr/bin/env python3": "یعنی منو با پایتون بخون.",
- "print(table.groupby(\"cell_type\").size().rename(\"cells\").to_csv(), end=\"\")": "از هر نوع سلول چندتا داریم؟",
- "chmod +x bin/count_cells.py": "اجازه اجرا بده، وگرنه نکست فلو صداش می‌کنه و جواب نمیاد.",
- "input: String = 'data/*.csv'": "همه جدول‌های توی data.",
- "process countCells {": "قدمی که سلول می‌شمره.",
- "conda 'conda-forge::python=3.12 conda-forge::pandas=2.2.3'": "ابزارهای این قدم، با نسخه دقیق.",
- "path table": "یه جدول.",
- "path \"${table.baseName}-counts.csv\"": "اسم خروجی از اسم جدول میاد.",
- "count_cells.py ${table} > ${table.baseName}-counts.csv": "اسکریپتمون رو فقط با اسمش صدا کن.",
- "countCells(channel.fromPath(params.input))": "همه جدول‌ها رو بفرست توی قدم.",
- "counts = countCells.out": "نتیجه‌ها رو برای نگه‌داشتن کنار بذار.",
- "counts {": "جاشون:",
- "path 'counts'": "پوشه‌ای به اسم counts.",
- "nextflow run main.nf -with-conda   # Nextflow builds the room from the conda line": "اجرا کن؛ نکست فلو خودش اتاق کاندا رو می‌سازه.",
- "head results/counts/*": "چند خط اول هر نتیجه."
+ "greeting_ch = channel.of('Hello', 'Bonjour', 'Hola')": [
+  "Put three greetings into the queue.",
+  "سه تا سلام بنداز توی صف."
+ ],
+ "sayHello.out.view { file -> file.name }     // the order can change from run to run": [
+  "Show the names of the files. Their order can differ from run to run.",
+  "اسم فایل‌ها رو نشون بده؛ ترتیبشون هر بار ممکنه فرق کنه."
+ ],
+ "echo 'Hello World!' > output.txt": [
+  "Write Hello World into the file.",
+  "سلام دنیا رو توی فایل بنویس."
+ ],
+ "sayHello()": [
+  "Call the step.",
+  "قدم رو صدا کن."
+ ],
+ "sayHello.out.view { file -> \"written: ${file}\" }": [
+  "Say where the file was written.",
+  "بگو فایل کجا نوشته شد."
+ ],
+ "// nextflow run main.nf --input 'Salam!'": [
+  "Give it your own words with --input.",
+  "با --input حرف خودت رو بهش بده."
+ ],
+ "input: String = 'Hola mundo!'": [
+  "Say nothing, and it greets in Spanish. Very elegant!",
+  "نگی، اسپانیایی سلام می‌کنه. باکلاسه!"
+ ],
+ "echo \"written in \\${PWD}\"       # the backslash leaves this one for Bash": [
+  "The backslash says: this one belongs to Bash. Nextflow, hands off.",
+  "اون بک‌اسلش می‌گه: این یکی مال Bash هست، نکست فلو دست نزن."
+ ],
+ "sayHello.out.view { file -> file.text }": [
+  "Show the text of the file.",
+  "متن فایل رو نشون بده."
+ ],
+ "// nextflow run main.nf   The result is copied to results/hello_world": [
+  "The result is copied into results/hello_world.",
+  "نتیجه کپی می‌شه توی results/hello_world."
+ ],
+ "path 'hello_world'": [
+  "A folder called hello_world.",
+  "پوشه‌ای به اسم hello_world."
+ ],
+ "// Or save this as nextflow.config, and leave out -with-docker": [
+  "Or put this into nextflow.config and leave out -with-docker.",
+  "یا این رو توی nextflow.config بذار و -with-docker رو ننویس."
+ ],
+ "// Save as main.nf. Start Docker, then: nextflow run main.nf -with-docker": [
+  "Start Docker, then run this command.",
+  "داکر رو روشن کن، بعد این فرمان رو بزن."
+ ],
+ "words = channel.of('Hello from a box!').collectFile(name: 'words.txt', newLine: true)": [
+  "Pour one sentence into the file words.txt.",
+  "یه جمله رو بریز توی فایل words.txt."
+ ],
+ "cowpy(words, 'turkey')": [
+  "Give it to the turkey to read aloud.",
+  "بده بوقلمون بخونه."
+ ],
+ "cowpy.out.view { file -> file.text }": [
+  "Show the performance of the turkey.",
+  "هنرنمایی بوقلمون رو نشون بده."
+ ],
+ "// Make the table first:  mkdir -p data": [
+  "First make the table.",
+  "اول جدول رو بساز."
+ ],
+ "//   printf 'Hello,English,123\\nBonjour,French,456\\nHola,Spanish,789\\n' > data/greetings.csv": [
+  "This command makes the table.",
+  "این فرمان جدول رو می‌سازه."
+ ],
+ ".splitCsv()                     // cut the file into rows": [
+  "Cut the file into rows.",
+  "فایل رو سطر به سطر ببر."
+ ],
+ ".map { line -> line[0] }        // keep the first column": [
+  "Keep the first column.",
+  "ستون اول رو نگه دار."
+ ],
+ "sayHello.out.view { file -> file.name }": [
+  "Show the names of the files.",
+  "اسم فایل‌ها رو نشون بده."
+ ],
+ "convertToUpper(sayHello.out)        // the result of one is the input of the next": [
+  "The output of one is the input of the next. That is the whole trick!",
+  "خروجی یکی، ورودی بعدیه. همین!"
+ ],
+ "convertToUpper.out.view { file -> file.text.trim() }": [
+  "Show the texts, now in capital letters.",
+  "متن‌ها رو نشون بده، با حرف بزرگ."
+ ],
+ "// No process here: only look at what travels in the channel": [
+  "There is no step here. Just see what travels in the channel.",
+  "اینجا قدمی نداریم؛ فقط ببین توی کانال چی سفر می‌کنه."
+ ],
+ "greetings_array = ['Hello', 'Bonjour', 'Hola']": [
+  "A list with three things.",
+  "یه فهرست سه‌تایی."
+ ],
+ "channel.of(greetings_array)": [
+  "Put the whole list into the channel in one go.",
+  "کل فهرست رو یه‌جا بنداز توی کانال."
+ ],
+ ".view { it -> \"one packet: ${it}\" }": [
+  "You see? Only one packet went past.",
+  "دیدی؟ فقط یه بسته رد شد."
+ ],
+ ".flatten()": [
+  "Open the packet.",
+  "در بسته رو باز کن."
+ ],
+ ".view { it -> \"opened: ${it}\" }": [
+  "Now three separate things go past.",
+  "حالا سه تا چیز جدا رد می‌شن."
+ ],
+ "// The other operators from the text": [
+  "The other operators that the text speaks about.",
+  "بقیه عملگرهایی که توی متن گفتیم."
+ ],
+ "counts = channel.of(['mouse_1', 12], ['mouse_2', 7], ['mouse_1', 15])": [
+  "The mice with their counts. Mouse 1 comes twice.",
+  "موش‌ها با تعدادشون. موش ۱ دو بار اومده."
+ ],
+ "groups = channel.of(['mouse_1', 'treated'], ['mouse_2', 'control'])": [
+  "And the group of each mouse.",
+  "و گروه هر موش."
+ ],
+ "counts.filter { name, n -> n > 10 }.view { it -> \"filter: ${it}\" }": [
+  "filter: only those above 10 may pass.",
+  "filter: فقط بیشتر از ۱۰ها رد بشن."
+ ],
+ "counts.map { name, n -> n * 2 }.collect().view { it -> \"map, then collect: ${it}\" }": [
+  "map doubles them, collect puts them all into one packet.",
+  "map دو برابر می‌کنه، collect همه رو یه بسته می‌کنه."
+ ],
+ "counts.groupTuple().view { it -> \"groupTuple: ${it}\" }": [
+  "groupTuple: put those with the same name side by side.",
+  "groupTuple: هم‌اسم‌ها رو کنار هم بذار."
+ ],
+ "counts.groupTuple().join(groups).view { it -> \"join: ${it}\" }": [
+  "join: connect the counts and the groups by the name of the mouse.",
+  "join: تعدادها و گروه‌ها رو از روی اسم موش وصل کن."
+ ],
+ "// nextflow.config, then: nextflow run main.nf -profile my_laptop,test": [
+  "You can choose two profiles at once, with a comma.",
+  "می‌تونی دو بسته رو با ویرگول با هم انتخاب کنی."
+ ],
+ "my_laptop {": [
+  "The settings for my laptop:",
+  "تنظیم لپ‌تاپ من:"
+ ],
+ "univ_hpc {": [
+  "The settings for the university’s cluster:",
+  "تنظیم کلاستر دانشگاه:"
+ ],
+ "process.resourceLimits = [ memory: 750.GB, cpus: 200, time: 30.d ]": [
+  "The ceiling. Never ask for more than this.",
+  "سقف درخواست؛ بیشتر از این هیچ‌وقت نخواه."
+ ],
+ "batch: String = 'monday'": [
+  "The name of the batch: monday.",
+  "اسم دسته: دوشنبه."
+ ],
+ "path 'COLLECTED-output.txt'": [
+  "One file for everybody.",
+  "یه فایل برای همه."
+ ],
+ "cat ${input_files} > COLLECTED-output.txt": [
+  "Pour them all, one after the other, into one file.",
+  "همه رو پشت هم توی یه فایل بریز."
+ ],
+ "collectGreetings(convertToUpper.out.collect())      // wait for everyone, then run once": [
+  "Wait until everybody is here, then run only once.",
+  "صبر کن همه برسن، بعد فقط یه بار اجرا شو."
+ ],
+ "collectGreetings.out.view { file -> file.text }": [
+  "Show the final file.",
+  "فایل نهایی رو نشون بده."
+ ],
+ "// nextflow.config for a cluster with Slurm. For your laptop, write 'local'": [
+  "This is for a cluster. On a laptop, write local.",
+  "این برای کلاستره. روی لپ‌تاپ بنویس local."
+ ],
+ "queue = 'short'                 // ask your own cluster for its queue names": [
+  "Ask your own cluster for the name of the queue.",
+  "اسم صف رو از کلاستر خودت بپرس."
+ ],
+ "time = 1.h": [
+  "One hour of time.",
+  "یک ساعت وقت."
+ ],
+ "withLabel: 'heavy' {            // for every process that says: label 'heavy'": [
+  "Every step that wears the label “heavy”:",
+  "هر قدمی که برچسب «سنگین» داره:"
+ ],
+ "memory = 32.GB": [
+  "32 gigabytes of memory.",
+  "۳۲ گیگابایت حافظه."
+ ],
+ "executor {": [
+  "How the jobs are sent:",
+  "تنظیم فرستادن کارها:"
+ ],
+ "queueSize = 50                  // at most 50 jobs in the queue at once": [
+  "No more than 50 jobs in the queue at once. The others are people too!",
+  "بیشتر از ۵۰ کار با هم توی صف نذار. بقیه هم آدمن!"
+ ],
+ "# This writes the whole project: three modules, main.nf and the table": [
+  "This writes the whole project: three modules, main.nf and the table.",
+  "این کل پروژه رو می‌نویسه: سه ماژول، main.nf و جدول."
+ ],
+ "mkdir -p hello-modules/modules hello-modules/data && cd hello-modules": [
+  "Make the folders and walk in.",
+  "پوشه‌ها رو بساز و برو توش."
+ ],
+ "cat > modules/sayHello.nf <<'EOF'": [
+  "The first module, in a file of its own.",
+  "ماژول اول، توی فایل خودش."
+ ],
+ "cat > modules/convertToUpper.nf <<'EOF'": [
+  "The second module.",
+  "ماژول دوم."
+ ],
+ "cat > modules/collectGreetings.nf <<'EOF'": [
+  "The third module.",
+  "ماژول سوم."
+ ],
+ "cat > main.nf <<'EOF'": [
+  "And now main.nf, which calls them all.",
+  "و حالا main.nf، که همه رو صدا می‌کنه."
+ ],
+ "include { sayHello } from './modules/sayHello.nf'": [
+  "Fetch sayHello from its file.",
+  "sayHello رو از فایلش بیار."
+ ],
+ "include { convertToUpper } from './modules/convertToUpper.nf'": [
+  "convertToUpper too.",
+  "convertToUpper رو هم."
+ ],
+ "include { collectGreetings } from './modules/collectGreetings.nf'": [
+  "And collectGreetings. The family is complete!",
+  "collectGreetings رو هم. جمعمون جمعه!"
+ ],
+ "# The whole project: your script in bin, one module-like step, three small tables": [
+  "The whole project: your own script in bin, one step, three small tables.",
+  "کل پروژه: اسکریپت خودت توی bin، یه قدم، و سه جدول کوچیک."
+ ],
+ "mkdir -p count-cells/bin count-cells/data && cd count-cells": [
+  "Make the folders and walk in.",
+  "پوشه‌ها رو بساز و برو توش."
+ ],
+ "printf 'cell,cell_type\\nc1,T\\nc2,B\\nc3,T\\n' > \"data/mouse_$i.csv\"": [
+  "A table of cells for each mouse.",
+  "برای هر موش یه جدول سلول."
+ ],
+ "cat > bin/count_cells.py <<'EOF'": [
+  "Our own Python script.",
+  "اسکریپت پایتون خودمون."
+ ],
+ "#!/usr/bin/env python3": [
+  "This means: read me with Python.",
+  "یعنی منو با پایتون بخون."
+ ],
+ "print(table.groupby(\"cell_type\").size().rename(\"cells\").to_csv(), end=\"\")": [
+  "How many cells of each kind do we have?",
+  "از هر نوع سلول چندتا داریم؟"
+ ],
+ "chmod +x bin/count_cells.py": [
+  "Let it run, or Nextflow will call it and nobody answers.",
+  "اجازه اجرا بده، وگرنه نکست فلو صداش می‌کنه و جواب نمیاد."
+ ],
+ "input: String = 'data/*.csv'": [
+  "All the tables in data.",
+  "همه جدول‌های توی data."
+ ],
+ "process countCells {": [
+  "The step that counts the cells.",
+  "قدمی که سلول می‌شمره."
+ ],
+ "conda 'conda-forge::python=3.12 conda-forge::pandas=2.2.3'": [
+  "The tools for this step, in exact versions.",
+  "ابزارهای این قدم، با نسخه دقیق."
+ ],
+ "path table": [
+  "One table.",
+  "یه جدول."
+ ],
+ "path \"${table.baseName}-counts.csv\"": [
+  "The name of the output comes from the name of the table.",
+  "اسم خروجی از اسم جدول میاد."
+ ],
+ "count_cells.py ${table} > ${table.baseName}-counts.csv": [
+  "Call our script simply by its name.",
+  "اسکریپتمون رو فقط با اسمش صدا کن."
+ ],
+ "countCells(channel.fromPath(params.input))": [
+  "Send all the tables into the step.",
+  "همه جدول‌ها رو بفرست توی قدم."
+ ],
+ "counts = countCells.out": [
+  "Put the results aside, to keep them.",
+  "نتیجه‌ها رو برای نگه‌داشتن کنار بذار."
+ ],
+ "counts {": [
+  "Their place:",
+  "جاشون:"
+ ],
+ "path 'counts'": [
+  "A folder called counts.",
+  "پوشه‌ای به اسم counts."
+ ],
+ "nextflow run main.nf -with-conda   # Nextflow builds the room from the conda line": [
+  "Run it. Nextflow builds the Conda room by itself.",
+  "اجرا کن؛ نکست فلو خودش اتاق کاندا رو می‌سازه."
+ ],
+ "head results/counts/*": [
+  "The first few lines of each result.",
+  "چند خط اول هر نتیجه."
+ ]
 }

@@ -1,82 +1,322 @@
 {
- "# A new practice folder with one commit": "یه پوشه تمرین با یه کامیت می‌سازیم.",
- "mkdir -p \"$(mktemp -d)/mice\" && cd \"$_\"": "پوشه mice رو یه جای موقت بساز و برو توش.",
- "echo \"Mouse 2 came late.\" > notes.txt": "یه یادداشت: موش شماره ۲ دیر رسید.",
- "git add . && git commit -qm \"Add sample table\"": "همه رو انتخاب کن و عکس بگیر.",
- "git switch -c try-filter            # make a branch and walk on it": "یه شاخه بساز و همون لحظه برو روش.",
- "echo \"Leave out mouse 2.\" >> notes.txt": "یه خط به یادداشت اضافه کن.",
- "git commit -qam \"Leave out mouse 2\"": "عکسش رو بگیر.",
- "git switch main                     # the folder itself changes": "برگرد به main. خود پوشه هم عوض می‌شه!",
- "cat notes.txt                       # without the new line": "خط تازه نیست. نگران نباش، روی جاده اون‌وریه.",
- "git log --oneline --graph --all": "نقشه همه جاده‌ها رو ببین.",
- "# A new practice folder with two files": "یه پوشه تمرین با دو فایل می‌سازیم.",
- "git add samples.csv notes.txt": "این دو فایل برای عکس بعدی صف بکشن.",
- "git status --short                  # A: ready for the next picture": "A یعنی آماده عکسه.",
- "git rm -q --cached notes.txt        # before the first commit, this takes it out again": "پشیمون شدیم: notes بیاد بیرون از صف.",
- "git status --short                  # later you can use: git restore --staged notes.txt": "حالا فقط یکی آماده‌ست. بعدها git restore --staged هم داری.",
- "git init -q --bare -b main ../practice-github.git": "یه مخزن تمرینی که ادای گیت‌هاب رو درمیاره.",
- "git remote add origin ../practice-github.git": "آدرسش رو با اسم origin ذخیره کن.",
- "git push -qu origin main": "دفترمون رو بفرست اونجا.",
- "cd ..                               # a new laptop": "بیا بیرون؛ فرض کن لپ‌تاپ تازه خریدی.",
- "git clone -q practice-github.git mice-again": "کل دفتر رو با همه تاریخچه‌اش بگیر.",
- "cd mice-again": "برو توی پوشه تازه.",
- "# In real life: git clone git@github.com:YOUR-NAME/mice.git": "توی زندگی واقعی آدرس گیت‌هاب خودت رو می‌نویسی.",
- "git log --oneline                   # the whole diary came back": "همه خاطره‌ها برگشتن. اشکم دراومد!",
- "git pull                            # ask for news before you start work": "قبل از شروع کار بپرس: خبر تازه‌ای هست؟",
- "echo \"oops\" > samples.csv           # I broke it": "ای وای، فایل رو خراب کردم!",
- "git restore samples.csv             # back to the last commit. The unsaved text is lost": "برش گردون به آخرین عکس. چیزی که ذخیره نکردی رفته.",
- "cat samples.csv": "ببین، سالمه.",
- "rm notes.txt                        # I deleted it": "این یکی رو هم پاک کردم. روز من نیست.",
- "git restore notes.txt": "برگرد، یادداشت عزیزم.",
- "git switch -qc try-filter": "جاده try-filter رو بساز و برو توش.",
- "echo \"mouse_4,control,9\" >> samples.csv": "موش شماره ۴ رو به جدول اضافه کن.",
- "git commit -qam \"Add mouse 4\"": "عکسش رو بگیر.",
- "git merge --no-edit try-filter      # two files on two roads: Git joins them alone": "دو فایل روی دو جاده؛ گیت خودش وصلشون می‌کنه.",
- "git branch -d try-filter": "جاده دیگه لازم نیست؛ تابلوش رو بردار.",
- "git config user.name \"Mirza\"                # only for this folder": "بگو صاحب کار کیه؛ فقط برای همین پوشه.",
- "mkdir data && echo \"raw reads\" > data/mouse_1.fastq": "یه پوشه داده خام بساز.",
- "echo \"secret=123\" > .env": "یه رمز! این هیچ‌وقت نباید بره توی گیت.",
- "cat > .gitignore <<'EOF'": "فهرست چیزایی که گیت نباید ببینه:",
- "# Big or private files stay out of Git": "فایل‌های بزرگ یا خصوصی بیرون بمونن.",
- "data/": "کل پوشه داده.",
- "*.bam": "هر فایل BAM.",
- "*.fastq.gz": "هر FASTQ فشرده.",
- ".env": "فایل رمزها. از همه مهم‌تر!",
- "work/": "پوشه کار نکست فلو.",
- ".nextflow*": "یادداشت‌های خودش هم.",
- "git add .": "بقیه رو انتخاب کن.",
- "git status --short                  # no data, no .env": "نگاه کن: نه data هست نه رمز.",
- "git commit -qm \"Add table and the list of files to leave out\"": "جدول و این فهرست رو ثبت کن.",
- "git check-ignore -v data/mouse_1.fastq .env     # which rule keeps each one out?": "کدوم قانون هرکدوم رو بیرون نگه داشته؟",
- "git diff                            # changed, not yet chosen": "چی عوض شده و هنوز انتخاب نشده؟",
- "git add samples.csv": "جدول رو انتخاب کن.",
- "git diff --staged                   # what the next commit will hold": "عکس بعدی دقیقا چی توشه؟ قبلش ببین.",
- "git commit -qm \"Add mouse 4\"": "عکس بگیر.",
- "git show --stat": "خلاصه عکس آخر رو نشون بده.",
- "# A folder plays the part of GitHub, so you can practise without an account": "یه پوشه نقش گیت‌هاب رو بازی می‌کنه، بدون حساب کاربری.",
- "# In real life: git remote add origin git@github.com:YOUR-NAME/mice.git": "توی زندگی واقعی آدرس گیت‌هاب رو می‌ذاری.",
- "git push -u origin main             # the first time": "بار اول -u لازم داره، تا راه رو یاد بگیره.",
- "echo \"Checked.\" >> notes.txt": "یه خط تازه بنویس.",
- "git commit -qam \"Note the check\"": "عکسش رو بگیر.",
- "git push                            # after that, this is enough": "از این به بعد همین یه کلمه بسه.",
- "git status -sb": "همه‌چیز فرستاده شده؟",
- "git init -b main        # the diary is a hidden folder called .git": "دفتر خاطرات شروع شد! توی پوشه قایم .git هست.",
- "git status --short      # ?? means: Git sees it but does not remember it": "علامت ?? یعنی گیت می‌بیندش ولی هنوز یادش نمی‌مونه.",
- "echo \"mouse_1,treated,12\" > samples.csv": "جدول رو خراب کن و بقیه موش‌ها رو بپرون.",
- "git commit -qam \"Tidy table\"        # a mistake, and already committed": "ای داد، ثبتش هم کردم!",
- "git revert --no-edit HEAD           # a new commit that undoes the last one": "یه عکس تازه بگیر که کار قبلی رو برعکس می‌کنه.",
- "git log --oneline                   # nothing was rubbed out": "چیزی از تاریخ پاک نشد. اشتباهم هم موند، بی‌خیال.",
- "git commit -m \"Add sample table\"": "اولین عکس، با یه پیام روشن.",
- "git log --oneline": "عکس‌ها رو یکی یه خط ببین.",
- "git switch -qc lab": "جاده lab رو بساز و برو توش.",
- "echo \"Mouse 2 is fine.\" > notes.txt": "اینجا نوشتن موش ۲ خوبه.",
- "git commit -qam \"Mouse 2 is fine\"": "ثبتش کن.",
- "echo \"Mouse 2 is ill.\" > notes.txt": "و اینجا نوشتن موش ۲ مریضه. دعوا شروع شد!",
- "git commit -qam \"Mouse 2 is ill\"": "این رو هم ثبت کن.",
- "git merge lab || true               # the same line, two stories. Git stops": "یه خط، دو روایت. گیت وایمیسه و به تو نگاه می‌کنه.",
- "cat notes.txt                       # yours is above =======, theirs is below": "مال تو بالای ======= هست، مال اون‌ها پایینش.",
- "# Changed your mind? git merge --abort": "پشیمون شدی؟ git merge --abort همه‌چیز رو برمی‌گردونه.",
- "echo \"Mouse 2 recovered.\" > notes.txt   # write the true text, without the marks": "حقیقت رو بنویس، بدون اون علامت‌ها.",
- "git add notes.txt": "بگو این فایل حل شد.",
- "git commit -qm \"Settle mouse 2\"": "و آشتی‌کنون رو ثبت کن."
+ "# A new practice folder with one commit": [
+  "We make a practice folder with one commit in it.",
+  "یه پوشه تمرین با یه کامیت می‌سازیم."
+ ],
+ "mkdir -p \"$(mktemp -d)/mice\" && cd \"$_\"": [
+  "Make a folder called mice in a place for the moment, and walk in.",
+  "پوشه mice رو یه جای موقت بساز و برو توش."
+ ],
+ "echo \"Mouse 2 came late.\" > notes.txt": [
+  "A note: mouse number 2 came late. As usual.",
+  "یه یادداشت: موش شماره ۲ دیر رسید."
+ ],
+ "git add . && git commit -qm \"Add sample table\"": [
+  "Choose everything and take the photo.",
+  "همه رو انتخاب کن و عکس بگیر."
+ ],
+ "git switch -c try-filter            # make a branch and walk on it": [
+  "Make a branch and step onto it at once.",
+  "یه شاخه بساز و همون لحظه برو روش."
+ ],
+ "echo \"Leave out mouse 2.\" >> notes.txt": [
+  "Add a line to the note.",
+  "یه خط به یادداشت اضافه کن."
+ ],
+ "git commit -qam \"Leave out mouse 2\"": [
+  "Take a photo of it.",
+  "عکسش رو بگیر."
+ ],
+ "git switch main                     # the folder itself changes": [
+  "Back to main. The folder itself changes too!",
+  "برگرد به main. خود پوشه هم عوض می‌شه!"
+ ],
+ "cat notes.txt                       # without the new line": [
+  "The new line is not there. Do not worry, it waits on the other road.",
+  "خط تازه نیست. نگران نباش، روی جاده اون‌وریه."
+ ],
+ "git log --oneline --graph --all": [
+  "See the map of all the roads.",
+  "نقشه همه جاده‌ها رو ببین."
+ ],
+ "# A new practice folder with two files": [
+  "We make a practice folder with two files.",
+  "یه پوشه تمرین با دو فایل می‌سازیم."
+ ],
+ "git add samples.csv notes.txt": [
+  "These two files queue up for the next photo.",
+  "این دو فایل برای عکس بعدی صف بکشن."
+ ],
+ "git status --short                  # A: ready for the next picture": [
+  "A means: ready for the photo.",
+  "A یعنی آماده عکسه."
+ ],
+ "git rm -q --cached notes.txt        # before the first commit, this takes it out again": [
+  "We changed our mind: notes leaves the queue.",
+  "پشیمون شدیم: notes بیاد بیرون از صف."
+ ],
+ "git status --short                  # later you can use: git restore --staged notes.txt": [
+  "Now only one is ready. Later you can use git restore --staged.",
+  "حالا فقط یکی آماده‌ست. بعدها git restore --staged هم داری."
+ ],
+ "git init -q --bare -b main ../practice-github.git": [
+  "A practice store that pretends to be GitHub.",
+  "یه مخزن تمرینی که ادای گیت‌هاب رو درمیاره."
+ ],
+ "git remote add origin ../practice-github.git": [
+  "Save its address under the name origin.",
+  "آدرسش رو با اسم origin ذخیره کن."
+ ],
+ "git push -qu origin main": [
+  "Send our diary there.",
+  "دفترمون رو بفرست اونجا."
+ ],
+ "cd ..                               # a new laptop": [
+  "Step out, and imagine you just bought a new laptop.",
+  "بیا بیرون؛ فرض کن لپ‌تاپ تازه خریدی."
+ ],
+ "git clone -q practice-github.git mice-again": [
+  "Fetch the whole diary with all its history.",
+  "کل دفتر رو با همه تاریخچه‌اش بگیر."
+ ],
+ "cd mice-again": [
+  "Walk into the new folder.",
+  "برو توی پوشه تازه."
+ ],
+ "# In real life: git clone git@github.com:YOUR-NAME/mice.git": [
+  "In real life you write your own GitHub address here.",
+  "توی زندگی واقعی آدرس گیت‌هاب خودت رو می‌نویسی."
+ ],
+ "git log --oneline                   # the whole diary came back": [
+  "All the memories are back. I have something in my eye!",
+  "همه خاطره‌ها برگشتن. اشکم دراومد!"
+ ],
+ "git pull                            # ask for news before you start work": [
+  "Before you start work, ask: is there any news?",
+  "قبل از شروع کار بپرس: خبر تازه‌ای هست؟"
+ ],
+ "echo \"oops\" > samples.csv           # I broke it": [
+  "Oh no, I broke the file!",
+  "ای وای، فایل رو خراب کردم!"
+ ],
+ "git restore samples.csv             # back to the last commit. The unsaved text is lost": [
+  "Back to the last photo. What you did not save is gone.",
+  "برش گردون به آخرین عکس. چیزی که ذخیره نکردی رفته."
+ ],
+ "cat samples.csv": [
+  "Look, it is healthy again.",
+  "ببین، سالمه."
+ ],
+ "rm notes.txt                        # I deleted it": [
+  "I deleted this one too. It is not my day.",
+  "این یکی رو هم پاک کردم. روز من نیست."
+ ],
+ "git restore notes.txt": [
+  "Come back, my dear note.",
+  "برگرد، یادداشت عزیزم."
+ ],
+ "git switch -qc try-filter": [
+  "Make the road called try-filter and walk onto it.",
+  "جاده try-filter رو بساز و برو توش."
+ ],
+ "echo \"mouse_4,control,9\" >> samples.csv": [
+  "Add mouse number 4 to the table.",
+  "موش شماره ۴ رو به جدول اضافه کن."
+ ],
+ "git commit -qam \"Add mouse 4\"": [
+  "Take a photo of it.",
+  "عکسش رو بگیر."
+ ],
+ "git merge --no-edit try-filter      # two files on two roads: Git joins them alone": [
+  "Two files on two roads. Git joins them by itself.",
+  "دو فایل روی دو جاده؛ گیت خودش وصلشون می‌کنه."
+ ],
+ "git branch -d try-filter": [
+  "The road is not needed any more. Take down its sign.",
+  "جاده دیگه لازم نیست؛ تابلوش رو بردار."
+ ],
+ "git config user.name \"Mirza\"                # only for this folder": [
+  "Say who works here. This holds for this folder only.",
+  "بگو صاحب کار کیه؛ فقط برای همین پوشه."
+ ],
+ "mkdir data && echo \"raw reads\" > data/mouse_1.fastq": [
+  "Make a folder with raw data.",
+  "یه پوشه داده خام بساز."
+ ],
+ "echo \"secret=123\" > .env": [
+  "A password! This must never go into Git.",
+  "یه رمز! این هیچ‌وقت نباید بره توی گیت."
+ ],
+ "cat > .gitignore <<'EOF'": [
+  "The list of things Git must not see:",
+  "فهرست چیزایی که گیت نباید ببینه:"
+ ],
+ "# Big or private files stay out of Git": [
+  "Big files and private files stay outside.",
+  "فایل‌های بزرگ یا خصوصی بیرون بمونن."
+ ],
+ "data/": [
+  "The whole data folder.",
+  "کل پوشه داده."
+ ],
+ "*.bam": [
+  "Every BAM file.",
+  "هر فایل BAM."
+ ],
+ "*.fastq.gz": [
+  "Every packed FASTQ file.",
+  "هر FASTQ فشرده."
+ ],
+ ".env": [
+  "The file with the passwords. The most important line here!",
+  "فایل رمزها. از همه مهم‌تر!"
+ ],
+ "work/": [
+  "The folder where Nextflow works.",
+  "پوشه کار نکست فلو."
+ ],
+ ".nextflow*": [
+  "And the notes it keeps for itself.",
+  "یادداشت‌های خودش هم."
+ ],
+ "git add .": [
+  "Choose all the rest.",
+  "بقیه رو انتخاب کن."
+ ],
+ "git status --short                  # no data, no .env": [
+  "Look: no data here, and no password.",
+  "نگاه کن: نه data هست نه رمز."
+ ],
+ "git commit -qm \"Add table and the list of files to leave out\"": [
+  "Save the table and this list.",
+  "جدول و این فهرست رو ثبت کن."
+ ],
+ "git check-ignore -v data/mouse_1.fastq .env     # which rule keeps each one out?": [
+  "Which rule kept each of them out?",
+  "کدوم قانون هرکدوم رو بیرون نگه داشته؟"
+ ],
+ "git diff                            # changed, not yet chosen": [
+  "What has changed and is not chosen yet?",
+  "چی عوض شده و هنوز انتخاب نشده؟"
+ ],
+ "git add samples.csv": [
+  "Choose the table.",
+  "جدول رو انتخاب کن."
+ ],
+ "git diff --staged                   # what the next commit will hold": [
+  "What exactly will the next photo hold? Look before you take it.",
+  "عکس بعدی دقیقا چی توشه؟ قبلش ببین."
+ ],
+ "git commit -qm \"Add mouse 4\"": [
+  "Take the photo.",
+  "عکس بگیر."
+ ],
+ "git show --stat": [
+  "Show a short summary of the last photo.",
+  "خلاصه عکس آخر رو نشون بده."
+ ],
+ "# A folder plays the part of GitHub, so you can practise without an account": [
+  "A folder plays GitHub, so you need no account.",
+  "یه پوشه نقش گیت‌هاب رو بازی می‌کنه، بدون حساب کاربری."
+ ],
+ "# In real life: git remote add origin git@github.com:YOUR-NAME/mice.git": [
+  "In real life you put your GitHub address here.",
+  "توی زندگی واقعی آدرس گیت‌هاب رو می‌ذاری."
+ ],
+ "git push -u origin main             # the first time": [
+  "The first time it needs -u, to learn the way.",
+  "بار اول -u لازم داره، تا راه رو یاد بگیره."
+ ],
+ "echo \"Checked.\" >> notes.txt": [
+  "Write a new line.",
+  "یه خط تازه بنویس."
+ ],
+ "git commit -qam \"Note the check\"": [
+  "Take a photo of it.",
+  "عکسش رو بگیر."
+ ],
+ "git push                            # after that, this is enough": [
+  "From now on this short command is enough.",
+  "از این به بعد همین یه کلمه بسه."
+ ],
+ "git status -sb": [
+  "Has everything been sent?",
+  "همه‌چیز فرستاده شده؟"
+ ],
+ "git init -b main        # the diary is a hidden folder called .git": [
+  "The diary begins! It lives in a hidden folder called .git.",
+  "دفتر خاطرات شروع شد! توی پوشه قایم .git هست."
+ ],
+ "git status --short      # ?? means: Git sees it but does not remember it": [
+  "The sign ?? means: Git sees it, but will not remember it yet.",
+  "علامت ?? یعنی گیت می‌بیندش ولی هنوز یادش نمی‌مونه."
+ ],
+ "echo \"mouse_1,treated,12\" > samples.csv": [
+  "Ruin the table and throw out all the other mice.",
+  "جدول رو خراب کن و بقیه موش‌ها رو بپرون."
+ ],
+ "git commit -qam \"Tidy table\"        # a mistake, and already committed": [
+  "Oh dear, and I committed it too!",
+  "ای داد، ثبتش هم کردم!"
+ ],
+ "git revert --no-edit HEAD           # a new commit that undoes the last one": [
+  "Take a new photo that undoes the last one.",
+  "یه عکس تازه بگیر که کار قبلی رو برعکس می‌کنه."
+ ],
+ "git log --oneline                   # nothing was rubbed out": [
+  "Nothing was wiped from history. My mistake is still there. Oh well.",
+  "چیزی از تاریخ پاک نشد. اشتباهم هم موند، بی‌خیال."
+ ],
+ "git commit -m \"Add sample table\"": [
+  "The first photo, with a clear message.",
+  "اولین عکس، با یه پیام روشن."
+ ],
+ "git log --oneline": [
+  "See the photos, one line for each.",
+  "عکس‌ها رو یکی یه خط ببین."
+ ],
+ "git switch -qc lab": [
+  "Make the road called lab and walk onto it.",
+  "جاده lab رو بساز و برو توش."
+ ],
+ "echo \"Mouse 2 is fine.\" > notes.txt": [
+  "Here they wrote that mouse 2 is fine.",
+  "اینجا نوشتن موش ۲ خوبه."
+ ],
+ "git commit -qam \"Mouse 2 is fine\"": [
+  "Save it.",
+  "ثبتش کن."
+ ],
+ "echo \"Mouse 2 is ill.\" > notes.txt": [
+  "And here they wrote that mouse 2 is ill. The quarrel begins!",
+  "و اینجا نوشتن موش ۲ مریضه. دعوا شروع شد!"
+ ],
+ "git commit -qam \"Mouse 2 is ill\"": [
+  "Save this one too.",
+  "این رو هم ثبت کن."
+ ],
+ "git merge lab || true               # the same line, two stories. Git stops": [
+  "One line, two stories. Git stops and looks at you.",
+  "یه خط، دو روایت. گیت وایمیسه و به تو نگاه می‌کنه."
+ ],
+ "cat notes.txt                       # yours is above =======, theirs is below": [
+  "Yours stands above the =======, theirs below it.",
+  "مال تو بالای ======= هست، مال اون‌ها پایینش."
+ ],
+ "# Changed your mind? git merge --abort": [
+  "Changed your mind? git merge --abort puts everything back.",
+  "پشیمون شدی؟ git merge --abort همه‌چیز رو برمی‌گردونه."
+ ],
+ "echo \"Mouse 2 recovered.\" > notes.txt   # write the true text, without the marks": [
+  "Write the truth, without those marks.",
+  "حقیقت رو بنویس، بدون اون علامت‌ها."
+ ],
+ "git add notes.txt": [
+  "Say that this file is settled.",
+  "بگو این فایل حل شد."
+ ],
+ "git commit -qm \"Settle mouse 2\"": [
+  "And save the peace treaty.",
+  "و آشتی‌کنون رو ثبت کن."
+ ]
 }

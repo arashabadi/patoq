@@ -1,70 +1,274 @@
 {
- "rng = np.random.default_rng(4)": "تاس قابل تکرار، با شروع ۴.",
- "x = np.sort(rng.uniform(-1, 1, 40))": "چهل نقطه روی محور.",
- "y = np.sin(3 * x) + rng.normal(0, 0.25, 40)       # a pattern plus noise": "یه الگوی موج‌دار، با یه مشت نویز روش.",
- "hidden = np.zeros(40, bool)": "اول هیچ نقطه‌ای قایم نیست.",
- "hidden[rng.choice(40, 25, replace=False)] = True   # keep 25 points away from the model": "۲۵ تا رو از مدل قایم کن. امتحانه دیگه!",
- "def error(knobs, points):": "ابزار: مدل با این تعداد پیچ، چقدر خطا داره؟",
- "curve = np.polynomial.Polynomial.fit(x[~hidden], y[~hidden], knobs, domain=[-1, 1])": "منحنی رو فقط با نقطه‌های دیده‌شده بساز.",
- "return np.sqrt(np.mean((curve(x[points]) - y[points]) ** 2))": "میانگین فاصله منحنی تا نقطه‌ها.",
- "for knobs in (1, 3, 8):": "با ۱، ۳ و ۸ پیچ.",
- "seen, new = error(knobs, ~hidden), error(knobs, hidden)": "خطا روی دیده‌ها، و خطا روی ندیده‌ها.",
- "print(f\"degree {knobs}: error on seen points {seen:.2f}, on hidden points {new:.2f}\")": "پیچ زیاد: دیده‌ها عالی، ندیده‌ها خراب. حفظ کرده، نفهمیده!",
- "def positive_means(ill, people=1000, sensitivity=0.90, specificity=0.95):": "ابزار: جواب مثبت چقدر حرف حساب می‌زنه؟",
- "healthy = people - ill": "بقیه آدم‌ها سالمن.",
- "true_alarm = ill * sensitivity": "بیمارهایی که درست پیدا شدن.",
- "false_alarm = healthy * (1 - specificity)": "سالم‌هایی که بی‌خودی ترسیدن.",
- "return true_alarm, false_alarm, true_alarm / (true_alarm + false_alarm)": "درست، غلط، و شانس بیمار بودن اگه جواب مثبته.",
- "for ill in (10, 100, 300):": "بیماری کمیاب، متوسط و شایع.",
- "t, f, share = positive_means(ill)": "حساب کن.",
- "print(f\"{ill:3} ill of 1,000: {t:.0f} true and {f:.1f} false alarms -> ill if positive: {share:.0%}\")": "با ۱۰ بیمار از هزار نفر، جواب مثبت فقط ۱۵ درصد مواقع درسته!",
- "guide = \"GACGTTACCA\"                       # a real guide has 20 letters": "راهنمای کریسپر. واقعیش ۲۰ حرفه، مال ما ۱۰ تا.",
- "dna = \"TTGACGTTACCATGGCATTAGACGTAACCAAGGTTCGACGTTACCATCAGG\"": "دی‌ان‌ایی که توش می‌گردیم.",
- "def matches(dna, guide, allowed=2):": "ابزار: جاهایی که به راهنما می‌خورن، با حداکثر دو حرف اشتباه.",
- "n = len(guide)": "طول راهنما.",
- "for i in range(len(dna) - n - 2):": "راهنما رو روی دی‌ان‌ای سر بده.",
- "place, pam = dna[i:i + n], dna[i + n:i + n + 3]": "حرف‌های اینجا، و سه حرف بعدش که بهش می‌گن PAM.",
- "wrong = sum(a != b for a, b in zip(place, guide))": "چندتا حرف نمی‌خونه؟",
- "if wrong <= allowed:": "اگه کم بود،",
- "yield i, place, pam, wrong": "این جا رو گزارش بده.",
- "for i, place, pam, wrong in matches(dna, guide):": "همه جاهای پیدا شده رو ببین.",
- "if pam[1:] == \"GG\":                    # the PAM is NGG": "ته PAM باید GG باشه، وگرنه قیچی راه نمیفته.",
- "print(f\"{i:2} {place} {pam}  wrong letters: {wrong}  cut after letter {i + len(guide) - 3}\")": "اینجا بریده می‌شه، سه حرف قبل از PAM.",
- "print(f\"{i:2} {place} {pam}  wrong letters: {wrong}  no PAM, no cut\")": "همه حرف‌ها می‌خوره ولی PAM نیست. قیچی قهر کرد!",
- "print(f\"different words of 20 letters: {4**20:,}\")": "با ۲۰ حرف، بیشتر از هزار میلیارد واژه می‌شه ساخت.",
- "# Search the other strand too before you use a guide": "قبل از استفاده، رشته روبه‌رویی رو هم بگرد.",
- "def level(half_life, dose=100, every=12, days=10, low=60, high=250):": "ابزار: دارو توی بدن. مهم‌ترینش نیمه‌عمره.",
- "left = 0.5 ** (every / half_life)          # the share that stays until the next pill": "تا قرص بعدی چه سهمی از دارو می‌مونه؟",
- "before = 0.0": "اول کار دارویی توی خون نیست.",
- "for _ in range(days * 24 // every):": "قرص به قرص جلو برو.",
- "after = before + dose                  # just after the pill": "درست بعد از خوردن قرص.",
- "before = after * left                  # just before the next one": "درست قبل از قرص بعدی.",
- "if after > high:": "از حد بالا رد شد؟",
- "verdict = \"too high\"": "زیادیه، خطرناکه.",
- "elif before < low:": "قبل از قرص بعدی زیادی کم شد؟",
- "verdict = \"too low before the next pill\"": "کمه، اثر نمی‌کنه.",
- "verdict = \"in the helpful range\"": "وگرنه: توی محدوده مفیده. نوش جان!",
- "return round(before), round(after), verdict": "کمترین، بیشترین و نظر نهایی.",
- "for name, half_life in [(\"usual\", 12), (\"slow\", 24), (\"fast\", 4)]:": "سه بدن: معمولی، کند و تند.",
- "print(name, \"body:\", level(half_life))": "همون قرص، سه نتیجه متفاوت.",
- "# Half the clearance, twice the average level": "بدن نصف سرعت پاک می‌کنه، پس دارو دو برابر جمع می‌شه.",
- "print(\"average level, usual and slow:\",": "میانگین دارو توی خون،",
- "[round(100 / 12 / (math.log(2) / h)) for h in (12, 24)])": "برای بدن معمولی و بدن کند.",
- "# A switch made of two genes that silence each other. Every new gene also costs the cell something": "کلیدی از دو ژن که دهن هم رو می‌بندن! هر ژن تازه هم خرج داره.",
- "def switch(a, b, push_a=0.0, hours=60, dt=0.01):": "ابزار: کلید رو با این دو مقدار روشن کن.",
- "da = 4 / (1 + b**2) + push_a - a": "A ساخته می‌شه، مگه B زیاد باشه.",
- "db = 4 / (1 + a**2) - b": "B هم ساخته می‌شه، مگه A زیاد باشه.",
- "a, b = a + da * dt, b + db * dt": "هر دو رو یه قدم جلو ببر.",
- "return a, b": "مقدار آخرشون رو بده.",
- "start = switch(0.1, 3.0)": "از جایی شروع کن که B جلوتره.",
- "print(\"start:           A %.1f  B %.1f\" % start)": "B برنده شد و A ساکته.",
- "pushed = switch(*start, push_a=4.0)": "حالا یه مدت A رو هل بده.",
- "after = switch(*pushed)": "دستت رو بردار و صبر کن.",
- "print(\"after a push:    A %.1f  B %.1f\" % after, \"(it remembers)\")": "A هنوز بالاست! کلید یادش مونده. حافظه‌اش از من بهتره.",
- "# Cells that lose the circuit grow 10% faster. After some generations they rule": "سلولی که مدار رو ول کنه ۱۰ درصد تندتر رشد می‌کنه. آخرش رییس می‌شه!",
- "with_circuit, without = 0.999, 0.001": "اول تقریبا همه مدار رو دارن.",
- "for generation in range(1, 101):": "صد نسل جلو برو.",
- "without *= 1.1": "تنبل‌ها هر نسل ۱۰ درصد زیاد می‌شن.",
- "if generation % 50 == 0:": "هر پنجاه نسل یه گزارش بده.",
- "print(f\"generation {generation}: {with_circuit / (with_circuit + without):.0%} still carry it\")": "چند درصد هنوز مدار رو دارن؟ نسل صدم: ۷ درصد!"
+ "rng = np.random.default_rng(4)": [
+  "A dice you can repeat, started with 4.",
+  "تاس قابل تکرار، با شروع ۴."
+ ],
+ "x = np.sort(rng.uniform(-1, 1, 40))": [
+  "Forty points along the axis.",
+  "چهل نقطه روی محور."
+ ],
+ "y = np.sin(3 * x) + rng.normal(0, 0.25, 40)       # a pattern plus noise": [
+  "A wavy pattern with a handful of noise on it.",
+  "یه الگوی موج‌دار، با یه مشت نویز روش."
+ ],
+ "hidden = np.zeros(40, bool)": [
+  "At first no point is hidden.",
+  "اول هیچ نقطه‌ای قایم نیست."
+ ],
+ "hidden[rng.choice(40, 25, replace=False)] = True   # keep 25 points away from the model": [
+  "Hide 25 of them from the model. It is an exam, after all!",
+  "۲۵ تا رو از مدل قایم کن. امتحانه دیگه!"
+ ],
+ "def error(knobs, points):": [
+  "A tool: with this many knobs, how large is the error of the model?",
+  "ابزار: مدل با این تعداد پیچ، چقدر خطا داره؟"
+ ],
+ "curve = np.polynomial.Polynomial.fit(x[~hidden], y[~hidden], knobs, domain=[-1, 1])": [
+  "Build the curve only from the points it has seen.",
+  "منحنی رو فقط با نقطه‌های دیده‌شده بساز."
+ ],
+ "return np.sqrt(np.mean((curve(x[points]) - y[points]) ** 2))": [
+  "The typical distance from the curve to the points.",
+  "میانگین فاصله منحنی تا نقطه‌ها."
+ ],
+ "for knobs in (1, 3, 8):": [
+  "With 1, 3 and 8 knobs.",
+  "با ۱، ۳ و ۸ پیچ."
+ ],
+ "seen, new = error(knobs, ~hidden), error(knobs, hidden)": [
+  "The error on seen points, and the error on hidden ones.",
+  "خطا روی دیده‌ها، و خطا روی ندیده‌ها."
+ ],
+ "print(f\"degree {knobs}: error on seen points {seen:.2f}, on hidden points {new:.2f}\")": [
+  "Many knobs: great on the seen, bad on the hidden. It memorized, it did not learn!",
+  "پیچ زیاد: دیده‌ها عالی، ندیده‌ها خراب. حفظ کرده، نفهمیده!"
+ ],
+ "def positive_means(ill, people=1000, sensitivity=0.90, specificity=0.95):": [
+  "A tool: how much is a positive result really worth?",
+  "ابزار: جواب مثبت چقدر حرف حساب می‌زنه؟"
+ ],
+ "healthy = people - ill": [
+  "All the others are healthy.",
+  "بقیه آدم‌ها سالمن."
+ ],
+ "true_alarm = ill * sensitivity": [
+  "The ill people it found correctly.",
+  "بیمارهایی که درست پیدا شدن."
+ ],
+ "false_alarm = healthy * (1 - specificity)": [
+  "The healthy people it frightened for nothing.",
+  "سالم‌هایی که بی‌خودی ترسیدن."
+ ],
+ "return true_alarm, false_alarm, true_alarm / (true_alarm + false_alarm)": [
+  "Right alarms, false alarms, and the chance of being ill if positive.",
+  "درست، غلط، و شانس بیمار بودن اگه جواب مثبته."
+ ],
+ "for ill in (10, 100, 300):": [
+  "A rare illness, a middling one, a common one.",
+  "بیماری کمیاب، متوسط و شایع."
+ ],
+ "t, f, share = positive_means(ill)": [
+  "Work it out.",
+  "حساب کن."
+ ],
+ "print(f\"{ill:3} ill of 1,000: {t:.0f} true and {f:.1f} false alarms -> ill if positive: {share:.0%}\")": [
+  "With 10 ill among a thousand, a positive result is right only 15 percent of the time!",
+  "با ۱۰ بیمار از هزار نفر، جواب مثبت فقط ۱۵ درصد مواقع درسته!"
+ ],
+ "guide = \"GACGTTACCA\"                       # a real guide has 20 letters": [
+  "The CRISPR guide. A real one has 20 letters, ours has 10.",
+  "راهنمای کریسپر. واقعیش ۲۰ حرفه، مال ما ۱۰ تا."
+ ],
+ "dna = \"TTGACGTTACCATGGCATTAGACGTAACCAAGGTTCGACGTTACCATCAGG\"": [
+  "The DNA in which we search.",
+  "دی‌ان‌ایی که توش می‌گردیم."
+ ],
+ "def matches(dna, guide, allowed=2):": [
+  "A tool: places that fit the guide, with at most two wrong letters.",
+  "ابزار: جاهایی که به راهنما می‌خورن، با حداکثر دو حرف اشتباه."
+ ],
+ "n = len(guide)": [
+  "The length of the guide.",
+  "طول راهنما."
+ ],
+ "for i in range(len(dna) - n - 2):": [
+  "Slide the guide along the DNA.",
+  "راهنما رو روی دی‌ان‌ای سر بده."
+ ],
+ "place, pam = dna[i:i + n], dna[i + n:i + n + 3]": [
+  "The letters here, and the three after them, which are called the PAM.",
+  "حرف‌های اینجا، و سه حرف بعدش که بهش می‌گن PAM."
+ ],
+ "wrong = sum(a != b for a, b in zip(place, guide))": [
+  "How many letters do not match?",
+  "چندتا حرف نمی‌خونه؟"
+ ],
+ "if wrong <= allowed:": [
+  "If there are only a few,",
+  "اگه کم بود،"
+ ],
+ "yield i, place, pam, wrong": [
+  "report this place.",
+  "این جا رو گزارش بده."
+ ],
+ "for i, place, pam, wrong in matches(dna, guide):": [
+  "Look at every place it found.",
+  "همه جاهای پیدا شده رو ببین."
+ ],
+ "if pam[1:] == \"GG\":                    # the PAM is NGG": [
+  "The PAM must end in GG, or the scissors will not start.",
+  "ته PAM باید GG باشه، وگرنه قیچی راه نمیفته."
+ ],
+ "print(f\"{i:2} {place} {pam}  wrong letters: {wrong}  cut after letter {i + len(guide) - 3}\")": [
+  "Here it gets cut, three letters before the PAM.",
+  "اینجا بریده می‌شه، سه حرف قبل از PAM."
+ ],
+ "print(f\"{i:2} {place} {pam}  wrong letters: {wrong}  no PAM, no cut\")": [
+  "All the letters fit, but there is no PAM. The scissors are offended!",
+  "همه حرف‌ها می‌خوره ولی PAM نیست. قیچی قهر کرد!"
+ ],
+ "print(f\"different words of 20 letters: {4**20:,}\")": [
+  "With 20 letters you can write more than a trillion words.",
+  "با ۲۰ حرف، بیشتر از هزار میلیارد واژه می‌شه ساخت."
+ ],
+ "# Search the other strand too before you use a guide": [
+  "Before you use it, search the opposite strand too.",
+  "قبل از استفاده، رشته روبه‌رویی رو هم بگرد."
+ ],
+ "def level(half_life, dose=100, every=12, days=10, low=60, high=250):": [
+  "A tool: a drug in the body. What matters most is the half-life.",
+  "ابزار: دارو توی بدن. مهم‌ترینش نیمه‌عمره."
+ ],
+ "left = 0.5 ** (every / half_life)          # the share that stays until the next pill": [
+  "What share of the drug is left when the next pill comes?",
+  "تا قرص بعدی چه سهمی از دارو می‌مونه؟"
+ ],
+ "before = 0.0": [
+  "At the start there is no drug in the blood.",
+  "اول کار دارویی توی خون نیست."
+ ],
+ "for _ in range(days * 24 // every):": [
+  "Go on pill by pill.",
+  "قرص به قرص جلو برو."
+ ],
+ "after = before + dose                  # just after the pill": [
+  "Just after you swallow the pill.",
+  "درست بعد از خوردن قرص."
+ ],
+ "before = after * left                  # just before the next one": [
+  "Just before the next pill.",
+  "درست قبل از قرص بعدی."
+ ],
+ "if after > high:": [
+  "Did it pass the upper limit?",
+  "از حد بالا رد شد؟"
+ ],
+ "verdict = \"too high\"": [
+  "Too much. That is dangerous.",
+  "زیادیه، خطرناکه."
+ ],
+ "elif before < low:": [
+  "Did it fall too low before the next pill?",
+  "قبل از قرص بعدی زیادی کم شد؟"
+ ],
+ "verdict = \"too low before the next pill\"": [
+  "Too little. It does not work.",
+  "کمه، اثر نمی‌کنه."
+ ],
+ "verdict = \"in the helpful range\"": [
+  "If not: it is in the helpful range. Cheers!",
+  "وگرنه: توی محدوده مفیده. نوش جان!"
+ ],
+ "return round(before), round(after), verdict": [
+  "The lowest, the highest and the verdict.",
+  "کمترین، بیشترین و نظر نهایی."
+ ],
+ "for name, half_life in [(\"usual\", 12), (\"slow\", 24), (\"fast\", 4)]:": [
+  "Three bodies: a usual one, a slow one and a fast one.",
+  "سه بدن: معمولی، کند و تند."
+ ],
+ "print(name, \"body:\", level(half_life))": [
+  "The same pill, three different results.",
+  "همون قرص، سه نتیجه متفاوت."
+ ],
+ "# Half the clearance, twice the average level": [
+  "The body clears it half as fast, so twice as much gathers.",
+  "بدن نصف سرعت پاک می‌کنه، پس دارو دو برابر جمع می‌شه."
+ ],
+ "print(\"average level, usual and slow:\",": [
+  "The average of the drug in the blood,",
+  "میانگین دارو توی خون،"
+ ],
+ "[round(100 / 12 / (math.log(2) / h)) for h in (12, 24)])": [
+  "for a usual body and a slow one.",
+  "برای بدن معمولی و بدن کند."
+ ],
+ "# A switch made of two genes that silence each other. Every new gene also costs the cell something": [
+  "A switch from two genes that silence each other! And every new gene costs something.",
+  "کلیدی از دو ژن که دهن هم رو می‌بندن! هر ژن تازه هم خرج داره."
+ ],
+ "def switch(a, b, push_a=0.0, hours=60, dt=0.01):": [
+  "A tool: start the switch with these two amounts.",
+  "ابزار: کلید رو با این دو مقدار روشن کن."
+ ],
+ "da = 4 / (1 + b**2) + push_a - a": [
+  "A is made, unless there is a lot of B.",
+  "A ساخته می‌شه، مگه B زیاد باشه."
+ ],
+ "db = 4 / (1 + a**2) - b": [
+  "B is made too, unless there is a lot of A.",
+  "B هم ساخته می‌شه، مگه A زیاد باشه."
+ ],
+ "a, b = a + da * dt, b + db * dt": [
+  "Move both of them one step on.",
+  "هر دو رو یه قدم جلو ببر."
+ ],
+ "return a, b": [
+  "Hand over their final amounts.",
+  "مقدار آخرشون رو بده."
+ ],
+ "start = switch(0.1, 3.0)": [
+  "Start from a place where B is ahead.",
+  "از جایی شروع کن که B جلوتره."
+ ],
+ "print(\"start:           A %.1f  B %.1f\" % start)": [
+  "B has won, and A is silent.",
+  "B برنده شد و A ساکته."
+ ],
+ "pushed = switch(*start, push_a=4.0)": [
+  "Now push A for a while.",
+  "حالا یه مدت A رو هل بده."
+ ],
+ "after = switch(*pushed)": [
+  "Take your hand away and wait.",
+  "دستت رو بردار و صبر کن."
+ ],
+ "print(\"after a push:    A %.1f  B %.1f\" % after, \"(it remembers)\")": [
+  "A is still high! The switch remembers. Its memory is better than mine.",
+  "A هنوز بالاست! کلید یادش مونده. حافظه‌اش از من بهتره."
+ ],
+ "# Cells that lose the circuit grow 10% faster. After some generations they rule": [
+  "A cell that drops the circuit grows 10 percent faster. In the end it is the boss!",
+  "سلولی که مدار رو ول کنه ۱۰ درصد تندتر رشد می‌کنه. آخرش رییس می‌شه!"
+ ],
+ "with_circuit, without = 0.999, 0.001": [
+  "At first almost everybody has the circuit.",
+  "اول تقریبا همه مدار رو دارن."
+ ],
+ "for generation in range(1, 101):": [
+  "Go on for a hundred generations.",
+  "صد نسل جلو برو."
+ ],
+ "without *= 1.1": [
+  "The lazy ones grow by 10 percent in each generation.",
+  "تنبل‌ها هر نسل ۱۰ درصد زیاد می‌شن."
+ ],
+ "if generation % 50 == 0:": [
+  "Give a report every fifty generations.",
+  "هر پنجاه نسل یه گزارش بده."
+ ],
+ "print(f\"generation {generation}: {with_circuit / (with_circuit + without):.0%} still carry it\")": [
+  "What share still has the circuit? Generation one hundred: 7 percent!",
+  "چند درصد هنوز مدار رو دارن؟ نسل صدم: ۷ درصد!"
+ ]
 }
