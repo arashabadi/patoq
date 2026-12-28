@@ -1,4 +1,4 @@
-// First page: the gathering, Mirza, and the short readings that open from it.
+// First page: its words, the old addresses and the two windows. The picture is in apadana.js, Mirza in mirza.js
 addEventListener('DOMContentLoaded', () => { // the shared script runs first
   'use strict';
   const root = document.querySelector('#home'); if (!root) return;
@@ -14,21 +14,9 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   function speak() {
     lang = window.patoq.lang; root.lang = lang; root.dir = lang === 'fa' ? 'rtl' : 'ltr';
     const last = window.patoq.last, a = $('.again'); a.hidden = !last; if (last) { a.href = last[0]; a.textContent = lang === 'fa' ? 'ادامه: ' + last[2] : 'Continue: ' + last[1]; }
-    talk();
   }
 
-  /* Mirza stands in three places: under the photo, at the workbench and beside the last row. He does not follow the scrolling.
-     When his place has left the screen and another one is on it, he is there. Nothing runs in between, and nothing is measured */
-  const HELLO = ['I am Mirza! Come, I know the way.', 'من میرزا هستم! بیا، راه رو بلدم.'], INVITE = ['Scroll down with me!', 'با من بیا، اسکرول کن!'], SAYS = [
-    ['Not sure where to go? Start with a question.', 'نمی‌دونی از کجا شروع کنی؟ یه سوال انتخاب کن.'],
-    ['Three tools, and the rest becomes easy.', 'سه تا ابزار، بعدش بقیه‌اش راحته.'],
-  ];
-  const hero = $('.walker'), speech = $('.speech'), places = [$('.calm'), ...$$('.run')], seen = new Set(); let now = places[0], met = false; // has he said his name?
-  function talk() { speech.textContent = (now === places[0] ? met ? INVITE : HELLO : SAYS[now.dataset.say])[lang === 'fa' ? 1 : 0]; }
-  function stand(place) { now = place; place.append(hero, speech); talk(); }
-  const eye = new IntersectionObserver((list) => { for (const e of list) seen[e.isIntersecting ? 'add' : 'delete'](e.target); if (!seen.has(now)) { const next = places.find((p) => seen.has(p)); if (next) stand(next); } }); places.forEach((p) => eye.observe(p));
-  addEventListener('patoq:change', speak); speak(); stand(now);
-  setTimeout(() => { met = true; if (now === places[0]) talk(); }, 6000); // first his name, then the invitation
+  addEventListener('patoq:change', speak); speak();
 });
 
 addEventListener('DOMContentLoaded', () => {
@@ -37,7 +25,7 @@ addEventListener('DOMContentLoaded', () => {
   const dialog = root.querySelector('.media-view');
   const story = root.querySelector('.story');
   const film = dialog.querySelector('.film');
-  // The photograph itself opens nothing. Only this button opens the film
+  // The picture itself opens nothing. Only this button opens the film
   root.querySelector('.watch').onclick = () => {
     const frame = document.createElement('iframe');
     frame.title = root.lang === 'fa' ? 'تخت جمشید' : 'Persepolis';

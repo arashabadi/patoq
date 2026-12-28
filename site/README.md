@@ -17,7 +17,7 @@ How the book looks and moves. The words are not here: they are in [`book/`](../b
 | `book.js` | the header, the contents, search, language, day and night, size of the text, the way to the next page |
 | `lesson.js` | puts a picture beside the text on a wide screen, and into the text on a small one |
 | `code.js` | the code of a section, with Mirza’s words beside each piece |
-| `mirza.js` | Mirza, his notes, and the window that opens when you press him |
+| `mirza.js` | Mirza: how he moves, what he offers on the first page (language, light, text size), his notes, and the window that opens when you press him |
 | `games.js` | the questions and the two games |
 | `home.js`, `suggest.js` | the first page, and the forms |
 | `ltr.js` | small helpers that must load first: Latin words in Persian text, and what a small screen is (`FLOW`) |
@@ -27,6 +27,7 @@ Rules that are easy to break:
 
 - Nothing is pinned over the text on a small screen. `FLOW` in `ltr.js` and the same query in `book.css` must stay equal.
 - Never ask the browser for sizes in every frame of scrolling. Measure once, and again when the size changes.
-- No animation without an end. Respect `prefers-reduced-motion`.
+- No animation without an end. Respect `prefers-reduced-motion`. Only Mirza is always alive: short acts with rests between them, seldom beside a text, and nothing runs in the rests.
+- Mirza offers a thing once and then never again. What he offered is kept in the reader's own browser and goes nowhere.
 - Sizes are in `rem`, so that the reader’s choice of size reaches everything. Only the header has its own.
 - Links between pages are relative. Files are reached with `window.PATOQ_ROOT`, because the pages live in `/en/` and `/fa/`.

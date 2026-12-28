@@ -100,7 +100,7 @@
       const panel = (title, text, buttons) => { pause = true; clear(); $('.plate')?.remove(); const card = document.createElement('div'), h = document.createElement('h2'), t = document.createElement('p'), row = document.createElement('div'); card.className = 'plate'; h.textContent = title; t.append(...[text].flat()); row.append(...buttons); card.append(h, t, row); box.append(card); buttons[0]?.focus(); return card; };
       const start = () => { $('.plate')?.remove(); caught = 0; next = .35; word = null; rule.textContent = L().rule[fa() ? 1 : 0]; pick(); if (L().codon) float(L().rule[fa() ? 1 : 0], api.room().W / 2, api.room().H * .45, 'long'); hud(); pause = false; was = performance.now(); };
       const announce = () => panel(tr(`Level ${level + 1}: ${L().name[0]}`, `مرحله ${num(level + 1)}: ${L().name[1]}`), L().rule[fa() ? 1 : 0], [button(tr('Go!', 'بزن بریم!'), start)]);
-      const out = () => { run = false; box.remove(); html.classList.remove('hunting'); hero.classList.remove('playing'); delete hero.dataset.base; me.game = false; if (api.home) hero.hidden = true; removeEventListener('keydown', down, true); removeEventListener('keyup', up, true); api.wake(); };
+      const out = () => { run = false; box.remove(); html.classList.remove('hunting'); hero.classList.remove('playing'); delete hero.dataset.base; me.game = false; removeEventListener('keydown', down, true); removeEventListener('keyup', up, true); api.wake(); };
 
       /* Between two levels: one question from a lesson, best from one already read */
       function gate() {

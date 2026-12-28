@@ -12,5 +12,31 @@
     "خط پایین صفحه رو ببین. نشون می‌ده چقدر مونده."
    ]
   }
+ },
+ "jokes": {
+  "foundations": {
+   "en": "New here? Take the first door.",
+   "fa": "تازه‌واردی؟ از در اول برو."
+  },
+  "bench": {
+   "en": "Three tools, and the rest becomes easy.",
+   "fa": "چند تا ابزار، بعدش بقیه‌اش راحته."
+  },
+  "nextflow": {
+   "en": "One command, a thousand samples!",
+   "fa": "یه فرمان، هزار تا نمونه!"
+  },
+  "fields": {
+   "en": "Which one makes you curious?",
+   "fa": "کدومش کنجکاوت می‌کنه؟"
+  },
+  "lessons": {
+   "en": "Now we go deeper. Hold my hand!",
+   "fa": "حالا می‌ریم عمیق‌تر. دستم رو بگیر!"
+  },
+  "rest": {
+   "en": "Lost? Start with a question.",
+   "fa": "گم شدی؟ از یه سوال شروع کن."
+  }
  }
 }
