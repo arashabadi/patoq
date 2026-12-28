@@ -1,5 +1,25 @@
 {
  "notes": {
+  "synthetic-biology": {
+   "en": [
+    "Good salt, good chocolate, good fish. Together? You have to taste it.",
+    "Parts that work alone may quarrel in one pot. A cell is a very small pot."
+   ],
+   "fa": [
+    "نمک خوب، شکلات خوب، ماهی خوب. با هم؟ باید بچشی!",
+    "چیزهایی که تنهایی خوبن، شاید توی یه قابلمه دعواشون بشه. سلول هم قابلمه خیلی کوچیکیه."
+   ]
+  },
+  "genetic-engineering": {
+   "en": [
+    "The postman needs the right name on the door and also a doorbell. No bell, no letter.",
+    "The guide is the name, GG is the bell. But a street with almost the same name can get your letter."
+   ],
+   "fa": [
+    "پستچی هم اسم درست روی در می‌خواد هم زنگ. زنگ نباشه، نامه نمی‌ده.",
+    "راهنما همون اسمه و GG زنگ. ولی خیابونی با اسم تقریبا همون هم ممکنه نامه‌ات رو بگیره!"
+   ]
+  },
   "genetic-engineering+1": {
    "en": [
     "A key made for your door may also open a neighbour’s door that is almost the same.",
@@ -8,6 +28,16 @@
    "fa": [
     "کلیدی که برای در خونه تو ساختن شاید در همسایه‌ای رو هم که تقریبا همون شکله باز کنه.",
     "در دقیق فقط یکیه. خطرناک‌ها فقط یه دندونه فرق دارن. برای همین هم قبل و هم بعدش همه رو نگاه می‌کنن."
+   ]
+  },
+  "artificial-intelligence": {
+   "en": [
+    "A pupil learns the answers of last year’s exam by heart. This year the questions are new.",
+    "Ask Big Brain something he has never seen. Before that, his good marks mean nothing."
+   ],
+   "fa": [
+    "یکی جواب‌های امتحان پارسال رو حفظ کرده. امسال سوال‌ها عوض شده!",
+    "از مخ اعظم چیزی بپرس که تا حالا ندیده. قبلش نمره خوبش معنی نداره."
    ]
   },
   "artificial-intelligence+1": {
@@ -20,6 +50,16 @@
     "سوال‌های پارسال رو به هر دو بده، فرقشون معلوم نمی‌شه. فقط سوالی که کسی ندیده نشون می‌ده کی فهمیده."
    ]
   },
+  "clinical-bioinformatics": {
+   "en": [
+    "The gate at the shop door beeps. Most people who set it off are no thieves, there are just so many of us.",
+    "Rare thief, busy shop: many false beeps. Your own result you discuss with a doctor, not with a robot."
+   ],
+   "fa": [
+    "دروازه دم فروشگاه بوق می‌زنه. بیشتر کسایی که بوقش رو درمیارن دزد نیستن، فقط ما خیلی زیادیم.",
+    "دزد کم، فروشگاه شلوغ: کلی بوق الکی. جواب آزمایش خودت رو با دکتر حرف بزن، نه با ربات."
+   ]
+  },
   "clinical-bioinformatics+1": {
    "en": [
     "A very good smoke alarm in a town without fires rings only for toast.",
@@ -28,6 +68,16 @@
    "fa": [
     "یه آژیر دود خیلی خوب توی شهری که آتیش‌سوزی نداره، فقط برای نون سوخته زنگ می‌زنه.",
     "آژیر بد نیست. آتیش‌سوزی فقط از نون سوخته کمیاب‌تره. پس وقتی زنگ زد اول نگاه کن، بعد بدو."
+   ]
+  },
+  "personalized-medicine": {
+   "en": [
+    "One coffee at five: I sleep like a stone, my neighbour paints the ceiling at midnight.",
+    "The same cup, two bodies. So never copy somebody’s dose, ask the doctor."
+   ],
+   "fa": [
+    "یه قهوه ساعت پنج: من مثل سنگ می‌خوابم، همسایه نصف شب سقف رو رنگ می‌کنه!",
+    "همون فنجون، دو تا بدن. پس مقدار داروی کسی رو کپی نکن، از دکتر بپرس."
    ]
   },
   "personalized-medicine+1": {

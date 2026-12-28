@@ -1,5 +1,15 @@
 {
  "notes": {
+  "start-a-diary": {
+   "en": [
+    "You buy the photo album before the baby walks, not after.",
+    "One git init on the first day, and every first step is in it."
+   ],
+   "fa": [
+    "آلبوم عکس رو قبل از راه افتادن بچه می‌خرن، نه بعدش!",
+    "روز اول یه git init بزن، اون‌وقت همه قدم‌های اول توش هست."
+   ]
+  },
   "choose": {
    "en": [
     "Before the family photo you tell people to stand together. Only those in front of the camera will be in it.",
@@ -10,6 +20,66 @@
     "git add صداشون می‌کنه جلو. git commit دکمه رو می‌زنه. اونی که هنوز توی آشپزخونه‌ست توی عکس نیست."
    ]
   },
+  "take-the-photo": {
+   "en": [
+    "On the back of a good photo somebody wrote where it was and why everybody laughs.",
+    "“Update” is a photo with nothing on the back. In a year nobody knows who that uncle is."
+   ],
+   "fa": [
+    "پشت عکس خوب نوشته کجاست و چرا همه می‌خندن.",
+    "«Update» عکسیه که پشتش هیچی ننوشته. سال بعد هیچ‌کس نمی‌دونه اون عمو کیه!"
+   ]
+  },
+  "see-the-change": {
+   "en": [
+    "Before you pay, you look over the receipt. Sometimes there is a melon you never bought.",
+    "git diff is the receipt. Green came in, red went out. Is there a melon?"
+   ],
+   "fa": [
+    "قبل از پول دادن یه نگاه به فاکتور می‌ندازی. گاهی یه هندونه توشه که نخریدی!",
+    "git diff همون فاکتوره. سبز اومده، قرمز رفته. هندونه نداره؟"
+   ]
+  },
+  "go-back": {
+   "en": [
+    "You painted the wall green and hate it. The last photo shows the old white.",
+    "git restore paints it white again. But the green is gone for good, so be sure that you hate it."
+   ],
+   "fa": [
+    "دیوار رو سبز کردی و ازش بدت میاد. عکس آخر، همون سفید قبلی رو نشون می‌ده.",
+    "git restore دوباره سفیدش می‌کنه. ولی سبزه برای همیشه می‌ره، پس مطمئن شو ازش بدت میاد."
+   ]
+  },
+  "leave-things-out": {
+   "en": [
+    "You take photos of the house for the visitors, but not of the key under the flowerpot.",
+    "A key that was on one photo is known. Do not hide the photo, change the lock."
+   ],
+   "fa": [
+    "از خونه برای مهمون‌ها عکس می‌گیری، ولی نه از کلید زیر گلدون!",
+    "کلیدی که توی یه عکس بوده دیگه لو رفته. عکس رو قایم نکن، قفل رو عوض کن."
+   ]
+  },
+  "a-second-road": {
+   "en": [
+    "You try the new spice in a small pan, not in the pot for twenty guests.",
+    "A branch is the small pan. If it tastes bad, only you know."
+   ],
+   "fa": [
+    "ادویه تازه رو توی یه ماهیتابه کوچیک امتحان می‌کنی، نه توی قابلمه بیست تا مهمون.",
+    "شاخه همون ماهیتابه‌ست. بد شد؟ فقط خودت می‌دونی."
+   ]
+  },
+  "join-the-roads": {
+   "en": [
+    "Two people write one shopping list. One adds milk, the other adds bread. Put together: both.",
+    "Only when both change the same line, tea or coffee, somebody has to decide."
+   ],
+   "fa": [
+    "دو نفر یه لیست خرید رو کامل می‌کنن. یکی شیر اضافه می‌کنه، یکی نون. با هم: هر دو.",
+    "فقط وقتی هر دو یه خط رو عوض کنن، چایی یا قهوه، یکی باید تصمیم بگیره."
+   ]
+  },
   "two-stories": {
    "en": [
     "Two people corrected the same sentence in the same letter. Git will not guess who is right. It asks you.",
@@ -18,6 +88,66 @@
    "fa": [
     "دو نفر یه جمله از یه نامه رو اصلاح کردن. گیت حدس نمی‌زنه حق با کیه. از تو می‌پرسه.",
     "این خطا نیست. هر دو جمله رو کنار هم می‌ذاره و صبر می‌کنه. یکی رو نگه دار، یا سومی رو بنویس."
+   ]
+  },
+  "take-it-back": {
+   "en": [
+    "You already told everybody the party is on Friday. You cannot make them forget it.",
+    "You send a second message: “Not Friday, Saturday.” That is a revert: polite, and everybody can follow."
+   ],
+   "fa": [
+    "به همه گفتی مهمونی جمعه‌ست. نمی‌تونی از یادشون ببری.",
+    "یه پیام دوم می‌دی: «جمعه نه، شنبه.» revert همینه: مودبانه، و همه می‌فهمن چی شد."
+   ]
+  },
+  "send-it": {
+   "en": [
+    "One key in your pocket and one at your mother’s. You are glad on the day you need it.",
+    "Until you push, all your keys are in the same pocket. The one with the hole."
+   ],
+   "fa": [
+    "یه کلید توی جیبته، یکی هم پیش مامانت. روزی که لازمش بشه دعا می‌کنی به جونش.",
+    "تا push نکردی، همه کلیدهات توی یه جیبه. همون که سوراخه!"
+   ]
+  },
+  "get-it-back": {
+   "en": [
+    "A new phone, you sign in, and all the photos come home.",
+    "git clone brings the files and the whole album: every version, every note on the back."
+   ],
+   "fa": [
+    "گوشی نو می‌گیری، وارد حسابت می‌شی و همه عکس‌ها برمی‌گردن.",
+    "git clone هم فایل‌ها رو میاره، هم کل آلبوم رو: همه نسخه‌ها، با نوشته پشتشون."
+   ]
+  },
+  "pull-requests": {
+   "en": [
+    "You do not repaint the neighbour’s door at night. You show the colour and ask.",
+    "A pull request is that question. Keep it to one door, and the answer comes quickly."
+   ],
+   "fa": [
+    "نصف شب در خونه همسایه رو رنگ نمی‌کنی. رنگ رو نشون می‌دی و می‌پرسی.",
+    "pull request همون پرسیدنه. فقط یه در باشه، جوابش زود میاد."
+   ]
+  },
+  "your-computer": {
+   "en": [
+    "A parcel without a sender confuses everybody. Git wants your name on the box, once.",
+    "Everybody can read that label. So give it the private address from GitHub, not your real one."
+   ],
+   "fa": [
+    "بسته بی‌فرستنده همه رو گیج می‌کنه. گیت یه بار اسمت رو می‌خواد که بنویسه روی جعبه.",
+    "این برچسب رو همه می‌بینن. پس ایمیل مخفی گیت‌هاب رو بهش بده، نه ایمیل واقعیت رو."
+   ]
+  },
+  "sheet": {
+   "en": [
+    "On the fridge hangs a note: “If the water comes from the ceiling, call this number.”",
+    "You do not learn such a note by heart. You only have to know on which fridge it hangs."
+   ],
+   "fa": [
+    "روی یخچال یه کاغذه: «اگه از سقف آب اومد، به این شماره زنگ بزن.»",
+    "چنین کاغذی رو حفظ نمی‌کنن. فقط باید بدونی روی کدوم یخچاله."
    ]
   }
  },

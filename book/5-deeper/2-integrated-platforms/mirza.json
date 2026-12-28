@@ -1,5 +1,15 @@
 {
  "notes": {
+  "workflow-management-systems": {
+   "en": [
+    "Four people pass buckets to a fire. Nobody runs the whole way.",
+    "If one stumbles, only one bucket is spilled. Save the result at every station."
+   ],
+   "fa": [
+    "چهار نفر سطل آب رو دست به دست می‌دن. کسی کل راه رو نمی‌دوه.",
+    "اگه یکی سکندری بخوره، فقط یه سطل می‌ریزه. توی هر ایستگاه نتیجه رو نگه دار."
+   ]
+  },
   "workflow-management-systems+1": {
    "en": [
     "You cook a big dinner and the salad goes wrong. You do not cook the rice again.",
@@ -28,6 +38,16 @@
    "fa": [
     "دوازده تا رفیق سیب‌زمینی‌ها رو سه‌سوته پوست می‌کنن. قابلمه باز هم یه ساعت می‌خواد تا بجوشه.",
     "پوست کندن رو می‌شه تقسیم کرد، جوشیدن رو نه. قبل از خبر کردن رفیق بیشتر، ببین چی تقسیم نمی‌شه."
+   ]
+  },
+  "data-visualization-techniques": {
+   "en": [
+    "Two brothers, almost the same height. Photograph only their hair, and one is a giant.",
+    "A bar without its feet is that photo. Look for the zero."
+   ],
+   "fa": [
+    "دو تا برادر تقریبا هم‌قد. فقط از موهاشون عکس بگیر، یکیشون غول می‌شه!",
+    "ستونی که پاش بریده شده همون عکسه. دنبال صفر بگرد."
    ]
   }
  },

@@ -1,5 +1,15 @@
 {
  "notes": {
+  "ot-start": {
+   "en": [
+    "Six friends, two cars, one party. Who fetches whom, so that nobody drives in circles?",
+    "Everybody must arrive, and no car carries more than it has seats. The rest is only distance."
+   ],
+   "fa": [
+    "شیش تا رفیق، دو تا ماشین، یه مهمونی. کی بره دنبال کی که کسی دور خودش نچرخه؟",
+    "همه باید برسن و هیچ ماشینی بیشتر از صندلیش سوار نکنه. بقیه‌اش فقط راهه."
+   ]
+  },
   "the-cheapest-plan": {
    "en": [
     "Three bakeries, three schools. Who sends bread where, so that the vans drive least?",
@@ -28,6 +38,26 @@
    "fa": [
     "«حتما علیه» و «یا علیه یا رضا» می‌تونن از یه عکس تار دربیان. دومی روراست‌تره.",
     "کمی شک خوبه. ولی اگه بگی «هر کسی می‌تونه باشه»، هیچی نگفتی. اندازه شک رو تو انتخاب می‌کنی."
+   ]
+  },
+  "cells-divide": {
+   "en": [
+    "On Monday two cats, on Friday five. Nobody bought a cat, and no dog has become one.",
+    "There were kittens. Tell the plan about kittens, or it will look for the dog."
+   ],
+   "fa": [
+    "دوشنبه دو تا گربه داشتیم، جمعه پنج تا. نه گربه خریدیم، نه سگی گربه شده!",
+    "بچه‌گربه به دنیا اومده. به نقشه بگو بچه‌ای در کاره، وگرنه می‌ره سراغ سگه."
+   ]
+  },
+  "deeper": {
+   "en": [
+    "You can swim. Now there is a boat, a mask and a clear sea.",
+    "Take one part a day. The fish are there tomorrow as well."
+   ],
+   "fa": [
+    "شنا بلدی. حالا یه قایق هست، یه ماسک و یه دریای صاف.",
+    "روزی یه بخش بسه. ماهی‌ها فردا هم همون‌جان."
    ]
   }
  },

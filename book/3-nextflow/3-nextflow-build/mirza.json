@@ -1,5 +1,65 @@
 {
  "notes": {
+  "part-1": {
+   "en": [
+    "One brick, laid well. Anybody who can lay one can build a wall, only slower than he thinks.",
+    "Input, output, script. All the other pages are more bricks."
+   ],
+   "fa": [
+    "یه آجر، ولی صاف. هر کی یکی رو صاف بذاره می‌تونه دیوار بسازه، فقط دیرتر از چیزی که فکر می‌کنه!",
+    "ورودی، خروجی، دستور. بقیه صفحه‌ها همین آجرن."
+   ]
+  },
+  "a-process": {
+   "en": [
+    "“I will bring a salad.” At the door everybody looks into your bag for a salad.",
+    "output is that promise. Come with a cake, and Nextflow does not let you in, although it is a good cake."
+   ],
+   "fa": [
+    "«من سالاد میارم.» دم در همه توی کیفت دنبال سالاد می‌گردن.",
+    "output همون قوله. با کیک بیای Nextflow راهت نمی‌ده، حتی اگه کیکش خوب باشه!"
+   ]
+  },
+  "an-input": {
+   "en": [
+    "A birthday card: “Dear ____”. One card for everybody, the name comes later.",
+    "Leave the gap empty, and grandmother gets a card for “greeting”."
+   ],
+   "fa": [
+    "کارت تولد: «____ عزیز». یه کارت برای همه، اسم بعدا میاد.",
+    "جای خالی رو پر نکنی، مادربزرگ کارتی می‌گیره برای «greeting عزیز»!"
+   ]
+  },
+  "an-output": {
+   "en": [
+    "After cooking, only the dish goes to the table. The peel stays in the kitchen.",
+    "publish carries the dish. The work folder is full of peel, and that is fine."
+   ],
+   "fa": [
+    "بعد از آشپزی فقط غذا می‌ره سر سفره. پوست پیاز توی آشپزخونه می‌مونه.",
+    "publish غذا رو می‌بره. پوشه work پر از پوست پیازه و ایرادی هم نداره."
+   ]
+  },
+  "part-2": {
+   "en": [
+    "One bus with thirty people, or thirty taxis? Both bring everybody there, but the road looks different.",
+    "Always ask: how many things travel, and how many in each car?"
+   ],
+   "fa": [
+    "یه اتوبوس با سی نفر، یا سی تا تاکسی؟ هر دو می‌رسونن، ولی خیابون یه شکل دیگه می‌شه.",
+    "همیشه بپرس: چند تا چیز توی راهه، و توی هر ماشین چند تاست؟"
+   ]
+  },
+  "a-channel": {
+   "en": [
+    "Three people leave the bakery with a bag each. Nobody promised who gets home first.",
+    "Write a name on every bag, or two families eat the same bread."
+   ],
+   "fa": [
+    "سه نفر با یه کیسه نون از نونوایی میان بیرون. کسی قول نداده کی زودتر می‌رسه.",
+    "روی هر کیسه اسم بنویس، وگرنه کیسه‌ها قاطی می‌شن."
+   ]
+  },
   "open-the-packet": {
    "en": [
     "You send three letters in one envelope and wonder why the postman rang only once.",
@@ -10,6 +70,36 @@
     "flatten پاکت رو باز می‌کنه تا هر نامه راه خودش رو بره. collect دوباره همه رو می‌ذاره توی یه پاکت."
    ]
   },
+  "from-a-table": {
+   "en": [
+    "You read a shopping list line by line and see only the second word: milk, bread, soap.",
+    "Open, cut into lines, pick a column. Three small moves instead of one clever one."
+   ],
+   "fa": [
+    "لیست خرید رو خط به خط می‌خونی و فقط کلمه دوم رو می‌بینی: شیر، نون، صابون.",
+    "باز کن، خط به خط کن، یه ستون بردار. سه حرکت ساده به جای یه حرکت زرنگ."
+   ]
+  },
+  "part-3": {
+   "en": [
+    "Dominoes. You place them, push the first one and drink your tea.",
+    "You never say when the seventh one falls. It knows it from the sixth."
+   ],
+   "fa": [
+    "دومینو می‌چینی، اولی رو هل می‌دی و چاییت رو می‌خوری.",
+    "هیچ‌وقت نمی‌گی هفتمی کی بیفته. خودش از شیشمی می‌فهمه."
+   ]
+  },
+  "next-step": {
+   "en": [
+    "“I start when you are ready.” Two people who say that need no clock.",
+    ".out is the hand that passes the cup. No cup, no start."
+   ],
+   "fa": [
+    "«تو که آماده شدی من شروع می‌کنم.» دو نفر که این رو بگن ساعت لازم ندارن.",
+    "‎.out دستیه که فنجون رو می‌ده. فنجون نیومده، شروعی هم نیست."
+   ]
+  },
   "wait-for-all": {
    "en": [
     "You cannot say who came first in the race before the last runner is home.",
@@ -18,6 +108,116 @@
    "fa": [
     "تا آخرین دونده نرسه نمی‌تونی بگی کی اول شد.",
     "هر قدمی که همه رو با هم مقایسه می‌کنه یا می‌شمره باید صبر کنه. collect() همون خط پایانه."
+   ]
+  },
+  "two-outputs": {
+   "en": [
+    "Two bags from one shop. “The left one” works until somebody turns around.",
+    "emit writes on the bags: vegetables, eggs. Please do not sit on “eggs”."
+   ],
+   "fa": [
+    "از یه مغازه دو تا کیسه گرفتی. «سمت چپیه» تا وقتی جواب می‌ده که کسی نچرخه.",
+    "emit روی کیسه‌ها می‌نویسه: سبزی، تخم‌مرغ. لطفا روی «تخم‌مرغ» نشین!"
+   ]
+  },
+  "part-4": {
+   "en": [
+    "You do not build a new door for every house. There is a shop for doors.",
+    "Look there first. Then measure if it fits your wall."
+   ],
+   "fa": [
+    "برای هر خونه در نو نمی‌سازی. مغازه در هست!",
+    "اول اونجا رو نگاه کن. بعد اندازه بگیر ببین به دیوارت می‌خوره."
+   ]
+  },
+  "one-file-each": {
+   "en": [
+    "Salt in its own jar is good for soup and for cake. Salt mixed into the soup is good for soup.",
+    "One step, one file. Then two pipelines can reach for the same jar."
+   ],
+   "fa": [
+    "نمک توی شیشه خودش هم به درد سوپ می‌خوره هم کیک. نمکی که قاطی سوپه فقط مال سوپه.",
+    "یه قدم، یه فایل. اون‌وقت دو تا پایپ‌لاین می‌تونن از یه شیشه بردارن."
+   ]
+  },
+  "part-5": {
+   "en": [
+    "You invite a guitarist, and he asks “where is the guitar?”",
+    "A container is a guitarist who brings his own. Also ask which guitar."
+   ],
+   "fa": [
+    "گیتاریست دعوت می‌کنی، میاد می‌پرسه «گیتار کو؟»",
+    "container گیتاریستیه که سازش رو خودش میاره. بپرس کدوم ساز."
+   ]
+  },
+  "command-not-found": {
+   "en": [
+    "You call the dog, and nothing comes. Perhaps you have no dog.",
+    "127 is a very honest number: I looked in every room, there is no such tool."
+   ],
+   "fa": [
+    "سگت رو صدا می‌زنی و هیچی نمیاد. شاید اصلا سگ نداری!",
+    "۱۲۷ عدد خیلی صادقیه: همه اتاق‌ها رو گشتم، چنین ابزاری نیست."
+   ]
+  },
+  "part-6": {
+   "en": [
+    "You learn to swim in the pool. The sea has the same strokes, only more water.",
+    "Change the settings, not your arms."
+   ],
+   "fa": [
+    "شنا رو توی استخر یاد می‌گیری. دریا هم همون حرکت‌هاست، فقط آبش بیشتره.",
+    "تنظیم‌ها رو عوض کن، نه دست و پات رو."
+   ]
+  },
+  "where-to-run": {
+   "en": [
+    "A table for four, please. Ask for forty, and you wait until midnight.",
+    "Ask for two, and somebody sits on the floor. A small test tells you how many you are."
+   ],
+   "fa": [
+    "«یه میز چهارنفره لطفا.» چهل‌نفره بخوای تا نصف شب منتظری.",
+    "دونفره بخوای، یکی روی زمین می‌شینه. یه آزمایش کوچیک می‌گه چند نفرین."
+   ]
+  },
+  "profiles": {
+   "en": [
+    "Glasses for reading, glasses for the sun. You do not grind new lenses at the beach.",
+    "One word, and everything fits the place. But look which pair you wear before a long drive."
+   ],
+   "fa": [
+    "یه عینک مطالعه، یه عینک آفتابی. لب دریا که شیشه نو نمی‌تراشی.",
+    "یه کلمه، و همه چیز با اونجا جوره. ولی قبل از رانندگی طولانی ببین کدوم روی چشمته!"
+   ]
+  },
+  "yours": {
+   "en": [
+    "Everybody has one job that bores him every Monday. Start with that one.",
+    "Small enough for one evening, useful enough for every Monday after it."
+   ],
+   "fa": [
+    "هر کسی یه کاری داره که هر شنبه حوصله‌اش رو سر می‌بره. با همون شروع کن.",
+    "اون‌قدر کوچیک که یه شبه تموم بشه، اون‌قدر به‌دردبخور که هر شنبه نجاتت بده."
+   ]
+  },
+  "your-script": {
+   "en": [
+    "Try the new lamp on the table before you hang it on the ceiling.",
+    "A script that fails alone also fails in the pipeline, only higher up and with a ladder."
+   ],
+   "fa": [
+    "چراغ نو رو اول روی میز روشن کن، بعد از سقف آویزونش کن.",
+    "اسکریپتی که تنها کار نکنه، توی پایپ‌لاین هم نمی‌کنه، فقط بالاتره و نردبون می‌خواد!"
+   ]
+  },
+  "with-an-agent": {
+   "en": [
+    "“Move the sofa a little to the left” works. “Make the flat better” costs you a wall.",
+    "Ask Big Brain for one sofa at a time. Look, then save, then the next sofa."
+   ],
+   "fa": [
+    "«مبل رو یه کم ببر چپ» جواب می‌ده. «خونه رو بهتر کن» یه دیوار خرج برمی‌داره!",
+    "از مخ اعظم هر بار یه مبل بخواه. نگاه کن، ثبت کن، بعد مبل بعدی."
    ]
   }
  },
@@ -276,12 +476,12 @@
   },
   "with-an-agent": {
    "en": [
-    "A coding agent helps with small tasks.",
+    "Big Brain helps with small tasks.",
     "Ask for one change at a time. Read the change.",
     "Test with three samples that you know. Then save the version."
    ],
    "fa": [
-    "دستیار کدنویس توی کارهای کوچیک کمک می‌کنه.",
+    "مخ اعظم توی کارهای کوچیک کمک می‌کنه.",
     "هر بار یه تغییر بخواه. تغییر رو بخون.",
     "با سه نمونه آشنا امتحان کن. بعد نسخه رو ثبت کن."
    ]

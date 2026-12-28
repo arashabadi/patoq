@@ -1,5 +1,25 @@
 {
  "notes": {
+  "a-channel": {
+   "en": [
+    "A blocked sink. You do not break the wall, you open the pipe at the nearest screw.",
+    "Between two steps you can look into the pipe: .view(). Mostly it is hair."
+   ],
+   "fa": [
+    "سینک گرفته. دیوار رو خراب نمی‌کنی، نزدیک‌ترین پیچ لوله رو باز می‌کنی.",
+    "بین هر دو قدم می‌تونی توی لوله رو ببینی: ‎.view(). معمولا موئه!"
+   ]
+  },
+  "the-old-pain": {
+   "en": [
+    "The ninth plate falls. Do you wash the first eight again? Of course not.",
+    "-resume looks at the clean plates and goes on with the ninth."
+   ],
+   "fa": [
+    "بشقاب نهم از دستت افتاد. هشت تای اول رو دوباره می‌شوری؟ معلومه که نه!",
+    "‎-resume بشقاب‌های تمیز رو می‌بینه و از نهمی ادامه می‌ده."
+   ]
+  },
   "the-old-pain+1": {
    "en": [
     "You leave a bookmark. After the phone call you do not start the book again.",
@@ -10,6 +30,26 @@
     "‎-resume همون نشونه‌ست. ولی اگه یکی صفحه ۴۰ رو عوض کرده باشه، از صفحه ۴۰ دوباره می‌خونی."
    ]
   },
+  "the-story": {
+   "en": [
+    "Most good kitchen tools were invented by somebody who was tired of peeling.",
+    "Nextflow began in the same way: with colleagues who wanted their nights back."
+   ],
+   "fa": [
+    "بیشتر ابزارهای خوب آشپزخونه رو کسی اختراع کرده که از پوست کندن خسته بوده.",
+    "Nextflow هم همین‌جوری شروع شد: با همکارهایی که می‌خواستن شب‌ها بخوابن."
+   ]
+  },
+  "orchestration": {
+   "en": [
+    "The conductor makes no sound. But take him away, and the trumpet starts during the lullaby.",
+    "If the violin is out of tune, he does not repair it. That is still your job."
+   ],
+   "fa": [
+    "رهبر ارکستر خودش صدایی نداره. ولی نباشه، ترومپت وسط لالایی شروع می‌کنه!",
+    "اگه ویولن کوک نباشه، اون درستش نمی‌کنه. اون یکی با خودته."
+   ]
+  },
   "orchestration+1": {
    "en": [
     "In a good kitchen nobody says “chop now”. Everybody starts as soon as their ingredients are on the table.",
@@ -18,6 +58,86 @@
    "fa": [
     "توی یه آشپزخونه خوب کسی نمی‌گه «حالا خرد کن». هر کی تا مواد جلوش رسید شروع می‌کنه.",
     "سس‌پز منتظر گوجه‌ست، نه منتظر زنگ. نکست فلو نگاه می‌کنه کی چی لازم داره و بقیه رو راه می‌ندازه."
+   ]
+  },
+  "the-language": {
+   "en": [
+    "On a building site they say “two up, one left”, and it is enough.",
+    "A small language for one job. Nobody writes love letters in it. I have tried."
+   ],
+   "fa": [
+    "سر ساختمون می‌گن «دو تا بالا، یکی چپ» و همه می‌فهمن.",
+    "یه زبون کوچیک برای یه کار. کسی باهاش نامه عاشقانه نمی‌نویسه. امتحان کردم!"
+   ]
+  },
+  "one-pipeline-many-places": {
+   "en": [
+    "The same song at home, on the bus, in a stadium. You change the loudspeaker, not the song.",
+    "The pipeline is the song. The config is the loudspeaker."
+   ],
+   "fa": [
+    "یه آهنگ توی خونه، توی اتوبوس، توی استادیوم. بلندگو رو عوض می‌کنی، نه آهنگ رو.",
+    "پایپ‌لاین آهنگه، config بلندگو."
+   ]
+  },
+  "five-words": {
+   "en": [
+    "To shop abroad you need five words: hello, how much, too much, please, thanks.",
+    "These five are the same kind. With them you already get bread."
+   ],
+   "fa": [
+    "برای خرید توی کشور غریبه پنج تا کلمه لازمه: سلام، چند، گرونه، لطفا، ممنون.",
+    "این پنج تا هم از همون جنسن. با همین‌ها نونت رو می‌خری."
+   ]
+  },
+  "four-friends": {
+   "en": [
+    "One brings the tools, one the box, one the diary, one the post office.",
+    "Conda, Docker, Git, GitHub. Do not invite all four on the first evening."
+   ],
+   "fa": [
+    "یکی ابزار میاره، یکی جعبه، یکی دفتر خاطرات، یکی هم پست‌خونه‌ست.",
+    "Conda و Docker و Git و GitHub. شب اول هر چهار تا رو با هم دعوت نکن."
+   ]
+  },
+  "first-lines": {
+   "en": [
+    "You cross a stream on stones: one foot, look, then the next foot.",
+    "Type one line and read the answer. Who jumps three stones at once gets wet."
+   ],
+   "fa": [
+    "از رودخونه روی سنگ‌ها رد می‌شی: یه پا، نگاه، بعد پای بعدی.",
+    "یه خط بنویس و جوابش رو بخون. کسی که سه تا سنگ رو با هم بپره خیس می‌شه."
+   ]
+  },
+  "a-way-to-work": {
+   "en": [
+    "A very fast kitchen help. It cuts everything you point at. Also your sleeve.",
+    "So point well, stay beside it, and taste with a dish whose taste you know."
+   ],
+   "fa": [
+    "یه کمک‌آشپز خیلی سریع: هر چی نشونش بدی خرد می‌کنه. حتی آستینت رو!",
+    "پس درست نشونش بده، کنارش بمون و با غذایی امتحانش کن که مزه‌اش رو می‌دونی."
+   ]
+  },
+  "agents": {
+   "en": [
+    "You let the new colleague sort the post, but not sign the contracts.",
+    "A list of what he may touch, a form for the answer, and for “I am not sure” a person."
+   ],
+   "fa": [
+    "به همکار تازه می‌سپری نامه‌ها رو مرتب کنه، نه اینکه قرارداد امضا کنه.",
+    "یه لیست که به چی دست بزنه، یه فرم برای جواب، و برای «مطمئن نیستم» یه آدم."
+   ]
+  },
+  "skills": {
+   "en": [
+    "Before the babysitter comes, you stick a note on the fridge: bedtime, allergies, where the bear is.",
+    "A skill is that note. Without it the evening also works, but the bear is missing."
+   ],
+   "fa": [
+    "قبل از اومدن پرستار بچه، یه کاغذ می‌زنی روی یخچال: ساعت خواب، حساسیت‌ها، جای خرس عروسکی.",
+    "skill همون کاغذه. بی اون هم شب می‌گذره، ولی خرس پیدا نمی‌شه!"
    ]
   }
  },
@@ -132,38 +252,38 @@
   },
   "a-way-to-work": {
    "en": [
-    "An AI agent can write the steps. You control the result.",
-    "Ask your question in simple words. Read each step that the agent writes.",
+    "Big Brain can write the steps. You control the result.",
+    "Ask your question in simple words. Read each step that he writes.",
     "Test with a small set of data. You must know the correct answer first."
    ],
    "fa": [
-    "عامل هوش مصنوعی می‌تونه قدم‌ها رو بنویسه. نتیجه دست توئه.",
+    "مخ اعظم می‌تونه قدم‌ها رو بنویسه. نتیجه دست توئه.",
     "سوالت رو ساده بپرس. هر قدمی رو که می‌نویسه بخون.",
     "با یه داده کوچیک امتحان کن. جواب درست رو باید از قبل بدونی."
    ]
   },
   "agents": {
    "en": [
-    "One step of a pipeline can be an AI agent.",
-    "Give the agent a list of permitted tools. Tell it the shape of the answer.",
+    "One step of a pipeline can be Big Brain himself.",
+    "Give him a list of permitted tools. Tell it the shape of the answer.",
     "Send uncertain answers to a person."
    ],
    "fa": [
-    "یه قدم از گردش کار می‌تونه عامل هوش مصنوعی باشه.",
+    "یه قدم از گردش کار می‌تونه خود مخ اعظم باشه.",
     "بهش فهرست ابزارهای مجاز رو بده. شکل جواب رو بگو.",
     "جواب‌های نامطمئن رو به یه آدم بسپار."
    ]
   },
   "skills": {
    "en": [
-    "Skills are short guides for a coding agent.",
+    "Skills are short guides for Big Brain.",
     "Add the skills before you ask for code.",
-    "Read the changes that the agent makes."
+    "Read the changes that he makes."
    ],
    "fa": [
-    "مهارت‌ها راهنماهای کوتاهی برای دستیار کدنویسن.",
+    "مهارت‌ها راهنماهای کوتاهی برای مخ اعظمن.",
     "قبل از درخواست کد، مهارت‌ها رو اضافه کن.",
-    "تغییرهایی رو که دستیار می‌ده بخون."
+    "تغییرهایی رو که می‌ده بخون."
    ]
   }
  },
@@ -209,7 +329,7 @@
    "fa": "کپی کن، بچسبون، حس هکرها رو بگیر!"
   },
   "a-way-to-work": {
-   "en": "Trust cousin Big Brain, the AI. But count the spoons.",
+   "en": "Trust cousin Big Brain. But count the spoons.",
    "fa": "به مخ اعظم اعتماد کن، ولی قاشق‌ها رو هم بشمر!"
   },
   "agents": {
@@ -386,8 +506,8 @@
    "fa": "ابزارها هم باید سفر کنن: [جعبه](conda-docker.html#first-box)."
   },
   "a-way-to-work": {
-   "en": "How to check what comes back: [read what AI wrote](python.html#read-what-an-agent-wrote).",
-   "fa": "چطور جوابش رو بررسی کنی: [کد هوش مصنوعی رو بخون](python.html#read-what-an-agent-wrote)."
+   "en": "How to check what comes back: [read what Big Brain wrote](python.html#read-what-an-agent-wrote).",
+   "fa": "چطور جوابش رو بررسی کنی: [کد مخ اعظم رو بخون](python.html#read-what-an-agent-wrote)."
   }
  }
 }

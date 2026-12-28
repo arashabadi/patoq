@@ -80,11 +80,13 @@ addEventListener('DOMContentLoaded', () => {
   const RANK = { joke: 1, news: 2, offer: 3, card: 4, read: 5, quiz: 6 }, ASKED = new Set(['card', 'read', 'quiz']);
   let voice = null, timer = 0, follow = null, line_ = 0;
   const same = (q) => q && voice?.kind === q;
-  // [words](address) in his sentences becomes a real link. Everything else is only text
+  // [words](address) in his sentences becomes a real link. So does his cousin, his word for an AI. Everything else is only text
+  const COUSIN = { en: ['Big Brain', 'https://en.wikipedia.org/wiki/Artificial_intelligence', 'Mirza’s word for artificial intelligence'], fa: ['مخ اعظم', 'https://fa.wikipedia.org/wiki/هوش_مصنوعی', 'اسمی که میرزا روی هوش مصنوعی گذاشته'] };
   function rich(text) {
-    const out = []; let at = 0; const plain = (s) => { if (s) out.push(window.keepLatin(s)); };
-    for (const m of String(text).matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) { plain(text.slice(at, m.index)); at = m.index + m[0].length; const a = document.createElement('a'); a.href = m[2]; a.textContent = m[1]; if (/^https:/.test(m[2])) { a.target = '_blank'; a.rel = 'noopener'; a.className = 'out'; } out.push(a); }
-    plain(String(text).slice(at)); return out;
+    const out = [], [name, wiki, title] = COUSIN[fa() ? 'fa' : 'en']; let at = 0; const plain = (s) => { if (s) out.push(window.keepLatin(s)); }; text = String(text);
+    if (!text.includes('](') && text.includes(name)) text = text.replace(name, `[${name}](${wiki})`);
+    for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) { plain(text.slice(at, m.index)); at = m.index + m[0].length; const a = document.createElement('a'); a.href = m[2]; a.textContent = m[1]; if (/^https:/.test(m[2])) { a.target = '_blank'; a.rel = 'noopener'; a.className = 'out'; if (m[2] === wiki) a.title = title; } out.push(a); }
+    plain(text.slice(at)); return out;
   }
   const key = (text, run, cls = 'do') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = text; b.onclick = (e) => { e.stopPropagation(); run(b); }; return b; };
   function talk(kind, content, { keys = [], stay = 0 } = {}) {

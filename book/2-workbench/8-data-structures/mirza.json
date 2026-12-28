@@ -10,6 +10,16 @@
     "خود عدد چیز خاصی نیست. کشوش می‌گه یعنی چی: همون ۳ توی X یه شمارشه و توی obsm یه جا روی نقشه."
    ]
   },
+  "cut-the-box": {
+   "en": [
+    "You cut a sandwich in half: bread, cheese and tomato, all at once.",
+    "Only the note on the box still says “two sandwiches”. That note is uns. Correct it by hand."
+   ],
+   "fa": [
+    "ساندویچ رو نصف می‌کنی: نون و پنیر و گوجه، همه با هم.",
+    "فقط یادداشت روی جعبه هنوز می‌گه «دو تا ساندویچ». اون یادداشت uns ـه. خودت درستش کن."
+   ]
+  },
   "cut-the-box+1": {
    "en": [
     "Two children leave the class trip. The bus list gets shorter, but the note on the door still says “30 children”.",
@@ -18,6 +28,16 @@
    "fa": [
     "دو تا بچه از اردو انصراف می‌دن. فهرست اتوبوس کوتاه‌تر می‌شه، ولی کاغذ روی در هنوز می‌گه «۳۰ نفر».",
     "فهرست‌هایی که مال بچه‌هان خودشون عوض می‌شن. یادداشتی که یکی با دست نوشته نه. بعد از هر برش، این یادداشت‌ها رو از نو بنویس."
+   ]
+  },
+  "two-measurements": {
+   "en": [
+    "The school list says “Ali”, the football list says “Ali R.”. Suddenly the class has one more boy.",
+    "Two boxes find each other only by name. Compare the names before you marry the lists."
+   ],
+   "fa": [
+    "لیست مدرسه نوشته «علی»، لیست فوتبال نوشته «علی ر.» یهو کلاس یه نفر بیشتر شد!",
+    "دو تا جعبه فقط با اسم هم رو پیدا می‌کنن. قبل از یکی کردن لیست‌ها، اسم‌ها رو مقایسه کن."
    ]
   },
   "two-measurements+1": {
@@ -30,6 +50,16 @@
     "ماشین حرف‌ها رو مقایسه می‌کنه، نه آدم‌ها رو. پس قبل از وصل کردن دو تا جعبه، بشمار چند تا اسم مشترک دارن."
    ]
   },
+  "where-is-the-cell": {
+   "en": [
+    "A seating plan, a photo of the hall and the list of guests. Together you know who sat by the window.",
+    "The seat number ties them. Lose it, and you have a nice photo of strangers."
+   ],
+   "fa": [
+    "نقشه صندلی‌ها، عکس سالن و لیست مهمون‌ها. با هم می‌فهمی کی کنار پنجره بود.",
+    "شماره صندلی به هم وصلشون می‌کنه. گمش کنی، یه عکس قشنگ از غریبه‌ها داری!"
+   ]
+  },
   "where-is-the-cell+1": {
    "en": [
     "The coat has a number, and the hook has the same number. That is how the coat finds its place.",
@@ -40,6 +70,26 @@
     "جدول پالتوها رو داره و نقشه جالباسی‌ها رو. اگه شماره‌ها با هم نخونن، پالتوها جای اشتباه آویزون می‌شن و باز هم مرتب به نظر میاد."
    ]
   },
+  "the-seurat-cupboard": {
+   "en": [
+    "“Bring me the glass.” In every house somebody brings the one that stands in front.",
+    "That is the default assay. Say which glass you mean, or look what stands in front today."
+   ],
+   "fa": [
+    "«یه لیوان بیار.» توی هر خونه‌ای همون جلویی رو میارن.",
+    "اون جلویی همون default assay ـه. بگو کدوم لیوان، یا نگاه کن امروز کدوم جلوئه."
+   ]
+  },
+  "side-by-side": {
+   "en": [
+    "You move to a flat where the kitchen is on the other side. Everything is there, only your hand goes wrong.",
+    "After the move open three drawers: the size, one cell, the names. Then make tea."
+   ],
+   "fa": [
+    "می‌ری توی خونه‌ای که آشپزخونه‌اش اون‌طرفه. همه‌چیز هست، فقط دستت اشتباه می‌ره.",
+    "بعد از اسباب‌کشی سه تا کشو رو باز کن: اندازه، یه سلول، اسم‌ها. بعد چایی بذار."
+   ]
+  },
   "side-by-side+1": {
    "en": [
     "You move to a new flat. The boxes say “kitchen”, “books”, “bath”. One box has no label.",
@@ -48,6 +98,36 @@
    "fa": [
     "اسباب‌کشی داری. روی کارتن‌ها نوشته «آشپزخونه»، «کتاب»، «حموم». یکیشون برچسب نداره.",
     "کارگرها یه جایی می‌ذارنش، یا دم در ولش می‌کنن. x_mapping همون برچسبه. بعدش چند تا کارتن رو باز کن و ببین چیزی نشکسته باشه."
+   ]
+  },
+  "old-lines": {
+   "en": [
+    "Uncle gives perfect directions: “turn at the cinema”. The cinema closed ten years ago.",
+    "Big Brain learned from old maps. Tell him the year first: the versions you use."
+   ],
+   "fa": [
+    "عمو آدرس دقیق می‌ده: «سر سینما بپیچ.» سینما ده ساله تعطیله!",
+    "مخ اعظم از روی نقشه‌های قدیمی یاد گرفته. اول سال رو بهش بگو: نسخه‌هایی که داری."
+   ]
+  },
+  "which-box": {
+   "en": [
+    "Soup in a bowl, cake on a plate. Nobody asks which one is better.",
+    "First look at what you have in your hand, then open the cupboard."
+   ],
+   "fa": [
+    "سوپ توی کاسه، کیک توی بشقاب. کسی نمی‌پرسه کدوم بهتره.",
+    "اول ببین چی دستته، بعد کابینت رو باز کن."
+   ]
+  },
+  "what-changed": {
+   "en": [
+    "They have moved the milk in your supermarket. The shop is the same, you just walk in circles.",
+    "Read the sign at the door: the list of changes. It saves you three rounds past the pasta."
+   ],
+   "fa": [
+    "توی سوپرمارکت جای شیر رو عوض کردن. مغازه همونه، فقط تو دور خودت می‌چرخی.",
+    "تابلوی دم در رو بخون: فهرست تغییرها. سه دور از جلوی ماکارونی رد نمی‌شی!"
    ]
   }
  },
@@ -126,13 +206,13 @@
   },
   "old-lines": {
    "en": [
-    "AI can write lines from an old version.",
-    "Tell the AI the versions first. Then run each line.",
+    "Big Brain can write lines from an old version.",
+    "Tell Big Brain the versions first. Then run each line.",
     "Write the versions beside your results."
    ],
    "fa": [
-    "هوش مصنوعی ممکنه خط‌هایی از یه نسخه قدیمی بنویسه.",
-    "اول نسخه‌ها رو به هوش مصنوعی بگو. بعد هر خط رو اجرا کن.",
+    "مخ اعظم ممکنه خط‌هایی از یه نسخه قدیمی بنویسه.",
+    "اول نسخه‌ها رو به مخ اعظم بگو. بعد هر خط رو اجرا کن.",
     "نسخه‌ها رو کنار نتیجه‌هات بنویس."
    ]
   },

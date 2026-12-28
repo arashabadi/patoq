@@ -1,5 +1,35 @@
 {
  "notes": {
+  "where-am-i": {
+   "en": [
+    "“Turn left at the bakery” helps only if you know where you stand.",
+    "A command is such a direction. The same words in another folder lead to another door. So first: pwd."
+   ],
+   "fa": [
+    "«سر نونوایی بپیچ چپ» وقتی به درد می‌خوره که بدونی کجا وایسادی.",
+    "دستور هم همین‌طوره. همون کلمه‌ها توی یه پوشه دیگه، می‌برنت جلوی یه در دیگه. پس اول pwd."
+   ]
+  },
+  "look-inside": {
+   "en": [
+    "To know if the soup needs salt, you take one spoon, not the whole pot.",
+    "head is that spoon. A file with a billion lines? Four of them already tell you what it is."
+   ],
+   "fa": [
+    "برای اینکه بفهمی سوپ نمک می‌خواد یه قاشق می‌چشی، نه کل قابلمه رو!",
+    "head همون قاشقه. فایلت یه میلیارد خط داره؟ چهار خطش هم می‌گه چیه."
+   ]
+  },
+  "find-lines": {
+   "en": [
+    "You look for one name in a class list and run your finger down the page.",
+    "grep is a very fast finger. With -c it only tells you how many it touched."
+   ],
+   "fa": [
+    "دنبال یه اسم توی لیست کلاس می‌گردی و انگشتت رو می‌کشی پایین.",
+    "grep یه انگشت خیلی سریعه. با -c فقط می‌گه به چند تا خورد."
+   ]
+  },
   "join-tools": {
    "en": [
     "A conveyor belt: one person washes, the next peels, the next cuts. Nobody carries a full bucket back and forth.",
@@ -10,6 +40,56 @@
     "هر ابزار یه کار کوچیک می‌کنه و فوری می‌ده نفر بعد. برای همین فایل گنده هم ازش رد می‌شه."
    ]
   },
+  "keep-the-answer": {
+   "en": [
+    "One arrow wipes the blackboard and writes. Two arrows write below what is there.",
+    "Somebody wrote for an hour on that board? Then count your arrows twice."
+   ],
+   "fa": [
+    "یه فلش، تخته رو پاک می‌کنه و می‌نویسه. دو تا فلش، زیر قبلی‌ها می‌نویسه.",
+    "یکی یه ساعت روی اون تخته نوشته؟ پس فلش‌هات رو دو بار بشمر!"
+   ]
+  },
+  "many-files": {
+   "en": [
+    "You have a hundred wedding cards. The text is the same, only the name changes.",
+    "A loop writes them all. But read two of them before you lick a hundred envelopes."
+   ],
+   "fa": [
+    "صد تا کارت عروسی داری. متنش یکیه، فقط اسم عوض می‌شه.",
+    "حلقه همه رو می‌نویسه. ولی قبل از چسب زدن صد تا پاکت، دو تاش رو بخون!"
+   ]
+  },
+  "move-and-remove": {
+   "en": [
+    "rm is not a bin. It is a very hungry goat.",
+    "What it has eaten, nobody brings back. First show the goat what it may eat: ls with the same words."
+   ],
+   "fa": [
+    "rm سطل آشغال نیست، یه بز خیلی گرسنه‌ست!",
+    "چیزی که خورد دیگه برنمی‌گرده. اول با ls نگاه کن چی جلوش می‌ذاری، بعد rm."
+   ]
+  },
+  "packed-files": {
+   "en": [
+    "You leave the winter clothes in the vacuum bag and look through the plastic.",
+    "zcat is that look. Nobody needs to unpack the whole wardrobe to see one sock."
+   ],
+   "fa": [
+    "لباس زمستونی رو توی کیسه وکیوم نگه می‌داری و از روی پلاستیک نگاهش می‌کنی.",
+    "zcat همون نگاهه. برای دیدن یه جوراب کل کمد رو باز نمی‌کنن."
+   ]
+  },
+  "your-own-command": {
+   "en": [
+    "You say “the usual” in your café, and four things happen in the right order.",
+    "A script is your usual. Write it once, and even a tired you gets it right."
+   ],
+   "fa": [
+    "توی کافه می‌گی «همون همیشگی»، و چهار تا کار به ترتیب انجام می‌شه.",
+    "اسکریپت، همون همیشگی توئه. یه بار بنویسش، بعدش خسته هم باشی درست درمیاد."
+   ]
+  },
   "read-the-error": {
    "en": [
     "You shout “Maryam!” in a house where no Maryam lives. That is what “command not found” means.",
@@ -18,6 +98,26 @@
    "fa": [
     "توی خونه‌ای که مریم نداره داد می‌زنی «مریم!». معنی command not found همینه.",
     "یا اسم رو اشتباه گفتی، یا اون توی خونه دیگه‌ایه. اول املا رو نگاه کن، بعد فهرست آدرس‌ها رو که اسمش PATH هست."
+   ]
+  },
+  "your-computer": {
+   "en": [
+    "A new kitchen is strange for one evening. Then you know where the spoons are.",
+    "Do the steps once, slowly. Tomorrow you only open the door."
+   ],
+   "fa": [
+    "آشپزخونه تازه فقط یه شب غریبه‌ست. بعدش می‌دونی قاشق‌ها کجان.",
+    "قدم‌ها رو یه بار، آروم انجام بده. از فردا فقط درش رو باز می‌کنی."
+   ]
+  },
+  "sheet": {
+   "en": [
+    "Nobody learns a city from its street list. You learn the way to the bakery first.",
+    "Pick three commands for this week. The others wait here and do not get cold."
+   ],
+   "fa": [
+    "هیچ‌کس شهر رو از روی فهرست خیابون‌ها یاد نمی‌گیره. اول راه نونوایی رو بلد می‌شی.",
+    "برای این هفته سه تا دستور بردار. بقیه همین‌جا منتظرن و سرد نمی‌شن."
    ]
   }
  },

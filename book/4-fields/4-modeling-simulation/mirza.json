@@ -10,6 +10,16 @@
     "تعداد آدم‌های داخل ثابته، ولی همه‌شون تازه‌ان. پایدار بودن یعنی ثابت موندن عدد، نه بی‌حرکتی."
    ]
   },
+  "systems-biology": {
+   "en": [
+    "The shower is cold, you turn. Nothing. You turn more. Then it boils. You turn back, too far.",
+    "You are not clumsy, the pipe is long. A late answer makes waves, in bathrooms and in cells."
+   ],
+   "fa": [
+    "دوش سرده، می‌چرخونی. خبری نیست. بیشتر می‌چرخونی. یهو جوش میاد! برمی‌گردونی، باز زیادی.",
+    "تقصیر تو نیست، لوله درازه. جواب دیر، موج می‌سازه؛ توی حموم و توی سلول."
+   ]
+  },
   "systems-biology+1": {
    "en": [
     "The hot water arrives late, so you turn the tap too far. Then you burn yourself and turn it too far back.",
@@ -20,14 +30,34 @@
     "هیچ‌کس اون موج‌ها رو نمی‌خواد. میان چون داری به خبر کهنه جواب می‌دی. سلولی که بازخوردش دیر می‌رسه هم همینه."
    ]
   },
-  "mathematical-modeling-of-biological-systems+1": {
+  "molecular-modeling-and-dynamics": {
    "en": [
-    "A rumour lives as long as each person tells more than one other.",
-    "Everybody tells two: 1, 2, 4, 8, and soon the whole town knows. When most people have already heard it, it finds nobody new and dies."
+    "It starts to rain at the market, and everybody without an umbrella crowds under one roof.",
+    "They do not love each other. They all avoid the water. The orange blocks do the same."
    ],
    "fa": [
-    "شایعه تا وقتی زنده‌ست که هر کی به بیشتر از یه نفر بگه.",
-    "هر کی به دو نفر بگه: ۱، ۲، ۴، ۸، و زود کل شهر می‌دونن. وقتی بیشتر مردم شنیده باشنش، آدم تازه‌ای پیدا نمی‌کنه و می‌میره."
+    "توی بازار بارون می‌گیره و همه بی‌چترها زیر یه سقف جمع می‌شن.",
+    "عاشق هم نیستن، همه از آب فرار می‌کنن. قطعه‌های نارنجی هم همین‌طور."
+   ]
+  },
+  "computational-pharmacology-and-drug-design": {
+   "en": [
+    "A good armchair: you sink in and do not want to get up. Push deeper, and you feel the wood.",
+    "That lowest, softest point is where the drug stays. But nobody bought a chair from a drawing only."
+   ],
+   "fa": [
+    "یه مبل خوب: فرو می‌ری و نمی‌خوای بلند شی. بیشتر فشار بدی، می‌خوری به چوبش.",
+    "دارو همون‌جای نرم و گود می‌مونه. ولی مبل رو فقط از روی نقاشی نمی‌خرن."
+   ]
+  },
+  "computational-ecology-evolution-and-phylogenetics": {
+   "en": [
+    "A recipe goes from aunt to aunt, always by hand. In one branch of the family sugar became salt.",
+    "All who cook it salty learned from the same aunt. That is how a tree is drawn from mistakes."
+   ],
+   "fa": [
+    "یه دستور پخت دست به دست بین خاله‌ها می‌چرخه. توی یه شاخه فامیل، شکر شده نمک!",
+    "هر کی شورش رو می‌پزه از همون یه خاله یاد گرفته. درخت رو همین‌جوری از روی اشتباه‌ها می‌کشن."
    ]
   },
   "computational-ecology-evolution-and-phylogenetics+1": {
@@ -38,6 +68,26 @@
    "fa": [
     "دستور پخت مادربزرگ توی هر شاخه فامیل با دست کپی شده. غلط‌های مشترک نشون می‌دن کی از روی کی نوشته.",
     "دو تا دخترخاله هر دو به‌جای «شکر» نوشتن «نمک». حتما نسخه یه مادربزرگ رو داشتن. درخت گونه‌ها هم همین‌جوری ساخته می‌شه."
+   ]
+  },
+  "mathematical-modeling-of-biological-systems": {
+   "en": [
+    "You tell a joke to two friends, and each tells it to two more. By evening the town laughs.",
+    "If each tells it to less than one, it dies on the sofa. Like most of mine."
+   ],
+   "fa": [
+    "یه جوک رو به دو نفر می‌گی، هر کدوم به دو نفر دیگه. تا شب کل شهر می‌خنده.",
+    "اگه هر نفر به کمتر از یه نفر بگه، همون‌جا روی مبل می‌میره. مثل بیشتر جوک‌های من!"
+   ]
+  },
+  "mathematical-modeling-of-biological-systems+1": {
+   "en": [
+    "A rumour lives as long as each person tells more than one other.",
+    "Everybody tells two: 1, 2, 4, 8, and soon the whole town knows. When most people have already heard it, it finds nobody new and dies."
+   ],
+   "fa": [
+    "شایعه تا وقتی زنده‌ست که هر کی به بیشتر از یه نفر بگه.",
+    "هر کی به دو نفر بگه: ۱، ۲، ۴، ۸، و زود کل شهر می‌دونن. وقتی بیشتر مردم شنیده باشنش، آدم تازه‌ای پیدا نمی‌کنه و می‌میره."
    ]
   }
  },

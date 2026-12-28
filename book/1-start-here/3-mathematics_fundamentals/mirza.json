@@ -1,5 +1,15 @@
 {
  "notes": {
+  "uncertainty": {
+   "en": [
+    "Ask one person how long the bus takes, and you get a guess. Ask thirty, and the average is good.",
+    "But if all thirty started their watch too late, thirty wrong watches agree beautifully. That is bias."
+   ],
+   "fa": [
+    "از یه نفر بپرس اتوبوس چقدر طول می‌کشه، حدس می‌گه. از سی نفر بپرس، میانگینش خوبه.",
+    "ولی اگه هر سی نفر ساعتشون رو دیر زده باشن، سی تا جواب غلط قشنگ با هم می‌خونن! به این می‌گن اریبی."
+   ]
+  },
   "uncertainty+1": {
    "en": [
     "Many measurements calm the shaking hand. They do not repair a bent ruler.",
@@ -8,6 +18,16 @@
    "fa": [
     "اندازه‌گیری زیاد لرزش دست رو آروم می‌کنه، ولی خط‌کش کج رو صاف نمی‌کنه.",
     "میزت رو بیست بار اندازه بگیر، لغزش‌های کوچیک همدیگه رو خنثی می‌کنن. ولی اگه خط‌کش کوتاه باشه، هر بیست بار یه‌جور غلطه."
+   ]
+  },
+  "signal-and-noise": {
+   "en": [
+    "In a quiet room you hear a whisper. At a wedding you do not even hear your name.",
+    "The whisper is just as loud. Make the room quieter, or ask more people, before you say that nobody spoke."
+   ],
+   "fa": [
+    "توی اتاق ساکت پچ‌پچ رو هم می‌شنوی. توی عروسی اسم خودت رو هم نمی‌شنوی.",
+    "بلندی پچ‌پچ همونه. قبل از اینکه بگی کسی حرفی نزد، اتاق رو ساکت‌تر کن یا از آدم بیشتری بپرس."
    ]
   },
   "signal-and-noise+1": {
@@ -20,6 +40,16 @@
     "فاصله دو گروه همون صداست و پراکندگی موش‌ها همون موسیقی. سوال هیچ‌وقت فقط این نیست که صدا چقدر بلنده."
    ]
   },
+  "many-tests": {
+   "en": [
+    "Call twenty friends and ask “were you just thinking of me?” One will say yes.",
+    "That is no magic, it is twenty phone calls. Ask 20,000 genes, and about a thousand say yes by luck."
+   ],
+   "fa": [
+    "به بیست تا رفیق زنگ بزن و بپرس «همین الان به من فکر می‌کردی؟» یکیشون می‌گه آره!",
+    "معجزه نیست، بیست تا تلفنه. از ۲۰ هزار ژن بپرسی، حدود هزار تا شانسی می‌گن آره."
+   ]
+  },
   "many-tests+1": {
    "en": [
     "Buy a thousand lottery tickets and one will win. That does not make you a prophet.",
@@ -28,6 +58,16 @@
    "fa": [
     "هزار تا بلیت بخت‌آزمایی بخر، بالاخره یکی می‌بره. این تو رو پیشگو نمی‌کنه.",
     "هر ژن یه بلیته. با ۲۰ هزار بلیت و شانس ۵٪، حدود ۱۰۰۰ تا فقط با شانس می‌برن. پس حد باید سخت‌گیرتر بشه."
+   ]
+  },
+  "pca": {
+   "en": [
+    "To photograph a bicycle, you stand at its side. From the front it is only a thin line.",
+    "PCA walks around your data and looks for the side view. But the photo is flat: something is always behind."
+   ],
+   "fa": [
+    "برای عکس گرفتن از دوچرخه، از پهلو می‌ایستی. از روبه‌رو فقط یه خط باریکه.",
+    "PCA دور داده‌ات می‌گرده تا همون نمای پهلو رو پیدا کنه. ولی عکس صافه و همیشه یه چیزی پشتش مونده."
    ]
   },
   "pca+1": {

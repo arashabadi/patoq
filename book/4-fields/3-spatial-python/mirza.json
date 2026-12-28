@@ -1,5 +1,15 @@
 {
  "notes": {
+  "near-is-not-contact": {
+   "en": [
+    "Every morning you stand beside the same person at the bus stop. You have never said a word.",
+    "Near is only a chance to talk. Look for the hand, not for the metres."
+   ],
+   "fa": [
+    "هر روز صبح توی ایستگاه کنار یه نفر وایمیسی. تا حالا یه کلمه هم حرف نزدین.",
+    "نزدیکی فقط فرصت حرف زدنه. دنبال دست باش، نه متر."
+   ]
+  },
   "near-is-not-contact+1": {
    "en": [
     "Two people in a lift stand close. That does not make them friends.",
@@ -8,6 +18,16 @@
    "fa": [
     "دو نفر توی آسانسور نزدیک هم ایستادن. این به معنی رفاقتشون نیست.",
     "یه نشونه لازم داری: یه حرف، یه لبخند، یه دست دادن. برای سلول‌ها یعنی پیام از یه طرف و گیرنده از طرف دیگه."
+   ]
+  },
+  "lab": {
+   "en": [
+    "Is my family noisy? Ask in the next room, and then ask three houses away.",
+    "The family is the same, only your circle grew. Choose the circle first, then ask."
+   ],
+   "fa": [
+    "خانواده ما شلوغه؟ یه بار از اتاق بغل بپرس، یه بار از سه تا خونه اون‌ورتر.",
+    "خانواده همونه، فقط دایره‌ات بزرگ شد. اول دایره رو انتخاب کن، بعد بپرس."
    ]
   },
   "lab+1": {
@@ -20,14 +40,24 @@
     "پس کلاه‌ها رو شانسی بین همه پخش کن و دوباره بشمار، خیلی بار. فقط اگه از این بازی بهتر بودی، حرفی برای گفتن هست."
    ]
   },
-  "cells-or-animals+1": {
+  "spatial-foundation-labs": {
    "en": [
-    "Ask one family a hundred questions. You know that family very well, and still nothing about the city.",
-    "To know the city, ring at more doors. For us the doors are mice and people, not cells."
+    "Move the garden fence half a metre, and suddenly you own the neighbour’s cherry tree.",
+    "You planted nothing. If a T cell suddenly has the fruit of a B cell, look at the fence."
    ],
    "fa": [
-    "از یه خانواده صد تا سوال بپرس. اون خانواده رو خیلی خوب می‌شناسی و هنوز از شهر هیچی نمی‌دونی.",
-    "برای شناختن شهر باید زنگ خونه‌های بیشتری رو بزنی. برای ما خونه‌ها موش‌ها و آدم‌هان، نه سلول‌ها."
+    "پرچین باغچه رو نیم متر جابه‌جا کن، یهو درخت گیلاس همسایه مال تو می‌شه!",
+    "تو که چیزی نکاشتی. اگه سلول T یهو میوه سلول B داره، پرچین رو نگاه کن."
+   ]
+  },
+  "flat-pictures": {
+   "en": [
+    "In the holiday photo you hold the tower between two fingers.",
+    "The photo is flat, the tower was far behind you. A slice of tissue plays the same trick."
+   ],
+   "fa": [
+    "توی عکس سفر، برج رو بین دو تا انگشتت گرفتی.",
+    "عکس صافه، برج خیلی عقب‌تر بود. برش بافت هم همین کلک رو می‌زنه."
    ]
   },
   "mixed-spots": {
@@ -38,6 +68,46 @@
    "fa": [
     "یه سوپ رو بچش و بگو توش چیه. اگه اسم زعفرون به گوشت نخورده باشه می‌گی زردچوبه.",
     "حدست مطمئن به نظر میاد و غلطه، چون جواب درست توی فهرستت نبود. جدا کردن رنگ لکه‌ها هم همین‌جوره."
+   ]
+  },
+  "line-up-two-slices": {
+   "en": [
+    "You put the plastic film on the phone. A tiny shift, and the hole is no longer over the camera.",
+    "Ten micrometres are one cell. That is a big hole on the wrong eye."
+   ],
+   "fa": [
+    "برچسب محافظ رو می‌چسبونی روی گوشی. یه ذره جابه‌جا، و سوراخش دیگه روی دوربین نیست.",
+    "ده میکرومتر یعنی یه سلول. همین‌قدر کافیه که پیام یکی رو به همسایه‌اش بدی."
+   ]
+  },
+  "cells-or-animals": {
+   "en": [
+    "Ask one person a thousand times which tea is best. You now have one opinion, very exactly.",
+    "To know what the town drinks, ask more people, not more often."
+   ],
+   "fa": [
+    "از یه نفر هزار بار بپرس کدوم چایی بهتره. حالا یه نظر داری، خیلی دقیق!",
+    "برای اینکه بفهمی شهر چی می‌خوره، از آدم بیشتری بپرس، نه دفعه بیشتر."
+   ]
+  },
+  "cells-or-animals+1": {
+   "en": [
+    "Ask one family a hundred questions. You know that family very well, and still nothing about the city.",
+    "To know the city, ring at more doors. For us the doors are mice and people, not cells."
+   ],
+   "fa": [
+    "از یه خانواده صد تا سوال بپرس. اون خانواده رو خیلی خوب می‌شناسی و هنوز از شهر هیچی نمی‌دونی.",
+    "برای شناختن شهر باید زنگ خونه‌های بیشتری رو بزنی. برای ما خونه‌ها موش‌ها و آدم‌هان، نه سلول‌ها."
+   ]
+  },
+  "a-good-average": {
+   "en": [
+    "My head is in the oven, my feet are in the fridge. On average I feel fine.",
+    "Open the average and look for the coldest foot. Perhaps it is your gene."
+   ],
+   "fa": [
+    "سرم توی فره و پام توی یخچال. میانگین بگیری حالم خوبه!",
+    "میانگین رو باز کن و دنبال سردترین پا بگرد. شاید ژن تو باشه."
    ]
   }
  },

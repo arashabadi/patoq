@@ -12,6 +12,7 @@ It reads only text, so it takes a second and needs nothing but Python. It finds
   - text in only one language, Persian with vowel marks, and a TODO that nobody filled in,
   - a path, an address or a key from somebody's computer, and a link to a channel that is not in the list of PRIVACY.md.
 """
+import json
 import os
 import re
 import subprocess
@@ -117,6 +118,9 @@ for page in L.PAGES:
             fault(where, f'mirza.json: there is no place “{key}” for a note')
         if any(len(note[k]) != 2 or len(note[k][0]) > NOTE for k in ('en', 'fa')):
             fault(where, f'mirza.json: the note “{key}” needs a sentence of at most {NOTE} signs and an example, in both languages')
+    for text_ in re.findall(r'"((?:[^"\\]|\\.)*)"', json.dumps(mirza, ensure_ascii=False)):
+        if re.search(r'\bAI\b|\bagents?\b(?! \w*\()|هوش مصنوعی|ایجنت', text_) and '#' not in text_ and ' ' in text_:
+            fault(where, f'mirza.json: Mirza says مخ اعظم / Big Brain for an AI: {text_[:60]}')
     for key, link in mirza.get('links', {}).items():
         if key not in mirza.get('checklist', {}):
             fault(where, f'mirza.json: the link “{key}” has no card')

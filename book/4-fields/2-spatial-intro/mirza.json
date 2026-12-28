@@ -1,5 +1,15 @@
 {
  "notes": {
+  "why-space": {
+   "en": [
+    "Put a salad into the blender, and you still know how many tomatoes there were.",
+    "But who lay beside the cucumber? Nobody can say it any more. Look at the plate before you press the button."
+   ],
+   "fa": [
+    "سالاد رو بریزی توی مخلوط‌کن، هنوز می‌دونی چند تا گوجه داشت.",
+    "ولی کی کنار خیار بود؟ دیگه هیچ‌کس نمی‌دونه. قبل از زدن دکمه، بشقاب رو نگاه کن."
+   ]
+  },
   "why-space+1": {
    "en": [
     "A list of guests tells you who came to the wedding. Only the seating plan tells you who sat with whom.",
@@ -8,6 +18,16 @@
    "fa": [
     "فهرست مهمون‌ها می‌گه کی اومده عروسی. فقط نقشه میزها می‌گه کی کنار کی نشسته.",
     "بافت رو که از هم جدا کنی، فهرست می‌مونه و نقشه از دست می‌ره. روش‌های فضایی هر دو رو نگه می‌دارن."
+   ]
+  },
+  "resolution": {
+   "en": [
+    "From the plane you see a green field. From the fence you see that half of it is mint.",
+    "Fly lower, but not too low: with your nose on one leaf you lose the field."
+   ],
+   "fa": [
+    "از هواپیما یه زمین سبز می‌بینی. از لب پرچین می‌بینی نصفش نعناست.",
+    "بیا پایین‌تر، ولی نه زیادی: دماغت که به یه برگ بچسبه، زمین رو گم می‌کنی."
    ]
   },
   "resolution+1": {
@@ -20,6 +40,16 @@
     "خیلی دور باشی همه‌چیز قاطی می‌شه. خیلی نزدیک باشی باید تکه‌ها رو دوباره به هم بچسبونی. ارتفاعی رو انتخاب کن که به سوالت بخوره."
    ]
   },
+  "two-families": {
+   "en": [
+    "One friend writes down every sound on the street. The other films three people very closely.",
+    "You do not know what you are looking for? Ask the first. You know the three people? Ask the second."
+   ],
+   "fa": [
+    "یه رفیق همه صداهای خیابون رو می‌نویسه. یکی دیگه از سه نفر، از خیلی نزدیک، فیلم می‌گیره.",
+    "نمی‌دونی دنبال چی هستی؟ از اولی بپرس. اون سه نفر رو می‌شناسی؟ از دومی."
+   ]
+  },
   "three-records": {
    "en": [
     "One photo counts from the top of the page, the other map from the bottom. Put them together and everybody stands on their head.",
@@ -28,6 +58,66 @@
    "fa": [
     "یه عکس از بالای صفحه می‌شمره و یه نقشه از پایین. بذاریشون روی هم، همه سر و ته می‌ایستن.",
     "قبل از تحلیل بزرگ، سه نفر آشنا رو توی عکس، توی فهرست و روی نقشه پیدا کن. اگه جور دراومدن، برو جلو."
+   ]
+  },
+  "picture-to-cells": {
+   "en": [
+    "Draw a line around every egg in a bowl of scrambled eggs.",
+    "In some places it is easy, in others it is an opinion. So look at the lines before you count."
+   ],
+   "fa": [
+    "توی یه ظرف املت، دور هر تخم‌مرغ خط بکش!",
+    "بعضی جاها راحته، بعضی جاها سلیقه‌ایه. پس قبل از شمردن، خط‌ها رو نگاه کن."
+   ]
+  },
+  "intensity-scale": {
+   "en": [
+    "Your phone photographs a white cat in the snow, and the cat turns grey.",
+    "The cat did not change. The phone looked at all that snow. Empty glass is snow."
+   ],
+   "fa": [
+    "گوشیت از گربه سفید توی برف عکس می‌گیره و گربه خاکستری می‌شه.",
+    "گربه عوض نشده. گوشی اون همه برف رو دیده. شیشه خالی همون برفه."
+   ]
+  },
+  "tile-borders": {
+   "en": [
+    "You count sheep in two photos, and one sheep stands exactly on the edge.",
+    "Counted twice, or never. My rule: the sheep belongs to the photo with its middle."
+   ],
+   "fa": [
+    "توی دو تا عکس گوسفند می‌شمری و یکی درست لب عکس وایساده.",
+    "یا دو بار شمرده می‌شه یا هیچ‌بار. قانون من: گوسفند مال عکسیه که وسطش اون‌توئه."
+   ]
+  },
+  "design": {
+   "en": [
+    "All the tall guests on Monday, all the short ones on Tuesday. Now ask what the weather did to them.",
+    "No computer can untangle that later. Mix the guests on paper, before the first one comes."
+   ],
+   "fa": [
+    "همه قدبلندها رو شنبه دعوت کردی، همه قدکوتاه‌ها رو یکشنبه. حالا بگو هوا چه اثری روشون داشت!",
+    "بعدا هیچ کامپیوتری بازش نمی‌کنه. روی کاغذ قاطیشون کن، قبل از اینکه اولی برسه."
+   ]
+  },
+  "first-python": {
+   "en": [
+    "“Who sits within one metre of you?” You look, you count, you are done.",
+    "Ten lines do exactly this. Say your number first, then let the computer say it."
+   ],
+   "fa": [
+    "«کی تا یه متریت نشسته؟» نگاه می‌کنی، می‌شمری، تموم.",
+    "ده خط کد دقیقا همین کار رو می‌کنه. اول تو عددت رو بگو، بعد کامپیوتر."
+   ]
+  },
+  "road": {
+   "en": [
+    "You are at the edge of the forest with a good map and dry shoes.",
+    "The next page goes in. The two free books are the rangers."
+   ],
+   "fa": [
+    "لب جنگلی، با یه نقشه خوب و کفش خشک.",
+    "صفحه بعد می‌ره تو. اون دو تا کتاب رایگان هم جنگل‌بان‌ها هستن."
    ]
   }
  },

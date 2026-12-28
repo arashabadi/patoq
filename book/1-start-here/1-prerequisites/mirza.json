@@ -1,5 +1,25 @@
 {
  "notes": {
+  "first-pattern": {
+   "en": [
+    "You walk past the same yellow door three times in a strange town.",
+    "You do not know what is behind it, but now you know that it matters. Patterns begin like this."
+   ],
+   "fa": [
+    "توی یه شهر غریب سه بار از جلوی یه در زرد رد می‌شی.",
+    "نمی‌دونی پشتش چیه، ولی حالا می‌دونی مهمه. الگو همین‌جوری شروع می‌شه."
+   ]
+  },
+  "pattern-in-dna": {
+   "en": [
+    "The same bell at eight every morning probably means school. Probably.",
+    "You still have to look out of the window. In DNA too, a repeated word is a reason to look, not an answer."
+   ],
+   "fa": [
+    "هر روز ساعت هشت یه زنگ می‌شنوی، احتمالا مدرسه‌ست. احتمالا!",
+    "باز هم باید از پنجره نگاه کنی. توی دی‌ان‌ای هم کلمه تکراری دلیل نگاه کردنه، نه جواب."
+   ]
+  },
   "pattern-in-dna+1": {
    "en": [
     "A word in a short note is a surprise. The same word in a library is not.",
@@ -8,6 +28,16 @@
    "fa": [
     "دیدن یه کلمه توی یه یادداشت کوتاه عجیبه، توی یه کتابخونه نه.",
     "اگه «گربه» رو توی یه صفحه پیدا کنی لبخند می‌زنی. اگه توی یه میلیون کتاب پیداش کنی می‌گی خب معلومه. پس اول بپرس متن چقدر بزرگ بوده."
+   ]
+  },
+  "your-place": {
+   "en": [
+    "Before you ask the way, find the red “you are here” on the map.",
+    "Then walk to the corner that is farthest from you. The part you know least makes the biggest difference."
+   ],
+   "fa": [
+    "قبل از پرسیدن راه، روی نقشه اون نقطه قرمز «شما اینجایید» رو پیدا کن.",
+    "بعد برو سمت گوشه‌ای که ازت دورتره. جایی که کمتر بلدی، بیشتر فرق درست می‌کنه."
    ]
   }
  },

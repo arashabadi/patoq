@@ -10,6 +10,16 @@
     "شکر رو خالی کن و نمک بریز: روی شیشه هنوز نوشته شکر. توی پایتون هم اسم فقط آخرین چیزی رو داره که ریختی توش. اگه نتیجه عجیب بود، چاپ کن ببین توی شیشه چیه."
    ]
   },
+  "many-in-a-row": {
+   "en": [
+    "People standing in a queue. The first one has nobody in front of him: zero people.",
+    "That is why Python counts from 0. It does not ask “which number are you?” but “how many are before you?”"
+   ],
+   "fa": [
+    "چند نفر توی صف نونوایی‌ان. جلوی نفر اول هیچ‌کس نیست: صفر نفر.",
+    "برای همین پایتون از ۰ می‌شمره. نمی‌پرسه «چندمی؟»، می‌پرسه «چند نفر جلوتن؟»"
+   ]
+  },
   "many-in-a-row+1": {
    "en": [
     "Which floor is the first one? In some countries it is the street level, in others one above.",
@@ -18,6 +28,16 @@
    "fa": [
     "طبقه اول کدومه؟ توی بعضی کشورها همون همکفه، توی بعضی‌ها یکی بالاتر.",
     "هر دو درسته، به شرطی که همه توی آسانسور یه قانون داشته باشن. BED و GTF دو تا از همین کشورهان. قبل از زدن دکمه بپرس."
+   ]
+  },
+  "a-word-and-its-meaning": {
+   "en": [
+    "The coat check: you give number 42 and get your coat, without looking through all of them.",
+    "And if there is no 42? Some say so loudly. .get quietly hands you an umbrella. Count the umbrellas."
+   ],
+   "fa": [
+    "رختکن سالن: شماره ۴۲ رو می‌دی و پالتوت رو می‌گیری، بی‌اینکه همه رو بگردی.",
+    "اگه ۴۲ نبود چی؟ بعضی‌ها داد می‌زنن. .get یواشکی یه چتر می‌ده دستت! چترها رو بشمر."
    ]
   },
   "again-and-only-if": {
@@ -30,6 +50,56 @@
     "«قوری رو بشور» رو هم همون زیر بنویسی، بعد از هر لیوان باید قوری بشوری. بیاریش سمت چپ‌تر، یه بار می‌شوری، وقتی همه رفتن."
    ]
   },
+  "a-recipe-with-a-name": {
+   "en": [
+    "A coffee machine: beans in, coffee out. You do not open it every morning.",
+    "But if you forget the cup under it, the coffee was made and nobody has it. The cup is return."
+   ],
+   "fa": [
+    "دستگاه قهوه: دونه می‌ره تو، قهوه میاد بیرون. هر روز صبح که بازش نمی‌کنی.",
+    "ولی اگه فنجون نذاری زیرش، قهوه درست شده و دست هیچ‌کس نیست. فنجون همون return ـه."
+   ]
+  },
+  "the-dot": {
+   "en": [
+    "“Mother’s sister’s house’s key.” You follow it word by word, and arrive.",
+    "Each dot is one “of that”. Lost on the way? Stop after each dot and look where you are."
+   ],
+   "fa": [
+    "«کلید خونه خواهر مامان.» کلمه به کلمه می‌ری و می‌رسی.",
+    "هر نقطه یه «مال» همونه. گم شدی؟ بعد از هر نقطه وایسا و ببین کجایی."
+   ]
+  },
+  "a-table": {
+   "en": [
+    "“Everybody with a ticket, step forward. Now those with luggage.” The group gets smaller.",
+    "Two easy questions beat one long one. And count who stayed behind."
+   ],
+   "fa": [
+    "«هر کی بلیت داره بیاد جلو. حالا هر کی چمدون داره.» گروه کوچیک‌تر می‌شه.",
+    "دو تا سوال راحت از یه سوال دراز بهتره. بشمر کیا جا موندن."
+   ]
+  },
+  "read-the-error-from-below": {
+   "en": [
+    "A child comes home crying and begins with breakfast. What happened stands at the end.",
+    "Python tells it in the same way. Read the last line first, then go up to the first name you know."
+   ],
+   "fa": [
+    "بچه گریون میاد خونه و قصه رو از صبحونه شروع می‌کنه. اتفاق اصلی آخرشه.",
+    "پایتون هم همین‌جوری تعریف می‌کنه. اول خط آخر رو بخون، بعد برو بالا تا اولین اسم آشنا."
+   ]
+  },
+  "read-what-an-agent-wrote": {
+   "en": [
+    "You asked for the average age in the family. Somebody counted every photo in the album.",
+    "Uncle likes photos, so the family is suddenly old. One row must be one person."
+   ],
+   "fa": [
+    "میانگین سن فامیل رو خواستی. یکی همه عکس‌های آلبوم رو شمرده!",
+    "عمو عاشق عکسه، پس فامیل یهو پیر شد. هر ردیف باید یه آدم باشه."
+   ]
+  },
   "read-what-an-agent-wrote+1": {
    "en": [
     "Ask one family six times and another one twice. The loud family decides what “the city thinks”.",
@@ -38,6 +108,16 @@
    "fa": [
     "از یه خونواده شش بار بپرس و از یکی دیگه دو بار. خونواده پرسروصدا تعیین می‌کنه «شهر چی فکر می‌کنه».",
     "از هر خونواده یه رای، منصفانه‌تره. برای ما خونواده یعنی موش یا بیمار، و اعضاش سلول‌ها هستن."
+   ]
+  },
+  "try": {
+   "en": [
+    "Explain a card game to somebody aloud. At the third sentence you notice what you do not know.",
+    "Code is the same. Your mouth finds the gap before your eyes do."
+   ],
+   "fa": [
+    "یه بازی ورق رو بلند برای یکی توضیح بده. سر جمله سوم می‌فهمی کجاش رو بلد نیستی.",
+    "کد هم همینه. دهنت زودتر از چشمت جای خالی رو پیدا می‌کنه."
    ]
   }
  },
@@ -243,13 +323,13 @@
   {
    "section": "read-the-error-from-below",
    "en": [
-    "AI repaired an error with except: pass. What happened?",
+    "Big Brain repaired an error with except: pass. What happened?",
     "The error is still there, but silent",
     "The error is gone",
     "Python became faster"
    ],
    "fa": [
-    "هوش مصنوعی خطا رو با except: pass درست کرده. چی شده؟",
+    "مخ اعظم خطا رو با except: pass درست کرده. چی شده؟",
     "خطا هنوز هست، فقط ساکته",
     "خطا رفته",
     "پایتون سریع‌تر شده"

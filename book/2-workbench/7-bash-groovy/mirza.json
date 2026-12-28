@@ -20,6 +20,26 @@
     "عصر هم گزارش می‌ده: تموم شد. با set -euo pipefail سر اولین آجری که نیست بهت زنگ می‌زنه."
    ]
   },
+  "a-loop-over-samples": {
+   "en": [
+    "Before the bride comes, somebody walks the way once with a chair in his arms instead.",
+    "echo is the chair. The whole walk is tried, and nobody falls down the stairs."
+   ],
+   "fa": [
+    "قبل از اومدن عروس، یکی مسیر رو یه بار با صندلی توی بغلش تمرین می‌کنه!",
+    "echo همون صندلیه. کل مسیر امتحان می‌شه و کسی از پله نمیفته."
+   ]
+  },
+  "a-small-recipe-in-braces": {
+   "en": [
+    "“Whatever you give me, I peel it.” A small promise. You can hand over one potato or a hundred.",
+    "Left of the arrow: what I get. Right of it: what I give back."
+   ],
+   "fa": [
+    "«هر چی بدی دستم، پوستش رو می‌کنم.» یه قول کوچیک. یه سیب‌زمینی بدی یا صد تا.",
+    "سمت چپ فلش: چیزی که می‌گیرم. سمت راستش: چیزی که پس می‌دم."
+   ]
+  },
   "two-kinds-of-dollar": {
    "en": [
     "You send a letter through a secretary. He fills in every blank that he can.",
@@ -28,6 +48,26 @@
    "fa": [
     "نامه‌ای رو از طریق منشی می‌فرستی. هر جای خالی رو که بتونه پر می‌کنه.",
     "اگه یه جای خالی مال گیرنده نامه‌ست، روش بنویس «این رو خالی بذار». بک‌اسلش همون یادداشته."
+   ]
+  },
+  "repair-a-process": {
+   "en": [
+    "Everybody brings a pot to the party, and on every pot stands “food”.",
+    "With one guest that is fine. With two, somebody eats the wrong soup. Write the name on the lid."
+   ],
+   "fa": [
+    "همه برای مهمونی قابلمه میارن و روی همه نوشته «غذا»!",
+    "با یه مهمون مشکلی نیست. با دو تا، یکی سوپ اشتباهی می‌خوره. اسم رو روی درش بنویس."
+   ]
+  },
+  "which-language": {
+   "en": [
+    "You hear one “hello” on the bus and already know where somebody comes from.",
+    "A dollar in front, an arrow, a colon at the end: small accents. You will hear them soon."
+   ],
+   "fa": [
+    "توی اتوبوس با یه «سلام» می‌فهمی طرف اهل کجاست.",
+    "دلار اول کلمه، یه فلش، دو نقطه آخر خط: این‌ها لهجه‌ان. زود گوشت بهشون عادت می‌کنه."
    ]
   }
  },

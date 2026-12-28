@@ -1,5 +1,15 @@
 {
  "notes": {
+  "the-arrow-and-the-row": {
+   "en": [
+    "In one building the ground floor is 0, in the next one it is 1. The lift does not warn you.",
+    "R begins at 1. And -1 does not mean “the last one” here, it means “everybody but the first”."
+   ],
+   "fa": [
+    "توی یه ساختمون همکف صفره، توی کناری یک. آسانسور هم چیزی نمی‌گه!",
+    "R از ۱ شروع می‌کنه. -1 هم اینجا «آخری» نیست، یعنی «همه جز اولی»."
+   ]
+  },
   "nothing-is-something": {
    "en": [
     "“How old is your uncle?” “I do not know.” That is not the same as “zero”.",
@@ -8,6 +18,16 @@
    "fa": [
     "«عموت چند سالشه؟» «نمی‌دونم.» این با «صفر» یکی نیست.",
     "اگه بنویسی صفر، میانگین سن فامیل یهو خیلی پایین میاد. اگه کنارش می‌ذاری، بگو. R مجبورت می‌کنه انتخاب کنی."
+   ]
+  },
+  "a-data-frame": {
+   "en": [
+    "“Row seven, seat three” finds your chair. “Seven” alone starts a discussion.",
+    "The comma is the word “seat”. Rows before it, columns after it."
+   ],
+   "fa": [
+    "«ردیف هفت، صندلی سه» جات رو پیدا می‌کنه. «هفت» خالی دعوا راه می‌ندازه.",
+    "ویرگول همون کلمه «صندلی»ـه. قبلش ردیف، بعدش ستون."
    ]
   },
   "groups-have-an-order": {
@@ -20,6 +40,16 @@
     "کنار باباش کوتاهه و کنار پسرش بلند. خودش عوض نشده. اول بگو بقیه رو با کی می‌سنجی."
    ]
   },
+  "the-formula": {
+   "en": [
+    "The bread rose well. Was it the new flour, or was the kitchen warmer that day?",
+    "Write both into the question: ~ day + flour. But if new flour and warm days always came together, nobody can tell."
+   ],
+   "fa": [
+    "نون خوب پف کرد. از آرد تازه بود، یا اون روز آشپزخونه گرم‌تر بود؟",
+    "هر دو رو توی سوال بنویس: ‎~ day + flour. ولی اگه آرد تازه همیشه با روز گرم اومده باشه، هیچ‌کس نمی‌فهمه."
+   ]
+  },
   "the-formula+1": {
    "en": [
     "A baker tests new flour on Monday and old flour on Friday. On Friday the oven was hotter.",
@@ -28,6 +58,26 @@
    "fa": [
     "یه نونوا آرد تازه رو دوشنبه امتحان می‌کنه و آرد قدیمی رو جمعه. جمعه فر داغ‌تر بوده.",
     "اگه به فرمول بگی فر چطور بوده، باز می‌تونه آردها رو مقایسه کنه. ولی فقط اگه هر دو آرد توی هر دو روز پخته شده باشن."
+   ]
+  },
+  "genes-in-rows": {
+   "en": [
+    "One friend writes the week from top to bottom, the other from left to right. It is the same week.",
+    "Before you copy one plan into the other, turn the paper. In R that is one letter: t."
+   ],
+   "fa": [
+    "یکی برنامه هفته رو از بالا به پایین می‌نویسه، یکی از راست به چپ. هفته همونه.",
+    "قبل از رونویسی، کاغذ رو بچرخون. توی R این کار یه حرفه: t."
+   ]
+  },
+  "two-languages": {
+   "en": [
+    "My cousin says “lift”, my neighbour says “elevator”. Both arrive on the third floor.",
+    "Only two words really hurt: where counting starts, and on which side the genes lie."
+   ],
+   "fa": [
+    "یکی می‌گه «آسانسور»، یکی می‌گه «بالابر». هر دو می‌رسن طبقه سوم.",
+    "فقط دو تا جاش واقعا درد داره: شمردن از کجا شروع می‌شه و ژن‌ها کدوم طرفن."
    ]
   }
  },

@@ -1,5 +1,15 @@
 {
  "notes": {
+  "rows-and-columns": {
+   "en": [
+    "A cinema: count along a row, and you know who sits in row five. Count down, and you know who sits by the aisle.",
+    "Same chairs, two different answers. axis=1 goes along the row. Ask which one you wanted."
+   ],
+   "fa": [
+    "سالن سینما: در طول ردیف بشمری، می‌فهمی ردیف پنج چند نفرن. رو به پایین بشمری، می‌فهمی کنار راهرو چند نفرن.",
+    "همون صندلی‌ها، دو تا جواب. axis=1 در طول ردیف می‌ره. ببین کدوم رو می‌خواستی."
+   ]
+  },
   "rows-and-columns+1": {
    "en": [
     "Split the restaurant bill by table, not by dish.",
@@ -8,6 +18,16 @@
    "fa": [
     "صورتحساب رستوران رو برای هر میز حساب کن، نه برای هر غذا.",
     "اگه قیمت هر غذا رو بر کل یه میز دیگه تقسیم کنی، عددها شبیه پولن ولی بی‌معنی. آخرش جمع هر میز باید بشه صورتحساب خودش."
+   ]
+  },
+  "join-by-name": {
+   "en": [
+    "You hand out coats by name. Two guests are called Sara, so one coat suddenly becomes two.",
+    "Count the coats before and after. A good doorman, validate, stops at the second Sara."
+   ],
+   "fa": [
+    "پالتوها رو با اسم پخش می‌کنی. دو تا مهمون اسمشون ساراست، پس یه پالتو یهو می‌شه دو تا!",
+    "قبل و بعدش پالتوها رو بشمر. دربون خوب، یعنی validate، سر سارای دوم می‌ایسته."
    ]
   },
   "join-by-name+1": {
@@ -20,6 +40,26 @@
     "ماشین به هر علی یکی می‌ده و مهمون رو کپی می‌کنه. پس قبل و بعد مهمون‌ها رو بشمار، و کاری کن هر اسم فقط یه بار توی فهرست باشه."
    ]
   },
+  "the-box-called-anndata": {
+   "en": [
+    "A lunch box with compartments. Take out half, and the names on the lid shrink with it.",
+    "But keep one untouched portion in the fridge. After the pepper is in, nobody can take it out again."
+   ],
+   "fa": [
+    "یه ظرف غذای چندخونه. نصفش رو برداری، اسم‌های روی درش هم نصف می‌شه.",
+    "ولی یه پرس دست‌نخورده توی یخچال نگه دار. فلفل رو که زدی، دیگه کسی نمی‌تونه درش بیاره."
+   ]
+  },
+  "the-usual-script": {
+   "en": [
+    "Eight steps to a pizza. Everybody knows them. But “how hot?” and “how long?” decide the evening.",
+    "resolution is the pizza cutter. Eight slices do not mean that there were eight pizzas."
+   ],
+   "fa": [
+    "هشت قدم تا پیتزا رو همه بلدن. ولی «چقدر داغ؟» و «چند دقیقه؟» شبت رو می‌سازه.",
+    "resolution همون پیتزابره. هشت تا برش یعنی هشت تا پیتزا نبوده!"
+   ]
+  },
   "the-usual-script+1": {
    "en": [
     "The recipe says: 180 degrees, 40 minutes. It was written for another oven.",
@@ -30,6 +70,16 @@
     "قدم‌ها خوبن. عددها فقط یه شروعن. قبل از اینکه سر میز ببری، در فر رو باز کن و نگاه کن."
    ]
   },
+  "raw-or-not": {
+   "en": [
+    "Was the tea sweetened already? Taste it before you add two more spoons.",
+    "A table that was logged looks like any other table. Three small questions are your teaspoon."
+   ],
+   "fa": [
+    "توی چایی قبلا شکر ریختن؟ قبل از دو تا قاشق بعدی بچش!",
+    "جدول لگاریتم‌گرفته شبیه بقیه جدول‌هاست. سه تا سوال کوچیک، قاشق چای‌خوری توئه."
+   ]
+  },
   "cells-are-not-patients": {
    "en": [
     "Taste the same soup a thousand times. You still know only one cook.",
@@ -38,6 +88,16 @@
    "fa": [
     "یه سوپ رو هزار بار بچش. هنوز فقط یه آشپز رو می‌شناسی.",
     "برای اینکه بگی آشپزهای یه شهر نمک بیشتری می‌ریزن، آشپز بیشتری لازم داری، نه قاشق بیشتر."
+   ]
+  },
+  "ask": {
+   "en": [
+    "“Make it nice” gets you a surprise at the hairdresser. A photo gets you a haircut.",
+    "Say which numbers you want to see, and you can check them. Say “analyse it”, and you get a fringe."
+   ],
+   "fa": [
+    "به آرایشگر بگی «قشنگش کن»، غافلگیر می‌شی. عکس نشون بدی، مدل موت رو می‌گیری.",
+    "بگو کدوم عددها رو می‌خوای ببینی تا بتونی بررسیشون کنی. فقط بگی «تحلیلش کن»، چتری تحویل می‌گیری!"
    ]
   }
  },
@@ -157,7 +217,7 @@
    "fa": "من یه نظر دارم، ولی توی هزار تا سلول!"
   },
   "end": {
-   "en": "Now you may ask cousin Big Brain, the AI, difficult questions.",
+   "en": "Now you may ask cousin Big Brain difficult questions.",
    "fa": "حالا می‌تونی از پسرخاله‌ام مخ اعظم سوال‌های سخت بپرسی!"
   }
  },

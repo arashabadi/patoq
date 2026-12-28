@@ -1,5 +1,15 @@
 {
  "notes": {
+  "ai-reads-tablets": {
+   "en": [
+    "Reading grandfather’s handwriting: you are sure of seven words, and you guess the eighth.",
+    "Say it aloud when you guess. A machine that never says “I am not sure” needs somebody beside it."
+   ],
+   "fa": [
+    "دست‌خط پدربزرگ رو می‌خونی: هفت تا کلمه رو مطمئنی، هشتمی رو حدس می‌زنی.",
+    "حدس زدی، بلند بگو. ماشینی که هیچ‌وقت نمی‌گه «مطمئن نیستم»، یکی رو کنارش لازم داره."
+   ]
+  },
   "ai-reads-tablets+1": {
    "en": [
     "A careful friend answers half of your questions, all correctly. A quick one answers all of them, many wrongly.",
@@ -10,14 +20,44 @@
     "وقتی فقط یه نگاه اول می‌خوای از عجوله بپرس. قبل از چاپ کتاب، از محتاطه."
    ]
   },
+  "the-lazy-guess": {
+   "en": [
+    "“Tomorrow will be like today.” Lazy, and right surprisingly often.",
+    "A clever forecast must beat this sentence. If it does not, keep the sentence, it is free."
+   ],
+   "fa": [
+    "«فردا هم مثل امروزه.» تنبلانه‌ست و عجیب، بیشتر وقت‌ها هم درسته!",
+    "پیش‌بینی زرنگ باید این جمله رو ببره. اگه نبرد، همین جمله رو نگه دار، مجانیه."
+   ]
+  },
   "the-lazy-guess+1": {
    "en": [
     "Say “it will be like yesterday” about the weather and you are right most days, without knowing anything about weather.",
-    "A weather model must beat that sentence. So must a big AI model: first beat the lazy rival, then talk."
+    "A weather model must beat that sentence. So must Big Brain: first beat the lazy rival, then talk."
    ],
    "fa": [
     "درباره هوا بگو «فردا مثل امروزه» و بیشتر روزها درست می‌گی، بی‌اینکه از هواشناسی چیزی بدونی.",
-    "مدل هواشناسی باید از این جمله بهتر باشه. مدل بزرگ هوش مصنوعی هم همین‌طور: اول رقیب تنبل رو ببر، بعد حرف بزن."
+    "مدل هواشناسی باید از این جمله بهتر باشه. مخ اعظم هم همین‌طور: اول رقیب تنبل رو ببر، بعد حرف بزن."
+   ]
+  },
+  "habits": {
+   "en": [
+    "Brushing your teeth takes two minutes. Not brushing takes a whole afternoon at the dentist.",
+    "Look, doubt, build, change your mind. Two minutes, every time."
+   ],
+   "fa": [
+    "مسواک دو دقیقه‌ست. مسواک نزدن یه بعدازظهر کامل پیش دندون‌پزشکه!",
+    "نگاه کن، شک کن، بساز، نظرت رو عوض کن. هر بار دو دقیقه."
+   ]
+  },
+  "check-ai": {
+   "en": [
+    "“A thousand people liked my soup!” It was two people, and they ate a lot of spoons.",
+    "Count the people, not the spoons. Big Brain likes spoons."
+   ],
+   "fa": [
+    "«هزار نفر از سوپم خوششون اومد!» دو نفر بودن، کلی قاشق خوردن.",
+    "آدم‌ها رو بشمر، نه قاشق‌ها رو. مخ اعظم عاشق قاشقه!"
    ]
   }
  },
@@ -50,23 +90,23 @@
    "en": [
     "Four habits keep your work correct.",
     "Look. Doubt. Build a small test. Tell what you do not know.",
-    "Do these steps also when an AI gives the answer."
+    "Do these steps also when Big Brain gives the answer."
    ],
    "fa": [
     "چهار عادت کارت رو درست نگه می‌دارن.",
     "ببین. شک کن. یه آزمایش کوچیک بساز. بگو چی رو نمی‌دونی.",
-    "وقتی جواب رو هوش مصنوعی داده هم همین کارها رو بکن."
+    "وقتی جواب رو مخ اعظم داده هم همین کارها رو بکن."
    ]
   },
   "check-ai": {
    "en": [
     "The number of cells is not the number of donors.",
-    "Read the answer of the AI. Find the unit that it counted.",
+    "Read the answer of Big Brain. Find the unit that it counted.",
     "Two donors give two independent samples."
    ],
    "fa": [
     "تعداد سلول با تعداد اهداکننده فرق داره.",
-    "جواب هوش مصنوعی رو بخون. ببین چی رو شمرده.",
+    "جواب مخ اعظم رو بخون. ببین چی رو شمرده.",
     "دو اهداکننده یعنی دو نمونه مستقل."
    ]
   }
@@ -147,7 +187,7 @@
    "fa": "بازجویی از مخ اعظم"
   },
   "start": {
-   "en": "My cousin Big Brain, the AI, is very sure of itself. Which question do you ask?",
+   "en": "My cousin Big Brain is very sure of itself. Which question do you ask?",
    "fa": "پسرخاله‌ام مخ اعظم خیلی از خودش مطمئنه. کدوم سوال رو ازش می‌پرسی؟"
   },
   "end": {

@@ -1,5 +1,15 @@
 {
  "notes": {
+  "algorithm": {
+   "en": [
+    "“Add salt until it is good” is fine for a cook. A machine asks: how many grams, and what is good?",
+    "An algorithm is a recipe for somebody who has never eaten."
+   ],
+   "fa": [
+    "«نمک بزن تا خوب بشه» برای آشپز کافیه. ماشین می‌پرسه: چند گرم، و خوب یعنی چی؟",
+    "الگوریتم، دستور پخت برای کسیه که تا حالا غذا نخورده!"
+   ]
+  },
   "algorithm+1": {
    "en": [
     "An algorithm is a recipe for a cook who never guesses.",
@@ -10,6 +20,16 @@
     "«کمی نمک بریز» به کارش نمیاد. «۵ گرم بریز؛ اگه نمک نبود، بایست و بهم بگو» به کارش میاد."
    ]
   },
+  "search": {
+   "en": [
+    "You do not read a dictionary from page one to find “tea”. You open it in the middle.",
+    "Too far? Take the left half, and again. Ten openings are enough for a thousand pages."
+   ],
+   "fa": [
+    "برای پیدا کردن «چای» که لغت‌نامه رو از صفحه یک نمی‌خونی. از وسط بازش می‌کنی.",
+    "رد شدی؟ نصف اول رو بردار، باز از وسط. برای هزار صفحه ده بار باز کردن بسه."
+   ]
+  },
   "search+1": {
    "en": [
     "You never look for a name in a phone book page by page. You open it in the middle.",
@@ -18,6 +38,16 @@
    "fa": [
     "دنبال یه اسم توی دفتر تلفن، صفحه‌به‌صفحه نمی‌گردی. از وسط بازش می‌کنی.",
     "رد شدی؟ نصفه قبلی رو بردار. نرسیدی؟ نصفه بعدی. ده بار که این کار رو بکنی، کتاب هزار صفحه‌ای شده یه صفحه."
+   ]
+  },
+  "git": {
+   "en": [
+    "Before you cut your own hair, take a photo.",
+    "Git takes that photo of your files, as often as you like. My moustache has 214 versions."
+   ],
+   "fa": [
+    "قبل از اینکه موهات رو خودت کوتاه کنی، یه عکس بگیر.",
+    "گیت از فایل‌هات همین عکس رو می‌گیره، هر چند بار که بخوای. سبیل من ۲۱۴ تا نسخه داره!"
    ]
   }
  },

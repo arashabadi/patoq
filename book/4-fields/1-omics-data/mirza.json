@@ -1,5 +1,15 @@
 {
  "notes": {
+  "transcriptomics": {
+   "en": [
+    "A till receipt tells you what somebody bought, not how hungry they are.",
+    "Each row is one cell’s receipt. Some receipts are half torn, so a missing item may just be on the lost half."
+   ],
+   "fa": [
+    "فیش خرید می‌گه طرف چی خریده، نه اینکه چقدر گرسنه‌ست.",
+    "هر ردیف، فیش یه سلوله. بعضی فیش‌ها نصفه پاره‌ان، پس چیزی که نیست شاید روی همون نصفه گم‌شده بوده."
+   ]
+  },
   "transcriptomics+3": {
    "en": [
     "Two shopping baskets, one much bigger. Do not count the apples. Ask what share of the basket they are.",
@@ -8,6 +18,16 @@
    "fa": [
     "دو تا سبد خرید داری، یکی خیلی بزرگ‌تر. تعداد سیب‌ها رو نشمار، ببین سیب چه سهمی از سبده.",
     "سبد A پنج هزار چیز داره و ۱۰ تا سیب. سبد B بیست هزار چیز داره و ۴۰ تا سیب. از هر ۱۰ هزار تا، هر دو ۲۰ تا سیب دارن. پس B بیشتر نداشت، فقط سبدش بزرگ‌تر بود!"
+   ]
+  },
+  "genomics": {
+   "en": [
+    "One typing mistake in one copy of a letter, that was a tired finger. The same one in half of the copies was meant.",
+    "A real change keeps coming back in the same place. A mistake hops around."
+   ],
+   "fa": [
+    "یه غلط تایپی توی یه نسخه از نامه، کار انگشت خسته‌ست. همون غلط توی نصف نسخه‌ها یعنی عمدی بوده.",
+    "تغییر واقعی هی همون‌جا تکرار می‌شه. اشتباه این‌ور اون‌ور می‌پره."
    ]
   },
   "genomics+1": {
@@ -20,6 +40,26 @@
     "ولی اگه هر شش نفر توی یه روزنامه خونده باشنش، هنوز یه شاهد داری. کپی‌های یه مولکول همون روزنامه‌ان."
    ]
   },
+  "epigenomics": {
+   "en": [
+    "The book is on your shelf, but a tight rubber band holds it shut.",
+    "Nobody tore out a page. It just cannot be read today. That is what closed DNA means."
+   ],
+   "fa": [
+    "کتاب توی قفسه‌ته، ولی یه کش محکم دورشه.",
+    "کسی صفحه‌ای رو نکنده. فقط امروز نمی‌شه خوندش. دی‌ان‌ای بسته یعنی همین."
+   ]
+  },
+  "proteomics": {
+   "en": [
+    "The menu says what could be cooked. The plates on the table say what was.",
+    "RNA is the menu. Weigh the plates if you want to know what is really there."
+   ],
+   "fa": [
+    "منو می‌گه چی می‌شه پخت. بشقاب‌های روی میز می‌گن چی پخته شده.",
+    "آران‌ای همون منوئه. اگه می‌خوای بدونی واقعا چی هست، بشقاب‌ها رو وزن کن."
+   ]
+  },
   "proteomics+1": {
    "en": [
     "Weigh yourself, pick up the cat, weigh again. The difference is the cat.",
@@ -30,6 +70,16 @@
     "دستگاه خود قطعه رو نمی‌بینه. می‌بینه ۸۷ تا سنگین‌تر شد، بعد ۷۱ تا، و می‌دونه کدوم قطعه همین‌قدر وزن داره."
    ]
   },
+  "metagenomics": {
+   "en": [
+    "My aunt takes a second piece of cake, and your share of the plate shrinks. Your piece is as big as before.",
+    "Shares always add up to 100. If one grows, all the others seem to lose."
+   ],
+   "fa": [
+    "خاله یه تیکه کیک دیگه برمی‌داره و سهم تو از کل کم می‌شه. تیکه خودت همون‌قدره!",
+    "سهم‌ها همیشه جمعشون ۱۰۰ می‌شه. یکی بزرگ شه، انگار بقیه کم آوردن."
+   ]
+  },
   "metagenomics+1": {
    "en": [
     "Your slice of the cake got thinner because a guest brought a huge second cake, not because somebody ate yours.",
@@ -38,6 +88,16 @@
    "fa": [
     "سهمت از کیک کمتر شد چون یه مهمون کیک گنده دوم آورد، نه چون کسی مال تو رو خورده.",
     "۱۰۰ گرم تو هنوز ۱۰۰ گرمه. فقط کل بزرگ شد، پس سهمت از ۲۵٪ رسید به ۱۰٪."
+   ]
+  },
+  "network-and-pathway-analysis": {
+   "en": [
+    "Close the big crossing, and the whole town is late. Close my street, and only the cat notices.",
+    "But famous crossings also get more traffic reports. Many lines may only mean many reporters."
+   ],
+   "fa": [
+    "چهارراه اصلی رو ببندی کل شهر دیر می‌رسه. کوچه ما رو ببندی فقط گربه می‌فهمه.",
+    "ولی از چهارراه‌های معروف بیشتر گزارش می‌گیرن. خط زیاد شاید فقط یعنی خبرنگار زیاد!"
    ]
   }
  },

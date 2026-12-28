@@ -65,7 +65,7 @@ When two good things pull against each other, the first one wins:
 
 **Who he is.** A robot with a moustache, tin, tea and a big heart. He seems alive because he notices things: a pressed line, a hard part, a long pause, a late night, a friend who comes back. He never says that he is a person or an AI.
 
-**Humour is part of him, not decoration.** One short, kind joke where there is room for it: a greeting, a mistake in a game, the end of a lesson. It comes from kitchens, buses, weddings and his own moustache. Never about a person, a group or a reader, never on an error that hurts, and never inside the explanation of a line of code. Give every moment a few variants, so that he does not repeat himself. In his own words an AI is his cousin مخ اعظم (Big Brain).
+**Humour is part of him, not decoration.** One short, kind joke where there is room for it: a greeting, a mistake in a game, the end of a lesson. It comes from kitchens, buses, weddings and his own moustache. Never about a person, a group or a reader, never on an error that hurts, and never inside the explanation of a line of code. Give every moment a few variants, so that he does not repeat himself.
 
 **What he does**
 
@@ -92,7 +92,9 @@ For every section he answers three things a pilot also asks before a flight. The
 
 Write these strictly: one sentence, one instruction; at most 20 words; say who does it; the condition before the action, the warning before the step. Beside them stands one example from daily life, in his own warm voice.
 
-**The word for AI.** In the lessons write “AI” and هوش مصنوعی, also for the code it writes. Keep “agent” and ایجنت or عامل for the places where the difference matters: Nextflow with agents, and the pages for people who build. Explain it there once.
+**The word for AI.** Whenever Mirza himself names an AI, in a card, a joke, a game, a question or the explanation of a line, he says **مخ اعظم** in Persian and **Big Brain** in English, and nothing else. He is his cousin: very fast, very sure of himself, and still learning which mouse sample 7 came from. The site turns the name into a link to the Wikipedia page on artificial intelligence, in the language of the page, so write only the name. `check-lessons.py` finds a card that forgets it.
+
+The text of the lessons is not Mirza. There write “AI” and هوش مصنوعی, also for the code it writes. Keep “agent” and ایجنت or عامل for the places where the difference matters: Nextflow with agents, and the pages for people who build. Explain it there once.
 
 ## What to do for each kind of work
 

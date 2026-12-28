@@ -15,7 +15,7 @@
  "sample: String": "اسم نمونه.",
  "stdout()": "هرچی روی صفحه نوشت، همون خروجیه.",
  "echo \"${sample}: 2 million reads, 91% of the letters above Q30\"": "یه گزارش تمرینی: دو میلیون خوانش، ۹۱ درصدش خوب.",
- "agent reviewSample {": "حالا یه عامل هوش مصنوعی، که نمونه رو داوری می‌کنه.",
+ "agent reviewSample {": "حالا خود مخ اعظم میاد و نمونه رو داوری می‌کنه.",
  "model 'openai/gpt-6-luna'": "کدوم مدل داوری کنه؟",
  "instruction 'Read the report. If you are not sure, say so.'": "دستور کارش: گزارش رو بخون. مطمئن نیستی؟ رک بگو.",
  "report: String": "گزارش رو می‌گیره.",

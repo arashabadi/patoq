@@ -1,5 +1,55 @@
 {
  "notes": {
+  "part-1": {
+   "en": [
+    "A bridge that a thousand cars cross every day. You still read the sign with the weight.",
+    "Many eyes have looked at nf-core. But whether your lorry fits, only you know."
+   ],
+   "fa": [
+    "پلی که هر روز هزار تا ماشین ازش رد می‌شن. باز هم تابلوی وزنش رو می‌خونی.",
+    "nf-core رو کلی چشم دیده. ولی اینکه کامیون تو رد می‌شه یا نه، فقط خودت می‌دونی."
+   ]
+  },
+  "samplesheet": {
+   "en": [
+    "Two coats with the same name tag, and the cloakroom hangs them on one hook.",
+    "The machine believes the tag, not the coat. Read the first column twice, once aloud."
+   ],
+   "fa": [
+    "دو تا پالتو با یه برچسب، رختکن هر دو رو به یه قلاب می‌زنه.",
+    "ماشین حرف برچسب رو باور می‌کنه، نه پالتو رو. ستون اول رو دو بار بخون، یه بارش رو بلند."
+   ]
+  },
+  "test-profile": {
+   "en": [
+    "The new oven burns the toast. Was it the oven or your bread? Try their bread first.",
+    "If the test also burns, it is the oven. Do not blame your samples."
+   ],
+   "fa": [
+    "فر نو نون رو سوزوند. از فر بود یا از نون تو؟ اول با نون خودشون امتحان کن.",
+    "اگه test هم سوخت، از فره. به نمونه‌هات تهمت نزن!"
+   ]
+  },
+  "results": {
+   "en": [
+    "In the class photo you find the one with the closed eyes at once.",
+    "MultiQC is that photo. Everybody together, and one of them looks strange."
+   ],
+   "fa": [
+    "توی عکس دسته‌جمعی، اونی که چشمش بسته‌ست رو فوری پیدا می‌کنی.",
+    "MultiQC همون عکسه. همه کنار هم، و یکیشون عجیبه."
+   ]
+  },
+  "part-2": {
+   "en": [
+    "The light is out. First the bulb, then the fuse, and only then the electrician.",
+    "Cheap looks first. And change one thing at a time, or you never know what it was."
+   ],
+   "fa": [
+    "چراغ خاموشه. اول لامپ، بعد فیوز، آخر سر برقکار.",
+    "اول نگاه‌های ارزون. هر بار هم یه چیز رو عوض کن، وگرنه نمی‌فهمی کار کدوم بود."
+   ]
+  },
   "memory": {
    "en": [
     "Do not rent a lorry for every parcel because one of them was a sofa.",
@@ -10,6 +60,36 @@
     "همه رو با دوچرخه بفرست. فقط اونی که برگشت و گفت «سنگینه»، بار دوم وانت می‌گیره."
    ]
   },
+  "cluster": {
+   "en": [
+    "A shared washing machine in the cellar. You write your name and one hour, not the whole week.",
+    "Who writes “all day” gets looks on the stairs. And waits longest."
+   ],
+   "fa": [
+    "ماشین لباس‌شویی مشترک توی زیرزمین. اسمت رو می‌نویسی و یه ساعت، نه کل هفته.",
+    "کسی که بنویسه «کل روز»، توی راه‌پله چپ‌چپ نگاهش می‌کنن. از همه هم بیشتر منتظر می‌مونه."
+   ]
+  },
+  "part-3": {
+   "en": [
+    "You shake the ladder before you climb it. Every time, also the good old one.",
+    "A test is one shake. It takes a minute and does not need a hospital."
+   ],
+   "fa": [
+    "قبل از بالا رفتن، نردبون رو یه تکون می‌دی. هر بار، حتی همون قدیمی خوبه رو.",
+    "تست همون یه تکونه. یه دقیقه‌ست و بیمارستان لازم نداره."
+   ]
+  },
+  "nf-test": {
+   "en": [
+    "A smoke alarm that never beeps is either lucky or broken. Hold a match under it.",
+    "Break the step on purpose once. If the test stays silent, throw the test away."
+   ],
+   "fa": [
+    "دزدگیری که هیچ‌وقت صدا نمی‌ده یا خوش‌شانسه یا خراب. یه بار خودت امتحانش کن.",
+    "یه بار عمدا قدم رو خراب کن. اگه تست ساکت موند، خود تست خرابه."
+   ]
+  },
   "snapshot": {
    "en": [
     "A photo of your tidy room shows later what somebody moved. A photo of a messy room protects the mess.",
@@ -18,6 +98,26 @@
    "fa": [
     "عکس اتاق مرتبت بعدا نشون می‌ده کی چی رو جابه‌جا کرده. عکس اتاق شلوغ، شلوغی رو نگه می‌داره.",
     "قبل از اینکه بار اول دکمه رو بزنی خوب نگاه کن. بعدش دیگه همون عکس قانونه."
+   ]
+  },
+  "part-4": {
+   "en": [
+    "You move the aquarium with a cup, not with one big swing.",
+    "One cup, then count the fish. Then the next cup."
+   ],
+   "fa": [
+    "آب آکواریوم رو با لیوان جابه‌جا می‌کنی، نه با یه پرتاب بزرگ!",
+    "یه لیوان، بعد ماهی‌ها رو بشمر. بعد لیوان بعدی."
+   ]
+  },
+  "local-model": {
+   "en": [
+    "There are things you tell the friend in your kitchen and not the whole bus.",
+    "A model on your own machine is the kitchen. But whose secret is it? Ask that person first."
+   ],
+   "fa": [
+    "بعضی حرف‌ها رو توی آشپزخونه به رفیقت می‌گی، نه بلند توی اتوبوس.",
+    "مدل روی کامپیوتر خودت همون آشپزخونه‌ست. ولی راز مال کیه؟ اول از خودش اجازه بگیر."
    ]
   }
  },
