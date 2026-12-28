@@ -324,6 +324,16 @@
     "fa": "روز یا شب؟ من توی هر دو پلک می‌زنم."
    }
   ],
+  "sound": [
+   {
+    "en": "Press it and hear my voice. My aunt says it is very low.",
+    "fa": "بزن تا صدام رو بشنوی! خاله‌ام می‌گه خیلی بمه."
+   },
+   {
+    "en": "I hum like a teapot that has stories.",
+    "fa": "مثل قوری‌ای که خاطره داره، زمزمه می‌کنم."
+   }
+  ],
   "settings": [
    {
     "en": "Text, colours, sounds, and a bed for me.",

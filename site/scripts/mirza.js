@@ -3,7 +3,7 @@
 // ONE MIRZA, ONE PLACE. In the whole book he stands on the line at the bottom, and only there. His words, his buttons and his face are there too.
 // Nothing in a page may draw a second one. A picture, a terminal or a line of code that wants an explanation asks him: window.mirza.read(source, i).
 //
-//   mirza.talk(kind, words, { keys, stay })   says one thing. A weaker kind never interrupts a stronger one (see RANK)
+//   mirza.talk(kind, words, { keys, stay, hum })   says one thing. hum: the feeling he hums it with, when the sounds are on (MOODS in sound.js). A weaker kind never interrupts a stronger one (see RANK)
 //   mirza.hush(kind)                          ends it
 //   mirza.read(source, i)                     walks through code line by line: source = { el, all, words(i), light(i), off(), rect(i), feel(i) }
 //   mirza.feel(face, ms)  mirza.act(name)     a face (read, happy, worry, cross, think, sleepy) and a short movement (see ACTS)
@@ -86,7 +86,7 @@ addEventListener('DOMContentLoaded', () => {
   }
   // Snow, leaves, petals or drops fly up at his feet, only while he walks
   function kick(p, to) {
-    const t = performance.now(); if (still || !year.line || t - kicked < 90 || asleep() || airy.childElementCount > 26) return; kicked = t; const [shape, colours] = year.line.kick, x = fa() ? W * (1 - p) : W * p, dir = (fa() ? -1 : 1) * to; P.sound('step-' + window.SEASONS.now());
+    const t = performance.now(); if (still || !year.line || t - kicked < 90 || asleep() || airy.childElementCount > 26) return; kicked = t; const [shape, colours] = year.line.kick, x = fa() ? W * (1 - p) : W * p, dir = (fa() ? -1 : 1) * to;
     for (let i = 0; i < 2; i++) { const e = document.createElement('i'), px = 3 + Math.random() * 5, far = dir * (10 + Math.random() * 26), up = 9 + Math.random() * 17; e.className = 'bit'; e.innerHTML = `<svg viewBox="0 0 10 12" width="${px.toFixed(0)}">${shape}</svg>`; e.style.cssText = `left:${(x + dir * size * .4).toFixed(0)}px`; e.firstChild.style.fill = any(colours); airy.append(e); e.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(far * .55).toFixed(0)}px,${-up.toFixed(0)}px) rotate(120deg)`, opacity: 1, offset: .45 }, { transform: `translate(${far.toFixed(0)}px,3px) rotate(260deg)`, opacity: 0 }], { duration: 520 + Math.random() * 260, easing: 'ease-out' }).onfinish = () => e.remove(); }
   }
   function bar() {
@@ -115,20 +115,24 @@ addEventListener('DOMContentLoaded', () => {
     plain(text.slice(at)); return out;
   }
   const key = (text, run, cls = 'do') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = text; b.onclick = (e) => { e.stopPropagation(); asked(() => run(b)); }; return b; };
-  function talk(kind, content, { keys = [], stay = 0 } = {}) {
+  // What he does or says on his own may be heard once in two minutes, not more
+  let heard = -12e4, granted = null; const rare = () => { const t = performance.now(); if (t - heard < 12e4) return false; heard = t; return true; }, own = (...what) => { granted ??= rare(); if (granted) P.sound(...what); };
+  function talk(kind, content, { keys = [], stay = 0, hum = '' } = {}) {
     if (me.game && kind !== 'quiz' || voice && RANK[voice.kind] > RANK[kind] || asleep() && !asking && !ASKED.has(kind)) return false;
-    if (voice?.kind === 'read' && kind !== 'read') release(); clearTimeout(timer); const fresh = voice?.kind !== kind; voice = { kind, y: scrollY }; nap_(); if (kind !== 'card') idle_(); if (fresh && kind !== 'read' && kind !== 'hover') snd('open');
+    if (voice?.kind === 'read' && kind !== 'read') release(); clearTimeout(timer); const fresh = voice?.kind !== kind; voice = { kind, y: scrollY, hum }; nap_(); if (kind !== 'card') idle_();
     say.className = 'mz-say on'; say.dataset.kind = kind; say.style.width = say.style.maxWidth = ''; sizes = null; words.replaceChildren(...(Array.isArray(content) ? content : rich(content))); [...words.querySelectorAll('a.big')].slice(1).forEach((a) => a.replaceWith(a.textContent)); words.scrollTop = 0; if (kind !== 'read' || fresh) picks.replaceChildren(...keys);
+    // Most of his sentences are silent. He hums where he feels something, and quieter when nobody asked
+    const asked_ = asking || ASKED.has(kind); if (hum && (asked_ || rare())) P.sound('say', words.textContent, hum, asked_ ? .32 : .2);
     place(); if (stay) timer = setTimeout(function end() { if (say.matches(':hover, :focus-within')) { timer = setTimeout(end, 1500); return; } hush(kind); }, stay); return true;
   }
   function release() { const f = follow; follow = null; f?.off(); hero.dataset.face === 'read' && feel(''); }
   function hush(kind) {
-    if (!voice || kind && !same(kind)) return; clearTimeout(timer); const was = voice; voice = null; if (was.kind === 'read') release(); say.classList.remove('on'); picks.replaceChildren(); if (ASKED.has(was.kind)) snd('shut'); life('hush', was.kind); nap_(); settle();
+    if (!voice || kind && !same(kind)) return; clearTimeout(timer); const was = voice; voice = null; if (was.kind === 'read') release(); say.classList.remove('on'); picks.replaceChildren(); if (was.hum) P.sound('hush'); life('hush', was.kind); nap_(); settle();
   }
   /* ---------- The small buttons on his card: sound, sleep, a surprise, the settings ---------- */
   const SIGN = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const speaker = '<path d="M4 9.500H7.500L12 5.500V18.500L7.500 14.500H4Z"/>', SMALL = {
-    sound: () => { const on = P.choice('sound') === 'on'; return [SIGN(speaker + (on ? '<path d="M15.500 9Q17.500 12 15.500 15M18.200 6.500Q21.800 12 18.200 17.500"/>' : '<path d="M16 9.500L21 14.500M21 9.500L16 14.500"/>')), on ? tr('Sound off', 'بی‌صدا') : tr('Sound on', 'با صدا'), on]; },
+  const SMALL = {
+    sound: () => { const on = P.choice('sound') === 'on'; return [on ? P.ICON.loud : P.ICON.silent, on ? tr('Sound off', 'بی‌صدا') : tr('Sound on', 'با صدا'), on]; },
     sleep: () => asleep() ? [SIGN('<circle cx="12" cy="12" r="4"/><path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.600 5.600L7 7M17 17L18.400 18.400M18.400 5.600L17 7M7 17L5.600 18.400"/>'), tr('Wake him up', 'بیدارش کن')] : [SIGN('<path d="M13 4H20L13 11H20M4 11H10L4 17.500H10"/>'), tr('Let him sleep', 'بخوابونش')],
     surprise: () => [SIGN('<rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500V8.600M15.500 15.500V15.600M12 12V12.100M15.500 8.500V8.600M8.500 15.500V15.600" stroke-width="2.600"/>'), tr('Surprise me', 'غافلگیرم کن')],
     settings: () => [P.ICON.settings, tr('Settings', 'تنظیمات')],
@@ -225,12 +229,12 @@ addEventListener('DOMContentLoaded', () => {
   };
   const hold = (shape, frames, ms) => { prop.innerHTML = shape; return spin_(prop, frames, ms); };
   // What he does in one season only is drawn in seasons.js. It borrows his body: hold (something in his hand), spin (move a part), after (a moment later, if he still does it)
-  Object.assign(ACTS, window.SEASONS.acts({ hold, spin: spin_, T: T_, svg, lip, eyes, wear, prop, hop, feel, sound: P.sound, face: (d) => { me.face = d; wake(); }, wave: (on) => hero.classList.toggle('waving', on), after: (name, ms, run) => setTimeout(() => { if (hero.dataset.act === name) run(); }, ms) }));
+  Object.assign(ACTS, window.SEASONS.acts({ hold, spin: spin_, T: T_, svg, lip, eyes, wear, prop, hop, feel, sound: own, face: (d) => { me.face = d; wake(); }, wave: (on) => hero.classList.toggle('waving', on), after: (name, ms, run) => setTimeout(() => { if (hero.dataset.act === name) run(); }, ms) }));
   let warm = 0; const pick = (name) => name === 'warm' ? year.warm?.[warm++ % year.warm.length] : name === 'season' ? any(year.acts || ['hop']) : name;
-  const RING = { hop: 'hop', no: 'no', sip: 'sip', sneeze: 'sneeze', yawn: 'yawn', copter: 'copter', cheer: 'glad', flip: 'lift' };
+  const RING = { sip: 'slurp', sneeze: 'sneeze' };
   const free = () => ready && !frame && !me.game && !me.held && !me.fall && !voice && !document.hidden && !hero.hidden;
   function stop() { for (const a of mine) a.cancel(); mine = []; }
-  function act(name) { name = pick(name); if (RING[name] && voice?.kind !== 'quiz') snd(RING[name]); if (still || !ACTS[name] || me.held || me.fall || asleep() && !voice) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
+  function act(name) { name = pick(name); granted = asking || null; if (still || !ACTS[name] || me.held || me.fall || asleep() && !voice) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; if (RING[name]) own(RING[name]); go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
   function live() { // choose the next act. More on the first page, few and small beside a text
     clearTimeout(next); if (still || asleep()) return; const late = PAGE.classList.contains('mz-late'), rest = home ? 2600 + Math.random() * 2600 : 13000 + Math.random() * 14000;
     next = setTimeout(() => {
@@ -258,7 +262,7 @@ addEventListener('DOMContentLoaded', () => {
       e.animate([{ transform: 'translate(0,-10px)', opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${(drift * .7).toFixed(0)}px,${(tall * .6).toFixed(0)}px) rotate(${(turn * .6).toFixed(0)}deg)`, offset: .6 }, { opacity: 1, offset: .85 }, { transform: `translate(${drift.toFixed(0)}px,${tall}px) rotate(${turn.toFixed(0)}deg)`, opacity: 0 }], { duration: 3600 + Math.random() * 3200, delay: Math.random() * 2600, fill: 'backwards', easing: 'linear' }).onfinish = () => e.remove();
     }
   }
-  stand.addEventListener('click', (e) => { e.stopPropagation(); if (me.game) return; flurry(); snd(window.SEASONS.now()); asked(() => life('season')); });
+  stand.addEventListener('click', (e) => { e.stopPropagation(); if (me.game) return; flurry(); if (window.SEASONS.now() === 'christmas') snd('bells'); asked(() => life('season')); });
 
   /* ---------- His faces ---------- */
   let faced = 0;
@@ -304,7 +308,7 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ---------- What the other scripts may ask of him ---------- */
   let life = () => {}; const cue = (text) => { if (asleep()) text = ''; ask.classList.toggle('cue', !!text); ask.textContent = text || tr('Explain', 'ساده بگو'); };
-  window.mirza = { talk, hush, read, card, feel, act, look, cue, tray, asked, flurry, snd, section, note, rich, key, still, home, page, fa, tr, num, any, TRICKS, trick: (i) => { snd('lift'); TRICKS[i % TRICKS.length][0](svg); return TRICKS[i % TRICKS.length][fa() ? 2 : 1]; }, hop, wide: () => !FLOW.matches,
+  window.mirza = { talk, hush, read, card, feel, act, look, cue, tray, asked, flurry, snd, section, note, rich, key, still, home, page, fa, tr, num, any, TRICKS, trick: (i) => { TRICKS[i % TRICKS.length][0](svg); return TRICKS[i % TRICKS.length][fa() ? 2 : 1]; }, hop, wide: () => !FLOW.matches,
     get asleep() { return asleep(); }, get voice() { return voice?.kind || ''; }, get playing() { return me.game; }, get busy() { return me.held || !!me.fall || me.game; }, get at() { return clamp(scrollY / long); }, get seen() { return heads.filter(([, , , , y]) => y - scrollY < H * .72).length; }, get heads() { return heads.map(([, , name, id, y]) => ({ name, id, y })); }, onlife(run) { life = run; }, measure };
 
   /* ---------- The games live in games.js and borrow his body and his voice ---------- */
@@ -322,7 +326,7 @@ addEventListener('DOMContentLoaded', () => {
   FLOW.addEventListener('change', () => { hush(); ready = false; measure(); }); addEventListener('resize', measure); window.visualViewport?.addEventListener('resize', settle); addEventListener('pageshow', settle); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
   addEventListener('patoq:choice', ({ detail: { what } }) => {
     if (what === 'season') { dress(); flurry(); live(); }
-    if (what === 'sound') P.sound(window.SEASONS.now() === 'christmas' ? 'christmas' : 'wake'); // in December his first word is ho ho ho
+    if (what === 'sound') P.sound('say', tr('Do, re, mi!', 'دو، ر، می!'), 'joy'); // so you hear at once that it is on
     if (what === 'sleep') { P.sound(asleep() ? 'sleep' : 'wake'); if (asleep()) { hush(); stop(); cue(''); feel(''); } nap_(); goal = spot(); wake(); live(); }
     const old = say.querySelector('.tray'); if (old) { const at = document.activeElement?.dataset?.small, fresh = tray(); old.replaceWith(fresh); fresh.querySelector(`[data-small="${at}"]`)?.focus({ preventScroll: true }); }
   });

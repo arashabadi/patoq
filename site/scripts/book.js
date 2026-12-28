@@ -24,7 +24,7 @@
   // A part of the site that most pages never need comes when somebody asks for it: the settings, the sounds
   const loaded = {}, load_ = (file) => loaded[file] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${ROOT}assets/${file}.js`; s.onload = ok; s.onerror = () => { delete loaded[file]; no(); }; document.head.append(s); });
   // Silent for everybody until a reader turns the sounds on. Until then not one byte of them is loaded
-  let rang = 0; const sound = (...what) => { if (choice('sound') !== 'on') return; rang = performance.now(); load_('sound').then(() => window.PLAY(...what)).catch(() => { /* no net: no sound */ }); };
+  const sound = (...what) => { if (choice('sound') === 'on') load_('sound').then(() => window.PLAY(...what)).catch(() => { /* no net: no sound */ }); };
   // Something is pulled: the note goes with it, one for each small step and not for every pixel
   const pulled = new WeakMap(), slide = (at, v) => { const q = Math.round(v * 14); if (pulled.get(at) !== q) { pulled.set(at, q); sound('slide', q / 14); } };
   const settings = (at) => load_('settings').then(() => window.openSettings(at)).catch(() => { /* no net */ });
@@ -54,19 +54,24 @@
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9a10.3 10.3 0 0 0-3.25 20.07c.51.1.7-.22.7-.49v-1.73c-2.87.62-3.47-1.38-3.47-1.38-.47-1.19-1.15-1.51-1.15-1.51-.93-.64.07-.62.07-.62 1.04.07 1.58 1.06 1.58 1.06.92 1.58 2.42 1.12 3.01.86.09-.67.36-1.12.65-1.38-2.29-.26-4.69-1.14-4.69-5.09 0-1.13.4-2.05 1.06-2.77-.11-.26-.46-1.31.1-2.73 0 0 .86-.28 2.83 1.06a9.8 9.8 0 0 1 5.15 0c1.97-1.34 2.83-1.06 2.83-1.06.56 1.42.21 2.47.1 2.73.66.72 1.06 1.64 1.06 2.77 0 3.96-2.41 4.83-4.71 5.08.37.32.7.95.7 1.91v2.83c0 .27.18.6.71.49A10.3 10.3 0 0 0 12 1.9Z"/></svg>',
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10.500l5 5 5-5M4 20h16"/></svg>',
     settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.9"/><circle cx="9" cy="17" r="2.9"/></svg>',
+    loud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500H7.500L12 5.500V18.500L7.500 14.500H4ZM15.500 9Q17.500 12 15.500 15M18.200 6.500Q21.800 12 18.200 17.500"/></svg>',
+    silent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500H7.500L12 5.500V18.500L7.500 14.500H4ZM16 9.500L21 14.500M21 9.500L16 14.500"/></svg>',
     day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>',
   };
   // The version stands beside the name. It is read from book-head.html
   const VERSION = $('meta[name="patoq-version"]')?.content || '';
   const edition = (l) => VERSION && `<small class="bk-version" dir="ltr" lang="${l}">${l === 'fa' ? VERSION.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]) : `v${VERSION}`}</small>`;
   document.querySelectorAll('#home .open-words h1 > span').forEach((e) => e.insertAdjacentHTML('beforeend', ` ${edition(e.lang)}`));
+  // The sign shows how it is now: with sounds or silent
+  const loud = () => choice('sound') === 'on', earName = () => loud() ? tr('Turn the sounds off', 'صدا رو قطع کن') : tr('Turn the sounds on', 'صدا رو روشن کن'), ear = () => ICON[loud() ? 'loud' : 'silent'];
+  addEventListener('patoq:choice', ({ detail: { what } }) => { if (what === 'sound') head.querySelectorAll('[data-sound]').forEach((b) => { const small = b.matches('.bk-icon'); b.innerHTML = ear() + (small ? '' : earName()); if (small) { b.title = earName(); b.setAttribute('aria-label', earName()); } }); });
   function drawHead() {
     const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`, pages = [['learning-map.html', tr('Questions', 'سوال‌ها')], ['additional-resources.html', tr('Library', 'کتابخونه')], ['about.html', tr('About', 'درباره')]].map(([to, text]) => link(to, text, here === to)).join('');
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr'; const dayNight = theme === 'night' ? tr('Light colours', 'رنگ روشن') : tr('Dark colours', 'رنگ تاریک');
     head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خونه')}"><b lang="fa">پاتوق</b><span>PATOQ</span>${edition(lang)}</a>
 <nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}</nav>
-<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon bk-get" data-download aria-haspopup="dialog" title="${getName()}" aria-label="${getName()}">${ICON.download}</button><button type="button" class="bk-icon" data-theme-switch title="${dayNight}" aria-label="${dayNight}">${ICON[theme]}</button><button type="button" class="bk-icon bk-set" data-settings aria-haspopup="dialog" title="${tr('Settings', 'تنظیمات')}" aria-label="${tr('Settings', 'تنظیمات')}">${ICON.settings}</button><button type="button" class="bk-icon bk-burger" data-menu aria-expanded="false" aria-controls="bk-menu" aria-label="${tr('Menu', 'منو')}">${ICON.menu}</button></div>
-<nav class="bk-menu" id="bk-menu" aria-label="${tr('Menu', 'منو')}" hidden><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}<a href="${GITHUB}" target="_blank" rel="noopener">${ICON.github}${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}</a><button type="button" data-download aria-haspopup="dialog">${ICON.download}<span>${getName()}</span></button><button type="button" data-theme-switch>${ICON[theme]}${dayNight}</button><button type="button" data-settings aria-haspopup="dialog">${ICON.settings}${tr('Settings', 'تنظیمات')}</button></nav>`;
+<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon bk-get" data-download aria-haspopup="dialog" title="${getName()}" aria-label="${getName()}">${ICON.download}</button><button type="button" class="bk-icon" data-theme-switch title="${dayNight}" aria-label="${dayNight}">${ICON[theme]}</button><button type="button" class="bk-icon" data-sound title="${earName()}" aria-label="${earName()}">${ear()}</button><button type="button" class="bk-icon bk-set" data-settings aria-haspopup="dialog" title="${tr('Settings', 'تنظیمات')}" aria-label="${tr('Settings', 'تنظیمات')}">${ICON.settings}</button><button type="button" class="bk-icon bk-burger" data-menu aria-expanded="false" aria-controls="bk-menu" aria-label="${tr('Menu', 'منو')}">${ICON.menu}</button></div>
+<nav class="bk-menu" id="bk-menu" aria-label="${tr('Menu', 'منو')}" hidden><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}<a href="${GITHUB}" target="_blank" rel="noopener">${ICON.github}${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}</a><button type="button" data-download aria-haspopup="dialog">${ICON.download}<span>${getName()}</span></button><button type="button" data-theme-switch>${ICON[theme]}${dayNight}</button><button type="button" data-sound>${ear()}${earName()}</button><button type="button" data-settings aria-haspopup="dialog">${ICON.settings}${tr('Settings', 'تنظیمات')}</button></nav>`;
   }
   // Another size moves every line, so the line you were reading is put back where it was
   function resize(to) {
@@ -82,6 +87,7 @@
     if ('settings' in b.dataset) { menu(false); settings(); } if ('download' in b.dataset) { menu(false); download(); } if ('menu' in b.dataset) menu($('.bk-menu', head).hidden);
     if ('contents' in b.dataset) { menu(false); openContents(b.closest('.bk-menu') ? $('[data-menu]', head) : b); } if ('find' in b.dataset) openContents(b, true);
     if ('themeSwitch' in b.dataset) { const inside = !!b.closest('.bk-menu'); choose('colours', theme === 'night' ? 'day' : 'night'); /* dark for everybody. Only a press changes it */ menu(inside); $(`${inside ? '.bk-menu' : '.bk-tools'} [data-theme-switch]`, head).focus({ preventScroll: true }); }
+    if ('sound' in b.dataset) choose('sound', loud() ? 'off' : 'on');
     if ('language' in b.dataset) { speak(lang === 'fa' ? 'en' : 'fa'); $('[data-language]', head).focus({ preventScroll: true }); }
   });
 
@@ -89,14 +95,7 @@
   // A page turns: a link of the book is pressed
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin && a.pathname !== location.pathname && /\.html$|\/$/.test(a.pathname)) sound('page'); });
 
-  // Every other press and pull of the book, in one place. A press that already had a sound of its own (a line of code, a game, Mirza, a link) gets no second one
-  document.addEventListener('click', (e) => {
-    if (choice('sound') !== 'on' || performance.now() - rang < 60) return; const b = e.target.closest?.('button, summary, [data-task], [data-route]'); if (!b || b.matches('.bk-close')) return;
-    const opens = b.matches('summary') ? !b.parentElement.open : b.matches('.larger') ? !!b.closest('.big') : b.matches('[data-menu]') ? !$('.bk-menu', head).hidden : b.matches('.watch, [data-settings], [data-download], [data-contents], [data-find], [data-task]') || null;
-    sound(opens === null ? 'tick' : opens ? 'open' : 'shut');
-  });
-  document.addEventListener('close', () => sound('shut'), true); // a window closes, by a button or by Escape
-  document.addEventListener('change', (e) => { if (e.target.matches('select, [type="radio"], [type="checkbox"]')) sound('tick'); });
+  // A number that is pulled, anywhere in the book. An ordinary press makes no sound: see “Sounds” in AGENTS.md
   document.addEventListener('input', (e) => { const i = e.target; if (i.type === 'range') slide(i, (i.value - i.min) / (i.max - i.min)); });
 
   // The small copy sign on a block of commands. What a program printed needs none (book.css)

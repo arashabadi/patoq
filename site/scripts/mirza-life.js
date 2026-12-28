@@ -24,7 +24,9 @@ addEventListener('mirza:ready', () => {
   /* ---------- His words for a moment ---------- */
   const said = {}; let lastTalk = 0, dare = null; // dare: what the next press on him does, because he has just offered it
   function line(name, fill = {}) { const list = WORDS[name] || []; if (!list.length) return ''; const old = said[name] ?? -1, i = list.length > 1 ? (old < 0 ? Math.floor(Math.random() * list.length) : (old + 1) % list.length) : 0; said[name] = i; return list[i][fa() ? 1 : 0].replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''); }
-  const one = (name, { kind = 'news', fill, keys, stay = 5500 } = {}) => { const ok = m.talk(kind, line(name, fill), { keys, stay }); if (ok) lastTalk = now(); return ok; };
+  // The moments he hums, and how he feels in them. Every other sentence is only written
+  const HUMS = { hello: 'warm', 'welcome-back': 'joy', 'long-time': 'warm', back: 'warm', forgot: 'warm', remembers: 'joy', online: 'joy', offline: 'sad', late: 'sleepy', tickle: 'laugh', enough: 'cross', 'poked-game': 'cross', 'the-end': 'joy' };
+  const one = (name, { kind = 'news', fill, keys, stay = 5500 } = {}) => { const ok = m.talk(kind, line(name, fill), { keys, stay, hum: HUMS[name] || (name.startsWith('season-') ? 'joy' : '') }); if (ok) lastTalk = now(); return ok; };
   // On his own: only where his strip of the ground is free, only when nothing else is open
   const room = () => !m.asleep && m.wide() && !m.voice && !m.busy && !document.hidden && !document.activeElement?.matches('input, textarea') && !document.querySelector('dialog[open], .bk-menu:not([hidden])');
   const aside = (name, o = {}, gap = 45e3) => room() && now() - lastTalk > gap && one(name, o);
@@ -42,7 +44,7 @@ addEventListener('mirza:ready', () => {
     ['language', 'offer-language', () => [does(tr('فارسی', 'English'), () => P.speak(fa() ? 'en' : 'fa'))], '[data-language]'],
     ['light', () => dark() ? 'offer-light' : 'offer-dark', () => [does(dark() ? tr('Make it light', 'روشنش کن') : tr('Make it dark', 'تاریکش کن'), () => P.choose('colours', dark() ? 'day' : 'night'))], '[data-theme-switch]'],
     ['size', 'offer-size', sizes, '[data-settings]'],
-    ['sound', () => P.choice('sound') === 'on' ? 'sound-off' : 'offer-sound', () => [does(P.choice('sound') === 'on' ? tr('Quiet, please', 'ساکت شو') : tr('Let me hear', 'بذار بشنوم'), () => P.choose('sound', P.choice('sound') === 'on' ? 'off' : 'on'))], '[data-settings]'],
+    ['sound', () => P.choice('sound') === 'on' ? 'sound-off' : 'offer-sound', () => [does(P.choice('sound') === 'on' ? tr('Quiet, please', 'ساکت شو') : tr('Let me hear', 'بذار بشنوم'), () => P.choose('sound', P.choice('sound') === 'on' ? 'off' : 'on'))], '[data-sound]'],
     ['memory', () => mem.off ? 'memory-off' : 'memory', memory],
     ['me', 'offer-me', () => []],
   ];
@@ -79,7 +81,7 @@ addEventListener('mirza:ready', () => {
     if (screens > 4 && dt / screens < 2600) bored('skim'); if (Math.abs(screens) > 1 || dt > 2e4) { slowY = y; slowT = now(); }
     if (start()) { if (!greeted) later(hello, home ? 500 : 1500); else if (home && !m.voice) later(hello, 5000); return; }
     clearTimeout(soon); if (home) return;
-    if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); if (window.SEASONS.now() === 'christmas' && !merry()) P.sound('christmas'); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000 }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
+    if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000, hum: 'joy' }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
     if (ended) { ended = false; dare = null; m.cue(''); }
     const id = m.section(), i = NAMES().findIndex((h) => h.id === id); if (id === part) return; part = id; since = now(); clearTimeout(jokeAt); clearTimeout(handAt); if (!id) return;
     remember((q) => { q.at = { page, id, i, name: NAMES()[i]?.name || '' }; }); if (!m.voice) m.hop(1, 6);
@@ -107,7 +109,7 @@ addEventListener('mirza:ready', () => {
     if (home && pokes < 6 || home && !quick) { m.act('hop'); offer(OFFERS[turn++ % (OFFERS.length - 1)], true); return; }
     const p = pokes % 6;
     if (p === 0 && open !== 'card') { if (ended) { theEnd(); return; } if (m.card()) { m.act('hop'); m.feel('read', 4000); return; } }
-    if (p === 1 || p === 0) { const joke = JOKES[part] || JOKES.hello; if (joke) { m.feel('glad', 4000); m.act('lean'); m.talk('card', joke[fa() ? 1 : 0], { stay: 6500 }); return; } }
+    if (p === 1 || p === 0) { const joke = JOKES[part] || JOKES.hello; if (joke) { m.feel('glad', 4000); m.act('lean'); m.talk('card', joke[fa() ? 1 : 0], { stay: 6500, hum: 'laugh' }); return; } }
     if (p === 2) { m.talk('card', m.trick(turn++), { stay: 5000 }); return; }
     if (p === 3) { m.feel('glad', 3500); m.act('no'); one('tickle', { kind: 'card', stay: 5000 }); return; }
     if (p === 4) { m.feel('cross', 5000); m.act('no'); one('enough', { kind: 'card', stay: 5000 }); return; }
@@ -116,13 +118,13 @@ addEventListener('mirza:ready', () => {
 
   // “Surprise me”: a joke of this place, a trick, a word about the season, a game. Always something else
   let next = 0; function surprise() {
-    const list = [() => { const joke = JOKES[part] || JOKES.hello; if (!joke) return false; m.feel('glad', 4000); m.act('lean'); return m.talk('card', joke[fa() ? 1 : 0], { stay: 7000 }); }, () => m.talk('card', m.trick(turn++), { stay: 6000 }), () => { if (!season()) return false; m.flurry(); m.act('season'); return one(season(), { kind: 'card', stay: 7000 }); }, () => m.game && one('poked-game', { kind: 'card', stay: 9000, keys: [does(m.gameName?.() || tr('Play', 'بازی کنیم'), m.game)] })];
+    const list = [() => { const joke = JOKES[part] || JOKES.hello; if (!joke) return false; m.feel('glad', 4000); m.act('lean'); return m.talk('card', joke[fa() ? 1 : 0], { stay: 7000, hum: 'laugh' }); }, () => m.talk('card', m.trick(turn++), { stay: 6000 }), () => { if (!season()) return false; m.flurry(); m.act('season'); return one(season(), { kind: 'card', stay: 7000 }); }, () => m.game && one('poked-game', { kind: 'card', stay: 9000, keys: [does(m.gameName?.() || tr('Play', 'بازی کنیم'), m.game)] })];
     for (let i = 0; i < list.length; i++) if (list[next++ % list.length]()) return;
   }
 
   /* ---------- On the first page he has a word for everything the pointer touches ---------- */
   // The words are in book/0-home/1-index/mirza.json (`hover`), by address, by section or by name. A finger has no pointer: there he waits to be pressed
-  const NAMED = [['.watch', 'film'], ['.art', 'photo'], ['.open-words', 'title'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs'], ['[data-find]', 'search'], ['[data-language]', 'language'], ['[data-theme-switch]', 'colours'], ['[data-settings]', 'settings'], ['[data-download]', 'download'], ['[data-contents]', 'contents'], ['.bk-github', 'github'], ['.bk-brand', 'brand']], HOVER = window.HOVER?.[page] || {};
+  const NAMED = [['.watch', 'film'], ['.art', 'photo'], ['.open-words', 'title'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs'], ['[data-find]', 'search'], ['[data-language]', 'language'], ['[data-theme-switch]', 'colours'], ['[data-sound]', 'sound'], ['[data-settings]', 'settings'], ['[data-download]', 'download'], ['[data-contents]', 'contents'], ['.bk-github', 'github'], ['.bk-brand', 'brand']], HOVER = window.HOVER?.[page] || {};
   if (home && matchMedia('(hover: hover)').matches) {
     const nameOf = (e) => { for (const [q, id] of NAMED) if (e.closest(q)) return id; const a = e.closest('a[href]'); if (a) { const at = a.hash.slice(1), file = a.pathname.split('/').pop().replace('.html', ''); return HOVER[at] ? at : file; } return e.closest('h2, .lead') ? 'part-' + (e.closest('.part')?.id || '') : ''; };
     let over = '', wait = 0; const count = {};
@@ -137,7 +139,6 @@ addEventListener('mirza:ready', () => {
   }
 
   /* ---------- What else he notices ---------- */
-  const merry = () => { try { const was = sessionStorage.getItem('patoq-merry'); sessionStorage.setItem('patoq-merry', '1'); return was; } catch { return true; } }; // “ho ho ho” is rare: once in a visit at the end of a page, and when somebody presses the tree or turns the sounds on
   const noticed = (id) => { if (m.wide() || home) setTimeout(() => { if (!m.voice && !document.querySelector('dialog[open]')) one(id, { stay: 4500 }); }, 300); if (home) later(hello, 12e3); };
   let spoke = PAGE.lang; addEventListener('patoq:change', () => { night(); if (PAGE.lang === spoke) return; spoke = PAGE.lang; m.act('hop'); learn('language'); noticed('to-language'); });
   addEventListener('patoq:choice', ({ detail: { what, to } }) => { if (what === 'colours') m.feel(to === 'day' ? 'glad' : 'sleepy', 2500); if (what === 'colours' || what === 'size') { m.act('hop'); noticed('to-' + to); } if (what === 'sound') noticed('to-sound-' + to); if (what === 'sleep' && to === 'awake') { m.act('yawn'); noticed('awake'); } if (what === 'season' && season()) noticed(season()); });
@@ -146,7 +147,7 @@ addEventListener('mirza:ready', () => {
   addEventListener('offline', () => { m.feel('fret', 5000); aside('offline', {}, 0); }); addEventListener('online', () => { m.feel('glad', 4000); aside('online', {}, 0); });
   // A kept book has a newer version: he says it once, and the sign for the download shines
   let toldOf = ''; const newer = (again_ = 0) => { const v = P.news?.version; if (!v || mem.news === v || toldOf === v) return; if (aside('newer', { stay: 8000 }, 0)) { toldOf = v; shine('[data-download]'); remember((q) => { q.news = v; }); } else if (again_ < 5) setTimeout(newer, 7000, again_ + 1); /* he is just saying something else */ }; addEventListener('patoq:news', () => setTimeout(newer, 4000));
-  addEventListener('mirza:feel', (e) => { if (m.playing) return; m.feel(e.detail, 3200); m.act(e.detail === 'fret' ? 'no' : 'hop'); }); // a terminal tells him how it went
+  addEventListener('mirza:feel', (e) => { if (m.playing) return; if (e.detail === 'fret') P.sound('no'); m.feel(e.detail, 3200); m.act(e.detail === 'fret' ? 'no' : 'hop'); }); // a terminal tells him how it went
   document.querySelector('.bk-head [data-find]')?.addEventListener('click', () => m.feel('read', 2500));
   function night() { const h = new Date().getHours(), late = (h >= 23 || h < 5) && dark(); PAGE.classList.toggle('mz-late', late); return late; }
   if (night() && !home) setTimeout(() => { if (now() - (before.late || 0) > DAY / 2 && aside('late', {}, 0)) { m.act('yawn'); remember((q) => { q.late = now(); }); } }, 8 * MIN);

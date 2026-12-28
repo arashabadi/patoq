@@ -4,13 +4,15 @@ The same history, in English and Persian, is at the end of the page [About](http
 
 ## 1.8.1, 28 December 2026
 
-- With the sounds on, everything you press or pull now answers: the pictures of the lessons, the practice terminals, the numbers in the deep part on optimal transport, windows, menus and buttons. Before this only Mirza, the games, the code and the formulas did. Sounds are still off until you turn them on, and still no file.
+- Fewer sounds, and each one says something. New: the pictures of the lessons and the numbers in the deep part on optimal transport answer when you pull them, and a command that fails is heard. Gone: his steps, and the sounds of windows and small acts. They are still off until you turn them on, and still no file.
 - A book you keep on your device tells you when a newer version is here: the download sign lights up, Mirza says it once, and you decide. “Update” brings only what changed. You can also look yourself, in the same window.
 - The download window now speaks to every phone, not only to the iPhone, and says what to do when the browser inside another app cannot keep the book. “To build with us” is just Fork and GitHub.
+- Mirza has a voice. With the sounds on he now and then hums a sentence, low and warm, like the old man of a coffee house: a greeting, a joke, the end of a page. Each feeling has its own tune. It is made of code, not of a file. His “ho ho ho” is gone.
+- Sounds on or off now has its own sign at the top, beside day and night, and in the menu on a phone.
 - The way behind Mirza is clean now: one thin line of gold in every season, instead of a thick band that looked like water.
 - The history on the page About shows the last three versions. The older ones fade away under them, and one button opens them all.
 - In the Nextflow terminal Mirza now also hears how your command went, as he did in the other terminals.
-- For contributors: `book.js` hears every press and pull in one place, so a new button or slider needs nothing. `check-pages.cjs` tries it with the sounds on and off.
+- For contributors: AGENTS.md says when a sound is worth it, and the whole list stands in one place in `sound.js`. `check-pages.cjs` tries them on and off.
 
 ## 1.8.0, 28 December 2026
 

@@ -28,4 +28,4 @@ Without the internet: the living book as [one ZIP file](https://arashabadi.githu
 
 ## Licence
 
-The book is shared under the [MIT License](LICENSE), except the four Nextflow lessons in [`book/3-nextflow/`](book/3-nextflow/LICENSE.md) and their terminal, `site/terminals/nextflow.js` and `site/terminals/nf-labs.js`: these are under CC BY-NC-SA 4.0, like the course they come from.
+The book is shared under the [MIT License](LICENSE), except the four Nextflow lessons in [`book/3-nextflow/`](book/3-nextflow/LICENSE.md) and their terminal, `site/terminals/nextflow.js` and `site/terminals/nf-labs.js`: these are under CC BY-NC-SA 4.0, like the course they come from. The way Mirza hums (`site/scripts/sound.js`) follows [bibibobo](https://github.com/hakihakii/bibibobo) by hakihakii, MIT License.

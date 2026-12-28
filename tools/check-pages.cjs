@@ -68,7 +68,7 @@ async function senses(browser, lang, width, height) {
   want('asleep he talks on his own', await page.evaluate(() => !['news', 'joke', 'offer', 'hover'].some((kind) => window.mirza.talk(kind, 'x')))); want('asleep he does not answer', await page.evaluate(() => window.mirza.asked(() => window.mirza.card()))); await context.close();
 }
 
-// With the sounds on, everything a reader presses or pulls answers, also in the pictures and the terminals. With the sounds off nothing does
+// With the sounds on, what is pulled or goes wrong answers, and an ordinary press does not. With the sounds off nothing does
 async function sounds(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await context.newPage(); page.on('pageerror', (e) => faults.push(`sounds: ${e.message}`));
   await page.addInitScript(() => { window.rung = []; let real; Object.defineProperty(window, 'PLAY', { get: () => real && ((...a) => { window.rung.push(a[0]); real(...a); }), set: (f) => { real = f; } }); });
@@ -78,11 +78,13 @@ async function sounds(browser) {
   const pull = async (q) => { const r = await page.locator(q).first().boundingBox(); await page.mouse.move(r.x + r.width * .3, r.y + r.height * .5); await page.mouse.down(); await page.mouse.move(r.x + r.width * .7, r.y + r.height * .5, { steps: 6 }); await page.mouse.up(); };
   const PICTURE = '.scene-pic:not(.steps) svg';
   await open('en/mathematics_fundamentals.html', true); await middle(PICTURE); await rings('a picture that is pulled', () => pull(PICTURE), ['slide']); await middle('.formula input[type="range"]'); await rings('a number of a formula', () => pull('.formula input[type="range"]'), ['slide']);
-  await rings('the settings', () => page.click('.bk-tools [data-settings]'), ['open']); await rings('a choice', () => page.click('#bk-settings [data-choose="size"][value="large"]'), ['tick', 'hop']); await rings('a window that closes', () => page.click('#bk-settings .bk-close'), ['shut']);
-  await open('en/terminal.html', true); await middle('.bench-view .tries button'); await rings('a command in the terminal', () => page.locator('.bench-view .tries button').first().click(), ['tick', 'hop', 'no']);
+  await rings('a window', () => page.click('.bk-tools [data-settings]')); await rings('an ordinary choice', () => page.click('#bk-settings [data-choose="size"][value="large"]')); await rings('a window that closes', () => page.click('#bk-settings .bk-close')); await rings('scrolling', () => page.mouse.wheel(0, 900));
+  await open('en/terminal.html', true); await middle('.bench-view form input'); await page.fill('.bench-view form input', 'nonsense'); await rings('a wrong command', () => page.press('.bench-view form input', 'Enter'), ['no']);
   await open('en/nextflow-run.html', true); await middle('.bench-view form input'); await page.fill('.bench-view form input', 'nextflow nonsense'); await rings('a wrong Nextflow command', async () => { await page.press('.bench-view form input', 'Enter'); await sleep(1500); }, ['no']);
   await open('en/optimal-transport.html', true); await page.evaluate(() => { for (let d = document.querySelector('.deep-range'); d; d = d.parentElement?.closest('details')) d.open = true; }); await middle('.deep-range input'); await rings('a number in the deep part', () => pull('.deep-range input'), ['slide']);
-  await open('en/mathematics_fundamentals.html', false); await middle(PICTURE); await rings('a silent picture', () => pull(PICTURE)); await rings('a silent window', () => page.click('.bk-tools [data-settings]')); await context.close();
+  await open('en/mathematics_fundamentals.html', false); await rings('the sign for the sounds at the top', () => page.click('.bk-tools [data-sound]'), ['say']); await rings('a joke of Mirza', () => page.evaluate(() => window.mirza.talk('card', 'Hihi! That tickles.', { hum: 'laugh' })), ['say']); await rings('a joke that is closed', () => page.evaluate(() => window.mirza.hush()), ['hush']);
+  if (await page.evaluate(() => { window.rung.length = 0; window.mirza.talk('news', 'Only a sentence.'); return window.rung.includes('say'); })) faults.push('sounds: he hums a sentence without a feeling'); await page.evaluate(() => window.mirza.hush()); await page.click('.bk-tools [data-sound]');
+  if (await page.evaluate(() => window.patoq.choice('sound')) !== 'off') faults.push('sounds: the sign at the top does not turn them off'); await rings('Mirza who is pressed without sounds', () => page.evaluate(() => document.querySelector('.mz').click())); await page.evaluate(() => window.mirza.hush()); await middle(PICTURE); await rings('a silent picture', () => pull(PICTURE)); await rings('a silent window', () => page.click('.bk-tools [data-settings]')); await context.close();
 }
 
 // “Keep it on this device”: nothing is installed before somebody presses it, then every page opens without the internet, and one press takes it away
