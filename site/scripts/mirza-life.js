@@ -4,56 +4,62 @@
 // Three rules keep him from being annoying:
 //   1. While you read he is quiet. On his own he speaks only when the page has stood still for a while, at most once in 45 seconds, and scrolling ends it.
 //   2. On a small screen he never opens anything on his own: he waves, or the words on his button change.
+//   Asleep, he does none of this: he waits until somebody presses him.
 //   3. In a lesson he puts no buttons in front of you unasked. He says what he has, and one press on him does it.
 // He never pretends to be a person or an AI. What he remembers stays in this browser (localStorage), is never sent anywhere, and one press makes him forget it.
 addEventListener('mirza:ready', () => {
   'use strict';
   const m = window.mirza, { fa, tr, num, any, home, page, still } = m, WORDS = window.MOMENTS || {}, JOKES = window.JOKES?.[page] || {}, PAGE = document.documentElement, now = () => Date.now(), MIN = 6e4, DAY = 864e5;
-  const pageName = (id) => { const p = window.patoq.PAGES.find((q) => q[0] === id + '.html'); return p ? p[fa() ? 2 : 1] : ''; }, top = document.querySelector('.bk-head'), press = (q) => top?.querySelector(q)?.click();
+  const pageName = (id) => { const p = window.patoq.PAGES.find((q) => q[0] === id + '.html'); return p ? p[fa() ? 2 : 1] : ''; }, top = document.querySelector('.bk-head'), P = window.patoq;
 
   /* ---------- What he remembers: where you were, how often you came, what he already told you ---------- */
   const KEY = 'patoq-mirza', read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, keep = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch { /* storage is off: he meets you for the first time, every time */ } };
   let mem = read(); const before = { ...mem }; if (!mem.off) { mem.n = (mem.n || 0) + (now() - (mem.seen || 0) > 30 * MIN ? 1 : 0); mem.seen = now(); keep(mem); }
   const remember = (edit) => { if (mem.off) return; edit(mem); mem.seen = now(); keep(mem); };
   const forget = () => { mem = { off: true, told: true }; keep(mem); try { for (const k of ['patoq-last', 'patoq-offers']) localStorage.removeItem(k); } catch { /* nothing was kept */ } dispatchEvent(new Event('patoq:forgot')); m.feel('glad', 3000); m.act('hop'); one('forgot', { stay: 6000 }); };
+  const again = () => { mem = { told: true, n: 1 }; keep(mem); m.feel('glad', 3000); one('remembers'); };
+  // The settings window asks for the same things. After “Delete everything” he starts from the beginning, and says so on the next page
+  addEventListener('patoq:memory', ({ detail }) => { if (detail === 'remember') again(); if (detail === 'forget') forget(); if (detail === 'all') { mem = {}; known.length = 0; } });
 
   /* ---------- His words for a moment ---------- */
   const said = {}; let lastTalk = 0, dare = null; // dare: what the next press on him does, because he has just offered it
   function line(name, fill = {}) { const list = WORDS[name] || []; if (!list.length) return ''; const old = said[name] ?? -1, i = list.length > 1 ? (old < 0 ? Math.floor(Math.random() * list.length) : (old + 1) % list.length) : 0; said[name] = i; return list[i][fa() ? 1 : 0].replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''); }
   const one = (name, { kind = 'news', fill, keys, stay = 5500 } = {}) => { const ok = m.talk(kind, line(name, fill), { keys, stay }); if (ok) lastTalk = now(); return ok; };
   // On his own: only where his strip of the ground is free, only when nothing else is open
-  const room = () => m.wide() && !m.voice && !m.busy && !document.hidden && !document.activeElement?.matches('input, textarea') && !document.querySelector('dialog[open], .bk-menu:not([hidden]), .bk-size:not([hidden])');
+  const room = () => !m.asleep && m.wide() && !m.voice && !m.busy && !document.hidden && !document.activeElement?.matches('input, textarea') && !document.querySelector('dialog[open], .bk-menu:not([hidden])');
   const aside = (name, o = {}, gap = 45e3) => room() && now() - lastTalk > gap && one(name, o);
-  function invite(name, label, run, o = {}) { dare = run; if (m.wide()) one(name, { kind: 'offer', stay: 9000, ...o }); else m.cue(label); if (!still) m.act('wave'); setTimeout(() => { if (dare === run) { dare = null; m.cue(''); } }, 14e3); }
+  function invite(name, label, run, o = {}) { if (m.asleep) return; dare = run; if (m.wide()) one(name, { kind: 'offer', stay: 9000, ...o }); else m.cue(label); if (!still) m.act('wave'); setTimeout(() => { if (dare === run) { dare = null; m.cue(''); } }, 14e3); }
 
   /* ---------- What the page can do: on the first page, one thing at a time ---------- */
   const SEEN = 'patoq-offers', dark = () => PAGE.dataset.theme !== 'day', reads = (l) => (navigator.languages || []).some((q) => q.startsWith(l));
   let known = []; try { known = JSON.parse(localStorage.getItem(SEEN)) || []; } catch { /* storage is off */ }
   const learn = (id) => { if (known.includes(id)) return; known.push(id); try { if (!mem.off) localStorage.setItem(SEEN, JSON.stringify(known)); } catch { /* storage is off */ } };
-  const sizes = () => [['small', 'Small', 'کوچیک', '.9rem'], ['medium', 'Medium', 'متوسط', '1.2rem'], ['large', 'Large', 'بزرگ', '1.6rem']].map(([to, en, f, rem]) => { const b = m.key(`<i style="font-size:${rem}">${tr('A', 'آ')}</i><span>${tr(en, f)}</span>`, () => { m.hush(); press(`[data-size-to="${to}"]`); }, 'set'); b.setAttribute('aria-pressed', PAGE.dataset.size === to); return b; });
+  const sizes = () => [['small', 'Small', 'کوچیک', '.9rem'], ['medium', 'Medium', 'متوسط', '1.2rem'], ['large', 'Large', 'بزرگ', '1.6rem']].map(([to, en, f, rem]) => { const b = m.key(`<i style="font-size:${rem}">${tr('A', 'آ')}</i><span>${tr(en, f)}</span>`, () => { m.hush(); P.choose('size', to); }, 'set'); b.setAttribute('aria-pressed', PAGE.dataset.size === to); return b; });
   const does = (text, run) => m.key(text, () => { m.hush(); run(); });
-  const memory = () => mem.off ? [does(tr('Remember again', 'یادت بمونه'), () => { mem = { told: true, n: 1 }; keep(mem); m.feel('glad', 3000); one('remembers'); })] : [does(tr('Forget it', 'فراموش کن'), forget)];
+  const memory = () => mem.off ? [does(tr('Remember again', 'یادت بمونه'), again)] : [does(tr('Forget it', 'فراموش کن'), forget)];
   const OFFERS = [ // [name, his words, the buttons, the button at the top that shines]
     ['scroll', 'offer-scroll', () => [does(tr('Let’s go ↓', 'بریم ↓'), () => document.querySelector('#living-book .part')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }))]],
-    ['language', reads('fa') && !fa() ? 'offer-persian' : 'offer-language', () => [does(tr('فارسی', 'English'), () => press('[data-language]'))], '[data-language]'],
-    ['light', () => dark() ? 'offer-light' : 'offer-dark', () => [does(dark() ? tr('Make it light', 'روشنش کن') : tr('Make it dark', 'تاریکش کن'), () => press('[data-theme-switch]'))], '[data-theme-switch]'],
-    ['size', 'offer-size', sizes, '[data-size-menu]'],
+    ['language', 'offer-language', () => [does(tr('فارسی', 'English'), () => P.speak(fa() ? 'en' : 'fa'))], '[data-language]'],
+    ['light', () => dark() ? 'offer-light' : 'offer-dark', () => [does(dark() ? tr('Make it light', 'روشنش کن') : tr('Make it dark', 'تاریکش کن'), () => P.choose('colours', dark() ? 'day' : 'night'))], '[data-theme-switch]'],
+    ['size', 'offer-size', sizes, '[data-settings]'],
+    ['sound', () => P.choice('sound') === 'on' ? 'sound-off' : 'offer-sound', () => [does(P.choice('sound') === 'on' ? tr('Quiet, please', 'ساکت شو') : tr('Let me hear', 'بذار بشنوم'), () => P.choose('sound', P.choice('sound') === 'on' ? 'off' : 'on'))], '[data-settings]'],
     ['memory', () => mem.off ? 'memory-off' : 'memory', memory],
     ['me', 'offer-me', () => []],
   ];
   if (!fa() && reads('fa')) OFFERS.unshift(...OFFERS.splice(1, 1)); // a Persian reader on an English page hears it first
   if (mem.told) learn('memory'); else { const i = OFFERS.findIndex((q) => q[0] === 'memory'); OFFERS.unshift(...OFFERS.splice(i, 1)); } // the first thing you should know about somebody who remembers
-  top?.addEventListener('click', (e) => { for (const [q, id] of [['[data-language]', 'language'], ['[data-theme-switch]', 'light'], ['[data-size-to]', 'size']]) if (e.target.closest(q)) learn(id); }); // you found it yourself: no need to tell you
+  addEventListener('patoq:choice', ({ detail: { what } }) => learn({ colours: 'light' }[what] || what)); // you found it yourself: no need to tell you
   function shine(q) { const b = [q, '[data-menu]'].map((s) => top?.querySelector(s)).find((e) => e?.checkVisibility?.()); if (!b) return; b.classList.add('here'); setTimeout(() => b.classList.remove('here'), 2400); }
-  function offer([id, words, keys, at]) { learn(id); if (id === 'memory') { mem.told = true; keep(mem); } const ok = m.talk('offer', line(typeof words === 'function' ? words() : words), { keys: keys(), stay: id === 'memory' ? 14e3 : 9000 }); if (!ok) return; lastTalk = now(); if (at) shine(at); m.act(id === 'scroll' && innerWidth > 700 ? 'beckon' : 'hop'); }
+  function offer([id, words, keys, at], asked) { if (m.asleep && !asked) return; learn(id); if (id === 'memory') { mem.told = true; keep(mem); } const ok = m.talk('offer', line(typeof words === 'function' ? words() : words), { keys: [...keys(), ...(asked ? [m.tray()] : [])], stay: id === 'memory' ? 14e3 : asked ? 14e3 : 9000 }); if (!ok) return; lastTalk = now(); if (at) shine(at); m.act(id === 'scroll' && innerWidth > 700 ? 'beckon' : 'hop'); }
 
   /* ---------- Hello ---------- */
   let greeted = false, soon = 0, turn = 0; const later = (run, ms) => { clearTimeout(soon); soon = setTimeout(run, ms); }, start = () => m.at < .004;
   function hello() {
-    if (!start() || m.busy || m.voice) return; const back = before.at && !mem.off && before.at.page !== 'index' ? before.at : null, long = now() - (before.seen || now()) > 10 * DAY;
+    if (!start() || m.busy || m.voice || m.asleep || document.querySelector('dialog[open]')) return; const back = before.at && !mem.off && before.at.page !== 'index' ? before.at : null, long = now() - (before.seen || now()) > 10 * DAY;
     if (!greeted) {
       greeted = true;
-      if (home) { if (back && pageName(back.page)) { m.act('wave'); one(long ? 'long-time' : 'welcome-back', { kind: 'offer', stay: 9000, fill: { page: pageName(back.page) }, keys: [does(tr('Continue', 'ادامه بدیم'), () => { location.href = back.page + '.html' + (back.id ? '#' + back.id : ''); })] }); } else { m.act('wave'); one('hello', { stay: 5000 }); } return; }
+      if (home) { if (back && pageName(back.page)) { m.act('wave'); one(long ? 'long-time' : 'welcome-back', { kind: 'offer', stay: 9000, fill: { page: pageName(back.page) }, keys: [does(tr('Continue', 'ادامه بدیم'), () => { location.href = back.page + '.html' + (back.id ? '#' + back.id : ''); })] }); } else { m.act('wave'); one(season() || 'hello', { stay: 6000 }); } m.flurry(); return; }
+      m.flurry();
       if (!mem.told) { offer(OFFERS.find((q) => q[0] === 'memory')); return; }
       if (back?.page === page && back.id && back.i > 1) { const go = () => document.getElementById(back.id)?.scrollIntoView({ behavior: still ? 'instant' : 'smooth' }); if (m.wide()) one('here-before', { kind: 'offer', stay: 9000, fill: { part: back.name }, keys: [does(tr('Take me there', 'ببرم اونجا'), go)] }); else invite('here-before', tr('Continue', 'ادامه'), go); return; }
       if (m.wide()) { const joke = JOKES.hello?.[fa() ? 1 : 0]; if (joke) { m.talk('joke', joke, { stay: 6500 }); lastTalk = now(); } } return;
@@ -61,21 +67,25 @@ addEventListener('mirza:ready', () => {
     if (home) { const next = OFFERS.find(([id]) => !known.includes(id)); if (next) offer(next); }
   }
 
+  // The season has its own words. The new year has them for a week
+  const season = () => { const q = window.SEASONS.now(), id = 'season-' + (q === 'christmas' && window.SEASONS.newYear() ? 'new-year' : q); return q && WORDS[id] ? id : ''; };
+  let fell = now(); if (home) setInterval(() => { if (document.hidden || m.asleep || m.voice || now() - fell < 45e3) return; fell = now(); m.flurry(); }, 15e3); // on the first page it falls again now and then. In a lesson only at the beginning and at the end
+
   /* ---------- While you read ---------- */
-  let part = '', since = now(), told = new Set(), waved = new Set(), jokeAt = 0, handAt = 0, ended = false;
+  let part = '', since = now(), told = new Set(), waved = new Set(), jokeAt = 0, handAt = 0, ended = false, before_ends = 0;
   const NAMES = () => m.heads; let slowY = scrollY, slowT = now();
   function rest() {
     if (m.playing) return; const y = scrollY, dt = now() - slowT, screens = (y - slowY) / innerHeight; // how fast did you come here?
     if (screens > 4 && dt / screens < 2600) bored('skim'); if (Math.abs(screens) > 1 || dt > 2e4) { slowY = y; slowT = now(); }
     if (start()) { if (!greeted) later(hello, home ? 500 : 1500); else if (home && !m.voice) later(hello, 5000); return; }
     clearTimeout(soon); if (home) return;
-    if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); m.feel('glad', 6000); m.act('cheer'); const joke = (JOKES.end || window.JOKES?.any?.end)?.[fa() ? 1 : 0]; if (joke && room()) { m.talk('joke', joke, { stay: 9000 }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
+    if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000 }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
     if (ended) { ended = false; dare = null; m.cue(''); }
     const id = m.section(), i = NAMES().findIndex((h) => h.id === id); if (id === part) return; part = id; since = now(); clearTimeout(jokeAt); clearTimeout(handAt); if (!id) return;
     remember((q) => { q.at = { page, id, i, name: NAMES()[i]?.name || '' }; }); if (!m.voice) m.hop(1, 6);
     // You stay here a while: a joke of this part, once. You stay longer at a hard place: he raises his hand, once
     jokeAt = setTimeout(() => { if (part !== id || told.has(id) || !JOKES[id] || !room() || now() - lastTalk < 45e3) return; told.add(id); m.talk('joke', JOKES[id][fa() ? 1 : 0], { stay: 6500 }); lastTalk = now(); }, 9000);
-    handAt = setTimeout(() => { if (part !== id || waved.has(id) || m.voice || !m.note(id)) return; waved.add(id); m.act('wave'); aside('stuck', { stay: 5000 }); }, 26e3);
+    handAt = setTimeout(() => { if (m.asleep || part !== id || waved.has(id) || m.voice || !m.note(id)) return; waved.add(id); m.act('wave'); aside('stuck', { stay: 5000 }); }, 26e3);
   }
 
   /* ---------- Bored? Nobody can see that from a page. These signs together are a good guess ---------- */
@@ -94,7 +104,7 @@ addEventListener('mirza:ready', () => {
     const quick = now() - poked < 6000; pokes = quick ? pokes + 1 : 0; poked = now(); clearTimeout(soon);
     if (dare && !quick) { const run = dare; dare = null; m.cue(''); m.hush(); run(); return; }
     if (m.voice === 'card' && !quick) { m.hush(); return; } const open = m.voice; m.hush();
-    if (home && pokes < 6 || home && !quick) { m.act('hop'); offer(OFFERS[turn++ % (OFFERS.length - 1)]); return; }
+    if (home && pokes < 6 || home && !quick) { m.act('hop'); offer(OFFERS[turn++ % (OFFERS.length - 1)], true); return; }
     const p = pokes % 6;
     if (p === 0 && open !== 'card') { if (ended) { theEnd(); return; } if (m.card()) { m.act('hop'); m.feel('read', 4000); return; } }
     if (p === 1 || p === 0) { const joke = JOKES[part] || JOKES.hello; if (joke) { m.feel('glad', 4000); m.act('lean'); m.talk('card', joke[fa() ? 1 : 0], { stay: 6500 }); return; } }
@@ -104,9 +114,32 @@ addEventListener('mirza:ready', () => {
     signs.add('pressing'); m.feel('sleepy', 5000); one(m.game ? 'poked-game' : 'enough', { kind: 'card', stay: 9000, keys: m.game ? [does(tr('Play', 'بازی کنیم'), m.game)] : [] });
   }
 
+  // “Surprise me”: a joke of this place, a trick, a word about the season, a game. Always something else
+  let next = 0; function surprise() {
+    const list = [() => { const joke = JOKES[part] || JOKES.hello; if (!joke) return false; m.feel('glad', 4000); m.act('lean'); return m.talk('card', joke[fa() ? 1 : 0], { stay: 7000 }); }, () => m.talk('card', m.trick(turn++), { stay: 6000 }), () => { if (!season()) return false; m.flurry(); m.act(window.SEASONS.ALL[window.SEASONS.now()].act); return one(season(), { kind: 'card', stay: 7000 }); }, () => m.game && one('poked-game', { kind: 'card', stay: 9000, keys: [does(m.gameName?.() || tr('Play', 'بازی کنیم'), m.game)] })];
+    for (let i = 0; i < list.length; i++) if (list[next++ % list.length]()) return;
+  }
+
+  /* ---------- On the first page he has a word for everything the pointer touches ---------- */
+  // The words are in book/0-home/1-index/mirza.json (`hover`), by address, by section or by name. A finger has no pointer: there he waits to be pressed
+  const NAMED = [['.watch', 'film'], ['.art', 'photo'], ['.open-words', 'title'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs'], ['[data-find]', 'search'], ['[data-language]', 'language'], ['[data-theme-switch]', 'colours'], ['[data-settings]', 'settings'], ['[data-download]', 'download'], ['[data-contents]', 'contents'], ['.bk-github', 'github'], ['.bk-brand', 'brand']], HOVER = window.HOVER?.[page] || {};
+  if (home && matchMedia('(hover: hover)').matches) {
+    const nameOf = (e) => { for (const [q, id] of NAMED) if (e.closest(q)) return id; const a = e.closest('a[href]'); if (a) { const at = a.hash.slice(1), file = a.pathname.split('/').pop().replace('.html', ''); return HOVER[at] ? at : file; } return e.closest('h2, .lead') ? 'part-' + (e.closest('.part')?.id || '') : ''; };
+    let over = '', wait = 0; const count = {};
+    const point = (e, soon_) => {
+      const id = nameOf(e.target), say = HOVER[id]; if (id === over) return; over = id; clearTimeout(wait); if (!say) { wait = setTimeout(() => m.hush('hover'), 900); return; }
+      wait = setTimeout(() => { // an offer with a button stays until the pointer has rested on something else for a moment
+        if (m.asleep || m.busy || over !== id || document.querySelector('dialog[open]')) return; if (m.voice && m.voice !== 'hover') { if (['card', 'read', 'quiz'].includes(m.voice)) return; m.hush(); }
+        clearTimeout(soon); const i = count[id] = (count[id] ?? -1) + 1; if (m.talk('hover', say[i % say.length][fa() ? 1 : 0], { stay: 6500 })) { m.look(e.target); lastTalk = now(); }
+      }, m.voice === 'offer' ? 650 : soon_);
+    };
+    document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') point(e, 70); }, { passive: true }); document.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) point(e, 0); }); document.documentElement.addEventListener('pointerleave', () => { over = ''; clearTimeout(wait); });
+  }
+
   /* ---------- What else he notices ---------- */
-  let looks = [PAGE.lang, PAGE.dataset.theme, PAGE.dataset.size];
-  addEventListener('patoq:change', () => { const next = [PAGE.lang, PAGE.dataset.theme, PAGE.dataset.size], i = next.findIndex((q, k) => q !== looks[k]); looks = next; night(); if (i < 0) return; m.act('hop'); if (i === 1) m.feel(next[1] === 'day' ? 'glad' : 'sleepy', 2500); if (m.wide() || home) setTimeout(() => { if (!m.voice) one(i ? 'to-' + next[i] : 'to-language', { stay: 4500 }); }, 300); if (home) later(hello, 12e3); });
+  const noticed = (id) => { if (m.wide() || home) setTimeout(() => { if (!m.voice && !document.querySelector('dialog[open]')) one(id, { stay: 4500 }); }, 300); if (home) later(hello, 12e3); };
+  let spoke = PAGE.lang; addEventListener('patoq:change', () => { night(); if (PAGE.lang === spoke) return; spoke = PAGE.lang; m.act('hop'); learn('language'); noticed('to-language'); });
+  addEventListener('patoq:choice', ({ detail: { what, to } }) => { if (what === 'colours') m.feel(to === 'day' ? 'glad' : 'sleepy', 2500); if (what === 'colours' || what === 'size') { m.act('hop'); noticed('to-' + to); } if (what === 'sound') noticed('to-sound-' + to); if (what === 'sleep' && to === 'awake') { m.act('yawn'); noticed('awake'); } if (what === 'season' && season()) noticed(season()); });
   let copied = 0; document.addEventListener('copy', () => copy()); addEventListener('mirza:copied', () => copy());
   function copy() { if (now() - copied < 4 * MIN) return; copied = now(); m.feel('read', 3000); aside('copied', {}, 0); }
   addEventListener('offline', () => { m.feel('fret', 5000); aside('offline', {}, 0); }); addEventListener('online', () => { m.feel('glad', 4000); aside('online', {}, 0); });
@@ -116,8 +149,8 @@ addEventListener('mirza:ready', () => {
   if (night() && !home) setTimeout(() => { if (now() - (before.late || 0) > DAY / 2 && aside('late', {}, 0)) { m.act('yawn'); remember((q) => { q.late = now(); }); } }, 8 * MIN);
 
   m.onlife((what, a, b) => {
-    if (what === 'rest') rest(); else if (what === 'press') pressed();
-    else if (what === 'hush') { lastTalk = Math.max(lastTalk, now() - 25e3); if (home && start() && a !== 'quiz') later(hello, a === 'news' ? 1200 : 9000); }
+    if (what === 'rest') rest(); else if (what === 'press') pressed(); else if (what === 'surprise') surprise(); else if (what === 'season') { if (season()) one(season(), { kind: 'card', stay: 6500 }); m.act('hop'); }
+    else if (what === 'hush') { lastTalk = Math.max(lastTalk, now() - 25e3); if (home && start() && a !== 'quiz') later(hello, a === 'news' ? 1200 : a === 'hover' ? 7000 : 9000); }
     else if (what === 'read' && b === a.all - 1) { m.feel('glad', 1600); m.act('hop'); }
   }); rest();
 });

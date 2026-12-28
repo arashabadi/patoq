@@ -44,6 +44,8 @@ page-layout: custom
 
 :::::
 
+<!-- formula: quality -->
+
 ::::: {.bench}
 
 ::: {.step do="find"}

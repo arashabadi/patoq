@@ -283,6 +283,16 @@
   "first-python": {
    "en": "Five cells, two lines. Even I can hold that in my head.",
    "fa": "پنج تا سلول، دو خط کد. این دیگه تو کله من هم جا می‌شه!"
+  },
+  "end": {
+   "en": [
+    "Now you know who sits next to whom. Do not tell the aunts.",
+    "A map, 200,000 cells, and still nobody can tell me where I parked."
+   ],
+   "fa": [
+    "حالا می‌دونی کی کنار کی نشسته. فقط به خاله‌ها نگو!",
+    "یه نقشه با ۲۰۰ هزار سلول، و باز هیچ‌کس نمی‌گه ماشینم رو کجا پارک کردم!"
+   ]
   }
  },
  "questions": [
@@ -364,7 +374,8 @@
     "why": {
      "en": "In real tissue it is often one to ten.",
      "fa": "توی بافت واقعی بیشتر وقت‌ها یک تا ده تاست."
-    }
+    },
+    "at": "resolution"
    },
    {
     "ask": {
@@ -383,7 +394,8 @@
     "why": {
      "en": "So tiles must look at least that far past their edge.",
      "fa": "پس هر تکه باید دست‌کم همین‌قدر اون‌ور لبه‌اش رو ببینه."
-    }
+    },
+    "at": "tile-borders"
    },
    {
     "ask": {
@@ -402,6 +414,124 @@
     "why": {
      "en": "Three quarters are never seen!",
      "fa": "سه چهارمش اصلا دیده نمی‌شه!"
+    },
+    "at": "resolution"
+   }
+  ],
+  "more": [
+   {
+    "at": "why-space",
+    "ask": {
+     "en": "You pulled the tissue apart and counted every cell. What is lost?",
+     "fa": "بافت رو از هم جدا کردی و همه سلول‌ها رو شمردی. چی از دست رفته؟"
+    },
+    "options": {
+     "en": [
+      "Who sat beside whom",
+      "How many cells of each kind",
+      "The genes"
+     ],
+     "fa": [
+      "کی کنار کی نشسته بود",
+      "از هر نوع چند تا سلول بود",
+      "ژن‌ها"
+     ]
+    },
+    "why": {
+     "en": "You have the guest list. The seating plan is in the bin.",
+     "fa": "فهرست مهمون‌ها رو داری، نقشه میزها توی سطل آشغاله."
+    }
+   },
+   {
+    "at": "two-families",
+    "ask": {
+     "en": "You want nearly every gene, and can live with spots of many cells. Which family?",
+     "fa": "تقریبا همه ژن‌ها رو می‌خوای و با نقطه چندسلولی کنار میای. کدوم خانواده؟"
+    },
+    "options": {
+     "en": [
+      "Read the address, like Visium",
+      "Take photographs of chosen genes",
+      "Neither"
+     ],
+     "fa": [
+      "خوندن آدرس، مثل Visium",
+      "عکس گرفتن از ژن‌های انتخابی",
+      "هیچ‌کدوم"
+     ]
+    },
+    "why": {
+     "en": "The photographers see inside a cell, but only the genes on their list.",
+     "fa": "عکاس‌ها داخل سلول رو می‌بینن، ولی فقط ژن‌های فهرستشون رو."
+    }
+   },
+   {
+    "at": "three-records",
+    "ask": {
+     "en": "Your cells stand upside down on the picture. What is likely?",
+     "fa": "سلول‌هات روی عکس سر و ته افتادن. احتمالا چیه؟"
+    },
+    "options": {
+     "en": [
+      "Pixels count from the top, the map from the bottom",
+      "The tissue was asleep",
+      "The cells are dead"
+     ],
+     "fa": [
+      "پیکسل از بالا می‌شمره، نقشه از پایین",
+      "بافت خواب بوده",
+      "سلول‌ها مردن"
+     ]
+    },
+    "why": {
+     "en": "Find three friends in the picture, the list and the map first.",
+     "fa": "اول سه تا آشنا رو توی عکس، فهرست و نقشه پیدا کن."
+    }
+   },
+   {
+    "at": "intensity-scale",
+    "ask": {
+     "en": "More empty glass in the picture, and one row of cells looks different. Why?",
+     "fa": "شیشه خالی بیشتری توی عکسه و یه ردیف سلول جور دیگه‌ای دیده می‌شه. چرا؟"
+    },
+    "options": {
+     "en": [
+      "The glass changed what counts as dark",
+      "The cells changed",
+      "The model is tired"
+     ],
+     "fa": [
+      "شیشه معیار تاریکی رو عوض کرد",
+      "سلول‌ها عوض شدن",
+      "مدل خسته‌ست"
+     ]
+    },
+    "why": {
+     "en": "Write down which pixels set the scale, or two slides cannot be compared.",
+     "fa": "بنویس کدوم پیکسل‌ها معیار شدن، وگرنه دو تا اسلاید قابل مقایسه نیستن."
+    }
+   },
+   {
+    "at": "picture-to-cells",
+    "ask": {
+     "en": "What is segmentation?",
+     "fa": "تقطیع (segmentation) یعنی چی؟"
+    },
+    "options": {
+     "en": [
+      "Drawing the edge of every cell",
+      "Cutting the tissue with a knife",
+      "Counting the genes"
+     ],
+     "fa": [
+      "کشیدن دور هر سلول",
+      "بریدن بافت با چاقو",
+      "شمردن ژن‌ها"
+     ]
+    },
+    "why": {
+     "en": "Everything you count later depends on these lines.",
+     "fa": "هر چی بعدا می‌شمری به همین خط‌ها بستگی داره."
     }
    }
   ]

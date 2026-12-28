@@ -1,0 +1,55 @@
+{
+ "steady-copies": {
+  "name": {
+   "en": "How many copies stay",
+   "fa": "چند تا نسخه می‌مونه"
+  },
+  "tex": "N = \\frac{m}{d}",
+  "whole": {
+   "en": "A sink with an open tap and an open drain. The water settles where both are equal.",
+   "fa": "یه سینک با شیر باز و راه‌آب باز. آب جایی می‌ایسته که این دو تا برابر بشن."
+  },
+  "parts": [
+   {
+    "of": "m",
+    "en": "The speed of making: how many new copies the cell writes in an hour. This is the tap.",
+    "fa": "سرعت ساختن: سلول توی یه ساعت چند تا نسخه تازه می‌نویسه. این همون شیر آبه."
+   },
+   {
+    "of": "d",
+    "en": "The rate of loss: which share of the copies breaks down each hour. This is the drain.",
+    "fa": "سرعت از بین رفتن: هر ساعت چه سهمی از نسخه‌ها خراب می‌شه. این همون راه‌آبه."
+   },
+   {
+    "of": "\\frac{m}{d}",
+    "en": "Dividing by a small number gives a large one: a slow drain, a full sink.",
+    "fa": "تقسیم بر عدد کوچیک، جواب بزرگ می‌ده: راه‌آب کند، سینک پر."
+   },
+   {
+    "of": "N",
+    "en": "The copies you find when nothing changes any more. This is what the table counts.",
+    "fa": "نسخه‌هایی که وقتی دیگه چیزی عوض نمی‌شه می‌بینی. جدول همین رو می‌شمره."
+   }
+  ],
+  "try": {
+   "m": [
+    10,
+    1,
+    40
+   ],
+   "d": [
+    0.1,
+    0.05,
+    0.5,
+    0.05
+   ]
+  },
+  "answer": 100,
+  "unit": "copies",
+  "digits": 0,
+  "notice": {
+   "en": "Reach 200 in two ways. From N alone you cannot tell which way it was.",
+   "fa": "از دو راه به ۲۰۰ برس. فقط از روی N نمی‌فهمی کدوم راه بوده."
+  }
+ }
+}

@@ -9,13 +9,31 @@
   const here = location.pathname.split('/').pop() || 'index.html', page = PAGES.find((p) => p[0] === here), both = !!page || !!book;
   const get = (k, v) => { try { return localStorage.getItem(k) || v; } catch { return v; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } };
   // The language: the address says it, /en/ or /fa/. tools/downloads.ts makes both folders. In a local preview there is no folder, so the last choice counts
-  const FOLDER = /\/(en|fa)\/([\w-]+\.html)?$/, ROOT = window.PATOQ_ROOT || ''; let lang = (location.pathname.match(FOLDER)?.[1] || get('patoq-lang', 'en')) === 'fa' ? 'fa' : 'en', theme = get('patoq-colours', 'night') === 'day' ? 'day' : 'night';
+  const FOLDER = /\/(en|fa)\/([\w-]+\.html)?$/, ROOT = window.PATOQ_ROOT || ''; let lang = (location.pathname.match(FOLDER)?.[1] || get('patoq-lang', 'en')) === 'fa' ? 'fa' : 'en', theme = get('patoq-colours') === 'day' ? 'day' : 'night';
   const tr = (en, fa) => lang === 'fa' ? fa : en, name = (p) => p[lang === 'fa' ? 2 : 1], own = (what) => $(`#sp-${what}, #ot-${what}`);
+
+  // Everything a reader can choose, except the language. The first value is the book's own, and only another one is kept in the browser.
+  // The window is settings.js. Whoever needs a choice asks patoq.choice('sound') and listens to 'patoq:choice'
+  const CHOICES = { colours: ['night', 'day'], size: ['medium', 'small', 'large'], letters: ['book', 'device'], sleep: ['awake', 'asleep'], sound: ['off', 'on'], season: ['auto', 'christmas', 'winter', 'spring', 'nowruz', 'summer', 'autumn', 'none'] };
+  const choice = (what) => { const v = get('patoq-' + what); return CHOICES[what].includes(v) ? v : CHOICES[what][0]; };
+  function choose(what, to) {
+    if (!CHOICES[what]?.includes(to) || choice(what) === to) return; const own_ = what === 'colours' && own('theme'); if (what === 'size') return resize(to);
+    keep(what, to); if (what === 'letters') html.dataset.letters = to; if (what === 'colours') { if (own_) own_.click(); else { theme = to; sync(); } } dispatchEvent(new CustomEvent('patoq:choice', { detail: { what, to } }));
+  }
+  const keep = (what, to) => { try { if (to === CHOICES[what][0]) localStorage.removeItem('patoq-' + what); else localStorage.setItem('patoq-' + what, to); } catch { /* storage is off */ } };
+  // A part of the site that most pages never need comes when somebody asks for it: the settings, the sounds
+  const loaded = {}, load_ = (file) => loaded[file] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${ROOT}assets/${file}.js`; s.onload = ok; s.onerror = () => { delete loaded[file]; no(); }; document.head.append(s); });
+  // Silent for everybody until a reader turns the sounds on. Until then not one byte of them is loaded
+  const sound = (...what) => { if (choice('sound') === 'on') load_('sound').then(() => window.PLAY(...what)).catch(() => { /* no net: no sound */ }); };
+  const settings = (at) => load_('settings').then(() => window.openSettings(at)).catch(() => { /* no net */ });
+  const download = () => load_('offline').then(() => load_('download')).then(() => window.openDownload()).catch(() => { /* no net */ });
+  if (get('patoq-offline') && navigator.onLine) addEventListener('load', () => setTimeout(() => load_('offline').then(() => window.OFFLINE.fill()).catch(() => { /* the next time */ }), 6000)); // a kept book brings itself up to date
 
   // The address follows the language, on the same page and at the same place. Both folders are equally deep, so relative links stay right
   // Quarto writes some links out in full while the page loads, with the language of that moment. After the button they must follow
   const links = () => { if (!FOLDER.test(location.pathname)) return; const home = location.pathname.replace(FOLDER, '/'); for (const a of document.links) { const rest = a.origin === location.origin && a.pathname.startsWith(home) && a.pathname.slice(home.length).match(/^(en|fa)(\/.*)$/); if (rest && rest[1] !== lang) a.pathname = home + lang + rest[2]; } };
-  const address = () => { put('patoq-lang', lang); const to = location.pathname.replace(FOLDER, (_, l, file) => `/${lang}/${!file || file === 'index.html' ? '' : file}`); if (to !== location.pathname) history.replaceState(history.state, '', to + location.search + location.hash); links(); };
+  // Opened from a folder (the offline book): there a page cannot change its own address, so the button opens the other one
+  const LOCAL = location.protocol === 'file:', address = () => { put('patoq-lang', lang); const to = location.pathname.replace(FOLDER, (_, l, file) => `/${lang}/${LOCAL ? file || 'index.html' : !file || file === 'index.html' ? '' : file}`); if (LOCAL) { if (to !== location.pathname) location.href = to + location.hash; return; } if (to !== location.pathname) history.replaceState(history.state, '', to + location.search + location.hash); links(); };
 
   /* Header */
   const head = document.createElement('header'); head.className = 'bk-head'; document.body.prepend(head);
@@ -24,39 +42,45 @@
     find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.5 15.5L21 21"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9a10.3 10.3 0 0 0-3.25 20.07c.51.1.7-.22.7-.49v-1.73c-2.87.62-3.47-1.38-3.47-1.38-.47-1.19-1.15-1.51-1.15-1.51-.93-.64.07-.62.07-.62 1.04.07 1.58 1.06 1.58 1.06.92 1.58 2.42 1.12 3.01.86.09-.67.36-1.12.65-1.38-2.29-.26-4.69-1.14-4.69-5.09 0-1.13.4-2.05 1.06-2.77-.11-.26-.46-1.31.1-2.73 0 0 .86-.28 2.83 1.06a9.8 9.8 0 0 1 5.15 0c1.97-1.34 2.83-1.06 2.83-1.06.56 1.42.21 2.47.1 2.73.66.72 1.06 1.64 1.06 2.77 0 3.96-2.41 4.83-4.71 5.08.37.32.7.95.7 1.91v2.83c0 .27.18.6.71.49A10.3 10.3 0 0 0 12 1.9Z"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10.500l5 5 5-5M4 20h16"/></svg>',
+    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.9"/><circle cx="9" cy="17" r="2.9"/></svg>',
     day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>',
   };
   // The version stands beside the name. It is read from book-head.html
   const VERSION = $('meta[name="patoq-version"]')?.content || '';
   const edition = (l) => VERSION && `<small class="bk-version" dir="ltr" lang="${l}">${l === 'fa' ? VERSION.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]) : `v${VERSION}`}</small>`;
   document.querySelectorAll('#home .open-words h1 > span').forEach((e) => e.insertAdjacentHTML('beforeend', ` ${edition(e.lang)}`));
-  const SIZES = [['small', 'Small', 'کوچیک'], ['medium', 'Medium', 'متوسط'], ['large', 'Large', 'بزرگ']];
   function drawHead() {
     const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`, pages = [['learning-map.html', tr('Questions', 'سوال‌ها')], ['additional-resources.html', tr('Library', 'کتابخونه')], ['about.html', tr('About', 'درباره')]].map(([to, text]) => link(to, text, here === to)).join('');
-    const sizeButtons = SIZES.map(([k, en, fa]) => `<button type="button" data-size-to="${k}" aria-pressed="${html.dataset.size === k}"><b>${tr('A', 'آ')}</b>${tr(en, fa)}</button>`).join('');
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr'; const dayNight = theme === 'night' ? tr('Light colours', 'رنگ روشن') : tr('Dark colours', 'رنگ تاریک');
     head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خونه')}"><b lang="fa">پاتوق</b><span>PATOQ</span>${edition(lang)}</a>
 <nav class="bk-links" aria-label="${tr('Book', 'کتاب')}"><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}</nav>
-<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon" data-theme-switch title="${dayNight}" aria-label="${dayNight}">${ICON[theme]}</button><button type="button" class="bk-aa" data-size-menu aria-expanded="false" title="${tr('Size of the text', 'اندازه متن')}" aria-label="${tr('Size of the text', 'اندازه متن')}"><span class="bk-two" aria-hidden="true"><i>${tr('A', 'آ')}</i>${tr('A', 'آ')}</span></button><div class="bk-size" role="group" aria-label="${tr('Size of the text', 'اندازه متن')}" hidden>${sizeButtons}</div><button type="button" class="bk-icon bk-burger" data-menu aria-expanded="false" aria-controls="bk-menu" aria-label="${tr('Menu', 'منو')}">${ICON.menu}</button></div>
-<nav class="bk-menu" id="bk-menu" aria-label="${tr('Menu', 'منو')}" hidden><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}<a href="${GITHUB}" target="_blank" rel="noopener">${ICON.github}${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}</a><button type="button" data-theme-switch>${ICON[theme]}${dayNight}</button><div class="bk-menu-size" role="group" aria-label="${tr('Size of the text', 'اندازه متن')}">${sizeButtons}</div></nav>`;
+<div class="bk-tools"><button type="button" class="bk-icon" data-find aria-haspopup="dialog" aria-label="${tr('Search the book', 'جستجو توی کتاب')}" title="/">${ICON.find}</button><button type="button" class="bk-lang" data-language lang="${tr('fa', 'en')}">${tr('فارسی', 'English')}</button><a class="bk-icon bk-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}" title="GitHub">${ICON.github}</a><button type="button" class="bk-icon bk-get" data-download aria-haspopup="dialog" title="${tr('Download the book', 'دانلود کتاب')}" aria-label="${tr('Download the book', 'دانلود کتاب')}">${ICON.download}</button><button type="button" class="bk-icon" data-theme-switch title="${dayNight}" aria-label="${dayNight}">${ICON[theme]}</button><button type="button" class="bk-icon bk-set" data-settings aria-haspopup="dialog" title="${tr('Settings', 'تنظیمات')}" aria-label="${tr('Settings', 'تنظیمات')}">${ICON.settings}</button><button type="button" class="bk-icon bk-burger" data-menu aria-expanded="false" aria-controls="bk-menu" aria-label="${tr('Menu', 'منو')}">${ICON.menu}</button></div>
+<nav class="bk-menu" id="bk-menu" aria-label="${tr('Menu', 'منو')}" hidden><button type="button" data-contents aria-haspopup="dialog">${tr('Contents', 'فهرست')}</button>${pages}<a href="${GITHUB}" target="_blank" rel="noopener">${ICON.github}${tr('PATOQ on GitHub', 'پاتوق توی گیت‌هاب')}</a><button type="button" data-download aria-haspopup="dialog">${ICON.download}${tr('Download the book', 'دانلود کتاب')}</button><button type="button" data-theme-switch>${ICON[theme]}${dayNight}</button><button type="button" data-settings aria-haspopup="dialog">${ICON.settings}${tr('Settings', 'تنظیمات')}</button></nav>`;
   }
   // Another size moves every line, so the line you were reading is put back where it was
   function resize(to) {
-    const e = document.elementsFromPoint(innerWidth / 2, innerHeight * .4).find((q) => q.matches?.('p, h1, h2, h3, li, pre, svg')) || null, y = e?.getBoundingClientRect().top; html.dataset.size = to; put('patoq-size', to);
-    if (e) scrollBy(0, e.getBoundingClientRect().top - y); dispatchEvent(new Event('resize')); head.querySelectorAll('[data-size-to]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sizeTo === to));
+    const e = document.elementsFromPoint(innerWidth / 2, innerHeight * .4).find((q) => q.matches?.('p, h1, h2, h3, li, pre, svg')) || null, y = e?.getBoundingClientRect().top; html.dataset.size = to; keep('size', to);
+    if (e) scrollBy(0, e.getBoundingClientRect().top - y); dispatchEvent(new Event('resize')); dispatchEvent(new CustomEvent('patoq:choice', { detail: { what: 'size', to } }));
   }
-  const sizes = (open) => { const m = $('.bk-size', head); if (m.hidden !== open) return; m.hidden = !open; $('[data-size-menu]', head).setAttribute('aria-expanded', open); };
   // On a phone one button holds every page and setting, so nothing gets lost when the line at the top is short
   const menu = (open) => { const m = $('.bk-menu', head); if (m.hidden !== open) return; m.hidden = !open; $('[data-menu]', head).setAttribute('aria-expanded', open); };
-  addEventListener('click', (e) => { if (!e.target.closest('.bk-size, [data-size-menu]')) sizes(false); if (!e.target.closest('.bk-menu, [data-menu], [data-theme-switch]')) menu(false); }, true);
-  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; sizes(false); if (!$('.bk-menu', head).hidden) { menu(false); $('[data-menu]', head).focus(); } });
+  addEventListener('click', (e) => { if (!e.target.closest('.bk-menu, [data-menu], [data-theme-switch]')) menu(false); }, true);
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('.bk-menu', head).hidden) { menu(false); $('[data-menu]', head).focus(); } });
   head.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if ('sizeMenu' in b.dataset) sizes($('.bk-size', head).hidden); if (b.dataset.sizeTo) resize(b.dataset.sizeTo); if ('menu' in b.dataset) menu($('.bk-menu', head).hidden);
+    if ('settings' in b.dataset) { menu(false); settings(); } if ('download' in b.dataset) { menu(false); download(); } if ('menu' in b.dataset) menu($('.bk-menu', head).hidden);
     if ('contents' in b.dataset) { menu(false); openContents(b.closest('.bk-menu') ? $('[data-menu]', head) : b); } if ('find' in b.dataset) openContents(b, true);
-    if ('themeSwitch' in b.dataset) { const inside = !!b.closest('.bk-menu'), mine = own('theme'); put('patoq-colours', theme === 'night' ? 'day' : 'night'); /* dark for everybody. Only this press changes it */ if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } menu(inside); $(`${inside ? '.bk-menu' : '.bk-tools'} [data-theme-switch]`, head).focus({ preventScroll: true }); }
-    if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } $('[data-language]', head).focus({ preventScroll: true }); }
+    if ('themeSwitch' in b.dataset) { const inside = !!b.closest('.bk-menu'); choose('colours', theme === 'night' ? 'day' : 'night'); /* dark for everybody. Only a press changes it */ menu(inside); $(`${inside ? '.bk-menu' : '.bk-tools'} [data-theme-switch]`, head).focus({ preventScroll: true }); }
+    if ('language' in b.dataset) { speak(lang === 'fa' ? 'en' : 'fa'); $('[data-language]', head).focus({ preventScroll: true }); }
   });
+
+  function speak(to) { if (to === lang) return; const mine = own('language'); if (mine) mine.click(); else { lang = to; sync(); } }
+  // A page turns: a link of the book is pressed
+  document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin && a.pathname !== location.pathname && /\.html$|\/$/.test(a.pathname)) sound('page'); });
+
+  // The small copy sign on a block of commands. What a program printed needs none (book.css)
+  document.addEventListener('click', async (e) => { const b = e.target.closest?.('.code-copy-button'); if (!b) return; const code = b.parentElement.querySelector('code') || b.previousElementSibling?.querySelector('code') || b.closest('.sourceCode')?.querySelector('code'); if (!code) return; try { await navigator.clipboard.writeText(code.textContent.trimEnd() + '\n'); b.classList.add('code-copy-button-checked'); setTimeout(() => b.classList.remove('code-copy-button-checked'), 1500); dispatchEvent(new Event('mirza:copied')); } catch { /* the browser said no */ } });
 
   /* Contents */
   const box = document.createElement('dialog'); box.id = 'bk-contents'; box.setAttribute('aria-labelledby', 'bk-contents-title'); document.body.append(box); let from = null;
@@ -68,11 +92,11 @@
     box.innerHTML = `<div class="bk-top"><h2 id="bk-contents-title">${tr('Contents', 'فهرست')}</h2>${won.points ? `<p class="bk-won">${tr(`${won.seals.length} of ${window.PROGRESS.total} seals, ${won.points} points`, `${d(won.seals.length)} مهر از ${d(window.PROGRESS.total)} تا، ${d(won.points)} امتیاز`)}</p>` : ''}<button type="button" class="bk-close">${tr('Close', 'بستن')}</button></div>
 <label class="bk-find">${ICON.find}<input type="search" autocomplete="off" spellcheck="false" placeholder="${tr('Search the whole book', 'توی کل کتاب بگرد')}" aria-label="${tr('Search the whole book', 'توی کل کتاب بگرد')}"><kbd>/</kbd></label><div class="bk-found" role="status" hidden></div>
 <div class="bk-all"><div class="bk-groups">${Object.entries(GROUPS).map(([g, t]) => `<section><h3>${t[L]}</h3>${lessons.filter((p) => p[3] === g).map(row).join('')}</section>`).join('')}</div>
-<div class="bk-quick"><p><b>${tr('Find', 'پیدا کن')}</b>${PAGES.filter((p) => p[3] === 'maps').map((p) => quick(p[0], name(p))).join('')}</p><p><b>${tr('Take the book with you', 'کتاب رو با خودت ببر')}</b>${quick(`${ROOT}downloads/patoq-${lang}.pdf`, 'PDF')}${quick(`${ROOT}downloads/patoq-${lang}.md`, 'Markdown')}</p></div></div>`;
+<div class="bk-quick"><p><b>${tr('Find', 'پیدا کن')}</b>${PAGES.filter((p) => p[3] === 'maps').map((p) => quick(p[0], name(p))).join('')}</p></div></div>`;
     if (!box.open) box.showModal(); $(search ? '.bk-find input' : '.bk-close', box).focus(); load();
   }
   /* Search. The index is made by tools/downloads.ts and loads when this window opens for the first time */
-  const index = {}, load = () => Promise.all(['en', 'fa'].map((l) => index[l] ??= fetch(`${ROOT}find-${l}.json`).then((r) => r.ok ? r.json() : []).catch(() => [])));
+  const index = {}, load = () => Promise.all(['en', 'fa'].map((l) => index[l] ??= load_(`find-${l}`).then(() => window.FIND[l]).catch(() => [])));
   const fold = (q) => q.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[۰-۹]/g, (n) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(n)).replace(/\s/g, ' ');
   // A half space or a space inside a Persian word does not matter: نرمال‌سازی and نرمالسازی are the same
   const finder = (w) => new RegExp([...w.replace(/\u200c/g, '')].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\u200c?'), 'g'), count = (t, w) => (t.match(w) || []).length;
@@ -116,9 +140,11 @@
   function around() {
     if (!next.isConnected) return; const i = PAGES.indexOf(page), a = PAGES[i - 1], b = PAGES[(i + 1) % PAGES.length];
     next.lang = lang; next.dir = lang === 'fa' ? 'rtl' : 'ltr'; next.setAttribute('aria-label', tr('Next page', 'صفحه بعد'));
-    const file = page[0].replace('.html', '-' + lang), full = 'patoq-' + lang, get = (f, type) => `<a href="${ROOT}downloads/${f}.${type}" download>${type === 'md' ? 'Markdown' : 'PDF'}</a>`; // made by tools/downloads.ts
-    const keep = ['suggest.html', 'about.html'].includes(here) ? '' : `<p class="bk-files">${tr('Keep this page', 'این صفحه رو نگه دار')}: ${get(file, 'pdf')} ${get(file, 'md')} <span>${tr('The whole book', 'کل کتاب')}: ${get(full, 'pdf')} ${get(full, 'md')}</span> <a href="${GITHUB}/edit/main/${page[4]}/text.qmd">${tr('Edit on GitHub', 'ویرایش توی گیت‌هاب')}</a> <a href="about.html#history">${tr('Version', 'نسخه')} ${$('meta[name="patoq-version"]')?.content || ''}</a></p>`;
-    next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${['suggest.html', 'learning-map.html'].includes(here) ? '' : `<p><a href="learning-map.html?from=${here}#ask">${tr('Something wrong or missing? Tell us', 'چیزی اشتباهه یا کمه؟ بهمون بگو')}</a></p>`}${keep}`;
+    // One line, and nothing twice: this page as a file, its source, and the version. The whole book is behind the download sign at the top
+    const file = page[0].replace('.html', '-' + lang), get = (type, text) => `<a href="${LOCAL ? 'https://arashabadi.github.io/patoq/' : ROOT}downloads/${file}.${type}" download>${text}</a>`, shelf = here === 'additional-resources.html'; // made by tools/downloads.ts
+    const keep = ['write-to-us.html', 'first-issue.html', 'about.html'].includes(here) ? '' : `<p class="bk-files">${tr('This page', 'همین صفحه')}: ${get('pdf', 'PDF')} ${get('md', 'Markdown')} <a href="${GITHUB}/edit/main/${page[4]}/text.qmd" target="_blank" rel="noopener">${tr('Edit', 'ویرایش')}</a> <a href="about.html#history">${tr('Version', 'نسخه')} ${lang === 'fa' ? VERSION.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]) : VERSION}</a></p>`;
+    const tell = ['write-to-us.html', 'first-issue.html', 'learning-map.html'].includes(here) ? '' : `<p><a href="write-to-us.html?kind=${shelf ? 'idea' : 'fix'}&from=${here}">${shelf ? tr('Do you know something better? Write to us', 'چیز بهتری می‌شناسی؟ برامون بنویس') : tr('Something wrong or missing? Write to us', 'چیزی اشتباهه یا کمه؟ برامون بنویس')}</a></p>`;
+    next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${tell}${keep}`;
   }
 
   /* Above the title: which part of the book this is, and the other lessons of that part */
@@ -149,6 +175,6 @@
     drawHead(); where(); around(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
   }
   if (book && !plain && here !== 'index.html') new MutationObserver(sync).observe(book, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
-  window.patoq = { PAGES, get lang() { return lang; }, get last() { return PAGES.find((p) => p[0] === get('patoq-last', '') && p[3] !== 'maps'); } };
+  window.patoq = { PAGES, CHOICES, ICON, VERSION, choice, choose, speak, sound, settings, load: load_, get lang() { return lang; }, get last() { return PAGES.find((p) => p[0] === get('patoq-last', '') && p[3] !== 'maps'); } };
   sync();
 })();

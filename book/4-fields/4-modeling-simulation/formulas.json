@@ -1,0 +1,212 @@
+{
+ "level-change": {
+  "name": {
+   "en": "How fast the level moves",
+   "fa": "سطح آب با چه سرعتی عوض می‌شه"
+  },
+  "tex": "\\frac{\\Delta L}{\\Delta t} = F - k L",
+  "whole": {
+   "en": "Change is what comes in, minus what goes out. Your bank account works the same way.",
+   "fa": "تغییر یعنی چیزی که میاد، منهای چیزی که می‌ره. حساب بانکیت هم همینه."
+  },
+  "parts": [
+   {
+    "of": "F",
+    "en": "The inflow: what comes in each hour, whatever the level is.",
+    "fa": "ورودی: هر ساعت چقدر میاد، سطح هر چی که باشه."
+   },
+   {
+    "of": "L",
+    "en": "The level now: water in the basin, or copies in a cell.",
+    "fa": "سطح الان: آب توی حوض، یا نسخه‌های توی سلول."
+   },
+   {
+    "of": "k",
+    "en": "How open the exit is. 0.1 means: a tenth of what is there leaves each hour.",
+    "fa": "راه خروج چقدر بازه. ۰٫۱ یعنی هر ساعت یه دهم چیزی که هست می‌ره."
+   },
+   {
+    "of": "k L",
+    "en": "The outflow. A fuller basin loses more. This is why it finds its balance by itself.",
+    "fa": "خروجی. حوض پرتر بیشتر از دست می‌ده. برای همین خودش تعادلش رو پیدا می‌کنه."
+   },
+   {
+    "of": "\\frac{\\Delta L}{\\Delta t}",
+    "en": "Delta means “change of”. So: how much the level changes in one step of time.",
+    "fa": "دلتا یعنی «تغییر». پس: سطح توی یه قدم زمان چقدر عوض می‌شه."
+   }
+  ],
+  "try": {
+   "F": 10,
+   "k": 0.1,
+   "L": [
+    40,
+    0,
+    200
+   ]
+  },
+  "answer": 6,
+  "unit": "per hour",
+  "digits": 2,
+  "notice": {
+   "en": "Find the level where the change is 0. That is the steady state, F ÷ k.",
+   "fa": "سطحی رو پیدا کن که تغییر صفر بشه. حالت پایدار همونه: F ÷ k."
+  }
+ },
+ "pocket-filled": {
+  "name": {
+   "en": "How many pockets are full",
+   "fa": "چند تا جای خالی پر می‌شه"
+  },
+  "tex": "\\theta = \\frac{C}{C + K_d}",
+  "whole": {
+   "en": "Think of chairs and guests. The more guests in the room, the fewer empty chairs, but never less than none.",
+   "fa": "صندلی و مهمون رو تصور کن. مهمون بیشتر، صندلی خالی کمتر، ولی از صفر کمتر که نمی‌شه."
+  },
+  "parts": [
+   {
+    "of": "C",
+    "en": "The concentration of the free drug: how many guests are walking around.",
+    "fa": "غلظت داروی آزاد: چند تا مهمون دارن می‌چرخن."
+   },
+   {
+    "of": "K_d",
+    "en": "How easily a guest stands up again. Small Kd: a guest who sits down stays.",
+    "fa": "مهمون چقدر راحت بلند می‌شه. Kd کوچیک یعنی مهمونی که نشست، می‌مونه."
+   },
+   {
+    "of": "C + K_d",
+    "en": "When C equals Kd, this is two times C, so exactly half of the pockets are full.",
+    "fa": "وقتی C با Kd برابره، این می‌شه دو برابر C. پس دقیقا نصف جاها پره."
+   },
+   {
+    "of": "\\theta",
+    "en": "Theta: the share of pockets with a drug inside, from 0 to 1.",
+    "fa": "تتا: سهم جاهایی که دارو توشونه، از ۰ تا ۱."
+   }
+  ],
+  "try": {
+   "C": [
+    10,
+    0,
+    200
+   ],
+   "K_d": [
+    10,
+    1,
+    100
+   ]
+  },
+  "answer": 0.5,
+  "digits": 2,
+  "notice": {
+   "en": "Double the drug from 100 to 200. Almost nothing happens: the chairs are taken.",
+   "fa": "دارو رو از ۱۰۰ بکن ۲۰۰. تقریبا هیچی عوض نمی‌شه: صندلی‌ها پرن."
+  }
+ },
+ "hidden-changes": {
+  "name": {
+   "en": "Changes that hide other changes",
+   "fa": "تغییرهایی که تغییرهای دیگه رو پنهون می‌کنن"
+  },
+  "tex": "d = -\\frac{3}{4} \\ln(1 - \\frac{4}{3} p)",
+  "whole": {
+   "en": "A wall painted twice shows one colour. This formula guesses how many coats there were.",
+   "fa": "دیواری که دو بار رنگ خورده، یه رنگ نشون می‌ده. این فرمول حدس می‌زنه چند دست رنگ خورده."
+  },
+  "parts": [
+   {
+    "of": "p",
+    "en": "The share of places where the two sequences differ. This is what you can see.",
+    "fa": "سهم جاهایی که دو تا توالی فرق دارن. این همون چیزیه که می‌بینی."
+   },
+   {
+    "of": "\\frac{4}{3} p",
+    "en": "Two random sequences still agree at one place of four. So the largest possible p is 3/4, not 1.",
+    "fa": "دو تا توالی کاملا تصادفی هم از هر چهار جا یکیش جوره. پس بیشترین p می‌شه ۳/۴، نه ۱."
+   },
+   {
+    "of": "\\ln(1 - \\frac{4}{3} p)",
+    "en": "The log undoes the hiding. It falls without end as p comes near 3/4: then the past is lost.",
+    "fa": "لگاریتم پنهون‌کاری رو برعکس می‌کنه. نزدیک ۳/۴ بی‌نهایت پایین می‌ره: یعنی گذشته گم شده."
+   },
+   {
+    "of": "-\\frac{3}{4}",
+    "en": "Turns the sign around and brings the scale back to “changes per place”.",
+    "fa": "علامت رو برعکس می‌کنه و مقیاس رو برمی‌گردونه به «تغییر برای هر جا»."
+   },
+   {
+    "of": "d",
+    "en": "The changes that really happened, per place. This model, Jukes–Cantor, takes all changes as equally likely.",
+    "fa": "تغییرهایی که واقعا اتفاق افتاده، برای هر جا. این مدل (جوکس–کانتور) همه تغییرها رو هم‌احتمال می‌گیره."
+   }
+  ],
+  "try": {
+   "p": [
+    0.1,
+    0,
+    0.74,
+    0.01
+   ]
+  },
+  "answer": 0.107,
+  "digits": 3,
+  "notice": {
+   "en": "With few changes d and p are nearly equal. Now go beyond 0.6.",
+   "fa": "وقتی تغییر کمه، d و p تقریبا یکی‌ان. حالا از ۰٫۶ رد شو."
+  }
+ },
+ "r-zero": {
+  "name": {
+   "en": "One number for an outbreak",
+   "fa": "یه عدد برای یه همه‌گیری"
+  },
+  "tex": "R_0 = \\frac{\\beta}{\\gamma}",
+  "whole": {
+   "en": "How many people one ill person infects before getting well, when nobody is immune yet.",
+   "fa": "یه مریض تا خوب بشه چند نفر رو مریض می‌کنه، وقتی هنوز هیچ‌کس ایمن نیست."
+  },
+  "parts": [
+   {
+    "of": "\\beta",
+    "en": "Beta: how many people one ill person infects each day. Masks and distance make it smaller.",
+    "fa": "بتا: یه مریض روزی چند نفر رو مریض می‌کنه. ماسک و فاصله کمش می‌کنن."
+   },
+   {
+    "of": "\\gamma",
+    "en": "Gamma: which share of the ill gets well each day. 0.2 means about five days of illness.",
+    "fa": "گاما: هر روز چه سهمی از مریض‌ها خوب می‌شن. ۰٫۲ یعنی حدود پنج روز مریضی."
+   },
+   {
+    "of": "\\frac{\\beta}{\\gamma}",
+    "en": "New cases for each day, times the days: 0.4 each day for five days is 2.",
+    "fa": "مریض تازه توی هر روز، ضرب در روزها: روزی ۰٫۴ برای پنج روز می‌شه ۲."
+   },
+   {
+    "of": "R_0",
+    "en": "We say “R naught”. Above 1 it grows, below 1 it burns out. The line between them is thin.",
+    "fa": "می‌خونیم «آر صفر». بالای ۱ زیاد می‌شه، زیر ۱ خاموش می‌شه. مرزشون خیلی باریکه."
+   }
+  ],
+  "try": {
+   "\\beta": [
+    0.4,
+    0.05,
+    1,
+    0.05
+   ],
+   "\\gamma": [
+    0.2,
+    0.1,
+    1,
+    0.05
+   ]
+  },
+  "answer": 2,
+  "digits": 2,
+  "notice": {
+   "en": "Bring it just below 1 in two ways: fewer contacts, or a faster recovery.",
+   "fa": "از دو راه بیارش زیر ۱: تماس کمتر، یا خوب شدن سریع‌تر."
+  }
+ }
+}

@@ -8,6 +8,8 @@ It reads only text, so it takes a second and needs nothing but Python. It finds
   - a lesson without an experiment (experiments.json), and an experiment whose line is not in the code or whose words are missing,
   - code that we can run but that has no saved output,
   - a note of Mirza without its section, or one that is too long,
+  - a game that trains only a corner of its lesson, a formula with a symbol nobody explains or an example that comes out wrong,
+  - a card of the first page without a word for the pointer, a season without words, and Persian in an English sentence of Mirza,
   - lessons that do not count 1, 2, 3 in their part, or two with the same address,
   - text in only one language, Persian with vowel marks, and a TODO that nobody filled in,
   - a path, an address or a key from somebody's computer, and a link to a channel that is not in the list of PRIVACY.md.
@@ -18,6 +20,7 @@ import re
 import subprocess
 import sys
 
+import formulas as F
 import lessons as L
 
 ROOT = L.ROOT
@@ -39,7 +42,7 @@ def fault(where, what):
     faults.append(f'{where}: {what}')
 
 
-def game_faults(game):
+def game_faults(game, text):
     """Every lesson has a game of its own, complete in both languages. The kinds are at the top of site/scripts/games.js"""
     if not game:
         return ['is missing: every lesson has one of its own']
@@ -61,6 +64,19 @@ def game_faults(game):
             for item in value:
                 both(item, at)
     both(game)
+    # The first aim of a game is that the reader understands the whole lesson, not one corner of it
+    main = [n for n in sections(text) if n not in ('deeper',)]
+    rounds = [q for q in list_ + game.get('more', [])]
+    for q in rounds:
+        if f'{{#{q.get("at")}' not in text:
+            found.append(f'has a round without its section: "at": {q.get("at")}')
+    trained = {q.get('at') for q in rounds} | ({'search'} if kind == 'higher' else set())
+    if len(rounds) < 4 or len(trained) < min(4, len(main)):
+        found.append(f'trains only {len(trained)} of {len(main)} sections. Add rounds to "more"')
+    for q in game.get('more', []):
+        options = q['options'] if isinstance(q['options'], list) else q['options']['en']
+        if len(options) != 3 or len(set(options)) != 3:
+            found.append(f'needs three different options at “{q["ask"]["en"][:40]}”')
     return found
 
 
@@ -131,11 +147,50 @@ for page in L.PAGES:
             if not to.startswith('https://') and (other[:-5] not in PLACES or anchor and not re.search(rf'\{{#{anchor}[ }}]', PLACES[other[:-5]])):
                 fault(where, f'mirza.json: {to} is not a place in the book')
     if has_code or page.id in LESSON_IDS:
-        for problem in game_faults(mirza.get('game')):
+        for problem in game_faults(mirza.get('game'), text):
             fault(where, f'mirza.json: the game {problem}')
     en, fa = len(re.findall(r'lang=en\}', text)), len(re.findall(r'lang=fa\}', text))
     if en != fa:
         fault(where, f'{en} English texts and {fa} Persian ones')
+for page in L.PAGES:
+    for name, formula in page.formulas.items():
+        for problem in F.faults(name, formula):
+            fault(page.place, f'formulas.json: {problem}')
+        if f'<!-- formula: {name} -->' not in page.text and page.id != 'optimal-transport':
+            fault(page.place, f'formulas.json: “{name}” stands nowhere in text.qmd')
+
+
+def english(value, where):
+    """In English he speaks English. Only the button for the other language is written in that language"""
+    if isinstance(value, dict):
+        if 'en' in value and re.search('[\u0621-\u06cc]', json.dumps(value['en'], ensure_ascii=False)):
+            fault(where, f'Persian in an English sentence: {json.dumps(value["en"], ensure_ascii=False)[:70]}')
+        for item in value.values():
+            english(item, where)
+    elif isinstance(value, list):
+        for item in value:
+            english(item, where)
+
+
+SHARED = L.load(L.BOOK / 'shared' / 'mirza.json')
+for where, words in [('book/shared', SHARED)] + [(p.place, p.mirza) for p in L.PAGES] + [(p.place, p.formulas) for p in L.PAGES]:
+    english(words, where)
+for name in re.findall(r'^    (\w+): \{ (?:finish|line|act)', (L.SITE_SOURCE / 'scripts' / 'seasons.js').read_text(), re.M):
+    if len(SHARED['moments'].get(f'season-{name}', [])) < 2:
+        fault('book/shared/mirza.json', f'the season {name} needs at least two sentences: moments, season-{name}')
+ends = {}
+for page in L.PAGES:  # the last sentence of a page belongs to its subject, and no other page says it
+    last = page.mirza.get('jokes', {}).get('end', {})
+    if page.id != 'index' and any(len(last.get(k, [])) < 2 or isinstance(last.get(k), str) for k in ('en', 'fa')):
+        fault(page.place, 'mirza.json: jokes, end needs two funny sentences about exactly this subject, in both languages')
+    for said in [*last.get('en', []), *last.get('fa', [])]:
+        if said in ends:
+            fault(page.place, f'mirza.json: {ends[said]} already ends with “{said[:40]}”')
+        ends[said] = page.id
+home = L.page('index')
+for to in re.findall(r'href="([\w-]+)\.html(?:#([\w-]+))?"', home.text):
+    if not any(name in home.mirza['hover'] for name in to if name):
+        fault(home.place, f'mirza.json: no word for the pointer on {to[0]}.html (hover)')
 for file in (f for p in L.LESSONS for f in p.folder.rglob('*')):
     if file.is_file() and file.suffix in ('.qmd', '.json', '.py', '.R', '.sh', '.nf') and re.search(r'\bTODO\b', file.read_text()):
         fault(file.relative_to(ROOT), 'a TODO is left')

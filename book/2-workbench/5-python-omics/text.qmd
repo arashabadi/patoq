@@ -118,6 +118,8 @@ page-layout: custom
 
 :::::
 
+<!-- formula: fold-change -->
+
 ::::: {.scene fig="om-people"}
 
 ::: {.step v="0"}

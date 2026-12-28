@@ -12,6 +12,7 @@ step "One version everywhere"                  python3 tools/version.py --check
 step "The book fits together"                  python3 tools/assemble.py
 step "The notebooks follow the code"           python3 tools/notebooks.py --check
 step "The map follows the folders"             python3 tools/read.py --write-map --check
+step "Every formula comes out"               python3 tools/formulas.py
 step "Mirza has a sentence for every line"     python3 tools/check-explain.py
 if command -v node >/dev/null; then step "The checklists follow the pilot's rules" node tools/check-checklists.cjs; fi
 

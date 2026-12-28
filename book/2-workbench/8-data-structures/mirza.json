@@ -275,8 +275,14 @@
    "fa": "خط قدیمی مثل جوک قدیمیه. من هنوز تعریف می‌کنم!"
   },
   "end": {
-   "en": "All drawers closed? Good. Now tea.",
-   "fa": "همه کشوها بسته‌ست؟ خب، حالا چایی!"
+   "en": [
+    "All drawers closed? Good. Now tea.",
+    "I looked for my glasses in obs, var and uns. They were on my nose."
+   ],
+   "fa": [
+    "همه کشوها بسته‌ست؟ خب، حالا چایی!",
+    "عینکم رو توی obs و var و uns گشتم. روی چشمم بود!"
+   ]
   }
  },
  "questions": [
@@ -361,7 +367,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "ten-drawers"
    },
    {
     "show": {
@@ -372,7 +379,8 @@
     "why": {
      "en": "One word for each cell.",
      "fa": "برای هر سلول یه کلمه."
-    }
+    },
+    "at": "ten-drawers"
    },
    {
     "show": {
@@ -383,7 +391,8 @@
     "why": {
      "en": "It belongs to the genes.",
      "fa": "مال ژن‌هاست."
-    }
+    },
+    "at": "ten-drawers"
    },
    {
     "show": {
@@ -394,7 +403,8 @@
     "why": {
      "en": "Two numbers for each cell, so obsm.",
      "fa": "برای هر سلول دو تا عدد، پس obsm."
-    }
+    },
+    "at": "ten-drawers"
    },
    {
     "show": {
@@ -405,7 +415,8 @@
     "why": {
      "en": "What fits nowhere else.",
      "fa": "هر چی جای دیگه جا نشه."
-    }
+    },
+    "at": "ten-drawers"
    },
    {
     "show": {
@@ -416,7 +427,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "ten-drawers"
    },
    {
     "show": {
@@ -427,7 +439,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "ten-drawers"
    },
    {
     "show": {
@@ -438,6 +451,119 @@
     "why": {
      "en": "",
      "fa": ""
+    },
+    "at": "ten-drawers"
+   }
+  ],
+  "more": [
+   {
+    "at": "cut-the-box",
+    "ask": {
+     "en": "You cut the box to four cells. Which drawer does not follow?",
+     "fa": "جعبه رو تا چهار تا سلول بریدی. کدوم کشو باهاش نمیاد؟"
+    },
+    "options": [
+     "uns",
+     "obs",
+     "obsm"
+    ],
+    "why": {
+     "en": "A note in uns that says “9 cells” is now wrong. Nobody tells you.",
+     "fa": "یادداشتی که توی uns نوشته «۹ سلول» حالا غلطه. کسی هم بهت نمی‌گه."
+    }
+   },
+   {
+    "at": "two-measurements",
+    "ask": {
+     "en": "RNA and proteins from the same cells. Which box?",
+     "fa": "آران‌ای و پروتئین از همون سلول‌ها. کدوم جعبه؟"
+    },
+    "options": [
+     "MuData",
+     "Two Excel files",
+     "uns"
+    ],
+    "why": {
+     "en": "Two registers, one list of pupils. One may miss sports.",
+     "fa": "دو تا دفتر، یه فهرست شاگرد. یکی هم می‌تونه ورزش نداشته باشه."
+    }
+   },
+   {
+    "at": "where-is-the-cell",
+    "ask": {
+     "en": "In SpatialData, where are the outlines of the cells?",
+     "fa": "توی SpatialData دور سلول‌ها کجا هستن؟"
+    },
+    "options": [
+     "shapes",
+     "images",
+     "tables"
+    ],
+    "why": {
+     "en": "images is the photo, points the molecules, tables the numbers.",
+     "fa": "images عکسه، points مولکول‌ها، tables عددها."
+    }
+   },
+   {
+    "at": "the-seurat-cupboard",
+    "ask": {
+     "en": "A plot from Seurat looks odd. What do you check first?",
+     "fa": "نمودار Seurat عجیبه. اول چی رو نگاه می‌کنی؟"
+    },
+    "options": [
+     "DefaultAssay(obj)",
+     "the weather",
+     "install.packages(\"Seurat\")"
+    ],
+    "why": {
+     "en": "A command that names no assay takes the active one.",
+     "fa": "فرمانی که اسم assay رو نیاره، همون فعاله رو برمی‌داره."
+    }
+   },
+   {
+    "at": "side-by-side",
+    "ask": {
+     "en": "You carry a box from AnnData to Seurat. What is turned around?",
+     "fa": "جعبه رو از AnnData می‌بری به Seurat. چی برعکس می‌شه؟"
+    },
+    "options": {
+     "en": [
+      "Rows and columns of the big table",
+      "The names of the cells",
+      "Nothing"
+     ],
+     "fa": [
+      "ردیف و ستون جدول بزرگ",
+      "اسم سلول‌ها",
+      "هیچی"
+     ]
+    },
+    "why": {
+     "en": "Cells in rows there, cells in columns here.",
+     "fa": "اونجا سلول توی ردیفه، اینجا توی ستون."
+    }
+   },
+   {
+    "at": "old-lines",
+    "ask": {
+     "en": "A line from Big Brain stops with “has no attribute”. What is likely?",
+     "fa": "یه خط از مخ اعظم با «has no attribute» می‌ایسته. احتمالا چیه؟"
+    },
+    "options": {
+     "en": [
+      "The line is from an older version",
+      "Your data is broken",
+      "You need a faster computer"
+     ],
+     "fa": [
+      "خط مال یه نسخه قدیمیه",
+      "داده‌ات خرابه",
+      "کامپیوتر تندتر لازم داری"
+     ]
+    },
+    "why": {
+     "en": "He learned from old maps. Tell him your versions first.",
+     "fa": "از روی نقشه‌های قدیمی یاد گرفته. اول نسخه‌هات رو بهش بگو."
     }
    }
   ]

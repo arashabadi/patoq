@@ -46,6 +46,14 @@ page-layout: custom
 
 :::::
 
+<!-- formula: mean -->
+
+<!-- formula: standard-deviation -->
+
+<!-- formula: standard-error -->
+
+<!-- formula: confidence-bar -->
+
 ::::: {.scene fig="groups"}
 
 ::: {.step v="0.06"}
@@ -76,6 +84,8 @@ page-layout: custom
 
 :::::
 
+<!-- formula: t-ratio -->
+
 ::::: {.scene fig="many"}
 
 ::: {.step v="0"}
@@ -97,6 +107,10 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- formula: one-false-alarm -->
+
+<!-- formula: benjamini-hochberg -->
 
 ::::: {.scene fig="pca"}
 
@@ -127,6 +141,8 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- formula: pc-share -->
 
 <!-- experiments -->
 

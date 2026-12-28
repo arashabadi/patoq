@@ -12,5 +12,17 @@
     "اگه چیزی پیدا نشد، کلمه کوتاه‌تری بنویس."
    ]
   }
+ },
+ "jokes": {
+  "end": {
+   "en": [
+    "So many questions, and not one about my moustache. I am a little hurt.",
+    "You scrolled past every question. That is an answer too."
+   ],
+   "fa": [
+    "این همه سوال، یکیش هم درباره سبیل من نبود. یه کم بهم برخورد!",
+    "از کنار همه سوال‌ها رد شدی. این هم خودش یه جوابه!"
+   ]
+  }
  }
 }

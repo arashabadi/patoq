@@ -307,6 +307,16 @@
   "try": {
    "en": "No internet search. I am watching. With both pixels.",
    "fa": "بدون سرچ! دارم نگات می‌کنم، با هر دو تا پیکسلم."
+  },
+  "end": {
+   "en": [
+    "Real data, real errors, real coffee.",
+    "You asked the cluster politely. It said “maybe tonight”. That is love."
+   ],
+   "fa": [
+    "داده واقعی، خطای واقعی، قهوه واقعی!",
+    "مودبانه از کلاستر خواستی. گفت «شاید امشب». این یعنی دوستت داره!"
+   ]
   }
  },
  "questions": [
@@ -393,7 +403,8 @@
     "why": {
      "en": "One thing at a time. Fix three, and you never know which it was.",
      "fa": "هر بار یه چیز. سه تا رو با هم درست کنی، نمی‌فهمی کدوم بود."
-    }
+    },
+    "at": "results"
    },
    {
     "ask": {
@@ -417,7 +428,8 @@
     "why": {
      "en": "If the test fails, it is the computer and not your samples.",
      "fa": "اگه تست خراب شد، از کامپیوتره نه از نمونه‌هات."
-    }
+    },
+    "at": "test-profile"
    },
    {
     "ask": {
@@ -441,6 +453,124 @@
     "why": {
      "en": "Only the one that failed gets more.",
      "fa": "فقط به همونی که افتاد بیشتر می‌دیم."
+    },
+    "at": "memory"
+   }
+  ],
+  "more": [
+   {
+    "at": "samplesheet",
+    "ask": {
+     "en": "Why look twice at the first column of the sample table?",
+     "fa": "چرا ستون اول جدول نمونه‌ها رو باید دو بار نگاه کرد؟"
+    },
+    "options": {
+     "en": [
+      "A wrong name gives a clean report about the wrong sample",
+      "The computer checks it for you",
+      "It is the prettiest one"
+     ],
+     "fa": [
+      "اسم غلط، یه گزارش تمیز درباره نمونه غلط می‌ده",
+      "کامپیوتر خودش چکش می‌کنه",
+      "از همه خوشگل‌تره"
+     ]
+    },
+    "why": {
+     "en": "No tool knows which mouse it was. Only you do.",
+     "fa": "هیچ ابزاری نمی‌دونه اون کدوم موش بود. فقط تو می‌دونی."
+    }
+   },
+   {
+    "at": "results",
+    "ask": {
+     "en": "The run is green from top to bottom. What do you know now?",
+     "fa": "اجرا از بالا تا پایین سبزه. حالا چی می‌دونی؟"
+    },
+    "options": {
+     "en": [
+      "The commands ran",
+      "The biology is right",
+      "You can publish"
+     ],
+     "fa": [
+      "فرمان‌ها اجرا شدن",
+      "زیست‌شناسیش درسته",
+      "می‌تونی مقاله‌اش کنی"
+     ]
+    },
+    "why": {
+     "en": "Whether the answer makes sense is still your question.",
+     "fa": "اینکه جواب معنی می‌ده یا نه، هنوز سوال توئه."
+    }
+   },
+   {
+    "at": "cluster",
+    "ask": {
+     "en": "What does resourceLimits do?",
+     "fa": "resourceLimits چی کار می‌کنه؟"
+    },
+    "options": {
+     "en": [
+      "It is a ceiling for every new try",
+      "It makes the job faster",
+      "It deletes old files"
+     ],
+     "fa": [
+      "سقفیه برای هر بار تلاش دوباره",
+      "کار رو تندتر می‌کنه",
+      "فایل‌های قدیمی رو پاک می‌کنه"
+     ]
+    },
+    "why": {
+     "en": "However often it tries again, it never asks for more than that.",
+     "fa": "هر چند بار هم دوباره تلاش کنه، بیشتر از اون نمی‌خواد."
+    }
+   },
+   {
+    "at": "nf-test",
+    "ask": {
+     "en": "A test with a known input and a known answer. What do biologists call that?",
+     "fa": "آزمایشی با ورودی معلوم و جواب معلوم. زیست‌شناس‌ها بهش چی می‌گن؟"
+    },
+    "options": {
+     "en": [
+      "A positive control",
+      "A blind study",
+      "A hypothesis"
+     ],
+     "fa": [
+      "شاهد مثبت",
+      "مطالعه کور",
+      "فرضیه"
+     ]
+    },
+    "why": {
+     "en": "You knew it all along. Only the pipette is different.",
+     "fa": "از اول بلد بودی! فقط سمپلرش فرق داره."
+    }
+   },
+   {
+    "at": "snapshot",
+    "ask": {
+     "en": "The first snapshot was wrong and nobody looked. What does the test do from now on?",
+     "fa": "اولین اسنپ‌شات غلط بود و کسی نگاهش نکرد. تست از این به بعد چی کار می‌کنه؟"
+    },
+    "options": {
+     "en": [
+      "It protects the wrong answer",
+      "It repairs the answer",
+      "It stops working"
+     ],
+     "fa": [
+      "از جواب غلط محافظت می‌کنه",
+      "جواب رو درست می‌کنه",
+      "از کار می‌افته"
+     ]
+    },
+    "why": {
+     "en": "Look carefully at the first photograph.",
+     "fa": "اولین عکس رو با دقت نگاه کن."
     }
    }
   ]

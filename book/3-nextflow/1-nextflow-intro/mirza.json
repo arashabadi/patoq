@@ -339,6 +339,16 @@
   "skills": {
    "en": "Twenty-eight skills. I have two: scrolling and tea.",
    "fa": "بیست‌وهشت تا مهارت! من دو تا دارم: اسکرول و چایی."
+  },
+  "end": {
+   "en": [
+    "Water knows the way downhill. You now know the way to a thousand samples.",
+    "I tried to conduct an orchestra once. They told me to give back the spoon."
+   ],
+   "fa": [
+    "آب راه سرازیری رو بلده. تو هم حالا راه هزار تا نمونه رو بلدی!",
+    "یه بار رهبر ارکستر شدم. گفتن قاشق رو پس بده!"
+   ]
   }
  },
  "questions": [
@@ -426,7 +436,8 @@
     "why": {
      "en": "One step: something in, something out.",
      "fa": "یه قدم: یه چیز میاد تو، یه چیز می‌ره بیرون."
-    }
+    },
+    "at": "five-words"
    },
    {
     "show": {
@@ -437,7 +448,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "a-channel"
    },
    {
     "show": {
@@ -448,7 +460,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "five-words"
    },
    {
     "show": {
@@ -459,7 +472,8 @@
     "why": {
      "en": "How much room, and where.",
      "fa": "چقدر جا، و کجا."
-    }
+    },
+    "at": "five-words"
    },
    {
     "show": {
@@ -470,7 +484,8 @@
     "why": {
      "en": "When it burns, look here first.",
      "fa": "اگه سوخت، اول اینجا رو نگاه کن."
-    }
+    },
+    "at": "five-words"
    },
    {
     "show": {
@@ -481,7 +496,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "five-words"
    },
    {
     "show": {
@@ -492,6 +508,117 @@
     "why": {
      "en": "Another place, other settings, the same recipe.",
      "fa": "جای دیگه، تنظیم دیگه، همون دستور پخت."
+    },
+    "at": "one-pipeline-many-places"
+   }
+  ],
+  "more": [
+   {
+    "at": "the-old-pain",
+    "ask": {
+     "en": "Step nine failed. You repaired it. What saves the first eight?",
+     "fa": "قدم نه خراب شد و درستش کردی. چی هشت تای اول رو نجات می‌ده؟"
+    },
+    "options": [
+     "-resume",
+     "-restart",
+     "rm -r work"
+    ],
+    "why": {
+     "en": "It knows the finished ones by their fingerprint.",
+     "fa": "تموم‌شده‌ها رو از اثر انگشتشون می‌شناسه."
+    }
+   },
+   {
+    "at": "orchestration",
+    "ask": {
+     "en": "Where do you write “run these ten at the same time”?",
+     "fa": "کجا می‌نویسی «این ده تا رو همزمان اجرا کن»؟"
+    },
+    "options": {
+     "en": [
+      "Nowhere. Nextflow sees who needs whom",
+      "In every process",
+      "In the name of the file"
+     ],
+     "fa": [
+      "هیچ‌جا. نکست فلو خودش می‌بینه کی به کی احتیاج داره",
+      "توی هر process",
+      "توی اسم فایل"
+     ]
+    },
+    "why": {
+     "en": "You say who waits for whom. The rest runs side by side.",
+     "fa": "تو می‌گی کی منتظر کیه. بقیه کنار هم اجرا می‌شن."
+    }
+   },
+   {
+    "at": "one-pipeline-many-places",
+    "ask": {
+     "en": "From your laptop to a cluster. What changes?",
+     "fa": "از لپ‌تاپت به کلاستر. چی عوض می‌شه؟"
+    },
+    "options": {
+     "en": [
+      "The settings, not the pipeline",
+      "The whole pipeline",
+      "Your question"
+     ],
+     "fa": [
+      "تنظیمات، نه خود پایپ‌لاین",
+      "کل پایپ‌لاین",
+      "سوالت"
+     ]
+    },
+    "why": {
+     "en": "What you do stands in one file, where it runs in another.",
+     "fa": "چی کار می‌کنی توی یه فایله، کجا اجرا می‌شه توی یکی دیگه."
+    }
+   },
+   {
+    "at": "a-way-to-work",
+    "ask": {
+     "en": "Big Brain wrote your pipeline. What do you run first?",
+     "fa": "مخ اعظم پایپ‌لاینت رو نوشت. اول چی رو اجرا می‌کنی؟"
+    },
+    "options": {
+     "en": [
+      "A small test whose answer you know",
+      "All 1,000 samples",
+      "Nothing, just trust him"
+     ],
+     "fa": [
+      "یه آزمایش کوچیک که جوابش رو می‌دونی",
+      "هر ۱۰۰۰ تا نمونه",
+      "هیچی، بهش اعتماد کن"
+     ]
+    },
+    "why": {
+     "en": "Trust grows with small steps. Like with a new barber.",
+     "fa": "اعتماد با قدم‌های کوچیک میاد. مثل سلمونی تازه!"
+    }
+   },
+   {
+    "at": "agents",
+    "ask": {
+     "en": "When may a step think for itself instead of following a script?",
+     "fa": "کی یه قدم می‌تونه به جای اسکریپت، خودش فکر کنه؟"
+    },
+    "options": {
+     "en": [
+      "Where judgement is needed, and its answer has a fixed shape",
+      "Always, it is modern",
+      "For adding numbers"
+     ],
+     "fa": [
+      "جایی که قضاوت لازمه و جوابش شکل ثابتی داره",
+      "همیشه، چون مدرنه",
+      "برای جمع زدن عددها"
+     ]
+    },
+    "why": {
+     "en": "For everything a script can do, take the script.",
+     "fa": "هر کاری که از اسکریپت برمیاد، بده به اسکریپت."
     }
    }
   ]

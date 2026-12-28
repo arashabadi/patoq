@@ -109,6 +109,16 @@
   "try": {
    "en": "Step one: do not drink the teabag.",
    "fa": "قدم اول: چای کیسه‌ای رو نخور، دمش کن!"
+  },
+  "end": {
+   "en": [
+    "Step 1: finish the lesson. Step 2: be proud. Step 3: if there is cake, repeat.",
+    "Ten questions find one name among a thousand. My keys need more."
+   ],
+   "fa": [
+    "قدم یک: درس تموم شد. قدم دو: کیف کن. قدم سه: اگه کیک هست، تکرار کن!",
+    "با ده تا سوال یه اسم رو از بین هزار تا پیدا کردی. کلیدهای من بیشتر لازم دارن!"
+   ]
   }
  },
  "questions": [
@@ -185,6 +195,116 @@
   "end": {
    "en": "With the middle, ten are always enough.",
    "fa": "اگه از وسط بپرسی، ده تا همیشه بسه."
-  }
+  },
+  "more": [
+   {
+    "at": "algorithm",
+    "ask": {
+     "en": "A brick has no mark. Your rule says nothing about that. What is missing?",
+     "fa": "یه آجر نشونه نداره. قانونت درباره‌اش چیزی نمی‌گه. چی کم داره؟"
+    },
+    "options": {
+     "en": [
+      "An “if” for the strange case",
+      "A faster worker",
+      "More bricks"
+     ],
+     "fa": [
+      "یه «اگه» برای حالت عجیب",
+      "یه کارگر سریع‌تر",
+      "آجر بیشتر"
+     ]
+    },
+    "why": {
+     "en": "Real data is full of missing marks. Beginners forget this most often.",
+     "fa": "داده واقعی پر از نشونه گم‌شده‌ست. تازه‌کارها این رو بیشتر از همه یادشون می‌ره."
+    }
+   },
+   {
+    "at": "algorithm",
+    "ask": {
+     "en": "What do you give the computer to find the share of G and C in a DNA text?",
+     "fa": "برای پیدا کردن سهم G و C توی یه متن دی‌ان‌ای به کامپیوتر چی می‌گی؟"
+    },
+    "options": {
+     "en": [
+      "Count G and C, then divide by the length",
+      "Look at the text and guess",
+      "Sort the letters by colour"
+     ],
+     "fa": [
+      "G و C رو بشمر، بعد بر طول تقسیم کن",
+      "متن رو نگاه کن و حدس بزن",
+      "حرف‌ها رو با رنگ مرتب کن"
+     ]
+    },
+    "why": {
+     "en": "Steps so clear that somebody made of tin can follow them.",
+     "fa": "قدم‌هایی اون‌قدر روشن که یه حلبی هم بتونه انجامشون بده."
+    }
+   },
+   {
+    "at": "search",
+    "ask": {
+     "en": "The list doubles, from 1,000 names to 2,000. How many more questions do you need?",
+     "fa": "فهرست دو برابر می‌شه، از ۱۰۰۰ اسم به ۲۰۰۰. چند تا سوال بیشتر لازم داری؟"
+    },
+    "options": {
+     "en": [
+      "One",
+      "A thousand",
+      "Ten"
+     ],
+     "fa": [
+      "یکی",
+      "هزار تا",
+      "ده تا"
+     ]
+    },
+    "why": {
+     "en": "Every question throws away half. But only if the list is sorted.",
+     "fa": "هر سوال نصفش رو دور می‌ریزه. ولی فقط اگه فهرست مرتب باشه."
+    }
+   },
+   {
+    "at": "git",
+    "ask": {
+     "en": "Two of you changed the same line. Git stops and asks. What is that?",
+     "fa": "دو نفرتون یه خط رو عوض کردین. گیت می‌ایسته و می‌پرسه. این چیه؟"
+    },
+    "options": {
+     "en": [
+      "Good manners: a person must choose",
+      "A broken repository",
+      "A virus"
+     ],
+     "fa": [
+      "ادب! یه آدم باید انتخاب کنه",
+      "مخزن خراب شده",
+      "ویروسه"
+     ]
+    },
+    "why": {
+     "en": "It never guesses which of you is right.",
+     "fa": "هیچ‌وقت حدس نمی‌زنه حق با کدومتونه."
+    }
+   },
+   {
+    "at": "git",
+    "ask": {
+     "en": "Which one is a good commit message?",
+     "fa": "کدوم پیام کامیت خوبه؟"
+    },
+    "options": [
+     "Remove mouse 7, wrong tissue",
+     "changes",
+     "final final v3"
+    ],
+    "why": {
+     "en": "In six months it must tell you what you did, and why.",
+     "fa": "شش ماه دیگه باید بهت بگه چی کار کردی، و چرا."
+    }
+   }
+  ]
  }
 }

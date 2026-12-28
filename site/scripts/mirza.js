@@ -7,38 +7,46 @@
 //   mirza.hush(kind)                          ends it
 //   mirza.read(source, i)                     walks through code line by line: source = { el, all, words(i), light(i), off(), rect(i), feel(i) }
 //   mirza.feel(face, ms)  mirza.act(name)     a face (read, happy, worry, cross, think, sleepy) and a short movement (see ACTS)
+//   mirza.flurry()                            a few seconds of snow, petals or leaves on his line, as the season wants (seasons.js)
 //   mirza.card()                              the part you are reading in plain words: what it is, an example from daily life, what to try, how to know it is right
+// Asleep (patoq.choice('sleep')) he sinks behind his line and only answers what he is asked. Sounds are off until the reader turns them on (sound.js).
 // His words may hold a link, [like this](python.html#a-table). An address of the book stays in the book, one from outside opens beside it.
 addEventListener('DOMContentLoaded', () => {
   'use strict'; const PAGE = document.documentElement;
   const book = document.querySelector('#living-book'), FLOW = window.FLOW; if (!book || !window.patoq) return;
   const home = book.querySelector('#home'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, fa = () => window.patoq.lang === 'fa', tr = (en, f) => fa() ? f : en;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, num = (n) => fa() ? n.toLocaleString('fa-IR') : String(n), any = (a) => a[Math.floor(Math.random() * a.length)];
+  const P = window.patoq, asleep = () => P.choice('sleep') === 'asleep';
   const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
 
   /* ---------- The ground ---------- */
   const ground = document.createElement('div'), hero = document.createElement('button'), say = document.createElement('div');
-  ground.className = 'ground'; ground.innerHTML = '<div class="soil" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div><p><button type="button"></button><span></span></p><button type="button" class="mz-ask"></button>';
+  ground.className = 'ground'; ground.innerHTML = '<div class="air" aria-hidden="true"></div><div class="soil" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><div class="way" aria-hidden="true"><div><u></u></div><div><u></u></div><em></em></div><b></b><svg class="goal" viewBox="0 0 44 40" aria-hidden="true"></svg></div><p><button type="button"></button><span></span></p><button type="button" class="mz-ask"></button>';
   hero.type = 'button'; hero.className = 'mz'; hero.innerHTML = window.MIRZA_WALKING; say.className = 'mz-say'; say.innerHTML = '<p role="status"></p><div></div>';
   document.body.append(ground, hero, say);
-  const soil = ground.firstChild, ask = ground.lastChild, wet = soil.querySelector('i'), marks = soil.querySelector('b'), where = ground.querySelector('button'), left = ground.querySelector('span'), words = say.firstChild, picks = say.lastChild, legs = hero.querySelectorAll('.leg'), body = hero.querySelector('.body');
+  const airy = ground.firstChild, soil = airy.nextSibling, stand = soil.querySelector('.goal'), ask = ground.lastChild, wet = soil.querySelector('i'), way = soil.querySelector('.way'), [fresh_, done_] = way.querySelectorAll('div'), heap = way.querySelector('em'), marks = soil.querySelector('b'), where = ground.querySelector('button'), left = ground.querySelector('span'), words = say.firstChild, picks = say.lastChild, legs = hero.querySelectorAll('.leg'), body = hero.querySelector('.body');
   where.onclick = () => document.querySelector('.bk-head [data-contents]')?.click();
   const topics = [...book.querySelectorAll('.scene, .bench')].map((box) => ({ box, steps: [...box.querySelectorAll('.step')] })).filter((t) => t.steps.length);
   const idOf = (h) => h?.closest('section[id]')?.id || h?.id || ''; // Quarto puts the name on the section around the heading
   const parts = () => [...book.querySelectorAll('h2')].filter((h) => !h.closest('dialog, details') && h.getClientRects().length);
   // Everything here is measured once and kept. Asking the browser for sizes in every frame makes fast scrolling stutter
-  let heads = [], title = '', lane = 0, W = 0, H = 0, floor = 0, line = 0, long = 1, size = 46;
+  let year = {}, heads = [], title = '', lane = 0, W = 0, H = 0, floor = 0, line = 0, long = 1, size = 46;
   const nameOf = (h) => h?.innerText.replace(/\s*v?[\d۰-۹]+(\.[\d۰-۹]+){2}$/, '').trim() || '';
   let sizes = null; // the size of his words, until they change
+  // Where the line is. Safari on a phone changes the height of the page without saying so, so this is asked again whenever the page comes to rest
+  function levels() { const s = soil.getBoundingClientRect(), was = line; line = s.bottom - 2; floor = line; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); return Math.abs(line - was) > 1; }
   function measure() {
-    W = document.documentElement.clientWidth; H = innerHeight; { const s = soil.getBoundingClientRect(); line = s.bottom - 2; floor = FLOW.matches && !home ? ask.getBoundingClientRect().bottom - 3 : line; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); } title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
+    W = document.documentElement.clientWidth; H = innerHeight; levels(); title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
     heads = parts().map((h) => { const y = h.getBoundingClientRect().top + scrollY; return [clamp((y - H * .6) / long), h, nameOf(h), idOf(h), y]; }); let near = -1; const big = heads.filter(([, h]) => h.closest('.part')), show = big.length > 2 ? big : heads; marks.innerHTML = show.filter(([p]) => { if (p - near < .02 || p > .985) return false; near = p; return true; }).map(([p]) => `<s style="inset-inline-start:${(p * 100).toFixed(2)}%"></s>`).join('');
     arrive();
   }
 
   /* ---------- Where he belongs: on the ground, where the line is filled up to ---------- */
-  // He walks with it while the page scrolls. In a lesson on a phone he waits in his button, and while he explains code he stands still
-  const spot = () => { if (voice?.kind === 'read' && ready) return { x: me.x, y: floor }; if (home) { const p = clamp(scrollY / long); return { x: mix(size / 2 + 8, W - size / 2 - 30, fa() ? 1 - p : p) + (fa() ? 22 * (1 - p) : 0), y: floor }; } if (FLOW.matches) return { x: W - size / 2 - 18, y: floor }; const p = clamp(scrollY / long); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
+  // The line is always under his feet: on every page, in every season, on a phone too. He walks with it while the page scrolls, and stands still while he explains code
+  const spot = () => {
+    if (voice?.kind === 'read' && ready) return { x: me.x, y: floor }; 
+    const a = size / 2 + 6, tip = asleep() ? a : clamp(clamp(scrollY / long) * W, a, W - size / 2 - (year.stand ? 72 : 26)); return { x: fa() ? W - tip : tip, y: floor }; // at the end he stops before the flag and what stands beside it
+  };
   // The step of a picture that is on the screen now, for his briefing
   function reading() {
     const head = parseFloat(getComputedStyle(document.body).paddingTop) || 70;
@@ -49,7 +57,7 @@ addEventListener('DOMContentLoaded', () => {
   const me = { x: 0, y: 0, face: 1, step: 0, held: false, fall: null, game: false }; let frame = 0, last = 0, ready = false;
   // Where he should be and what he should say are only asked when the page stands still
   let goal = null, resting = 0; const settle = () => { clearTimeout(resting); resting = setTimeout(arrive, 160); };
-  function arrive() { goal = spot(); if (follow) { const q = follow.el.getBoundingClientRect(); if (q.bottom < top() + 20 || q.top > foot()) hush('read'); } life('rest'); wake(); }
+  function arrive() { if (levels()) { H = innerHeight; sizes = null; } goal = spot(); if (follow) { const q = follow.el.getBoundingClientRect(); if (q.bottom < top() + 20 || q.top > foot()) hush('read'); } life('rest'); wake(); }
   function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function pose(moving, air) {
     legs.forEach((l, i) => { const a = me.step + i * Math.PI, hx = i ? 27.5 : 16.5, on = moving && !air; l.setAttribute('d', `M${hx} 34L${(hx + (air ? (i ? 4 : -4) : on ? Math.sin(a) * 6 : 0)).toFixed(1)} ${(47.4 - (air ? 3 : on ? Math.max(0, Math.cos(a)) * 5 : 0)).toFixed(1)}`); });
@@ -58,7 +66,7 @@ addEventListener('DOMContentLoaded', () => {
   function tick(now) {
     frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false; bar(); const to = goal || (goal = spot()), x0 = me.x;
     if (me.held || me.game) { /* a hand or the game moves him */ }
-    else if (me.fall) { const v = me.fall; v.y += 2300 * dt; me.x = clamp(me.x + v.x * dt, size / 2, W - size / 2); if (me.x <= size / 2 || me.x >= W - size / 2) v.x *= -.7; me.y += v.y * dt; busy = true; if (me.y >= floor) { me.y = floor; if (v.y > 260) { v.y *= -.45; v.x *= .7; } else { me.fall = null; settle(); } } }
+    else if (me.fall) { const v = me.fall; v.y += 2300 * dt; me.x = clamp(me.x + v.x * dt, size / 2, W - size / 2); if (me.x <= size / 2 || me.x >= W - size / 2) v.x *= -.7; me.y += v.y * dt; busy = true; if (me.y >= floor) { me.y = floor; if (v.y > 260) { if (!v.hit) snd('land'); v.hit = true; v.y *= -.45; v.x *= .7; } else { me.fall = null; settle(); } } }
     else {
       me.y = floor;
       if (ready && !still) { const go = to.x - me.x, most = Math.max(420, Math.abs(go) * 2.4) * dt; me.x += Math.max(-most, Math.min(most, go * (1 - Math.exp(-dt * 6)))); if (Math.abs(to.x - me.x) > .4) busy = true; else me.x = to.x; } else me.x = to.x;
@@ -68,16 +76,35 @@ addEventListener('DOMContentLoaded', () => {
     pose(Math.abs(dx) > .15, air); if (!say.hidden) place(); if (busy) wake();
   }
   let shown = '', named = null;
+  // The way he has gone. Four pieces are moved, nothing is measured or drawn again, so it costs nothing while the page scrolls.
+  // What lies ahead goes where the filled part begins, and what grows behind him ends there. Each picture is moved back by the same length, so it stands still while its window moves
+  let gone = 0, stepped = 0, kicked = 0;
+  function fill(p) {
+    const d = fa() ? -1 : 1, q = (p * 100).toFixed(2), rest = ((1 - p) * 100).toFixed(2), move = (box, x) => { box.style.transform = `translateX(${x}%)`; box.firstChild.style.transform = `translateX(${-x}%)`; };
+    wet.style.transform = `scaleX(${p.toFixed(4)})`; if (year.line) { move(fresh_, d * q); move(done_, -d * rest); heap.style.transform = `translateX(${((d < 0 ? W * (1 - p) : W * p) + d * size * .34).toFixed(1)}px) scaleX(${d})`; heap.style.opacity = p > .004 && p < .96 && !asleep() ? 1 : 0; }
+    const way_ = (p - gone) * W; gone = p; if (Math.abs(way_) > W * .5) return; stepped += Math.abs(way_); if (stepped > 13) { stepped = 0; kick(p, Math.sign(way_)); }
+  }
+  // Snow, leaves, petals or drops fly up at his feet, only while he walks
+  function kick(p, to) {
+    const t = performance.now(); if (still || !year.line || t - kicked < 90 || asleep() || airy.childElementCount > 26) return; kicked = t; const [shape, colours] = year.line.kick, x = fa() ? W * (1 - p) : W * p, dir = (fa() ? -1 : 1) * to; P.sound('step-' + window.SEASONS.now());
+    for (let i = 0; i < 2; i++) { const e = document.createElement('i'), px = 3 + Math.random() * 5, far = dir * (10 + Math.random() * 26), up = 9 + Math.random() * 17; e.className = 'bit'; e.innerHTML = `<svg viewBox="0 0 10 12" width="${px.toFixed(0)}">${shape}</svg>`; e.style.cssText = `left:${(x + dir * size * .4).toFixed(0)}px`; e.firstChild.style.fill = any(colours); airy.append(e); e.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(far * .55).toFixed(0)}px,${-up.toFixed(0)}px) rotate(120deg)`, opacity: 1, offset: .45 }, { transform: `translate(${far.toFixed(0)}px,3px) rotate(260deg)`, opacity: 0 }], { duration: 520 + Math.random() * 260, easing: 'ease-out' }).onfinish = () => e.remove(); }
+  }
   function bar() {
-    const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); wet.style.transform = `scaleX(${p.toFixed(4)})`;
+    const p = clamp(scrollY / long), n = Math.ceil((1 - p) * 100 - .5); fill(p);
     const text = n ? tr(`${n}% left`, `${num(n)}٪ مونده`) : tr('We made it!', 'رسیدیم!'); if (shown !== text) { shown = left.textContent = text; soil.setAttribute('aria-valuenow', 100 - n); }
     let name = title; for (const q of heads) if (q[0] <= p + .004) name = q[2]; if (named !== name) named = where.textContent = name;
   }
 
   /* ---------- His one voice ---------- */
   // One thing at a time. What the reader asked for wins over what the page would like to say, and a joke waits for everybody
-  const RANK = { joke: 1, news: 2, offer: 3, card: 4, read: 5, quiz: 6 }, ASKED = new Set(['card', 'read', 'quiz']);
+  const RANK = { joke: 1, news: 2, hover: 2, offer: 3, card: 4, read: 5, quiz: 6 }, ASKED = new Set(['card', 'read', 'quiz']);
   let voice = null, timer = 0, follow = null, line_ = 0;
+  // Asleep, only what the reader asks for gets through: a press on him, a line of code, a symbol, a game
+  let asking = false; const asked = (run) => { const was = asking; asking = true; try { return run(); } finally { asking = was; } };
+  const nap_ = () => hero.classList.toggle('asleep', asleep() && !voice && !me.game && !me.held);
+  // A sound answers the hand of the reader, and one is enough: what he says, or what he does
+  let touched = -1e4, rang = 0; for (const n of ['pointerdown', 'keydown']) addEventListener(n, () => { touched = performance.now(); }, { capture: true, passive: true });
+  const snd = (name, ...how) => { const t = performance.now(); if (t - touched > 2500 || t - rang < 110) return; rang = t; P.sound(name, ...how); };
   const same = (q) => q && voice?.kind === q;
   // [words](address) in his sentences becomes a real link. So does his cousin, his word for an AI. Everything else is only text
   const COUSIN = { en: ['Big Brain', 'https://en.wikipedia.org/wiki/Artificial_intelligence', 'Mirza’s word for artificial intelligence'], fa: ['مخ اعظم', 'https://fa.wikipedia.org/wiki/هوش_مصنوعی', 'اسمی که میرزا روی هوش مصنوعی گذاشته'] };
@@ -87,16 +114,29 @@ addEventListener('DOMContentLoaded', () => {
     for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) { plain(text.slice(at, m.index)); at = m.index + m[0].length; const a = document.createElement('a'); a.href = m[2]; a.textContent = m[1]; if (/^https:/.test(m[2])) { a.target = '_blank'; a.rel = 'noopener'; a.className = 'out'; if (m[2] === wiki) { a.title = title; a.classList.add('big'); } } out.push(a); }
     plain(text.slice(at)); return out;
   }
-  const key = (text, run, cls = 'do') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = text; b.onclick = (e) => { e.stopPropagation(); run(b); }; return b; };
+  const key = (text, run, cls = 'do') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = text; b.onclick = (e) => { e.stopPropagation(); asked(() => run(b)); }; return b; };
   function talk(kind, content, { keys = [], stay = 0 } = {}) {
-    if (me.game && kind !== 'quiz' || voice && RANK[voice.kind] > RANK[kind]) return false;
-    if (voice?.kind === 'read' && kind !== 'read') release(); clearTimeout(timer); const fresh = voice?.kind !== kind; voice = { kind, y: scrollY }; if (kind !== 'card') idle_();
+    if (me.game && kind !== 'quiz' || voice && RANK[voice.kind] > RANK[kind] || asleep() && !asking && !ASKED.has(kind)) return false;
+    if (voice?.kind === 'read' && kind !== 'read') release(); clearTimeout(timer); const fresh = voice?.kind !== kind; voice = { kind, y: scrollY }; nap_(); if (kind !== 'card') idle_(); if (fresh && kind !== 'read' && kind !== 'hover') snd('open');
     say.className = 'mz-say on'; say.dataset.kind = kind; say.style.width = say.style.maxWidth = ''; sizes = null; words.replaceChildren(...(Array.isArray(content) ? content : rich(content))); [...words.querySelectorAll('a.big')].slice(1).forEach((a) => a.replaceWith(a.textContent)); words.scrollTop = 0; if (kind !== 'read' || fresh) picks.replaceChildren(...keys);
     place(); if (stay) timer = setTimeout(function end() { if (say.matches(':hover, :focus-within')) { timer = setTimeout(end, 1500); return; } hush(kind); }, stay); return true;
   }
   function release() { const f = follow; follow = null; f?.off(); hero.dataset.face === 'read' && feel(''); }
   function hush(kind) {
-    if (!voice || kind && !same(kind)) return; clearTimeout(timer); const was = voice; voice = null; if (was.kind === 'read') release(); say.classList.remove('on'); picks.replaceChildren(); life('hush', was.kind); settle();
+    if (!voice || kind && !same(kind)) return; clearTimeout(timer); const was = voice; voice = null; if (was.kind === 'read') release(); say.classList.remove('on'); picks.replaceChildren(); if (ASKED.has(was.kind)) snd('shut'); life('hush', was.kind); nap_(); settle();
+  }
+  /* ---------- The small buttons on his card: sound, sleep, a surprise, the settings ---------- */
+  const SIGN = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const speaker = '<path d="M4 9.500H7.500L12 5.500V18.500L7.500 14.500H4Z"/>', SMALL = {
+    sound: () => { const on = P.choice('sound') === 'on'; return [SIGN(speaker + (on ? '<path d="M15.500 9Q17.500 12 15.500 15M18.200 6.500Q21.800 12 18.200 17.500"/>' : '<path d="M16 9.500L21 14.500M21 9.500L16 14.500"/>')), on ? tr('Sound off', 'بی‌صدا') : tr('Sound on', 'با صدا'), on]; },
+    sleep: () => asleep() ? [SIGN('<circle cx="12" cy="12" r="4"/><path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.600 5.600L7 7M17 17L18.400 18.400M18.400 5.600L17 7M7 17L5.600 18.400"/>'), tr('Wake him up', 'بیدارش کن')] : [SIGN('<path d="M13 4H20L13 11H20M4 11H10L4 17.500H10"/>'), tr('Let him sleep', 'بخوابونش')],
+    surprise: () => [SIGN('<rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500V8.600M15.500 15.500V15.600M12 12V12.100M15.500 8.500V8.600M8.500 15.500V15.600" stroke-width="2.600"/>'), tr('Surprise me', 'غافلگیرم کن')],
+    settings: () => [P.ICON.settings, tr('Settings', 'تنظیمات')],
+  };
+  const DOES = { sound: () => P.choose('sound', P.choice('sound') === 'on' ? 'off' : 'on'), sleep: () => P.choose('sleep', asleep() ? 'awake' : 'asleep'), surprise: () => { hush(); life('surprise'); }, settings: () => { hush(); P.settings(); } };
+  function tray() {
+    const row = document.createElement('span'); row.className = 'tray';
+    for (const [name, look_] of Object.entries(SMALL)) { const [sign, text, on] = look_(), b = key(sign, DOES[name], 'mini'); b.dataset.small = name; b.title = text; b.setAttribute('aria-label', text); if (on) b.classList.add('on'); row.append(b); } return row;
   }
   const shut = () => { const b = key('×', () => hush(), 'shut'); b.setAttribute('aria-label', tr('Close', 'بستن')); return b; };
 
@@ -110,7 +150,7 @@ addEventListener('DOMContentLoaded', () => {
     if (!talk('read', pair?.[fa() ? 1 : 0] || pair?.[1] || '', { keys: [back, count, on, shut()] })) return;
     if (!back.isConnected) picks.replaceChildren(back, count, on, shut());
     back.textContent = tr('Back', 'قبلی'); on.textContent = tr('Next', 'بعدی'); count.textContent = tr(`${i + 1} of ${source.all}`, `${num(i + 1)} از ${num(source.all)}`); back.disabled = i === 0; on.disabled = i === source.all - 1;
-    feel(source.feel?.(i) || 'read'); look(source.el); show(source.rect(i)); life('read', source, i); if (keys) on.focus({ preventScroll: true });
+    snd('step', i); feel(source.feel?.(i) || 'read'); look(source.el); show(source.rect(i)); life('read', source, i); if (keys) on.focus({ preventScroll: true });
   }
   const top = () => (parseFloat(getComputedStyle(document.body).paddingTop) || 70) + 12, foot = () => (FLOW.matches && voice && !home ? say.getBoundingClientRect().top : line - lane) - 12;
   function show(r) { // never under the header, never under his words
@@ -145,7 +185,7 @@ addEventListener('DOMContentLoaded', () => {
     const row = (name, text, cls = '') => { const e = document.createElement('span'); e.className = cls; if (name) { const b = document.createElement('b'); b.textContent = name; e.append(b, ' '); } e.append(...rich(text)); return e; };
     const rows = [row('', lines[0], 'is')]; if (hard) rows.push(row('', hard[fa() ? 'f' : 'en'].join(' '), 'like'));
     rows.push(row(tr('Try it:', 'امتحان کن:'), lines[1]), row(tr('How do you know it is right?', 'از کجا بفهمی درسته؟'), lines[2])); if (more) rows.push(row('', more[fa() ? 1 : 0], 'more'));
-    return talk('card', rows, { keys: [shut()] });
+    return talk('card', rows, { keys: [shut(), tray()] });
   }
 
   /* ---------- He is alive ---------- */
@@ -160,9 +200,10 @@ addEventListener('DOMContentLoaded', () => {
     <g class="hand"><path d="M36.500 27Q42 25 42.500 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="42.500" cy="16.500" r="2.600" fill="currentColor"/></g>
     <g class="dots" fill="currentColor"><circle cx="33" cy="7" r="1.300"/><circle cx="37.500" cy="4.500" r="1.700"/><circle cx="42.500" cy="1.500" r="2.200"/></g>
     <g class="cap"><path d="M8 12.500Q13 1.500 25 1Q37 1.500 42 13L37.500 12.500Q36 9 33.500 8.500L36 12.500Z" fill="#46669f"/><path d="M7.500 12.800H36.500" stroke="#f4efe6" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="14" r="2.500" fill="#f4efe6"/></g>`);
+  body.insertAdjacentHTML('beforeend', '<g class="wear"></g><g class="prop"></g>'); const wear = body.querySelector('.wear'), prop = body.querySelector('.prop');
   const T_ = (...list) => list.map((transform) => ({ transform })), svg = hero.firstChild, hand = hero.querySelector('.hand'), tea = hero.querySelector('.tea'), zz = hero.querySelector('.zz');
-  const blink = () => { if (!still && !document.hidden) eyes.animate(T_('scaleY(1)', 'scaleY(.12)', 'scaleY(1)'), { duration: 170 }); setTimeout(blink, 2200 + Math.random() * 3200); };
-  const idle_ = () => { if (['nap', 'beckon', 'dance', 'copter'].includes(hero.dataset.act)) { stop(); delete hero.dataset.act; } };
+  const blink = () => { if (!still && !document.hidden && !hero.classList.contains('asleep')) eyes.animate(T_('scaleY(1)', 'scaleY(.12)', 'scaleY(1)'), { duration: 170 }); setTimeout(blink, 2200 + Math.random() * 3200); };
+  const idle_ = () => { if (['nap', 'beckon', 'dance', 'copter', 'fire'].includes(hero.dataset.act)) { stop(); delete hero.dataset.act; } };
   const hop = (n = 1, h = 9) => spin_(svg, T_('none', 'translateY(2px) scale(1.06,.93)', `translateY(${-h}px) scale(.97,1.04)`, 'none'), 360, n);
   const stroll = (dx, wait, then) => { const at0 = me.x; goal = { x: clamp(at0 + dx, size / 2 + 4, W - size / 2 - 4), y: floor }; wake(); setTimeout(() => { if (me.held || me.fall) return; then?.(); setTimeout(() => { goal = spot(); wake(); }, wait); }, 520); };
   const ahead = () => fa() ? -1 : 1; // the way of reading
@@ -180,27 +221,59 @@ addEventListener('DOMContentLoaded', () => {
     copter: [2600, () => { spin_(lip, T_('scaleX(1)', 'scaleX(-1)', 'scaleX(1)'), 170, 14); spin_(svg, T_('none', 'translateY(-26px)', 'translate(7px,-30px)', 'translate(-7px,-27px)', 'translateY(-26px)', 'none'), 2400); }],
     flip: [1100, () => spin_(svg, [{ transform: 'none' }, { transform: 'translateY(-28px) rotate(190deg)', offset: .5 }, { transform: 'rotate(360deg)' }], 900)],
     sneeze: [1700, () => { spin_(svg, [{ transform: 'none' }, { transform: 'rotate(-9deg)', offset: .6 }, { transform: 'translateX(-5px) rotate(15deg)', offset: .68 }, { transform: 'none' }], 1600); spin_(lip, [{ transform: 'none' }, { transform: 'scaleY(.9)', offset: .6 }, { transform: 'scaleY(1.9)', offset: .68 }, { transform: 'scaleY(.8)', offset: .8 }, { transform: 'none' }], 1600); }],
+    // Each season has one act of its own
+    gift: [3200, () => { hold('<g transform="translate(31 21)"><rect y="4" width="13" height="11" rx="1.200" fill="#c9302c"/><path d="M6.500 4V15M0 9H13" stroke="#f8f5ee" stroke-width="1.700"/><path d="M6.500 4Q1 -2 2.500 3 4 4.500 6.500 4 9 4.500 10.500 3 12 -2 6.500 4Z" fill="#e8b64c"/></g>', [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none', offset: .15 }, { transform: 'rotate(-7deg)', offset: .3 }, { transform: 'rotate(7deg)', offset: .42 }, { transform: 'rotate(-7deg)', offset: .54 }, { opacity: 1, transform: 'none', offset: .85 }, { opacity: 0, transform: 'translateY(9px)' }], 3000); setTimeout(() => hero.dataset.act === 'gift' && hop(2, 10), 1900); }],
+    // When it snows and nobody moves he gets cold: he shivers, makes a small fire beside him and warms himself. The fire is out before he goes on
+    fire: [11000, () => {
+      ACTS.shiver[1](); setTimeout(() => { if (hero.dataset.act !== 'fire') return; P.sound('fire'); me.face = 1; wake(); hold('<g transform="translate(48 47)"><circle class="glow" cy="-5" r="15" fill="#ffb347" opacity=".2"/><path d="M-8 1L8 -3M-8 -3L8 1" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><path class="flame" d="M-6 -1Q-8 -9 -2 -12 -2 -16 1 -19 2 -13 5 -11 8 -6 5.500 -1Z" fill="#ff7a2f"/><path class="flame" d="M-3 -1Q-4 -6 0 -9 1 -12 1.500 -12 4 -6 2.500 -1Z" fill="#ffd05a"/></g>', [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.080)', offset: .06 }, { opacity: 1, transform: 'none', offset: .1 }, { opacity: 1, transform: 'none', offset: .9 }, { opacity: 0, transform: 'scale(.4)' }], 8600);
+        prop.querySelectorAll('.flame').forEach((e, i) => { e.style.cssText = 'transform-box:fill-box;transform-origin:50% 100%'; spin_(e, T_('none', 'scale(.86,1.180)', 'scale(1.080,.88)', 'scale(.94,1.100)', 'none'), 520 + i * 130, 14); }); spin_(prop.querySelector('.glow'), [{ opacity: .14 }, { opacity: .3 }, { opacity: .14 }], 900, 9); hero.classList.add('waving'); spin_(svg, T_('none', 'rotate(4deg)', 'rotate(4deg)', 'none'), 8200); feel('glad', 8000); setTimeout(() => hero.classList.remove('waving'), 8000); }, 1500);
+    }],
+    shiver: [1700, () => { spin_(svg, T_('none', 'translateX(-1.600px)', 'translateX(1.600px)', 'none'), 130, 10); spin_(lip, T_('none', 'scaleX(1.080)', 'none'), 130, 10); }],
+    sniff: [3400, () => { spin_(eyes, T_('none', 'scaleY(.12)', 'scaleY(.12)', 'none'), 1500); spin_(svg, T_('none', 'translateY(-3px) scale(.98,1.050)', 'none'), 1500); setTimeout(() => { if (hero.dataset.act === 'sniff') ACTS.sneeze[1](); }, 1600); }],
+    fan: [3200, () => hold('<g transform="translate(34 29)"><path d="M0 0L-7 -12Q1 -18 9 -11Z" fill="#2f8f8a"/><path d="M0 0L-3 -13.500M0 0L1.500 -14.500M0 0L6 -13" stroke="#f8f5ee" stroke-width=".9"/><path d="M0 0L-1 5" stroke="#c8b48e" stroke-width="2"/></g>', [{ opacity: 0 }, { opacity: 1, offset: .1 }, ...[0, 1, 2, 3, 4, 5].map((i) => ({ transform: `rotate(${i % 2 ? 16 : -16}deg)`, offset: .15 + i * .13 })), { opacity: 1, transform: 'none', offset: .92 }, { opacity: 0 }], 3000)],
+    leaf: [3600, () => { hold('<path transform="translate(17 -8) scale(1.100)" d="M5 0C10 2 11 6 5 11 -1 6 0 2 5 0Z" fill="#d9782b"/>', [{ opacity: 0, transform: 'translate(-14px,-22px) rotate(-50deg)' }, { opacity: 1, transform: 'translate(9px,-13px) rotate(30deg)', offset: .22 }, { transform: 'translate(0,3px) rotate(-8deg)', offset: .42 }, { opacity: 1, transform: 'translate(0,3px) rotate(-8deg)', offset: .68 }, { opacity: 0, transform: 'translate(26px,32px) rotate(120deg)' }], 3400); spin_(eyes, T_('none', 'translateY(-2px)', 'translateY(-2px)', 'none'), 2200); setTimeout(() => hero.dataset.act === 'leaf' && spin_(svg, T_('none', 'rotate(-8deg)', 'rotate(8deg)', 'none'), 260, 2), 2150); }],
     nap: [8000, () => { spin_(svg, [{ transform: 'none' }, { transform: 'translateY(3px) scale(1.05,.92)', offset: .1 }, { transform: 'translateY(3px) scale(1.05,.94)', offset: .94 }, { transform: 'none' }], 7800); spin_(eyes, [{ transform: 'none' }, { transform: 'scaleY(.1)', offset: .08 }, { transform: 'scaleY(.1)', offset: .95 }, { transform: 'none' }], 7800); spin_(zz, [{ opacity: 0, transform: 'none' }, { opacity: 1, offset: .3 }, { opacity: 0, transform: 'translate(4px,-9px)' }], 2400, 3); }],
   };
+  const hold = (shape, frames, ms) => { prop.innerHTML = shape; return spin_(prop, frames, ms); };
+  const RING = { hop: 'hop', no: 'no', sip: 'sip', sneeze: 'sneeze', yawn: 'yawn', copter: 'copter', cheer: 'glad', flip: 'lift', gift: 'christmas', shiver: 'cold', sniff: 'spring', fan: 'summer', leaf: 'autumn' };
   const free = () => ready && !frame && !me.game && !me.held && !me.fall && !voice && !document.hidden && !hero.hidden;
   function stop() { for (const a of mine) a.cancel(); mine = []; }
-  function act(name) { if (still || !ACTS[name] || me.held || me.fall) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
+  function act(name) { if ((RING[name] || name === 'fire') && voice?.kind !== 'quiz') if (['fire', 'shiver'].includes(name)) { if (RING[name]) P.sound(RING[name]); else P.sound('cold'); } else snd(RING[name]); if (still || !ACTS[name] || me.held || me.fall || asleep() && !voice) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
   function live() { // choose the next act. More on the first page, few and small beside a text
-    clearTimeout(next); if (still) return; const late = PAGE.classList.contains('mz-late'), rest = home ? 2600 + Math.random() * 2600 : 13000 + Math.random() * 14000;
+    clearTimeout(next); if (still || asleep()) return; const late = PAGE.classList.contains('mz-late'), rest = home ? 2600 + Math.random() * 2600 : 13000 + Math.random() * 14000;
     next = setTimeout(() => {
-      if (!free()) { live(); return; } alone++; if (!acts.length) acts = (home ? ['look', 'sip', 'dance', 'copter', 'lean', 'flip', 'sneeze', 'hop'] : ['look', 'sip', late ? 'yawn' : 'lean', 'sneeze']).sort(() => Math.random() - .5);
+      if (!free()) { live(); return; } alone++; if (!acts.length) acts = [...(home ? ['look', 'sip', 'dance', 'copter', 'lean', 'flip', 'sneeze', 'hop'] : ['look', 'sip', late ? 'yawn' : 'lean', 'sneeze']), ...(year.act ? [year.act, ...(home ? [year.act] : [])] : [])].sort(() => Math.random() - .5);
+      if (year.cold && alone % 5 === 2) { flurry(); act('fire'); return; } // it snows a little, nobody moves, and he is cold
       act(home && alone % 4 === 2 ? 'beckon' : alone > (home ? 14 : 7) && alone % 4 === 0 ? 'nap' : acts.pop());
     }, rest);
   }
-  addEventListener('scroll', () => { alone = 0; if (hero.dataset.act === 'nap') { stop(); delete hero.dataset.act; live(); } }, { passive: true });
+  addEventListener('scroll', () => { alone = 0; if (['nap', 'fire'].includes(hero.dataset.act)) { hero.classList.remove('waving'); stop(); delete hero.dataset.act; live(); } }, { passive: true });
   if (!still) { setTimeout(blink, 1500); live(); }
+
+  /* ---------- The season: his clothes, what stands at the end of the line, and what falls on it ---------- */
+  function dress() {
+    const name = window.SEASONS.now(); year = window.SEASONS.ALL[name] || {}; acts = []; if (name) PAGE.dataset.season = name; else delete PAGE.dataset.season;
+    wear.innerHTML = year.wear || ''; stand.innerHTML = year.stand || ''; airy.replaceChildren(); const L = year.line, tile = (s) => s ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12">${s}</svg>`)}")` : 'none'; way.hidden = !L; ground.classList.toggle('feast', !!year.finish); ground.style.setProperty('--path', L ? L.path : 'var(--water)');
+    if (L) { fresh_.firstChild.style.backgroundImage = tile(L.ahead); done_.firstChild.style.backgroundImage = tile(L.behind); heap.innerHTML = `<svg viewBox="0 0 24 12" width="24" height="12">${L.heap}</svg>`; fill(clamp(scrollY / long)); }
+  }
+  // It falls once and for a few seconds, only in the strip above the line. The browser moves the pieces without this script
+  function flurry(n = Math.round(clamp(W / 90, 6, 16)), playing = false) {
+    if (still || document.hidden || airy.querySelector('i:not(.bit)') || !year.wear || me.game && !playing) return; const tall = lane + 8;
+    if (!year.fall) { const sun = document.createElement('i'); sun.className = 'sun'; airy.append(sun); sun.animate([{ transform: `translateY(${tall}px)`, opacity: 0 }, { transform: 'none', opacity: 1, offset: .35 }, { transform: 'none', opacity: 1, offset: .7 }, { transform: `translateY(${tall}px)`, opacity: 0 }], { duration: 9000, easing: 'ease-in-out' }).onfinish = () => sun.remove(); return; }
+    const [shape, colours] = year.fall, snow = shape.includes('circle');
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('i'), px = snow ? 4 + Math.random() * 5 : 11 + Math.random() * 5, drift = (Math.random() - .5) * 90, turn = snow ? 0 : 160 + Math.random() * 260; e.innerHTML = `<svg viewBox="0 0 10 12" width="${px.toFixed(0)}">${shape}</svg>`; e.style.cssText = `left:${((i + Math.random()) / n * 100).toFixed(1)}%;color:rgba(0,0,0,.25)`; e.firstChild.style.fill = any(colours); airy.append(e);
+      e.animate([{ transform: 'translate(0,-10px)', opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${(drift * .7).toFixed(0)}px,${(tall * .6).toFixed(0)}px) rotate(${(turn * .6).toFixed(0)}deg)`, offset: .6 }, { opacity: 1, offset: .85 }, { transform: `translate(${drift.toFixed(0)}px,${tall}px) rotate(${turn.toFixed(0)}deg)`, opacity: 0 }], { duration: 3600 + Math.random() * 3200, delay: Math.random() * 2600, fill: 'backwards', easing: 'linear' }).onfinish = () => e.remove();
+    }
+  }
+  stand.addEventListener('click', (e) => { e.stopPropagation(); if (me.game) return; flurry(); snd(window.SEASONS.now()); asked(() => life('season')); });
 
   /* ---------- His faces ---------- */
   let faced = 0;
-  function feel(face = '', ms = 0) { clearTimeout(faced); if (face) hero.dataset.face = face; else delete hero.dataset.face; if (ms) faced = setTimeout(() => feel(follow ? 'read' : ''), ms); }
+  function feel(face = '', ms = 0) { if (face && asleep() && !voice) return; clearTimeout(faced); if (face) hero.dataset.face = face; else delete hero.dataset.face; if (ms) faced = setTimeout(() => feel(follow ? 'read' : ''), ms); }
   // He looks at what you touched. This moves two small shapes, once
   function look(at) {
-    if (still) return; const r = at.getBoundingClientRect ? at.getBoundingClientRect() : { left: at.x, width: 0, top: at.y, height: 0 }, dx = r.left + r.width / 2 - me.x, dy = r.top + r.height / 2 - me.y;
+    if (still || hero.classList.contains('asleep')) return; const r = at.getBoundingClientRect ? at.getBoundingClientRect() : { left: at.x, width: 0, top: at.y, height: 0 }, dx = r.left + r.width / 2 - me.x, dy = r.top + r.height / 2 - me.y;
     eyes.style.translate = `${(clamp(dx / 260, -1, 1) * 2.6 * me.face).toFixed(1)}px ${(clamp(dy / 400, -1, 1) * 1.6).toFixed(1)}px`; clearTimeout(looked); looked = setTimeout(() => { eyes.style.translate = ''; }, 1600);
   } let looked = 0;
   addEventListener('pointerdown', (e) => { if (!me.game && !hero.contains(e.target)) look({ x: e.clientX, y: e.clientY }); }, { passive: true });
@@ -224,31 +297,42 @@ addEventListener('DOMContentLoaded', () => {
   ];
 
   /* ---------- A press, a throw, and the end of a conversation ---------- */
-  const pressed = () => { if (me.game) return; life('press'); };
+  const pressed = () => { if (me.game) return; asked(() => life('press')); };
   ask.onclick = (e) => { e.stopPropagation(); pressed(); };
   let from = null;
   hero.addEventListener('pointerdown', (e) => { if (me.game || e.button || FLOW.matches) return; from = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, id: e.pointerId }; hero.setPointerCapture(e.pointerId); });
-  hero.addEventListener('pointermove', (e) => { if (!from) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; hush(); hero.classList.add('held'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
-  const drop = () => { if (me.held) { me.held = false; hero.classList.remove('held'); me.fall = { x: clamp(from.vx, -1600, 1600), y: clamp(from.vy, -1700, 1700) }; hero.dataset.thrown = '1'; setTimeout(() => delete hero.dataset.thrown, 60); wake(); } from = null; };
+  hero.addEventListener('pointermove', (e) => { if (!from) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; hush(); hero.classList.add('held'); nap_(); snd('lift'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
+  const drop = () => { if (me.held) { me.held = false; hero.classList.remove('held'); me.fall = { x: clamp(from.vx, -1600, 1600), y: clamp(from.vy, -1700, 1700) }; hero.dataset.thrown = '1'; setTimeout(() => delete hero.dataset.thrown, 60); nap_(); wake(); } from = null; };
   hero.addEventListener('pointerup', drop); hero.addEventListener('pointercancel', drop);
   hero.addEventListener('click', (e) => { e.stopPropagation(); if (!hero.dataset.thrown) pressed(); });
   addEventListener('click', (e) => { if (voice && !me.game && !say.contains(e.target) && !follow?.el.contains(e.target)) hush(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && voice && !me.game) hush(); });
   // Reading always wins: when the reader scrolls on, he stops talking. Only the walk through code stays while its code is on the screen
-  addEventListener('scroll', () => { if (voice && !me.game && voice.kind !== 'read' && Math.abs(scrollY - voice.y) > (ASKED.has(voice.kind) ? H * .3 : 30)) hush(); settle(); if ((home || !FLOW.matches) && !me.game) goal = spot(); wake(); }, { passive: true });
+  addEventListener('scroll', () => { if (voice && !me.game && voice.kind !== 'read' && Math.abs(scrollY - voice.y) > (ASKED.has(voice.kind) ? H * .3 : 30)) hush(); settle(); if (!me.game) goal = spot(); wake(); }, { passive: true });
 
   /* ---------- What the other scripts may ask of him ---------- */
-  let life = () => {}; const cue = (text) => { ask.classList.toggle('cue', !!text); ask.textContent = text || tr('Explain', 'ساده بگو'); };
-  window.mirza = { talk, hush, read, card, feel, act, look, cue, section, note, rich, key, still, home, page, fa, tr, num, any, TRICKS, trick: (i) => { TRICKS[i % TRICKS.length][0](svg); return TRICKS[i % TRICKS.length][fa() ? 2 : 1]; }, hop, wide: () => !FLOW.matches,
-    get voice() { return voice?.kind || ''; }, get playing() { return me.game; }, get busy() { return me.held || !!me.fall || me.game; }, get at() { return clamp(scrollY / long); }, get seen() { return heads.filter(([, , , , y]) => y - scrollY < H * .72).length; }, get heads() { return heads.map(([, , name, id, y]) => ({ name, id, y })); }, onlife(run) { life = run; }, measure };
+  let life = () => {}; const cue = (text) => { if (asleep()) text = ''; ask.classList.toggle('cue', !!text); ask.textContent = text || tr('Explain', 'ساده بگو'); };
+  window.mirza = { talk, hush, read, card, feel, act, look, cue, tray, asked, flurry, snd, section, note, rich, key, still, home, page, fa, tr, num, any, TRICKS, trick: (i) => { snd('lift'); TRICKS[i % TRICKS.length][0](svg); return TRICKS[i % TRICKS.length][fa() ? 2 : 1]; }, hop, wide: () => !FLOW.matches,
+    get asleep() { return asleep(); }, get voice() { return voice?.kind || ''; }, get playing() { return me.game; }, get busy() { return me.held || !!me.fall || me.game; }, get at() { return clamp(scrollY / long); }, get seen() { return heads.filter(([, , , , y]) => y - scrollY < H * .72).length; }, get heads() { return heads.map(([, , name, id, y]) => ({ name, id, y })); }, onlife(run) { life = run; }, measure };
 
   /* ---------- The games live in games.js and borrow his body and his voice ---------- */
-  Object.assign(window.mirza, window.patoqGames({ me, hero, say, words, picks, home, still, tr, fa, num, any, clamp, mix, spin, pose, rich, feel, act, wake: arrive, calm: () => hush(), hide: () => hush(), place: () => { sizes = null; place(); }, room: () => ({ W, H, floor: line, size }), tell: (text, stay) => talk('quiz', text, { stay, keys: [] }) }));
+  // In a game his line is the way to the flag: one step for each answer. 
+  function walk(p) {
+    const from_ = gone, a = me.x, tip = clamp(p * W, size / 2 + 6, W - size / 2 - (year.stand ? 72 : 26)), b = fa() ? W - tip : tip, t0 = performance.now(); if (Math.abs(b - a) < 1) { fill(p); return; } me.face = Math.sign(b - a);
+    const go = (t) => { const k = clamp(still ? 1 : (t - t0) / 640), x = me.x, e = k * k * (3 - 2 * k); me.x = mix(a, b, e); fill(mix(from_, p, e)); me.step += Math.abs(me.x - x) * .075; pose(k < 1, false); if (voice) { sizes = null; place(); } if (k < 1 && me.game) requestAnimationFrame(go); }; requestAnimationFrame(go);
+  }
+  Object.assign(window.mirza, window.patoqGames({ me, walk, flurry: () => flurry(undefined, true), hero, say, words, picks, home, still, tr, fa, num, any, clamp, mix, spin, pose, rich, feel, act, wake: arrive, calm: () => hush(), hide: () => hush(), place: () => { sizes = null; place(); }, room: () => ({ W, H, floor: line, size }), tell: (text, stay) => talk('quiz', text, { stay, keys: [] }) }));
 
   function change() {
     hero.setAttribute('aria-label', tr('Ask Mirza', 'از میرزا بپرس')); cue(''); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; }
-    const f = follow, i = line_; measure(); if (f) read(f, i); else hush();
+    dress(); nap_(); const f = follow, i = line_; measure(); if (f) read(f, i); else hush();
   }
-  FLOW.addEventListener('change', () => { hush(); ready = false; measure(); }); addEventListener('resize', measure); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
+  FLOW.addEventListener('change', () => { hush(); ready = false; measure(); }); addEventListener('resize', measure); window.visualViewport?.addEventListener('resize', settle); addEventListener('pageshow', settle); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
+  addEventListener('patoq:choice', ({ detail: { what } }) => {
+    if (what === 'season') { dress(); flurry(); live(); }
+    if (what === 'sound') P.sound('wake');
+    if (what === 'sleep') { P.sound(asleep() ? 'sleep' : 'wake'); if (asleep()) { hush(); stop(); cue(''); feel(''); } nap_(); goal = spot(); wake(); live(); }
+    const old = say.querySelector('.tray'); if (old) { const at = document.activeElement?.dataset?.small, fresh = tray(); old.replaceWith(fresh); fresh.querySelector(`[data-small="${at}"]`)?.focus({ preventScroll: true }); }
+  });
   dispatchEvent(new Event('mirza:ready'));
 });

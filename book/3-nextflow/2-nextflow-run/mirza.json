@@ -559,6 +559,16 @@
   "your-computer": {
    "en": "Now at your place. I will bring the turkey.",
    "fa": "حالا خونه شما. بوقلمون رو من میارم!"
+  },
+  "end": {
+   "en": [
+    "You ran it, and nothing burned. In my kitchen that is a holiday.",
+    "-resume. If only Monday mornings had that."
+   ],
+   "fa": [
+    "اجراش کردی و هیچی نسوخت. توی آشپزخونه من به این می‌گن روز تعطیل!",
+    "-resume. کاش شنبه صبح‌ها هم همچین دکمه‌ای داشتن!"
+   ]
   }
  },
  "questions": [
@@ -640,7 +650,8 @@
     "why": {
      "en": "One for each greeting.",
      "fa": "برای هر سلام یکی."
-    }
+    },
+    "at": "many-inputs"
    },
    {
     "ask": {
@@ -659,7 +670,8 @@
     "why": {
      "en": "It remembers. Like me!",
      "fa": "یادش می‌مونه. مثل من!"
-    }
+    },
+    "at": "resume"
    },
    {
     "ask": {
@@ -678,7 +690,8 @@
     "why": {
      "en": "3 + 3 + 1 + 1.",
      "fa": "۳ + ۳ + ۱ + ۱."
-    }
+    },
+    "at": "whole-pipeline"
    },
    {
     "ask": {
@@ -697,6 +710,126 @@
     "why": {
      "en": "5 + 5 + 1 + 1.",
      "fa": "۵ + ۵ + ۱ + ۱."
+    },
+    "at": "whole-pipeline"
+   }
+  ],
+  "more": [
+   {
+    "at": "work-folder",
+    "ask": {
+     "en": "A task failed. The line says [6d/740edd]. What is that?",
+     "fa": "یه تسک خراب شد. خط می‌گه [6d/740edd]. این چیه؟"
+    },
+    "options": {
+     "en": [
+      "The address of its room",
+      "An error code",
+      "The version"
+     ],
+     "fa": [
+      "آدرس اتاقش",
+      "کد خطا",
+      "نسخه"
+     ]
+    },
+    "why": {
+     "en": "Go there: .command.sh is what it ran, .command.err what it complained about.",
+     "fa": "برو اونجا: .command.sh چیزیه که اجرا کرد، .command.err غرهاش."
+    }
+   },
+   {
+    "at": "settings",
+    "ask": {
+     "en": "The same setting stands in your home folder and on the command line. Who wins?",
+     "fa": "یه تنظیم هم توی پوشه خونه‌ات هست هم توی خط فرمان. کی می‌بره؟"
+    },
+    "options": {
+     "en": [
+      "The command line, it is closer",
+      "Your home folder",
+      "Both, one after the other"
+     ],
+     "fa": [
+      "خط فرمان، چون نزدیک‌تره",
+      "پوشه خونه",
+      "هر دو، به نوبت"
+     ]
+    },
+    "why": {
+     "en": "The one who shouts from nearby is heard.",
+     "fa": "اونی که از نزدیک داد می‌زنه شنیده می‌شه."
+    }
+   },
+   {
+    "at": "profile",
+    "ask": {
+     "en": "You got a pipeline from somebody. Which profile do you run first?",
+     "fa": "یه پایپ‌لاین از یکی گرفتی. اول کدوم پروفایل رو اجرا می‌کنی؟"
+    },
+    "options": [
+     "test",
+     "cluster",
+     "cloud"
+    ],
+    "why": {
+     "en": "Small data, known answer. If that fails, it is not your samples.",
+     "fa": "داده کوچیک، جواب معلوم. اگه اون خراب شد، تقصیر نمونه‌هات نیست."
+    }
+   },
+   {
+    "at": "keep-results",
+    "ask": {
+     "en": "The results are only pointers, and you clean the work folder. What is left?",
+     "fa": "نتیجه‌ها فقط اشاره‌گرن و پوشه کار رو پاک می‌کنی. چی می‌مونه؟"
+    },
+    "options": {
+     "en": [
+      "Pointers to nothing",
+      "All results",
+      "A copy in the cloud"
+     ],
+     "fa": [
+      "اشاره‌گر به هیچی",
+      "همه نتیجه‌ها",
+      "یه کپی توی ابر"
+     ]
+    },
+    "why": {
+     "en": "Change symlink to copy for what you want to keep.",
+     "fa": "برای چیزی که می‌خوای بمونه، symlink رو بکن copy."
+    }
+   },
+   {
+    "at": "timeline",
+    "ask": {
+     "en": "The run took nine hours. How do you see which step was slow?",
+     "fa": "اجرا نه ساعت طول کشید. از کجا می‌فهمی کدوم قدم کند بود؟"
+    },
+    "options": [
+     "-with-timeline",
+     "-resume",
+     "-n"
+    ],
+    "why": {
+     "en": "Look for the long lonely bar.",
+     "fa": "دنبال اون نوار بلند تنها بگرد."
+    }
+   },
+   {
+    "at": "pin-a-version",
+    "ask": {
+     "en": "You want the same code next year. What do you add?",
+     "fa": "سال بعد هم همین کد رو می‌خوای. چی اضافه می‌کنی؟"
+    },
+    "options": [
+     "-r v1.3",
+     "-latest",
+     "-with-report"
+    ],
+    "why": {
+     "en": "And write it into your paper.",
+     "fa": "و توی مقاله‌ات هم بنویسش."
     }
    }
   ]

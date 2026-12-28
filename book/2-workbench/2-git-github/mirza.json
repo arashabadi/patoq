@@ -397,6 +397,16 @@
   "sheet": {
    "en": "For two in the morning. You will thank me at three.",
    "fa": "برای ساعت دو نصفه‌شبه. ساعت سه دعام می‌کنی!"
+  },
+  "end": {
+   "en": [
+    "git commit -m \"Finished a lesson, moustache still on\".",
+    "If only I could git revert yesterday’s third plate of rice."
+   ],
+   "fa": [
+    "git commit -m \"یه درس تموم شد، سبیل سر جاشه\"",
+    "کاش می‌شد بشقاب سوم پلوی دیشب رو git revert کرد!"
+   ]
   }
  },
  "questions": [
@@ -476,7 +486,8 @@
     "why": {
      "en": "Read, choose, photograph, send.",
      "fa": "بخون، انتخاب کن، عکس بگیر، بفرست."
-    }
+    },
+    "at": "see-the-change"
    },
    {
     "ask": {
@@ -492,7 +503,8 @@
     "why": {
      "en": "Out on your own road, and home again.",
      "fa": "رفتی توی راه خودت و برگشتی خونه."
-    }
+    },
+    "at": "a-second-road"
    },
    {
     "ask": {
@@ -507,6 +519,133 @@
     "why": {
      "en": "Never tear out a page that others have read.",
      "fa": "صفحه‌ای که بقیه خوندن رو پاره نکن."
+    },
+    "at": "take-it-back"
+   }
+  ],
+  "more": [
+   {
+    "at": "choose",
+    "ask": {
+     "en": "You changed five files and want only two of them in this photograph. Which command?",
+     "fa": "پنج تا فایل عوض کردی و فقط دو تاش رو توی این عکس می‌خوای. کدوم فرمان؟"
+    },
+    "options": [
+     "git add file1 file2",
+     "git commit -a",
+     "git push"
+    ],
+    "why": {
+     "en": "First you choose who stands in the picture.",
+     "fa": "اول انتخاب می‌کنی کی توی عکس بایسته."
+    }
+   },
+   {
+    "at": "go-back",
+    "ask": {
+     "en": "You wrote for an hour, committed nothing, and typed git restore. Where is your work?",
+     "fa": "یه ساعت نوشتی، چیزی کامیت نکردی و git restore زدی. کارت کجاست؟"
+    },
+    "options": {
+     "en": [
+      "Gone. Git never saw it",
+      "In the history",
+      "On GitHub"
+     ],
+     "fa": [
+      "رفت! گیت هیچ‌وقت ندیده بودش",
+      "توی تاریخچه",
+      "روی گیت‌هاب"
+     ]
+    },
+    "why": {
+     "en": "What is committed is hard to lose. What is not is easy to lose.",
+     "fa": "چیزی که کامیت شده سخت گم می‌شه. چیزی که نشده، راحت."
+    }
+   },
+   {
+    "at": "leave-things-out",
+    "ask": {
+     "en": "You committed a password and deleted it in the next commit. What now?",
+     "fa": "رمزت رو کامیت کردی و توی کامیت بعدی پاکش کردی. حالا چی؟"
+    },
+    "options": {
+     "en": [
+      "Change the password, it is still in the history",
+      "All is well, it is gone",
+      "Add it to .gitignore"
+     ],
+     "fa": [
+      "رمز رو عوض کن، هنوز توی تاریخچه‌ست",
+      "خیالت راحت، رفت",
+      "بذارش توی .gitignore"
+     ]
+    },
+    "why": {
+     "en": "Git forgets nothing. That is its charm, and here its problem.",
+     "fa": "گیت هیچی یادش نمی‌ره. خوبیش همینه، بدیش هم اینجا همینه."
+    }
+   },
+   {
+    "at": "two-stories",
+    "ask": {
+     "en": "Git wrote <<<<<<< and >>>>>>> into your file. What do you do?",
+     "fa": "گیت توی فایلت <<<<<<< و >>>>>>> نوشته. چی کار می‌کنی؟"
+    },
+    "options": {
+     "en": [
+      "Write how it should be and delete the marks",
+      "Delete the repository",
+      "Press Enter until it stops"
+     ],
+     "fa": [
+      "درستش رو بنویس و نشونه‌ها رو پاک کن",
+      "مخزن رو پاک کن",
+      "اون‌قدر اینتر بزن تا تموم بشه"
+     ]
+    },
+    "why": {
+     "en": "Two people told two stories. You are the judge.",
+     "fa": "دو نفر دو تا قصه گفتن. قاضی تویی."
+    }
+   },
+   {
+    "at": "get-it-back",
+    "ask": {
+     "en": "A new laptop. How do you get the whole project back, with its history?",
+     "fa": "لپ‌تاپ نو خریدی. کل پروژه رو با تاریخچه‌اش چطور برمی‌گردونی؟"
+    },
+    "options": [
+     "git clone",
+     "git init",
+     "git commit"
+    ],
+    "why": {
+     "en": "And then follow your own README. That is the real test.",
+     "fa": "بعد از روی README خودت پیش برو. امتحان واقعی همونه."
+    }
+   },
+   {
+    "at": "pull-requests",
+    "ask": {
+     "en": "You found a mistake in somebody else’s project. What is the polite way?",
+     "fa": "توی پروژه یکی دیگه غلط پیدا کردی. راه مودبانه‌اش چیه؟"
+    },
+    "options": {
+     "en": [
+      "A pull request",
+      "An angry message",
+      "Copy everything and say nothing"
+     ],
+     "fa": [
+      "یه پول ریکوئست (pull request)",
+      "یه پیام عصبانی",
+      "همه رو کپی کن و هیچی نگو"
+     ]
+    },
+    "why": {
+     "en": "You ask: here is my change, will you take it?",
+     "fa": "می‌پرسی: این تغییر منه، قبولش می‌کنی؟"
     }
    }
   ]

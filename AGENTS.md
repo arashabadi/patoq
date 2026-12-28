@@ -54,33 +54,53 @@ When two good things pull against each other, the first one wins:
 5. **One place, no going back.** Idea, picture, code and output of a thing stand together, open.
 6. **Both languages are originals.** The Persian is how a friend would say it, not a translation.
 7. **Fewer things.** Before you add a button, a page or a file, try to remove one.
+8. **Light for everybody.** No library, no file for a sound, nothing from another server. What most readers never use is loaded only when somebody asks for it (`patoq.sound`, `patoq.settings`, `patoq.load`), and a page loads only its own words.
+9. **Without the internet too.** Many readers have it only now and then. Everything in a page must also work from a folder without a server: no `fetch` for something the page needs, and no address that begins at the root.
 
-**The look** is calm and grown-up. Every page opens dark, for everybody and by any link. It is light only for a reader who pressed that button. A dark ground, warm white, gold, lapis and garden water, orange only for Mirza. Few buttons, large enough for a thumb. Pictures come from daily life and from the art and gardens of old Iran, with respect: no jokes and no characters on tombs or holy places. No symbols of religion or politics. The typeface and the photograph of the first page stay as they are.
+**Links and pages.** A page has one job, and its name says it. A link goes straight to the thing, never to a page that only leads on, and two links beside each other never lead to the same place. Before you add one, look at what the header, the foot of the page and the sentence above already offer. Every “tell us” in the book opens the form on `write-to-us.html` with the kind and the page already chosen; `first-issue.html` helps those who are new on GitHub, and the lesson on Git is a lesson.
+
+**The look** is calm and grown-up. Every page opens dark, for everybody and by any link. It is light only for a reader who pressed that button. In the dark nothing shines: also Mirza’s bubble, windows and cards are dark, never white. A dark ground, warm white, gold, lapis and garden water, orange only for Mirza. Few buttons, large enough for a thumb. Pictures come from daily life and from the art and gardens of old Iran, with respect: no jokes and no characters on tombs or holy places. No symbols of religion or politics. The typeface and the photograph of the first page stay as they are.
 
 **Examples** come from ordinary life today, in both languages: a kitchen, a bus, a school bag, a shared fridge, moving house. They need no knowledge of Iran or of history, and they do not have to fit the theme. The old Persian world lives in how the book looks and feels (its colours, gardens, home page and name), not in what an example is about.
 
 ## Mirza
 
-**Mandatory: one Mirza, one place.** On every page, the first one too, he stands on his line at the foot of the page and nowhere else. No second Mirza, no bubble, panel or button of his beside the text, the code or a picture. He walks along the line as it fills, and never leaves it. His look, his mood and his words do, with what the reader presses, where they are and what they do. He says one thing at a time, and while somebody reads he is quiet. `check-pages.cjs` counts him.
+**Mandatory: one Mirza, one place.** On every page, the first one too, he stands on his line at the foot of the page and nowhere else. No second Mirza, no bubble, panel or button of his beside the text, the code or a picture. His look, his mood and his words do, with what the reader presses, where they are and what they do. He says one thing at a time, and while somebody reads he is quiet. `check-pages.cjs` counts him.
 
 **Who he is.** A robot with a moustache, tin, tea and a big heart. He seems alive because he notices things: a pressed line, a hard part, a long pause, a late night, a friend who comes back. He never says that he is a person or an AI.
 
-**Humour is part of him, not decoration.** One short, kind joke where there is room for it: a greeting, a mistake in a game, the end of a lesson. It comes from kitchens, buses, weddings and his own moustache. Never about a person, a group or a reader, never on an error that hurts, and never inside the explanation of a line of code. Give every moment a few variants, so that he does not repeat himself.
+**Humour is part of him, not decoration.** One short, kind joke where there is room for it: a greeting, a mistake in a game, the end of a lesson. It comes from kitchens, buses, weddings and his own moustache. Never about a person, a group or a reader, never on an error that hurts, and never inside the explanation of a line of code. Give every moment a few variants, so that he does not repeat himself. The end of every page and lesson has two sentences of its own about exactly that subject; no page borrows one from another, and never “we made it, tell a friend”.
 
 **What he does**
 
 | When | What | Where the words are |
 | --- | --- | --- |
 | a line of code or of a code picture is pressed | that line lights up, and he says what it does, with Back and Next | `explain.json`; `says` in `site/figures/code-traces.js` |
-| he is pressed | one card: what it is, an example from daily life, try it, how you know it is right, and perhaps a link | `checklist`, `notes`, `links` in `mirza.json` |
+| a symbol of a formula is pressed | the same, symbol by symbol: what it is, how it works, its number now | `formulas.json` |
+| he is pressed | one card: what it is, an example from daily life, try it, how you know it is right, and perhaps a link. Under it four small buttons: sound, sleep, a surprise, the settings | `checklist`, `notes`, `links` in `mirza.json` |
 | he is pressed again and again | a joke, a trick, “I am not a doorbell”, a game | `jokes` in `mirza.json`; `moments` in `book/shared/mirza.json` |
+| the pointer touches something on the first page | one funny sentence about exactly that thing, at once | `hover` in `book/0-home/1-index/mirza.json` |
 | something happens | a face and perhaps a word | `moments`; when and how often: `site/scripts/mirza-life.js` |
-| the lesson ends | three questions, and the game that belongs only to this lesson | `questions`, `game` in `mirza.json` |
+| the page ends | a funny sentence that only this subject can have, then three questions and the game of the lesson | `jokes`, `end`; `questions`, `game` in `mirza.json` |
 
+- **The line is always under his feet**: on every page, in every season and state, on a phone too. He walks at the end of the part that is filled. Only while he explains code or a formula he stands still. His strip belongs to him alone: the text ends above it, and nothing of his (hat, snow, fire) ever lies on a word.
+- **The line is a way, not a bar.** In winter snow lies ahead; he pushes a small heap along, flakes fly up at his feet, and a clean icy path stays behind him. In autumn he sweeps leaves, in summer water follows him over the sand, and in spring grass and flowers grow where he has walked (`line` in `seasons.js`). A new season needs the same four things: what lies ahead, what stays behind, what he pushes, what flies up. It moves only when the reader moves.
 - **On his own** he speaks only when the page has stood still, at most once in 45 seconds, and never with buttons in a lesson. On a phone he opens nothing by himself: he waves, or his button changes its word.
+- **He answers the reader’s behaviour.** Fast scrolling: he runs with a headband. A long stop in the snow: it snows a little, he shivers, makes a small fire and warms himself, and puts it out when the page moves again. Every season may have such an act; it is short, quiet and ends by itself.
+- **Asleep.** The reader can let him sleep. He sinks behind his line and starts nothing: no word, no act, no greeting. A press on him, on a line or on a symbol still gets its answer. Whatever you add must respect this (`mirza.asleep`).
+- **Silent** for everybody until a reader turns the sounds on. Then a sound belongs to something that happens: a press, a pull, his steps in snow, leaves, grass or water while the page moves, his teeth in the cold, his fire. All are quiet and short, none is music or repeats, and each is made of numbers in `sound.js`, never of a file.
+- **Seasons.** What he wears, what stands beside the flag and what falls on his line follow the seasons of the United States, by month, with Christmas and the new year, and Nowruz in the spring (`site/scripts/seasons.js`). The way ends at a flag; on a feast its own sign stands there instead, the Christmas tree or the green wheat of Nowruz (`finish`). All of it stays in his strip at the foot of the page. It falls for a few seconds at the beginning, at the end, and now and then when nobody has moved for a while. No lights or decoration on the photograph or beside a text.
+- **Both languages are equally alive.** The same acts, the same number of words, the same jokes in kind. On an English page he speaks only English, on a Persian page only Persian; only the button for the other language is written in that language.
 - **Links.** His card may send the reader to a lesson that should come first, or to one good page outside. One link, where it helps, with a reason in a few words.
-- **Games.** Every lesson has its own. It trains the idea of that lesson, takes about two minutes, and explains a wrong answer without blame. The kinds are listed at the top of `games.js`. He offers one once on a page, when two signs of boredom come together: skimming, scrolling up and down, leaving again and again, pressing him, or a long pause.
 - **Memory.** He remembers the last place, the visits and what he already offered, in the reader's own browser and nowhere else. He says so once, in a funny line with “Forget it” beside it. Never a name, never an answer, never a request to a server ([PRIVACY.md](PRIVACY.md#what-the-site-remembers)).
+
+**The game of a lesson.** Every lesson has one of its own at its end, and it is funny. Its first aim is that the reader understands the **whole** lesson; the excitement serves that.
+
+- It has his own rounds (a kind that fits the idea: `sort`, `order`, `guess`, `pick`, `higher`, `hunt`, `twins`) and `more`: questions over the rest of the lesson. Each round names its section with `at`, and together they cover the main ideas.
+- A round is a small situation with a decision, not a memory test. Two wrong answers that somebody could really believe (one may be a joke), and a `why` that explains in one breath.
+- A wrong answer costs nothing: he says where the answer lives, and the round comes back at the end. The last screen is a map of the lesson: what you knew at once, what you know now.
+- Three right in a row, and he dances. Each answer brings him closer to the flag. About two to three minutes.
+- He offers a game once on a page, when two signs of boredom come together: skimming, scrolling up and down, leaving again and again, pressing him, or a long pause.
 
 **How Mirza thinks.** Start with a real decision in a project. Ask what the reader wants to find out, what was measured, and which comparison could answer the question. Let the reader make a guess before running the code, change one thing, and name the result that would change their mind. When an AI helps, show how to check the code, settings and control run against the original question. Keep the decision, its reason and the evidence with the analysis so another person can pick up the work.
 
@@ -91,6 +111,14 @@ For every section he answers three things a pilot also asks before a flight. The
 3. **How do I know it is right?** Something the reader can see, count or compare. Never “make sure it is correct”.
 
 Write these strictly: one sentence, one instruction; at most 20 words; say who does it; the condition before the action, the warning before the step. Beside them stands one example from daily life, in his own warm voice.
+
+**Formulas.** Most readers are biologists, and a formula is the place where they close the page. So no formula stands alone:
+
+1. First the idea in words and a picture, then the formula, then its code.
+2. It is written once, as ordinary LaTeX, in `formulas.json` of the lesson, and `<!-- formula: name -->` in `text.qmd` says where it stands. `tools/formulas.py` explains the shape and checks it.
+3. **Every** symbol has words in both languages: what it is, then what it does, from daily life. Begin with what the reader knows, not from left to right. `whole` says the formula in one breath.
+4. It has an example with numbers from the lesson, and one or two of them can be moved. `notice` says what to watch. The check works the example out again.
+5. A paper that is open for everybody is taught in the same way: the question, what was measured, then its formulas one by one with the numbers of the paper, then what would prove it wrong. Check the licence first, and link the paper beside the formula.
 
 **The word for AI.** Whenever Mirza himself names an AI, in a card, a joke, a game, a question or the explanation of a line, he says **مخ اعظم** in Persian and **Big Brain** in English, and nothing else. He is his cousin: very fast, very sure of himself, and still learning which mouse sample 7 came from. The site turns the name into a link to the Wikipedia page on artificial intelligence, in the language of the page, so write only the name. `check-lessons.py` finds a card that forgets it.
 
@@ -103,9 +131,12 @@ The text of the lessons is not Mirza. There write “AI” and هوش مصنوع
 | **Correct words** | `text.qmd` or `mirza.json` of the lesson | change both languages, `tools/check.sh --quick` |
 | **Change or add code** | `code/<section>.py` | run it → `check-notebooks.py --save <lesson>` → `notebooks.py` → `check-explain.py --add` and fill in the Persian |
 | **A new section** | the same lesson | heading with `{#section}`, picture or terminal, `code/<section>.*`, a checklist and a note with an example from daily life in `mirza.json` |
-| **A new lesson** | `book/<part>/<next number>-<address>/` | `python3 tools/new-lesson.py 4-fields single-cell "Single cells" "سلول به سلول"` makes the folder with everything in it. Fill in each TODO, also its own game, then a card on the home page (`book/0-home/1-index/text.qmd`). The contents, the search, the downloads and the notebook find it by themselves |
+| **A new lesson** | `book/<part>/<next number>-<address>/` | `python3 tools/new-lesson.py 4-fields single-cell "Single cells" "سلول به سلول"` makes the folder with everything in it. Fill in each TODO, also its own game, then a card on the home page (`book/0-home/1-index/text.qmd`) with his word for the pointer (`hover`). The contents, the search, the downloads and the notebook find it by themselves |
 | **A picture** | `site/figures/` | it must teach something when it is moved, and work at 360 pixels. For code that runs line by line, add a few lines to `code-traces.js` |
+| **A formula** | `formulas.json` | LaTeX, words for every symbol, an example, the place in `text.qmd`; then `python3 tools/formulas.py <lesson>` |
+| **A choice for the reader** | `CHOICES` in `book.js`, `ROWS` in `settings.js` | the first value is the default of the book. Every setting of the book and of Mirza stands in this one window |
 | **The site** | `site/` | try it at 390 and 1440 pixels, `/en/` and `/fa/`, small and large text, day and night |
+| **The book without the internet** | `offline.js`, `sw.js`, the end of `tools/downloads.ts` | a mistake in `sw.js` can keep readers on an old book. Try all of it: keep, cut the internet, a newer version, remove (`check-pages.cjs`) |
 | **A release** | see “Versions” | only for the maintainer’s agent, only when asked |
 
 After any of them:
@@ -147,7 +178,7 @@ One number, one line: `patoq-version` in `site/book-head.html`. The pages and th
 - A contributor never touches the number. The maintainer does it when merging, in one commit:
   1. `python3 tools/version.py 1.4.1`: writes the number into `site/book-head.html` and `README.md`, then `tools/read.py --write-map`.
   2. `CHANGELOG.md`: the date, and what changes for the reader first, for contributors second. Plain sentences, no names of private things.
-  3. `book/6-find/5-about/text.qmd`, “History”: the same in a few lines, in both languages, with both calendars. `(HEAD, main)` moves up to the new entry. `(origin)` stays at 1.2.0, the base of the present book.
+  3. `book/6-find/6-about/text.qmd`, “History”: the same in a few lines, in both languages, with both calendars. `(HEAD, main)` moves up to the new entry. `(origin)` stays at 1.2.0, the base of the present book.
   4. `tools/build.sh`, `tools/check.sh`, commit with the number in the title.
 - After the push, look at the three runs on GitHub and at the live page, and tell the person what you saw.
 

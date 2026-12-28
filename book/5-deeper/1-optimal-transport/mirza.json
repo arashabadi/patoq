@@ -163,6 +163,16 @@
   "deeper": {
    "en": "Deep water ahead. I brought a small duck.",
    "fa": "از اینجا عمیق می‌شه! من اردک پلاستیکیم رو آوردم."
+  },
+  "end": {
+   "en": [
+    "The cheapest way from here to the teapot is a straight line. I proved it twice.",
+    "We moved every cell and did not break a single plate."
+   ],
+   "fa": [
+    "ارزون‌ترین راه از اینجا تا قوری یه خط راسته. دو بار اثباتش کردم!",
+    "همه سلول‌ها رو اسباب‌کشی کردیم، یه بشقاب هم نشکست!"
+   ]
   }
  },
  "questions": [
@@ -244,7 +254,8 @@
     "why": {
      "en": "1 to 2 and 5 to 9. Crossing them costs 11.",
      "fa": "۱ به ۲ و ۵ به ۹. ضربدری ببری ۱۱ تا می‌شه."
-    }
+    },
+    "at": "the-cheapest-plan"
    },
    {
     "ask": {
@@ -263,7 +274,8 @@
     "why": {
      "en": "1 + 5 + 2.",
      "fa": "۱ + ۵ + ۲."
-    }
+    },
+    "at": "the-cheapest-plan"
    },
    {
     "ask": {
@@ -282,6 +294,101 @@
     "why": {
      "en": "A change that never happened!",
      "fa": "تغییری که اصلا پیش نیومده!"
+    },
+    "at": "cells-divide"
+   }
+  ],
+  "more": [
+   {
+    "at": "the-cheapest-plan",
+    "ask": {
+     "en": "When is a transport plan allowed?",
+     "fa": "کی یه نقشه حمل مجازه؟"
+    },
+    "options": {
+     "en": [
+      "Every store empties, every site gets what it needs",
+      "When the roads are straight",
+      "When it is the cheapest"
+     ],
+     "fa": [
+      "هر انبار خالی بشه و هر جا نیازش رو بگیره",
+      "وقتی جاده‌ها صاف باشن",
+      "وقتی ارزون‌ترین باشه"
+     ]
+    },
+    "why": {
+     "en": "First allowed, then cheap. In that order.",
+     "fa": "اول مجاز، بعد ارزون. به همین ترتیب."
+    }
+   },
+   {
+    "at": "cells-on-two-days",
+    "ask": {
+     "en": "What does a “road” between a Monday cell and a Friday cell mean?",
+     "fa": "«جاده» بین یه سلول دوشنبه و یه سلول جمعه یعنی چی؟"
+    },
+    "options": {
+     "en": [
+      "How different their genes are",
+      "How far they walked",
+      "That one became the other"
+     ],
+     "fa": [
+      "ژن‌هاشون چقدر با هم فرق دارن",
+      "چقدر راه رفتن",
+      "یکی به اون یکی تبدیل شده"
+     ]
+    },
+    "why": {
+     "en": "Reading a cell destroys it. Nobody saw the same cell twice.",
+     "fa": "خوندن سلول نابودش می‌کنه. هیچ‌کس یه سلول رو دو بار ندیده."
+    }
+   },
+   {
+    "at": "how-sure",
+    "ask": {
+     "en": "You let Sinkhorn spread the plan. What do you get?",
+     "fa": "به سینک‌هورن اجازه دادی نقشه رو پخش کنه. چی گیرت میاد؟"
+    },
+    "options": {
+     "en": [
+      "Several possible partners for each cell",
+      "One certain partner",
+      "Fewer cells"
+     ],
+     "fa": [
+      "چند جفت ممکن برای هر سلول",
+      "یه جفت قطعی",
+      "سلول کمتر"
+     ]
+    },
+    "why": {
+     "en": "Faster, and often more honest.",
+     "fa": "تندتر، و خیلی وقت‌ها راستگوتر."
+    }
+   },
+   {
+    "at": "cells-divide",
+    "ask": {
+     "en": "Before you believe a map of cell fates, what do you ask?",
+     "fa": "قبل از اینکه نقشه سرنوشت سلول‌ها رو باور کنی، چی می‌پرسی؟"
+    },
+    "options": {
+     "en": [
+      "How does it treat birth and death?",
+      "Which colours did you use?",
+      "How long did it run?"
+     ],
+     "fa": [
+      "با تولد و مرگ چی کار می‌کنه؟",
+      "چه رنگی زدی؟",
+      "چقدر طول کشید؟"
+     ]
+    },
+    "why": {
+     "en": "Or it fills the gap with a change that never happened.",
+     "fa": "وگرنه جای خالی رو با تغییری پر می‌کنه که هیچ‌وقت اتفاق نیفتاده."
     }
    }
   ]

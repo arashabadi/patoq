@@ -1,0 +1,60 @@
+{
+ "amdahl": {
+  "name": {
+   "en": "Amdahl’s law",
+   "fa": "قانون امدال"
+  },
+  "tex": "T = A + \\frac{B}{n}",
+  "whole": {
+   "en": "Ten friends can peel the potatoes together. The oven still takes its hour.",
+   "fa": "ده تا رفیق با هم سیب‌زمینی پوست می‌کنن. ولی فر باز همون یه ساعت رو می‌خواد!"
+  },
+  "parts": [
+   {
+    "of": "A",
+    "en": "The hours that nobody can share: one step has to wait for the other.",
+    "fa": "ساعت‌هایی که نمی‌شه تقسیمشون کرد: یه قدم باید منتظر اون یکی بمونه."
+   },
+   {
+    "of": "B",
+    "en": "The hours of work that can be shared, for example one sample for each worker.",
+    "fa": "ساعت‌های کاری که می‌شه تقسیم کرد، مثلا هر نمونه برای یه کارگر."
+   },
+   {
+    "of": "n",
+    "en": "The number of workers, or processors.",
+    "fa": "تعداد کارگرها، یا پردازنده‌ها."
+   },
+   {
+    "of": "\\frac{B}{n}",
+    "en": "The shared part gets smaller with every worker, but always more slowly.",
+    "fa": "بخش تقسیم‌شده با هر کارگر کوچیک‌تر می‌شه، ولی هر بار کمتر از قبل."
+   },
+   {
+    "of": "T",
+    "en": "The whole time. It can never be shorter than A.",
+    "fa": "کل زمان. هیچ‌وقت از A کوتاه‌تر نمی‌شه."
+   }
+  ],
+  "try": {
+   "A": [
+    6,
+    0,
+    12
+   ],
+   "B": 24,
+   "n": [
+    12,
+    1,
+    100
+   ]
+  },
+  "answer": 8,
+  "unit": "hours",
+  "digits": 2,
+  "notice": {
+   "en": "Pull n to 100, then make A smaller by one hour. Which was cheaper?",
+   "fa": "n رو ببر روی ۱۰۰، بعد A رو یه ساعت کم کن. کدوم ارزون‌تر دراومد؟"
+  }
+ }
+}

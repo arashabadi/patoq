@@ -1,6 +1,6 @@
 ---
-name: ["First time on GitHub", "اولین بار توی گیت‌هاب"]
-title: "First time on GitHub | اولین بار توی گیت‌هاب"
+name: ["Your first note on GitHub", "اولین یادداشتت توی گیت‌هاب"]
+title: "Your first note on GitHub | اولین یادداشتت توی گیت‌هاب"
 toc: false
 number-sections: false
 page-layout: custom
@@ -10,11 +10,11 @@ page-layout: custom
 
 ::::: {.plain .top}
 
-# [Your first time on GitHub]{lang=en} [اولین بار توی گیت‌هاب]{lang=fa}
+# [Your first note on GitHub]{lang=en} [اولین یادداشتت توی گیت‌هاب]{lang=fa}
 
 [GitHub is the place where this book is made. Everybody can read there, and anybody with a free account can write. You do not need to know how to code. Four steps, about five minutes, and only the first time.]{lang=en} [گیت‌هاب جاییه که این کتاب ساخته می‌شه. همه می‌تونن بخونن و هر کی یه حساب رایگان داشته باشه می‌تونه بنویسه. لازم نیست کدنویسی بلد باشی. چهار قدمه، حدود پنج دقیقه، اون هم فقط بار اول.]{lang=fa}
 
-[[Go to the form and write your note](learning-map.qmd#ask)]{lang=en} [[برو سراغ فرم و یادداشتت رو بنویس](learning-map.qmd#ask)]{lang=fa}
+[[Go to the form and write your note](write-to-us.qmd)]{lang=en} [[برو سراغ فرم و یادداشتت رو بنویس](write-to-us.qmd)]{lang=fa}
 
 :::::
 
@@ -37,7 +37,7 @@ page-layout: custom
 
 ::: {.step v="0.667"}
 
-[Give it a title and a few lines, in English or Persian. If you use [our form](learning-map.qmd#ask), this is already done. Press the button that creates it.]{lang=en} [یه عنوان و چند خط بنویس، به فارسی یا انگلیسی. اگه از [فرم خودمون](learning-map.qmd#ask) استفاده کنی، این بخش آماده‌ست. دکمه ساختن رو بزن.]{lang=fa}
+[Give it a title and a few lines, in English or Persian. If you use [our form](write-to-us.qmd), this is already done. Press the button that creates it.]{lang=en} [یه عنوان و چند خط بنویس، به فارسی یا انگلیسی. اگه از [فرم خودمون](write-to-us.qmd) استفاده کنی، این بخش آماده‌ست. دکمه ساختن رو بزن.]{lang=fa}
 
 :::
 
@@ -79,8 +79,18 @@ page-layout: custom
 
 :::::
 
+::::: {.plain}
+
+## [An issue, or a discussion?]{lang=en} [درخواست، یا گفت‌وگو؟]{lang=fa} {#issue-or-discussion}
+
+[An issue is for something that can be finished: a mistake, a missing lesson, a question with an answer. A discussion is an open talk, without an end. We have no discussions yet. Until then, write everything as an issue. It is never the wrong place.]{lang=en} [درخواست (issue) برای چیزیه که تموم می‌شه: یه اشتباه، یه درس که کمه، یه سوال که جواب داره. گفت‌وگو (discussion) یه بحث بازه و پایانی نداره. هنوز بخش گفت‌وگو نداریم. تا اون موقع همه رو به شکل درخواست بنویس. هیچ‌وقت جای اشتباهی نیست.]{lang=fa}
+
+[This page is only about leaving a note. What Git and GitHub are, and how people build something together there, is in its own lesson: [Git and GitHub](git-github.qmd).]{lang=en} [این صفحه فقط برای گذاشتن یه یادداشته. اینکه خود گیت و گیت‌هاب چی هستن و چطور توش با هم کار می‌کنن، درس خودش رو داره: [گیت و گیت‌هاب](git-github.qmd).]{lang=fa}
+
+:::::
+
 :::::::
 
 ```{=html}
-<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/suggest.js" defer></script><script src="assets/lesson.js" defer></script>
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/first-issue.js" defer></script><script src="assets/lesson.js" defer></script>
 ```

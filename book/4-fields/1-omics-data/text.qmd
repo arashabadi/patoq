@@ -52,6 +52,8 @@ page-layout: custom
 
 :::::
 
+<!-- formula: normalise -->
+
 ::::: {.scene fig="pileup"}
 
 ::: {.step v="0"}

@@ -99,6 +99,16 @@
   "try": {
    "en": "Homework! Do not look at me, I am only a robot.",
    "fa": "مشق داری! به من نگاه نکن، من فقط یه رباتم."
+  },
+  "end": {
+   "en": [
+    "One DNA made your eye and your little toe. The toe got the short story.",
+    "Your ribosomes made some thousand proteins while you read this. And you say you did nothing today!"
+   ],
+   "fa": [
+    "یه دی‌ان‌ای هم چشمت رو ساخته هم انگشت کوچیکه پات رو. انگشته همونیه که به مبل می‌خوره!",
+    "تا این رو خوندی، ریبوزوم‌هات کلی پروتئین ساختن. بعد می‌گی امروز هیچ کاری نکردم!"
+   ]
   }
  },
  "questions": [
@@ -153,6 +163,146 @@
   "name": {
    "en": "Catch the letters",
    "fa": "شکار حرف‌ها"
-  }
+  },
+  "more": [
+   {
+    "at": "gene-expression",
+    "ask": {
+     "en": "A cell makes twice as many copies, and loses them twice as fast. How many are there now?",
+     "fa": "سلول دو برابر نسخه می‌سازه و دو برابر تندتر هم از دستشون می‌ده. حالا چند تاست؟"
+    },
+    "options": {
+     "en": [
+      "As many as before",
+      "Twice as many",
+      "Four times as many"
+     ],
+     "fa": [
+      "همون‌قدر که بود",
+      "دو برابر",
+      "چهار برابر"
+     ]
+    },
+    "why": {
+     "en": "Making divided by losing. A count alone never tells you which of them changed.",
+     "fa": "ساختن تقسیم بر از دست دادن. شمارش تنها نمی‌گه کدومش عوض شده."
+    }
+   },
+   {
+    "at": "gene-expression",
+    "ask": {
+     "en": "What do we call copying DNA into RNA?",
+     "fa": "به کپی کردن دی‌ان‌ای به آران‌ای چی می‌گیم؟"
+    },
+    "options": {
+     "en": [
+      "Transcription",
+      "Translation",
+      "Replication"
+     ],
+     "fa": [
+      "رونویسی (transcription)",
+      "ترجمه (translation)",
+      "همانندسازی (replication)"
+     ]
+    },
+    "why": {
+     "en": "Same language, so it is copying. Making a protein is translation: another language.",
+     "fa": "زبون همونه، پس رونویسیه. ساختن پروتئین ترجمه‌ست: یه زبون دیگه."
+    }
+   },
+   {
+    "at": "from-letters-to-protein",
+    "ask": {
+     "en": "One letter falls out of a gene, near its beginning. What happens?",
+     "fa": "یه حرف از نزدیکای اول ژن می‌افته. چی می‌شه؟"
+    },
+    "options": {
+     "en": [
+      "Every word after it changes",
+      "One block changes",
+      "Nothing, it is only one letter"
+     ],
+     "fa": [
+      "همه کلمه‌های بعدش عوض می‌شن",
+      "یه قطعه عوض می‌شه",
+      "هیچی، فقط یه حرفه"
+     ]
+    },
+    "why": {
+     "en": "The ribosome counts in threes. One step to the side, and all of it is read wrong.",
+     "fa": "ریبوزوم سه‌تا سه‌تا می‌شمره. یه حرف جابه‌جا بشه، همه‌اش اشتباه خونده می‌شه."
+    }
+   },
+   {
+    "at": "from-letters-to-protein",
+    "ask": {
+     "en": "64 words, only 20 blocks. What follows from that?",
+     "fa": "۶۴ تا کلمه، فقط ۲۰ تا قطعه. نتیجه‌اش چیه؟"
+    },
+    "options": {
+     "en": [
+      "Some mutations change nothing in the protein",
+      "Most words mean nothing",
+      "Proteins have 64 blocks"
+     ],
+     "fa": [
+      "بعضی جهش‌ها چیزی رو توی پروتئین عوض نمی‌کنن",
+      "بیشتر کلمه‌ها بی‌معنی‌ان",
+      "پروتئین ۶۴ قطعه داره"
+     ]
+    },
+    "why": {
+     "en": "Several spellings for one block. A typo may still be the right word.",
+     "fa": "چند تا املا برای یه قطعه. غلط املایی هم گاهی کلمه درستی می‌شه."
+    }
+   },
+   {
+    "at": "one-genome-many-cells",
+    "ask": {
+     "en": "A nerve cell and a muscle cell of one person. What is different?",
+     "fa": "یه سلول عصبی و یه سلول ماهیچه از یه آدم. چی توشون فرق داره؟"
+    },
+    "options": {
+     "en": [
+      "Which genes are busy, and how busy",
+      "The genes they were born with",
+      "The number of chromosomes"
+     ],
+     "fa": [
+      "کدوم ژن‌ها کار می‌کنن، و چقدر",
+      "ژن‌هایی که از اول داشتن",
+      "تعداد کروموزوم‌ها"
+     ]
+    },
+    "why": {
+     "en": "One book, other pages open.",
+     "fa": "یه کتاب، صفحه‌های باز متفاوت."
+    }
+   },
+   {
+    "at": "one-genome-many-cells",
+    "ask": {
+     "en": "Who decides which page is opened?",
+     "fa": "کی تصمیم می‌گیره کدوم صفحه باز بشه؟"
+    },
+    "options": {
+     "en": [
+      "Proteins that sit on short DNA words",
+      "The ribosome",
+      "The size of the cell"
+     ],
+     "fa": [
+      "پروتئین‌هایی که روی کلمه‌های کوتاه دی‌ان‌ای می‌شینن",
+      "ریبوزوم",
+      "اندازه سلول"
+     ]
+    },
+    "why": {
+     "en": "Transcription factors, beside the gene or on a switch far away.",
+     "fa": "عامل‌های رونویسی، کنار ژن یا روی یه کلید دور."
+    }
+   }
+  ]
  }
 }

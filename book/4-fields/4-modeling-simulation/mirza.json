@@ -197,6 +197,16 @@
   "try": {
    "en": "Ten lines of code. My shopping list is longer.",
    "fa": "فقط ده خط کد! فهرست خرید من طولانی‌تره."
+  },
+  "end": {
+   "en": [
+    "All models are wrong. I am a model of a moustache, so I should know.",
+    "The shower was too hot, too cold, too hot. Now I know it was a delayed feedback."
+   ],
+   "fa": [
+    "همه مدل‌ها غلطن. من خودم مدل یه سبیلم، می‌دونم چی می‌گم!",
+    "دوش اول داغ بود، بعد یخ، بعد داغ. حالا می‌دونم اسمش بازخورد دیرکرده‌ست!"
+   ]
   }
  },
  "questions": [
@@ -278,7 +288,8 @@
     "why": {
      "en": "12 divided by 0.3.",
      "fa": "۱۲ تقسیم بر ۰٫۳."
-    }
+    },
+    "at": "steady-state"
    },
    {
     "ask": {
@@ -297,7 +308,8 @@
     "why": {
      "en": "Twice as open, half as high.",
      "fa": "دو برابر بازتر، نصف ارتفاع."
-    }
+    },
+    "at": "steady-state"
    },
    {
     "ask": {
@@ -316,6 +328,101 @@
     "why": {
      "en": "With ten species it is over two million.",
      "fa": "با ده تا گونه از دو میلیون بیشتره."
+    },
+    "at": "computational-ecology-evolution-and-phylogenetics"
+   }
+  ],
+  "more": [
+   {
+    "at": "systems-biology",
+    "ask": {
+     "en": "A gene slows itself down, but the news arrives late. What do you see?",
+     "fa": "یه ژن جلوی خودش رو می‌گیره، ولی خبر دیر می‌رسه. چی می‌بینی؟"
+    },
+    "options": {
+     "en": [
+      "Waves: too much, too little, too much",
+      "A flat line at once",
+      "The gene switches off"
+     ],
+     "fa": [
+      "موج: زیاد، کم، باز زیاد",
+      "فورا یه خط صاف",
+      "ژن خاموش می‌شه"
+     ]
+    },
+    "why": {
+     "en": "Like a shower whose hot water comes late.",
+     "fa": "مثل دوشی که آب گرمش دیر می‌رسه."
+    }
+   },
+   {
+    "at": "molecular-modeling-and-dynamics",
+    "ask": {
+     "en": "What pushes the oily blocks of a protein to the middle?",
+     "fa": "چی قطعه‌های روغنی پروتئین رو می‌فرسته وسط؟"
+    },
+    "options": {
+     "en": [
+      "Mostly the water around them",
+      "They like each other",
+      "Gravity"
+     ],
+     "fa": [
+      "بیشتر آب دور و برشون",
+      "از هم خوششون میاد",
+      "جاذبه"
+     ]
+    },
+    "why": {
+     "en": "The water wants its freedom back.",
+     "fa": "آب آزادیش رو پس می‌خواد."
+    }
+   },
+   {
+    "at": "computational-pharmacology-and-drug-design",
+    "ask": {
+     "en": "Drug A has a Kd of 1 nM, drug B of 1 µM. Which one holds tighter?",
+     "fa": "داروی A مقدار Kd یک نانومولار داره، B یک میکرومولار. کدوم محکم‌تر می‌چسبه؟"
+    },
+    "options": {
+     "en": [
+      "A, a thousand times",
+      "B, a thousand times",
+      "Both the same"
+     ],
+     "fa": [
+      "A، هزار برابر",
+      "B، هزار برابر",
+      "هر دو یکی"
+     ]
+    },
+    "why": {
+     "en": "Small Kd: the guest who sits down does not stand up again.",
+     "fa": "Kd کوچیک یعنی مهمونی که نشست دیگه بلند نمی‌شه."
+    }
+   },
+   {
+    "at": "mathematical-modeling-of-biological-systems",
+    "ask": {
+     "en": "R0 is 0.8 and 100 people are ill. What happens?",
+     "fa": "R0 شده ۰٫۸ و ۱۰۰ نفر مریضن. چی می‌شه؟"
+    },
+    "options": {
+     "en": [
+      "80, 64, 51: it burns out",
+      "It grows slowly",
+      "It stays at 100"
+     ],
+     "fa": [
+      "۸۰، ۶۴، ۵۱: خاموش می‌شه",
+      "آروم زیاد می‌شه",
+      "روی ۱۰۰ می‌مونه"
+     ]
+    },
+    "why": {
+     "en": "Below one it fades by itself. Above one it does not.",
+     "fa": "زیر یک خودش محو می‌شه. بالای یک نه."
     }
    }
   ]

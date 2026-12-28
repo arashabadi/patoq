@@ -101,19 +101,9 @@ page-layout: custom
 
 ::::: {.plain}
 
-## [Your question is not here? Ask it.]{lang=en} [سوالت اینجا نیست؟ بپرس.]{lang=fa} {#ask}
+## [Your question is not here?]{lang=en} [سوالت اینجا نیست؟]{lang=fa} {#ask}
 
-[Write a question, a correction or an idea. We turn it into a ready note, called an issue, on [GitHub](https://github.com/arashabadi/patoq/issues), the place where this book is made. You need a free account. [Your first time? Four steps.](suggest.qmd)]{lang=en} [سوال، اصلاح یا پیشنهادت رو بنویس. ما اون رو به یه یادداشت آماده (issue) توی [گیت‌هاب](https://github.com/arashabadi/patoq/issues) تبدیل می‌کنیم؛ جایی که این کتاب ساخته می‌شه. یه حساب رایگان لازم داری. [بار اولته؟ چهار قدم.](suggest.qmd)]{lang=fa}
-
-```{=html}
-<form class="tell">
-<fieldset><legend><span lang="en">What is it?</span><span lang="fa">چیه؟</span></legend><label><input type="radio" name="kind" value="fix"><span><span lang="en">Something is wrong</span><span lang="fa">چیزی اشتباهه</span></span></label><label><input type="radio" name="kind" value="idea"><span><span lang="en">I have an idea</span><span lang="fa">پیشنهادی دارم</span></span></label><label><input type="radio" name="kind" value="ask" checked><span><span lang="en">I have a question</span><span lang="fa">سوالی دارم</span></span></label></fieldset>
-<label><span lang="en">Which page?</span><span lang="fa">کدوم صفحه؟</span><select name="page"></select></label>
-<label><span lang="en">What did you see?</span><span lang="fa">چی دیدی؟</span><textarea name="what" rows="3" maxlength="450"></textarea></label>
-<label><span lang="en">What do you suggest? You can leave this empty.</span><span lang="fa">چه پیشنهادی داری؟ می‌تونی خالی بذاری.</span><textarea name="idea" rows="2" maxlength="350"></textarea></label>
-<div><a class="lb-enter" target="_blank" rel="noopener" href="https://github.com/arashabadi/patoq/issues/new"><span lang="en">Open it on GitHub</span><span lang="fa">توی گیت‌هاب بازش کن</span></a><p><span lang="en">GitHub shows your note, ready to send. Look at it and press the last button there. It will be public, so leave out phone numbers, patient data and anything private.</span><span lang="fa">گیت‌هاب یادداشتت رو آماده نشون می‌ده. نگاهش کن و دکمه آخر رو همون‌جا بزن. یادداشت عمومیه، پس شماره تلفن، داده بیمار و هر چیز خصوصی رو ننویس.</span></p></div>
-</form>
-```
+[[Write it to us](write-to-us.html?kind=ask&from=learning-map.html). We answer, and the next reader finds it here.]{lang=en} [[برامون بنویسش](write-to-us.html?kind=ask&from=learning-map.html). جواب می‌دیم و نفر بعدی همین‌جا پیداش می‌کنه.]{lang=fa}
 
 :::::
 
@@ -136,5 +126,5 @@ page-layout: custom
 :::::::
 
 ```{=html}
-<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/suggest.js" defer></script><script src="assets/lesson.js" defer></script>
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script>
 ```

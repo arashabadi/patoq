@@ -1,4 +1,4 @@
-// First page: its words, the old addresses and the two windows. The picture is in apadana.js, Mirza in mirza.js
+// First page: its words, the old addresses and the film. Mirza is in mirza.js
 addEventListener('DOMContentLoaded', () => { // the shared script runs first
   'use strict';
   const root = document.querySelector('#home'); if (!root) return;
@@ -13,7 +13,8 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
 
   function speak() {
     lang = window.patoq.lang; root.lang = lang; root.dir = lang === 'fa' ? 'rtl' : 'ltr';
-    const last = window.patoq.last, a = $('.again'); a.hidden = !last; if (last) { a.href = last[0]; a.textContent = lang === 'fa' ? 'ادامه: ' + last[2] : 'Continue: ' + last[1]; }
+    // One way in: a new reader starts, and somebody who was here goes on. The beginning stands beside it only when it is another page
+    const last = window.patoq.last, go = $('.lb-enter'); go.href = last ? last[0] : 'prerequisites.html'; go.textContent = last ? (lang === 'fa' ? 'ادامه: ' + last[2] : 'Continue: ' + last[1]) : lang === 'fa' ? 'از صفر شروع کن' : 'Start from scratch'; go.classList.toggle('on', !!last); $('.again').hidden = !last || last[0] === 'prerequisites.html';
   }
 
   addEventListener('patoq:change', speak); speak();
@@ -23,7 +24,6 @@ addEventListener('DOMContentLoaded', () => {
   const root = document.querySelector('#home');
   if (!root) return;
   const dialog = root.querySelector('.media-view');
-  const story = root.querySelector('.story');
   const film = dialog.querySelector('.film');
   // The picture itself opens nothing. Only this button opens the film
   root.querySelector('.watch').onclick = () => {
@@ -37,9 +37,6 @@ addEventListener('DOMContentLoaded', () => {
     dialog.showModal();
     dialog.querySelector('form button').focus();
   };
-  root.querySelector('.about').onclick = () => story.showModal();
   dialog.onclose = () => film.replaceChildren();
-  for (const modal of [dialog, story]) {
-    modal.onclick = event => { if (event.target === modal) modal.close(); };
-  }
+  dialog.onclick = (event) => { if (event.target === dialog) dialog.close(); };
 });

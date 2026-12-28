@@ -1,0 +1,54 @@
+{
+ "fold-change": {
+  "name": {
+   "en": "The log2 fold change",
+   "fa": "تغییر لگاریتمی، log2 fold change"
+  },
+  "tex": "L = \\log_{2} \\frac{a}{b}",
+  "whole": {
+   "en": "How many times did it double? That is all a log2 asks.",
+   "fa": "چند بار دو برابر شده؟ کل سوال log2 همینه."
+  },
+  "parts": [
+   {
+    "of": "a",
+    "en": "The expression in the group you look at, already divided by the size of each cell.",
+    "fa": "بیان ژن توی گروهی که نگاهش می‌کنی، بعد از تقسیم بر اندازه هر سلول."
+   },
+   {
+    "of": "b",
+    "en": "The same gene in the control group.",
+    "fa": "همون ژن توی گروه شاهد."
+   },
+   {
+    "of": "\\frac{a}{b}",
+    "en": "The ratio. 40 to 10 is four times. But 10 to 40 is 0.25, which looks small and is just as far.",
+    "fa": "نسبت. ۴۰ به ۱۰ یعنی چهار برابر. ولی ۱۰ به ۴۰ می‌شه ۰٫۲۵ که کوچیک به نظر میاد و همون‌قدر دوره."
+   },
+   {
+    "of": "\\log_{2} \\frac{a}{b}",
+    "en": "The log makes both ways equal: four times more is 2, four times less is −2, no change is 0.",
+    "fa": "لگاریتم دو طرف رو برابر می‌کنه: چهار برابر بیشتر ۲، چهار برابر کمتر ۲−، بدون تغییر ۰."
+   },
+   {
+    "of": "L",
+    "en": "The number on the flat axis of a volcano plot. Ask which group stands on top of the ratio.",
+    "fa": "عدد روی محور افقی نمودار آتشفشان. بپرس کدوم گروه بالای کسره."
+   }
+  ],
+  "try": {
+   "a": [
+    40,
+    1,
+    160
+   ],
+   "b": 10
+  },
+  "answer": 2,
+  "digits": 2,
+  "notice": {
+   "en": "Go down to 5 and up to 20. One step down, one step up.",
+   "fa": "بیا پایین تا ۵ و برو بالا تا ۲۰. یه پله پایین، یه پله بالا."
+  }
+ }
+}

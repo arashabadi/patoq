@@ -95,6 +95,16 @@
   "your-place": {
    "en": "I started in the wrong corner too. The tea was good there.",
    "fa": "من هم از گوشه اشتباه شروع کردم. عوضش چاییش خوب بود!"
+  },
+  "end": {
+   "en": [
+    "You read a script nobody could read. The menu of my dentist is next.",
+    "TATAAA, TATAAA… Now I have a song in my head."
+   ],
+   "fa": [
+    "خطی رو خوندی که هیچ‌کس بلد نبود. حالا بیا نسخه دکترم رو هم بخون!",
+    "TATAAA، TATAAA… حالا افتاده روی زبونم، ول هم نمی‌کنه!"
+   ]
   }
  },
  "questions": [
@@ -149,6 +159,93 @@
   "name": {
    "en": "Odd one out",
    "fa": "اون یکی فرق داره"
-  }
+  },
+  "more": [
+   {
+    "at": "first-pattern",
+    "ask": {
+     "en": "You cannot read a script. What do you look for first?",
+     "fa": "خطی رو بلد نیستی بخونی. اول دنبال چی می‌گردی؟"
+    },
+    "options": {
+     "en": [
+      "A group of signs that comes back",
+      "The longest word",
+      "The prettiest sign"
+     ],
+     "fa": [
+      "یه گروه نشونه که تکرار می‌شه",
+      "بلندترین کلمه",
+      "خوشگل‌ترین نشونه"
+     ]
+    },
+    "why": {
+     "en": "What repeats means something. You mark it first and understand it later.",
+     "fa": "چیزی که تکرار می‌شه معنی داره. اول علامتش بزن، بعد بفهمش."
+    }
+   },
+   {
+    "at": "pattern-in-dna",
+    "ask": {
+     "en": "One strand reads TATAAA. What does the other one read, in its own direction?",
+     "fa": "یه رشته TATAAA می‌خونه. رشته روبه‌رو در جهت خودش چی می‌خونه؟"
+    },
+    "options": [
+     "TTTATA",
+     "ATATTT",
+     "TATAAA"
+    ],
+    "why": {
+     "en": "A faces T, C faces G, and the second strand runs backwards.",
+     "fa": "A روبه‌روی T و C روبه‌روی G، و رشته دوم برعکس راه می‌ره."
+    }
+   },
+   {
+    "at": "pattern-in-dna",
+    "ask": {
+     "en": "A word of six letters appears three times in 42 letters. Why is that interesting?",
+     "fa": "یه کلمه شش حرفی توی ۴۲ حرف سه بار اومده. چرا جالبه؟"
+    },
+    "options": {
+     "en": [
+      "By luck you expect about 0.01 of them",
+      "Three is a lucky number",
+      "Every word appears three times"
+     ],
+     "fa": [
+      "شانسی انتظار حدود ۰٫۰۱ تا داری",
+      "سه عدد خوش‌یمنیه",
+      "هر کلمه‌ای سه بار میاد"
+     ]
+    },
+    "why": {
+     "en": "The same word is a surprise in a short text and noise in a long one.",
+     "fa": "همون کلمه توی متن کوتاه عجیبه و توی متن بلند عادی."
+    }
+   },
+   {
+    "at": "your-place",
+    "ask": {
+     "en": "“How many would we expect by luck?” Who asks that?",
+     "fa": "«شانسی چند تا انتظار داریم؟» این سوال کیه؟"
+    },
+    "options": {
+     "en": [
+      "Mathematics",
+      "Biology",
+      "Computing"
+     ],
+     "fa": [
+      "ریاضی",
+      "زیست‌شناسی",
+      "کامپیوتر"
+     ]
+    },
+    "why": {
+     "en": "Biology asks where it matters, computing searches, mathematics says how sure we are.",
+     "fa": "زیست‌شناسی می‌پرسه کجا مهمه، کامپیوتر می‌گرده، ریاضی می‌گه چقدر مطمئنیم."
+    }
+   }
+  ]
  }
 }

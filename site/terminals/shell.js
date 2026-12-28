@@ -50,6 +50,7 @@
       if (own) dispatchEvent(new CustomEvent('mirza:feel', { detail: res.err || res.hint ? 'fret' : 'glad' }));
       guide.tell(res.hint === 'known' ? ['This small copy does not know that command. Try one from this lesson.', 'این نمونه کوچیک اون فرمان رو بلد نیست. یکی از فرمان‌های همین درس رو امتحان کن.'] : raw.trim() === lab.cmd ? lab.say : lab.tries?.find((q) => q[0] === raw.trim())?.[1] ? [lab.tries.find((q) => q[0] === raw.trim())[1], lab.tries.find((q) => q[0] === raw.trim())[2]] : res.err ? ['An error is a message. Read its first line.', 'خطا یه پیامه. خط اولش رو بخون.'] : lab.say);
     };
+    const hint = () => { input.placeholder = tr('Press a command above, or type one', 'یکی از فرمان‌های بالا رو بزن، یا خودت بنویس'); input.setAttribute('aria-label', tr('Practice terminal: type a command', 'ترمینال تمرینی: یه فرمان بنویس')); }; // it is a small copy inside the page: nothing here touches the reader's computer
     $('form').addEventListener('submit', (e) => { e.preventDefault(); clearInterval(type); enter(input.value, true); input.value = ''; if (matchMedia('(pointer: coarse)').matches) input.blur(); });
     input.addEventListener('keydown', (e) => { const h = sh?.past || []; if (e.key === 'ArrowUp' && h.length) { e.preventDefault(); back = back < 0 ? h.length - 1 : Math.max(0, back - 1); input.value = h[back]; } if (e.key === 'ArrowDown' && back >= 0) { e.preventDefault(); back++; input.value = h[back] || ''; if (back >= h.length) back = -1; } }); input.addEventListener('focus', () => clearInterval(type));
     const show = (i) => {
@@ -58,7 +59,7 @@
       const mine = lab; if (still) { enter(lab.cmd); return; } let n = 0; input.value = ''; type = setInterval(() => { n += 2; input.value = mine.cmd.slice(0, n); input.scrollLeft = 9999; if (n >= mine.cmd.length) { clearInterval(type); setTimeout(() => { if (lab === mine && input.value === mine.cmd) { enter(mine.cmd); input.value = ''; } }, 300); } }, 24);
     };
     let queued = false; const follow = () => { queued = false; const q = (flow ? view : box).getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight * (flow ? .7 : 1)) return; const i = window.readingStep(steps); if (i !== st) { st = i; steps.forEach((e, n) => e.classList.toggle('now', n === i)); show(i); } }, soon = () => { if (!queued) { queued = true; requestAnimationFrame(follow); } };
-    addEventListener('scroll', soon, { passive: true, signal }); addEventListener('resize', soon, { signal }); addEventListener('patoq:change', () => { soon(); draw(); }, { signal }); follow();
+    addEventListener('scroll', soon, { passive: true, signal }); addEventListener('resize', soon, { signal }); addEventListener('patoq:change', () => { soon(); draw(); hint(); }, { signal }); hint(); new ResizeObserver(() => { out.scrollTop = out.scrollHeight; }).observe(out); follow();
   }
   build(); window.FLOW.addEventListener('change', build);
 })();

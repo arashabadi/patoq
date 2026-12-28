@@ -94,6 +94,8 @@ page-layout: custom
 
 :::::
 
+<!-- formula: amdahl -->
+
 ::::: {.scene fig="axis"}
 
 ::: {.step v="0"}

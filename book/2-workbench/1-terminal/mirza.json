@@ -319,6 +319,16 @@
   "sheet": {
    "en": "Print it, hang it on the fridge, impress your mother.",
    "fa": "چاپش کن بزن رو یخچال، مامانت کیف کنه!"
+  },
+  "end": {
+   "en": [
+    "You spoke to a black window, and it listened. That is more than my cat does.",
+    "exit 0. In the terminal that is the highest praise."
+   ],
+   "fa": [
+    "با یه پنجره سیاه حرف زدی و گوش داد. گربه من همین رو هم نمی‌کنه!",
+    "exit 0. توی ترمینال از این بهتر تعریف نمی‌کنن!"
+   ]
   }
  },
  "questions": [
@@ -408,7 +418,8 @@
     "why": {
      "en": "Four lines, nothing more.",
      "fa": "چهار خط، همین."
-    }
+    },
+    "at": "look-inside"
    },
    {
     "show": "grep -c '^>' genes.fasta",
@@ -416,7 +427,8 @@
     "why": {
      "en": "With the quotation marks it only counts.",
      "fa": "با علامت نقل قول فقط می‌شمره."
-    }
+    },
+    "at": "find-lines"
    },
    {
     "show": "grep -c > genes.fasta",
@@ -424,7 +436,8 @@
     "why": {
      "en": "Without them, > empties your file first.",
      "fa": "بی علامت نقل قول، > اول فایلت رو خالی می‌کنه."
-    }
+    },
+    "at": "find-lines"
    },
    {
     "show": "sort a.txt > a.txt",
@@ -432,7 +445,8 @@
     "why": {
      "en": "The arrow empties a.txt before sort can read it.",
      "fa": "فلش پیش از اینکه sort بخونه، a.txt رو خالی می‌کنه."
-    }
+    },
+    "at": "keep-the-answer"
    },
    {
     "show": "mkdir results",
@@ -440,7 +454,8 @@
     "why": {
      "en": "An empty room, ready.",
      "fa": "یه اتاق خالی، آماده."
-    }
+    },
+    "at": "where-am-i"
    },
    {
     "show": "ls data/*.fastq",
@@ -448,7 +463,8 @@
     "why": {
      "en": "Always do this before rm.",
      "fa": "قبل از rm همیشه همین رو بزن."
-    }
+    },
+    "at": "many-files"
    },
    {
     "show": "rm -r work",
@@ -456,7 +472,8 @@
     "why": {
      "en": "rm has no bin. Not even a small one.",
      "fa": "rm سطل آشغال نداره. حتی کوچیکش!"
-    }
+    },
+    "at": "move-and-remove"
    },
    {
     "show": "cp -r data copy_of_data",
@@ -464,6 +481,112 @@
     "why": {
      "en": "Now there are two.",
      "fa": "حالا دو تا داری."
+    },
+    "at": "move-and-remove"
+   }
+  ],
+  "more": [
+   {
+    "at": "where-am-i",
+    "ask": {
+     "en": "A command is right, but it says “No such file”. What do you type first?",
+     "fa": "فرمان درسته، ولی می‌گه «No such file». اول چی می‌زنی؟"
+    },
+    "options": [
+     "pwd",
+     "rm -r *",
+     "sudo reboot"
+    ],
+    "why": {
+     "en": "Most first errors are the right command in the wrong folder.",
+     "fa": "بیشتر خطاهای اول، فرمان درست توی پوشه غلطه."
+    }
+   },
+   {
+    "at": "join-tools",
+    "ask": {
+     "en": "You want to count each group with uniq. What must come before it?",
+     "fa": "می‌خوای با uniq هر گروه رو بشمری. قبلش چی باید بیاد؟"
+    },
+    "options": [
+     "sort",
+     "head",
+     "rm"
+    ],
+    "why": {
+     "en": "uniq compares only neighbours. So the twins must stand together first.",
+     "fa": "uniq فقط همسایه‌ها رو مقایسه می‌کنه. پس دوقلوها باید اول کنار هم بایستن."
+    }
+   },
+   {
+    "at": "many-files",
+    "ask": {
+     "en": "Big Brain gave you a loop that deletes files. What do you put before rm the first time?",
+     "fa": "مخ اعظم یه حلقه بهت داده که فایل پاک می‌کنه. بار اول قبل از rm چی می‌ذاری؟"
+    },
+    "options": [
+     "echo",
+     "sudo",
+     "#!"
+    ],
+    "why": {
+     "en": "A rehearsal: it only says what it would do.",
+     "fa": "تمرین نمایشی: فقط می‌گه چی کار می‌کرد."
+    }
+   },
+   {
+    "at": "packed-files",
+    "ask": {
+     "en": "You want to see the first lines of reads.fastq.gz. How?",
+     "fa": "می‌خوای خط‌های اول reads.fastq.gz رو ببینی. چطور؟"
+    },
+    "options": [
+     "zcat reads.fastq.gz | head -4",
+     "cat reads.fastq.gz",
+     "head reads.fastq.gz | rm"
+    ],
+    "why": {
+     "en": "Unpack into a pipe. The file on the disk stays packed.",
+     "fa": "توی لوله بازش کن. فایل روی دیسک فشرده می‌مونه."
+    }
+   },
+   {
+    "at": "your-own-command",
+    "ask": {
+     "en": "Your script fails in the middle and goes on as if nothing happened. Which line was missing?",
+     "fa": "اسکریپتت وسطش خراب می‌شه و انگار نه انگار ادامه می‌ده. کدوم خط رو کم داشت؟"
+    },
+    "options": [
+     "set -euo pipefail",
+     "echo \"done\"",
+     "chmod +x"
+    ],
+    "why": {
+     "en": "Stop at the first error. A wrong result is worse than none.",
+     "fa": "سر اولین خطا بایست. نتیجه غلط از بی‌نتیجه بدتره."
+    }
+   },
+   {
+    "at": "read-the-error",
+    "ask": {
+     "en": "“command not found: samtools”. What is the most likely reason?",
+     "fa": "«command not found: samtools». محتمل‌ترین دلیلش چیه؟"
+    },
+    "options": {
+     "en": [
+      "It is not installed in this room",
+      "Your data is broken",
+      "The computer is too slow"
+     ],
+     "fa": [
+      "توی این محیط نصب نیست",
+      "داده‌ات خرابه",
+      "کامپیوتر کنده"
+     ]
+    },
+    "why": {
+     "en": "The shell looked through every folder in PATH and found nobody.",
+     "fa": "شل همه پوشه‌های PATH رو گشت و کسی رو پیدا نکرد."
     }
    }
   ]

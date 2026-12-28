@@ -1,0 +1,391 @@
+{
+ "assignment": {
+  "name": {
+   "en": "The total cost of a plan",
+   "fa": "هزینه کل یه نقشه"
+  },
+  "tex": "L = \\sum_{i,j} P_{ij} C_{ij}",
+  "whole": {
+   "en": "For every road: the load times the price of the road. Then add up all roads.",
+   "fa": "برای هر جاده: بار ضرب در هزینه جاده. بعد همه جاده‌ها رو جمع بزن."
+  },
+  "parts": [
+   {
+    "of": "P_{ij}",
+    "en": "How much goes from source i to target j. It is never negative: nobody carries minus two boxes.",
+    "fa": "چقدر بار از مبدا i به مقصد j می‌ره. هیچ‌وقت منفی نیست: کسی منفی دو تا جعبه نمی‌بره!"
+   },
+   {
+    "of": "C_{ij}",
+    "en": "What it costs to bring one unit from i to j, for example the distance.",
+    "fa": "بردن یه واحد از i به j چقدر هزینه داره، مثلا فاصله‌شون."
+   },
+   {
+    "of": "P_{ij} C_{ij}",
+    "en": "Two letters side by side mean “times”: the cost of this one road.",
+    "fa": "دو حرف کنار هم یعنی «ضرب»: هزینه همین یه جاده."
+   },
+   {
+    "of": "\\sum_{i,j}",
+    "en": "Add up over every source i and every target j. No road is forgotten.",
+    "fa": "روی همه مبداها، i، و همه مقصدها، j، جمع بزن. هیچ جاده‌ای جا نمی‌مونه."
+   },
+   {
+    "of": "L",
+    "en": "The whole bill. Its unit is the unit of the cost times the unit of the load.",
+    "fa": "کل صورت‌حساب. واحدش می‌شه واحد هزینه ضرب در واحد بار."
+   }
+  ]
+ },
+ "coupling": {
+  "name": {
+   "en": "From loads to shares",
+   "fa": "از بار به سهم"
+  },
+  "tex": "q_{j|i} = \\frac{P_{ij}}{a_i}",
+  "whole": {
+   "en": "Where does the load of one source go? Look at one row of the table and turn it into shares.",
+   "fa": "بار یه مبدا کجا می‌ره؟ یه سطر جدول رو نگاه کن و به سهم تبدیلش کن."
+  },
+  "parts": [
+   {
+    "of": "P_{ij}",
+    "en": "The load from source i to target j, as it stands in the table.",
+    "fa": "بار از مبدا i به مقصد j، همون‌جوری که توی جدوله."
+   },
+   {
+    "of": "a_i",
+    "en": "Everything that source i has to give. It must be more than zero.",
+    "fa": "همه چیزی که مبدا i داره. باید از صفر بیشتر باشه."
+   },
+   {
+    "of": "q_{j|i}",
+    "en": "The share of j, given that we start at i. Read the bar as “if we begin at”.",
+    "fa": "سهم j، به شرط اینکه از i شروع کنیم. خط عمودی رو بخون «اگه از اینجا شروع کنیم»."
+   }
+  ],
+  "notice": {
+   "en": "This is how the model divides the load. Nobody watched a real cell choose.",
+   "fa": "مدل این‌جوری بار رو تقسیم می‌کنه. کسی ندیده یه سلول واقعی انتخاب کنه."
+  }
+ },
+ "dual": {
+  "name": {
+   "en": "Every pair must keep this rule",
+   "fa": "هر جفت باید این قانون رو نگه داره"
+  },
+  "tex": "f_i + g_j \\le C_{ij}",
+  "whole": {
+   "en": "A carrier asks a price at the door and a price at the goal. Together they may not cost more than driving yourself.",
+   "fa": "باربر یه پول دم مبدا می‌گیره و یکی دم مقصد. جمعشون نباید از اینکه خودت ببری گرون‌تر بشه."
+  },
+  "parts": [
+   {
+    "of": "f_i",
+    "en": "The price at source i. It is a number we choose, in the same unit as the cost.",
+    "fa": "قیمت توی مبدا i. عددیه که خودمون انتخاب می‌کنیم، با همون واحد هزینه."
+   },
+   {
+    "of": "g_j",
+    "en": "The price at target j, chosen in the same way.",
+    "fa": "قیمت توی مقصد j، همون‌جوری انتخاب شده."
+   },
+   {
+    "of": "C_{ij}",
+    "en": "What it costs to do this one trip yourself.",
+    "fa": "هزینه همین یه سفر، اگه خودت بری."
+   },
+   {
+    "of": "\\le",
+    "en": "Less than or equal. If one single pair breaks it, the whole price list is worth nothing.",
+    "fa": "کوچک‌تر یا مساوی. اگه فقط یه جفت بشکندش، کل لیست قیمت بی‌ارزشه."
+   }
+  ]
+ },
+ "sinkhorn": {
+  "name": {
+   "en": "The table Sinkhorn starts from",
+   "fa": "جدولی که سینک‌هورن ازش شروع می‌کنه"
+  },
+  "tex": "K_{ij} = \\exp(-\\frac{C_{ij}}{\\varepsilon})",
+  "whole": {
+   "en": "Turn every cost into a liking: cheap roads get a number near 1, expensive ones a number near 0.",
+   "fa": "هر هزینه رو به علاقه تبدیل کن: جاده ارزون نزدیک ۱ می‌شه، گرون نزدیک ۰."
+  },
+  "parts": [
+   {
+    "of": "C_{ij}",
+    "en": "The cost of the road from i to j.",
+    "fa": "هزینه جاده از i به j."
+   },
+   {
+    "of": "\\varepsilon",
+    "en": "Epsilon: how relaxed we are. Large, and all roads look alike. Small, and only the cheapest counts.",
+    "fa": "اپسیلون: چقدر بی‌خیالیم. بزرگ باشه همه جاده‌ها شبیه همن، کوچیک باشه فقط ارزون‌ترین مهمه."
+   },
+   {
+    "of": "-\\frac{C_{ij}}{\\varepsilon}",
+    "en": "The minus makes sure that a high cost gives a small number.",
+    "fa": "منفی باعث می‌شه هزینه زیاد، عدد کوچیک بده."
+   },
+   {
+    "of": "\\exp",
+    "en": "The exponential function. Whatever goes in, something above zero comes out.",
+    "fa": "تابع نمایی. هر چی بهش بدی، جوابش بالای صفره."
+   },
+   {
+    "of": "K_{ij}",
+    "en": "The start of the plan, not the plan. The rows and columns are still stretched until the sums fit.",
+    "fa": "شروع نقشه‌ست، نه خود نقشه. هنوز سطر و ستون‌ها رو می‌کشیم تا جمع‌ها جور بشن."
+   }
+  ]
+ },
+ "map": {
+  "name": {
+   "en": "Somewhere between two places",
+   "fa": "یه جایی بین دو تا جا"
+  },
+  "tex": "T(x) = w \\times 1 + (1 - w) \\times 5",
+  "whole": {
+   "en": "Half your heart is at home, half at work. On average you live on the road, and nobody lives there.",
+   "fa": "نصف دلت خونه‌ست، نصفش سر کار. میانگینش می‌شه وسط جاده، و هیچ‌کس اونجا زندگی نمی‌کنه."
+  },
+  "parts": [
+   {
+    "of": "x",
+    "en": "The source we start from.",
+    "fa": "مبدایی که ازش شروع می‌کنیم."
+   },
+   {
+    "of": "w",
+    "en": "The weight of the first target, between 0 and 1.",
+    "fa": "وزن مقصد اول، بین ۰ و ۱."
+   },
+   {
+    "of": "w \\times 1",
+    "en": "The first target stands at place 1, so it adds w times 1.",
+    "fa": "مقصد اول توی جای ۱ ایستاده، پس w ضرب در ۱ اضافه می‌کنه."
+   },
+   {
+    "of": "1 - w",
+    "en": "What is left for the second target. Both weights together make 1.",
+    "fa": "چیزی که برای مقصد دوم می‌مونه. دو تا وزن با هم ۱ می‌شن."
+   },
+   {
+    "of": "(1 - w) \\times 5",
+    "en": "The second target stands at place 5.",
+    "fa": "مقصد دوم توی جای ۵ ایستاده."
+   },
+   {
+    "of": "T(x)",
+    "en": "T is the map, x goes in, a place comes out. It may be a place where no cell was ever seen.",
+    "fa": "T همون نگاشته: x می‌ره تو، یه جا میاد بیرون. شاید جایی که هیچ سلولی توش دیده نشده."
+   }
+  ]
+ },
+ "mass": {
+  "name": {
+   "en": "How much is carried in this one example",
+   "fa": "توی همین یه مثال چقدر جابه‌جا می‌شه"
+  },
+  "tex": "p = \\exp(\\frac{\\tau \\ln 2 - 1}{2 \\tau})",
+  "whole": {
+   "en": "One source with 1, one target with 2, a road of price 1. Leaving something behind also has a price.",
+   "fa": "یه مبدا با ۱، یه مقصد با ۲، یه جاده با هزینه ۱. جا گذاشتن بار هم جریمه داره."
+  },
+  "parts": [
+   {
+    "of": "\\tau",
+    "en": "Tau: how much a wrong sum hurts. A large tau forces the sums to fit.",
+    "fa": "تاو: غلط بودن جمع‌ها چقدر درد داره. تاو بزرگ مجبورشون می‌کنه جور دربیان."
+   },
+   {
+    "of": "\\ln 2",
+    "en": "It comes from the numbers of this example: source 1 times target 2 is 2.",
+    "fa": "از عددهای همین مثال میاد: مبدا ۱ ضرب در مقصد ۲ می‌شه ۲."
+   },
+   {
+    "of": "\\tau \\ln 2 - 1",
+    "en": "The wish to fit both sums, minus the price of the road, which is 1.",
+    "fa": "میل به جور کردن دو تا جمع، منهای هزینه جاده که ۱ هست."
+   },
+   {
+    "of": "2 \\tau",
+    "en": "Two penalties, one for each side: that is the 2.",
+    "fa": "دو تا جریمه داریم، برای هر طرف یکی: اون ۲ مال همینه."
+   },
+   {
+    "of": "\\exp",
+    "en": "The way back from the logarithm to a real load.",
+    "fa": "راه برگشت از لگاریتم به بار واقعی."
+   },
+   {
+    "of": "p",
+    "en": "The load that really travels. Only for this example, not a general solution.",
+    "fa": "باری که واقعا راه می‌افته. فقط برای همین مثال، نه یه جواب کلی."
+   }
+  ]
+ },
+ "gw": {
+  "name": {
+   "en": "Compare who is near whom",
+   "fa": "مقایسه کن کی به کی نزدیکه"
+  },
+  "tex": "D = \\frac{1}{9} \\sum_{i,j} (d_{ij} - e_{\\pi(i) \\pi(j)})^2",
+  "whole": {
+   "en": "Two maps of one town, without names. Friends who live close on one must live close on the other.",
+   "fa": "دو تا نقشه از یه شهر، بدون اسم. رفیق‌هایی که توی یکی نزدیکن، باید توی اون یکی هم نزدیک باشن."
+  },
+  "parts": [
+   {
+    "of": "d_{ij}",
+    "en": "The distance between points i and j in the first group.",
+    "fa": "فاصله نقطه‌های i و j توی گروه اول."
+   },
+   {
+    "of": "\\pi",
+    "en": "Pi here is a pairing, not 3.14: π(i) says who on the other side belongs to i.",
+    "fa": "پی اینجا جفت کردنه، نه ۳٫۱۴: π(i) می‌گه کی اون طرف جفت i هست."
+   },
+   {
+    "of": "e_{\\pi(i) \\pi(j)}",
+    "en": "The distance between the partners of i and j in the second group.",
+    "fa": "فاصله جفت‌های i و j توی گروه دوم."
+   },
+   {
+    "of": "(d_{ij} - e_{\\pi(i) \\pi(j)})^2",
+    "en": "How badly the two distances disagree. The square makes every disagreement count as positive.",
+    "fa": "این دو تا فاصله چقدر با هم ناجورن. توان دو باعث می‌شه هر ناجوری مثبت حساب بشه."
+   },
+   {
+    "of": "\\sum_{i,j}",
+    "en": "Three points give nine ordered pairs i and j. Add all nine.",
+    "fa": "سه تا نقطه، نه تا جفت مرتب i و j می‌ده. هر نه تا رو جمع بزن."
+   },
+   {
+    "of": "\\frac{1}{9}",
+    "en": "Nine pairs, so divide by nine: the mean.",
+    "fa": "نه تا جفت، پس تقسیم بر نه: میانگین."
+   },
+   {
+    "of": "D",
+    "en": "The mean disagreement of this pairing. The best pairing has the smallest D.",
+    "fa": "میانگین ناجوری این جفت‌سازی. بهترینش کوچیک‌ترین D رو داره."
+   }
+  ]
+ },
+ "dynamic": {
+  "name": {
+   "en": "Slow is cheaper",
+   "fa": "آروم‌تر، ارزون‌تر"
+  },
+  "tex": "A = T v^2 = \\frac{36}{T}",
+  "whole": {
+   "en": "The same road, more time. Whoever starts early does not have to run.",
+   "fa": "همون راه، وقت بیشتر. کسی که زود راه بیفته لازم نیست بدوه."
+  },
+  "parts": [
+   {
+    "of": "T",
+    "en": "How long the trip takes. You choose it, and it must be more than zero.",
+    "fa": "سفر چقدر طول می‌کشه. تو انتخابش می‌کنی و باید بیشتر از صفر باشه."
+   },
+   {
+    "of": "v",
+    "en": "The steady speed. For a road of 6 it is 6 divided by T.",
+    "fa": "سرعت یکنواخت. برای راهی به طول ۶ می‌شه ۶ تقسیم بر T."
+   },
+   {
+    "of": "v^2",
+    "en": "Speed counts twice: twice as fast costs four times as much.",
+    "fa": "سرعت دو بار حساب می‌شه: دو برابر تندتر، چهار برابر گرون‌تر."
+   },
+   {
+    "of": "T v^2",
+    "en": "The cost of each moment, times how many moments there are.",
+    "fa": "هزینه هر لحظه، ضرب در تعداد لحظه‌ها."
+   },
+   {
+    "of": "\\frac{36}{T}",
+    "en": "Put v = 6/T inside, and this is left. 36 is 6 times 6.",
+    "fa": "به جای v بذار ۶/T، همین می‌مونه. ۳۶ همون ۶ ضرب در ۶ هست."
+   },
+   {
+    "of": "A",
+    "en": "The action: the whole effort of the trip, for a load of 1.",
+    "fa": "کنش: کل زحمت سفر، برای بار ۱."
+   }
+  ]
+ },
+ "perturbation": {
+  "name": {
+   "en": "Many plans, the same sums",
+   "fa": "نقشه‌های زیاد، جمع‌های یکسان"
+  },
+  "tex": "P = \\begin{matrix} t & 0.6 - t \\\\ 0.4 - t & t \\end{matrix}",
+  "whole": {
+   "en": "You know how many people left each house and arrived at each party. You still do not know who went where.",
+   "fa": "می‌دونی از هر خونه چند نفر رفتن و به هر مهمونی چند نفر رسیدن. باز نمی‌دونی کی کجا رفته."
+  },
+  "parts": [
+   {
+    "of": "t",
+    "en": "The one number you may choose, between 0 and 0.4. The rest follows.",
+    "fa": "تنها عددی که خودت انتخاب می‌کنی، بین ۰ و ۰٫۴. بقیه خودشون معلوم می‌شن."
+   },
+   {
+    "of": "0.6 - t",
+    "en": "The first row must add up to 0.6. So this is what is left there.",
+    "fa": "سطر اول باید ۰٫۶ بشه. پس این چیزیه که اونجا می‌مونه."
+   },
+   {
+    "of": "0.4 - t",
+    "en": "The first column must add up to 0.4.",
+    "fa": "ستون اول باید ۰٫۴ بشه."
+   },
+   {
+    "of": "P",
+    "en": "The plan: rows are the two states before the treatment, columns the two states after it.",
+    "fa": "نقشه: سطرها دو حالت قبل از درمانن و ستون‌ها دو حالت بعدش."
+   }
+  ]
+ },
+ "tools": {
+  "name": {
+   "en": "The memory of one full table",
+   "fa": "حافظه یه جدول کامل"
+  },
+  "tex": "M = \\frac{8 n m}{2^{30}}",
+  "whole": {
+   "en": "Every number needs a small box of eight bytes. Count the boxes.",
+   "fa": "هر عدد یه جعبه کوچیک هشت بایتی می‌خواد. جعبه‌ها رو بشمر."
+  },
+  "parts": [
+   {
+    "of": "n",
+    "en": "The number of sources: the rows of the table.",
+    "fa": "تعداد مبداها: سطرهای جدول."
+   },
+   {
+    "of": "m",
+    "en": "The number of targets: the columns.",
+    "fa": "تعداد مقصدها: ستون‌ها."
+   },
+   {
+    "of": "8",
+    "en": "Eight bytes for one number of the type float64.",
+    "fa": "هشت بایت برای هر عدد از نوع float64."
+   },
+   {
+    "of": "2^{30}",
+    "en": "The bytes in one GiB: a little more than a billion.",
+    "fa": "تعداد بایت توی یه GiB: یه کم بیشتر از یه میلیارد."
+   },
+   {
+    "of": "M",
+    "en": "The memory in GiB, only for this one table. A solver needs more than one.",
+    "fa": "حافظه به GiB، فقط برای همین یه جدول. حل‌کننده بیشتر از یکی لازم داره."
+   }
+  ]
+ }
+}

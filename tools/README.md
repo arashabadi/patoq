@@ -28,6 +28,7 @@ GitHub does the same after every push to `main` and publishes the result.
 | `version.py` | shows, raises or checks the version of the book |
 | `check-code.sh` | runs the files of code one by one, without notebooks |
 | `check-lessons.py` | does every lesson have its parts, and is nothing private in the repository? |
+| `formulas.py` | turns the LaTeX of `formulas.json` into the formulas of the page, checks that every symbol has words, and works out every example |
 | `check-explain.py` | does Mirza have a sentence for every line? `--add` writes the empty lines for you |
 | `check-checklists.cjs` | do the checklists keep the rules of ASD-STE100? |
 | `check-pages.cjs` | opens every page in a real browser, on a phone and a desktop size |

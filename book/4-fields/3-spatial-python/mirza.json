@@ -249,6 +249,16 @@
   "try": {
    "en": "Tell both numbers. Even the ugly one has feelings.",
    "fa": "هر دو عدد رو بگو. اون زشته هم دل داره!"
+  },
+  "end": {
+   "en": [
+    "Near is not together. I live beside a gym and look at me.",
+    "Twelve mice beat ten thousand cells. The mice asked me to say that."
+   ],
+   "fa": [
+    "نزدیک بودن یعنی با هم بودن؟ من هم کنار باشگاه زندگی می‌کنم، نگام کن!",
+    "دوازده تا موش از ده هزار تا سلول بهترن. خود موش‌ها گفتن بگم!"
+   ]
   }
  },
  "questions": [
@@ -336,7 +346,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "lab"
    },
    {
     "show": {
@@ -347,7 +358,8 @@
     "why": {
      "en": "You need a signal, a receiver and an experiment.",
      "fa": "یه پیام، یه گیرنده و یه آزمایش لازمه."
-    }
+    },
+    "at": "near-is-not-contact"
    },
    {
     "show": {
@@ -358,7 +370,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "lab"
    },
    {
     "show": {
@@ -369,7 +382,8 @@
     "why": {
      "en": "Shuffle the labels first.",
      "fa": "اول برچسب‌ها رو قاطی کن."
-    }
+    },
+    "at": "near-is-not-contact"
    },
    {
     "show": {
@@ -380,7 +394,8 @@
     "why": {
      "en": "Check the wall between them.",
      "fa": "دیوار بینشون رو نگاه کن."
-    }
+    },
+    "at": "spatial-foundation-labs"
    },
    {
     "show": {
@@ -391,7 +406,8 @@
     "why": {
      "en": "One may be on top, one at the bottom.",
      "fa": "شاید یکی بالای برشه، یکی پایینش."
-    }
+    },
+    "at": "flat-pictures"
    },
    {
     "show": {
@@ -402,6 +418,101 @@
     "why": {
      "en": "",
      "fa": ""
+    },
+    "at": "mixed-spots"
+   }
+  ],
+  "more": [
+   {
+    "at": "spatial-foundation-labs",
+    "ask": {
+     "en": "A cell shows T and B genes. What do you suspect first?",
+     "fa": "یه سلول هم ژن‌های T داره هم B. اول به چی شک می‌کنی؟"
+    },
+    "options": {
+     "en": [
+      "The border was drawn through two cells",
+      "A new cell type, call the newspaper",
+      "A broken microscope"
+     ],
+     "fa": [
+      "مرز رو از وسط دو تا سلول کشیدن",
+      "نوع سلول تازه، زنگ بزن روزنامه!",
+      "میکروسکوپ خرابه"
+     ]
+    },
+    "why": {
+     "en": "A thin wall lets the neighbour’s music in.",
+     "fa": "دیوار نازک باشه، موسیقی همسایه هم میاد تو."
+    }
+   },
+   {
+    "at": "line-up-two-slices",
+    "ask": {
+     "en": "You used ten points to lay two slices on each other. How do you show that it fits?",
+     "fa": "با ده تا نقطه دو تا برش رو روی هم گذاشتی. چطور نشون می‌دی جور شده؟"
+    },
+    "options": {
+     "en": [
+      "With points you did not use for the fit",
+      "With the same ten points",
+      "It looks nice"
+     ],
+     "fa": [
+      "با نقطه‌هایی که توی جور کردن استفاده نکردی",
+      "با همون ده تا نقطه",
+      "قشنگ شده دیگه!"
+     ]
+    },
+    "why": {
+     "en": "Nobody corrects their own exam.",
+     "fa": "هیچ‌کس برگه امتحان خودش رو تصحیح نمی‌کنه."
+    }
+   },
+   {
+    "at": "cells-or-animals",
+    "ask": {
+     "en": "3 mice, 100 cells each. What makes you surer: 10,000 cells each, or 12 mice?",
+     "fa": "۳ تا موش، از هر کدوم ۱۰۰ سلول. چی مطمئن‌ترت می‌کنه: ۱۰ هزار سلول از هر کدوم، یا ۱۲ تا موش؟"
+    },
+    "options": {
+     "en": [
+      "12 mice",
+      "10,000 cells from each",
+      "Both the same"
+     ],
+     "fa": [
+      "۱۲ تا موش",
+      "۱۰ هزار سلول از هر کدوم",
+      "هر دو یکیه"
+     ]
+    },
+    "why": {
+     "en": "1.24 becomes 1.16 with cells, and 0.62 with mice.",
+     "fa": "۱٫۲۴ با سلول می‌شه ۱٫۱۶ و با موش می‌شه ۰٫۶۲."
+    }
+   },
+   {
+    "at": "a-good-average",
+    "ask": {
+     "en": "The average score of a model is 0.85. What do you open next?",
+     "fa": "میانگین نمره مدل ۰٫۸۵ شده. بعدش چی رو باز می‌کنی؟"
+    },
+    "options": {
+     "en": [
+      "The score of each gene",
+      "A bottle of champagne",
+      "A larger model"
+     ],
+     "fa": [
+      "نمره تک‌تک ژن‌ها",
+      "جعبه شیرینی",
+      "یه مدل بزرگ‌تر"
+     ]
+    },
+    "why": {
+     "en": "The one gene you need may be the one that failed.",
+     "fa": "شاید همون یه ژنی که لازم داری خراب شده باشه."
     }
    }
   ]

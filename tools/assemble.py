@@ -12,6 +12,7 @@ import json
 import sys
 import time
 
+import formulas as F
 import lessons as L
 
 # site/<folder> -> where the pages look for it
@@ -32,6 +33,7 @@ def words():
     out = {name: {i: both(m[part]) for i, m in every if part in m} for name, part in (('BRIEF', 'checklist'), ('JOKES', 'jokes'), ('SIMPLE', 'notes'), ('LINKS', 'links'))}
     out['GAMES'] = {i: m['game'] for i, m in every if 'game' in m}
     out['MOMENTS'] = {k: [[q['en'], q['fa']] for q in v] for k, v in shared['moments'].items()}
+    out['HOVER'] = {i: {k: [[q['en'], q['fa']] for q in v] for k, v in m['hover'].items()} for i, m in every if 'hover' in m}
     out['QUIZ'] = {i: [[q['section'], q['en'][0], q['en'][1:], q['fa'][0], q['fa'][1:]] for q in m['questions']] for i, m in every if 'questions' in m}
     return out
 
@@ -56,16 +58,27 @@ def wanted():
     out = {f'{p.id}.qmd': L.assembled(p) for p in L.PAGES}
     for name, data in words().items():
         out[f'assets/{NAMES.get(name, name.lower())}.js'] = f'window.{name} = {js(data)};\n'
-    out['assets/explain/shared.json'] = L.BOOK / 'shared' / 'explain.json'
-    for p in L.LESSONS:
-        out[f'assets/explain/{p.id}.json'] = p.folder / 'explain.json'
+    # A page loads only its own words, and what every page shares. The whole collections above stay here for the downloads and the checks
+    all_ = words()
+    for p in L.PAGES:
+        mine = {name: {k: all_[name][k] for k in ('any', p.id) if k in all_[name]} for name in ('BRIEF', 'SIMPLE', 'LINKS', 'JOKES', 'GAMES', 'HOVER', 'QUIZ')}
+        out[f'assets/words/{p.id}.js'] = ''.join(f'window.{n} = {js(d)};\n' for n, d in mine.items()) + f'window.LESSONS = {js(list(all_["QUIZ"]))};\n'
+    shared = L.load(L.BOOK / 'shared' / 'explain.json')
+    for p in L.LESSONS:  # scripts, not data files: they also open from a folder, without a server
+        lines = {line.strip() for f in L.lesson_files(p) for line in f.read_text().split('\n')}
+        out[f'assets/explain/{p.id}.js'] = f"window.EXPLAIN = {js({**{k: v for k, v in shared.items() if k in lines}, **L.load(p.folder / 'explain.json')})};\n"
+    course = {file.name: json.loads(file.read_text()) for file in L.BOOK.glob('*/*/deeper/*.json')}
+    out['assets/ot-course.js'] = f"window.OT_COURSE = {js([course['hamid-ot-parts.json'], course['ot-lessons.json']])};\n"
+    for p in L.PAGES:
+        if p.formulas:
+            out[f'assets/formulas/{p.id}.js'] = f'window.FORMULAS = {js({n: F.made(f) for n, f in p.formulas.items()})};\n'
     for file in (L.BOOK.glob('*/*/deeper/*.json')):
         out[f'content/{file.name}'] = file
     for file in L.SITE_SOURCE.rglob('*'):
         if not file.is_file() or file.name in ('README.md', '.DS_Store'):
             continue
         inside = file.relative_to(L.SITE_SOURCE)
-        if file.name in ROOTS:
+        if file.name in ROOTS or file.name == 'sw.js':
             place = file.name
         elif inside.parts[0] in FLAT:
             place = '/'.join((FLAT[inside.parts[0]], *inside.parts[1:]))

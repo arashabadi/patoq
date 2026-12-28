@@ -1,0 +1,48 @@
+{
+ "quality": {
+  "name": {
+   "en": "From a quality sign to a chance of error",
+   "fa": "از نشونه کیفیت تا احتمال خطا"
+  },
+  "tex": "P = 10^{-\\frac{Q}{10}}",
+  "whole": {
+   "en": "Every ten points of quality make a mistake ten times rarer.",
+   "fa": "هر ده امتیاز کیفیت، اشتباه رو ده برابر کمیاب‌تر می‌کنه."
+  },
+  "parts": [
+   {
+    "of": "Q",
+    "en": "The quality of one letter: the place of its sign in the ASCII table, minus 33. “I” gives 40.",
+    "fa": "کیفیت یه حرف: جای نشونه‌اش توی جدول ASCII منهای ۳۳. مثلا I می‌شه ۴۰."
+   },
+   {
+    "of": "\\frac{Q}{10}",
+    "en": "Counts the tens: 40 is four tens, so four zeros.",
+    "fa": "ده‌تایی‌ها رو می‌شمره: ۴۰ یعنی چهار تا ده، پس چهار تا صفر."
+   },
+   {
+    "of": "-\\frac{Q}{10}",
+    "en": "The minus turns it around. Ten to the minus four is 1 in 10,000, not 10,000.",
+    "fa": "منفی، برعکسش می‌کنه. ده به توان منفی چهار یعنی یکی از ۱۰ هزار، نه خود ۱۰ هزار."
+   },
+   {
+    "of": "P",
+    "en": "The chance that this letter was read wrong.",
+    "fa": "احتمال اینکه این حرف اشتباه خونده شده باشه."
+   }
+  ],
+  "try": {
+   "Q": [
+    40,
+    2,
+    41
+   ]
+  },
+  "answer": 0.0001,
+  "digits": 4,
+  "notice": {
+   "en": "Go from 40 to 30, then to 20. How many letters of 100 are now wrong?",
+   "fa": "از ۴۰ برو روی ۳۰، بعد ۲۰. حالا از ۱۰۰ تا حرف چند تاش غلطه؟"
+  }
+ }
+}

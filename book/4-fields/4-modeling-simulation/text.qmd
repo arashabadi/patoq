@@ -44,6 +44,8 @@ page-layout: custom
 
 :::::
 
+<!-- formula: level-change -->
+
 ::::: {.scene fig="feedback"}
 
 ::: {.step v="0.04"}
@@ -132,6 +134,8 @@ page-layout: custom
 
 :::::
 
+<!-- formula: pocket-filled -->
+
 ::::: {.scene fig="tree"}
 
 ::: {.step v="0.15"}
@@ -159,6 +163,8 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- formula: hidden-changes -->
 
 ::::: {.scene fig="epidemic"}
 
@@ -189,6 +195,8 @@ page-layout: custom
 :::
 
 :::::
+
+<!-- formula: r-zero -->
 
 <!-- experiments -->
 

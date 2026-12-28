@@ -6,7 +6,7 @@ number-sections: false
 page-layout: custom
 format:
   html:
-    resources: [assets/ot-deep.js, assets/ot-equations.js, content/hamid-ot-parts.json, content/ot-lessons.json]
+    resources: [assets/ot-deep.js, assets/ot-course.js]
 ---
 
 ::::::: {#living-book .lesson lang=en dir=ltr}
@@ -211,5 +211,5 @@ format:
 :::::::
 
 ```{=html}
-<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/ot-equations.js" defer></script><script src="assets/ot-deep.js" defer></script>
+<script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/lesson.js" defer></script><script src="assets/formulas/optimal-transport.js" defer></script><script src="assets/formulas.js" defer></script><script src="assets/ot-course.js" defer></script><script src="assets/ot-deep.js" defer></script>
 ```

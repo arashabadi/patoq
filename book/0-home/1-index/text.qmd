@@ -35,22 +35,9 @@ format:
   </div>
   <div class="calm"></div>
   <div class="open-go">
-    <a class="lb-enter" href="prerequisites.html"><span lang="en">Start from scratch</span><span lang="fa">از صفر شروع کن</span></a>
-    <a class="again" hidden></a>
-    <a href="learning-map.html"><span lang="en">I have a question</span><span lang="fa">یه سوال دارم</span></a>
-    <button type="button" class="about" aria-haspopup="dialog"><span lang="fa">چرا پاتوق؟</span><span lang="en">Why Patoq?</span></button>
+    <a class="lb-enter" href="prerequisites.html">Start from scratch</a>
+    <a class="again" href="prerequisites.html" hidden><span lang="en">From scratch</span><span lang="fa">از صفر</span></a>
   </div>
-  <dialog class="story" aria-labelledby="why-title">
-    <form method="dialog"><button><span lang="fa">بستن ×</span><span lang="en">Close ×</span></button></form>
-        <h2 id="why-title"><span lang="fa">چرا پاتوق؟</span><span lang="en">Why Patoq?</span></h2>
-        <p lang="fa">پاتوق جاییه که بهش برمی‌گردی. می‌دونی اونجا کسی هست که دلش می‌خواد حرفت رو بشنوه.</p>
-        <p lang="fa">یکی از ما زیست‌شناسی خونده، یکی ریاضی، یکی هم با کد سر و کار داره. همه یه سوال داریم. «چطور می‌شه با داده و کد، زندگی رو بهتر فهمید؟»</p>
-        <p lang="fa">این کتاب رو ساختیم تا درس‌ها و منابع بیوانفورماتیک رو یک‌جا پیدا کنیم، از تازه‌های علم باخبر بشیم و از هم یاد بگیریم.</p>
-        <p lang="en">In Persian, a <i>patoq</i> is the place you keep coming back to. You know someone there will want to hear what you’ve been thinking about.</p>
-        <p lang="en">Some of us study biology. Some love math. Others write code. We share a question. How can we use data and code to understand life?</p>
-        <p lang="en">We made this book to gather bioinformatics lessons and resources, follow new discoveries and learn from each other.</p>
-        <strong><span lang="fa">تو چه سوالی با خودت آوردی؟</span><span lang="en">What question did you bring?</span></strong>
-  </dialog>
   <dialog class="media-view">
     <div class="media-bar">
       <a href="https://www.youtube.com/watch?v=DYM3PSwpELw" rel="noopener" target="_blank"><span lang="fa">باز کردن توی یوتیوب ↗</span><span lang="en">Open on YouTube ↗</span></a>
@@ -75,7 +62,7 @@ format:
 <div class="run"></div><div class="rest three"><a href="learning-map.html"><b><span lang="en">Questions</span><span lang="fa">سوال‌ها</span></b><small><span lang="en">Start from what you want to know</span><span lang="fa">از چیزی که می‌خوای بدونی شروع کن</span></small></a><a href="atlas.html"><b><span lang="en">Words</span><span lang="fa">واژه‌ها</span></b><small><span lang="en">One plain sentence for each</span><span lang="fa">برای هرکدوم یه جمله ساده</span></small></a><a href="additional-resources.html"><b><span lang="en">Library</span><span lang="fa">کتابخونه</span></b><small><span lang="en">Papers, courses, videos</span><span lang="fa">مقاله، دوره، ویدیو</span></small></a></div>
 </section>
 </main>
-<footer><a href="about.html"><span lang="en">About</span><span lang="fa">درباره</span></a></footer>
+<footer><a href="about.html"><span lang="en">About</span><span lang="fa">درباره</span></a><a href="write-to-us.html"><span lang="en">Write to us</span><span lang="fa">برامون بنویس</span></a></footer>
 </div>
 <noscript><p><a href="prerequisites.html">Where to begin</a>, <a href="learning-map.html">Questions</a>, <a href="additional-resources.html">Library</a></p></noscript>
 </div><script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/nf-figures.js" defer></script><script src="assets/home.js" defer></script>

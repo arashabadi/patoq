@@ -12,5 +12,17 @@
     "با یه اصلاح کوچیک شروع کن."
    ]
   }
+ },
+ "jokes": {
+  "end": {
+   "en": [
+    "That was our whole story. I was the one with the screws.",
+    "You read even the history? You must be family."
+   ],
+   "fa": [
+    "کل ماجرامون همین بود. اون پیچ‌داره من بودم!",
+    "تاریخچه رو هم خوندی؟ پس فامیلی!"
+   ]
+  }
  }
 }

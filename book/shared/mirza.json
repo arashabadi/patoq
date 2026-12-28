@@ -65,10 +65,6 @@
   "hello": {
    "en": "I am Mirza! Come, I know the way.",
    "fa": "من میرزا هستم! بیا، راه رو بلدم."
-  },
-  "end": {
-   "en": "We made it! Now tell it to a friend.",
-   "fa": "رسیدیم! حالا برو برای یه رفیق تعریفش کن."
   }
  },
  "moments": {
@@ -141,12 +137,6 @@
   "offer-language": [
    {
     "en": "I speak Persian too.",
-    "fa": "انگلیسی هم بلدم."
-   }
-  ],
-  "offer-persian": [
-   {
-    "en": "‏فارسی هم بلدم!‏",
     "fa": "انگلیسی هم بلدم."
    }
   ],
@@ -378,6 +368,156 @@
    {
     "en": "Well played. Tea is on me.",
     "fa": "خوب بازی کردی. چایی مهمون من."
+   }
+  ],
+  "offer-sound": [
+   {
+    "en": "I can make small sounds too. Want to hear?",
+    "fa": "صدا هم بلدم دربیارم! بشنوی؟"
+   }
+  ],
+  "sound-off": [
+   {
+    "en": "Too loud?",
+    "fa": "صدام زیاده؟"
+   }
+  ],
+  "to-sound-on": [
+   {
+    "en": "Do, re, mi! My moustache is in tune.",
+    "fa": "دو، ر، می! سبیلم کوکه."
+   },
+   {
+    "en": "One, two, one, two. Can you hear me?",
+    "fa": "یک، دو، امتحان می‌کنیم. صدام میاد؟"
+   }
+  ],
+  "to-sound-off": [
+   {
+    "en": "Shhh. From now on I walk on my toes.",
+    "fa": "هیس! از الان پاورچین راه می‌رم."
+   }
+  ],
+  "awake": [
+   {
+    "en": "Good morning! Did I miss a gene?",
+    "fa": "صبح بخیر! ژنی از دستم در رفت؟"
+   },
+   {
+    "en": "I was not asleep. I was only checking my eyelids.",
+    "fa": "خواب نبودم! داشتم پلک‌هام رو چک می‌کردم."
+   }
+  ],
+  "season-christmas": [
+   {
+    "en": "I hung a sock by the line. If I find a gene in it, I will share.",
+    "fa": "جورابم رو کنار خط آویزون کردم. اگه توش ژن بذارن، با تو نصف می‌کنم!"
+   },
+   {
+    "en": "It is snowing on my line! And I only have one hat.",
+    "fa": "روی خطم داره برف میاد! منم همین یه کلاه رو دارم."
+   },
+   {
+    "en": "Hot tea, cold nose, one more lesson?",
+    "fa": "چایی داغ، دماغ یخ، یه درس دیگه؟"
+   }
+  ],
+  "season-new-year": [
+   {
+    "en": "Happy new year! Same moustache, new plans.",
+    "fa": "سال نو میلادی مبارک! سبیل همون سبیله، نقشه‌ها تازه‌ست."
+   },
+   {
+    "en": "New year, new branch. I already committed mine.",
+    "fa": "سال نو، شاخه نو. من مال خودم رو کامیت کردم!"
+   }
+  ],
+  "season-winter": [
+   {
+    "en": "My screws are cold. Keep pressing, it warms me up.",
+    "fa": "پیچ‌هام یخ زده! روی من بزن، گرم می‌شم."
+   },
+   {
+    "en": "The snowman and I were measured twice. He got shorter.",
+    "fa": "من و آدم‌برفی رو دو بار اندازه گرفتن. اون کوتاه‌تر شده بود!"
+   }
+  ],
+  "season-spring": [
+   {
+    "en": "A flower grew on my antenna. I am leaving it there.",
+    "fa": "روی آنتنم گل دراومده! کاریش ندارم."
+   },
+   {
+    "en": "Spring is here. Even my rust is blooming.",
+    "fa": "بهار شد! حتی زنگ‌زدگی‌هام هم شکوفه دادن."
+   }
+  ],
+  "season-nowruz": [
+   {
+    "en": "Happy Nowruz! My wheat sprouts grew faster than my code.",
+    "fa": "نوروز مبارک! سبزه‌ام از کدم زودتر سبز شد."
+   },
+   {
+    "en": "Spring cleaning: I even dusted my moustache.",
+    "fa": "خونه‌تکونی تموم شد. حتی سبیلم رو هم گردگیری کردم!"
+   }
+  ],
+  "season-summer": [
+   {
+    "en": "Forty degrees! I could fry an egg on my head.",
+    "fa": "چهل درجه‌ست! روی سرم می‌شه نیمرو درست کرد."
+   },
+   {
+    "en": "Shade, a cold drink, one lesson. That is my whole plan.",
+    "fa": "سایه، شربت خنک، یه درس. کل برنامه‌ام همینه!"
+   }
+  ],
+  "season-autumn": [
+   {
+    "en": "I counted the leaves twice and got two numbers. Lesson three!",
+    "fa": "برگ‌ها رو دو بار شمردم، دو تا عدد شد. درس سوم!"
+   },
+   {
+    "en": "One leaf fell on my hat. I am keeping it as a sample.",
+    "fa": "یه برگ افتاد روی کلاهم. به عنوان نمونه نگهش می‌دارم."
+   }
+  ],
+  "streak": [
+   {
+    "en": "Three in a row! My moustache is curling.",
+    "fa": "سه تا پشت سر هم! سبیلم داره فر می‌خوره."
+   },
+   {
+    "en": "On fire! Somebody bring water. And tea.",
+    "fa": "آتیش گرفتی! یکی آب بیاره. چایی هم."
+   },
+   {
+    "en": "You do not stop, do you?",
+    "fa": "ول‌کن هم نیستی!"
+   }
+  ],
+  "again": [
+   {
+    "en": "The ones that got away come back now. You know them better already.",
+    "fa": "اون‌هایی که از دستت در رفتن حالا برمی‌گردن. دیگه می‌شناسیشون."
+   },
+   {
+    "en": "Second chance! I would have liked one with my barber.",
+    "fa": "فرصت دوباره! کاش سلمونیم هم می‌داد."
+   }
+  ],
+  "hint": [
+   {
+    "en": "Not that one. [This part of the lesson](#{at}) knows it.",
+    "fa": "این نبود. [این بخش درس](#{at}) جوابش رو داره."
+   },
+   {
+    "en": "Hmm, no. Look into [this part](#{at}), or try again.",
+    "fa": "هوم، نه. یه نگاه به [این بخش](#{at}) بنداز، یا دوباره امتحان کن."
+   },
+   {
+    "en": "I fell for that one too. The answer lives [here](#{at}).",
+    "fa": "من هم همین‌جا گول خوردم. جوابش [اینجا](#{at}) زندگی می‌کنه."
    }
   ]
  }

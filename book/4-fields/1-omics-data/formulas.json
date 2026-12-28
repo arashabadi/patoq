@@ -1,0 +1,69 @@
+{
+ "normalise": {
+  "name": {
+   "en": "From a count to a number you may compare",
+   "fa": "از شمارش تا عددی که می‌شه مقایسه کرد"
+  },
+  "tex": "y = \\ln(1 + \\frac{x}{T} \\times 10^4)",
+  "whole": {
+   "en": "First make the cells equally big, then calm the loud genes.",
+   "fa": "اول سلول‌ها رو هم‌اندازه کن، بعد ژن‌های پرسروصدا رو آروم کن."
+  },
+  "parts": [
+   {
+    "of": "x",
+    "en": "The molecules of one gene that we counted in one cell.",
+    "fa": "مولکول‌های یه ژن که توی یه سلول شمردیم."
+   },
+   {
+    "of": "T",
+    "en": "All molecules of this cell together. A cell with 20,000 is not busier, we only caught more of it.",
+    "fa": "همه مولکول‌های همین سلول با هم. سلولی که ۲۰ هزار تا داره لزوما پرکارتر نیست، بیشتر ازش گرفتیم."
+   },
+   {
+    "of": "\\frac{x}{T}",
+    "en": "The share of the gene in its cell. Now a big and a small cell can be compared.",
+    "fa": "سهم ژن از سلول خودش. حالا سلول بزرگ و کوچیک رو می‌شه مقایسه کرد."
+   },
+   {
+    "of": "10^4",
+    "en": "Times 10,000, only to have nicer numbers. “Per 10,000 molecules” is easier to read than 0.002.",
+    "fa": "ضرب در ۱۰ هزار، فقط برای عدد خوشگل‌تر. «توی هر ۱۰ هزار مولکول» راحت‌تر از ۰٫۰۰۲ خونده می‌شه."
+   },
+   {
+    "of": "1",
+    "en": "One is added because the log of 0 does not exist, and most genes are 0. Now 0 stays 0.",
+    "fa": "یکی اضافه می‌کنیم چون لگاریتم صفر وجود نداره و بیشتر ژن‌ها صفرن. حالا ۰ همون ۰ می‌مونه."
+   },
+   {
+    "of": "\\ln",
+    "en": "The natural log. It presses large numbers together, so a few loud genes do not drown the rest.",
+    "fa": "لگاریتم طبیعی. عددهای بزرگ رو جمع می‌کنه تا چند تا ژن پرسروصدا بقیه رو خفه نکنن."
+   },
+   {
+    "of": "y",
+    "en": "The value you see in the colours of a UMAP. Do not take the log a second time.",
+    "fa": "همون عددی که رنگ‌های UMAP رو می‌سازه. یه بار دیگه ازش لگاریتم نگیر!"
+   }
+  ],
+  "try": {
+   "x": [
+    10,
+    0,
+    100
+   ],
+   "T": [
+    5000,
+    500,
+    20000,
+    500
+   ]
+  },
+  "answer": 3.04,
+  "digits": 2,
+  "notice": {
+   "en": "Make x and T both four times larger. y stays the same, and that is the whole point.",
+   "fa": "هم x و هم T رو چهار برابر کن. y همون می‌مونه، و کل ماجرا همینه."
+  }
+ }
+}

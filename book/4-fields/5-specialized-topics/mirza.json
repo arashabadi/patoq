@@ -181,6 +181,16 @@
   "try": {
    "en": "Write the goal first. Then nobody can move the goalposts.",
    "fa": "اول هدف رو بنویس، که بعدا کسی دروازه رو جابه‌جا نکنه!"
+  },
+  "end": {
+   "en": [
+    "An eagle, a lion, and you, who read to the end. Three rare animals.",
+    "I asked CRISPR to trim my moustache. No PAM, no haircut."
+   ],
+   "fa": [
+    "عقاب، شیر، و تو که تا آخر خوندی. سه تا موجود کمیاب!",
+    "از CRISPR خواستم سبیلم رو کوتاه کنه. گفت PAM نداری، نمی‌زنم!"
+   ]
   }
  },
  "questions": [
@@ -262,7 +272,8 @@
     "why": {
      "en": "Count people: 9 ill, about 50 healthy.",
      "fa": "آدم بشمار: ۹ تا بیمار، حدود ۵۰ تا سالم."
-    }
+    },
+    "at": "clinical-bioinformatics"
    },
    {
     "ask": {
@@ -281,7 +292,8 @@
     "why": {
      "en": "That is why a positive test is followed by another.",
      "fa": "برای همین بعد از تست مثبت، یکی دیگه هم می‌گیرن."
-    }
+    },
+    "at": "clinical-bioinformatics"
    },
    {
     "ask": {
@@ -300,7 +312,8 @@
     "why": {
      "en": "The test did not change. The crowd did.",
      "fa": "تست عوض نشد، جمعیت عوض شد."
-    }
+    },
+    "at": "clinical-bioinformatics"
    },
    {
     "ask": {
@@ -319,6 +332,101 @@
     "why": {
      "en": "The basin again: half the exit, twice the water.",
      "fa": "باز هم همون حوض: راه خروج نصف، آب دو برابر."
+    },
+    "at": "personalized-medicine"
+   }
+  ],
+  "more": [
+   {
+    "at": "synthetic-biology",
+    "ask": {
+     "en": "Every part of your new circuit works alone. Together they do not. Why?",
+     "fa": "هر تکه مدار تازه‌ات تنهایی کار می‌کنه. با هم نه. چرا؟"
+    },
+    "options": {
+     "en": [
+      "They share one kitchen, the cell",
+      "The parts were fake",
+      "DNA got tired"
+     ],
+     "fa": [
+      "همه‌شون یه آشپزخونه دارن: سلول",
+      "تکه‌ها قلابی بودن",
+      "دی‌ان‌ای خسته شد"
+     ]
+    },
+    "why": {
+     "en": "Ribosomes and energy are for everybody. So test every design.",
+     "fa": "ریبوزوم و انرژی مال همه‌ست. پس هر طرحی رو امتحان کن."
+    }
+   },
+   {
+    "at": "genetic-engineering",
+    "ask": {
+     "en": "The guide matches perfectly, but Cas9 does not cut. What is missing?",
+     "fa": "راهنما کاملا جوره، ولی Cas9 نمی‌بره. چی کم داره؟"
+    },
+    "options": {
+     "en": [
+      "A PAM beside it, like NGG",
+      "A sharper Cas9",
+      "More letters"
+     ],
+     "fa": [
+      "یه PAM کنارش، مثل NGG",
+      "یه Cas9 تیزتر",
+      "حرف بیشتر"
+     ]
+    },
+    "why": {
+     "en": "It first looks for the PAM. No PAM, no reading.",
+     "fa": "اول دنبال PAM می‌گرده. PAM نباشه، اصلا نمی‌خونه."
+    }
+   },
+   {
+    "at": "artificial-intelligence",
+    "ask": {
+     "en": "The curve touches every full dot, and fails on the empty ones. What is that?",
+     "fa": "منحنی از همه نقطه‌های پر رد می‌شه و روی خالی‌ها گند می‌زنه. این چیه؟"
+    },
+    "options": {
+     "en": [
+      "Overfitting: it memorised",
+      "Learning",
+      "Bad luck"
+     ],
+     "fa": [
+      "بیش‌برازش: حفظ کرده",
+      "یادگیری",
+      "بدشانسی"
+     ]
+    },
+    "why": {
+     "en": "The pupil who knows last year’s answers by heart.",
+     "fa": "همون شاگردی که جواب‌های پارسال رو از حفظه."
+    }
+   },
+   {
+    "at": "personalized-medicine",
+    "ask": {
+     "en": "The same pill, the same dose. Why does it harm one person?",
+     "fa": "همون قرص، همون مقدار. چرا به یه نفر آسیب می‌زنه؟"
+    },
+    "options": {
+     "en": [
+      "Their body clears it slowly, and it builds up",
+      "They took it with tea",
+      "The pill was different"
+     ],
+     "fa": [
+      "بدنش کند پاکش می‌کنه و روی هم جمع می‌شه",
+      "با چایی خوردتش",
+      "قرصش فرق داشت"
+     ]
+    },
+    "why": {
+     "en": "A smaller drain, a fuller sink. The gene CYP2D6 is one reason.",
+     "fa": "راه‌آب تنگ‌تر، سینک پرتر. یکی از دلیل‌هاش ژن CYP2D6 هست."
     }
    }
   ]

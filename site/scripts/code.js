@@ -26,7 +26,7 @@ addEventListener('DOMContentLoaded', () => {
     const change = () => { label('Copy', 'کپی'); walk.textContent = tr('Line by line', 'خط به خط'); walk.hidden = !ready(); box.classList.toggle('told', ready() && told.length > 0); }; change(); addEventListener('patoq:change', change);
   }
   (async () => {
-    const [ours, shared] = await Promise.all([page, 'shared'].map((n) => fetch(`${window.PATOQ_ROOT || ''}assets/explain/${n}.json`).then((r) => r.ok ? r.json() : {}).catch(() => ({})))), known = { ...shared, ...ours };
+    await window.patoq.load('explain/' + page).catch(() => { /* no net: the code stands alone */ }); const known = window.EXPLAIN || {};
     for (const box of blocks) explain(box, known);
   })();
 });

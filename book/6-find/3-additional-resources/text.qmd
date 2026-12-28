@@ -541,8 +541,6 @@ page-layout: custom
 
 ::::
 
-[Know something better? [Tell us](suggest.qmd).]{lang=en} [چیز بهتری می‌شناسی؟ [بهمون بگو](suggest.qmd).]{lang=fa}
-
 :::::
 
 :::::::

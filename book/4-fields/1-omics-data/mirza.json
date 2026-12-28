@@ -207,6 +207,16 @@
   "try": {
    "en": "Your turn. I will stand here and look important.",
    "fa": "نوبت توئه. من اینجا وایمیستم و قیافه می‌گیرم!"
+  },
+  "end": {
+   "en": [
+    "You counted everything. Even the yoghurt is a little shy now.",
+    "DNA, RNA, proteins, microbes. The guest list is longer than my wedding’s."
+   ],
+   "fa": [
+    "همه‌چیز رو شمردی. حتی ماست هم الان یه کم خجالت می‌کشه!",
+    "دی‌ان‌ای، آران‌ای، پروتئین، میکروب. از عروسی من هم مهمون بیشتر داره!"
+   ]
   }
  },
  "questions": [
@@ -306,7 +316,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "genomics"
    },
    {
     "show": {
@@ -317,7 +328,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "transcriptomics"
    },
    {
     "show": {
@@ -328,7 +340,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "epigenomics"
    },
    {
     "show": {
@@ -339,7 +352,8 @@
     "why": {
      "en": "S, A, V. You can read weights now!",
      "fa": "S و A و V. حالا وزن هم می‌خونی!"
-    }
+    },
+    "at": "proteomics"
    },
    {
     "show": {
@@ -350,7 +364,8 @@
     "why": {
      "en": "Many. Do not tell the yoghurt.",
      "fa": "خیلی‌ها. به ماست نگو!"
-    }
+    },
+    "at": "metagenomics"
    },
    {
     "show": {
@@ -361,7 +376,8 @@
     "why": {
      "en": "Then it probably came from one parent.",
      "fa": "پس احتمالا از یکی از والدین اومده."
-    }
+    },
+    "at": "genomics"
    },
    {
     "show": {
@@ -372,7 +388,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "epigenomics"
    },
    {
     "show": {
@@ -383,6 +400,101 @@
     "why": {
      "en": "That is what the UMI is for.",
      "fa": "UMI برای همینه."
+    },
+    "at": "transcriptomics"
+   }
+  ],
+  "more": [
+   {
+    "at": "transcriptomics",
+    "ask": {
+     "en": "Cell A: 10 of 5,000 molecules. Cell B: 40 of 20,000. In which one is the gene busier?",
+     "fa": "سلول A: ده تا از ۵۰۰۰ مولکول. سلول B: چهل تا از ۲۰۰۰۰. ژن توی کدوم پرکارتره؟"
+    },
+    "options": {
+     "en": [
+      "Equal in both",
+      "Four times in B",
+      "Four times in A"
+     ],
+     "fa": [
+      "توی هر دو یکیه",
+      "توی B چهار برابر",
+      "توی A چهار برابر"
+     ]
+    },
+    "why": {
+     "en": "Both are 20 in 10,000. We only caught more of B.",
+     "fa": "هر دو ۲۰ تا توی ۱۰ هزارن. فقط از B بیشتر گرفتیم."
+    }
+   },
+   {
+    "at": "metagenomics",
+    "ask": {
+     "en": "One of four microbes grew from 100 to 700. What happened to the others?",
+     "fa": "یکی از چهار میکروب از ۱۰۰ به ۷۰۰ رسید. بقیه چی شدن؟"
+    },
+    "options": {
+     "en": [
+      "Nothing. Only their share fell",
+      "They died",
+      "They moved out"
+     ],
+     "fa": [
+      "هیچی. فقط سهمشون کم شد",
+      "مردن",
+      "اسباب‌کشی کردن"
+     ]
+    },
+    "why": {
+     "en": "Went down compared with what? Always ask that.",
+     "fa": "نسبت به چی کم شد؟ همیشه این رو بپرس."
+    }
+   },
+   {
+    "at": "network-and-pathway-analysis",
+    "ask": {
+     "en": "Two genes are joined by a line. What does the line mean?",
+     "fa": "دو تا ژن با یه خط به هم وصلن. خط یعنی چی؟"
+    },
+    "options": {
+     "en": [
+      "It depends. Ask who drew it, and from what",
+      "They touch each other",
+      "One switches the other on"
+     ],
+     "fa": [
+      "بستگی داره. بپرس کی و از روی چی کشیدتش",
+      "به هم می‌خورن",
+      "یکی اون یکی رو روشن می‌کنه"
+     ]
+    },
+    "why": {
+     "en": "Touching, rising together, or only standing in the same papers: all look like a line.",
+     "fa": "تماس، با هم زیاد شدن، یا فقط توی یه مقاله بودن: همه‌شون یه خط دیده می‌شن."
+    }
+   },
+   {
+    "at": "genomics",
+    "ask": {
+     "en": "6 of 11 reads show another letter. What is that probably?",
+     "fa": "۶ تا از ۱۱ خوانش یه حرف دیگه نشون می‌دن. این احتمالا چیه؟"
+    },
+    "options": {
+     "en": [
+      "Inherited from one parent",
+      "A mistake of the machine",
+      "A different person"
+     ],
+     "fa": [
+      "ارثی از یکی از والدین",
+      "اشتباه دستگاه",
+      "یه آدم دیگه"
+     ]
+    },
+    "why": {
+     "en": "About half is what one parent gives. Six machines do not make the same mistake at one place.",
+     "fa": "حدود نصف، سهم یه والده. شش تا خوانش با هم یه جا اشتباه نمی‌کنن."
     }
    }
   ]

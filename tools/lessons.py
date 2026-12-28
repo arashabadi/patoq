@@ -7,6 +7,7 @@ A lesson is one folder, book/<part>/<number>-<id>/. The number is its place in t
     code/              one file for each section, with the name of the section
     explain.json       what each line of code does, [English, Persian]
     experiments.json   what the reader changes at the end
+    formulas.json      the formulas, with words for every symbol (tools/formulas.py)
     results.json       what the code printed (written by check-notebooks.py --save)
 
 Nothing here writes into book/. assemble.py makes the pages from it, notebooks.py the notebooks.
@@ -51,6 +52,10 @@ class Page:
     @property
     def mirza(self):
         return load(self.folder / 'mirza.json')
+
+    @property
+    def formulas(self):
+        return load(self.folder / 'formulas.json')
 
     def sections(self):
         """anchor -> English title, for the sections a reader sees in the contents of the page"""
@@ -187,7 +192,10 @@ def place(p):
     """The text, with the code of every section behind the picture or the terminal of that section. Also the files that found no section"""
     text, groups, done = p.text, groups_of(p), set()
     lines, out, stack, code, waiting = text.split('\n'), [], [], False, None  # stack: the open ::: blocks
-    for line in lines:
+    formula, moved = re.compile(r'^<!-- formula: [\w-]+ -->$'), set()
+    for n, line in enumerate(lines):
+        if n in moved:
+            continue
         if line.startswith('```'):
             code = not code
         head = None if code else re.match(r'^(#{2,3}) .*\{#([\w-]+)\}\s*$', line)
@@ -202,6 +210,11 @@ def place(p):
         elif closing and stack:
             stack.pop()
             if waiting and waiting[1] is not None and len(stack) == waiting[1]:
+                for k in range(n + 1, len(lines)):  # the formulas of a section stand between its picture and its code
+                    if lines[k].strip() and not formula.match(lines[k]):
+                        break
+                    moved.add(k)
+                    out.append(lines[k])
                 out += [''] + section(p, waiting[0], groups[waiting[0]]); done.add(waiting[0]); waiting = None
         if head and head[2] in groups:
             deep = next((i for i, q in enumerate(stack) if re.search(r'\.(scene|bench)', q)), None)
@@ -243,6 +256,12 @@ def ending(p):
 def assembled(p):
     """The whole page as Quarto reads it"""
     text, lost = place(p)
+    text = text.rstrip() + f'\n\n```{{=html}}\n<script src="assets/words/{p.id}.js" defer></script>\n```\n'  # what Mirza says on this page
+    if p.formulas:
+        import formulas as F
+        text = re.sub(r'^<!-- formula: ([\w-]+) -->$', lambda m: f'::::: {{.formula-here formula="{m[1]}"}}\n\n```{{=html}}\n{F.figure(m[1], p.formulas[m[1]])}\n```\n\n:::::', text, flags=re.M)
+        if 'assets/formulas.js' not in text:  # a page with a script of its own that needs them says itself where they come
+            text = text.rstrip() + f'\n\n```{{=html}}\n<script src="assets/formulas/{p.id}.js" defer></script><script src="assets/formulas.js" defer></script>\n```\n'
     if lost:
         raise SystemExit(f'{p.place}/code: there is no section for {", ".join(lost)}. A file has the name of its section')
     return text.replace(EXPERIMENTS, ending(p)) if (p.folder / 'code').is_dir() else text

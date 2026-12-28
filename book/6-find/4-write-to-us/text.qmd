@@ -1,0 +1,35 @@
+---
+name: ["Write to us", "برامون بنویس"]
+title: "Write to us | برامون بنویس"
+toc: false
+number-sections: false
+page-layout: custom
+---
+
+::::::: {#living-book .lesson lang=en dir=ltr}
+
+::::: {.plain .top}
+
+# [Write to us.]{lang=en} [برامون بنویس.]{lang=fa}
+
+[A question, an idea, or something that is wrong. This form turns it into a ready note, called an issue, on [GitHub](https://github.com/arashabadi/patoq/issues), the place where this book is made. We answer you there.]{lang=en} [یه سوال، یه پیشنهاد، یا چیزی که اشتباهه. این فرم ازش یه یادداشت آماده (issue) توی [گیت‌هاب](https://github.com/arashabadi/patoq/issues) می‌سازه؛ جایی که این کتاب ساخته می‌شه. همون‌جا جوابت رو می‌دیم.]{lang=fa}
+
+[You need a free account. [First time on GitHub? Four steps.](first-issue.qmd)]{lang=en} [یه حساب رایگان می‌خواد. [بار اولته توی گیت‌هاب؟ چهار قدمه.](first-issue.qmd)]{lang=fa}
+
+```{=html}
+<form class="tell">
+<fieldset><legend><span lang="en">What is it?</span><span lang="fa">چیه؟</span></legend><label><input type="radio" name="kind" value="ask" checked><span><span lang="en">A question</span><span lang="fa">یه سوال</span></span></label><label><input type="radio" name="kind" value="idea"><span><span lang="en">An idea</span><span lang="fa">یه پیشنهاد</span></span></label><label><input type="radio" name="kind" value="fix"><span><span lang="en">Something is wrong</span><span lang="fa">چیزی اشتباهه</span></span></label></fieldset>
+<label><span lang="en">About which page?</span><span lang="fa">درباره کدوم صفحه؟</span><select name="page"></select></label>
+<label><span data-for="what"></span><textarea name="what" rows="4" maxlength="600"></textarea></label>
+<label><span data-for="more"></span><textarea name="more" rows="2" maxlength="350"></textarea></label>
+<div><a class="lb-enter" target="_blank" rel="noopener" href="https://github.com/arashabadi/patoq/issues/new"><span lang="en">Open it on GitHub</span><span lang="fa">توی گیت‌هاب بازش کن</span></a><p><span lang="en">GitHub shows your note, ready to send. Look at it and press the last button there. It will be public, so leave out phone numbers, patient data and anything private.</span><span lang="fa">گیت‌هاب یادداشتت رو آماده نشون می‌ده. نگاهش کن و دکمه آخر رو همون‌جا بزن. یادداشت عمومیه، پس شماره تلفن، داده بیمار و هر چیز خصوصی رو ننویس.</span></p></div>
+</form>
+```
+
+:::::
+
+:::::::
+
+```{=html}
+<script src="assets/write-to-us.js" defer></script>
+```

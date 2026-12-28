@@ -1,0 +1,28 @@
+{
+ "checklist": {
+  "page": {
+   "en": [
+    "This page shows how to leave a note on GitHub.",
+    "Do the four steps once. The second time takes one minute.",
+    "You know it worked when your note stands in the list."
+   ],
+   "fa": [
+    "این صفحه نشون می‌ده چطور توی گیت‌هاب یادداشت بذاری.",
+    "چهار قدم رو یه بار برو. دفعه دوم یه دقیقه طول می‌کشه.",
+    "وقتی یادداشتت رو توی فهرست دیدی، یعنی شده."
+   ]
+  }
+ },
+ "jokes": {
+  "end": {
+   "en": [
+    "Four steps, and GitHub knows you. My barber needed ten years.",
+    "Your first note! I want to frame it."
+   ],
+   "fa": [
+    "چهار قدم، و گیت‌هاب دیگه می‌شناستت. سلمونیم ده سال طول کشید!",
+    "اولین یادداشتت! می‌خوام قابش کنم."
+   ]
+  }
+ }
+}

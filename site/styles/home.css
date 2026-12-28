@@ -58,7 +58,7 @@
 .open-go { margin: 2.2rem var(--edge) 1rem; }
 .pathways { margin-block: 1.5rem 2.2rem; }
 .pathways a { font-weight: 600; text-underline-offset: .35rem; }
-.open-go a:not(.lb-enter), .open-go .about {
+.open-go a:not(.lb-enter) {
   display: inline-flex;
   align-items: center;
   border-bottom: 2px solid var(--mirza);
@@ -86,11 +86,6 @@
 .watch span:first-child { color: #ffca74; }
 .open dialog { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .open dialog::backdrop { background: #05070bd9; }
-.open .story { width: min(92vw, 36rem); padding: clamp(1.1rem,4vw,2.25rem); }
-#home .story h2 { font-size: 2rem; }
-#home .story p { margin-block: .8rem; }
-.story form { float: inline-end; }
-.story strong { color: var(--gold); }
 .media-view { width: min(94vw, 148svh); max-width: 100%; padding: 0; }
 .media-bar { display: flex; justify-content: space-between; align-items: center; padding: .65rem 1rem; gap: .75rem; }
 .film iframe { display: block; width: 100%; height: auto; aspect-ratio: 1672 / 941; border: 0; }

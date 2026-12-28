@@ -155,6 +155,16 @@
   "try": {
    "en": "Ten readings, please. Nine and a guess do not count.",
    "fa": "ده بار، نه نه بار و یه حدس! من حواسم هست."
+  },
+  "end": {
+   "en": [
+    "With 95% confidence: you deserve tea.",
+    "I weighed myself sixteen times. Still tin, plus or minus a biscuit."
+   ],
+   "fa": [
+    "با اطمینان ۹۵ درصد می‌گم: الان وقت چاییه!",
+    "شونزده بار خودم رو وزن کردم. هنوز حلبی‌ام، به‌علاوه منهای یه بیسکویت."
+   ]
   }
  },
  "questions": [
@@ -236,7 +246,8 @@
     "why": {
      "en": "Ask often enough, and luck says yes.",
      "fa": "زیاد که بپرسی، شانس بالاخره می‌گه آره."
-    }
+    },
+    "at": "many-tests"
    },
    {
     "ask": {
@@ -255,7 +266,8 @@
     "why": {
      "en": "6 divided by the root of 16.",
      "fa": "۶ تقسیم بر جذر ۱۶."
-    }
+    },
+    "at": "uncertainty"
    },
    {
     "ask": {
@@ -274,7 +286,8 @@
     "why": {
      "en": "Four times the work for half the doubt. Expensive tea!",
      "fa": "چهار برابر کار برای نصف شدن شک. چایی گرونیه!"
-    }
+    },
+    "at": "uncertainty"
    },
    {
     "ask": {
@@ -293,6 +306,124 @@
     "why": {
      "en": "One in twenty. So we correct for the number of questions.",
      "fa": "از هر بیست تا یکی. برای همین تعداد سوال‌ها رو حساب می‌کنیم."
+    },
+    "at": "many-tests"
+   }
+  ],
+  "more": [
+   {
+    "at": "uncertainty",
+    "ask": {
+     "en": "Your scale always adds 5 g. You weigh a thousand times. What do you get?",
+     "fa": "ترازوت همیشه ۵ گرم اضافه می‌کنه. هزار بار وزن می‌کنی. چی گیرت میاد؟"
+    },
+    "options": {
+     "en": [
+      "A very exact wrong answer",
+      "The true weight",
+      "A wide bar"
+     ],
+     "fa": [
+      "یه جواب غلط خیلی دقیق",
+      "وزن واقعی",
+      "یه نوار پهن"
+     ]
+    },
+    "why": {
+     "en": "Repeating calms the hand. It does not repair a bent ruler.",
+     "fa": "تکرار، لرزش دست رو آروم می‌کنه. خط‌کش کج رو صاف نمی‌کنه."
+    }
+   },
+   {
+    "at": "signal-and-noise",
+    "ask": {
+     "en": "p = 0.03. What does that mean?",
+     "fa": "p شده ۰٫۰۳. یعنی چی؟"
+    },
+    "options": {
+     "en": [
+      "A useless drug would give such a gap in 3 of 100 experiments",
+      "The drug fails with a chance of 3%",
+      "The drug works in 97% of people"
+     ],
+     "fa": [
+      "داروی بی‌اثر هم توی ۳ تا از ۱۰۰ آزمایش همچین فاصله‌ای می‌ده",
+      "دارو ۳ درصد احتمال داره بی‌اثر باشه",
+      "دارو روی ۹۷ درصد آدم‌ها کار می‌کنه"
+     ]
+    },
+    "why": {
+     "en": "It says how strange the data would be. It does not say how likely the drug is.",
+     "fa": "می‌گه داده چقدر عجیب می‌شد. نمی‌گه دارو چقدر احتمال داره خوب باشه."
+    }
+   },
+   {
+    "at": "signal-and-noise",
+    "ask": {
+     "en": "The gap is still 4, but the mice differ much more. What happens to t?",
+     "fa": "فاصله هنوز ۴ هست، ولی موش‌ها خیلی بیشتر با هم فرق دارن. t چی می‌شه؟"
+    },
+    "options": {
+     "en": [
+      "It gets smaller",
+      "It stays the same",
+      "It gets larger"
+     ],
+     "fa": [
+      "کوچیک‌تر می‌شه",
+      "همون می‌مونه",
+      "بزرگ‌تر می‌شه"
+     ]
+    },
+    "why": {
+     "en": "The same whisper, a louder wedding.",
+     "fa": "همون پچ‌پچ، عروسی پرسروصداتر."
+    }
+   },
+   {
+    "at": "many-tests",
+    "ask": {
+     "en": "200 genes were called at an FDR of 5%. What do you expect?",
+     "fa": "با FDR پنج درصد ۲۰۰ تا ژن انتخاب کردی. انتظار چی داری؟"
+    },
+    "options": {
+     "en": [
+      "About 10 of them are wrong",
+      "All 200 are right",
+      "5 genes are right"
+     ],
+     "fa": [
+      "حدود ۱۰ تاشون غلطن",
+      "هر ۲۰۰ تا درستن",
+      "۵ تا ژن درستن"
+     ]
+    },
+    "why": {
+     "en": "You know how much dirt is in the basket, not which pieces.",
+     "fa": "می‌دونی چقدر آشغال توی سبده، نمی‌دونی کدوم‌هان."
+    }
+   },
+   {
+    "at": "pca",
+    "ask": {
+     "en": "PC1 separates Monday’s samples from Tuesday’s. What did you find?",
+     "fa": "PC1 نمونه‌های دوشنبه رو از سه‌شنبه جدا کرد. چی پیدا کردی؟"
+    },
+    "options": {
+     "en": [
+      "A batch effect",
+      "A new disease",
+      "The best gene"
+     ],
+     "fa": [
+      "اثر سری (batch effect)",
+      "یه بیماری تازه",
+      "بهترین ژن"
+     ]
+    },
+    "why": {
+     "en": "PCA shows the widest side, not the most interesting one.",
+     "fa": "PCA پهن‌ترین طرف رو نشون می‌ده، نه جالب‌ترین رو."
     }
    }
   ]

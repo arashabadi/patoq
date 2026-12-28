@@ -397,6 +397,16 @@
   "sheet": {
    "en": "One sheet. Two animals: a snake and a whale.",
    "fa": "یه برگه، دو تا جونور: یه مار، یه نهنگ!"
+  },
+  "end": {
+   "en": [
+    "Now “it works on my computer” works on everybody’s computer.",
+    "I packed my kitchen into a box too. The box asks for its own kitchen."
+   ],
+   "fa": [
+    "حالا «روی کامپیوتر من کار می‌کنه» روی کامپیوتر همه کار می‌کنه!",
+    "آشپزخونه‌ام رو هم گذاشتم توی جعبه. حالا جعبه خودش آشپزخونه می‌خواد!"
+   ]
   }
  },
  "questions": [
@@ -478,7 +488,8 @@
     "why": {
      "en": "Everything except the kernel.",
      "fa": "همه چیز جز هسته سیستم."
-    }
+    },
+    "at": "which-one"
    },
    {
     "show": {
@@ -489,7 +500,8 @@
     "why": {
      "en": "That is the whole magic of activate.",
      "fa": "کل جادوی activate همینه."
-    }
+    },
+    "at": "walk-in"
    },
    {
     "show": {
@@ -500,7 +512,8 @@
     "why": {
      "en": "-v opens the window.",
      "fa": "-v پنجره رو باز می‌کنه."
-    }
+    },
+    "at": "lend-a-folder"
    },
    {
     "show": {
@@ -511,7 +524,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "write-the-recipe"
    },
    {
     "show": {
@@ -522,7 +536,8 @@
     "why": {
      "en": "That one gave it away!",
      "fa": "این یکی رو خودش لو داد!"
-    }
+    },
+    "at": "build-a-box"
    },
    {
     "show": {
@@ -533,7 +548,8 @@
     "why": {
      "en": "conda-forge first, bioconda second.",
      "fa": "اول conda-forge، بعد bioconda."
-    }
+    },
+    "at": "the-right-shelf"
    },
    {
     "show": {
@@ -544,7 +560,8 @@
     "why": {
      "en": "Write into the lent folder.",
      "fa": "توی پوشه قرضی بنویس."
-    }
+    },
+    "at": "what-stays"
    },
    {
     "show": {
@@ -555,6 +572,133 @@
     "why": {
      "en": "And they never fight.",
      "fa": "و هیچ‌وقت دعواشون نمی‌شه."
+    },
+    "at": "two-versions"
+   }
+  ],
+  "more": [
+   {
+    "at": "the-right-shelf",
+    "ask": {
+     "en": "In which order do the shelves stand?",
+     "fa": "قفسه‌ها به چه ترتیبی می‌ایستن؟"
+    },
+    "options": {
+     "en": [
+      "conda-forge first, then bioconda",
+      "bioconda first, then defaults",
+      "The order does not matter"
+     ],
+     "fa": [
+      "اول conda-forge، بعد bioconda",
+      "اول bioconda، بعد defaults",
+      "ترتیبش مهم نیست"
+     ]
+    },
+    "why": {
+     "en": "With strict priority, so that parts from two shelves are not mixed.",
+     "fa": "با اولویت سخت‌گیرانه، تا قطعه‌های دو قفسه قاطی نشن."
+    }
+   },
+   {
+    "at": "write-the-recipe",
+    "ask": {
+     "en": "How do you know that your environment.yml is good?",
+     "fa": "از کجا می‌فهمی environment.yml خوبه؟"
+    },
+    "options": {
+     "en": [
+      "Tear the room down and build it again from the file",
+      "It has many lines",
+      "It ends in .yml"
+     ],
+     "fa": [
+      "محیط رو خراب کن و از روی فایل دوباره بساز",
+      "خط‌هاش زیاده",
+      "تهش .yml داره"
+     ]
+    },
+    "why": {
+     "en": "A recipe that nobody has cooked is only a wish.",
+     "fa": "دستور پختی که کسی نپخته، فقط یه آرزوئه."
+    }
+   },
+   {
+    "at": "borrow-a-tool",
+    "ask": {
+     "en": "Which name brings you the same box in three years?",
+     "fa": "کدوم اسم سه سال دیگه هم همون جعبه رو میاره؟"
+    },
+    "options": [
+     "samtools:1.21--h50ea8bc_0",
+     "samtools:latest",
+     "samtools"
+    ],
+    "why": {
+     "en": "“latest” is only a word. Tomorrow it points to something else.",
+     "fa": "latest فقط یه کلمه‌ست. فردا به یه چیز دیگه اشاره می‌کنه."
+    }
+   },
+   {
+    "at": "lend-a-folder",
+    "ask": {
+     "en": "The container says “No such file”, and the file is right there. Why?",
+     "fa": "کانتینر می‌گه «No such file»، ولی فایل همون‌جاست. چرا؟"
+    },
+    "options": {
+     "en": [
+      "It cannot see your folder until you lend it with -v",
+      "The file is too big",
+      "Docker is broken"
+     ],
+     "fa": [
+      "تا با -v پوشه رو بهش قرض ندی، نمی‌بیندش",
+      "فایل خیلی بزرگه",
+      "داکر خرابه"
+     ]
+    },
+    "why": {
+     "en": "Left of the colon your side, right of it the side of the box.",
+     "fa": "چپ دونقطه طرف تو، راستش طرف جعبه."
+    }
+   },
+   {
+    "at": "build-a-box",
+    "ask": {
+     "en": "Your script changes every day. Where does its COPY line go in the Dockerfile?",
+     "fa": "اسکریپتت هر روز عوض می‌شه. خط COPY اون کجای Dockerfile می‌ره؟"
+    },
+    "options": {
+     "en": [
+      "Near the end",
+      "At the very top",
+      "It does not matter"
+     ],
+     "fa": [
+      "نزدیک آخر",
+      "همون اول",
+      "فرقی نداره"
+     ]
+    },
+    "why": {
+     "en": "Everything below a changed line is built again. Slow and calm things go on top.",
+     "fa": "هر چی زیر خط عوض‌شده‌ست از نو ساخته می‌شه. کند و آروم‌ها برن بالا."
+    }
+   },
+   {
+    "at": "which-one",
+    "ask": {
+     "en": "A university cluster where Docker is forbidden. What do you use there?",
+     "fa": "کلاستر دانشگاه که داکر توش ممنوعه. اونجا چی استفاده می‌کنی؟"
+    },
+    "options": [
+     "Apptainer",
+     "Microsoft Word",
+     "sudo docker"
+    ],
+    "why": {
+     "en": "It opens the same boxes without the keys to the house.",
+     "fa": "همون جعبه‌ها رو باز می‌کنه، بدون کلید خونه."
     }
    }
   ]

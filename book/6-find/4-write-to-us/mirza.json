@@ -1,0 +1,32 @@
+{
+ "checklist": {
+  "page": {
+   "en": [
+    "This form writes a ready note for you.",
+    "Select what it is. Then write it in your own words.",
+    "Read your text again before you send it. Other people can see it."
+   ],
+   "fa": [
+    "این فرم یه یادداشت آماده برات می‌سازه.",
+    "انتخاب کن چیه. بعد با زبون خودت بنویسش.",
+    "قبل از فرستادن یه بار دیگه بخونش. بقیه هم می‌بیننش."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "I read every letter. The angry ones with extra tea.",
+   "fa": "همه نامه‌ها رو می‌خونم. عصبانی‌هاش رو با یه چایی اضافه!"
+  },
+  "end": {
+   "en": [
+    "Write! Even “your robot is annoying” is a contribution. I will cry only a little.",
+    "The letterbox is open, and I sit right behind it."
+   ],
+   "fa": [
+    "بنویس! حتی «رباتتون رو اعصابه» هم کمکه. فقط یه کم گریه می‌کنم.",
+    "در صندوق نامه بازه، من هم دقیقا پشتش نشستم!"
+   ]
+  }
+ }
+}

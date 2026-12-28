@@ -1,0 +1,461 @@
+{
+ "mean": {
+  "name": {
+   "en": "The mean",
+   "fa": "میانگین"
+  },
+  "tex": "\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i",
+  "whole": {
+   "en": "Put everything in one pot, then pour it out in equal cups. One cup is the mean.",
+   "fa": "همه رو بریز توی یه قابلمه، بعد مساوی توی لیوان‌ها تقسیم کن. یه لیوانش می‌شه میانگین."
+  },
+  "parts": [
+   {
+    "of": "x_i",
+    "en": "One reading. The small i is its place in the line: x₁ is the first, x₂ the second.",
+    "fa": "یه اندازه‌گیری. اون i کوچیک شماره‌شه: x₁ اولیه، x₂ دومی."
+   },
+   {
+    "of": "\\sum_{i=1}^{n}",
+    "en": "The big Σ only says “add them all”: begin at the first, i = 1, and go on to the last, n.",
+    "fa": "این Σ گنده فقط می‌گه «همه رو جمع کن»: از اولی، i = 1، تا آخری، یعنی n."
+   },
+   {
+    "of": "\\frac{1}{n}",
+    "en": "One divided by n: share the sum equally. n is how many readings you have.",
+    "fa": "یک تقسیم بر n: جمع رو مساوی تقسیم کن. n تعداد اندازه‌گیری‌هاست."
+   },
+   {
+    "of": "\\bar{x}",
+    "en": "We say “x bar”. The line on its head means: not one reading, the mean of all.",
+    "fa": "می‌خونیم «ایکس بار». خط روی سرش یعنی یه عدد تکی نیست، میانگین همه‌ست."
+   }
+  ],
+  "try": {
+   "x": [
+    [
+     98,
+     104,
+     101,
+     97
+    ],
+    4,
+    60,
+    160
+   ],
+   "n": 4
+  },
+  "answer": 100,
+  "unit": "g",
+  "digits": 1,
+  "notice": {
+   "en": "Pull the last reading far away. One strange number moves the whole mean.",
+   "fa": "آخری رو ببر دور دورها. یه عدد عجیب، کل میانگین رو می‌کشه."
+  }
+ },
+ "standard-deviation": {
+  "name": {
+   "en": "The standard deviation",
+   "fa": "انحراف معیار"
+  },
+  "tex": "s = \\sqrt{\\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}{n - 1}}",
+  "whole": {
+   "en": "How far does one reading usually stand from the mean? Read it from the inside out.",
+   "fa": "یه عدد معمولا چقدر از میانگین دور می‌ایسته؟ از داخل به بیرون بخونش."
+  },
+  "parts": [
+   {
+    "of": "x_i",
+    "en": "One reading, for example 104 g.",
+    "fa": "یه اندازه‌گیری، مثلا ۱۰۴ گرم."
+   },
+   {
+    "of": "\\bar{x}",
+    "en": "The mean of all readings: the middle of the group.",
+    "fa": "میانگین همه عددها: وسط جمع."
+   },
+   {
+    "of": "x_i - \\bar{x}",
+    "en": "How far this one stands from the middle. Below it, the answer is negative.",
+    "fa": "این یکی چقدر از وسط دوره. اگه پایین‌تر باشه، جواب منفی می‌شه."
+   },
+   {
+    "of": "(x_i - \\bar{x})^2",
+    "en": "The distance times itself. Now minus and plus cannot cancel each other, and far ones count more.",
+    "fa": "فاصله ضرب در خودش. دیگه منفی و مثبت همدیگه رو خنثی نمی‌کنن و دورترها بیشتر حساب می‌شن."
+   },
+   {
+    "of": "\\sum_{i=1}^{n}",
+    "en": "Do this for every reading, from the first to the last, and add up.",
+    "fa": "این کار رو برای همه، از اولی تا آخری، بکن و جمع بزن."
+   },
+   {
+    "of": "n - 1",
+    "en": "Share by one less than the number of readings. The mean was made from the same numbers, so one of them is not free.",
+    "fa": "بر یکی کمتر از تعداد تقسیم کن. میانگین از همین عددها ساخته شده، پس یکیشون دیگه آزاد نیست."
+   },
+   {
+    "of": "\\sqrt{\\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}{n - 1}}",
+    "en": "The root takes the squares back, so the answer is in grams again, not in square grams.",
+    "fa": "جذر، توان دو رو پس می‌گیره. پس جواب دوباره گرمه، نه گرم به توان دو!"
+   },
+   {
+    "of": "s",
+    "en": "The usual distance of one reading from the mean.",
+    "fa": "فاصله معمول یه اندازه‌گیری از میانگین."
+   }
+  ],
+  "try": {
+   "x": [
+    [
+     98,
+     104,
+     101,
+     97
+    ],
+    4,
+    60,
+    160
+   ],
+   "\\bar{x}": {
+    "mean": "x"
+   },
+   "n": 4
+  },
+  "answer": 3.16,
+  "unit": "g",
+  "digits": 2,
+  "notice": {
+   "en": "Bring the last reading near 100 and s gets small. Pull it away and s grows quickly.",
+   "fa": "آخری رو نزدیک ۱۰۰ بیار، s کوچیک می‌شه. دورش کن، تند بزرگ می‌شه."
+  }
+ },
+ "standard-error": {
+  "name": {
+   "en": "The standard error",
+   "fa": "خطای معیار"
+  },
+  "tex": "SE = \\frac{s}{\\sqrt{n}}",
+  "whole": {
+   "en": "How far would the mean move if you did everything again? The spread, made smaller by the number of readings.",
+   "fa": "اگه همه رو از اول انجام بدی، میانگین چقدر جابه‌جا می‌شه؟ پراکندگی، که با تعداد کوچیک‌تر شده."
+  },
+  "parts": [
+   {
+    "of": "s",
+    "en": "The standard deviation: how far single readings fall apart. More readings do not make it smaller.",
+    "fa": "انحراف معیار: تک‌تک عددها چقدر پخشن. با تکرار بیشتر کوچیک نمی‌شه."
+   },
+   {
+    "of": "n",
+    "en": "How many independent readings you have. Ten looks at the same scale number are one reading.",
+    "fa": "چند تا اندازه‌گیری مستقل داری. ده بار نگاه کردن به یه عدد، همون یه باره."
+   },
+   {
+    "of": "\\sqrt{n}",
+    "en": "The root is why it gets hard: for half the error you need four times the work.",
+    "fa": "تقصیر جذره که کار سخت می‌شه: برای نصف کردن خطا، چهار برابر کار لازمه."
+   },
+   {
+    "of": "SE",
+    "en": "The standard error: how much the mean itself may be off by luck.",
+    "fa": "خطای معیار: خود میانگین چقدر ممکنه از سر شانس جابه‌جا باشه."
+   }
+  ],
+  "try": {
+   "s": 6,
+   "n": [
+    4,
+    1,
+    100
+   ]
+  },
+  "answer": 3,
+  "unit": "g",
+  "digits": 2,
+  "notice": {
+   "en": "Go from 4 readings to 16. The error is halved. Now go on to 64.",
+   "fa": "از ۴ برو روی ۱۶. خطا نصف می‌شه. حالا برو تا ۶۴."
+  }
+ },
+ "confidence-bar": {
+  "name": {
+   "en": "How wide the orange bar is",
+   "fa": "پهنای نوار نارنجی"
+  },
+  "tex": "w = 1.96 \\times \\frac{s}{\\sqrt{n}}",
+  "whole": {
+   "en": "The bar goes this far to each side of the mean.",
+   "fa": "نوار از هر طرف میانگین، این‌قدر جلو می‌ره."
+  },
+  "parts": [
+   {
+    "of": "\\frac{s}{\\sqrt{n}}",
+    "en": "The standard error from above: the spread s, divided by the root of the number n.",
+    "fa": "همون خطای معیار بالا: پراکندگی s تقسیم بر جذر تعداد n."
+   },
+   {
+    "of": "1.96",
+    "en": "For bell-shaped errors, 95 of 100 fall within 1.96 standard errors. For 99 of 100 it would be 2.58.",
+    "fa": "وقتی خطا زنگوله‌ایه، ۹۵ تا از ۱۰۰ تا توی ۱٫۹۶ برابر خطای معیار میفتن. برای ۹۹ تا می‌شد ۲٫۵۸."
+   },
+   {
+    "of": "w",
+    "en": "Half of the bar. We write: mean ± w.",
+    "fa": "نصف نوار. این‌جوری می‌نویسیم: میانگین ± w."
+   }
+  ],
+  "try": {
+   "s": 6,
+   "n": [
+    16,
+    1,
+    100
+   ]
+  },
+  "answer": 2.94,
+  "unit": "g",
+  "digits": 2,
+  "notice": {
+   "en": "A narrow bar says “I repeat myself well”. It does not say “the scale is honest”.",
+   "fa": "نوار باریک می‌گه «خوب تکرار می‌شم». نمی‌گه «ترازو راستگوئه»."
+  }
+ },
+ "t-ratio": {
+  "name": {
+   "en": "The heart of the t-test",
+   "fa": "قلب آزمون تی"
+  },
+  "tex": "t = \\frac{\\bar{x}_A - \\bar{x}_B}{s \\sqrt{\\frac{2}{n}}}",
+  "whole": {
+   "en": "The gap, divided by the gap that luck alone would make. Like a voice compared with the noise of the room.",
+   "fa": "فاصله، تقسیم بر فاصله‌ای که شانس به‌تنهایی می‌سازه. مثل صدا در برابر همهمه اتاق."
+  },
+  "parts": [
+   {
+    "of": "\\bar{x}_A",
+    "en": "The mean of group A, here the mice with the medicine.",
+    "fa": "میانگین گروه A، اینجا موش‌هایی که دارو گرفتن."
+   },
+   {
+    "of": "\\bar{x}_B",
+    "en": "The mean of group B, the mice without it.",
+    "fa": "میانگین گروه B، موش‌های بدون دارو."
+   },
+   {
+    "of": "\\bar{x}_A - \\bar{x}_B",
+    "en": "The gap between the two groups. This is the voice you want to hear.",
+    "fa": "فاصله دو گروه. این همون صداییه که می‌خوای بشنوی."
+   },
+   {
+    "of": "s",
+    "en": "How much the mice differ inside a group. This is the noise.",
+    "fa": "موش‌های یه گروه چقدر با هم فرق دارن. این همون همهمه‌ست."
+   },
+   {
+    "of": "n",
+    "en": "The mice in each group. Animals count here, not measurements of one animal.",
+    "fa": "تعداد موش توی هر گروه. حیوون‌ها حساب می‌شن، نه اندازه‌گیری‌های یه حیوون."
+   },
+   {
+    "of": "\\sqrt{\\frac{2}{n}}",
+    "en": "Two groups, each with its own luck: that is the 2. More mice, and the root gets smaller.",
+    "fa": "دو تا گروه، هر کدوم با شانس خودش: اون ۲ مال همینه. موش بیشتر، جذر کوچیک‌تر."
+   },
+   {
+    "of": "t",
+    "en": "How many times louder the voice is than the noise. Near 0 or 1 it is easily luck.",
+    "fa": "صدا چند برابر همهمه‌ست. نزدیک ۰ یا ۱ که باشه، راحت می‌تونه شانس باشه."
+   }
+  ],
+  "try": {
+   "\\bar{x}_A": 14,
+   "\\bar{x}_B": 10,
+   "s": [
+    2,
+    0.5,
+    10,
+    0.5
+   ],
+   "n": [
+    10,
+    3,
+    50
+   ]
+  },
+  "answer": 4.47,
+  "digits": 2,
+  "notice": {
+   "en": "Leave the gap at 4 and make s larger. The same gap stops being convincing.",
+   "fa": "فاصله رو همون ۴ بذار و s رو زیاد کن. همون فاصله دیگه قانع‌کننده نیست."
+  }
+ },
+ "one-false-alarm": {
+  "name": {
+   "en": "At least one false alarm",
+   "fa": "دست‌کم یه هشدار اشتباه"
+  },
+  "tex": "P = 1 - (1 - \\alpha)^m",
+  "whole": {
+   "en": "It is easier to ask the other way: how likely is it that nobody cries wolf? Then take that from 1.",
+   "fa": "برعکسش رو بپرس، راحت‌تره: چقدر احتمال داره هیچ‌کس الکی داد نزنه؟ بعد از ۱ کمش کن."
+  },
+  "parts": [
+   {
+    "of": "\\alpha",
+    "en": "Alpha: how often one test with nothing behind it still cries “found!”. Usually 0.05.",
+    "fa": "آلفا: یه آزمون که هیچی پشتش نیست، چند وقت یه بار باز داد می‌زنه «پیدا شد!». معمولا ۰٫۰۵."
+   },
+   {
+    "of": "1 - \\alpha",
+    "en": "So this is how often one test stays quiet, as it should: 0.95.",
+    "fa": "پس این یعنی یه آزمون چند وقت یه بار درست ساکت می‌مونه: ۰٫۹۵."
+   },
+   {
+    "of": "m",
+    "en": "How many tests you make. For a study of genes, that can be 20,000.",
+    "fa": "چند تا آزمون می‌کنی. توی مطالعه ژن‌ها ممکنه ۲۰ هزار تا باشه."
+   },
+   {
+    "of": "(1 - \\alpha)^m",
+    "en": "All m tests stay quiet: 0.95 times 0.95 times 0.95, m times. It melts like sugar in tea.",
+    "fa": "هر m تا ساکت بمونن: ۰٫۹۵ ضرب در ۰٫۹۵ ضرب در ۰٫۹۵، m بار. مثل قند توی چایی آب می‌شه."
+   },
+   {
+    "of": "P",
+    "en": "The chance that at least one of them cries out, although nothing is there.",
+    "fa": "احتمال اینکه دست‌کم یکیشون داد بزنه، با اینکه خبری نیست."
+   }
+  ],
+  "try": {
+   "\\alpha": 0.05,
+   "m": [
+    20,
+    1,
+    200
+   ]
+  },
+  "answer": 0.64,
+  "digits": 2,
+  "notice": {
+   "en": "With 60 tests a false alarm is almost certain. Nobody did anything wrong.",
+   "fa": "با ۶۰ تا آزمون، هشدار اشتباه تقریبا حتمیه. هیچ‌کس هم کار بدی نکرده."
+  }
+ },
+ "benjamini-hochberg": {
+  "name": {
+   "en": "The rule behind FDR",
+   "fa": "قانون پشت FDR"
+  },
+  "tex": "p_{(k)} \\le \\frac{k}{m} q",
+  "whole": {
+   "en": "Put all p-values in a line, smallest first. Each place in the line has its own limit.",
+   "fa": "همه مقدارهای p رو از کوچیک به بزرگ توی صف بذار. هر جای صف حد خودش رو داره."
+  },
+  "parts": [
+   {
+    "of": "p_{(k)}",
+    "en": "The p-value that stands at place k. The brackets mean: after sorting.",
+    "fa": "مقدار p که توی جای k صف ایستاده. پرانتز یعنی بعد از مرتب کردن."
+   },
+   {
+    "of": "k",
+    "en": "The place in the line: 1 is the smallest p-value.",
+    "fa": "جای صف: ۱ یعنی کوچیک‌ترین مقدار p."
+   },
+   {
+    "of": "m",
+    "en": "How many tests you made in all, also the boring ones.",
+    "fa": "کلا چند تا آزمون کردی، حتی اون‌های حوصله‌سربر."
+   },
+   {
+    "of": "\\frac{k}{m}",
+    "en": "How far along the line you are. Later places get a looser limit.",
+    "fa": "چقدر از صف رو رفتی. جاهای عقب‌تر حد آسون‌تری دارن."
+   },
+   {
+    "of": "q",
+    "en": "The share of mistakes you accept in your list, for example 0.05.",
+    "fa": "چه سهمی از فهرستت اجازه داره اشتباه باشه، مثلا ۰٫۰۵."
+   },
+   {
+    "of": "\\le",
+    "en": "Find the last place where this is still true. Take everybody up to there.",
+    "fa": "آخرین جایی رو پیدا کن که این هنوز درسته. از اول صف تا اونجا رو بردار."
+   }
+  ],
+  "try": {
+   "k": [
+    200,
+    1,
+    1000
+   ],
+   "m": 20000,
+   "q": 0.05
+  },
+  "answer": 0.0005,
+  "digits": 7,
+  "notice": {
+   "en": "Place 1 gets the hard limit of Bonferroni. Place 1,000 gets one that is a thousand times looser.",
+   "fa": "جای ۱ همون حد سخت بونفرونی رو داره. جای ۱۰۰۰ هزار برابر آسون‌تره."
+  }
+ },
+ "pc-share": {
+  "name": {
+   "en": "How much of the pattern PC1 holds",
+   "fa": "PC1 چه سهمی از الگو رو داره"
+  },
+  "tex": "\\text{share of PC1} = \\frac{\\lambda_1}{\\sum_{i} \\lambda_i}",
+  "whole": {
+   "en": "The spread along the first direction, divided by the spread along all directions together.",
+   "fa": "پراکندگی در جهت اول، تقسیم بر پراکندگی همه جهت‌ها با هم."
+  },
+  "parts": [
+   {
+    "of": "\\lambda_1",
+    "en": "Lambda one: how widely the dots spread along the first direction, the widest one.",
+    "fa": "لاندای یک: نقطه‌ها در جهت اول، که پهن‌ترینه، چقدر پخش شدن."
+   },
+   {
+    "of": "\\lambda_i",
+    "en": "The same for direction number i. Every direction has its own lambda.",
+    "fa": "همون برای جهت شماره i. هر جهت لاندای خودش رو داره."
+   },
+   {
+    "of": "\\sum_{i} \\lambda_i",
+    "en": "All of them added up: the whole spread of the cloud.",
+    "fa": "جمع همه‌شون: کل پراکندگی ابر."
+   },
+   {
+    "of": "\\text{share of PC1}",
+    "en": "The number beside the axis, like “PC1: 32%”. The rest is what this shadow hides.",
+    "fa": "همون عدد کنار محور، مثل «PC1: ۳۲٪». بقیه‌اش چیزیه که این سایه پنهون می‌کنه."
+   }
+  ],
+  "try": {
+   "\\lambda": [
+    [
+     32,
+     11,
+     10,
+     9,
+     8,
+     8,
+     7,
+     6,
+     5,
+     4
+    ],
+    1,
+    11,
+    120
+   ]
+  },
+  "answer": 0.32,
+  "digits": 2,
+  "notice": {
+   "en": "Make the first direction wider. Its share grows, although nobody touched the others.",
+   "fa": "جهت اول رو پهن‌تر کن. سهمش زیاد می‌شه، با اینکه کسی به بقیه دست نزده."
+  }
+ }
+}

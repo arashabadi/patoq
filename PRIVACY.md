@@ -54,7 +54,7 @@ Do not write anybody else’s address into a commit without asking. You can ask 
 
 ## What the site remembers
 
-The site has no accounts, no cookies and no tracking. A few things are kept in the reader's own browser (local storage): the language, day or night, the size of the text, the last page and section, the points of the games, and what Mirza has already told. Nothing of it is sent anywhere. Mirza says so on the first visit, with “Forget it” beside it. That clears what he remembers and the last page, and stops him from remembering more. Language, light and text size stay, because they are the reader's own settings.
+The site has no accounts, no cookies and no tracking. A few things are kept in the reader's own browser (local storage): the language, what somebody chose in the settings (colours, size of the text, typeface, sounds, sleep, season), the last page and section, the points of the games, and what Mirza has already told. Nothing of it is sent anywhere. Mirza says so on the first visit, with “Forget it” beside it. That clears what he remembers and the last page, and stops him from remembering more. The settings stay, because they are the reader's own choices. Somebody who presses “Keep it” in the download window also keeps a copy of the book itself there. Nothing of this kind is installed without that press. The settings window shows what is kept, and one button there deletes everything.
 
 Never add a name, an answer or a text that somebody typed to it, and never send any of it.
 

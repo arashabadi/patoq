@@ -131,6 +131,16 @@
   "check-ai": {
    "en": "It sounds so sure. So did the man who sold me my car.",
    "fa": "چه با اطمینان می‌گه! فروشنده ماشینم هم همین‌جوری بود."
+  },
+  "end": {
+   "en": [
+    "Big Brain answers fast. You ask well. I bring the biscuits.",
+    "Beat the lazy guess first. I am the lazy guess, and I am hard to beat after lunch."
+   ],
+   "fa": [
+    "مخ اعظم تند جواب می‌ده، تو خوب می‌پرسی، بیسکویت هم با من!",
+    "اول حدس تنبل رو ببر. حدس تنبل منم، بعد از ناهار هم سخت می‌بازم!"
+   ]
   }
  },
  "questions": [
@@ -215,7 +225,8 @@
     "why": {
      "en": "Cells of one person are not strangers.",
      "fa": "سلول‌های یه نفر با هم غریبه نیستن."
-    }
+    },
+    "at": "habits"
    },
    {
     "ask": {
@@ -237,7 +248,8 @@
     "why": {
      "en": "Perhaps the lazy guess scores 0.94.",
      "fa": "شاید حدس تنبلانه هم ۰٫۹۴ بگیره."
-    }
+    },
+    "at": "the-lazy-guess"
    },
    {
     "ask": {
@@ -259,7 +271,8 @@
     "why": {
      "en": "“Nobody is ill” is also right 99 times in 100.",
      "fa": "«هیچ‌کس بیمار نیست» هم ۹۹ بار از ۱۰۰ درسته."
-    }
+    },
+    "at": "check-ai"
    },
    {
     "ask": {
@@ -281,7 +294,8 @@
     "why": {
      "en": "Otherwise it may recognise the person, not the disease.",
      "fa": "وگرنه شاید خود آدم رو می‌شناسه، نه بیماری رو."
-    }
+    },
+    "at": "check-ai"
    },
    {
     "ask": {
@@ -303,6 +317,55 @@
     "why": {
      "en": "No error is where the checking begins.",
      "fa": "خطا ندادن تازه اول بررسیه."
+    },
+    "at": "check-ai"
+   }
+  ],
+  "more": [
+   {
+    "at": "ai-reads-tablets",
+    "ask": {
+     "en": "“The right sign is among the first five guesses 80 times in 100.” What do you ask?",
+     "fa": "«نشونه درست ۸۰ بار از ۱۰۰ بار بین پنج حدس اوله.» چی می‌پرسی؟"
+    },
+    "options": {
+     "en": [
+      "How often is the first guess right?",
+      "How old is the clay?",
+      "Can it write poems?"
+     ],
+     "fa": [
+      "حدس اول چند بار درسته؟",
+      "این گل چند سالشه؟",
+      "شعر هم می‌گه؟"
+     ]
+    },
+    "why": {
+     "en": "Top five helps a person who chooses. It is not enough when nobody looks.",
+     "fa": "پنج تای اول به کسی کمک می‌کنه که خودش انتخاب می‌کنه. وقتی کسی نگاه نمی‌کنه، کافی نیست."
+    }
+   },
+   {
+    "at": "the-lazy-guess",
+    "ask": {
+     "en": "Your model beats the average of all experiments by a hair. What now?",
+     "fa": "مدلت به اندازه یه مو از میانگین همه آزمایش‌ها بهتره. حالا چی؟"
+    },
+    "options": {
+     "en": [
+      "Say so in the first paragraph",
+      "Hide the average",
+      "Add a graphics card"
+     ],
+     "fa": [
+      "توی پاراگراف اول بگو",
+      "میانگین رو قایم کن",
+      "یه کارت گرافیک اضافه کن"
+     ]
+    },
+    "why": {
+     "en": "That sentence protects your readers, and you.",
+     "fa": "همون یه جمله از خواننده‌هات محافظت می‌کنه، و از خودت."
     }
    }
   ]

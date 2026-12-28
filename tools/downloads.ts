@@ -3,8 +3,8 @@
 //   When:    Quarto runs this in .build after a full render (project.post-render in site/_quarto.yml). tools/build.sh does it all
 //   Needs:   nothing but Quarto. Deno, Pandoc and Typst come with it.
 //   Reads:   the .qmd files, the pictures in assets/*figures.js, the examples in assets/nf-labs.js and assets/shell-labs.js, the texts in content/*.json
-//   Writes:  docs/find-<en|fa>.json (what the search box reads: page, section, title, text),
-//            docs/words.json (the words of the atlas),
+//   Writes:  docs/assets/find-<en|fa>.js (what the search box reads: page, section, title, text),
+//            docs/offline.json (every file of the living book with its fingerprint, for “Keep it on this device”) and docs/downloads/patoq-offline.zip (the same files, to carry away),
 //            docs/en/*.html and docs/fa/*.html (the pages, one folder for each language; docs/*.html only lead to docs/en/),
 //            docs/downloads/<page>-<en|fa>.md and .pdf, docs/downloads/patoq-<en|fa>.md and .pdf, docs/downloads/figures/*.svg, docs/llms.txt
 //   Version: the one line "patoq-version" in assets/book-head.html
@@ -22,7 +22,7 @@ const VERSION = read('assets/book-head.html').match(/patoq-version" content="([^
 const window = { PRINTED: true, matchMedia: () => ({ matches: true }) }; // PRINTED: figures leave out the slider
 const run = (file) => new Function('window', 'document', 'matchMedia', read(file))(window, { documentElement: { lang: 'en' }, querySelector: () => null, querySelectorAll: () => [] }, window.matchMedia);
 for (const file of ['ltr', 'figures', 'tips', 'nf-figures', 'spatial-figures', 'code-figures', 'code-traces', 'box-figures', 'nf-labs', 'shell-labs', 'brief', 'simple']) run(`assets/${file}.js`);
-const book = read('assets/book.js'), PAGES = [...book.slice(book.indexOf('const PAGES'), book.indexOf('const GROUPS')).matchAll(/\['([\w-]+)\.html', '([^']+)', '([^']+)'/g)].map(([, id, en, fa]) => ({ id, en, fa })).filter((p) => !['index', 'suggest', 'about'].includes(p.id));
+const book = read('assets/book.js'), PAGES = [...book.slice(book.indexOf('const PAGES'), book.indexOf('const GROUPS')).matchAll(/\['([\w-]+)\.html', '([^']+)', '([^']+)'/g)].map(([, id, en, fa]) => ({ id, en, fa })).filter((p) => !['index', 'write-to-us', 'first-issue', 'about'].includes(p.id));
 
 /* ---------- Pictures: the colours of the day theme, without CSS variables ---------- */
 const COLORS = {}; for (const block of [...read('assets/book.css').matchAll(/(?::root|html\[data-theme='day'\])\s*\{([^}]*)\}/g)].sort((a, b) => a[0].startsWith('html') - b[0].startsWith('html'))) for (const [, name, value] of block[1].matchAll(/(--[\w-]+):\s*(#[0-9a-f]{3,8})/g)) COLORS[name] = value;
@@ -64,6 +64,12 @@ function lab(id, lang) {
     if (words.length) out.push({ t: 'Para', c: [text(lang === 'fa' ? 'این‌ها رو هم امتحان کن: ' : 'Also try: '), ...words.flatMap(([a, rest], i) => [...(i ? [text('; ')] : []), { t: 'Code', c: [['', [], []], a] }, text(' → '), { t: 'Code', c: [['', [], []], rest.join(' | ')] }])] }); }
   if (q.cmd) out.push({ t: 'CodeBlock', c: [['', ['bash'], []], [q.cmd, ...(q.tries || []).map((z) => z[0])].flat().join('\n')] }); return out;
 }
+// A formula and its symbols, for a file that nobody can press: the formula, one breath, then a line for each symbol
+const FORMULAS = {}; for (const p of PAGES) { try { const box = {}; new Function('window', read(`assets/formulas/${p.id}.js`))(box); FORMULAS[p.id] = box.FORMULAS; } catch { /* a lesson without formulas */ } }
+const tex = (s, how) => ({ t: 'Math', c: [{ t: how }, s] });
+function formula(d, lang) {
+  const k = lang === 'fa' ? 1 : 0; return [{ t: 'Para', c: [{ t: 'Strong', c: [text(d.name[k])] }] }, { t: 'Para', c: [tex(d.tex, 'DisplayMath')] }, { t: 'Para', c: [text(d.words[0][k])] }, { t: 'BulletList', c: d.of.map((q, i) => [{ t: 'Plain', c: [tex(q, 'InlineMath'), text(': ' + d.words[i + 1][k])] }]) }];
+}
 async function page(p, lang) {
   const tree = p.tree, drawn = []; let open = false;
   const other = (n) => { const l = value(n, 'lang'); return l && l !== lang && attr(n)[0] !== 'living-book' && LANGS.includes(l); };
@@ -85,6 +91,7 @@ async function page(p, lang) {
   const walk = async (list, scene) => { const out = []; for (const n of list) {
     if (other(n)) continue;
     if (n.t === 'Div') {
+      if (has(n, 'formula-here')) { out.push(...formula(FORMULAS[p.id][value(n, 'formula')], lang)); continue; }
       if (has(n, 'scene')) { const s = { node: n, steps: n.c[1].filter((q) => has(q, 'step')) }; out.push(...await walk(n.c[1], s)); continue; }
       if (has(n, 'step')) { out.push(...await walk(n.c[1])); out.push(...mirza(n)); if (scene && n === scene.steps.at(-1)) out.push(...still(scene, n)); const id = value(n, 'do'); if (id) out.push(...lab(id, lang)); continue; } out.push(...await walk(n.c[1], scene)); continue;
     }
@@ -101,8 +108,8 @@ async function page(p, lang) {
 }
 async function transport(lang) { // the deeper part of the transport lesson keeps its text in content/
   const parts = JSON.parse(read('content/hamid-ot-parts.json')), lessons = JSON.parse(read('content/ot-lessons.json')), html = [], ltr = lang === 'fa' ? window.keepLatin : String;
-  for (const p of parts) { html.push(`<h3>${p[lang]}</h3>`); for (const t of p.topics) html.push(`<h4>${t[lang]}</h4><p>${ltr(t['body_' + lang])}</p>`); for (const id of p.lessons) { const q = lessons.find((z) => z.id === id)?.[lang]; if (q) html.push(`<h4>${q.title}</h4><p>${ltr(q.body)}</p>`); } }
-  return (await parse(html.join('\n').replace(/&(?!\w+;)/g, '&amp;'), 'html')).blocks;
+  for (const p of parts) { html.push(`<h3>${p[lang]}</h3>`); for (const t of p.topics) html.push(`<h4>${t[lang]}</h4><p>${ltr(t['body_' + lang])}</p>`); for (const id of p.lessons) { const q = lessons.find((z) => z.id === id)?.[lang]; if (q) html.push(`<h4>${q.title}</h4><p>${ltr(q.body)}</p>`, FORMULAS['optimal-transport'][id] ? `<div class="formula-here" data-formula="${id}"></div>` : ''); } }
+  return (await parse(html.join('\n').replace(/&(?!\w+;)/g, '&amp;'), 'html')).blocks.flatMap((b) => b.t === 'Div' && has(b, 'formula-here') ? formula(FORMULAS['optimal-transport'][value(b, 'formula')], lang) : [b]);
 }
 
 /* ---------- The printed page ---------- */
@@ -152,7 +159,7 @@ function sections(p, blocks) {
 /* ---------- Do it ---------- */
 try { Deno.removeSync(DIR, { recursive: true }); } catch { /* first time */ } Deno.mkdirSync(DIR + '/figures', { recursive: true });
 await pool(PAGES.map((p) => async () => { p.tree = await parse(read(p.id + '.qmd'), 'markdown'); }));
-const whole = { en: [], fa: [] }, find = { en: [], fa: [] }, EXTRA = [{ id: 'about' }, { id: 'suggest' }];
+const whole = { en: [], fa: [] }, find = { en: [], fa: [] }, EXTRA = [{ id: 'about' }, { id: 'write-to-us' }, { id: 'first-issue' }];
 await pool(EXTRA.map((p) => async () => { p.tree = await parse(read(p.id + '.qmd'), 'markdown'); }));
 await pool(PAGES.flatMap((p, i) => LANGS.map((lang) => async () => {
   const blocks = await page(p, lang); find[lang][i] = sections(p, blocks); const api = p.tree['pandoc-api-version'], [md, typ] = await Promise.all([write(blocks, 'gfm', api), write(blocks, 'typst', api)]), first = md.match(/^# (.*)$/m)?.[1] || p[lang];
@@ -164,16 +171,18 @@ await pool(LANGS.map((lang) => async () => {
   // two pages may use the same name for a part, so each page gets its own prefix
   await print(whole[lang].map((q) => q.typ.replace(/^<([\w-]+)>$/gm, `<${q.p.id}-$1>`)).join('\n\n'), T(lang, 'PATOQ', 'پاتوق'), lang, `patoq-${lang}`, cover(lang));
 }));
-for (const lang of LANGS) { const more = await Promise.all(EXTRA.map(async (p) => sections(p, await page(p, lang)))); Deno.writeTextFileSync(`${OUT}/find-${lang}.json`, JSON.stringify([...find[lang], ...more].flat())); }
-// The words of the atlas, for Mirza's page of words (assets/mirza.js)
-Deno.writeTextFileSync(`${OUT}/words.json`, JSON.stringify([...read('atlas.qmd').matchAll(/^- \[\*\*\[([^\]]+)\]\{lang=en\} \[([^\]]+)\]\{lang=fa\}\*\*\][^\n]*\n\s*\n\s+\[([^\]]+)\]\{lang=en\} \[([^\]]+)\]\{lang=fa\}/gm)].map(([, en, fa, enSays, faSays]) => ({ en, fa, enSays, faSays }))));
+for (const lang of LANGS) { const more = await Promise.all(EXTRA.map(async (p) => sections(p, await page(p, lang)))); Deno.writeTextFileSync(`${OUT}/assets/find-${lang}.js`, `(window.FIND ||= {}).${lang} = ${JSON.stringify([...find[lang], ...more].flat())};\n`); }
 const list = (lang) => whole[lang].map(({ p, first }) => `- [${p[lang]}](${SITE}downloads/${p.id}-${lang}.md): ${first.replace(/[\[\]]/g, '')}`).join('\n');
 // The language is in the address: /en/terminal.html and /fa/terminal.html are the pages. An address without a language opens the English one
+// Quarto brings a search, a menu, tooltips, an icon font and a second theme. The book has its own of all this and hides theirs, so a page does not load them
+const slim = (html) => html
+  .replace(/<script src="site_libs\/[^"]*"[^>]*><\/script>\s*/g, '').replace(/<link href="site_libs\/[^"]*(?:tippy|bootstrap-icons)\.css"[^>]*>\s*/g, '')
+  .replace(/<link href="site_libs\/[^"]*"[^>]*data-mode="light"[^>]*>\s*/g, '').replace(/<script id="quarto-search-options"[\s\S]*?<\/script>\s*/, '').replace(/<script id\s?=\s?"quarto-html-after-body"[\s\S]*?<\/script>\s*/, '');
 const HERE = '<!-- opens in a language -->', pages = [...Deno.readDirSync(OUT)].map((f) => f.name).filter((n) => n.endsWith('.html')), beside = [...Deno.readDirSync(OUT)].map((f) => f.name).filter((n) => !n.endsWith('.html') && !LANGS.includes(n)).map((n) => n.replace(/\./g, '\\.')).join('|');
 if (!read(`${OUT}/index.html`).includes(HERE)) { // after a run by hand the pages are in place already
   for (const lang of LANGS) { try { Deno.removeSync(`${OUT}/${lang}`, { recursive: true }); } catch { /* first time */ } Deno.mkdirSync(`${OUT}/${lang}`); }
   for (const name of pages) {
-    const html = read(`${OUT}/${name}`), file = name === 'index.html' ? '' : name;
+    const html = slim(read(`${OUT}/${name}`)), file = name === 'index.html' ? '' : name;
     for (const lang of LANGS) Deno.writeTextFileSync(`${OUT}/${lang}/${name}`, html
       .replace(/<html([^>]*?) lang="en" xml:lang="en"/, `<html$1 lang="${lang}" xml:lang="${lang}" dir="${T(lang, 'ltr', 'rtl')}"`)
       .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<script>window.PATOQ_ROOT = '../'</script>\n<link rel="canonical" href="${SITE}${lang}/${file}">\n${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${l}/${file}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${SITE}en/${file}">`)
@@ -184,4 +193,29 @@ if (!read(`${OUT}/index.html`).includes(HERE)) { // after a run by hand the page
 }
 Deno.writeTextFileSync(`${OUT}/.nojekyll`, ''); // or GitHub Pages turns the .md files into web pages and their addresses break
 Deno.writeTextFileSync(`${OUT}/llms.txt`, `# PATOQ\n\n> A free, bilingual (English and Persian) and interactive book that teaches bioinformatics from zero. Version ${VERSION}, ${today}.\n\nEvery lesson is also plain Markdown and PDF. For the PDF, change .md to .pdf. The whole book: ${SITE}downloads/patoq-en.md and ${SITE}downloads/patoq-fa.md\nThe four Nextflow lessons are CC BY-NC-SA 4.0. The rest of the book is under the MIT License. Source: https://github.com/arashabadi/patoq\n\n## English\n\n${list('en')}\n\n## فارسی\n\n${list('fa')}\n`);
+
+// An address that is not there: say so kindly, and lead the few that moved to their new place
+const MOVED = { contributors: 'about', suggest: 'first-issue' };
+Deno.writeTextFileSync(`${OUT}/404.html`, `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PATOQ · پاتوق</title><script>{ const m = location.pathname.match(/^(.*?\\/)(?:(en|fa)\\/)?([\\w-]+)(?:\\.html)?$/), to = ${JSON.stringify(MOVED)}[m?.[3]]; if (to) location.replace(m[1] + (m[2] || 'en') + '/' + to + '.html' + location.hash); }</script><style>body{background:#0b0b0c;color:#f6f2ea;display:grid;font:1.2rem/1.8 system-ui,sans-serif;margin:0;min-height:100vh;place-content:center;padding:2rem;text-align:center}svg{color:#f6f2ea;height:7rem;margin:auto;--mirza:#ff5a1f}.vr{display:none}a{border:2px solid #dfb25c;border-radius:.8rem;color:#dfb25c;display:inline-block;margin:.4rem;padding:.6rem 1.5rem;text-decoration:none}p{margin:.3rem}</style>${window.MIRZA_STANDING}<p>I looked under the carpet too. This page is not here.</p><p lang="fa" dir="rtl">زیر فرش رو هم گشتم. این صفحه اینجا نیست!</p><p><a href="/patoq/en/">PATOQ</a><a href="/patoq/fa/" lang="fa">پاتوق</a></p></html>`);
+
+/* ---------- The living book without the internet ---------- */
+// The same files twice: a list with fingerprints, so that a browser can keep them (assets/offline.js, sw.js), and one ZIP file for a memory stick.
+// Only what a page really uses. The ready PDF and Markdown files stay on the web.
+try { Deno.removeSync(`${OUT}/search.json`); } catch { /* Quarto's own search list. The book has another one */ }
+const under = (dir) => [...Deno.readDirSync(`${OUT}/${dir}`)].flatMap((f) => f.isDirectory ? under(`${dir}/${f.name}`) : [`${dir}/${f.name}`]), book_ = [...under('en'), ...under('fa')], scripts = under('assets').filter((f) => !/\.(ttf|scss|html|ts)$/.test(f));
+const used = [...book_.filter((f) => f.startsWith('en/')), ...scripts.filter((f) => /\.(js|css)$/.test(f)), 'styles.css'].map((f) => read(`${OUT}/${f}`)).join('\n'), needed = (f) => used.includes(f.split('/').pop());
+const living = [...book_, ...scripts, 'styles.css', ...under('images').filter(needed), ...under('site_libs').filter(needed)].sort(), bytes = (f) => Deno.readFileSync(`${OUT}/${f}`);
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }), crc = (d) => { let c = 0xffffffff; for (const b of d) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const pack = async (d) => new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+async function zip(entries) { // [name, bytes]: the plain old format, which every computer opens by itself
+  const parts = [], index = []; let at = 0; const le = (list) => { const b = new Uint8Array(list.reduce((n, [, s]) => n + s, 0)), v = new DataView(b.buffer); let i = 0; for (const [x, s] of list) { s === 2 ? v.setUint16(i, x, true) : v.setUint32(i, x, true); i += s; } return b; };
+  const day = new Date(), date = ((day.getFullYear() - 1980) << 9) | ((day.getMonth() + 1) << 5) | day.getDate();
+  for (const [name, data] of entries) { const small = await pack(data), z = small.length < data.length, body = z ? small : data, n = new TextEncoder().encode(name), same = [[20, 2], [0x800, 2], [z ? 8 : 0, 2], [0, 2], [date, 2], [crc(data), 4], [body.length, 4], [data.length, 4], [n.length, 2], [0, 2]]; parts.push(le([[0x04034b50, 4], ...same]), n, body); index.push(le([[0x02014b50, 4], [20, 2], ...same, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]]), n); at += 30 + n.length + body.length; }
+  const size = index.reduce((n, b) => n + b.length, 0); return new Blob([...parts, ...index, le([[0x06054b50, 4], [0, 2], [0, 2], [entries.length, 2], [entries.length, 2], [size, 4], [at, 4], [0, 2]])]);
+}
+const START = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PATOQ · پاتوق</title><link rel="icon" href="images/icon.svg"><style>body{background:#0b0b0c;color:#f6f2ea;display:grid;font:1.2rem/1.8 system-ui,sans-serif;gap:2rem;margin:0;min-height:100vh;place-content:center;padding:2rem;text-align:center}a{border:2px solid #dfb25c;border-radius:.8rem;color:#dfb25c;display:inline-block;margin:.4rem;padding:.7rem 1.6rem;text-decoration:none}p{color:#b3aea4;margin:0 auto;max-width:34rem}</style><main><h1>PATOQ · پاتوق</h1><div><a href="en/index.html">English</a><a href="fa/index.html" lang="fa">فارسی</a></div></main><p>Version ${VERSION}, ${today}. Everything in this folder works without the internet. Keep the folder together. Links to papers, films and Colab need a connection.</p><p lang="fa" dir="rtl">نسخه ${VERSION}. هر چی توی این پوشه‌ست بدون اینترنت کار می‌کنه. پوشه رو کامل نگه دار. لینک مقاله‌ها، فیلم‌ها و کولب اینترنت می‌خوان.</p></html>`;
+const box = await zip([['START-HERE.html', new TextEncoder().encode(START)], ...living.map((f) => [f, bytes(f)])].map(([n, d]) => [`patoq/${n}`, d])); Deno.writeFileSync(`${DIR}/patoq-offline.zip`, new Uint8Array(await box.arrayBuffer()));
+const mark = async (d) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', d))].slice(0, 6).map((b) => b.toString(16).padStart(2, '0')).join(''), files = {}; for (const f of [...living, 'index.html', 'site.webmanifest']) { const d = bytes(f); files[f] = [await mark(d), d.length]; }
+Deno.writeTextFileSync(`${OUT}/offline.json`, JSON.stringify({ version: VERSION, mb: Math.round(box.size / 1e5) / 10, files }));
+console.log(`Offline: ${living.length} files, ${(box.size / 1e6).toFixed(1)} MB`);
 console.log(`Downloads: ${PAGES.length} pages, 2 languages, version ${VERSION}`);

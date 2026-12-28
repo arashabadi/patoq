@@ -187,8 +187,14 @@
    "fa": "دو تا بچه، هر دو به اسم counts.txt! مشق مال کدومه؟"
   },
   "end": {
-   "en": "Four languages, one moustache.",
-   "fa": "چهار تا زبان، یه سبیل!"
+   "en": [
+    "Four languages, one moustache.",
+    "Forget one quotation mark, and Bash invites two guests instead of one."
+   ],
+   "fa": [
+    "چهار تا زبان، یه سبیل!",
+    "یه نقل قول جا بندازی، بش به جای یه مهمون دو تا دعوت می‌کنه!"
+   ]
   }
  },
  "questions": [
@@ -270,7 +276,8 @@
     "why": {
      "en": "The arrow.",
      "fa": "فلشش!"
-    }
+    },
+    "at": "which-language"
    },
    {
     "show": "def shout(name):",
@@ -278,7 +285,8 @@
     "why": {
      "en": "A colon at the end.",
      "fa": "آخرش دو نقطه داره."
-    }
+    },
+    "at": "which-language"
    },
    {
     "show": "[id: 'mouse_1', paired: true]",
@@ -286,7 +294,8 @@
     "why": {
      "en": "A map with a small true.",
      "fa": "نقشه‌ای با true کوچیک."
-    }
+    },
+    "at": "two-kinds-of-dollar"
    },
    {
     "show": "for f in *.fastq; do",
@@ -294,7 +303,8 @@
     "why": {
      "en": "It wants a done.",
      "fa": "یه done هم می‌خواد."
-    }
+    },
+    "at": "a-loop-over-samples"
    },
    {
     "show": "genes.collect { g -> g.toLowerCase() }",
@@ -302,7 +312,8 @@
     "why": {
      "en": "Braces with an arrow inside.",
      "fa": "آکولاد با یه فلش توش."
-    }
+    },
+    "at": "a-small-recipe-in-braces"
    },
    {
     "show": "name=\"${file%.fastq}\"",
@@ -310,7 +321,8 @@
     "why": {
      "en": "It cuts off the ending.",
      "fa": "ته اسم رو می‌بره."
-    }
+    },
+    "at": "one-word-or-two"
    },
    {
     "show": "library(Seurat)",
@@ -318,7 +330,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "which-language"
    },
    {
     "show": "import scanpy as sc",
@@ -326,7 +339,8 @@
     "why": {
      "en": "",
      "fa": ""
-    }
+    },
+    "at": "which-language"
    },
    {
     "show": "if [ -s reads.txt ]; then",
@@ -334,6 +348,87 @@
     "why": {
      "en": "It ends with fi. Yes, if backwards.",
      "fa": "آخرش fi داره. بله، if برعکس!"
+    },
+    "at": "a-careful-script"
+   }
+  ],
+  "more": [
+   {
+    "at": "one-word-or-two",
+    "ask": {
+     "en": "sample=\"mouse 1\". Which line finds the file “mouse 1.txt”?",
+     "fa": "sample=\"mouse 1\". کدوم خط فایل «mouse 1.txt» رو پیدا می‌کنه؟"
+    },
+    "options": [
+     "ls \"$sample.txt\"",
+     "ls $sample.txt",
+     "ls '$sample.txt'"
+    ],
+    "why": {
+     "en": "Double quotes hold it together. Single ones do not even look inside.",
+     "fa": "نقل قول دوتایی کنار هم نگهش می‌داره. تکی اصلا داخلش رو نگاه نمی‌کنه."
+    }
+   },
+   {
+    "at": "two-kinds-of-dollar",
+    "ask": {
+     "en": "Inside a Nextflow process: whose is \\${part}, with the backslash?",
+     "fa": "داخل یه process نکست فلو: \\${part} با بک‌اسلش مال کیه؟"
+    },
+    "options": [
+     "Bash",
+     "Nextflow",
+     "Python"
+    ],
+    "why": {
+     "en": "The backslash says: not yours, Nextflow. Leave it.",
+     "fa": "بک‌اسلش می‌گه: مال تو نیست نکست فلو، ولش کن."
+    }
+   },
+   {
+    "at": "repair-a-process",
+    "ask": {
+     "en": "Every sample writes a file called counts.txt. What happens with two samples?",
+     "fa": "هر نمونه یه فایل به اسم counts.txt می‌نویسه. با دو تا نمونه چی می‌شه؟"
+    },
+    "options": {
+     "en": [
+      "The names collide and Nextflow stops",
+      "It works twice as fast",
+      "The second one is ignored"
+     ],
+     "fa": [
+      "اسم‌ها به هم می‌خورن و نکست فلو می‌ایسته",
+      "دو برابر تندتر می‌شه",
+      "دومی نادیده گرفته می‌شه"
+     ]
+    },
+    "why": {
+     "en": "Two guests with the same name tag. Put the sample into the name.",
+     "fa": "دو تا مهمون با یه برچسب اسم! اسم نمونه رو بذار توی اسم فایل."
+    }
+   },
+   {
+    "at": "a-careful-script",
+    "ask": {
+     "en": "Without set -e, a script counts lines of a file that is not there. What do you see?",
+     "fa": "بدون set -e، اسکریپت خط‌های فایلی رو می‌شمره که وجود نداره. چی می‌بینی؟"
+    },
+    "options": {
+     "en": [
+      "A 0 that looks like a result",
+      "A red light",
+      "Nothing, it stops"
+     ],
+     "fa": [
+      "یه ۰ که شبیه نتیجه‌ست",
+      "یه چراغ قرمز",
+      "هیچی، می‌ایسته"
+     ]
+    },
+    "why": {
+     "en": "The most dangerous error is the one that smiles.",
+     "fa": "خطرناک‌ترین خطا اونیه که لبخند می‌زنه."
     }
    }
   ]

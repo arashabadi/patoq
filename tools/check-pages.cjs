@@ -2,7 +2,7 @@
 //   Before:  tools/build.sh, and have Playwright (npm install playwright). With no address it serves docs/ itself.
 //            To use the Chrome you already have: CHANNEL=chrome node tools/check-pages.cjs
 //   Checks:  every page in both languages, on a desktop and on a phone. No script errors, nothing wider than the screen, no dead inner link,
-//            the code on a page equals its file, one Mirza at the foot of the page, and the reading rule: plain scrolling reaches the end and never opens a question or a game.
+//            the code on a page equals its file, one Mirza at the foot of the page, silent and asleep when the reader wants it, every formula, and the reading rule: plain scrolling reaches the end and never opens a question or a game.
 const { chromium } = require('playwright'), fs = require('node:fs'), path = require('node:path');
 const docs = path.join(__dirname, '..', '.build', 'docs'), pages = fs.readdirSync(path.join(docs, 'en')).filter((f) => f.endsWith('.html')), faults = [];
 // Serve docs/ here, unless an address is given. One less thing to set up before the check.
@@ -27,7 +27,7 @@ async function check(browser, lang, width, height) {
     await sleep(300); const q = await page.evaluate(() => ({ left: document.documentElement.scrollHeight - innerHeight - scrollY, wide: document.documentElement.scrollWidth - innerWidth, opened: document.querySelectorAll('.mz-say button, .hunt').length, mirzas: [...document.querySelectorAll('.mirza, .mz')].filter((e) => { const r = e.getBoundingClientRect(); return e.checkVisibility({ opacityProperty: true }) && r.width > 8 && r.top < innerHeight && r.bottom > 0; }).length, ids: [...document.querySelectorAll('[id]')].map((e) => e.id), links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')) }));
     ids[now] = new Set(q.ids); links.push(...q.links.map((l) => [now, l])); if (q.left > 2) faults.push(`${at} ${now}: scrolling stopped before the end`); if (q.wide > 1) faults.push(`${at} ${now}: ${q.wide} px too wide`); if (q.opened) faults.push(`${at} ${now}: something opened without a click`); if (q.mirzas > 1) faults.push(`${at} ${now}: ${q.mirzas} Mirzas`);
   }
-  for (const [from, link] of links) { if (/^(https?:|mailto:)/.test(link)) continue; const [to, id] = link.replace(/^\.\//, '').split('#'), file = to.split('?')[0] || from; if (!fs.existsSync(path.join(docs, lang, decodeURI(file))) || id && ids[file] && !ids[file].has(decodeURIComponent(id))) faults.push(`${from}: dead link ${link}`); }
+  for (let [from, link] of links) { link = link.replace(base + lang + '/', ''); if (/^(https?:|mailto:)/.test(link)) continue; const [to, id] = link.replace(/^\.\//, '').split('#'), file = to.split('?')[0] || from; if (!fs.existsSync(path.join(docs, lang, decodeURI(file))) || id && ids[file] && !ids[file].has(decodeURIComponent(id))) faults.push(`${from}: dead link ${link}`); }
   await page.close();
 }
 
@@ -52,7 +52,28 @@ async function mirza(browser, width, height) {
     await page.locator('.told .ln').first().click(); await good(`${to}, a line`, 'read'); await page.locator('.mz-say .step').nth(1).click(); await good(`${to}, the next line`, 'read');
     await page.locator('.mz-say .shut').click(); await sleep(300); if ((await look()).lit) faults.push(`${at}, ${to}: a line stays lit after ×`); await page.evaluate(() => { const b = document.querySelector('.mz-ask'); (b?.checkVisibility() ? b : document.querySelector('.mz')).click(); }); await good(`${to}, pressed`, 'card');
   }
+  // The line is always under his feet, whatever the page, the season and the size of the screen, and his strip lies over no text
+  for (const to of ['fa/index.html', 'en/terminal.html', 'fa/atlas.html']) for (const season of ['winter', 'summer', 'none']) { await page.goto(base + to); await page.waitForFunction(() => window.mirza); await page.evaluate((s) => { window.patoq.choose('season', s); scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * .5); }, season); await sleep(1500); const gap = await page.evaluate(() => { const him = document.querySelector('.mz').getBoundingClientRect(), line = document.querySelector('.soil').getBoundingClientRect(), strip = document.querySelector('.ground').getBoundingClientRect(); return { feet: Math.round(him.bottom - line.top), hat: Math.round(him.top - strip.top), tip: Math.round(him.left + him.width / 2 - (document.documentElement.lang === 'fa' ? innerWidth * .5 : innerWidth * .5)) }; }); if (Math.abs(gap.feet) > 5 || gap.hat < 0 || Math.abs(gap.tip) > 12) faults.push(`${at}, ${to} in ${season}: he does not stand at the end of his line: ${JSON.stringify(gap)}`); }
   await page.close();
+}
+
+// Silent and light for everybody who did not ask for more. Asleep he starts nothing. The settings and every formula work, and fit a small screen
+async function senses(browser, lang, width, height) {
+  const context = await browser.newContext({ viewport: { width, height } }), page = await context.newPage(), at = `senses ${lang} ${width}`, files = []; page.on('pageerror', (e) => faults.push(`${at}: ${e.message}`)); page.on('request', (r) => files.push(r.url())); const want = (what, good) => { if (!good) faults.push(`${at}: ${what}`); };
+  await page.goto(`${base}${lang}/mathematics_fundamentals.html`); await page.waitForFunction(() => window.mirza && document.querySelector('.formula[data-live]')); await sleep(300);
+  want('the settings or the sounds came although nobody asked', !files.some((f) => /assets\/(sound|settings)\.js/.test(f)));
+  await page.evaluate(() => document.querySelector('.formula').scrollIntoView({ block: 'center' })); await sleep(300); await page.locator('.formula .walk').first().click(); await sleep(300); want('he does not explain a formula', await page.evaluate(() => window.mirza.voice === 'read' && !!document.querySelector('.formula.whole'))); await page.locator('.mz-say .step').nth(1).click(); await sleep(300); want('no symbol is lit', await page.evaluate(() => !!document.querySelector('.formula .lit'))); await page.keyboard.press('Escape');
+  want('a formula is wider than its place: ' + await page.evaluate(() => [...document.querySelectorAll('.formula .eq')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.closest('.formula').dataset.formula).join()), !await page.evaluate(() => [...document.querySelectorAll('.formula .eq')].some((e) => e.scrollWidth > e.clientWidth + 1)));
+  await page.evaluate(() => window.patoq.settings()); await page.waitForSelector('#bk-settings[open]'); await page.click('#bk-settings [data-choose="size"][value="large"]'); want('the settings are wider than the screen', await page.evaluate(() => { const b = document.querySelector('#bk-settings'); return b.scrollWidth <= b.clientWidth + 1; })); await page.click('#bk-settings [data-choose="sleep"][value="asleep"]'); await page.click('#bk-settings .bk-close');
+  want('asleep he talks on his own', await page.evaluate(() => !['news', 'joke', 'offer', 'hover'].some((kind) => window.mirza.talk(kind, 'x')))); want('asleep he does not answer', await page.evaluate(() => window.mirza.asked(() => window.mirza.card()))); await context.close();
+}
+
+// “Keep it on this device”: nothing is installed before somebody presses it, then every page opens without the internet, and one press takes it away
+async function offline(browser) {
+  const context = await browser.newContext(), page = await context.newPage(), want = (what, good) => { if (!good) faults.push(`offline: ${what}`); }; await page.goto(`${base}fa/index.html`); await page.waitForFunction(() => window.mirza); want('something was installed although nobody asked', await page.evaluate(async () => !(await navigator.serviceWorker.getRegistrations()).length));
+  await page.click('.bk-tools [data-download]'); await page.click('#bk-download [data-do="keep"]'); await page.waitForSelector('#bk-download [data-do="remove"]', { timeout: 60000 }); await context.setOffline(true);
+  for (const to of pages.flatMap((f, i) => i % 3 ? [`fa/${f}`] : [`en/${f}`, `fa/${f}`])) try { await page.goto(base + to, { timeout: 8000 }); await page.waitForFunction(() => window.mirza, null, { timeout: 8000 }); } catch { faults.push(`offline: ${to} does not open without the internet`); }
+  await context.setOffline(false); await page.evaluate(() => window.patoq.load('offline').then(() => window.OFFLINE.remove())); want('it stays after “Remove it”', await page.evaluate(async () => !(await caches.keys()).length)); await context.close();
 }
 
 // The code a reader copies must be the code of the file, letter by letter
@@ -68,6 +89,6 @@ function code() {
 
 (async () => {
   code(); if (!base) base = await serve();
-  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800)]); await browser.close(); server?.close();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), offline(browser)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();

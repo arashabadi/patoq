@@ -20,6 +20,8 @@ page-layout: custom
 
 ## [The people behind it]{lang=en} [کیا ساختنش؟]{lang=fa} {#people}
 
+[Some of us study biology. Some love mathematics. Others write code. We share one question: how can we use data and code to understand life?]{lang=en} [یکی از ما زیست‌شناسی خونده، یکی ریاضی، یکی هم با کد سر و کار داره. همه یه سوال داریم: چطور می‌شه با داده و کد، زندگی رو بهتر فهمید؟]{lang=fa}
+
 :::::
 
 :::::: {.plain .people}
@@ -82,7 +84,7 @@ page-layout: custom
 
 [Something is wrong, missing or hard to understand? Write it in the short form. We answer you on GitHub.]{lang=en} [چیزی اشتباهه، کمه یا سخت فهمیده می‌شه؟ توی فرم کوتاه بنویسش. توی گیت‌هاب جوابت رو می‌دیم.]{lang=fa}
 
-[[Open the form](learning-map.qmd#ask)]{lang=en} [[فرم رو باز کن](learning-map.qmd#ask)]{lang=fa} · [[First time on GitHub?](suggest.qmd)]{lang=en} [[اولین بارته توی گیت‌هاب؟](suggest.qmd)]{lang=fa}
+[[Open the form](write-to-us.html?from=about.html)]{lang=en} [[فرم رو باز کن](write-to-us.html?from=about.html)]{lang=fa} · [[First time on GitHub?](first-issue.qmd)]{lang=en} [[اولین بارته توی گیت‌هاب؟](first-issue.qmd)]{lang=fa}
 
 :::
 
@@ -344,7 +346,21 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.7.0**]{lang=en} [**نسخه ۱.۷.۰**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.8.0**]{lang=en} [**نسخه ۱.۸.۰**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 28 December 2026]{lang=en} [تاریخ: ۷ دی ۱۴۰۵]{lang=fa}
+
+- [Mirza has one place, the line at the foot of the page. He explains every line of code and every symbol of a formula, in both languages.]{lang=en} [میرزا یه جا داره، خط پایین صفحه. هر خط کد و هر نماد فرمول رو به هر دو زبان توضیح می‌ده.]{lang=fa}
+- [Every lesson ends with a game over the whole lesson. What went wrong comes back once more.]{lang=en} [آخر هر درس یه بازی هست که کل درس رو می‌پوشونه. هر چی اشتباه شد، یه بار دیگه برمی‌گرده.]{lang=fa}
+- [The whole book works without the internet: on your device, as a ZIP file, PDF or Markdown.]{lang=en} [کل کتاب بدون اینترنت هم کار می‌کنه: روی دستگاه خودت، یا به شکل ZIP و PDF و Markdown.]{lang=fa}
+- [He dresses for the season, sleeps when you want it, and makes sounds only if you ask.]{lang=en} [به رنگ فصل لباس می‌پوشه، اگه بخوای می‌خوابه، و فقط اگه بخوای صدا درمیاره.]{lang=fa}
+- [All settings are in one window, one form takes questions, ideas and mistakes, and the pages are less than half as heavy.]{lang=en} [همه تنظیم‌ها توی یه پنجره‌ان، یه فرم برای سوال و پیشنهاد و اشتباه داریم، و صفحه‌ها کمتر از نصف قبل حجم دارن.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.7.0**]{lang=en} [**نسخه ۱.۷.۰**]{lang=fa}
 
 [Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
 

@@ -197,8 +197,14 @@
    "fa": "جدول دراز کشیده. من هم دلم می‌خواد!"
   },
   "end": {
-   "en": "Two languages in one day. Order the tea in R.",
-   "fa": "دو تا زبان توی یه روز! چایی رو به R سفارش بده."
+   "en": [
+    "Two languages in one day. Order the tea in R: tea <- c(\"hot\", \"sweet\").",
+    "NA lessons left? No: is.na(you) is FALSE. You were really here."
+   ],
+   "fa": [
+    "دو تا زبون توی یه روز! چایی رو به R سفارش بده: tea <- c(\"hot\", \"sweet\")",
+    "از R پرسیدم جات خالیه یا نه. گفت FALSE. یعنی واقعا اینجا بودی!"
+   ]
   }
  },
  "questions": [
@@ -278,7 +284,8 @@
      "en": "R counts from 1, like people.",
      "fa": "R از ۱ می‌شمره، مثل آدم‌ها."
     },
-    "show": "x <- c(4, 0, 9)\nx[1]"
+    "show": "x <- c(4, 0, 9)\nx[1]",
+    "at": "the-arrow-and-the-row"
    },
    {
     "ask": {
@@ -294,7 +301,8 @@
      "en": "Minus means: all but this one.",
      "fa": "منفی یعنی: همه جز این یکی."
     },
-    "show": "x <- c(4, 0, 9)\nx[-1]"
+    "show": "x <- c(4, 0, 9)\nx[-1]",
+    "at": "the-arrow-and-the-row"
    },
    {
     "ask": {
@@ -310,7 +318,8 @@
      "en": "One unknown, and the mean is unknown. Honest!",
      "fa": "یکی معلوم نباشه، میانگین هم معلوم نیست. چه صادق!"
     },
-    "show": "mean(c(50, 61, NA, 34))"
+    "show": "mean(c(50, 61, NA, 34))",
+    "at": "nothing-is-something"
    },
    {
     "ask": {
@@ -326,7 +335,8 @@
      "en": "First 1 to 3, then one less from each.",
      "fa": "اول ۱ تا ۳، بعد یکی از هر کدوم کم."
     },
-    "show": "n <- 3\n1:n - 1"
+    "show": "n <- 3\n1:n - 1",
+    "at": "the-arrow-and-the-row"
    },
    {
     "ask": {
@@ -342,7 +352,88 @@
      "en": "The alphabet decides, not the doctor.",
      "fa": "الفبا تصمیم می‌گیره، نه دکتر."
     },
-    "show": "levels(factor(c(\"placebo\", \"aspirin\")))[1]"
+    "show": "levels(factor(c(\"placebo\", \"aspirin\")))[1]",
+    "at": "groups-have-an-order"
+   }
+  ],
+  "more": [
+   {
+    "at": "a-data-frame",
+    "ask": {
+     "en": "You want the rows with more than 500 genes, and all columns.",
+     "fa": "ردیف‌هایی با بیشتر از ۵۰۰ ژن رو می‌خوای، با همه ستون‌ها."
+    },
+    "options": [
+     "cells[cells$genes > 500, ]",
+     "cells[cells$genes > 500]",
+     "cells[, cells$genes > 500]"
+    ],
+    "why": {
+     "en": "The lonely comma says: and every column, please.",
+     "fa": "اون ویرگول تنها می‌گه: همه ستون‌ها هم لطفا."
+    }
+   },
+   {
+    "at": "the-formula",
+    "ask": {
+     "en": "Half the mice were measured on another day. Which formula?",
+     "fa": "نصف موش‌ها یه روز دیگه اندازه‌گیری شدن. کدوم فرمول؟"
+    },
+    "options": [
+     "~ batch + group",
+     "~ group",
+     "~ mouse"
+    ],
+    "why": {
+     "en": "Tell it about the day, or the day hides the drug.",
+     "fa": "روز رو بهش بگو، وگرنه روز، دارو رو قایم می‌کنه."
+    }
+   },
+   {
+    "at": "the-formula",
+    "ask": {
+     "en": "All treated mice were measured on day two. Which formula saves you?",
+     "fa": "همه موش‌های درمان‌شده روز دوم اندازه‌گیری شدن. کدوم فرمول نجاتت می‌ده؟"
+    },
+    "options": {
+     "en": [
+      "None of them",
+      "~ batch + group",
+      "~ group"
+     ],
+     "fa": [
+      "هیچ‌کدوم",
+      "~ batch + group",
+      "~ group"
+     ]
+    },
+    "why": {
+     "en": "That is a problem of the experiment, not of the code.",
+     "fa": "این مشکل آزمایشه، نه کد."
+    }
+   },
+   {
+    "at": "genes-in-rows",
+    "ask": {
+     "en": "In R tools, where do the genes stand?",
+     "fa": "توی ابزارهای R ژن‌ها کجا می‌ایستن؟"
+    },
+    "options": {
+     "en": [
+      "In the rows",
+      "In the columns",
+      "In the names"
+     ],
+     "fa": [
+      "توی ردیف‌ها",
+      "توی ستون‌ها",
+      "توی اسم‌ها"
+     ]
+    },
+    "why": {
+     "en": "Python’s Scanpy turns the table on its side. Look for t().",
+     "fa": "Scanpy پایتون جدول رو می‌خوابونه. دنبال t() بگرد."
+    }
    }
   ]
  },

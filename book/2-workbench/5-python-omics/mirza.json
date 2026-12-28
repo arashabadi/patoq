@@ -217,8 +217,14 @@
    "fa": "من یه نظر دارم، ولی توی هزار تا سلول!"
   },
   "end": {
-   "en": "Now you may ask cousin Big Brain difficult questions.",
-   "fa": "حالا می‌تونی از پسرخاله‌ام مخ اعظم سوال‌های سخت بپرسی!"
+   "en": [
+    "Now you may ask cousin Big Brain difficult questions. Watch him sweat.",
+    "axis=0, axis=1… I tried axis=tea. It has no such side."
+   ],
+   "fa": [
+    "حالا می‌تونی از پسرخاله‌ام مخ اعظم سوال سخت بپرسی. ببین چطور عرق می‌کنه!",
+    "axis=0، axis=1… من axis=چایی رو هم امتحان کردم. همچین طرفی نداره!"
+   ]
   }
  },
  "questions": [
@@ -297,7 +303,8 @@
     "why": {
      "en": "Along the row, one number for each cell.",
      "fa": "در طول سطر، برای هر سلول یه عدد."
-    }
+    },
+    "at": "rows-and-columns"
    },
    {
     "ask": {
@@ -312,7 +319,8 @@
     "why": {
      "en": "keepdims makes the totals stand as a column.",
      "fa": "با keepdims جمع‌ها مثل ستون می‌ایستن."
-    }
+    },
+    "at": "rows-and-columns"
    },
    {
     "ask": {
@@ -327,7 +335,8 @@
     "why": {
      "en": "validate is a doorman.",
      "fa": "validate دربون دم دره."
-    }
+    },
+    "at": "join-by-name"
    },
    {
     "ask": {
@@ -342,7 +351,8 @@
     "why": {
      "en": "Without copy(), both names may mean the same table.",
      "fa": "بی copy() شاید هر دو اسم یه جدول باشن."
-    }
+    },
+    "at": "the-box-called-anndata"
    },
    {
     "ask": {
@@ -357,6 +367,101 @@
     "why": {
      "en": "Cells first, then genes.",
      "fa": "اول سلول، بعد ژن."
+    },
+    "at": "the-box-called-anndata"
+   }
+  ],
+  "more": [
+   {
+    "at": "raw-or-not",
+    "ask": {
+     "en": "The table has negative numbers. What was done to it?",
+     "fa": "جدول عدد منفی داره. باهاش چی کار شده؟"
+    },
+    "options": {
+     "en": [
+      "It was scaled",
+      "It is raw",
+      "It was only logged once"
+     ],
+     "fa": [
+      "مقیاس شده (scaled)",
+      "خامه",
+      "فقط یه بار لگاریتم گرفتن"
+     ]
+    },
+    "why": {
+     "en": "Nobody can count minus two molecules.",
+     "fa": "کسی نمی‌تونه منفی دو تا مولکول بشمره!"
+    }
+   },
+   {
+    "at": "raw-or-not",
+    "ask": {
+     "en": "DESeq2 asks for counts. Which table do you give it?",
+     "fa": "DESeq2 شمارش می‌خواد. کدوم جدول رو بهش می‌دی؟"
+    },
+    "options": {
+     "en": [
+      "The raw whole numbers",
+      "The logged ones",
+      "The scaled ones"
+     ],
+     "fa": [
+      "عددهای درست خام",
+      "لگاریتمی‌ها",
+      "مقیاس‌شده‌ها"
+     ]
+    },
+    "why": {
+     "en": "Give it the wrong kind, and it calculates without a complaint.",
+     "fa": "اشتباهی بدی، بدون غر زدن حساب می‌کنه."
+    }
+   },
+   {
+    "at": "cells-are-not-patients",
+    "ask": {
+     "en": "500 studies where nothing happens, cells counted as samples. How many “discoveries”?",
+     "fa": "۵۰۰ مطالعه که هیچ خبری توشون نیست، سلول‌ها رو نمونه حساب کردن. چند تا «کشف»؟"
+    },
+    "options": {
+     "en": [
+      "About 85% of them",
+      "About 5%",
+      "None"
+     ],
+     "fa": [
+      "حدود ۸۵ درصدشون",
+      "حدود ۵ درصد",
+      "هیچی"
+     ]
+    },
+    "why": {
+     "en": "One mean for each person brings it back to 5%.",
+     "fa": "یه میانگین برای هر آدم، برش می‌گردونه به ۵ درصد."
+    }
+   },
+   {
+    "at": "the-usual-script",
+    "ask": {
+     "en": "What comes first in the usual script?",
+     "fa": "توی اسکریپت همیشگی اول چی میاد؟"
+    },
+    "options": {
+     "en": [
+      "Leave out poor cells",
+      "UMAP",
+      "Name the clusters"
+     ],
+     "fa": [
+      "سلول‌های خراب رو کنار بذار",
+      "UMAP",
+      "برای خوشه‌ها اسم بذار"
+     ]
+    },
+    "why": {
+     "en": "Wash the vegetables before you cut them.",
+     "fa": "اول سبزی رو بشور، بعد خردش کن."
     }
    }
   ]

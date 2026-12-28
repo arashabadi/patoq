@@ -1,12 +1,12 @@
 # PATOQ · پاتوق
 
-**Version 1.7.0**, 27 December 2026 · [what is new](CHANGELOG.md) · [the newest version](https://github.com/arashabadi/patoq)
+**Version 1.8.0**, 28 December 2026 · [what is new](CHANGELOG.md) · [the newest version](https://github.com/arashabadi/patoq)
 
 A free, interactive book that teaches bioinformatics from zero, in English and Persian.
 
 **Read it: [arashabadi.github.io/patoq](https://arashabadi.github.io/patoq/en/) · [به فارسی](https://arashabadi.github.io/patoq/fa/)**
 
-Offline, the whole book as PDF: [English](https://arashabadi.github.io/patoq/downloads/patoq-en.pdf), [Persian](https://arashabadi.github.io/patoq/downloads/patoq-fa.pdf). Each lesson has its own PDF, Markdown and Colab notebook.
+Without the internet: the living book as [one ZIP file](https://arashabadi.github.io/patoq/downloads/patoq-offline.zip) (unpack it, open `START-HERE.html`), or as PDF: [English](https://arashabadi.github.io/patoq/downloads/patoq-en.pdf), [Persian](https://arashabadi.github.io/patoq/downloads/patoq-fa.pdf). Each lesson has its own PDF, Markdown and Colab notebook.
 
 ## What is here
 

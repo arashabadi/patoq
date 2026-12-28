@@ -92,7 +92,7 @@ page-layout: custom
 
 [Two short forms: `a ? b : c` means “if a, then b, or else c”, and `a ?: b` means “a, or else b”. Careful with the second: for Groovy, 0 and an empty text also count as no. So `reads ?: 'unknown'` turns a sample with 0 reads into an unknown one.]{lang=en} [دو تا شکل کوتاه: `a ? b : c` یعنی «اگه a، پس b، وگرنه c» و `a ?: b` یعنی «a، وگرنه b». مواظب دومی باش: برای گرووی صفر و متن خالی هم یعنی نه. پس `reads ?: 'unknown'` نمونه‌ای رو که ۰ خوانش داره می‌کنه نامعلوم.]{lang=fa}
 
-[In a Nextflow file you see closures after `.map`, `.filter` and `.branch`. They work on what flows through a [channel](nextflow-channels.qmd).]{lang=en} [توی فایل نکست فلو، closure رو بعد از `.map`، `.filter` و `.branch` می‌بینی. روی چیزی کار می‌کنن که توی [کانال](nextflow-channels.qmd) جریان داره.]{lang=fa}
+[In a Nextflow file you see closures after `.map`, `.filter` and `.branch`. They work on what flows through a [channel](nextflow-intro.qmd#a-channel).]{lang=en} [توی فایل نکست فلو، closure رو بعد از `.map`، `.filter` و `.branch` می‌بینی. روی چیزی کار می‌کنن که توی [کانال](nextflow-intro.qmd#a-channel) جریان داره.]{lang=fa}
 
 :::
 

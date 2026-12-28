@@ -44,6 +44,8 @@ page-layout: custom
 
 :::::
 
+<!-- formula: steady-copies -->
+
 ::::: {.scene fig="codon"}
 
 ::: {.step v="0.35"}

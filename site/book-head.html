@@ -1,7 +1,7 @@
 <!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
-<meta name="patoq-version" content="1.7.0">
+<meta name="patoq-version" content="1.8.0">
 <script>
-(()=>{let t='night',s='medium';try{localStorage.removeItem('patoq-theme');t=localStorage.getItem('patoq-colours')||t;s=localStorage.getItem('patoq-size')||s}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.size=['small','large'].includes(s)?s:'medium'})();
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
 </script>
 <meta name="theme-color" content="#0b0b0c">
 <link rel="apple-touch-icon" href="images/icon-180.png">

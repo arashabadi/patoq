@@ -3,12 +3,12 @@
   "page": {
    "en": [
     "This book teaches bioinformatics from zero.",
-    "Select “Start from zero” if you are new. Select “I have a question” if you know your problem.",
+    "Press the gold button to begin. If you have one question, open “Questions” at the top.",
     "Look at the line at the bottom. It shows how much is left."
    ],
    "fa": [
     "این کتاب بیوانفورماتیک رو از صفر یاد می‌ده.",
-    "اگه تازه‌واردی، «از صفر شروع کن» رو بزن. اگه مشکلت رو می‌دونی، «یه سوال دارم» رو بزن.",
+    "برای شروع دکمه طلایی رو بزن. اگه یه سوال مشخص داری، «سوال‌ها» رو از بالا باز کن.",
     "خط پایین صفحه رو ببین. نشون می‌ده چقدر مونده."
    ]
   }
@@ -38,5 +38,337 @@
    "en": "Lost? Start with a question.",
    "fa": "گم شدی؟ از یه سوال شروع کن."
   }
+ },
+ "hover": {
+  "film": [
+   {
+    "en": "A trip to Persepolis without a queue. I bring the tea.",
+    "fa": "سفر به تخت جمشید، بدون صف! چایی با من."
+   },
+   {
+    "en": "Press it and we go. Hold on to your hat!",
+    "fa": "بزن بریم! کلاهت رو محکم بگیر."
+   }
+  ],
+  "photo": [
+   {
+    "en": "Four friends and one book. I was behind the camera.",
+    "fa": "چهار تا رفیق و یه کتاب. من پشت دوربین بودم!"
+   },
+   {
+    "en": "They have been reading since the morning. Nobody turned the page yet.",
+    "fa": "از صبح دارن می‌خونن. هنوز کسی ورق نزده."
+   }
+  ],
+  "title": [
+   {
+    "en": "A patoq is where they know how you like your tea.",
+    "fa": "پاتوق جاییه که می‌دونن چاییت رو چطوری می‌خوری."
+   },
+   {
+    "en": "Yes, this is the right address. Come in!",
+    "fa": "آره، آدرس همین‌جاست. بیا تو!"
+   }
+  ],
+  "prerequisites": [
+   {
+    "en": "Zero is my favourite number. Let us start there.",
+    "fa": "صفر عدد محبوب منه. از همون شروع کنیم!"
+   },
+   {
+    "en": "We begin with a script nobody could read. You will do fine.",
+    "fa": "با خطی شروع می‌کنیم که هیچ‌کس بلد نبود بخونه. نگران نباش!"
+   }
+  ],
+  "again": [
+   {
+    "en": "Back to zero? I like people who read twice.",
+    "fa": "برگردیم به صفر؟ از کسی که دو بار می‌خونه خوشم میاد!"
+   }
+  ],
+  "learning-map": [
+   {
+    "en": "Ask! The question you are ashamed of is usually the best one.",
+    "fa": "بپرس! همون سوالی که روت نمی‌شه بپرسی، معمولا بهترینه."
+   },
+   {
+    "en": "I have a map of questions. Some of them are even mine.",
+    "fa": "نقشه سوال‌ها دست منه. چندتاش مال خودمه!"
+   }
+  ],
+  "cells-or-animals": [
+   {
+    "en": "A thousand hairs from one cat are still one cat.",
+    "fa": "هزار تا مو از یه گربه، باز هم یه گربه‌ست!"
+   }
+  ],
+  "uncertainty": [
+   {
+    "en": "My scale says I lost weight. My scale is wrong.",
+    "fa": "ترازوم می‌گه لاغر شدم. ترازوم خرابه!"
+   }
+  ],
+  "check-ai": [
+   {
+    "en": "My cousin Big Brain never says “I do not know”. So we check.",
+    "fa": "پسرخاله‌ام مخ اعظم هیچ‌وقت نمی‌گه «نمی‌دونم». واسه همین چکش می‌کنیم."
+   }
+  ],
+  "part-foundations": [
+   {
+    "en": "New here? Any of these doors. I oiled the hinges.",
+    "fa": "تازه‌واردی؟ از هر کدوم از این درها بیا. لولاهاش رو روغن زدم."
+   }
+  ],
+  "biology_fundamentals": [
+   {
+    "en": "Your eye and your toe read the same book. Different pages.",
+    "fa": "چشمت و شست پات یه کتاب رو می‌خونن. صفحه‌هاشون فرق داره!"
+   }
+  ],
+  "mathematics_fundamentals": [
+   {
+    "en": "No exam. Only dice, scales and a little luck.",
+    "fa": "امتحان نداریم. فقط تاس و ترازو و یه کم شانس."
+   }
+  ],
+  "computer_science_fundamentals": [
+   {
+    "en": "How do you explain tea to somebody made of tin? Step by step.",
+    "fa": "به یکی که از حلبیه چایی دم کردن رو چطور یاد می‌دی؟ قدم به قدم."
+   }
+  ],
+  "part-bench": [
+   {
+    "en": "A tidy bench is half the work. The other half is finding the pen.",
+    "fa": "میز مرتب نصف کاره. نصف دیگه‌اش پیدا کردن خودکاره!"
+   }
+  ],
+  "terminal": [
+   {
+    "en": "A black window that does what you say. Exactly what you say. Careful!",
+    "fa": "یه پنجره سیاه که هر چی بگی انجام می‌ده. دقیقا هر چی بگی. حواست باشه!"
+   }
+  ],
+  "git-github": [
+   {
+    "en": "The end of final_final_v3_really.docx.",
+    "fa": "خداحافظ نهایی_نهایی_واقعا۳!"
+   }
+  ],
+  "conda-docker": [
+   {
+    "en": "“But it works on my computer!” Then we pack your computer.",
+    "fa": "«روی کامپیوتر من که کار می‌کنه!» خب، کامپیوترت رو بسته‌بندی می‌کنیم."
+   }
+  ],
+  "python": [
+   {
+    "en": "It does not bite. It only complains about spaces.",
+    "fa": "نیش نمی‌زنه. فقط به فاصله‌ها گیر می‌ده!"
+   }
+  ],
+  "r": [
+   {
+    "en": "One letter, a thousand plots.",
+    "fa": "یه حرف، هزار تا نمودار."
+   }
+  ],
+  "bash-groovy": [
+   {
+    "en": "The glue behind the curtain. Sticky, but it holds.",
+    "fa": "چسب پشت پرده. دست رو می‌چسبونه، ولی نگه می‌داره!"
+   }
+  ],
+  "python-omics": [
+   {
+    "en": "Big tables, small shortcuts.",
+    "fa": "جدول‌های گنده، میون‌برهای کوچیک."
+   }
+  ],
+  "data-structures": [
+   {
+    "en": "A cupboard with ten drawers. The socks are in obs.",
+    "fa": "یه کمد با ده تا کشو. جوراب‌ها توی obs هستن."
+   }
+  ],
+  "part-nextflow": [
+   {
+    "en": "I say “go” once. A thousand samples stand up.",
+    "fa": "یه بار می‌گم «برو»، هزار تا نمونه راه میفتن!"
+   }
+  ],
+  "nextflow-intro": [
+   {
+    "en": "Water finds its own way. Data needs a little help.",
+    "fa": "آب راهش رو پیدا می‌کنه. داده یه کم کمک می‌خواد."
+   }
+  ],
+  "nextflow-run": [
+   {
+    "en": "Four words and it runs. The hard part is not touching it.",
+    "fa": "چهار تا کلمه و راه می‌افته. سختیش اینه که بهش دست نزنی!"
+   }
+  ],
+  "nextflow-build": [
+   {
+    "en": "Your first recipe. Burning it is part of the lesson.",
+    "fa": "اولین دستور پختت. سوزوندنش هم جزو درسه!"
+   }
+  ],
+  "nextflow-real": [
+   {
+    "en": "When it breaks, we do not cry. We read the log. Then we cry.",
+    "fa": "وقتی خراب شد گریه نمی‌کنیم. لاگ رو می‌خونیم، بعد گریه می‌کنیم!"
+   }
+  ],
+  "part-fields": [
+   {
+    "en": "Pick the door that makes you curious. I will hold it.",
+    "fa": "اون دری رو بزن که کنجکاوت می‌کنه. من نگهش می‌دارم."
+   }
+  ],
+  "omics-data": [
+   {
+    "en": "What if you count everything? You need a longer table.",
+    "fa": "همه‌چیز رو بشمری چی می‌شه؟ میز بزرگ‌تر لازم می‌شه!"
+   }
+  ],
+  "spatial-intro": [
+   {
+    "en": "Who sits next to whom? Like a wedding, but with cells.",
+    "fa": "کی کنار کی نشسته؟ مثل عروسیه، فقط با سلول."
+   }
+  ],
+  "modeling-simulation": [
+   {
+    "en": "A small world in a box. You may shake it.",
+    "fa": "یه دنیای کوچیک توی جعبه. تکونش هم می‌تونی بدی!"
+   }
+  ],
+  "specialized-topics": [
+   {
+    "en": "The side streets. The best bakery is always in a side street.",
+    "fa": "کوچه‌پس‌کوچه‌ها. بهترین نونوایی همیشه توی کوچه‌ست."
+   }
+  ],
+  "part-lessons": [
+   {
+    "en": "Take a breath. Here it gets deep, and beautiful.",
+    "fa": "یه نفس عمیق بکش. از اینجا عمیق می‌شه، و قشنگ."
+   }
+  ],
+  "optimal-transport": [
+   {
+    "en": "Moving house, but with mathematics. Who carries the fridge?",
+    "fa": "اسباب‌کشی، ولی با ریاضی! یخچال رو کی می‌بره؟"
+   }
+  ],
+  "integrated-platforms": [
+   {
+    "en": "Ten people in one kitchen. Somebody must hold the list.",
+    "fa": "ده نفر توی یه آشپزخونه. یکی باید لیست دستش باشه."
+   }
+  ],
+  "research-directions": [
+   {
+    "en": "Big Brain does the running. You hold the map.",
+    "fa": "مخ اعظم می‌دوه، نقشه دست توئه."
+   }
+  ],
+  "part-rest": [
+   {
+    "en": "Lost? Good. That is how I found this place.",
+    "fa": "گم شدی؟ خوبه! من هم همین‌جوری اینجا رو پیدا کردم."
+   }
+  ],
+  "atlas": [
+   {
+    "en": "Big words, made small. I washed them twice.",
+    "fa": "کلمه‌های قلمبه رو شستم، آب رفتن!"
+   }
+  ],
+  "additional-resources": [
+   {
+    "en": "Books, papers, videos. The dust is free.",
+    "fa": "کتاب، مقاله، ویدیو. گرد و خاکش هم مجانی!"
+   }
+  ],
+  "about": [
+   {
+    "en": "Meet the people who drew my moustache.",
+    "fa": "بیا با اون‌هایی آشنا شو که سبیلم رو کشیدن."
+   }
+  ],
+  "contents": [
+   {
+    "en": "The whole book on one tray.",
+    "fa": "کل کتاب توی یه سینی."
+   }
+  ],
+  "search": [
+   {
+    "en": "Lost a word? I have good eyes and one torch.",
+    "fa": "کلمه‌ای گم کردی؟ چشم‌هام تیزه، چراغ‌قوه هم دارم."
+   }
+  ],
+  "language": [
+   {
+    "en": "I speak both. My jokes are better in Persian.",
+    "fa": "انگلیسی هم بلدم، ولی جوک‌هام فارسیش بهتره."
+   }
+  ],
+  "colours": [
+   {
+    "en": "Day or night? I blink in both.",
+    "fa": "روز یا شب؟ من توی هر دو پلک می‌زنم."
+   }
+  ],
+  "settings": [
+   {
+    "en": "Text, colours, sounds, and a bed for me.",
+    "fa": "متن، رنگ، صدا، و یه رختخواب برای من!"
+   }
+  ],
+  "github": [
+   {
+    "en": "My insides are open. Come and look at the screws.",
+    "fa": "دل و روده‌ام بازه! بیا پیچ‌هام رو ببین."
+   }
+  ],
+  "brand": [
+   {
+    "en": "You are home already. Shoes off, please.",
+    "fa": "همین الان خونه‌ای. کفشت رو دربیار!"
+   }
+  ],
+  "signs": [
+   {
+    "en": "“Ask, test, learn”, in letters with wedges.",
+    "fa": "«بپرس، امتحان کن، یاد بگیر»، با حرف‌های میخی."
+   }
+  ],
+  "write-to-us": [
+   {
+    "en": "Write to me! I answer faster than my uncle.",
+    "fa": "برام بنویس! از عموم زودتر جواب می‌دم."
+   }
+  ],
+  "download": [
+   {
+    "en": "Take me home with you! I fit into one file.",
+    "fa": "من رو هم با خودت ببر خونه! توی یه فایل جا می‌شم."
+   }
+  ],
+  "go-on": [
+   {
+    "en": "Your chair is still warm.",
+    "fa": "جات هنوز گرمه."
+   },
+   {
+    "en": "I did not lose your page. I sat on it.",
+    "fa": "صفحه‌ات رو گم نکردم. روش نشسته بودم!"
+   }
+  ]
  }
 }

@@ -555,6 +555,16 @@
   "try": {
    "en": "Two steps. I believe in you, mostly.",
    "fa": "دو قدم بیشتر نیست. بهت ایمان دارم، تقریبا!"
+  },
+  "end": {
+   "en": [
+    "Your first pipeline! Hang it on the fridge.",
+    "Channels, processes, one lost comma. Welcome to the family."
+   ],
+   "fa": [
+    "اولین پایپ‌لاینت! بچسبونش روی در یخچال.",
+    "کانال، process، و یه ویرگول گم‌شده. به خانواده خوش اومدی!"
+   ]
   }
  },
  "questions": [
@@ -634,7 +644,8 @@
      "en": "One packet became three things.",
      "fa": "یه بسته شد سه تا چیز."
     },
-    "show": "[a, b, c]   →   a   b   c"
+    "show": "[a, b, c]   →   a   b   c",
+    "at": "open-the-packet"
    },
    {
     "ask": {
@@ -650,7 +661,8 @@
      "en": "It waits until everybody is there.",
      "fa": "صبر می‌کنه تا همه برسن."
     },
-    "show": "a   b   c   →   [a, b, c]"
+    "show": "a   b   c   →   [a, b, c]",
+    "at": "wait-for-all"
    },
    {
     "ask": {
@@ -666,7 +678,8 @@
      "en": "Three in, three out.",
      "fa": "سه تا رفت، سه تا اومد."
     },
-    "show": "a   b   c   →   A   B   C"
+    "show": "a   b   c   →   A   B   C",
+    "at": "a-channel"
    },
    {
     "ask": {
@@ -682,7 +695,8 @@
      "en": "Like the bouncer at a wedding.",
      "fa": "مثل دربون عروسی."
     },
-    "show": "1   2   3   4   →   2   4"
+    "show": "1   2   3   4   →   2   4",
+    "at": "a-channel"
    },
    {
     "ask": {
@@ -698,7 +712,8 @@
      "en": "The shared name comes first.",
      "fa": "اسم مشترک اول میاد."
     },
-    "show": "[m1, reads] + [m1, age]\n→ [m1, reads, age]"
+    "show": "[m1, reads] + [m1, age]\n→ [m1, reads, age]",
+    "at": "from-a-table"
    },
    {
     "ask": {
@@ -714,7 +729,141 @@
      "en": "Everything with the same name goes into one bag.",
      "fa": "هر چی اسمش یکیه، می‌ره توی یه کیسه."
     },
-    "show": "[m1, a]  [m2, b]  [m1, c]\n→ [m1, [a, c]]  [m2, [b]]"
+    "show": "[m1, a]  [m2, b]  [m1, c]\n→ [m1, [a, c]]  [m2, [b]]",
+    "at": "from-a-table"
+   }
+  ],
+  "more": [
+   {
+    "at": "a-process",
+    "ask": {
+     "en": "What stands between the three quotes of a process?",
+     "fa": "بین سه تا نقل قول یه process چی هست؟"
+    },
+    "options": {
+     "en": [
+      "A normal terminal command",
+      "The name of the author",
+      "The result"
+     ],
+     "fa": [
+      "یه فرمان معمولی ترمینال",
+      "اسم نویسنده",
+      "نتیجه"
+     ]
+    },
+    "why": {
+     "en": "You only wrap the command and say what comes out.",
+     "fa": "فقط فرمان رو بسته‌بندی می‌کنی و می‌گی چی ازش درمیاد."
+    }
+   },
+   {
+    "at": "an-output",
+    "ask": {
+     "en": "A file was made, but it is not in the results folder. Why?",
+     "fa": "یه فایل ساخته شده، ولی توی پوشه نتیجه‌ها نیست. چرا؟"
+    },
+    "options": {
+     "en": [
+      "Nobody published it",
+      "The disk is full",
+      "It was too small"
+     ],
+     "fa": [
+      "کسی منتشرش (publish) نکرده",
+      "دیسک پره",
+      "خیلی کوچیک بود"
+     ]
+    },
+    "why": {
+     "en": "What you do not publish stays in the work folder.",
+     "fa": "چیزی که منتشر نکنی توی پوشه کار می‌مونه."
+    }
+   },
+   {
+    "at": "two-outputs",
+    "ask": {
+     "en": "A step has two outputs. How do you ask for the one called report?",
+     "fa": "یه قدم دو تا خروجی داره. اونی که اسمش report هست رو چطور می‌خوای؟"
+    },
+    "options": [
+     "STEP.out.report",
+     "STEP.report.txt",
+     "report(STEP)"
+    ],
+    "why": {
+     "en": "emit gave it the name, .out finds it.",
+     "fa": "emit براش اسم گذاشت، .out پیداش می‌کنه."
+    }
+   },
+   {
+    "at": "one-file-each",
+    "ask": {
+     "en": "Two pipelines need the same step. What do you do?",
+     "fa": "دو تا پایپ‌لاین یه قدم مشترک لازم دارن. چی کار می‌کنی؟"
+    },
+    "options": {
+     "en": [
+      "Put it in its own file and include it",
+      "Copy it into both",
+      "Write it from memory"
+     ],
+     "fa": [
+      "بذارش توی فایل خودش و include کن",
+      "توی هر دو کپی کن",
+      "از حفظ بنویسش"
+     ]
+    },
+    "why": {
+     "en": "Repair it once, and it is repaired everywhere.",
+     "fa": "یه بار درستش کنی، همه‌جا درسته."
+    }
+   },
+   {
+    "at": "command-not-found",
+    "ask": {
+     "en": "It works for the author and gives you error 127. What is missing?",
+     "fa": "برای نویسنده کار می‌کنه و به تو خطای ۱۲۷ می‌ده. چی کم داری؟"
+    },
+    "options": {
+     "en": [
+      "The tool. Name a container for the step",
+      "Memory",
+      "A better mood"
+     ],
+     "fa": [
+      "ابزار. برای اون قدم یه کانتینر بنویس",
+      "حافظه",
+      "حال خوب!"
+     ]
+    },
+    "why": {
+     "en": "127 means: I looked for this command and found nobody.",
+     "fa": "۱۲۷ یعنی: دنبال این فرمان گشتم و کسی نبود."
+    }
+   },
+   {
+    "at": "where-to-run",
+    "ask": {
+     "en": "A step used 3 GB last time. What do you ask the cluster for?",
+     "fa": "یه قدم دفعه قبل ۳ گیگ مصرف کرد. از کلاستر چقدر می‌خوای؟"
+    },
+    "options": {
+     "en": [
+      "A little more than that",
+      "All the memory it has",
+      "Nothing, be modest"
+     ],
+     "fa": [
+      "یه کم بیشتر از اون",
+      "همه حافظه‌ای که داره",
+      "هیچی، خجالت بکش"
+     ]
+    },
+    "why": {
+     "en": "Who books the whole hall for four guests waits longest.",
+     "fa": "کسی که برای چهار تا مهمون کل تالار رو رزرو کنه، از همه بیشتر توی صف می‌مونه."
+    }
    }
   ]
  },

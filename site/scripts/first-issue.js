@@ -1,4 +1,4 @@
-// "Suggest a change": two pictures, and a small form that opens a ready issue on GitHub. Nothing is sent from here.
+// The two pictures of the page “Your first note on GitHub”. The form itself is on the page “Write to us” (write-to-us.js).
 (() => {
   'use strict';
   if (!window.DRAW) return;
@@ -19,15 +19,4 @@
     PART.forEach(([a, b, col], i) => { const on = seg(s.v * 3.6, i + .7, i + 1.1), y = 84 + i * 82; out += r(70, y, 500, 68, on > .5 ? 'var(--panel)' : 'none', 12, `stroke="${on > .5 ? col : 'var(--line)'}" stroke-width="3" ${on > .5 ? '' : 'stroke-dasharray="7 8"'}`) + op(Math.max(on, .28), x(s.t(92, 548), y + 27, s.t(...a), 20, on > .5 ? col : M, 'start', bold)) + op(on, x(s.t(92, 548), y + 54, s.t(...b), 21, W, 'start')); });
     return out + x(320, 372, s.t(...[['Nobody can help with this yet.', 'هنوز کسی نمی‌تونه کمک کنه.'], ['We found the place.', 'جاش رو پیدا کردیم.'], ['We understand the problem.', 'مشکل رو فهمیدیم.'], ['We can fix it right now.', 'همین الان می‌تونیم درستش کنیم.']][n]), 25, W, 'middle', bold) + r(170, 392, 300, 8, P, 4) + r(170, 392, 300 * found, 8, T, 4) + track(s.v); } };
   Object.assign(window.TIPS, { issue: ['Four steps. The first one is only for the first time.', 'چهار قدم با هم بریم. دفعه بعد از قدم دوم شروع کن.'], clear: ['Tell me three things and I can find it.', 'سه تا سرنخ بهم بده تا پیداش کنم.'] });
-
-  const form = document.querySelector('.tell'); if (!form) return;
-  const fa = () => document.documentElement.lang === 'fa', $ = (n) => form.querySelector(`[name="${n}"]`), go = form.querySelector('.lb-enter');
-  const from = new URLSearchParams(location.search).get('from'), KINDS = { fix: ['Correction', 'اصلاح'], idea: ['Suggestion', 'پیشنهاد'], ask: ['Question', 'سوال'] };
-  const names = () => { const at = $('page').value || from || 'index.html'; $('page').replaceChildren(...window.patoq.PAGES.map((q) => new Option(q[fa() ? 2 : 1], q[0]))); $('page').value = window.patoq.PAGES.some((q) => q[0] === at) ? at : 'index.html'; build(); };
-  function build() {
-    const page = window.patoq.PAGES.find((q) => q[0] === $('page').value), kind = KINDS[form.querySelector('[name="kind"]:checked').value], what = $('what').value.trim(), idea = $('idea').value.trim(), L = fa() ? 1 : 0;
-    const title = `${kind[L]}, ${page[L ? 2 : 1]}: ${(what || '…').split('\n')[0].slice(0, 70)}`, body = `**${L ? 'کجا' : 'Where'}**\nhttps://arashabadi.github.io/patoq/${page[0]}\n\n**${L ? 'چی' : 'What'}**\n${what || '…'}\n\n**${L ? 'پیشنهاد' : 'Suggestion'}**\n${idea || '…'}\n`;
-    go.href = `https://github.com/arashabadi/patoq/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-  }
-  form.addEventListener('input', build); form.addEventListener('submit', (e) => e.preventDefault()); addEventListener('patoq:change', names); addEventListener('DOMContentLoaded', names); if (window.patoq) names();
 })();

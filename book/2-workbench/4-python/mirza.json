@@ -285,8 +285,14 @@
    "fa": "بار اول اجرا شد. همین نگرانم کرد!"
   },
   "end": {
-   "en": "You read a language in half an hour. Go and tell somebody.",
-   "fa": "نیم‌ساعته یه زبان خوندی! برو برای یکی تعریف کن."
+   "en": [
+    "A language in half an hour! It has no word for “thank you”, so I say it.",
+    "We counted from zero, so this was lesson zero. It is on the house."
+   ],
+   "fa": [
+    "نیم‌ساعته یه زبون خوندی! توش «ممنون» نداره، پس من می‌گم.",
+    "از صفر شمردیم، پس این درس شماره صفر بود. مجانی حساب می‌شه!"
+   ]
   }
  },
  "questions": [
@@ -366,7 +372,8 @@
      "en": "Python counts from 0.",
      "fa": "پایتون از ۰ می‌شمره."
     },
-    "show": "print([10, 20, 30][1])"
+    "show": "print([10, 20, 30][1])",
+    "at": "many-in-a-row"
    },
    {
     "ask": {
@@ -382,7 +389,8 @@
      "en": "Between quotes, 5 is a word.",
      "fa": "بین دو تا نقل قول، ۵ یه کلمه‌ست."
     },
-    "show": "print(\"5\" + \"5\")"
+    "show": "print(\"5\" + \"5\")",
+    "at": "a-name-for-a-value"
    },
    {
     "ask": {
@@ -398,7 +406,8 @@
      "en": "From place 1 up to 4, without 4.",
      "fa": "از جای ۱ تا ۴، بدون خود ۴."
     },
-    "show": "print(\"GATTACA\"[1:4])"
+    "show": "print(\"GATTACA\"[1:4])",
+    "at": "many-in-a-row"
    },
    {
     "ask": {
@@ -414,7 +423,8 @@
      "en": "Two names, one list.",
      "fa": "دو تا اسم، یه فهرست."
     },
-    "show": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)"
+    "show": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+    "at": "a-name-for-a-value"
    },
    {
     "ask": {
@@ -430,7 +440,157 @@
      "en": "Tiny crumbs remain. Compare with math.isclose.",
      "fa": "خرده‌های ریز می‌مونه. با math.isclose بسنج."
     },
-    "show": "print(0.1 + 0.2 == 0.3)"
+    "show": "print(0.1 + 0.2 == 0.3)",
+    "at": "a-name-for-a-value"
+   }
+  ],
+  "more": [
+   {
+    "at": "a-word-and-its-meaning",
+    "ask": {
+     "en": "marker has no word \"XYZ\". Which line does not stop?",
+     "fa": "توی marker کلمه \"XYZ\" نیست. کدوم خط برنامه رو نمی‌خوابونه؟"
+    },
+    "options": [
+     "marker.get(\"XYZ\", \"unknown\")",
+     "marker[\"XYZ\"]",
+     "marker(\"XYZ\")"
+    ],
+    "why": {
+     "en": "get asks politely and has an answer ready.",
+     "fa": "get مودبانه می‌پرسه و یه جواب آماده توی جیبش داره."
+    }
+   },
+   {
+    "at": "again-and-only-if",
+    "ask": {
+     "en": "for n in [1, 2, 3]:  and below it, not moved to the right:  print(\"done\"). How often do you see done?",
+     "fa": "for n in [1, 2, 3]:  و زیرش، بدون فاصله از چپ:  print(\"done\"). چند بار done می‌بینی؟"
+    },
+    "options": {
+     "en": [
+      "Once",
+      "Three times",
+      "Never"
+     ],
+     "fa": [
+      "یه بار",
+      "سه بار",
+      "هیچ‌وقت"
+     ]
+    },
+    "why": {
+     "en": "The space at the front says who belongs to the loop.",
+     "fa": "فاصله اول خط می‌گه کی مال حلقه‌ست."
+    }
+   },
+   {
+    "at": "a-recipe-with-a-name",
+    "ask": {
+     "en": "A function works, but you always get None. What is missing?",
+     "fa": "تابع کار می‌کنه، ولی همیشه None می‌گیری. چی کم داره؟"
+    },
+    "options": [
+     "return",
+     "import",
+     "print"
+    ],
+    "why": {
+     "en": "It cooked, ate everything alone and told nobody.",
+     "fa": "پخت، همه رو تنهایی خورد و به کسی هم نگفت!"
+    }
+   },
+   {
+    "at": "the-dot",
+    "ask": {
+     "en": "counts.shape has no brackets, counts.mean() has them. Why?",
+     "fa": "counts.shape پرانتز نداره، counts.mean() داره. چرا؟"
+    },
+    "options": {
+     "en": [
+      "shape is something it knows, mean() something it does",
+      "mean is more important",
+      "It is a typing mistake"
+     ],
+     "fa": [
+      "shape چیزیه که می‌دونه، mean() کاریه که می‌کنه",
+      "mean مهم‌تره",
+      "غلط تایپیه"
+     ]
+    },
+    "why": {
+     "en": "Brackets mean: go and do it.",
+     "fa": "پرانتز یعنی: برو انجامش بده."
+    }
+   },
+   {
+    "at": "a-table",
+    "ask": {
+     "en": "cells[cells[\"genes\"] > 500]. What do you get?",
+     "fa": "cells[cells[\"genes\"] > 500]. چی گیرت میاد؟"
+    },
+    "options": {
+     "en": [
+      "The rows with more than 500 genes",
+      "A column of yes and no",
+      "The number 500"
+     ],
+     "fa": [
+      "ردیف‌هایی که بیشتر از ۵۰۰ ژن دارن",
+      "یه ستون بله و نه",
+      "عدد ۵۰۰"
+     ]
+    },
+    "why": {
+     "en": "The inner part asks every row, the outer brackets keep those who said yes.",
+     "fa": "بخش داخلی از هر ردیف می‌پرسه، کروشه بیرونی بله‌گوها رو نگه می‌داره."
+    }
+   },
+   {
+    "at": "read-the-error-from-below",
+    "ask": {
+     "en": "A long red text. Which line do you read first?",
+     "fa": "یه متن قرمز بلند. اول کدوم خط رو می‌خونی؟"
+    },
+    "options": {
+     "en": [
+      "The last one",
+      "The first one",
+      "The longest one"
+     ],
+     "fa": [
+      "آخری",
+      "اولی",
+      "بلندترین"
+     ]
+    },
+    "why": {
+     "en": "The last line says what is wrong. Above it stands the way that led there.",
+     "fa": "خط آخر می‌گه چی خرابه. بالاش راهیه که به اونجا رسیده."
+    }
+   },
+   {
+    "at": "read-what-an-agent-wrote",
+    "ask": {
+     "en": "16 cells from 4 mice, and the script compares 16 rows. What do you ask?",
+     "fa": "۱۶ تا سلول از ۴ تا موش، و اسکریپت ۱۶ ردیف رو مقایسه می‌کنه. چی می‌پرسی؟"
+    },
+    "options": {
+     "en": [
+      "What is one row, a cell or a mouse?",
+      "Can it run faster?",
+      "Which colour has the plot?"
+     ],
+     "fa": [
+      "یه ردیف چیه، سلول یا موش؟",
+      "می‌شه تندتر اجرا بشه؟",
+      "نمودار چه رنگیه؟"
+     ]
+    },
+    "why": {
+     "en": "The code can be perfect and answer another question.",
+     "fa": "کد می‌تونه بی‌نقص باشه و جواب یه سوال دیگه رو بده."
+    }
    }
   ]
  },

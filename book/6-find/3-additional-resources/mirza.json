@@ -12,5 +12,17 @@
     "قبل از عوض کردن منبع، یه هفته باهاش بمون."
    ]
   }
+ },
+ "jokes": {
+  "end": {
+   "en": [
+    "You reached the last shelf. There is dust here, and my lost sandwich.",
+    "So many papers. I read the pictures."
+   ],
+   "fa": [
+    "به قفسه آخر رسیدی. اینجا فقط خاکه و ساندویچ گم‌شده من!",
+    "این همه مقاله! من عکس‌هاش رو خوندم."
+   ]
+  }
  }
 }

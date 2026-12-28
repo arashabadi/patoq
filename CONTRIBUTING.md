@@ -90,10 +90,11 @@ Code that needs Docker, a cluster or a model key is welcome. The page then says 
 | His card: the plain words | `notes` in `mirza.json` | one sentence, at most 170 signs, from daily life; then an example. `"section+1"` belongs to the second step |
 | His card: what it is, try it, how to know it is right | `checklist` in `mirza.json` | three short sentences, [written strictly](https://arashabadi.github.io/patoq/about.html#clear-words) |
 | His card: a link | `links` in `mirza.json` | one sentence with `[words](terminal.html#section)` or a good page outside. Only where it helps |
-| Jokes | `jokes` in `mirza.json` | kind, short, never about a person or a group |
-| The game of the lesson | `game` in `mirza.json` | about two minutes, only for this lesson, a reason for every answer. The kinds are at the top of `site/scripts/games.js` |
+| Jokes | `jokes` in `mirza.json` | kind, short, never about a person or a group. `end` has two last sentences that only this subject can have |
+| The game of the lesson | `game` in `mirza.json` | two to three minutes, funny, and over the whole lesson: his own rounds and `more`, each with `at`, the section it trains, and a reason for every answer. The kinds are at the top of `site/scripts/games.js` |
 | What he says when something happens | `moments` in `book/shared/mirza.json` | a few funny variants for each. When he says them: `site/scripts/mirza-life.js` |
 | What each line of code does | `explain.json` | `[English, Persian]`, each at most 95 signs. Where only the Persian is there, the English page shows the code alone; `tools/check-explain.py --add` writes the empty lines for you |
+| The formulas, with words for every symbol | `formulas.json` | LaTeX, `whole`, `parts`, an example in `try` with its `answer`. `<!-- formula: name -->` in `text.qmd` says where. The top of `tools/formulas.py` explains it |
 
 Words that fit every lesson are in `book/shared/`. **He teaches a way of thinking, not only a word.** Begin with a decision from a real project: what do we want to find out, what was measured, which comparison answers it? Let the reader guess, change one thing, and say which result would change our mind.
 

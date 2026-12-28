@@ -125,6 +125,16 @@
   "try": {
    "en": "Delete the last file. Go on, be brave. I am holding my breath.",
    "fa": "فایل آخر رو پاک کن. نترس! من نفسم رو حبس کردم."
+  },
+  "end": {
+   "en": [
+    "Twelve workers, eight hours, and one who only holds the ladder. That was me.",
+    "If a bar chart starts at 95, so does my patience."
+   ],
+   "fa": [
+    "دوازده تا کارگر، هشت ساعت، و یکی که فقط نردبون رو نگه داشت. اون من بودم!",
+    "نموداری که از ۹۵ شروع بشه، صبر من هم از ۹۵ شروع می‌شه!"
+   ]
   }
  },
  "questions": [
@@ -213,7 +223,8 @@
     "why": {
      "en": "Fail at the fourth, and you start at the fourth.",
      "fa": "توی چهارمی بیفتی، از همون چهارمی شروع می‌کنی."
-    }
+    },
+    "at": "workflow-management-systems"
    },
    {
     "ask": {
@@ -237,7 +248,8 @@
     "why": {
      "en": "The shapes are agreed, so any rider can be replaced.",
      "fa": "شکل‌ها قراردادیه، پس هر سواری رو می‌شه عوض کرد."
-    }
+    },
+    "at": "workflow-management-systems"
    },
    {
     "ask": {
@@ -263,6 +275,78 @@
     "why": {
      "en": "The recipe, the box, and then the guest.",
      "fa": "دستور پخت، جعبه، بعد هم مهمون."
+    },
+    "at": "devops-for-bioinformatics"
+   }
+  ],
+  "more": [
+   {
+    "at": "high-performance-computing-hpc",
+    "ask": {
+     "en": "6 hours nobody can share, 24 that can. A million workers. How long?",
+     "fa": "۶ ساعت که نمی‌شه تقسیمش کرد، ۲۴ ساعت که می‌شه. یه میلیون کارگر. چقدر طول می‌کشه؟"
+    },
+    "options": {
+     "en": [
+      "A little more than 6 hours",
+      "A few seconds",
+      "30 hours"
+     ],
+     "fa": [
+      "یه کم بیشتر از ۶ ساعت",
+      "چند ثانیه",
+      "۳۰ ساعت"
+     ]
+    },
+    "why": {
+     "en": "Look for the six hours before you buy the million.",
+     "fa": "قبل از استخدام یه میلیون نفر، اون شش ساعت رو پیدا کن."
+    }
+   },
+   {
+    "at": "devops-for-bioinformatics",
+    "ask": {
+     "en": "Same data, same code, two computers, two answers. What do you compare first?",
+     "fa": "همون داده، همون کد، دو تا کامپیوتر، دو تا جواب. اول چی رو مقایسه می‌کنی؟"
+    },
+    "options": {
+     "en": [
+      "The versions of the tools",
+      "The size of the screens",
+      "The time of day"
+     ],
+     "fa": [
+      "نسخه ابزارها",
+      "اندازه صفحه‌ها",
+      "ساعت روز"
+     ]
+    },
+    "why": {
+     "en": "A new version may change a default without a word.",
+     "fa": "نسخه تازه ممکنه یه پیش‌فرض رو بی‌سروصدا عوض کنه."
+    }
+   },
+   {
+    "at": "data-visualization-techniques",
+    "ask": {
+     "en": "Two bars, 96 and 98. One looks three times as tall. What was done?",
+     "fa": "دو تا ستون، ۹۶ و ۹۸. یکی سه برابر دیده می‌شه. چی کارش کردن؟"
+    },
+    "options": {
+     "en": [
+      "The axis starts at 95",
+      "The numbers are wrong",
+      "Nothing, it is true"
+     ],
+     "fa": [
+      "محور از ۹۵ شروع می‌شه",
+      "عددها غلطن",
+      "هیچی، راسته"
+     ]
+    },
+    "why": {
+     "en": "For bars, look at the foot of the axis first.",
+     "fa": "توی نمودار ستونی، اول پای محور رو نگاه کن."
     }
    }
   ]

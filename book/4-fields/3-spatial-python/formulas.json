@@ -1,0 +1,71 @@
+{
+ "cells-and-animals": {
+  "name": {
+   "en": "More cells, or more animals?",
+   "fa": "سلول بیشتر، یا حیوون بیشتر؟"
+  },
+  "tex": "SE = \\sqrt{\\frac{B^2}{m} + \\frac{W^2}{m \\times c}}",
+  "whole": {
+   "en": "Two kinds of luck under one root: which mice you got, and which cells you got from them.",
+   "fa": "دو جور شانس زیر یه جذر: کدوم موش‌ها گیرت اومدن، و کدوم سلول‌هاشون."
+  },
+  "parts": [
+   {
+    "of": "B",
+    "en": "How much the mice differ from each other. B for between.",
+    "fa": "موش‌ها چقدر با هم فرق دارن. B یعنی بین موش‌ها."
+   },
+   {
+    "of": "m",
+    "en": "The number of mice.",
+    "fa": "تعداد موش‌ها."
+   },
+   {
+    "of": "\\frac{B^2}{m}",
+    "en": "The luck of the mice. Only more mice make it smaller. Cells do not appear here at all!",
+    "fa": "شانس موش‌ها. فقط موش بیشتر کمش می‌کنه. اینجا اصلا خبری از سلول نیست!"
+   },
+   {
+    "of": "W",
+    "en": "How much the cells of one mouse differ. W for within.",
+    "fa": "سلول‌های یه موش چقدر با هم فرق دارن. W یعنی داخل موش."
+   },
+   {
+    "of": "c",
+    "en": "The cells you measured in each mouse.",
+    "fa": "سلول‌هایی که از هر موش اندازه گرفتی."
+   },
+   {
+    "of": "\\frac{W^2}{m \\times c}",
+    "en": "The luck of the cells, shared by all cells together. With thousands of cells it is nearly zero.",
+    "fa": "شانس سلول‌ها، تقسیم بر همه سلول‌ها. با چند هزار سلول تقریبا صفر می‌شه."
+   },
+   {
+    "of": "SE",
+    "en": "How far the mean of your group may be off.",
+    "fa": "میانگین گروهت چقدر ممکنه جابه‌جا باشه."
+   }
+  ],
+  "try": {
+   "B": 2,
+   "W": 8,
+   "m": [
+    3,
+    2,
+    24
+   ],
+   "c": [
+    100,
+    10,
+    5000,
+    10
+   ]
+  },
+  "answer": 1.24,
+  "digits": 2,
+  "notice": {
+   "en": "Pull c to the end. Then put it back and add mice. Which one helped?",
+   "fa": "c رو تا ته ببر. بعد برش گردون و موش اضافه کن. کدوم کمک کرد؟"
+  }
+ }
+}
