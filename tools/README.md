@@ -42,7 +42,7 @@ conda env create -f tools/envs/bio.yml         -p .dev/envs/patoq-bio
 conda env create -f tools/envs/single-cell.yml -p .dev/envs/patoq-single-cell   # large, only when you need it
 ```
 
-`-p .dev/envs/...` keeps them inside the repository, where Git ignores them. Everything in `.dev/` can be deleted and made again. Two R packages belong in `.dev/rlib`: `mkdir -p .dev/rlib && R_LIBS=.dev/rlib Rscript -e 'install.packages(c("SeuratObject", "anndataR"), repos = c("https://cloud.r-project.org", "https://bioconductor.org/packages/release/bioc"))'`. On an Apple computer with an M chip some tools in `bio.yml` are built for Intel only: write `CONDA_SUBDIR=osx-64` before the command.
+`-p .dev/envs/...` keeps them inside the repository, where Git ignores them. Everything in `.dev/` can be deleted and made again. The R packages of the lessons belong in `.dev/rlib`: `mkdir -p .dev/rlib && R_LIBS=.dev/rlib Rscript -e 'install.packages(c("Seurat", "SeuratObject", "anndataR"), repos = c("https://cloud.r-project.org", "https://bioconductor.org/packages/release/bioc"))'`. On an Apple computer with an M chip some tools in `bio.yml` are built for Intel only: write `CONDA_SUBDIR=osx-64` before the command.
 
 ## After you change the code of a lesson
 

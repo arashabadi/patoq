@@ -30,6 +30,7 @@ PACKAGES = {'numpy': ('NumPy', 'numpy'), 'scipy': ('SciPy', 'scipy'), 'pandas': 
 # Bash, Git and Conda come from the computer, not from a room. These are the ones the code was last run with.
 OWN = {'Bash': '3.2', 'Git': '2.50', 'Conda': '25.11', 'R': '4.5'}
 R_PACKAGES = {'SeuratObject': '5.4', 'anndataR': '1.4'}  # the last version of each that the code was run with
+R_ALSO = {'anndataR': ['Seurat']}  # anndataR cannot turn a box into the other without it, and does not install it itself
 
 
 def load(file):

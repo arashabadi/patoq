@@ -144,7 +144,7 @@ page-layout: custom
 
 ::: {.step v="1"}
 
-[The package [anndataR](https://bioconductor.org/packages/anndataR) carries a box from one house to the other. But tell it what goes where. When we said nothing, `X` stayed empty, because Seurat has no layer with that name. With `x_mapping = "data"` it knows.]{lang=en} [بسته [anndataR](https://bioconductor.org/packages/anndataR) جعبه رو از یه خونه می‌بره خونه بعدی. ولی بهش بگو هر چیز کجا بره. وقتی چیزی نگفتیم `X` خالی موند، چون Seurat لایه‌ای به این اسم نداره. با `x_mapping = "data"` می‌فهمه.]{lang=fa}
+[The package [anndataR](https://bioconductor.org/packages/anndataR) carries a box from one house to the other. It wants Seurat itself to be installed too. And tell it what goes where. When we said nothing, `X` stayed empty, because Seurat has no layer with that name. With `x_mapping = "data"` it knows.]{lang=en} [بسته [anndataR](https://bioconductor.org/packages/anndataR) جعبه رو از یه خونه می‌بره خونه بعدی. خود Seurat هم باید نصب باشه. و بهش بگو هر چیز کجا بره. وقتی چیزی نگفتیم `X` خالی موند، چون Seurat لایه‌ای به این اسم نداره. با `x_mapping = "data"` می‌فهمه.]{lang=fa}
 
 [After any move, open three drawers: the shape, one cell of the counts, and the names. We sent the counts there and back, and they were the same.]{lang=en} [بعد از هر اسباب‌کشی سه تا کشو رو باز کن: اندازه، شمارش‌های یه سلول، و اسم‌ها. ما شمارش‌ها رو فرستادیم رفتن و برگشتن، و همون بودن.]{lang=fa}
 
