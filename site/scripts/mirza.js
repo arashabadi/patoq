@@ -1,6 +1,6 @@
 // Mirza and his one line. The ground at the bottom never leaves: it shows how much of the page is left.
-// He is never stiff: he blinks, looks around, drinks tea, dances (see “He is alive”). On the first page he stands under the photograph,
-// says hello and offers his help, one thing at a time (see “What he offers”). When you scroll he jumps down to the line and walks along with you.
+// He is never stiff: he blinks, looks around, drinks tea, dances (see “He is alive”). He has one place in the whole book: this line.
+// On the first page he says hello, offers his help, one thing at a time (see “What he offers”), and walks along while you scroll.
 // In a lesson he stands beside the mark of the part you are reading. While you scroll he stays where he is; when you stop in another part, he walks there once. The tip of a picture stands under the picture (lesson.js).
 // Click him for the language, the light and the size of the text, a short briefing (the checklists in mirza.json) and his games (games.js), or drag him to throw him. Nothing here blocks scrolling.
 addEventListener('DOMContentLoaded', () => {
@@ -14,7 +14,7 @@ addEventListener('DOMContentLoaded', () => {
   const ground = document.createElement('div'), hero = document.createElement('button'), say = document.createElement('div');
   ground.className = 'ground'; ground.innerHTML = '<div class="soil" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div><p><button type="button"></button><span></span></p><button type="button" class="mz-ask"></button>';
   hero.type = 'button'; hero.className = 'mz'; hero.innerHTML = BODY; say.className = 'mz-say'; say.innerHTML = '<p role="status"></p><div></div>';
-  document.body.append(ground, hero, say); const stage = home?.querySelector('.calm'); let hall = false; // hall: he stands under the photograph of the first page, not on the line
+  document.body.append(ground, hero, say);
   const soil = ground.firstChild, ask = ground.lastChild, wet = soil.querySelector('i'), marks = soil.querySelector('b'), where = ground.querySelector('button'), left = ground.querySelector('span'), words = say.firstChild, picks = say.lastChild, legs = hero.querySelectorAll('.leg'), body = hero.querySelector('.body');
   where.onclick = () => document.querySelector('.bk-head [data-contents]')?.click();
   const topics = [...book.querySelectorAll('.scene, .bench')].map((box) => ({ box, steps: [...box.querySelectorAll('.step')] })).filter((t) => t.steps.length);
@@ -25,7 +25,7 @@ addEventListener('DOMContentLoaded', () => {
   const nameOf = (h) => h?.innerText.replace(/\s*v?[\d۰-۹]+(\.[\d۰-۹]+){2}$/, '').trim() || '';
   let sizes = null; // the size of his words, until they change
   function measure() {
-    W = document.documentElement.clientWidth; H = innerHeight; { const s = soil.getBoundingClientRect(); line = s.bottom - 2; floor = hall ? stage.offsetHeight - 1 : FLOW.matches && !home ? ask.getBoundingClientRect().bottom - 3 : line; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); } title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
+    W = document.documentElement.clientWidth; H = innerHeight; { const s = soil.getBoundingClientRect(); line = s.bottom - 2; floor = FLOW.matches && !home ? ask.getBoundingClientRect().bottom - 3 : line; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); } title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
     heads = parts().map((h) => { const y = h.getBoundingClientRect().top + scrollY; return [clamp((y - H * .6) / long), h, nameOf(h), idOf(h), y]; }); let near = -1; const big = heads.filter(([, h]) => h.closest('.part')), show = big.length > 2 ? big : heads; marks.innerHTML = show.filter(([p]) => { if (p - near < .02 || p > .985) return false; near = p; return true; }).map(([p]) => `<s style="inset-inline-start:${(p * 100).toFixed(2)}%"></s>`).join('');
     arrive();
   }
@@ -33,7 +33,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- Where he belongs: on the ground, at the mark of the part you are reading ---------- */
   // On a phone he waits at the start of the line, so that his words have room beside him
   const mark = (p) => { if (p > .985) return 1; let a = 0; for (const [q] of heads) if (q <= p + .004) a = Math.max(a, q); return a; };
-  const spot = () => { if (hall) return { x: door(), y: floor }; if (home) { const p = clamp(scrollY / long); return { x: mix(size / 2 + 8, W - size / 2 - 30, fa() ? 1 - p : p) + (fa() ? 22 * (1 - p) : 0), y: floor }; } if (FLOW.matches) return { x: W - size / 2 - 18, y: floor }; const p = W < 900 ? 0 : mark(clamp(scrollY / long)); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
+  const spot = () => { if (home) { const p = clamp(scrollY / long); return { x: mix(size / 2 + 8, W - size / 2 - 30, fa() ? 1 - p : p) + (fa() ? 22 * (1 - p) : 0), y: floor }; } if (FLOW.matches) return { x: W - size / 2 - 18, y: floor }; const p = W < 900 ? 0 : mark(clamp(scrollY / long)); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
   // The step of a picture that is on the screen now, for his briefing
   function reading() {
     const head = parseFloat(getComputedStyle(document.body).paddingTop) || 70;
@@ -44,7 +44,7 @@ addEventListener('DOMContentLoaded', () => {
   const me = { x: 0, y: 0, face: 1, step: 0, held: false, fall: null, game: false }; let frame = 0, last = 0, ready = false;
   // Where he should be and what he should say are only asked when the page stands still
   let goal = null, resting = 0; const settle = () => { clearTimeout(resting); resting = setTimeout(arrive, 160); };
-  function arrive() { if (home) enter(); goal = spot(); if (!me.game && !me.held && !me.fall) speak(); wake(); }
+  function arrive() { goal = spot(); if (!me.game && !me.held && !me.fall) speak(); wake(); }
   function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function pose(moving, air) {
     legs.forEach((l, i) => { const a = me.step + i * Math.PI, hx = i ? 27.5 : 16.5, on = moving && !air; l.setAttribute('d', `M${hx} 34L${(hx + (air ? (i ? 4 : -4) : on ? Math.sin(a) * 6 : 0)).toFixed(1)} ${(47.4 - (air ? 3 : on ? Math.max(0, Math.cos(a)) * 5 : 0)).toFixed(1)}`); });
@@ -53,7 +53,7 @@ addEventListener('DOMContentLoaded', () => {
   function tick(now) {
     frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false; bar(); const to = goal || (goal = spot()), x0 = me.x;
     if (me.held || me.game) { /* a hand or the game moves him */ }
-    else if (me.fall) { const v = me.fall; v.y += 2300 * dt; if (v.along) { goal = spot(); me.x = mix(me.x, goal.x, 1 - Math.exp(-dt * 7)); } me.x = clamp(me.x + v.x * dt, size / 2, W - size / 2); if (me.x <= size / 2 || me.x >= W - size / 2) v.x *= -.7; me.y += v.y * dt; busy = true; if (me.y >= floor) { me.y = floor; if (v.y > 260) { v.y *= -.45; v.x *= .7; } else { me.fall = null; settle(); } } }
+    else if (me.fall) { const v = me.fall; v.y += 2300 * dt; me.x = clamp(me.x + v.x * dt, size / 2, W - size / 2); if (me.x <= size / 2 || me.x >= W - size / 2) v.x *= -.7; me.y += v.y * dt; busy = true; if (me.y >= floor) { me.y = floor; if (v.y > 260) { v.y *= -.45; v.x *= .7; } else { me.fall = null; settle(); } } }
     else {
       me.y = floor;
       if (ready && !still) { const go = to.x - me.x, most = Math.max(420, Math.abs(go) * 2.4) * dt; me.x += Math.max(-most, Math.min(most, go * (1 - Math.exp(-dt * 6)))); if (Math.abs(to.x - me.x) > .4) busy = true; else me.x = to.x; } else me.x = to.x;
@@ -69,34 +69,20 @@ addEventListener('DOMContentLoaded', () => {
     let name = title; for (const q of heads) if (q[0] <= p + .004) name = q[2]; if (named !== name) named = where.textContent = name;
   }
 
-  /* ---------- The first page: he says hello under the photograph ---------- */
-  // His place there is where a line of text begins. He leaves it when the line under the photograph has left the middle of the screen
-  const door = () => { const edge = Math.max(26, W * .05 + (FLOW.matches ? 6 : 24)) + size / 2; return fa() ? W - edge : edge; };
-  const above = () => { const b = stage.getBoundingClientRect().bottom; return b > H * .34 && b < line - 8; };
-  function enter() { // called when the page stands still
-    const up = above(); if (me.game || me.held || me.fall || up === hall) return; if (up) { const top = stage.getBoundingClientRect().top; hall = true; stage.append(hero); hero.classList.add('hall'); size = hero.offsetWidth; floor = stage.offsetHeight - 1; const y = me.y - top; me.y = Math.min(floor - 40, y); me.x = door(); if (ready && !still) me.fall = { x: 0, y: -260 }; told = ''; ground.classList.remove('open'); } else down();
-  }
-  function down() { // from the photograph to the line at the bottom
-    if (!hall) return; quiet(); const top = stage.getBoundingClientRect().top; hall = false; document.body.append(hero); hero.classList.remove('hall'); say.classList.remove('on'); size = hero.offsetWidth; floor = line; me.y = clamp(me.y + top, 0, line); if (!still) me.fall = { x: 0, y: 60, along: true }; told = ''; ground.classList.add('open'); wake();
-  }
-  function utter(pair) { tell(pair[fa() ? 1 : 0]); stage.append(say); say.classList.add('hall'); place(); }
-  function greet() { if (told === 'hall') return; told = 'hall'; if (greeted) { say.classList.remove('on'); offers(5000); return; } greeted = true; utter(['I am Mirza! Come, I know the way.', 'من میرزام! بیا، راه رو بلدم.']); offers(4200); }
-  if (home) {
-    addEventListener('scroll', () => { if (hall) { if (!above()) down(); } else if (!me.game) { goal = spot(); wake(); } }, { passive: true }); // he walks along while you scroll. This reads one number and measures nothing
-  }
-
   /* ---------- What he offers: what a page can do, said once, with the button beside the words ---------- */
   // He never asks twice: what he has offered or what you have used is remembered on this device only. Between two offers he is quiet, and scrolling ends them
   const TOP = document.querySelector('.bk-head'), press = (q) => TOP?.querySelector(q)?.click(), KEY = 'patoq-offers', dark = () => document.documentElement.dataset.theme !== 'day';
   let known = []; try { known = JSON.parse(localStorage.getItem(KEY)) || []; } catch { /* storage is off */ }
   const learn = (id) => { if (known.includes(id)) return; known.push(id); try { localStorage.setItem(KEY, JSON.stringify(known)); } catch { /* storage is off */ } };
-  let greeted = false, later = 0, pause = 0, open = '';
+  let greeted = false, later = 0, pause = 0, open = ''; const start = () => home && scrollY / long < .004, utter = (pair) => aside(pair[fa() ? 1 : 0]);
+  function greet() { if (told === 'start') { if (!open && !later) offers(6000); return; } told = 'start'; if (greeted) { hide(); offers(5000); return; } greeted = true; utter(['I am Mirza! Come, I know the way.', 'من میرزام! بیا، راه رو بلدم.']); offers(4200); }
+  if (home) addEventListener('scroll', () => { if (!me.game) { goal = spot(); wake(); } }, { passive: true }); // he walks along. This reads one number and measures nothing
   const reads = (l) => (navigator.languages || []).some((q) => q.startsWith(l)); // what the reader's own device is set to
   const OFFERS = [ // [name, his words, [what the button says, what it does], the button at the top]
     ['scroll', () => ['Come down with me!', 'با من بیا پایین!'], () => [[tr('Let’s go ↓', 'بریم ↓'), () => book.querySelector('.part')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })]]],
     ['language', () => [reads('fa') ? '\u200fفارسی هم بلدم!\u200f' : 'I speak Persian too.', 'انگلیسی هم بلدم.'], () => [[tr('فارسی', 'English'), () => press('[data-language]')]], '[data-language]'],
-    ['light', () => dark() ? ['Too dark for you?', 'برات تاریکه؟'] : ['Too bright for you?', 'نورش زیاده؟'], () => [[dark() ? tr('Make it light', 'روشنش کن') : tr('Make it dark', 'تاریکش کن'), () => press('[data-theme-switch]')]], '[data-theme-switch]'],
-    ['size', () => ['Is this text size good?', 'اندازه متن خوبه؟'], () => sized(), '[data-size-menu]'],
+    ['light', () => dark() ? ['Too dark?', 'تاریکه؟'] : ['Too bright?', 'نورش زیاده؟'], () => [[dark() ? tr('Make it light', 'روشنش کن') : tr('Make it dark', 'تاریکش کن'), () => press('[data-theme-switch]')]], '[data-theme-switch]'],
+    ['size', () => ['Text size?', 'اندازه متن خوبه؟'], () => sized(), '[data-size-menu]'],
     ['me', () => ['Need me? Press me any time.', 'کاری داشتی؟ هر وقت خواستی روی من بزن.'], () => []],
   ];
   const key = (text, run, cls = 'do') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = text; b.onclick = (e) => { e.stopPropagation(); run(); }; return b; };
@@ -106,20 +92,20 @@ addEventListener('DOMContentLoaded', () => {
   // The real button shines. On a phone it lives in the menu, so the menu shines
   function point(q) { const b = [q, '[data-menu]'].map((s) => TOP?.querySelector(s)).find((e) => e?.checkVisibility?.()); if (!b) return; b.classList.add('here'); setTimeout(() => b.classList.remove('here'), 2400); }
   function offers(wait) { clearTimeout(later); later = setTimeout(offer, wait); }
-  function quiet() { clearTimeout(later); clearTimeout(pause); if (!open) return; open = ''; picks.replaceChildren(); say.classList.remove('on', 'offer'); }
+  function quiet() { clearTimeout(later); later = 0; clearTimeout(pause); if (!open) return; open = ''; picks.replaceChildren(); say.classList.remove('on', 'offer'); }
   function offer() {
-    if (!hall) return; if (document.hidden || me.held || me.fall || picks.children.length || document.querySelector('dialog[open], .bk-menu:not([hidden]), .bk-size:not([hidden])') || say.matches(':focus-within')) { offers(4000); return; }
-    const next = OFFERS.find(([id]) => !known.includes(id)); if (!next) { if (told === 'hall') say.classList.remove('on'); return; }
+    later = 0; if (!start()) return; if (document.hidden || me.held || me.fall || picks.children.length || document.querySelector('dialog[open], .bk-menu:not([hidden]), .bk-size:not([hidden])') || say.matches(':focus-within')) { offers(4000); return; }
+    const next = OFFERS.find(([id]) => !known.includes(id)); if (!next) { hide(); later = -1; return; }
     const [id, text, buttons, top] = next; learn(id); utter(text()); open = id; say.classList.add('offer');
     picks.replaceChildren(...buttons().map(([label, run, on]) => { const b = key(label, () => { quiet(); run(); react(id); }, on === undefined ? 'do' : 'set'); if (on !== undefined) b.setAttribute('aria-pressed', on); return b; })); sizes = null; place(); if (top) point(top);
-    if (!still) { if (id === 'scroll' && W > 700) ACTS.beckon[1](); else hop(2, 8); } // on a phone he stays where he is, or his words would cover the photograph
+    if (!still) { if (id === 'scroll' && W > 700) ACTS.beckon[1](); else hop(2, 8); } // on a phone there is no room to walk ahead
     pause = setTimeout(function end() { if (say.matches(':hover, :focus-within')) { pause = setTimeout(end, 2000); return; } quiet(); offers(9000); }, 9000); // enough to read it slowly
   }
   // He answers what you chose. The page draws itself again first
   const ANSWERS = { language: ['Now in English!', 'حالا فارسی حرف می‌زنیم!'], day: ['Good morning!', 'صبح بخیر!'], night: ['Dark now. Good for the evening.', 'تاریک شد. برای شب خوبه.'], small: ['More fits on the page now.', 'حالا بیشتر جا می‌شه.'], medium: ['Just right.', 'همین خوبه.'], large: ['Now even I can read it without glasses!', 'حالا من هم بی‌عینک می‌خونم!'] };
   function react(id) {
     const line = id === 'language' ? 'language' : id === 'light' ? (dark() ? 'night' : 'day') : id === 'size' ? document.documentElement.dataset.size : ''; if (!line) return;
-    setTimeout(() => { if (picks.children.length) return; if (hall) { utter(ANSWERS[line]); told = 'hall'; offers(12000); clearTimeout(pause); pause = setTimeout(() => { if (!picks.children.length) say.classList.remove('on'); }, 5000); } if (!still && !me.fall) { hop(2, 10); if (line === 'day' || line === 'night') spin_(eyes, T_('scaleY(1)', 'scaleY(.1)', 'scaleY(.1)', 'scaleY(1)'), 700); } }, 260);
+    setTimeout(() => { if (picks.children.length) return; if (start()) { utter(ANSWERS[line]); told = 'start'; offers(12000); clearTimeout(pause); pause = setTimeout(() => { if (!picks.children.length) say.classList.remove('on'); }, 5000); } if (!still && !me.fall) { hop(2, 10); if (line === 'day' || line === 'night') spin_(eyes, T_('scaleY(1)', 'scaleY(.1)', 'scaleY(.1)', 'scaleY(1)'), 700); } }, 260);
   }
   // The same three choices, always there when you press him
   function settings() {
@@ -139,7 +125,7 @@ addEventListener('DOMContentLoaded', () => {
   const stroll = (dx, wait, then) => { const at0 = me.x; goal = { x: clamp(at0 + dx, size / 2 + 4, W - size / 2 - 4), y: floor }; wake(); setTimeout(() => { if (me.held || me.fall) return; then?.(); setTimeout(() => { goal = spot(); wake(); }, wait); }, 520); };
   const ahead = () => fa() ? -1 : 1; // the way of reading
   const ACTS = {
-    beckon: [3400, () => { stroll(ahead() * (hall ? 74 : 40), 1500, () => { me.face = -ahead(); wake(); hop(3, 11); spin_(eyes, T_('none', 'translateX(-3px)', 'translateX(-3px)', 'none'), 1300); }); }],
+    beckon: [3400, () => { stroll(ahead() * 60, 1500, () => { me.face = -ahead(); wake(); hop(3, 11); spin_(eyes, T_('none', 'translateX(-3px)', 'translateX(-3px)', 'none'), 1300); }); }],
     look: [2600, () => spin_(eyes, T_('none', 'translateX(3.4px)', 'translateX(3.4px)', 'translateX(-3.4px)', 'translateX(-3.4px)', 'none'), 2500)],
     sip: [4200, () => { spin_(tea, [{ opacity: 0, transform: 'translate(3px,6px)' }, { opacity: 1, transform: 'translate(0,2px)', offset: .15 }, { opacity: 1, transform: 'translate(-9px,-5px) rotate(-24deg)', offset: .4 }, { opacity: 1, transform: 'translate(-9px,-5px) rotate(-30deg)', offset: .58 }, { opacity: 1, transform: 'translate(0,2px)', offset: .8 }, { opacity: 0, transform: 'translate(3px,6px)' }], 4000); spin_(lip, T_('none', 'none', 'none', 'scaleY(1.14)', 'scaleY(.94)', 'none', 'none'), 4000); spin_(eyes, T_('scaleY(1)', 'scaleY(1)', 'scaleY(.2)', 'scaleY(.2)', 'scaleY(1)', 'scaleY(1)'), 4000); }],
     hop: [1000, () => hop(2, 8)],
@@ -153,10 +139,10 @@ addEventListener('DOMContentLoaded', () => {
   const free = () => ready && !frame && !me.game && !me.held && !me.fall && !picks.children.length && !document.hidden && !hero.hidden;
   function stop() { for (const a of mine) a.cancel(); mine = []; }
   function live() { // choose the next act. More on the first page, less beside a text
-    clearTimeout(next); if (still) return; const small = !home, rest = hall ? 1300 + Math.random() * 1900 : home ? 2400 + Math.random() * 2600 : 6500 + Math.random() * 6500;
+    clearTimeout(next); if (still) return; const small = !home, rest = home ? 2400 + Math.random() * 2600 : 6500 + Math.random() * 6500;
     next = setTimeout(() => {
       if (!free()) { live(); return; } mine = []; alone++; if (!acts.length) acts = (small ? ['look', 'sip', 'lean', 'look', 'hop', 'sneeze'] : ['look', 'sip', 'dance', 'copter', 'lean', 'flip', 'sneeze', 'hop']).sort(() => Math.random() - .5);
-      const name = home && alone % 5 === 3 ? 'beckon' : alone > (small ? 7 : 14) && alone % 4 === 0 ? 'nap' : acts.pop(), [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms);
+      const name = home && alone % 4 === 2 ? 'beckon' : alone > (small ? 7 : 14) && alone % 4 === 0 ? 'nap' : acts.pop(), [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms);
     }, rest);
   }
   addEventListener('scroll', () => { alone = 0; if (hero.dataset.act === 'nap') { stop(); live(); } }, { passive: true });
@@ -167,18 +153,18 @@ addEventListener('DOMContentLoaded', () => {
   const run = document.documentElement.classList; let y0 = scrollY, t0 = 0, rested = 0;
   addEventListener('scroll', () => { // only a class changes here, so it costs nothing while the page moves
     const t = performance.now(), dt = t - t0; if (dt < 40) return; const speed = Math.abs(scrollY - y0) / dt * 1000; y0 = scrollY; t0 = t;
-    if (dt < 250 && speed > H * 2.2 && !me.game && !hall) { if (!run.contains('running')) run.add('running'); clearTimeout(rested); rested = setTimeout(() => run.remove('running'), 900); wake(); }
+    if (dt < 250 && speed > H * 2.2 && !me.game) { if (!run.contains('running')) run.add('running'); clearTimeout(rested); rested = setTimeout(() => run.remove('running'), 900); wake(); }
   }, { passive: true });
 
   /* ---------- What he says ---------- */
   let told = '', timer = 0, at = null;
   const hide = () => { if (picks.children.length) return; say.classList.remove('on'); };
-  function tell(text, stay = 0) { clearTimeout(timer); at = null; say.classList.remove('quiz', 'brief', 'lane', 'hall', 'offer'); if (say.parentElement !== document.body) document.body.append(say); say.style.maxWidth = ''; sizes = null; words.textContent = text; picks.replaceChildren(); say.classList.toggle('on', !!text); place(); if (stay) timer = setTimeout(hide, stay); }
+  function tell(text, stay = 0) { clearTimeout(timer); at = null; say.classList.remove('quiz', 'brief', 'lane', 'offer'); say.style.maxWidth = ''; sizes = null; words.textContent = text; picks.replaceChildren(); say.classList.toggle('on', !!text); place(); if (stay) timer = setTimeout(hide, stay); }
   // What he says while you read stays on his own strip of the ground, never on the text
   const aside = (text) => { tell(text); say.classList.add('lane'); sizes = null; place(); };
   function speak() {
     if (picks.children.length || me.game) return;
-    if (hall) { greet(); return; } if (FLOW.matches && !home) { aloud(); return; }
+    if (start()) { greet(); return; } if (FLOW.matches && !home) { aloud(); return; }
     const p = scrollY / long, k = p < .004 ? 0 : p > .985 ? 2 : 1, jokes = window.JOKES?.[(location.pathname.split('/').pop() || 'index.html').replace('.html', '')] || {}, id = k === 1 ? section(jokes) : '', key = 'g' + k + id;
     const line = k === 0 ? (jokes.hello || window.JOKES?.any?.hello)?.[fa() ? 1 : 0] : k === 2 ? (jokes.end || window.JOKES?.any?.end)?.[fa() ? 1 : 0] : jokes[id]?.[fa() ? 1 : 0];
     if (told !== key) { told = key; if (k === 2) finished(); if (line) aside(line); else hide(); }
@@ -190,14 +176,14 @@ addEventListener('DOMContentLoaded', () => {
     const id = section(); if (part !== 'end' && id !== part) { if (part !== null) spin(hero.firstChild, [{ transform: 'none' }, { transform: 'translateY(-7px)' }, { transform: 'none' }], 320); part = id; } // a small hop: a new part begins
   }
   function place() {
-    if (FLOW.matches && !say.classList.contains('hall') && !(home && say.classList.contains('lane'))) return; // book.css puts his words above the bar
+    if (FLOW.matches && !(home && say.classList.contains('lane'))) return; // book.css puts his words above the bar
     if (say.classList.contains('lane')) { // beside him, on the side with more room
       const gap = size / 2 + 13, right = me.x < W / 2, room = Math.min(680, Math.round(Math.max(120, (right ? W - me.x : me.x) - gap - 12))), y = floor - 1;
       if (!sizes || room < sizes.w || (room > sizes.room && sizes.h > 44)) { say.style.maxWidth = room + 'px'; sizes = { w: say.offsetWidth, h: say.offsetHeight, room }; } const { w, h } = sizes;
       say.dataset.side = right ? 'right' : 'left'; say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${(y - 5 - h - Math.max(0, (lane - 8 - h) / 2)).toFixed(1)}px,0)`; return;
     }
     const r = at ? at() : { x: me.x, y: me.y }, w = say.offsetWidth, h = say.offsetHeight, gap = size / 2 + 13, room = [r.x + gap + w < W - 8, r.x - gap - w > 8], right = fa() ? !room[1] && room[0] : room[0] || !room[1]; let x = right ? r.x + gap : r.x - gap - w, y = r.y - Math.max(h + 6, size * .5 + h / 2); const over = !room[0] && !room[1];
-    if (over) { x = clamp(r.x - w / 2, 8, W - w - 8); y = r.y - size * 1.2 - h - 8; } say.dataset.side = over ? 'over' : right ? 'right' : 'left'; say.style.transform = `translate3d(${x.toFixed(1)}px,${(hall && !at ? y : Math.max(8, y)).toFixed(1)}px,0)`;
+    if (over) { x = clamp(r.x - w / 2, 8, W - w - 8); y = r.y - size * 1.2 - h - 8; } say.dataset.side = over ? 'over' : right ? 'right' : 'left'; say.style.transform = `translate3d(${x.toFixed(1)}px,${Math.max(8, y).toFixed(1)}px,0)`;
   }
 
   /* ---------- Tricks: every click is a different one ---------- */
@@ -240,16 +226,16 @@ addEventListener('DOMContentLoaded', () => {
     const all = await glossary(), list = [...book.querySelectorAll('h2')], i = list.findIndex((h) => idOf(h) === id), r = document.createRange(); if (i < 0) return []; r.setStartBefore(list[i]); list[i + 1] ? r.setEndBefore(list[i + 1]) : r.setEndAfter(list[i].closest('section, .step') || list[i]); const text = String(r);
     return all.filter((q) => fa() ? text.includes(q.fa.replace(/\s*\(.*\)/, '')) : new RegExp(`\\b${q.en.replace(/[^\w\s-].*/, '').trim()}s?\\b`, 'i').test(text)).slice(0, 7);
   }
-  let turn = 0; const standing = () => { const r = hero.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.bottom }; };
+  let turn = 0;
   function trick(el, from) { // without el he only opens his settings again
-    const [go, en, f] = TRICKS[turn++ % TRICKS.length], check = briefing(), id = section(), near = cards.filter((q) => q.id === id), card = near.findLast((q) => q.card.getBoundingClientRect().top < H * .9) || near[0]; quiet(); if (el) go(el); tell(''); at = from || (hall ? standing : null); told = '?'; say.classList.add('on', 'brief');
+    const [go, en, f] = TRICKS[turn++ % TRICKS.length], check = briefing(), id = section(), near = cards.filter((q) => q.id === id), card = near.findLast((q) => q.card.getBoundingClientRect().top < H * .9) || near[0]; quiet(); if (el) go(el); tell(''); at = from || null; told = '?'; say.classList.add('on', 'brief');
     const row = (name, text) => { const e = document.createElement('span'); if (name) { const b = document.createElement('b'); b.textContent = name; e.append(b, ' '); } e.append(window.keepLatin(text)); return e; };
     const pages = [], mine_ = [tr('Settings', 'تنظیم'), settings]; if (home) pages.push(mine_);
     if (card || check) pages.push([tr('In plain words', 'ساده بگو'), () => card ? card[fa() ? 'f' : 'en'].map((q, i) => row(i ? tr('For example', 'مثلا') : '', q)) : [row('', check[0]), row(tr('Try', 'امتحان کن'), check[1])]]);
     if (check) pages.push([tr('Checklist', 'چک‌لیست'), () => check.map((q, i) => row([tr('Aim', 'هدف'), tr('Do', 'انجام بده'), tr('Check', 'بررسی کن')][i], q))]);
     if (!home && id) pages.push([tr('Words', 'کلمه‌ها'), async () => { const list = await terms(id); return list.length ? list.map((q) => row(fa() ? q.fa : q.en, fa() ? q.faSays : q.enSays)) : [row('', tr('No special words here. Read on!', 'اینجا کلمه سختی نداره. بزن بریم!'))]; }]);
     if (!home) pages.push(mine_); const choice = (text, run) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = (e) => { e.stopPropagation(); run(b); }; return b; };
-    pages.push([tr('Play', 'بازی'), () => { const box = document.createElement('div'); box.append(choice(tr('Catch the letters', 'شکار حرف‌ها'), () => { down(); hunt(from); }), choice(tr('Odd one out', 'اون یکی فرق داره'), () => odd(from))); return [row('', tr(en, f)), box]; }]);
+    pages.push([tr('Play', 'بازی'), () => { const box = document.createElement('div'); box.append(choice(tr('Catch the letters', 'شکار حرف‌ها'), () => hunt(from)), choice(tr('Odd one out', 'اون یکی فرق داره'), () => odd(from))); return [row('', tr(en, f)), box]; }]);
     const tabs = document.createElement('div'); tabs.className = 'tabs'; const show = async (i) => { [...tabs.children].forEach((b, n) => { b.setAttribute('aria-pressed', n === i); }); const list = await pages[i][1](); if (!tabs.isConnected) return; words.replaceChildren(...list); words.scrollTop = 0; place(); };
     const shut = choice('×', calm); shut.className = 'shut'; shut.setAttribute('aria-label', tr('Close', 'بستن')); tabs.append(...pages.map(([name], i) => choice(name, () => show(i)))); picks.append(tabs, shut); show(el ? 0 : pages.indexOf(mine_)); place();
   }
@@ -257,7 +243,7 @@ addEventListener('DOMContentLoaded', () => {
   function calm() { quiet(); if (!picks.children.length) return; picks.replaceChildren(); say.classList.remove('on'); told = ''; at = null; settle(); }
   let from = null;
   hero.addEventListener('pointerdown', (e) => { if (me.game || e.button || FLOW.matches) return; from = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, id: e.pointerId }; hero.setPointerCapture(e.pointerId); });
-  hero.addEventListener('pointermove', (e) => { if (!from) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; if (hall) { const top = stage.getBoundingClientRect().top; down(); me.y += top; } calm(); hide(); hero.classList.add('held'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
+  hero.addEventListener('pointermove', (e) => { if (!from) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; calm(); hide(); hero.classList.add('held'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
   const drop = () => { if (me.held) { me.held = false; hero.classList.remove('held'); me.fall = { x: clamp(from.vx, -1600, 1600), y: clamp(from.vy, -1700, 1700) }; hero.dataset.thrown = '1'; setTimeout(() => delete hero.dataset.thrown, 60); wake(); } from = null; };
   hero.addEventListener('pointerup', drop); hero.addEventListener('pointercancel', drop);
   hero.addEventListener('click', () => { if (!hero.dataset.thrown && !me.game) trick(hero.firstChild); });
