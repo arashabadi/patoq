@@ -1,6 +1,8 @@
 // A small screen: a phone, a tablet held upright, or a phone on its side. There nothing stays pinned, every picture and terminal stands
 // with its own words. book.css has the same line in its @media rules. The scripts of the pages read it from here.
 window.FLOW = window.matchMedia?.('(max-width: 899px), (max-height: 560px)') || { matches: false };
+// The first page has a strip and a line of its own. The styles ask for this class: a browser from before 2022 does not know :has()
+if (typeof location !== 'undefined' && /\/(index\.html)?$/.test(location.pathname)) document.documentElement.classList.add('at-home');
 // Formulas and commands keep their left-to-right order inside a Persian sentence.
 // Used by the briefings, the quizzes, the transport lesson and the downloads. Loaded first, in site/book-head.html
 window.keepLatin = (text) => String(text)

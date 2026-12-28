@@ -16,7 +16,7 @@
   const summed = (e) => Array.isArray(e) && (e[0] === 'sum' || e[0] === 'prod' || e.some(summed));
 
   function live(fig) {
-    const id = fig.dataset.formula, d = DATA[id]; if (!d || fig.dataset.live) return; fig.dataset.live = '1'; const eq = fig.querySelector('.eq'), t = d.try, v = t && structuredClone(t.values); let now = -1, sum = null;
+    const id = fig.dataset.formula, d = DATA[id]; if (!d || fig.dataset.live) return; fig.dataset.live = '1'; const eq = fig.querySelector('.eq'), t = d.try, v = t && JSON.parse(JSON.stringify(t.values)); let now = -1, sum = null;
     if (!window.MathMLElement) eq.textContent = d.plain; // a very old browser: one line of text
     const walk = document.createElement('button'); walk.type = 'button'; walk.className = 'copy walk'; fig.querySelector('figcaption').append(walk);
     const pieces = (i) => fig.querySelectorAll(`[data-p="${i - 1}"]`), value = (i) => { const n = t && Object.keys(t.at).find((q) => t.at[q] === i - 1); return n && !Array.isArray(v[n]) ? short(v[n], 4) : ''; };

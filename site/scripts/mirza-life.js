@@ -49,7 +49,7 @@ addEventListener('mirza:ready', () => {
   if (!fa() && reads('fa')) OFFERS.unshift(...OFFERS.splice(1, 1)); // a Persian reader on an English page hears it first
   if (mem.told) learn('memory'); else { const i = OFFERS.findIndex((q) => q[0] === 'memory'); OFFERS.unshift(...OFFERS.splice(i, 1)); } // the first thing you should know about somebody who remembers
   addEventListener('patoq:choice', ({ detail: { what } }) => learn({ colours: 'light' }[what] || what)); // you found it yourself: no need to tell you
-  function shine(q) { const b = [q, '[data-menu]'].map((s) => top?.querySelector(s)).find((e) => e?.checkVisibility?.()); if (!b) return; b.classList.add('here'); setTimeout(() => b.classList.remove('here'), 2400); }
+  function shine(q) { const b = [q, '[data-menu]'].map((s) => top?.querySelector(s)).find((e) => e?.getClientRects().length); if (!b) return; b.classList.add('here'); setTimeout(() => b.classList.remove('here'), 2400); }
   function offer([id, words, keys, at], asked) { if (m.asleep && !asked) return; learn(id); if (id === 'memory') { mem.told = true; keep(mem); } const ok = m.talk('offer', line(typeof words === 'function' ? words() : words), { keys: [...keys(), ...(asked ? [m.tray()] : [])], stay: id === 'memory' ? 14e3 : asked ? 14e3 : 9000 }); if (!ok) return; lastTalk = now(); if (at) shine(at); m.act(id === 'scroll' && innerWidth > 700 ? 'beckon' : 'hop'); }
 
   /* ---------- Hello ---------- */
@@ -79,7 +79,7 @@ addEventListener('mirza:ready', () => {
     if (screens > 4 && dt / screens < 2600) bored('skim'); if (Math.abs(screens) > 1 || dt > 2e4) { slowY = y; slowT = now(); }
     if (start()) { if (!greeted) later(hello, home ? 500 : 1500); else if (home && !m.voice) later(hello, 5000); return; }
     clearTimeout(soon); if (home) return;
-    if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000 }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
+    if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); if (window.SEASONS.now() === 'christmas' && !merry()) P.sound('christmas'); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000 }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
     if (ended) { ended = false; dare = null; m.cue(''); }
     const id = m.section(), i = NAMES().findIndex((h) => h.id === id); if (id === part) return; part = id; since = now(); clearTimeout(jokeAt); clearTimeout(handAt); if (!id) return;
     remember((q) => { q.at = { page, id, i, name: NAMES()[i]?.name || '' }; }); if (!m.voice) m.hop(1, 6);
@@ -116,7 +116,7 @@ addEventListener('mirza:ready', () => {
 
   // “Surprise me”: a joke of this place, a trick, a word about the season, a game. Always something else
   let next = 0; function surprise() {
-    const list = [() => { const joke = JOKES[part] || JOKES.hello; if (!joke) return false; m.feel('glad', 4000); m.act('lean'); return m.talk('card', joke[fa() ? 1 : 0], { stay: 7000 }); }, () => m.talk('card', m.trick(turn++), { stay: 6000 }), () => { if (!season()) return false; m.flurry(); m.act(window.SEASONS.ALL[window.SEASONS.now()].act); return one(season(), { kind: 'card', stay: 7000 }); }, () => m.game && one('poked-game', { kind: 'card', stay: 9000, keys: [does(m.gameName?.() || tr('Play', 'بازی کنیم'), m.game)] })];
+    const list = [() => { const joke = JOKES[part] || JOKES.hello; if (!joke) return false; m.feel('glad', 4000); m.act('lean'); return m.talk('card', joke[fa() ? 1 : 0], { stay: 7000 }); }, () => m.talk('card', m.trick(turn++), { stay: 6000 }), () => { if (!season()) return false; m.flurry(); m.act('season'); return one(season(), { kind: 'card', stay: 7000 }); }, () => m.game && one('poked-game', { kind: 'card', stay: 9000, keys: [does(m.gameName?.() || tr('Play', 'بازی کنیم'), m.game)] })];
     for (let i = 0; i < list.length; i++) if (list[next++ % list.length]()) return;
   }
 
@@ -137,6 +137,7 @@ addEventListener('mirza:ready', () => {
   }
 
   /* ---------- What else he notices ---------- */
+  const merry = () => { try { const was = sessionStorage.getItem('patoq-merry'); sessionStorage.setItem('patoq-merry', '1'); return was; } catch { return true; } }; // “ho ho ho” is rare: once in a visit at the end of a page, and when somebody presses the tree or turns the sounds on
   const noticed = (id) => { if (m.wide() || home) setTimeout(() => { if (!m.voice && !document.querySelector('dialog[open]')) one(id, { stay: 4500 }); }, 300); if (home) later(hello, 12e3); };
   let spoke = PAGE.lang; addEventListener('patoq:change', () => { night(); if (PAGE.lang === spoke) return; spoke = PAGE.lang; m.act('hop'); learn('language'); noticed('to-language'); });
   addEventListener('patoq:choice', ({ detail: { what, to } }) => { if (what === 'colours') m.feel(to === 'day' ? 'glad' : 'sleepy', 2500); if (what === 'colours' || what === 'size') { m.act('hop'); noticed('to-' + to); } if (what === 'sound') noticed('to-sound-' + to); if (what === 'sleep' && to === 'awake') { m.act('yawn'); noticed('awake'); } if (what === 'season' && season()) noticed(season()); });

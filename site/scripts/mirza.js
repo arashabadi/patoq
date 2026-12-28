@@ -174,7 +174,7 @@ addEventListener('DOMContentLoaded', () => {
   const NOTES = Object.entries(window.SIMPLE?.[page] || {}).map(([name, [en, f]]) => { // 'uncertainty+1' is the second step of that section
     const [id, n] = name.split('+'), h = book.querySelector(`#${CSS.escape(id)}`)?.querySelector('h2') || book.querySelector(`h2#${CSS.escape(id)}`); let e = h && (h.closest('.step') || h.parentElement); for (let i = 0; e && i < (+n || 0); i++) e = e.nextElementSibling; return { id, el: e, en, f };
   }).filter((q) => q.el);
-  const note = (id) => { const near = NOTES.filter((q) => q.id === id); return near.findLast((q) => q.el.getBoundingClientRect().top < H * .72) || near[0]; };
+  const note = (id) => { const near = NOTES.filter((q) => q.id === id); return near.filter((q) => q.el.getBoundingClientRect().top < H * .72).pop() || near[0]; };
   function briefing() {
     const own = window.BRIEF?.[page] || {}, all = window.BRIEF?.any || {}; let id = '';
     const now = reading(); if (now) for (let i = now.i; i >= 0 && !id; i--) id = idOf(now.t.steps[i]?.querySelector('h2')); if (!id) id = section();
@@ -203,7 +203,7 @@ addEventListener('DOMContentLoaded', () => {
   body.insertAdjacentHTML('beforeend', '<g class="wear"></g><g class="prop"></g>'); const wear = body.querySelector('.wear'), prop = body.querySelector('.prop');
   const T_ = (...list) => list.map((transform) => ({ transform })), svg = hero.firstChild, hand = hero.querySelector('.hand'), tea = hero.querySelector('.tea'), zz = hero.querySelector('.zz');
   const blink = () => { if (!still && !document.hidden && !hero.classList.contains('asleep')) eyes.animate(T_('scaleY(1)', 'scaleY(.12)', 'scaleY(1)'), { duration: 170 }); setTimeout(blink, 2200 + Math.random() * 3200); };
-  const idle_ = () => { if (['nap', 'beckon', 'dance', 'copter', 'fire'].includes(hero.dataset.act)) { stop(); delete hero.dataset.act; } };
+  const longer = (ms) => (ACTS[hero.dataset.act]?.[0] || 0) > ms, quit = () => { stop(); hero.classList.remove('waving'); delete hero.dataset.act; }, idle_ = () => { if (longer(2500) && !longer(1e5)) quit(); };
   const hop = (n = 1, h = 9) => spin_(svg, T_('none', 'translateY(2px) scale(1.06,.93)', `translateY(${-h}px) scale(.97,1.04)`, 'none'), 360, n);
   const stroll = (dx, wait, then) => { const at0 = me.x; goal = { x: clamp(at0 + dx, size / 2 + 4, W - size / 2 - 4), y: floor }; wake(); setTimeout(() => { if (me.held || me.fall) return; then?.(); setTimeout(() => { goal = spot(); wake(); }, wait); }, 520); };
   const ahead = () => fa() ? -1 : 1; // the way of reading
@@ -221,33 +221,25 @@ addEventListener('DOMContentLoaded', () => {
     copter: [2600, () => { spin_(lip, T_('scaleX(1)', 'scaleX(-1)', 'scaleX(1)'), 170, 14); spin_(svg, T_('none', 'translateY(-26px)', 'translate(7px,-30px)', 'translate(-7px,-27px)', 'translateY(-26px)', 'none'), 2400); }],
     flip: [1100, () => spin_(svg, [{ transform: 'none' }, { transform: 'translateY(-28px) rotate(190deg)', offset: .5 }, { transform: 'rotate(360deg)' }], 900)],
     sneeze: [1700, () => { spin_(svg, [{ transform: 'none' }, { transform: 'rotate(-9deg)', offset: .6 }, { transform: 'translateX(-5px) rotate(15deg)', offset: .68 }, { transform: 'none' }], 1600); spin_(lip, [{ transform: 'none' }, { transform: 'scaleY(.9)', offset: .6 }, { transform: 'scaleY(1.9)', offset: .68 }, { transform: 'scaleY(.8)', offset: .8 }, { transform: 'none' }], 1600); }],
-    // Each season has one act of its own
-    gift: [3200, () => { hold('<g transform="translate(31 21)"><rect y="4" width="13" height="11" rx="1.200" fill="#c9302c"/><path d="M6.500 4V15M0 9H13" stroke="#f8f5ee" stroke-width="1.700"/><path d="M6.500 4Q1 -2 2.500 3 4 4.500 6.500 4 9 4.500 10.500 3 12 -2 6.500 4Z" fill="#e8b64c"/></g>', [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none', offset: .15 }, { transform: 'rotate(-7deg)', offset: .3 }, { transform: 'rotate(7deg)', offset: .42 }, { transform: 'rotate(-7deg)', offset: .54 }, { opacity: 1, transform: 'none', offset: .85 }, { opacity: 0, transform: 'translateY(9px)' }], 3000); setTimeout(() => hero.dataset.act === 'gift' && hop(2, 10), 1900); }],
-    // When it snows and nobody moves he gets cold: he shivers, makes a small fire beside him and warms himself. The fire is out before he goes on
-    fire: [11000, () => {
-      ACTS.shiver[1](); setTimeout(() => { if (hero.dataset.act !== 'fire') return; P.sound('fire'); me.face = 1; wake(); hold('<g transform="translate(48 47)"><circle class="glow" cy="-5" r="15" fill="#ffb347" opacity=".2"/><path d="M-8 1L8 -3M-8 -3L8 1" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><path class="flame" d="M-6 -1Q-8 -9 -2 -12 -2 -16 1 -19 2 -13 5 -11 8 -6 5.500 -1Z" fill="#ff7a2f"/><path class="flame" d="M-3 -1Q-4 -6 0 -9 1 -12 1.500 -12 4 -6 2.500 -1Z" fill="#ffd05a"/></g>', [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.080)', offset: .06 }, { opacity: 1, transform: 'none', offset: .1 }, { opacity: 1, transform: 'none', offset: .9 }, { opacity: 0, transform: 'scale(.4)' }], 8600);
-        prop.querySelectorAll('.flame').forEach((e, i) => { e.style.cssText = 'transform-box:fill-box;transform-origin:50% 100%'; spin_(e, T_('none', 'scale(.86,1.180)', 'scale(1.080,.88)', 'scale(.94,1.100)', 'none'), 520 + i * 130, 14); }); spin_(prop.querySelector('.glow'), [{ opacity: .14 }, { opacity: .3 }, { opacity: .14 }], 900, 9); hero.classList.add('waving'); spin_(svg, T_('none', 'rotate(4deg)', 'rotate(4deg)', 'none'), 8200); feel('glad', 8000); setTimeout(() => hero.classList.remove('waving'), 8000); }, 1500);
-    }],
-    shiver: [1700, () => { spin_(svg, T_('none', 'translateX(-1.600px)', 'translateX(1.600px)', 'none'), 130, 10); spin_(lip, T_('none', 'scaleX(1.080)', 'none'), 130, 10); }],
-    sniff: [3400, () => { spin_(eyes, T_('none', 'scaleY(.12)', 'scaleY(.12)', 'none'), 1500); spin_(svg, T_('none', 'translateY(-3px) scale(.98,1.050)', 'none'), 1500); setTimeout(() => { if (hero.dataset.act === 'sniff') ACTS.sneeze[1](); }, 1600); }],
-    fan: [3200, () => hold('<g transform="translate(34 29)"><path d="M0 0L-7 -12Q1 -18 9 -11Z" fill="#2f8f8a"/><path d="M0 0L-3 -13.500M0 0L1.500 -14.500M0 0L6 -13" stroke="#f8f5ee" stroke-width=".9"/><path d="M0 0L-1 5" stroke="#c8b48e" stroke-width="2"/></g>', [{ opacity: 0 }, { opacity: 1, offset: .1 }, ...[0, 1, 2, 3, 4, 5].map((i) => ({ transform: `rotate(${i % 2 ? 16 : -16}deg)`, offset: .15 + i * .13 })), { opacity: 1, transform: 'none', offset: .92 }, { opacity: 0 }], 3000)],
-    leaf: [3600, () => { hold('<path transform="translate(17 -8) scale(1.100)" d="M5 0C10 2 11 6 5 11 -1 6 0 2 5 0Z" fill="#d9782b"/>', [{ opacity: 0, transform: 'translate(-14px,-22px) rotate(-50deg)' }, { opacity: 1, transform: 'translate(9px,-13px) rotate(30deg)', offset: .22 }, { transform: 'translate(0,3px) rotate(-8deg)', offset: .42 }, { opacity: 1, transform: 'translate(0,3px) rotate(-8deg)', offset: .68 }, { opacity: 0, transform: 'translate(26px,32px) rotate(120deg)' }], 3400); spin_(eyes, T_('none', 'translateY(-2px)', 'translateY(-2px)', 'none'), 2200); setTimeout(() => hero.dataset.act === 'leaf' && spin_(svg, T_('none', 'rotate(-8deg)', 'rotate(8deg)', 'none'), 260, 2), 2150); }],
     nap: [8000, () => { spin_(svg, [{ transform: 'none' }, { transform: 'translateY(3px) scale(1.05,.92)', offset: .1 }, { transform: 'translateY(3px) scale(1.05,.94)', offset: .94 }, { transform: 'none' }], 7800); spin_(eyes, [{ transform: 'none' }, { transform: 'scaleY(.1)', offset: .08 }, { transform: 'scaleY(.1)', offset: .95 }, { transform: 'none' }], 7800); spin_(zz, [{ opacity: 0, transform: 'none' }, { opacity: 1, offset: .3 }, { opacity: 0, transform: 'translate(4px,-9px)' }], 2400, 3); }],
   };
   const hold = (shape, frames, ms) => { prop.innerHTML = shape; return spin_(prop, frames, ms); };
-  const RING = { hop: 'hop', no: 'no', sip: 'sip', sneeze: 'sneeze', yawn: 'yawn', copter: 'copter', cheer: 'glad', flip: 'lift', gift: 'christmas', shiver: 'cold', sniff: 'spring', fan: 'summer', leaf: 'autumn' };
+  // What he does in one season only is drawn in seasons.js. It borrows his body: hold (something in his hand), spin (move a part), after (a moment later, if he still does it)
+  Object.assign(ACTS, window.SEASONS.acts({ hold, spin: spin_, T: T_, svg, lip, eyes, wear, prop, hop, feel, sound: P.sound, face: (d) => { me.face = d; wake(); }, wave: (on) => hero.classList.toggle('waving', on), after: (name, ms, run) => setTimeout(() => { if (hero.dataset.act === name) run(); }, ms) }));
+  let warm = 0; const pick = (name) => name === 'warm' ? year.warm?.[warm++ % year.warm.length] : name === 'season' ? any(year.acts || ['hop']) : name;
+  const RING = { hop: 'hop', no: 'no', sip: 'sip', sneeze: 'sneeze', yawn: 'yawn', copter: 'copter', cheer: 'glad', flip: 'lift' };
   const free = () => ready && !frame && !me.game && !me.held && !me.fall && !voice && !document.hidden && !hero.hidden;
   function stop() { for (const a of mine) a.cancel(); mine = []; }
-  function act(name) { if ((RING[name] || name === 'fire') && voice?.kind !== 'quiz') if (['fire', 'shiver'].includes(name)) { if (RING[name]) P.sound(RING[name]); else P.sound('cold'); } else snd(RING[name]); if (still || !ACTS[name] || me.held || me.fall || asleep() && !voice) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
+  function act(name) { name = pick(name); if (RING[name] && voice?.kind !== 'quiz') snd(RING[name]); if (still || !ACTS[name] || me.held || me.fall || asleep() && !voice) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
   function live() { // choose the next act. More on the first page, few and small beside a text
     clearTimeout(next); if (still || asleep()) return; const late = PAGE.classList.contains('mz-late'), rest = home ? 2600 + Math.random() * 2600 : 13000 + Math.random() * 14000;
     next = setTimeout(() => {
-      if (!free()) { live(); return; } alone++; if (!acts.length) acts = [...(home ? ['look', 'sip', 'dance', 'copter', 'lean', 'flip', 'sneeze', 'hop'] : ['look', 'sip', late ? 'yawn' : 'lean', 'sneeze']), ...(year.act ? [year.act, ...(home ? [year.act] : [])] : [])].sort(() => Math.random() - .5);
-      if (year.cold && alone % 5 === 2) { flurry(); act('fire'); return; } // it snows a little, nobody moves, and he is cold
+      if (!free()) { live(); return; } alone++; if (!acts.length) acts = [...(home ? ['look', 'sip', 'dance', 'copter', 'lean', 'flip', 'sneeze', 'hop'] : ['look', 'sip', late ? 'yawn' : 'lean', 'sneeze']), ...(year.acts || [])].sort(() => Math.random() - .5);
+      if (year.warm && alone % 4 === 2) { flurry(); act('warm'); return; } // it snows a little, nobody moves, and he is cold: each time he warms himself in another way
       act(home && alone % 4 === 2 ? 'beckon' : alone > (home ? 14 : 7) && alone % 4 === 0 ? 'nap' : acts.pop());
     }, rest);
   }
-  addEventListener('scroll', () => { alone = 0; if (['nap', 'fire'].includes(hero.dataset.act)) { hero.classList.remove('waving'); stop(); delete hero.dataset.act; live(); } }, { passive: true });
+  addEventListener('scroll', () => { alone = 0; if (longer(5000)) { quit(); live(); /* the page moves on: the fire is out, the blanket away */ } }, { passive: true });
   if (!still) { setTimeout(blink, 1500); live(); }
 
   /* ---------- The season: his clothes, what stands at the end of the line, and what falls on it ---------- */
@@ -330,7 +322,7 @@ addEventListener('DOMContentLoaded', () => {
   FLOW.addEventListener('change', () => { hush(); ready = false; measure(); }); addEventListener('resize', measure); window.visualViewport?.addEventListener('resize', settle); addEventListener('pageshow', settle); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
   addEventListener('patoq:choice', ({ detail: { what } }) => {
     if (what === 'season') { dress(); flurry(); live(); }
-    if (what === 'sound') P.sound('wake');
+    if (what === 'sound') P.sound(window.SEASONS.now() === 'christmas' ? 'christmas' : 'wake'); // in December his first word is ho ho ho
     if (what === 'sleep') { P.sound(asleep() ? 'sleep' : 'wake'); if (asleep()) { hush(); stop(); cue(''); feel(''); } nap_(); goal = spot(); wake(); live(); }
     const old = say.querySelector('.tray'); if (old) { const at = document.activeElement?.dataset?.small, fresh = tray(); old.replaceWith(fresh); fresh.querySelector(`[data-small="${at}"]`)?.focus({ preventScroll: true }); }
   });

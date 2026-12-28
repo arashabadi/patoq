@@ -8,7 +8,7 @@ The same history, in English and Persian, is at the end of the page [About](http
 - **Every line of code speaks both languages.** Press a line, or go line by line. The pictures of code do the same.
 - **Formulas, symbol by symbol.** 28 formulas in nine lessons. Press a symbol and Mirza says what it is and what it does; under it the same formula stands with numbers, and you move one of them.
 - **A game for every lesson, over the whole lesson.** Every question belongs to a part of it. A wrong answer says where to look and comes back at the end, and the last screen is a map of what you know now.
-- **Seasons.** Mirza wears what the month asks for, from the hat of Christmas to the straw hat of July, and a little snow, petals or leaves fall on his line. The line itself lives: he clears the snow as you scroll, sweeps the leaves, and flowers grow behind him in spring. Stop for a while in winter, and he makes a small fire. On the first page he has a word for everything the pointer touches.
+- **Seasons.** Mirza wears what the month asks for, from the hat of Christmas to the straw hat of July, and a little snow, petals or leaves fall on his line. The line itself lives: he clears the snow as you scroll, sweeps the leaves, and flowers grow behind him in spring. Stop for a while in winter, and he gets cold and warms himself with a fire, hot chocolate or a blanket; every season has its own small acts, and in December the brave may hear a “ho ho ho”. On the first page he has a word for everything the pointer touches.
 - **Settings in one window:** language, colours, text size, typeface, his sleep, his sounds, his season, and what your browser remembers. Asleep he says nothing unless you press him. Sounds are off until you turn them on.
 - **The book without the internet.** The download sign at the top keeps the whole living book on your device with one press (about 5.5 MB), or gives it to you as a ZIP file, PDF or Markdown, with a line about what each is good for.
 - Every page opens dark, for everybody and by any link, until you press the button.
@@ -16,6 +16,7 @@ The same history, in English and Persian, is at the end of the page [About](http
 - Pages are much lighter: a lesson is now less than half as heavy as in 1.7.0, and looks the same. The first page, the header and the foot of a page say nothing twice any more.
 - The practice terminals say what they are and what to press.
 - Repaired: the version at the foot of a page led nowhere, a dead link in the lesson on Bash and Groovy, Persian sentences in the library whose full stop stood on the wrong side, and one Persian sentence of Mirza on English pages. An address that is not there now has a kind page of its own.
+- Older phones with a browser from 2021 show every page and formula too.
 - For contributors: AGENTS.md holds the rules for all of this (sleep, silence, seasons, games, formulas, links). `tools/formulas.py` reads and checks the formulas, `check-lessons.py` checks that a game covers its lesson, and `check-pages.cjs` tries sleep, silence, formulas, settings and the book without the internet. A page loads only its own words, `assets/words/<page>.js`.
 
 ## 1.7.0, 27 December 2026
