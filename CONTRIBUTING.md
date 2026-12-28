@@ -1,6 +1,6 @@
 # How we build PATOQ
 
-These are the rules of the book, for people and for AI agents. They are short on purpose. Two more pages belong to them: [AGENTS.md](AGENTS.md) says what the book is for and how we decide, also if you work with an agent, and [PRIVACY.md](PRIVACY.md) says what may be public. The same rules, in English and Persian, are on the [contributors page](https://arashabadi.github.io/patoq/contributors.html#join).
+These are the rules of the book, for people and for AI agents. They are short on purpose. Two more pages belong to them: [AGENTS.md](AGENTS.md) says what the book is for and how we decide, also if you work with an agent, and [PRIVACY.md](PRIVACY.md) says what may be public. The same rules, in English and Persian, are on the page [About](https://arashabadi.github.io/patoq/about.html#join).
 
 A small correction is as welcome as a new lesson. If a rule is hard to follow, send your work anyway and say so. We help.
 
@@ -88,7 +88,7 @@ Code that needs Docker, a cluster or a model key is welcome. The page then says 
 | His words | Where | Rule |
 | --- | --- | --- |
 | His card: the plain words | `notes` in `mirza.json` | one sentence, at most 170 signs, from daily life; then an example. `"section+1"` belongs to the second step |
-| His card: what it is, try it, how to know it is right | `checklist` in `mirza.json` | three short sentences, [written strictly](https://arashabadi.github.io/patoq/contributors.html#clear-words) |
+| His card: what it is, try it, how to know it is right | `checklist` in `mirza.json` | three short sentences, [written strictly](https://arashabadi.github.io/patoq/about.html#clear-words) |
 | His card: a link | `links` in `mirza.json` | one sentence with `[words](terminal.html#section)` or a good page outside. Only where it helps |
 | Jokes | `jokes` in `mirza.json` | kind, short, never about a person or a group |
 | The game of the lesson | `game` in `mirza.json` | about two minutes, only for this lesson, a reason for every answer. The kinds are at the top of `site/scripts/games.js` |

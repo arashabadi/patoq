@@ -75,7 +75,7 @@ format:
 <div class="run"></div><div class="rest three"><a href="learning-map.html"><b><span lang="en">Questions</span><span lang="fa">سوال‌ها</span></b><small><span lang="en">Start from what you want to know</span><span lang="fa">از چیزی که می‌خوای بدونی شروع کن</span></small></a><a href="atlas.html"><b><span lang="en">Words</span><span lang="fa">واژه‌ها</span></b><small><span lang="en">One plain sentence for each</span><span lang="fa">برای هرکدوم یه جمله ساده</span></small></a><a href="additional-resources.html"><b><span lang="en">Library</span><span lang="fa">کتابخونه</span></b><small><span lang="en">Papers, courses, videos</span><span lang="fa">مقاله، دوره، ویدیو</span></small></a></div>
 </section>
 </main>
-<footer><a href="contributors.html"><span lang="en">Contributors</span><span lang="fa">مشارکت‌کننده‌ها</span></a></footer>
+<footer><a href="about.html"><span lang="en">About</span><span lang="fa">درباره</span></a></footer>
 </div>
 <noscript><p><a href="prerequisites.html">Where to begin</a>, <a href="learning-map.html">Questions</a>, <a href="additional-resources.html">Library</a></p></noscript>
 </div><script src="assets/figures.js" defer></script><script src="assets/tips.js" defer></script><script src="assets/nf-figures.js" defer></script><script src="assets/home.js" defer></script>

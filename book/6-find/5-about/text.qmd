@@ -1,6 +1,6 @@
 ---
-name: ["Contributors", "مشارکت‌کننده‌ها"]
-title: "Contributors | مشارکت‌کننده‌ها"
+name: ["About", "درباره"]
+title: "About | درباره"
 toc: false
 number-sections: false
 page-layout: custom
@@ -10,7 +10,15 @@ page-layout: custom
 
 ::::: {.plain .top}
 
-# [The people behind PATOQ]{lang=en} [آدم‌های پشت پاتوق]{lang=fa}
+# [About PATOQ]{lang=en} [درباره پاتوق]{lang=fa}
+
+[PATOQ teaches bioinformatics from zero, in English and Persian, free, to anybody with a phone. AI can write code now, so we do not train you to type. We want to give you what you still need beside it: to understand the idea, to ask the right question, to see when an answer cannot be true, and to know which tool belongs to which problem. A *patoq* is the place you keep coming back to. We hope that this one becomes yours.]{lang=en} [پاتوق بیوانفورماتیک رو از صفر یاد می‌ده؛ رایگان، به فارسی و انگلیسی، برای هر کسی که یه گوشی داره. الان دیگه هوش مصنوعی هم کد می‌زنه، پس نمی‌خوایم تایپ کردن کد رو یادت بدیم. می‌خوایم چیزی رو یاد بگیری که کنارش هنوز لازمت می‌شه: ایده رو بفهمی، سوال درست رو بپرسی، ببینی کی یه جواب نمی‌تونه درست باشه، و بدونی هر ابزار به درد کدوم مسئله می‌خوره. پاتوق جاییه که هی بهش برمی‌گردی. امیدواریم اینجا پاتوق تو هم بشه.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+## [The people behind it]{lang=en} [کیا ساختنش؟]{lang=fa} {#people}
 
 :::::
 
@@ -18,7 +26,7 @@ page-layout: custom
 
 ::::: {#arashabadi .person}
 
-## [Arash]{lang=en} [آرش]{lang=fa}
+### [Arash]{lang=en} [آرش]{lang=fa}
 
 [[Website ↗]{lang=en} [وب‌سایت ↗]{lang=fa}](https://arashabadi.github.io/)
 
@@ -26,7 +34,7 @@ page-layout: custom
 
 ::::: {#h-asadkhanipour .person}
 
-## [Hossein]{lang=en} [حسین]{lang=fa}
+### [Hossein]{lang=en} [حسین]{lang=fa}
 
 [[Website ↗]{lang=en} [وب‌سایت ↗]{lang=fa}](https://h-asadkhanipour.github.io/)
 
@@ -34,11 +42,27 @@ page-layout: custom
 
 ::::: {#hamid .person}
 
-## [Hamid]{lang=en} [حمید]{lang=fa}
+### [Hamid]{lang=en} [حمید]{lang=fa}
 
 :::::
 
 ::::::
+
+::::: {.plain}
+
+### [And all of you]{lang=en} [و همه شما]{lang=fa} {#everyone}
+
+[PATOQ did not grow from code alone. It grew from your questions, answers and ideas on social media, from many people in many places. This book belongs to you too. Thank you.]{lang=en} [پاتوق فقط با کد بزرگ نشد. با سوال‌ها، جواب‌ها و ایده‌های شما توی شبکه‌های اجتماعی بزرگ شد؛ آدم‌های مختلف، از جاهای مختلف. این کتاب مال شما هم هست. ممنونیم.]{lang=fa}
+
+:::::
+
+::::: {.plain}
+
+### [Claude and Codex]{lang=en} [کلاد (Claude) و کدکس (Codex)]{lang=fa} {#ai}
+
+[Two AI assistants are contributors too. [Claude](https://claude.com/product/claude-code), by Anthropic, and [Codex](https://openai.com/codex/), by OpenAI, helped with the code, the pictures and the first drafts of the text. Thank you both. People choose what goes into the book, and people are responsible for its mistakes.]{lang=en} [دو دستیار هوش مصنوعی هم توی این کتاب مشارکت دارن. [کلاد](https://claude.com/product/claude-code) از انتروپیک (Anthropic) و [کدکس](https://openai.com/codex/) از اوپن‌ای‌آی (OpenAI) توی کد، تصویرها و پیش‌نویس متن‌ها کمک کردن. از هر دو ممنونیم. اینکه چی توی کتاب بیاد با آدم‌هاست و مسوولیت اشتباه‌ها هم با آدم‌هاست.]{lang=fa}
+
+:::::
 
 ::::: {.plain}
 
@@ -264,22 +288,6 @@ Read AGENTS.md, then tell me your plan.
 1. [We read your change and perhaps ask a question.]{lang=en} [تغییرت رو می‌خونیم و شاید یه سوال بپرسیم.]{lang=fa}
 2. [When we accept it, the site builds itself again in a few minutes.]{lang=en} [وقتی قبولش کنیم، سایت توی چند دقیقه خودش دوباره ساخته می‌شه.]{lang=fa}
 3. [Your name appears among [the contributors on GitHub](https://github.com/arashabadi/patoq/graphs/contributors), if the email of your commit belongs to your account. GitHub’s private address counts too.]{lang=en} [اسمت بین [مشارکت‌کننده‌های گیت‌هاب](https://github.com/arashabadi/patoq/graphs/contributors) میاد، به شرطی که ایمیل کامیتت مال حساب خودت باشه. ایمیل مخفی گیت‌هاب هم قبوله.]{lang=fa}
-
-:::::
-
-::::: {.plain}
-
-## [And all of you]{lang=en} [و همه شما]{lang=fa} {#everyone}
-
-[PATOQ did not grow from code alone. It grew from your questions, answers and ideas on social media, from many people in many places. This book belongs to you too. Thank you.]{lang=en} [پاتوق فقط با کد بزرگ نشد. با سوال‌ها، جواب‌ها و ایده‌های شما توی شبکه‌های اجتماعی بزرگ شد؛ آدم‌های مختلف، از جاهای مختلف. این کتاب مال شما هم هست. ممنونیم.]{lang=fa}
-
-:::::
-
-::::: {.plain}
-
-## [Claude and Codex]{lang=en} [کلاد (Claude) و کدکس (Codex)]{lang=fa} {#ai}
-
-[Two AI assistants are contributors too. [Claude](https://claude.com/product/claude-code), by Anthropic, and [Codex](https://openai.com/codex/), by OpenAI, helped with the code, the pictures and the first drafts of the text. Thank you both. People choose what goes into the book, and people are responsible for its mistakes.]{lang=en} [دو دستیار هوش مصنوعی هم توی این کتاب مشارکت دارن. [کلاد](https://claude.com/product/claude-code) از انتروپیک (Anthropic) و [کدکس](https://openai.com/codex/) از اوپن‌ای‌آی (OpenAI) توی کد، تصویرها و پیش‌نویس متن‌ها کمک کردن. از هر دو ممنونیم. اینکه چی توی کتاب بیاد با آدم‌هاست و مسوولیت اشتباه‌ها هم با آدم‌هاست.]{lang=fa}
 
 :::::
 

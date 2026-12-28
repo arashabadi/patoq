@@ -38,9 +38,9 @@ def faults():
         found.append(f'CHANGELOG.md begins with {top[1] if top else "nothing"}, the book is {v}')
     elif line and top[2] != line[4]:
         found.append(f'README.md says {line[4]}, CHANGELOG.md says {top[2]}')
-    history = re.search(r'\[\*\*version ([\d.]+)\*\*\]\{lang=en\}[^\n]*\(HEAD, main\)', L.page('contributors').text)
+    history = re.search(r'\[\*\*version ([\d.]+)\*\*\]\{lang=en\}[^\n]*\(HEAD, main\)', L.page('about').text)
     if not history or history[1] != v:
-        found.append(f'the history on the contributors page has (HEAD, main) at {history[1] if history else "nothing"}, the book is {v}')
+        found.append(f'the history on the page About has (HEAD, main) at {history[1] if history else "nothing"}, the book is {v}')
     return found
 
 

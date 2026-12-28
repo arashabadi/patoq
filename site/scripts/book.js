@@ -9,7 +9,7 @@
   const here = location.pathname.split('/').pop() || 'index.html', page = PAGES.find((p) => p[0] === here), both = !!page || !!book;
   const get = (k, v) => { try { return localStorage.getItem(k) || v; } catch { return v; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } };
   // The language: the address says it, /en/ or /fa/. tools/downloads.ts makes both folders. In a local preview there is no folder, so the last choice counts
-  const FOLDER = /\/(en|fa)\/([\w-]+\.html)?$/, ROOT = window.PATOQ_ROOT || ''; let lang = (location.pathname.match(FOLDER)?.[1] || get('patoq-lang', 'en')) === 'fa' ? 'fa' : 'en', theme = get('patoq-theme', 'night') === 'day' ? 'day' : 'night';
+  const FOLDER = /\/(en|fa)\/([\w-]+\.html)?$/, ROOT = window.PATOQ_ROOT || ''; let lang = (location.pathname.match(FOLDER)?.[1] || get('patoq-lang', 'en')) === 'fa' ? 'fa' : 'en', theme = get('patoq-colours', 'night') === 'day' ? 'day' : 'night';
   const tr = (en, fa) => lang === 'fa' ? fa : en, name = (p) => p[lang === 'fa' ? 2 : 1], own = (what) => $(`#sp-${what}, #ot-${what}`);
 
   // The address follows the language, on the same page and at the same place. Both folders are equally deep, so relative links stay right
@@ -32,7 +32,7 @@
   document.querySelectorAll('#home .open-words h1 > span').forEach((e) => e.insertAdjacentHTML('beforeend', ` ${edition(e.lang)}`));
   const SIZES = [['small', 'Small', 'کوچیک'], ['medium', 'Medium', 'متوسط'], ['large', 'Large', 'بزرگ']];
   function drawHead() {
-    const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`, pages = [['learning-map.html', tr('Questions', 'سوال‌ها')], ['additional-resources.html', tr('Library', 'کتابخونه')], ['contributors.html', tr('Contributors', 'مشارکت‌کننده‌ها')]].map(([to, text]) => link(to, text, here === to)).join('');
+    const link = (href, text, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`, pages = [['learning-map.html', tr('Questions', 'سوال‌ها')], ['additional-resources.html', tr('Library', 'کتابخونه')], ['about.html', tr('About', 'درباره')]].map(([to, text]) => link(to, text, here === to)).join('');
     const sizeButtons = SIZES.map(([k, en, fa]) => `<button type="button" data-size-to="${k}" aria-pressed="${html.dataset.size === k}"><b>${tr('A', 'آ')}</b>${tr(en, fa)}</button>`).join('');
     head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr'; const dayNight = theme === 'night' ? tr('Light colours', 'رنگ روشن') : tr('Dark colours', 'رنگ تاریک');
     head.innerHTML = `<a class="bk-brand" href="index.html" aria-label="${tr('PATOQ, home', 'پاتوق، خونه')}"><b lang="fa">پاتوق</b><span>PATOQ</span>${edition(lang)}</a>
@@ -54,7 +54,7 @@
     const b = e.target.closest('button'); if (!b) return;
     if ('sizeMenu' in b.dataset) sizes($('.bk-size', head).hidden); if (b.dataset.sizeTo) resize(b.dataset.sizeTo); if ('menu' in b.dataset) menu($('.bk-menu', head).hidden);
     if ('contents' in b.dataset) { menu(false); openContents(b.closest('.bk-menu') ? $('[data-menu]', head) : b); } if ('find' in b.dataset) openContents(b, true);
-    if ('themeSwitch' in b.dataset) { const inside = !!b.closest('.bk-menu'), mine = own('theme'); if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } menu(inside); $(`${inside ? '.bk-menu' : '.bk-tools'} [data-theme-switch]`, head).focus({ preventScroll: true }); }
+    if ('themeSwitch' in b.dataset) { const inside = !!b.closest('.bk-menu'), mine = own('theme'); put('patoq-colours', theme === 'night' ? 'day' : 'night'); /* dark for everybody. Only this press changes it */ if (mine) mine.click(); else { theme = theme === 'night' ? 'day' : 'night'; sync(); } menu(inside); $(`${inside ? '.bk-menu' : '.bk-tools'} [data-theme-switch]`, head).focus({ preventScroll: true }); }
     if ('language' in b.dataset) { const mine = own('language'); if (mine) mine.click(); else { lang = lang === 'fa' ? 'en' : 'fa'; sync(); } $('[data-language]', head).focus({ preventScroll: true }); }
   });
 
@@ -117,7 +117,7 @@
     if (!next.isConnected) return; const i = PAGES.indexOf(page), a = PAGES[i - 1], b = PAGES[(i + 1) % PAGES.length];
     next.lang = lang; next.dir = lang === 'fa' ? 'rtl' : 'ltr'; next.setAttribute('aria-label', tr('Next page', 'صفحه بعد'));
     const file = page[0].replace('.html', '-' + lang), full = 'patoq-' + lang, get = (f, type) => `<a href="${ROOT}downloads/${f}.${type}" download>${type === 'md' ? 'Markdown' : 'PDF'}</a>`; // made by tools/downloads.ts
-    const keep = ['suggest.html', 'contributors.html'].includes(here) ? '' : `<p class="bk-files">${tr('Keep this page', 'این صفحه رو نگه دار')}: ${get(file, 'pdf')} ${get(file, 'md')} <span>${tr('The whole book', 'کل کتاب')}: ${get(full, 'pdf')} ${get(full, 'md')}</span> <a href="${GITHUB}/edit/main/${page[4]}/text.qmd">${tr('Edit on GitHub', 'ویرایش توی گیت‌هاب')}</a> <a href="contributors.html#history">${tr('Version', 'نسخه')} ${$('meta[name="patoq-version"]')?.content || ''}</a></p>`;
+    const keep = ['suggest.html', 'about.html'].includes(here) ? '' : `<p class="bk-files">${tr('Keep this page', 'این صفحه رو نگه دار')}: ${get(file, 'pdf')} ${get(file, 'md')} <span>${tr('The whole book', 'کل کتاب')}: ${get(full, 'pdf')} ${get(full, 'md')}</span> <a href="${GITHUB}/edit/main/${page[4]}/text.qmd">${tr('Edit on GitHub', 'ویرایش توی گیت‌هاب')}</a> <a href="contributors.html#history">${tr('Version', 'نسخه')} ${$('meta[name="patoq-version"]')?.content || ''}</a></p>`;
     next.innerHTML = `<a href="${a[0]}"><small>${tr('Before', 'قبلی')}</small>${name(a)}</a><a href="${b[0]}"><small>${tr('Next', 'بعدی')}</small>${name(b)}</a>${['suggest.html', 'learning-map.html'].includes(here) ? '' : `<p><a href="learning-map.html?from=${here}#ask">${tr('Something wrong or missing? Tell us', 'چیزی اشتباهه یا کمه؟ بهمون بگو')}</a></p>`}${keep}`;
   }
 
@@ -144,7 +144,7 @@
   /* The lessons and the header always agree */
   function sync() {
     if (book && !plain && here !== 'index.html') { lang = book.lang === 'fa' ? 'fa' : 'en'; theme = book.dataset.theme === 'day' ? 'day' : 'night'; }
-    html.dataset.theme = theme; put('patoq-theme', theme); address(); if (both) { html.lang = lang; html.dir = lang === 'fa' ? 'rtl' : 'ltr'; if (book?.classList.contains('lesson') && book.lang !== lang) { book.lang = lang; book.dir = html.dir; } }
+    html.dataset.theme = theme; address(); if (both) { html.lang = lang; html.dir = lang === 'fa' ? 'rtl' : 'ltr'; if (book?.classList.contains('lesson') && book.lang !== lang) { book.lang = lang; book.dir = html.dir; } }
     $('meta[name="theme-color"]')?.setAttribute('content', theme === 'day' ? '#e8e3d8' : '#0b0b0c');
     drawHead(); where(); around(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
   }

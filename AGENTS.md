@@ -55,7 +55,7 @@ When two good things pull against each other, the first one wins:
 6. **Both languages are originals.** The Persian is how a friend would say it, not a translation.
 7. **Fewer things.** Before you add a button, a page or a file, try to remove one.
 
-**The look** is calm and grown-up: a dark ground, warm white, gold, lapis and garden water, orange only for Mirza. Few buttons, large enough for a thumb. Pictures come from daily life and from the art and gardens of old Iran, with respect: no jokes and no characters on tombs or holy places. No symbols of religion or politics. The typeface and the photograph of the first page stay as they are.
+**The look** is calm and grown-up. Every page opens dark, for everybody and by any link. It is light only for a reader who pressed that button. A dark ground, warm white, gold, lapis and garden water, orange only for Mirza. Few buttons, large enough for a thumb. Pictures come from daily life and from the art and gardens of old Iran, with respect: no jokes and no characters on tombs or holy places. No symbols of religion or politics. The typeface and the photograph of the first page stay as they are.
 
 **Examples** come from ordinary life today, in both languages: a kitchen, a bus, a school bag, a shared fridge, moving house. They need no knowledge of Iran or of history, and they do not have to fit the theme. The old Persian world lives in how the book looks and feels (its colours, gardens, home page and name), not in what an example is about.
 
@@ -147,7 +147,7 @@ One number, one line: `patoq-version` in `site/book-head.html`. The pages and th
 - A contributor never touches the number. The maintainer does it when merging, in one commit:
   1. `python3 tools/version.py 1.4.1`: writes the number into `site/book-head.html` and `README.md`, then `tools/read.py --write-map`.
   2. `CHANGELOG.md`: the date, and what changes for the reader first, for contributors second. Plain sentences, no names of private things.
-  3. `book/6-find/5-contributors/text.qmd`, “History”: the same in a few lines, in both languages, with both calendars. `(HEAD, main)` moves up to the new entry. `(origin)` stays at 1.2.0, the base of the present book.
+  3. `book/6-find/5-about/text.qmd`, “History”: the same in a few lines, in both languages, with both calendars. `(HEAD, main)` moves up to the new entry. `(origin)` stays at 1.2.0, the base of the present book.
   4. `tools/build.sh`, `tools/check.sh`, commit with the number in the title.
 - After the push, look at the three runs on GitHub and at the live page, and tell the person what you saw.
 

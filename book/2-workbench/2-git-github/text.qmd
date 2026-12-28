@@ -197,7 +197,7 @@ page-layout: custom
 5. [**Review.** People comment on single lines. Tests run by themselves. You push more commits, and the pull request grows with them.]{lang=en} [**بازبینی.** بقیه روی تک‌تک خط‌ها نظر می‌دن. آزمایش‌ها خودشون اجرا می‌شن. تو ثبت‌های تازه می‌فرستی و به همون پول ریکوئست اضافه می‌شن.]{lang=fa}
 6. [**Merge,** then delete the branch. The history stays.]{lang=en} [**ادغام کن** و بعد شاخه رو پاک کن. تاریخچه می‌مونه.]{lang=fa}
 
-[A pull request is also useful when you work alone: it is the moment when you read your own work once with fresh eyes. You can practise with this book. Every page has the link “Edit on GitHub” at its end, and [here is how](contributors.qmd#join).]{lang=en} [پول ریکوئست حتی وقتی تنهایی هم به درد می‌خوره: همون لحظه‌ایه که کارت رو یه بار با چشم تازه می‌خونی. می‌تونی با همین کتاب تمرین کنی. ته هر صفحه لینک «ویرایش توی گیت‌هاب» هست و [اینجا گفتیم چطوری](contributors.qmd#join).]{lang=fa}
+[A pull request is also useful when you work alone: it is the moment when you read your own work once with fresh eyes. You can practise with this book. Every page has the link “Edit on GitHub” at its end, and [here is how](about.qmd#join).]{lang=en} [پول ریکوئست حتی وقتی تنهایی هم به درد می‌خوره: همون لحظه‌ایه که کارت رو یه بار با چشم تازه می‌خونی. می‌تونی با همین کتاب تمرین کنی. ته هر صفحه لینک «ویرایش توی گیت‌هاب» هست و [اینجا گفتیم چطوری](about.qmd#join).]{lang=fa}
 
 :::::
 

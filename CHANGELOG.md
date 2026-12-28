@@ -1,6 +1,6 @@
 # What changed
 
-The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
+The same history, in English and Persian, is at the end of the page [About](https://arashabadi.github.io/patoq/about.html#history).
 
 ## 1.7.0, 27 December 2026
 

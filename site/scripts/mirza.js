@@ -85,14 +85,14 @@ addEventListener('DOMContentLoaded', () => {
   function rich(text) {
     const out = [], [name, wiki, title] = COUSIN[fa() ? 'fa' : 'en']; let at = 0; const plain = (s) => { if (s) out.push(window.keepLatin(s)); }; text = String(text);
     if (!text.includes('](') && text.includes(name)) text = text.replace(name, `[${name}](${wiki})`);
-    for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) { plain(text.slice(at, m.index)); at = m.index + m[0].length; const a = document.createElement('a'); a.href = m[2]; a.textContent = m[1]; if (/^https:/.test(m[2])) { a.target = '_blank'; a.rel = 'noopener'; a.className = 'out'; if (m[2] === wiki) a.title = title; } out.push(a); }
+    for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) { plain(text.slice(at, m.index)); at = m.index + m[0].length; const a = document.createElement('a'); a.href = m[2]; a.textContent = m[1]; if (/^https:/.test(m[2])) { a.target = '_blank'; a.rel = 'noopener'; a.className = 'out'; if (m[2] === wiki) { a.title = title; a.classList.add('big'); } } out.push(a); }
     plain(text.slice(at)); return out;
   }
   const key = (text, run, cls = 'do') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = text; b.onclick = (e) => { e.stopPropagation(); run(b); }; return b; };
   function talk(kind, content, { keys = [], stay = 0 } = {}) {
     if (me.game && kind !== 'quiz' || voice && RANK[voice.kind] > RANK[kind]) return false;
     if (voice?.kind === 'read' && kind !== 'read') release(); clearTimeout(timer); const fresh = voice?.kind !== kind; voice = { kind, y: scrollY }; if (kind !== 'card') idle_();
-    say.className = 'mz-say on'; say.dataset.kind = kind; say.style.width = say.style.maxWidth = ''; sizes = null; words.replaceChildren(...(Array.isArray(content) ? content : rich(content))); words.scrollTop = 0; if (kind !== 'read' || fresh) picks.replaceChildren(...keys);
+    say.className = 'mz-say on'; say.dataset.kind = kind; say.style.width = say.style.maxWidth = ''; sizes = null; words.replaceChildren(...(Array.isArray(content) ? content : rich(content))); [...words.querySelectorAll('a.big')].slice(1).forEach((a) => a.replaceWith(a.textContent)); words.scrollTop = 0; if (kind !== 'read' || fresh) picks.replaceChildren(...keys);
     place(); if (stay) timer = setTimeout(function end() { if (say.matches(':hover, :focus-within')) { timer = setTimeout(end, 1500); return; } hush(kind); }, stay); return true;
   }
   function release() { const f = follow; follow = null; f?.off(); hero.dataset.face === 'read' && feel(''); }
@@ -118,7 +118,11 @@ addEventListener('DOMContentLoaded', () => {
     if (!r) return; const a = top(), b = foot(), d = r.bottom > b ? Math.min(r.bottom - b, r.top - a) : r.top < a ? r.top - a : 0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: still ? 'instant' : 'smooth' });
   }
   function place() { // beside him and on his line, on the side with more room. On a small screen book.css puts his words right above the bar
-    if (!voice || FLOW.matches && !home) return; const kind = voice.kind, gap = size / 2 + 13, right = me.x < W / 2, room = Math.min(kind === 'read' ? 700 : kind === 'card' ? 760 : kind === 'quiz' ? 460 : 680, Math.round(Math.max(120, (right ? W - me.x : me.x) - gap - 12)));
+    if (!voice || FLOW.matches && !home) return;
+    if (FLOW.matches && voice.kind === 'card') { // the first page on a phone: a card is too long to stand beside him, so it stands above him
+      say.style.maxWidth = say.style.width = W - 24 + 'px'; say.dataset.side = 'over'; say.style.transform = `translate3d(12px,${Math.max(top(), floor - size - 14 - say.offsetHeight).toFixed(1)}px,0)`; return;
+    }
+    const kind = voice.kind, gap = size / 2 + 13, right = me.x < W / 2, room = Math.min(kind === 'read' ? 700 : kind === 'card' ? 760 : kind === 'quiz' ? 460 : 680, Math.round(Math.max(120, (right ? W - me.x : me.x) - gap - 12)));
     if (!sizes || Math.abs(room - sizes.room) > 1 && (room < sizes.w || sizes.h > 44)) { say.style.maxWidth = room + 'px'; say.style.width = kind === 'read' ? room + 'px' : ''; sizes = { w: say.offsetWidth, h: say.offsetHeight, room }; } const { w, h } = sizes;
     say.dataset.side = right ? 'right' : 'left'; say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${(floor - 6 - h - Math.max(0, (lane - 8 - h) / 2)).toFixed(1)}px,0)`;
   }

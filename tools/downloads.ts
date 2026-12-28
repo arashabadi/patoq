@@ -22,7 +22,7 @@ const VERSION = read('assets/book-head.html').match(/patoq-version" content="([^
 const window = { PRINTED: true, matchMedia: () => ({ matches: true }) }; // PRINTED: figures leave out the slider
 const run = (file) => new Function('window', 'document', 'matchMedia', read(file))(window, { documentElement: { lang: 'en' }, querySelector: () => null, querySelectorAll: () => [] }, window.matchMedia);
 for (const file of ['ltr', 'figures', 'tips', 'nf-figures', 'spatial-figures', 'code-figures', 'code-traces', 'box-figures', 'nf-labs', 'shell-labs', 'brief', 'simple']) run(`assets/${file}.js`);
-const book = read('assets/book.js'), PAGES = [...book.slice(book.indexOf('const PAGES'), book.indexOf('const GROUPS')).matchAll(/\['([\w-]+)\.html', '([^']+)', '([^']+)'/g)].map(([, id, en, fa]) => ({ id, en, fa })).filter((p) => !['index', 'suggest', 'contributors'].includes(p.id));
+const book = read('assets/book.js'), PAGES = [...book.slice(book.indexOf('const PAGES'), book.indexOf('const GROUPS')).matchAll(/\['([\w-]+)\.html', '([^']+)', '([^']+)'/g)].map(([, id, en, fa]) => ({ id, en, fa })).filter((p) => !['index', 'suggest', 'about'].includes(p.id));
 
 /* ---------- Pictures: the colours of the day theme, without CSS variables ---------- */
 const COLORS = {}; for (const block of [...read('assets/book.css').matchAll(/(?::root|html\[data-theme='day'\])\s*\{([^}]*)\}/g)].sort((a, b) => a[0].startsWith('html') - b[0].startsWith('html'))) for (const [, name, value] of block[1].matchAll(/(--[\w-]+):\s*(#[0-9a-f]{3,8})/g)) COLORS[name] = value;
@@ -152,7 +152,7 @@ function sections(p, blocks) {
 /* ---------- Do it ---------- */
 try { Deno.removeSync(DIR, { recursive: true }); } catch { /* first time */ } Deno.mkdirSync(DIR + '/figures', { recursive: true });
 await pool(PAGES.map((p) => async () => { p.tree = await parse(read(p.id + '.qmd'), 'markdown'); }));
-const whole = { en: [], fa: [] }, find = { en: [], fa: [] }, EXTRA = [{ id: 'contributors' }, { id: 'suggest' }];
+const whole = { en: [], fa: [] }, find = { en: [], fa: [] }, EXTRA = [{ id: 'about' }, { id: 'suggest' }];
 await pool(EXTRA.map((p) => async () => { p.tree = await parse(read(p.id + '.qmd'), 'markdown'); }));
 await pool(PAGES.flatMap((p, i) => LANGS.map((lang) => async () => {
   const blocks = await page(p, lang); find[lang][i] = sections(p, blocks); const api = p.tree['pandoc-api-version'], [md, typ] = await Promise.all([write(blocks, 'gfm', api), write(blocks, 'typst', api)]), first = md.match(/^# (.*)$/m)?.[1] || p[lang];
