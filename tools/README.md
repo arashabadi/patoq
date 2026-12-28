@@ -24,6 +24,7 @@ GitHub does the same after every push to `main` and publishes the result.
 | `check.sh` | all the checks. `--quick` runs only those that need a few seconds |
 | `notebooks.py` | makes `notebooks/` from the code. `--take terminal` brings an edited notebook back into its lesson |
 | `check-notebooks.py` | runs the notebooks. `--save` keeps what they print, `--try` runs the experiments |
+| `new-lesson.py` | makes the folder of a new lesson, with every file it needs |
 | `version.py` | shows, raises or checks the version of the book |
 | `check-code.sh` | runs the files of code one by one, without notebooks |
 | `check-lessons.py` | does every lesson have its parts, and is nothing private in the repository? |
@@ -65,4 +66,4 @@ tools/build.sh && tools/check.sh
 | --- | --- | --- |
 | `check.yml` | every push and pull request | the quick checks |
 | `notebooks.yml` | when code or experiments changed | runs all notebooks and all experiments on Linux |
-| `render-book.yml` | every push and pull request | builds the book, and publishes it from `main` |
+| `render-book.yml` | every push and pull request | builds the book, and publishes it from `main` into the branch `gh-pages`. That branch holds only the site of today, so nobody works in it |

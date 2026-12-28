@@ -1,6 +1,6 @@
 # The book
 
-**Version 1.4.1**
+**Version 1.4.2**
 
 One folder for each part, one for each lesson, in reading order. The name after the number is the address on the web: `2-workbench/1-terminal` is <https://arashabadi.github.io/patoq/en/terminal.html>. This page is written by `tools/read.py --write-map`.
 
@@ -75,6 +75,6 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | [`2-atlas`](6-find/2-atlas/text.qmd) | Words · واژه‌ها | 1.2k |  |
 | [`3-additional-resources`](6-find/3-additional-resources/text.qmd) | Library · کتابخونه | 5.5k | first-steps, persian-resources, courses, videos, biology-and-drawing, single-cells, genes-and-rna, molecules, python, r-and-statistics, lists, book-papers |
 | [`4-suggest`](6-find/4-suggest/text.qmd) | First time on GitHub · اولین بار توی گیت‌هاب | 0.3k | first-time, a-good-issue |
-| [`5-contributors`](6-find/5-contributors/text.qmd) | Contributors · مشارکت‌کننده‌ها | 3.6k | join, everyone, ai, clear-words, history |
+| [`5-contributors`](6-find/5-contributors/text.qmd) | Contributors · مشارکت‌کننده‌ها | 4.0k | join, everyone, ai, clear-words, history |
 
 The whole book in English is about 65k tokens. On the web it is one file, with the code: <https://arashabadi.github.io/patoq/downloads/patoq-en.md>.

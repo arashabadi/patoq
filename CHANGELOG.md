@@ -2,6 +2,12 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.4.2, 27 December 2026
+
+- The contributors page explains how to add a lesson, how Mirza thinks, how to name a branch, and which files a tool writes.
+- `tools/new-lesson.py` makes the folder of a new lesson with every file it needs. The check finds a TODO that nobody filled in.
+- The branch `gh-pages` holds only the site of today.
+
 ## 1.4.1, 27 December 2026
 
 - The first lines of README.md say which version a copy was made from, so a fork shows it at once. `tools/version.py` raises the number, and `tools/check.sh` finds a place that says another one.

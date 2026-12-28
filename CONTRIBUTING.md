@@ -36,7 +36,13 @@ All of it lies in one folder, [`book/<part>/<number>-<address>/`](book/):
 | `experiments.json` | what the reader changes at the end |
 | `results.json` | what the code printed. A tool writes it |
 
-A new lesson is a new folder with the next number in its part, and a card on the home page. The contents, the search, the downloads and the notebook find it by themselves. The part after the number is the address on the web: choose it well, because it never changes.
+A new lesson is a new folder with the next number in its part, and a card on the home page. This makes the folder, with every file it needs and a TODO where you write:
+
+```bash
+python3 tools/new-lesson.py 4-fields single-cell "Single cells" "سلول به سلول"
+```
+
+ The contents, the search, the downloads and the notebook find it by themselves. The part after the number is the address on the web: choose it well, because it never changes.
 
 On a phone these five stand under each other and nothing is pinned to the screen. On a computer the picture stands beside the text, and Mirza's words beside the code.
 
@@ -85,7 +91,9 @@ Code that needs Docker, a cluster or a model key is welcome. The page then says 
 | Jokes | `jokes` in `mirza.json` | kind, short, never about a person or a group |
 | What each line of code does (Persian) | `explain.json` | at most 95 signs; `tools/check-explain.py --add` writes the empty lines for you |
 
-Words that fit every lesson are in `book/shared/`. He explains. He never replaces the correct text, and he never moves while the reader scrolls.
+Words that fit every lesson are in `book/shared/`. **He teaches a way of thinking, not only a word.** Begin with a decision from a real project: what do we want to find out, what was measured, which comparison answers it? Let the reader guess, change one thing, and say which result would change our mind.
+
+He explains. He never replaces the correct text, and he never moves while the reader scrolls.
 
 ## Words
 

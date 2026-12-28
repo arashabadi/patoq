@@ -9,7 +9,7 @@ It reads only text, so it takes a second and needs nothing but Python. It finds
   - code that we can run but that has no saved output,
   - a note of Mirza without its section, or one that is too long,
   - lessons that do not count 1, 2, 3 in their part, or two with the same address,
-  - text in only one language, and Persian with vowel marks,
+  - text in only one language, Persian with vowel marks, and a TODO that nobody filled in,
   - a path, an address or a key from somebody's computer, and a link to a channel that is not in the list of PRIVACY.md.
 """
 import os
@@ -94,6 +94,9 @@ for page in L.PAGES:
     en, fa = len(re.findall(r'lang=en\}', text)), len(re.findall(r'lang=fa\}', text))
     if en != fa:
         fault(where, f'{en} English texts and {fa} Persian ones')
+for file in (f for p in L.LESSONS for f in p.folder.rglob('*')):
+    if file.is_file() and file.suffix in ('.qmd', '.json', '.py', '.sh', '.nf') and re.search(r'\bTODO\b', file.read_text()):
+        fault(file.relative_to(ROOT), 'a TODO is left')
 for part in L.PARTS:
     numbers = [L.number(p.folder) for p in L.PAGES if p.part == part]
     if numbers != list(range(1, len(numbers) + 1)):

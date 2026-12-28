@@ -80,7 +80,7 @@ page-layout: custom
 
 [A piece of code, a lesson, an exercise or an interactive picture. Tell us the idea first, so two people do not do the same work.]{lang=en} [یه تکه کد، یه درس، یه تمرین یا یه شکل تعاملی. اول ایده‌ات رو بگو که دو نفر یه کار رو نکنن.]{lang=fa}
 
-[[Tell us the idea](https://github.com/arashabadi/patoq/issues/new/choose)]{lang=en} [[ایده‌ات رو بگو](https://github.com/arashabadi/patoq/issues/new/choose)]{lang=fa} · [[Code? Use a notebook](#notebooks)]{lang=en} [[کده؟ با نوت‌بوک بنویس](#notebooks)]{lang=fa} · [[Text or pictures? The steps](#own-computer)]{lang=en} [[متن یا شکله؟ قدم‌ها](#own-computer)]{lang=fa}
+[[Tell us the idea](https://github.com/arashabadi/patoq/issues/new/choose)]{lang=en} [[ایده‌ات رو بگو](https://github.com/arashabadi/patoq/issues/new/choose)]{lang=fa} · [[A new lesson](#new-lesson)]{lang=en} [[درس تازه](#new-lesson)]{lang=fa} · [[Code](#notebooks)]{lang=en} [[کد](#notebooks)]{lang=fa} · [[Text or pictures? The steps](#own-computer)]{lang=en} [[متن یا شکله؟ قدم‌ها](#own-computer)]{lang=fa}
 
 :::
 
@@ -103,6 +103,27 @@ page-layout: custom
 5. [**What it printed** when we ran it.]{lang=en} [**خروجی واقعی**، وقتی خودمون اجراش کردیم.]{lang=fa}
 
 [The lesson ends with its notebook and with experiments: change a line, guess, run, compare.]{lang=en} [آخر درس نوت‌بوکشه با چند تا دستکاری: یه خط رو عوض کن، حدس بزن، اجرا کن، مقایسه کن.]{lang=fa}
+
+### [How Mirza thinks]{lang=en} [میرزا چطور فکر می‌کنه؟]{lang=fa} {#mirza-thinks}
+
+[He teaches a way of thinking, not only a word. When you write for him:]{lang=en} [اون فقط یه کلمه یاد نمی‌ده، راه فکر کردن رو یاد می‌ده. وقتی براش می‌نویسی:]{lang=fa}
+
+- [**Begin with a real decision.** What do we want to find out, what was measured, and which comparison answers it?]{lang=en} [**از یه تصمیم واقعی شروع کن.** چی رو می‌خوایم بفهمیم، چی اندازه گرفته شده و کدوم مقایسه جوابش رو می‌ده؟]{lang=fa}
+- [**Guess first.** Change one thing, run it, and say which result would change our mind.]{lang=en} [**اول حدس بزن.** یه چیز رو عوض کن، اجراش کن و بگو کدوم نتیجه نظرمون رو عوض می‌کنه.]{lang=fa}
+- [**Check the agent.** Look at its code, its settings and the control run, and compare them with the question.]{lang=en} [**ایجنت رو بررسی کن.** کدش، تنظیم‌هاش و اجرای شاهد رو ببین و با سوال اصلی مقایسه کن.]{lang=fa}
+- [**Keep the reason.** The decision, why we made it and the evidence stay beside the analysis, so another person can go on.]{lang=en} [**دلیلش رو نگه دار.** تصمیم، دلیلش و شاهدش کنار تحلیل بمونن تا یکی دیگه بتونه ادامه بده.]{lang=fa}
+
+### [Add a lesson]{lang=en} [یه درس تازه اضافه کن]{lang=fa} {#new-lesson}
+
+1. [**Agree on it** in an issue: what will the reader be able to do afterwards?]{lang=en} [توی یه ایشو **هماهنگ کن**: خواننده بعدش چه کاری بلد می‌شه؟]{lang=fa}
+2. [**Make the folder.** You give the part, the address on the web and the two names:]{lang=en} [**پوشه‌اش رو بساز.** بخش، نشونی وب و دو تا اسمش رو می‌دی:]{lang=fa}
+
+    ```bash
+    python3 tools/new-lesson.py 4-fields single-cell "Single cells" "سلول به سلول"
+    ```
+
+3. [**Fill it in.** Every place to write says TODO. The address never changes afterwards, so choose it well.]{lang=en} [**پرش کن.** هر جا باید چیزی بنویسی نوشته TODO. نشونی بعدا عوض نمی‌شه، پس خوب انتخابش کن.]{lang=fa}
+4. [**Put a card** on the home page. The contents, the search, the PDF and the notebook find the lesson by themselves.]{lang=en} [توی صفحه اول **یه کارت بذار**. فهرست، جستجو، PDF و نوت‌بوک خودشون درس رو پیدا می‌کنن.]{lang=fa}
 
 ### [How we write code]{lang=en} [کد رو چطور می‌نویسیم؟]{lang=fa} {#notebooks}
 
@@ -147,6 +168,8 @@ page-layout: custom
 - [**`tools/`:** what builds and checks the book.]{lang=en} [**`tools/`:** ابزارهایی که کتاب رو می‌سازن و بررسی می‌کنن.]{lang=fa}
 - [**`notebooks/`:** one for each lesson, for Colab. A tool makes them from the code.]{lang=en} [**`notebooks/`:** برای هر درس یکی، برای کولب. یه ابزار از روی کدها می‌سازدشون.]{lang=fa}
 
+[**Tools write these, so leave them alone:** `notebooks/`, `results.json`, `book/README.md` and the branch `gh-pages`.]{lang=en} [**این‌ها رو ابزارها می‌نویسن، پس دستی عوضشون نکن:** `notebooks/`، `results.json`، `book/README.md` و شاخه `gh-pages`.]{lang=fa}
+
 [Click on a folder on GitHub: each one explains itself. [Start with `book/`](https://github.com/arashabadi/patoq/tree/main/book).]{lang=en} [توی گیت‌هاب روی پوشه‌ها بزن، هرکدوم خودش رو توضیح می‌ده. [از `book/` شروع کن](https://github.com/arashabadi/patoq/tree/main/book).]{lang=fa}
 
 [All the rules in one place: [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md). For AI agents: [AGENTS.md](https://github.com/arashabadi/patoq/blob/main/AGENTS.md). For your computer: [tools/README.md](https://github.com/arashabadi/patoq/blob/main/tools/README.md).]{lang=en} [همه قانون‌ها یه‌جا: [CONTRIBUTING.md](https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md). برای ایجنت‌های هوش مصنوعی: [AGENTS.md](https://github.com/arashabadi/patoq/blob/main/AGENTS.md). برای کامپیوتر خودت: [tools/README.md](https://github.com/arashabadi/patoq/blob/main/tools/README.md).]{lang=fa}
@@ -158,7 +181,7 @@ page-layout: custom
     ```bash
     git clone https://github.com/YOUR-NAME/patoq.git
     cd patoq
-    git switch -c my-change
+    git switch -c fix/my-change
     tools/preview.sh
     ```
 
@@ -200,8 +223,11 @@ Read AGENTS.md, then tell me your plan.
 
 ### [Fresh work is merged fast]{lang=en} [کار تازه، زود مرج می‌شه]{lang=fa} {#fresh}
 
+- [**Which version is your copy?** The first lines of its README say it. If it is older than ours, bring it up to date first.]{lang=en} [**نسخه‌ات کدومه؟** خط‌های اول README می‌گن. اگه از مال ما قدیمی‌تره، اول به‌روزش کن.]{lang=fa}
 - [The book moves quickly. Press “Sync fork” before you begin, and again before you open the pull request.]{lang=en} [کتاب سریع جلو می‌ره. قبل از شروع، و یه بار هم قبل از پول ریکوئست، توی گیت‌هاب Sync fork رو بزن.]{lang=fa}
 - [One pull request, one section. Open it early as a draft, so nobody builds the same thing.]{lang=en} [هر پول ریکوئست، یه بخش. زود و به شکل پیش‌نویس (draft) بازش کن تا دو نفر یه کار رو نکنن.]{lang=fa}
+- [**Name the branch after the work:** `lesson/…`, `fix/…`, `site/…`, and `try/…` for an idea nobody has agreed on yet. Small things that nobody keeps go into `tmp/`, which Git ignores.]{lang=en} [**اسم شاخه، اسم کار باشه:** `lesson/…`، `fix/…`، `site/…`، و `try/…` برای ایده‌ای که هنوز سرش توافق نکردیم. خرده‌کارهای دورریختنی می‌رن توی `tmp/` که گیت نادیده‌اش می‌گیره.]{lang=fa}
+- [Leave the version number to us. We raise it when we merge.]{lang=en} [به شماره نسخه دست نزن. موقع مرج خودمون عوضش می‌کنیم.]{lang=fa}
 - [Your copy is already old? Send it anyway. We carry it over, and your name with it.]{lang=en} [نسخه‌ات قدیمی شده؟ باز هم بفرستش. خودمون می‌بریمش روی نسخه تازه، با اسم خودت.]{lang=fa}
 
 ### [What happens next]{lang=en} [بعدش چی می‌شه؟]{lang=fa} {#next}
@@ -281,7 +307,17 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.4.1**]{lang=en} [**نسخه ۱.۴.۱**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.4.2**]{lang=en} [**نسخه ۱.۴.۲**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
+
+- [A guide for a new lesson, with a tool that makes its folder, and a page on how Mirza thinks.]{lang=en} [راهنمای درس تازه با ابزاری که پوشه‌اش رو می‌سازه، و اینکه میرزا چطور فکر می‌کنه.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.4.1**]{lang=en} [**نسخه ۱.۴.۱**]{lang=fa}
 
 [Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
 
