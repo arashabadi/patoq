@@ -12,6 +12,7 @@ cd "$(dirname "$0")/.."
 root=$PWD
 envs=$root/.dev/envs
 run=$root/.dev/run
+rlib=$root/.dev/rlib   # R packages for the lessons: see tools/README.md
 only=${1:-}
 mkdir -p "$run"
 
@@ -47,7 +48,8 @@ single() { # file, name
         out=$(cd "$work" && nice -n 15 "$py" "$root/$file" 2>&1); code=$? ;;
     *.R)
         command -v R > /dev/null || { no "$name" "no R on this computer"; return; }
-        out=$(cd "$work" && nice -n 15 R --no-echo --vanilla < "$root/$file" 2>&1); code=$? ;;
+        needs "$file" "library(anndataR)\|library(SeuratObject)" && [ ! -d "$rlib" ] && { no "$name" "no R packages in .dev/rlib"; return; }
+        out=$(cd "$work" && R_LIBS=$rlib nice -n 15 R --no-echo --vanilla < "$root/$file" 2>&1); code=$? ;;
     *.sh)
         needs "$file" docker && { no "$name" "needs Docker"; return; }
         needs "$file" "sbatch\|SBATCH" && { no "$name" "needs a cluster"; return; }

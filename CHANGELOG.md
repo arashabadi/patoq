@@ -2,6 +2,13 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.6.0, 27 December 2026
+
+- A new lesson in “Your workbench”: [Boxes for single-cell data](https://arashabadi.github.io/patoq/data-structures.html). Every drawer of AnnData, MuData, SpatialData and Seurat, how they answer to each other, the versions of December 2026, and the old lines that AI agents still write.
+- Its pictures are in `site/figures/box-figures.js`.
+- The Python of the book is now 3.13, with NumPy 2.4, pandas 2.3, Scanpy 1.13 and anndata 0.14. The numbers in the older lessons stayed the same.
+- Notebooks can install R packages. On your own computer they are in `.dev/rlib`; tools/README.md says how.
+
 ## 1.5.1, 27 December 2026
 
 - After a reader changes the language with the button, every link on the page opens in that language. Before this, many links kept the language in which the page was opened. The page check now tests it.

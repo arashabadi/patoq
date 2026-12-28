@@ -1,0 +1,249 @@
+{
+ "notes": {
+  "ten-drawers": {
+   "en": [
+    "A drawer for socks, a drawer for forks. Nobody looks for a fork among the socks.",
+    "The number itself is not special. Its drawer tells you what it means: the same 3 is a count in X and a place on a map in obsm."
+   ],
+   "fa": [
+    "یه کشو برای جوراب، یه کشو برای چنگال. هیچ‌کس بین جوراب‌ها دنبال چنگال نمی‌گرده.",
+    "خود عدد چیز خاصی نیست. کشوش می‌گه یعنی چی: همون ۳ توی X یه شمارشه و توی obsm یه جا روی نقشه."
+   ]
+  },
+  "cut-the-box+1": {
+   "en": [
+    "Two children leave the class trip. The bus list gets shorter, but the note on the door still says “30 children”.",
+    "Lists that belong to the children follow by themselves. A note that somebody wrote by hand does not. After a cut, write such notes again."
+   ],
+   "fa": [
+    "دو تا بچه از اردو انصراف می‌دن. فهرست اتوبوس کوتاه‌تر می‌شه، ولی کاغذ روی در هنوز می‌گه «۳۰ نفر».",
+    "فهرست‌هایی که مال بچه‌هان خودشون عوض می‌شن. یادداشتی که یکی با دست نوشته نه. بعد از هر برش، این یادداشت‌ها رو از نو بنویس."
+   ]
+  },
+  "two-measurements+1": {
+   "en": [
+    "“Sara” on one guest list and “Sara M.” on the other. The host now expects two people.",
+    "The machine compares letters, not people. So before you join two boxes, count how many names they share."
+   ],
+   "fa": [
+    "توی یه فهرست مهمون‌ها نوشته «سارا»، توی اون یکی «سارا م.». حالا میزبان منتظر دو نفره.",
+    "ماشین حرف‌ها رو مقایسه می‌کنه، نه آدم‌ها رو. پس قبل از وصل کردن دو تا جعبه، بشمار چند تا اسم مشترک دارن."
+   ]
+  },
+  "where-is-the-cell+1": {
+   "en": [
+    "The coat has a number, and the hook has the same number. That is how the coat finds its place.",
+    "The table has the coats, the map has the hooks. If the two numbers do not agree, the coats hang on the wrong hooks, and it still looks tidy."
+   ],
+   "fa": [
+    "پالتو یه شماره داره و جالباسی همون شماره رو. پالتو این‌طوری جاش رو پیدا می‌کنه.",
+    "جدول پالتوها رو داره و نقشه جالباسی‌ها رو. اگه شماره‌ها با هم نخونن، پالتوها جای اشتباه آویزون می‌شن و باز هم مرتب به نظر میاد."
+   ]
+  },
+  "side-by-side+1": {
+   "en": [
+    "You move to a new flat. The boxes say “kitchen”, “books”, “bath”. One box has no label.",
+    "The movers put it somewhere, or leave it at the door. x_mapping is the label. Then open a few boxes and see that nothing is broken."
+   ],
+   "fa": [
+    "اسباب‌کشی داری. روی کارتن‌ها نوشته «آشپزخونه»، «کتاب»، «حموم». یکیشون برچسب نداره.",
+    "کارگرها یه جایی می‌ذارنش، یا دم در ولش می‌کنن. x_mapping همون برچسبه. بعدش چند تا کارتن رو باز کن و ببین چیزی نشکسته باشه."
+   ]
+  }
+ },
+ "checklist": {
+  "ten-drawers": {
+   "en": [
+    "The name of a drawer tells you what it holds: obs for cells, var for genes.",
+    "Print the object. Read each line and say if it is about cells or genes.",
+    "Make sure that the raw counts are in a layer before a step changes X."
+   ],
+   "fa": [
+    "اسم کشو می‌گه توش چیه: obs برای سلول‌ها، var برای ژن‌ها.",
+    "شیء رو چاپ کن. هر خط رو بخون و بگو درباره سلول‌هاست یا ژن‌ها.",
+    "قبل از اینکه قدمی X رو عوض کنه، مطمئن شو شمارش‌های خام توی یه لایه هستن."
+   ]
+  },
+  "cut-the-box": {
+   "en": [
+    "A cut goes through all drawers of the cells and the genes.",
+    "Print the shape before and after. Use copy if you want to change the piece.",
+    "Remember that uns stays the same and raw keeps all genes."
+   ],
+   "fa": [
+    "برش از همه کشوهای سلول‌ها و ژن‌ها رد می‌شه.",
+    "قبل و بعد shape رو چاپ کن. اگه می‌خوای تکه رو عوض کنی، copy بزن.",
+    "یادت باشه uns همون می‌مونه و raw همه ژن‌ها رو نگه می‌داره."
+   ]
+  },
+  "two-measurements": {
+   "en": [
+    "MuData holds one AnnData for each measurement and one list of cells.",
+    "Count the cells of each box. Then count the names that they share.",
+    "If the total is larger than you expect, compare the names of the cells."
+   ],
+   "fa": [
+    "MuData برای هر اندازه‌گیری یه AnnData داره و یه فهرست از سلول‌ها.",
+    "سلول‌های هر جعبه رو بشمار. بعد اسم‌های مشترک رو بشمار.",
+    "اگه کل بیشتر از انتظارته، اسم سلول‌ها رو مقایسه کن."
+   ]
+  },
+  "where-is-the-cell": {
+   "en": [
+    "SpatialData holds the photo, the points, the shapes and the table on one map.",
+    "Find region_key and instance_key. They tie each row to a shape.",
+    "Draw the shapes on the photo. See if they agree."
+   ],
+   "fa": [
+    "SpatialData عکس، نقطه‌ها، دورها و جدول رو روی یه نقشه نگه می‌داره.",
+    "region_key و instance_key رو پیدا کن. هر سطر رو به یه دور وصل می‌کنن.",
+    "دورها رو روی عکس بکش. ببین روی هم می‌افتن یا نه."
+   ]
+  },
+  "the-seurat-cupboard": {
+   "en": [
+    "An assay is a measurement. A layer is one version of its table.",
+    "Print the object. Then ask for the default assay and the layers.",
+    "If the layers are split, join them before a test."
+   ],
+   "fa": [
+    "assay یه اندازه‌گیریه. layer یه نسخه از جدولشه.",
+    "شیء رو چاپ کن. بعد assay پیش‌فرض و لایه‌ها رو بپرس.",
+    "اگه لایه‌ها تکه‌تکه‌ان، قبل از آزمون به هم وصلشون کن."
+   ]
+  },
+  "side-by-side": {
+   "en": [
+    "In AnnData a cell is a row. In Seurat a cell is a column.",
+    "Tell the converter which layer becomes X.",
+    "Compare the shape, the counts of one cell and the names on both sides."
+   ],
+   "fa": [
+    "توی AnnData سلول یه سطره. توی Seurat سلول یه ستونه.",
+    "به مبدل بگو کدوم لایه بشه X.",
+    "اندازه، شمارش‌های یه سلول و اسم‌ها رو دو طرف مقایسه کن."
+   ]
+  },
+  "old-lines": {
+   "en": [
+    "An agent can write lines from an old version.",
+    "Tell the agent the versions first. Then run each line.",
+    "Write the versions beside your results."
+   ],
+   "fa": [
+    "ایجنت ممکنه خط‌هایی از یه نسخه قدیمی بنویسه.",
+    "اول نسخه‌ها رو به ایجنت بگو. بعد هر خط رو اجرا کن.",
+    "نسخه‌ها رو کنار نتیجه‌هات بنویس."
+   ]
+  },
+  "which-box": {
+   "en": [
+    "The box depends on what you measured.",
+    "Find your data in the left column.",
+    "Before you start, look for the newest version. This table gets old."
+   ],
+   "fa": [
+    "جعبه بستگی داره چی اندازه گرفتی.",
+    "داده‌ات رو توی ستون اول پیدا کن.",
+    "قبل از شروع، تازه‌ترین نسخه رو نگاه کن. این جدول قدیمی می‌شه."
+   ]
+  },
+  "what-changed": {
+   "en": [
+    "The drawers stay. Some handles have new names.",
+    "Find the version of your script. Read only what changed after it.",
+    "If a result is different, compare the versions first."
+   ],
+   "fa": [
+    "کشوها همونن. دستگیره بعضی‌ها اسم تازه داره.",
+    "نسخه اسکریپتت رو پیدا کن. فقط چیزی رو بخون که بعدش عوض شده.",
+    "اگه نتیجه فرق کرد، اول نسخه‌ها رو مقایسه کن."
+   ]
+  }
+ },
+ "jokes": {
+  "hello": {
+   "en": "I once put my moustache in the wrong drawer.",
+   "fa": "یه بار سبیلم رو گذاشتم توی کشوی اشتباهی!"
+  },
+  "ten-drawers": {
+   "en": "Ten drawers, and still my left sock is gone.",
+   "fa": "ده تا کشو، و باز لنگه جورابم نیست!"
+  },
+  "cut-the-box": {
+   "en": "Careful with the scissors. I am standing here.",
+   "fa": "مواظب قیچی باش. من اینجا وایسادم!"
+  },
+  "two-measurements": {
+   "en": "c3 forgot its protein. I forget my glasses.",
+   "fa": "c3 پروتئینش رو جا گذاشته، من عینکم رو!"
+  },
+  "where-is-the-cell": {
+   "en": "If you find a coin on that floor, it is mine.",
+   "fa": "اگه روی اون زمین سکه پیدا کردی، مال منه!"
+  },
+  "the-seurat-cupboard": {
+   "en": "Named after a painter who used only dots. Fits, does it not?",
+   "fa": "اسم یه نقاشه که فقط با نقطه می‌کشید. بهش میاد، نه؟"
+  },
+  "side-by-side": {
+   "en": "One of them holds the page sideways. I turned my head.",
+   "fa": "یکیشون صفحه رو کج گرفته. من سرم رو کج کردم!"
+  },
+  "old-lines": {
+   "en": "Old lines are like old jokes. I still tell mine.",
+   "fa": "خط قدیمی مثل جوک قدیمیه. من هنوز تعریف می‌کنم!"
+  },
+  "end": {
+   "en": "All drawers closed? Good. Now tea.",
+   "fa": "همه کشوها بسته‌ست؟ خب، حالا چایی!"
+  }
+ },
+ "questions": [
+  {
+   "section": "ten-drawers",
+   "en": [
+    "Where does the UMAP of the cells live in AnnData?",
+    "obsm",
+    "varm",
+    "uns"
+   ],
+   "fa": [
+    "UMAP سلول‌ها توی AnnData کجا زندگی می‌کنه؟",
+    "obsm",
+    "varm",
+    "uns"
+   ]
+  },
+  {
+   "section": "two-measurements",
+   "en": [
+    "RNA has 4 cells, protein has 3 of them. MuData says 5 cells. What do you look at first?",
+    "The names of the cells",
+    "The colours",
+    "The size of the file"
+   ],
+   "fa": [
+    "RNA چهار سلول داره و پروتئین سه تا از همون‌ها. MuData می‌گه ۵ تا. اول چی رو نگاه می‌کنی؟",
+    "اسم سلول‌ها",
+    "رنگ‌ها",
+    "حجم فایل"
+   ]
+  },
+  {
+   "section": "side-by-side",
+   "en": [
+    "What is turned on its side between AnnData and Seurat?",
+    "The big table",
+    "The facts about the cells",
+    "The UMAP"
+   ],
+   "fa": [
+    "بین AnnData و Seurat چی چرخیده؟",
+    "جدول بزرگ",
+    "مشخصات سلول‌ها",
+    "UMAP"
+   ]
+  }
+ ]
+}

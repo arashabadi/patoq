@@ -25,9 +25,11 @@ LANG = {'.py': 'python', '.R': 'r', '.sh': 'bash', '.nf': 'nextflow', '.config':
         '.yml': 'yaml', '.yaml': 'yaml', '.Dockerfile': 'dockerfile', '.test': 'groovy'}
 PACKAGES = {'numpy': ('NumPy', 'numpy'), 'scipy': ('SciPy', 'scipy'), 'pandas': ('pandas', 'pandas'),
             'matplotlib': ('Matplotlib', 'matplotlib-base'), 'sklearn': ('scikit-learn', 'scikit-learn'), 'yaml': ('PyYAML', 'pyyaml'),
-            'anndata': ('anndata', 'anndata'), 'scanpy': ('Scanpy', 'scanpy')}
+            'anndata': ('anndata', 'anndata'), 'scanpy': ('Scanpy', 'scanpy'),
+            'mudata': ('mudata', 'mudata'), 'spatialdata': ('SpatialData', 'spatialdata')}
 # Bash, Git and Conda come from the computer, not from a room. These are the ones the code was last run with.
 OWN = {'Bash': '3.2', 'Git': '2.50', 'Conda': '25.11', 'R': '4.5'}
+R_PACKAGES = {'SeuratObject': '5.4', 'anndataR': '1.4'}  # the last version of each that the code was run with
 
 
 def load(file):
@@ -85,6 +87,8 @@ def tools(files, v):
                   if re.search(rf'^\s*(import|from) {word}\b', python, re.M)]
     if any(f.suffix == '.R' for f in files):
         names.append(f'R {OWN["R"]}')
+        whole = '\n'.join(t for f, t in text.items() if f.suffix == '.R')
+        names += [f'{name} {n}' for name, n in R_PACKAGES.items() if f'library({name})' in whole]
     if shell:
         names.append(f'Bash {OWN["Bash"]}')
         names += [f'{name} {OWN[name]}' for name in ('Git', 'Conda') if re.search(rf'^\s*{name.lower()} ', shell, re.M)]

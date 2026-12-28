@@ -46,6 +46,8 @@ def surroundings():
     if SAVE or TRY:  # plain lines instead of a screen that redraws itself, and no local time
         (RUN / 'home').mkdir(exist_ok=True)
         os.environ.update(NXF_ANSI_LOG='false', TZ='UTC', HOME=str(RUN / 'home'))  # an empty home: nothing of yours can be printed
+    if not BARE and (ROOT / '.dev' / 'rlib').is_dir():
+        os.environ['R_LIBS'] = f'{ROOT}/.dev/rlib'
     os.environ['PATH'] = str(pathlib.Path(sys.executable).parent) + ':' + os.environ['PATH']
 
 
@@ -62,6 +64,8 @@ def printed(cell):
     for place, name in ((str(RUN / 'home'), '~'), (str(RUN), '~'), (str(ROOT), '~/patoq'), (HOME, '~'), ('~/patoq/.dev/lesson-envs', '~/miniforge3/envs'), ('~/patoq/.dev', '~')):
         text = text.replace('/private' + place, name).replace(place, name)
     text = re.sub(r'(/private)?(/var/folders|/tmp)/[\w./+-]*?(tmp\.?\w+)', r'/tmp/\3', text).replace(os.path.basename(HOME), 'mirza')
+    text = re.sub(r'Warning message:\npackage .*? was built under R version [\d.]+ ?\n?', '', text)  # says only how old the R of this computer is
+    text = re.sub(r'.*autonotebook import tqdm.*\n?', '', text)  # a progress bar that a plain notebook has no use for
     text = re.sub(r'\n*==> WARNING: A newer version of conda exists.*?conda-forge conda\n', '', text, flags=re.S)
     # Nothing private may enter the book: a line passes only if every path in it belongs to a lesson
     ours = {p.id for p in L.LESSONS} | {'miniforge3'}
@@ -98,7 +102,7 @@ def run(book):
             problem = f'{q["file"]}: after the change I expected “{q["expect"]}”, but it printed:\n{got}'
     if SAVE and not problem and not TRY:
         # a cell that only writes a file, or prints a settings file back, says nothing new
-        texts = {k: v for k, v in texts.items() if not v.startswith('Writing ') and not k.endswith('-config') and k not in ('setup', 'main-to-test')}
+        texts = {k: v for k, v in texts.items() if not v.startswith('Writing ') and not k.endswith('-config') and k not in ('setup', 'setup-r', 'main-to-test')}
         (L.page(book.stem).folder / 'results.json').write_text(json.dumps({k: v for k, v in texts.items() if v}, ensure_ascii=False, indent=1) + '\n')
     cells = sum(c.cell_type == 'code' for c in nb.cells)
     print(f"{'FAIL' if problem else 'ok  '}  {book.stem}  ({cells} cells, {time.time() - start:.0f} s)", flush=True)

@@ -21,10 +21,11 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
-      - run: pip install numpy==2.2.* pandas==2.2.* nbclient==0.10.* ipykernel==6.29.* nbformat
-      - name: R, for the lesson on it
-        run: command -v R || sudo apt-get install -y --no-install-recommends r-base-core
+          python-version: '3.13'
+      - run: pip install numpy==2.4.* pandas==2.2.* nbclient==0.10.* ipykernel==6.29.* nbformat
+      - uses: r-lib/actions/setup-r@v2   # the R of Colab. The one of Ubuntu is too old for anndataR
+        with:
+          r-version: '4.6'
       - name: Run every notebook
         run: python tools/check-notebooks.py
       - name: Make the changes of the experiments, and see that they do what we say

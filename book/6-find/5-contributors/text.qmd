@@ -307,7 +307,18 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.5.1**]{lang=en} [**نسخه ۱.۵.۱**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.6.0**]{lang=en} [**نسخه ۱.۶.۰**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
+
+- [A new lesson: the boxes for single-cell data, AnnData, MuData, SpatialData and Seurat, with their newest versions.]{lang=en} [یه درس تازه: جعبه‌های داده تک‌سلولی، AnnData و MuData و SpatialData و Seurat، با تازه‌ترین نسخه‌هاشون.]{lang=fa}
+- [The code of the book runs on Python 3.13 and Scanpy 1.13.]{lang=en} [کد کتاب روی پایتون 3.13 و Scanpy 1.13 اجرا می‌شه.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.5.1**]{lang=en} [**نسخه ۱.۵.۱**]{lang=fa}
 
 [Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
 
