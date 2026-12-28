@@ -5,7 +5,7 @@ A lesson is one folder, book/<part>/<number>-<id>/. The number is its place in t
     text.qmd           the text, in both languages. Its line "name:" is the name in the contents
     mirza.json         what Mirza says: notes, checklist, jokes, questions
     code/              one file for each section, with the name of the section
-    explain.json       what each line of code does, in Persian
+    explain.json       what each line of code does, [English, Persian]
     experiments.json   what the reader changes at the end
     results.json       what the code printed (written by check-notebooks.py --save)
 

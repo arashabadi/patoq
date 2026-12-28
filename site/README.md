@@ -16,11 +16,11 @@ How the book looks and moves. The words are not here: they are in [`book/`](../b
 | --- | --- |
 | `book.js` | the header, the contents, search, language, day and night, size of the text, the way to the next page |
 | `lesson.js` | puts a picture beside the text on a wide screen, and into the text on a small one |
-| `code.js` | the code of a section, with Mirza’s words beside each piece |
-| `mirza.js` | Mirza: how he moves, what he offers on the first page (language, light, text size), his notes, and the window that opens when you press him |
+| `code.js` | the code of a section. Press a line: only that line lights up, and Mirza stands beside it (on a phone, under it) and says what it does |
+| `mirza.js` | Mirza: how he moves, what he offers on the first page (language, light, text size), his notes, and the one card that opens when you press him. While he stands beside code, his place on the line is empty: there is only one Mirza |
 | `games.js` | the questions and the two games |
 | `home.js`, `suggest.js` | the first page, and the forms |
-| `ltr.js` | small helpers that must load first: Latin words in Persian text, and what a small screen is (`FLOW`) |
+| `ltr.js` | small helpers that must load first: Mirza’s drawing, Latin words in Persian text, and what a small screen is (`FLOW`) |
 | `ot-*.js` | the deeper part of the lesson on optimal transport |
 
 Rules that are easy to break:

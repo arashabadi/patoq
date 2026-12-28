@@ -12,7 +12,7 @@ page-layout: custom
 
 # [Can you learn to read Python in half an hour?]{lang=en} [می‌شه توی نیم ساعت خوندن پایتون رو یاد گرفت؟]{lang=fa}
 
-[To read it, yes. Nine ideas carry most of the code that an agent writes for you. You need no background, and you do not have to install anything. Pull the handle under each picture and watch one line at a time.]{lang=en} [خوندنش رو آره. ۹ تا ایده، بیشتر کدی رو می‌سازن که ایجنت برات می‌نویسه. هیچ پیش‌زمینه‌ای لازم نداری و چیزی هم نصب نمی‌کنی. دستگیره زیر هر عکس رو بکش و خط به خط نگاه کن.]{lang=fa}
+[To read it, yes. Nine ideas carry most of the code that an agent writes for you. You need no background, and you do not have to install anything. Press “Next” under each picture and watch one line at a time.]{lang=en} [خوندنش رو آره. ۹ تا ایده، بیشتر کدی رو می‌سازن که ایجنت برات می‌نویسه. هیچ پیش‌زمینه‌ای لازم نداری و چیزی هم نصب نمی‌کنی. زیر هر عکس «بعدی» رو بزن و خط به خط نگاه کن.]{lang=fa}
 
 :::::
 

@@ -13,16 +13,25 @@
  "for i in 1 2 3; do": "سه بار تکرار کن: یه بار برای هر موش.",
  "printf '@read1\\nGCTATAAAGG\\n+\\nIIIIIIIIII\\n@read2\\nACGTACGTAC\\n+\\nIIIIIIII##\\n' > \"data/mouse_$i.fastq\"": "برای هر موش یه فایل با دو خوانش بساز. هر خوانش چهار خطه.",
  "import sys": "دستت رو برسون به چیزایی که کاربر توی خط فرمان نوشته.",
- "import pandas as pd": "pandas رو بیار، استاد جدول‌ها. اسم خودمونیش pd هست.",
+ "import pandas as pd": [
+  "Bring pandas, the master of tables. Its nickname is pd.",
+  "pandas رو بیار، استاد جدول‌ها. اسم خودمونیش pd هست."
+ ],
  "table = pd.read_csv(sys.argv[1])": "جدولی رو که اسمش توی فرمان اومده باز کن.",
  "FROM python:3.12-slim": "از یه لینوکس کوچیک شروع کن که پایتون ۳.۱۲ روشه.",
  "ls data": "ببین توی پوشه data چی هست.",
  "ls": "ببین الان توی این پوشه چی هست.",
  "#!/usr/bin/env bash": "این خط می‌گه: منو با Bash بخون، نه چیز دیگه.",
  "set -euo pipefail": "سخت‌گیر باش: با اولین خطا وایسا، نه اینکه ماست‌مالی کنی.",
- "import numpy as np": "NumPy رو بیار، ماشین‌حساب عددهای زیاد. صداش می‌کنیم np.",
+ "import numpy as np": [
+  "Bring NumPy, a calculator for many numbers. We call it np.",
+  "NumPy رو بیار، ماشین‌حساب عددهای زیاد. صداش می‌کنیم np."
+ ],
  "rng = np.random.default_rng(0)": "یه تاس بیار که هر بار همون عددها رو بده، تا جواب تکرار بشه.",
- "import math": "جعبه ریاضی پایتون: لگاریتم، ریشه و رفقاش.",
+ "import math": [
+  "The maths box of Python: logarithms, roots and friends.",
+  "جعبه ریاضی پایتون: لگاریتم، ریشه و رفقاش."
+ ],
  "for _ in range(int(hours / dt)):": "زمان رو با قدم‌های خیلی کوچیک جلو ببر.",
  "process sayHello {": "یه قدم تعریف کن به اسم sayHello، یعنی «سلام کن».",
  "input:": "چیزی که این قدم می‌خواد:",
@@ -93,5 +102,9 @@
  "for _ in range(rounds):": "این کار رو به تعداد دورها تکرار کن.",
  "rng = np.random.default_rng(2)": "باز همون تاس قابل تکرار، با یه شروع دیگه.",
  "gap = np.linalg.norm(where[:, None] - where[None, :], axis=2)": "فاصله هر سلول تا هر سلول دیگه رو یه‌جا حساب کن.",
- "close = (gap <= reach) & (gap > 0)": "نزدیک یعنی توی این فاصله باشه، و خودش با خودش حساب نیست!"
+ "close = (gap <= reach) & (gap > 0)": "نزدیک یعنی توی این فاصله باشه، و خودش با خودش حساب نیست!",
+ "else:": [
+  "Otherwise: this is for everybody who got a no.",
+  "وگرنه: این مال اوناییه که جواب‌شون نه بود."
+ ]
 }

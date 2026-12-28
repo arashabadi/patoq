@@ -32,7 +32,7 @@ All of it lies in one folder, [`book/<part>/<number>-<address>/`](book/):
 | `text.qmd` | the text. Every sentence twice: `[English]{lang=en} [فارسی]{lang=fa}`. Its line `name:` is the name in the contents |
 | `mirza.json` | everything Mirza says: `notes`, `checklist`, `jokes`, and three `questions` (the first answer is the right one) |
 | `code/` | one file for each section |
-| `explain.json` | what each line of code does, in Persian |
+| `explain.json` | what each line of code does: `[English, Persian]` |
 | `experiments.json` | what the reader changes at the end |
 | `results.json` | what the code printed. A tool writes it |
 
@@ -89,7 +89,7 @@ Code that needs Docker, a cluster or a model key is welcome. The page then says 
 | Notes under hard passages | `notes` in `mirza.json` | one sentence, at most 170 signs, from daily life; then an example. `"section+1"` stands under the second step |
 | Aim, do, check | `checklist` in `mirza.json` | [the rules of a pilot's checklist](https://arashabadi.github.io/patoq/contributors.html#clear-words) |
 | Jokes | `jokes` in `mirza.json` | kind, short, never about a person or a group |
-| What each line of code does (Persian) | `explain.json` | at most 95 signs; `tools/check-explain.py --add` writes the empty lines for you |
+| What each line of code does | `explain.json` | `[English, Persian]`, each at most 95 signs. Where only the Persian is there, the English page shows the code alone; `tools/check-explain.py --add` writes the empty lines for you |
 
 Words that fit every lesson are in `book/shared/`. **He teaches a way of thinking, not only a word.** Begin with a decision from a real project: what do we want to find out, what was measured, which comparison answers it? Let the reader guess, change one thing, and say which result would change our mind.
 

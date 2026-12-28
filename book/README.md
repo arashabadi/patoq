@@ -9,7 +9,7 @@ One folder for each part, one for each lesson, in reading order. The name after 
 | `text.qmd` | the text, in both languages |
 | `mirza.json` | what Mirza says: notes, checklist, jokes, the three questions |
 | `code/` | one file for each section, with the name of the section |
-| `explain.json` | what each line of code does, in Persian |
+| `explain.json` | what each line of code does, `[English, Persian]` |
 | `experiments.json` | what the reader changes at the end |
 | `results.json` | what the code printed. A tool writes it |
 

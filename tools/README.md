@@ -28,7 +28,7 @@ GitHub does the same after every push to `main` and publishes the result.
 | `version.py` | shows, raises or checks the version of the book |
 | `check-code.sh` | runs the files of code one by one, without notebooks |
 | `check-lessons.py` | does every lesson have its parts, and is nothing private in the repository? |
-| `check-explain.py` | does Mirza have a Persian sentence for every line? `--add` writes the empty lines for you |
+| `check-explain.py` | does Mirza have a sentence for every line? `--add` writes the empty lines for you |
 | `check-checklists.cjs` | do the checklists keep the rules of ASD-STE100? |
 | `check-pages.cjs` | opens every page in a real browser, on a phone and a desktop size |
 | `lessons.py`, `assemble.py`, `downloads.ts` | the machinery. `lessons.py` is the one place that knows how a lesson folder looks |
@@ -49,7 +49,7 @@ conda env create -f tools/envs/single-cell.yml -p .dev/envs/patoq-single-cell   
 ```bash
 .dev/envs/patoq-python/bin/python tools/check-notebooks.py --save terminal   # run it, keep what it printed in results.json
 python3 tools/notebooks.py                                                   # its notebook
-python3 tools/check-explain.py --add                                         # new lines wait for a Persian sentence
+python3 tools/check-explain.py --add                                         # new lines wait for a sentence
 python3 tools/read.py --write-map                                            # the map, if a section is new
 tools/build.sh && tools/check.sh
 ```

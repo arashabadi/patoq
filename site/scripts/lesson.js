@@ -13,6 +13,19 @@
     const tell = (pair) => { row.replaceChildren(...(pair || []).slice(0, 2).map((text, i) => { const e = document.createElement('span'); e.lang = i ? 'fa' : 'en'; e.textContent = i && window.keepLatin ? window.keepLatin(text) : text; return e; })); };
     tell(say); return { row, tell };
   };
+  // Mirza beside a thing he explains step by step: his figure, one sentence, and the way back and on. Used for code (code.js) and for the pictures of code.
+  // Only one Mirza is on the screen: mirza.js shows this one when you read here, and takes him from his line meanwhile
+  window.mirzaCard = (go) => {
+    const box = document.createElement('div'), nav = document.createElement('div'), n = (x) => fa() ? digits(x) : x; box.className = 'mz-card'; nav.className = 'mz-nav'; nav.setAttribute('role', 'group');
+    box.innerHTML = `<button type="button" class="who">${window.MIRZA_STANDING}</button><p aria-live="polite"></p>`; nav.innerHTML = '<button type="button"></button><span></span><button type="button"></button>'; const [back, count, on] = nav.children, who = box.firstChild.firstChild; let was = -1;
+    back.onclick = () => go(-1); on.onclick = () => go(1); for (const b of [back, on]) b.onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); go(d); } };
+    const tell = (pair, i, all) => {
+      const p = box.lastElementChild.matches('p') ? box.lastElementChild : box.querySelector('p'); for (const e of [box, nav]) { e.lang = fa() ? 'fa' : 'en'; e.dir = fa() ? 'rtl' : 'ltr'; } box.querySelector('.who').setAttribute('aria-label', fa() ? 'از میرزا بپرس' : 'Ask Mirza'); p.textContent = fa() && window.keepLatin ? window.keepLatin(pair?.[1] || '') : pair?.[0] || '';
+      back.textContent = fa() ? 'قبلی' : 'Back'; on.textContent = fa() ? 'بعدی' : 'Next'; count.textContent = fa() ? `${n(i + 1)} از ${n(all)}` : `${i + 1} of ${all}`; back.disabled = i <= 0; on.disabled = i >= all - 1;
+      if (was >= 0 && was !== i && !still) who.animate([{ transform: 'none' }, { transform: 'translateY(-6px)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); was = i;
+    };
+    return { box, nav, tell };
+  };
   // One question for a figure, or one for each step
   const tip = (name, i) => { const q = window.TIPS?.[name]; return !q ? null : typeof q[0] === 'string' ? q : q[Math.min(i, q.length - 1)]; };
 
@@ -53,7 +66,7 @@
     scenes.length = 0; document.querySelectorAll('.scene > .scene-pic, .step > .scene-pic, .scene > .advice').forEach((e) => e.remove());
     for (const box of document.querySelectorAll('.scene')) {
       const fig = FIG[box.dataset.fig], steps = [...box.querySelectorAll('.step')]; if (!fig) continue; if (!FLOW.matches) { view(box, fig, steps, 0, true); continue; }
-      const v = (i) => +(steps[i].dataset.v ?? .3), look = (i) => fig.draw(window.figureState(v(i), i)), starts = steps.map((_, i) => i).filter((i) => !i || look(i) !== look(i - 1));
+      const v = (i) => +(steps[i].dataset.v ?? .3), look = (i) => fig.draw(window.figureState(v(i), i)), starts = fig.stops ? [0] : steps.map((_, i) => i).filter((i) => !i || look(i) !== look(i - 1));
       starts.forEach((i, n) => view(box, fig, steps, i, n === starts.length - 1));
     }
   }
@@ -66,7 +79,8 @@
     // in the text a picture begins as the one before it looked, and changes in front of the reader
     const svg = pic.firstChild, s = Object.assign(window.figureState(v(flow ? Math.max(0, first - 1) : first), flow ? Math.max(0, first - 1) : 0), { box, pic, svg, fig, steps, first, flow, guide, advice, vel: 0, goal: null, dirty: true, seen: false, held: false });
     scenes.push(s);
-    const point = (e) => { const r = svg.getBoundingClientRect(), turned = pic.classList.contains('big') && innerHeight > innerWidth, w = turned ? r.height : r.width, t = turned ? r.width : r.height, a = turned ? e.clientY - r.top : e.clientX - r.left, b = turned ? r.right - e.clientX : e.clientY - r.top, z = Math.min(w / 640, t / 480); return [(a - (w - 640 * z) / 2) / z, (b - (t - 480 * z) / 2) / z]; };
+    const point = (e) => { const r = svg.getBoundingClientRect(), turned = pic.classList.contains('big') && innerHeight > innerWidth, w = turned ? r.height : r.width, t = turned ? r.width : r.height, tall = fig.stops ? 430 : 480, a = turned ? e.clientY - r.top : e.clientX - r.left, b = turned ? r.right - e.clientX : e.clientY - r.top, z = Math.min(w / 640, t / tall); return [(a - (w - 640 * z) / 2) / z, (b - (t - tall * z) / 2) / z]; };
+    if (fig.stops) walk(s, fig, point); else {
     const move = (e) => { const [x, y] = point(e); s.goal = null; s.vel = 0; s.ready = true; box.classList.add('touched'); if (fig.grab && y < 415) fig.grab(s, x, y); else s.v = clamp((x - 70) / 500); wake(s); };
     // A finger that only scrolls past must not move the picture: it counts after a clear pull to the side, or as a tap
     let from = null;
@@ -74,6 +88,7 @@
     svg.addEventListener('pointermove', (e) => { if (from && Math.abs(e.clientX - from[0]) > 7) { from = null; s.held = true; svg.setPointerCapture(e.pointerId); } if (s.held) move(e); });
     svg.addEventListener('pointerup', (e) => { if (from) move(e); from = null; s.held = false; }); svg.addEventListener('pointercancel', () => { from = null; s.held = false; });
     svg.addEventListener('keydown', (e) => { const d = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05 }[e.key]; if (!d) return; e.preventDefault(); s.goal = null; s.vel = 0; s.v = clamp(s.v + d); s.pos = null; wake(s); });
+    }
     if (!flow) return;
     // The whole screen for one picture. Held upright, the picture lies on its side, so it is about twice as large
     const large = document.createElement('button'); large.type = 'button'; large.className = 'larger'; let hole = null;
@@ -82,8 +97,16 @@
     large.onclick = () => { if (hole) { shut(); return; } hole = document.createElement('div'); hole.style.height = pic.offsetHeight + 'px'; pic.before(hole); pic.classList.add('big'); document.documentElement.classList.add('zoomed'); label(); };
     pic.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   }
+  // A picture of code has steps and no handle. Press a line, or “Next”: Mirza says what happens there
+  function walk(s, fig, point) {
+    const { pic, svg } = s, last = fig.stops - 1, at = () => Math.round(clamp(s.v) * last), go = (i) => { s.goal = null; s.vel = 0; s.v = clamp(i / last); s.dirty = true; wake(s); };
+    const card = window.mirzaCard((d) => go(at() + d)), row = document.createElement('div'), ask = document.createElement('p'); row.className = 'walk'; ask.className = 'ask'; row.append(ask, card.box, card.nav); s.guide.row.replaceWith(row); s.guide.row = row; pic.classList.add('steps'); if (fig.says) pic.dataset.mirza = '';
+    svg.setAttribute('viewBox', '0 0 640 430'); svg.setAttribute('role', 'img'); for (const a of ['tabindex', 'aria-valuemin', 'aria-valuemax']) svg.removeAttribute(a); s.v = at() / last; s.goal = null; let was = '';
+    s.said = () => { const i = at(), key = i + document.documentElement.lang; if (key === was) return; was = key; const q = fig.tip; ask.textContent = q ? window.keepLatin?.(q[fa() ? 1 : 0]) ?? q[fa() ? 1 : 0] : ''; card.box.hidden = !fig.says; card.tell(fig.says?.[i], i, fig.stops); };
+    svg.addEventListener('click', (e) => { const j = fig.line(point(e)[1]), i = j === null ? -1 : fig.find(j, at()); if (i >= 0) go(i); else if (pic.classList.contains('big')) go(at() + 1); }); s.said();
+  }
   function draw(s) {
-    s.svg.innerHTML = s.fig.draw(s); s.dirty = false;
+    s.svg.innerHTML = s.fig.draw(s); s.dirty = false; s.said?.(); if (s.said) { s.svg.setAttribute('aria-label', s.fig.name[fa() ? 1 : 0]); return; }
     s.svg.setAttribute('aria-label', s.fig.name[fa() ? 1 : 0]); s.svg.setAttribute('aria-valuenow', Math.round(s.v * 100));
     if (s.advice) { const html = s.fig.advice(s); if (html !== s.advised) { s.advice.innerHTML = html; s.advised = html; } }
   }
@@ -101,9 +124,9 @@
   function follow() {
     for (const s of scenes) {
       const r = (s.flow ? s.pic : s.box).getBoundingClientRect(); s.seen = r.bottom > -200 && r.top < innerHeight + 200; if (!s.seen) continue;
-      if (s.flow) { if (!s.ready && (still || r.top + r.height * .6 < innerHeight)) { s.ready = true; s.st = s.first; const v = +(s.steps[s.first].dataset.v ?? .3); if (still) { s.v = v; s.k = s.st; } else s.goal = v; wake(s); } else if (s.dirty) wake(s); continue; }
+      if (s.flow) { if (!s.ready && (still || r.top + r.height * .6 < innerHeight)) { s.ready = true; s.st = s.first; const v = +(s.steps[s.first].dataset.v ?? .3); if (still || s.said) { s.v = v; s.k = s.st; } else s.goal = v; wake(s); } else if (s.dirty) wake(s); continue; }
       const i = window.readingStep(s.steps);
-      if (i !== s.st || !s.ready) { s.st = i; s.guide.tell(tip(s.box.dataset.fig, i)); s.steps.forEach((e, n) => e.classList.toggle('now', n === i)); const v = s.steps[i]?.dataset.v; if (v !== undefined && !s.held) { s.pos = null; if (still || !s.ready) s.v = +v; else s.goal = +v; } if (still || !s.ready) s.k = i; s.ready = true; wake(s); } else if (s.dirty) wake(s);
+      if (i !== s.st || !s.ready) { s.st = i; if (!s.said) s.guide.tell(tip(s.box.dataset.fig, i)); s.steps.forEach((e, n) => e.classList.toggle('now', n === i)); const v = s.steps[i]?.dataset.v; if (v !== undefined && !s.held) { s.pos = null; if (still || s.said || !s.ready) s.v = +v; else s.goal = +v; } if (still || !s.ready) s.k = i; s.ready = true; wake(s); } else if (s.dirty) wake(s);
     }
   }
   let queued = false; const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; follow(); }); } };

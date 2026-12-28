@@ -43,7 +43,7 @@
     function door() {
       const next = document.querySelector('.bk-next'); if (!QUIZ[here] || !next) return; next.querySelector('.bk-seal')?.remove(); const line = document.createElement('p'); line.className = 'bk-seal';
       if (sealed()) line.innerHTML = `${window.SEAL} ${tr('You have the seal of this lesson', 'مهر این درس رو داری')}`; else line.append(button(tr('Three questions for the seal of this lesson', 'سه تا سوال برای مهر این درس'), question));
-      next.insertBefore(line, next.querySelector('p'));
+      line.append(button(tr('A game: catch the letters', 'بازی: شکار حرف‌ها'), hunt)); next.insertBefore(line, next.querySelector('p'));
     }
     addEventListener('patoq:change', door); door();
     function question() {
@@ -57,7 +57,7 @@
       const p = change((q) => { add(q.seals, here); q.points += 50; }), more = 4 - p.seals.length % 4, next = nextLesson(); at = 0; [523, 659, 784].forEach((n, i) => setTimeout(() => note(n, .25), i * 90));
       api.tell(more === 4 ? tr('Stamped! And one more life in the game.', 'مهر شد! یه جون هم توی بازی گرفتی.') : tr(`Stamped! ${more} more and you get a life in the game.`, `مهر شد! ${num(more)} تا دیگه بگیری، یه جون توی بازی داری.`)); say.classList.add('quiz');
       const mark = document.createElement('div'); mark.className = 'stamp'; mark.innerHTML = window.SEAL; document.body.append(mark); (still ? mark.animate([{ opacity: 1 }, { opacity: 0 }], 1600) : mark.animate([{ transform: 'scale(4) rotate(-30deg)', opacity: 0 }, { transform: 'scale(1) rotate(-8deg)', opacity: 1, offset: .22 }, { transform: 'scale(1) rotate(-8deg)', opacity: 1, offset: .75 }, { transform: 'scale(.9) rotate(-8deg)', opacity: 0 }], 1900)).onfinish = () => mark.remove();
-      if (next) picks.append(button(tr(`Next: ${pageName(next)}`, `بعدی: ${pageName(next)}`), () => { location.href = next + '.html'; })); picks.append(button(tr('Play', 'بازی'), hunt)); api.place(); door(); dispatchEvent(new Event('patoq:progress'));
+      if (next) picks.append(button(tr(`Next: ${pageName(next)}`, `بعدی: ${pageName(next)}`), () => { location.href = next + '.html'; })); picks.append(button(tr('Catch the letters', 'شکار حرف‌ها'), hunt), button(tr('Odd one out', 'اون یکی فرق داره'), () => odd())); api.place(); door(); dispatchEvent(new Event('patoq:progress'));
     }
 
     /* ---------- Small game: one of three strands is different, and they grow longer ---------- */
