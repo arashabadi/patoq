@@ -36,10 +36,9 @@ addEventListener('DOMContentLoaded', () => {
     arrive();
   }
 
-  /* ---------- Where he belongs: on the ground, at the mark of the part you are reading ---------- */
-  // On a phone he waits at the start of the line, so that his words have room beside him
-  const mark = (p) => { if (p > .985) return 1; let a = 0; for (const [q] of heads) if (q <= p + .004) a = Math.max(a, q); return a; };
-  const spot = () => { if (voice?.kind === 'read' && ready) return { x: me.x, y: floor }; if (home) { const p = clamp(scrollY / long); return { x: mix(size / 2 + 8, W - size / 2 - 30, fa() ? 1 - p : p) + (fa() ? 22 * (1 - p) : 0), y: floor }; } if (FLOW.matches) return { x: W - size / 2 - 18, y: floor }; const p = W < 900 ? 0 : mark(clamp(scrollY / long)); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
+  /* ---------- Where he belongs: on the ground, where the line is filled up to ---------- */
+  // He walks with it while the page scrolls. In a lesson on a phone he waits in his button, and while he explains code he stands still
+  const spot = () => { if (voice?.kind === 'read' && ready) return { x: me.x, y: floor }; if (home) { const p = clamp(scrollY / long); return { x: mix(size / 2 + 8, W - size / 2 - 30, fa() ? 1 - p : p) + (fa() ? 22 * (1 - p) : 0), y: floor }; } if (FLOW.matches) return { x: W - size / 2 - 18, y: floor }; const p = clamp(scrollY / long); return { x: mix(size / 2 + 6, W - size / 2 - 22, fa() ? 1 - p : p) + (fa() ? 16 * (1 - p) : 0), y: floor }; };
   // The step of a picture that is on the screen now, for his briefing
   function reading() {
     const head = parseFloat(getComputedStyle(document.body).paddingTop) || 70;
@@ -236,7 +235,7 @@ addEventListener('DOMContentLoaded', () => {
   addEventListener('click', (e) => { if (voice && !me.game && !say.contains(e.target) && !follow?.el.contains(e.target)) hush(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && voice && !me.game) hush(); });
   // Reading always wins: when the reader scrolls on, he stops talking. Only the walk through code stays while its code is on the screen
-  addEventListener('scroll', () => { if (voice && !me.game && voice.kind !== 'read' && Math.abs(scrollY - voice.y) > (ASKED.has(voice.kind) ? H * .3 : 30)) hush(); settle(); if (home && !me.game) goal = spot(); wake(); }, { passive: true });
+  addEventListener('scroll', () => { if (voice && !me.game && voice.kind !== 'read' && Math.abs(scrollY - voice.y) > (ASKED.has(voice.kind) ? H * .3 : 30)) hush(); settle(); if ((home || !FLOW.matches) && !me.game) goal = spot(); wake(); }, { passive: true });
 
   /* ---------- What the other scripts may ask of him ---------- */
   let life = () => {}; const cue = (text) => { ask.classList.toggle('cue', !!text); ask.textContent = text || tr('Explain', 'ساده بگو'); };

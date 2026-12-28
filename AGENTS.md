@@ -61,7 +61,7 @@ When two good things pull against each other, the first one wins:
 
 ## Mirza
 
-**Mandatory: one Mirza, one place.** On every page, the first one too, he stands on his line at the foot of the page and nowhere else. No second Mirza, no bubble, panel or button of his beside the text, the code or a picture. His place never changes. His look, his mood and his words do, with what the reader presses, where they are and what they do. He says one thing at a time, and while somebody reads he is quiet. `check-pages.cjs` counts him.
+**Mandatory: one Mirza, one place.** On every page, the first one too, he stands on his line at the foot of the page and nowhere else. No second Mirza, no bubble, panel or button of his beside the text, the code or a picture. He walks along the line as it fills, and never leaves it. His look, his mood and his words do, with what the reader presses, where they are and what they do. He says one thing at a time, and while somebody reads he is quiet. `check-pages.cjs` counts him.
 
 **Who he is.** A robot with a moustache, tin, tea and a big heart. He seems alive because he notices things: a pressed line, a hard part, a long pause, a late night, a friend who comes back. He never says that he is a person or an AI.
 
