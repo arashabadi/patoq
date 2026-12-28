@@ -2,6 +2,10 @@
 
 The same history, in English and Persian, is at the end of the [contributors page](https://arashabadi.github.io/patoq/contributors.html#history).
 
+## 1.6.1, 27 December 2026
+
+- The notebook of “Boxes for single-cell data” now also installs Seurat. Without it, anndataR stopped in Colab with an error when it turned one box into the other.
+
 ## 1.6.0, 27 December 2026
 
 - A new lesson in “Your workbench”: [Boxes for single-cell data](https://arashabadi.github.io/patoq/data-structures.html). Every drawer of AnnData, MuData, SpatialData and Seurat, how they answer to each other, the versions of December 2026, and the old lines that AI agents still write.

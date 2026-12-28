@@ -44,14 +44,18 @@ if importlib.util.find_spec("FIRST") is None:
     %pip install -q PACKAGES "pandas<3"
 '''
 SETUP_R = '''%%script R --no-echo --vanilla
-# Setup, once for this notebook: the R packages of this lesson, ready-made for Linux. About a minute
+# Setup, once for this notebook: the R packages of this lesson, ready-made for Linux. A few minutes
 need <- setdiff(c(PACKAGES), rownames(installed.packages()))
 if (length(need)) {
   linux <- if (file.exists("/etc/os-release")) grep("^VERSION_CODENAME=", readLines("/etc/os-release"), value = TRUE)
   shelf <- if (length(linux)) paste0("https://packagemanager.posit.co/cran/__linux__/", sub(".*=", "", linux), "/latest") else "https://cloud.r-project.org"
   options(HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(), paste(getRversion(), R.version$platform, R.version$arch, R.version$os)))
+  # igraph, which Seurat needs, looks for this library of the system
+  if (length(linux) && !any(grepl("libglpk.so.40", system("ldconfig -p", intern = TRUE), fixed = TRUE)))
+    system(paste(if (Sys.info()[["user"]] != "root") "sudo", "sh -c 'apt-get update -qq && apt-get install -y -qq libglpk40' > /dev/null"))
   install.packages(need, repos = c(CRAN = shelf, Bioconductor = "https://bioconductor.org/packages/release/bioc"), quiet = TRUE)
 }
+for (name in c(PACKAGES)) loadNamespace(name)    # stops here, and not in the middle of the lesson, if one is missing
 cat("ready:", c(PACKAGES), "\\n")
 '''
 SETUP_FOLDER = """
@@ -138,6 +142,7 @@ def notebook(p):
         rooms = [w + ('[leiden]' if w == 'scanpy' else '') + f'=={v[w]}.*' for w in dict.fromkeys(omics + ['anndata'])]
         out.append(cell('code', 'setup', SETUP_OMICS.replace('NAMES', ', '.join(L.PACKAGES[w][0] for w in omics)).replace('FIRST', omics[0]).replace('PACKAGES', ' '.join(f'"{n}"' for n in rooms))))
     in_r = [w for w in L.R_PACKAGES if f'library({w})' in whole]
+    in_r = list(dict.fromkeys([also for w in in_r for also in L.R_ALSO.get(w, [])] + in_r))
     if in_r:
         out.append(cell('code', 'setup-r', SETUP_R.replace('PACKAGES', ', '.join(f'"{w}"' for w in in_r))))
     if any(f.suffix == '.test' for f in files):

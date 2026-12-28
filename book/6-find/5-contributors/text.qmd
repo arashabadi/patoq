@@ -307,7 +307,17 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.6.0**]{lang=en} [**نسخه ۱.۶.۰**]{lang=fa} [(HEAD, main)]{.head}
+[**version 1.6.1**]{lang=en} [**نسخه ۱.۶.۱**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
+
+- [The notebook on the boxes for single-cell data installs everything that it needs.]{lang=en} [نوت‌بوک جعبه‌های داده تک‌سلولی حالا همه چیزهایی رو که لازم داره نصب می‌کنه.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.6.0**]{lang=en} [**نسخه ۱.۶.۰**]{lang=fa}
 
 [Date: 27 December 2026]{lang=en} [تاریخ: ۶ دی ۱۴۰۵]{lang=fa}
 
