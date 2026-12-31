@@ -65,6 +65,41 @@ async function mirza(browser, width, height) {
 // On the first page he has no strip at the foot. He plays on his stage beside the words, never on them, and shows what each step of the road is about
 // The switches stand in the one window behind “Contents”
 const tool = async (page, name) => { await page.click('.bk-head [data-contents]'); await page.click(`#bk-contents [data-${name}]`); if (name === 'sound') await page.click('#bk-contents .bk-close'); };
+async function homeWays(browser) {
+  for (const lang of ['fa', 'en']) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const home = base + lang + '/index.html', keys = page.locator('.mz-say.on .mz-way');
+    const [first, resume, road] = lang === 'fa' ? ['از صفر شروع کنیم', 'ادامه بدیم', 'راه رو نشونم بده'] : ['Start from zero', 'Continue', 'Show me the road'];
+    const checkWays = async (label) => {
+      await keys.first().waitFor({ timeout: 8000 });
+      const labels = await keys.allTextContents();
+      if (labels.length !== 2 || labels[0] !== label || labels[1] !== road) throw Error('unexpected choices: ' + labels.join(', '));
+    };
+    try {
+      await page.goto(home);
+      await checkWays(first);
+      await keys.first().click();
+      await page.waitForURL('**/prerequisites.html', { timeout: 8000 });
+      await page.evaluate(() => localStorage.setItem('patoq-mirza', JSON.stringify({ at: { page: 'terminal', id: 'find-lines' } })));
+      await page.goto(home);
+      await checkWays(resume);
+      await keys.first().click();
+      await page.waitForURL('**/terminal.html#find-lines', { timeout: 8000 });
+      await page.goto(home);
+      await checkWays(resume);
+      await keys.last().click();
+      await page.waitForFunction(() => scrollY > 0 && document.querySelector('#road').getBoundingClientRect().top < innerHeight, null, { timeout: 8000 });
+      await page.evaluate(() => {
+        localStorage.removeItem('patoq-last');
+        localStorage.setItem('patoq-mirza', JSON.stringify({ at: { page: 'about', id: 'history' } }));
+      });
+      await page.goto(home);
+      await checkWays(first);
+    } catch (e) { faults.push('home choices ' + lang + ': ' + e.message); }
+    finally { await page.close(); }
+  }
+}
+
 async function theatre(browser, lang, width, height) {
   const page = await browser.newPage({ viewport: { width, height } }), at = `the stage ${lang} ${width}`, want = (what, good) => { if (!good) faults.push(`${at}: ${what}`); }; page.on('pageerror', (e) => faults.push(`${at}: ${e.message}`));
   await page.addInitScript(() => addEventListener('patoq:stage', ({ detail: him }) => { window.__him = him; window.__seen = []; const c = document.querySelector('.stage canvas'), see = () => { const k = c.width / 620, d = c.getContext('2d').getImageData(290 * k, (498 - 138) * k, 40 * k, 10 * k).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 100; window.__seen.push(n > d.length / 8); if (window.__seen.length < 40) setTimeout(see, 40); }; see(); }));
@@ -77,7 +112,7 @@ async function theatre(browser, lang, width, height) {
   const at0 = await page.evaluate(() => { const r = document.querySelector('.mz').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.mouse.move(...at0); await page.mouse.down(); for (let i = 1; i < 7; i++) await page.mouse.move(at0[0] + i * 9, at0[1] - i * 14); await sleep(200); want('he cannot be lifted', (await look()).act === 'hang'); await page.mouse.up(); await sleep(2600); want('he does not come back to the field', (await look()).free);
   await page.evaluate(() => { document.activeElement?.blur(); }); // Who we are is written beside him, and he never sits on it. Pressed for the first time he offers the way
   // What the book is and how to begin stand in one bubble, his own. It is inside the screen, lies on nothing, says every word, and is there again after he said something else
-  const bubble = () => page.evaluate(() => { const s = document.querySelector('.mz-say.on.popup[data-kind="offer"]'); if (!s) return 'is missing'; const r = s.getBoundingClientRect(), m = document.querySelector('.mz').getBoundingClientRect(), f = document.querySelector('.seek-box').getBoundingClientRect(), head = document.querySelector('.bk-head').getBoundingClientRect().bottom, w = [...s.querySelectorAll('.mz-way')].map((e) => e.getBoundingClientRect()), b = s.querySelector('b'); if (r.top < head - 8 || r.left < 0 || r.right > innerWidth) return 'is outside the screen'; if (r.bottom > f.top) return 'lies on the field'; if (r.bottom > m.top + 14 && r.right > m.left + 14 && r.left < m.right - 14) return 'lies on him'; if (b.classList.contains('unsaid') || b.textContent.trim() !== document.querySelector(`.who h1 [lang="${document.documentElement.lang}"]`).textContent.trim()) return 'does not say what the book is'; if (w.length < 2 || w.some((a, i) => a.height < 40 || w.some((c, n) => i !== n && a.right > c.left + 1 && c.right > a.left + 1 && a.bottom > c.top + 1 && c.bottom > a.top + 1))) return 'has buttons that lie on each other'; return ''; });
+  const bubble = () => page.evaluate(() => { const s = document.querySelector('.mz-say.on.popup[data-kind="offer"]'); if (!s) return 'is missing'; const r = s.getBoundingClientRect(), m = document.querySelector('.mz').getBoundingClientRect(), f = document.querySelector('.seek-box').getBoundingClientRect(), head = document.querySelector('.bk-head').getBoundingClientRect().bottom, w = [...s.querySelectorAll('.mz-way')].map((e) => e.getBoundingClientRect()), b = s.querySelector('b'); if (r.top < head - 8 || r.left < 0 || r.right > innerWidth) return 'is outside the screen'; if (r.bottom > f.top) return 'lies on the field'; if (r.bottom > m.top + 14 && r.right > m.left + 14 && r.left < m.right - 14) return 'lies on him'; if (b.classList.contains('unsaid') || b.textContent.trim() !== document.querySelector(`.who h1 [lang="${document.documentElement.lang}"]`).textContent.trim()) return 'does not say what the book is'; if (w.length !== 2) return 'does not have exactly two ways to begin'; if (w.some((a, i) => a.height < 40 || w.some((c, n) => i !== n && a.right > c.left + 1 && c.right > a.left + 1 && a.bottom > c.top + 1 && c.bottom > a.top + 1))) return 'has buttons that lie on each other'; return ''; });
   await page.evaluate(() => { document.activeElement?.blur(); window.mirza.hush(); }); await sleep(900); { const wrong = await bubble(); want(`his bubble ${wrong}`, !wrong); }
   // With the telephone in his hand he is caught when somebody goes past him
   await page.evaluate(() => { document.activeElement?.blur(); }); await page.mouse.move(5, 5); await page.waitForFunction(() => window.__him.act === 'insta' && window.__him.time > 1.5 && window.__him.time < 9, null, { timeout: 40000, polling: 40 }).catch(() => want('he never looks at his telephone', false)); const [hx, hy] = await page.evaluate(() => { const r = document.querySelector('.mz').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.mouse.move(hx - 3, hy); await page.mouse.move(hx, hy); await sleep(60); want('nobody catches him with his telephone', await page.evaluate(() => window.__him.act !== 'insta' || window.__him.time > 9 || window.__him.time < 0)); await page.mouse.move(5, 5); await page.waitForFunction(() => window.__him.act === 'sit', null, { timeout: 12000 }).catch(() => want('he does not go back to his book', false));
@@ -171,6 +206,6 @@ async function quick(browser) {
 }
 (async () => {
   code(); if (!base) base = await serve();
-  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser), quick(browser), theatre(browser, 'fa', 1400, 860), theatre(browser, 'en', 390, 800)]); await browser.close(); server?.close();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), homeWays(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser), quick(browser), theatre(browser, 'fa', 1400, 860), theatre(browser, 'en', 390, 800)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();

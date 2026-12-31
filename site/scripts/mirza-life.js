@@ -58,7 +58,18 @@ addEventListener('mirza:ready', () => {
   let greeted = false, soon = 0, turn = 0; const later = (run, ms) => { clearTimeout(soon); soon = setTimeout(run, ms); }, start = () => m.at < .004;
   // On the first page he greets who comes back, once. Who we are stands beside him, and what the book is he shows (home.js). When he is pressed he offers the way, as buttons would
   const go = (to) => () => { location.href = to; }, show = (name) => dispatchEvent(new CustomEvent('patoq:play', { detail: name })), roadward = () => document.querySelector('#road')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-  let plays = 0; const ways = () => { const at = mem.off || !before.at || before.at.page === 'index' || !pageName(before.at.page) ? null : before.at; const way = (icon, text, run, small = '') => m.key(`${P.ICON[icon]}<span>${text}${small ? `<small>${small}</small>` : ''}</span>`, () => { m.hush(); run(); }, 'mz-way'); return [...(at ? [way('mark', tr('Go on', 'ادامه بدیم'), go(at.page + '.html' + (at.id ? '#' + at.id : '')), pageName(at.page))] : []), way('flag', tr('Start from zero', 'از صفر شروع کنیم'), go('prerequisites.html')), way('road', tr('Show me the road', 'راه رو نشونم بده'), roadward)]; };
+  let plays = 0;
+  // Only lessons have a reading position. Older bookmarks can point to About or another reference page.
+  const lesson = (id) => P.PAGES.find(([file, , , group]) => file === id + '.html' && group && group !== 'maps');
+  function ways() {
+    const way = (icon, text, run) => m.key(`${P.ICON[icon]}<span>${text}</span>`, () => { m.hush(); run(); }, 'mz-way');
+    const saved = lesson(mem.at?.page), last = !mem.off && (saved || P.last);
+    const section = saved && mem.at.id ? '#' + encodeURIComponent(mem.at.id) : '';
+    const startOrResume = last && last[0] !== 'index.html'
+      ? way('mark', tr('Continue', 'ادامه بدیم'), go(last[0] + section))
+      : way('flag', tr('Start from zero', 'از صفر شروع کنیم'), go('prerequisites.html'));
+    return [startOrResume, way('road', tr('Show me the road', 'راه رو نشونم بده'), roadward)];
+  }
   // His own words about the book, and the ways to begin, in one bubble. It is there as long as nothing else is said, and comes back afterwards. The sentence itself is the heading of the page (text.qmd)
   let lit = false; function intro() {
     if (!home || !start() || m.voice || m.busy || document.activeElement?.matches('input') || document.querySelector('dialog[open], .mz.held')) return; const hi = document.createElement('span'), b = document.createElement('b'), words = (document.querySelector(`.who h1 [lang="${PAGE.lang}"]`)?.textContent || '').split(' ');
@@ -66,6 +77,16 @@ addEventListener('mirza:ready', () => {
     if (m.talk('offer', [hi, b], { keys: ways() })) { PAGE.classList.add('he-says'); dispatchEvent(new Event('patoq:intro')); }
   }
   if (home) { addEventListener('patoq:says', () => { const b = document.querySelector('.mz-say b.unsaid'); lit = true; if (b) { b.classList.remove('unsaid'); if (!still) b.classList.add('says'); } }); setTimeout(intro); setInterval(intro, 500); addEventListener('patoq:moved', () => { if (m.voice === 'offer' && PAGE.classList.contains('on-road')) m.hush('offer'); }); addEventListener('patoq:change', () => { if (m.voice === 'offer') { m.hush('offer'); intro(); } }); }
+  if (home) {
+    // Back can restore the old welcome bubble without reloading the page.
+    const refreshWays = () => {
+      mem = read();
+      if (document.querySelector('.mz-say.on .mz-way')) { m.hush('offer'); intro(); }
+    };
+    addEventListener('pageshow', (e) => { if (e.persisted) refreshWays(); });
+    addEventListener('storage', (e) => { if (!e.key || e.key === KEY || e.key === 'patoq-last') refreshWays(); });
+    addEventListener('patoq:memory', refreshWays);
+  }
   // Play with him: every part of him answers in its own way. After a few times he reminds you of the way down
   function played(where) {
     const doing = document.querySelector('.stage canvas')?.dataset.act, caught = start() && { doze: 'poke-asleep', sleep: 'poke-asleep', insta: 'poke-phone', tube: 'poke-phone' }[doing]; if (caught) { show('tickle'); one(caught, { kind: 'card', stay: 5200 }); return; }
@@ -101,7 +122,8 @@ addEventListener('mirza:ready', () => {
     if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000, hum: 'joy' }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
     if (ended) { ended = false; dare = null; m.cue(''); }
     const id = m.section(), i = NAMES().findIndex((h) => h.id === id); if (id === part) return; part = id; since = now(); clearTimeout(jokeAt); clearTimeout(handAt); if (!id) return;
-    remember((q) => { q.at = { page, id, i, name: NAMES()[i]?.name || '' }; }); if (!m.voice) m.hop(1, 6);
+    if (lesson(page)) remember((q) => { q.at = { page, id, i, name: NAMES()[i]?.name || '' }; });
+    if (!m.voice) m.hop(1, 6);
     // You stay here a while: a joke of this part, once. You stay longer at a hard place: he raises his hand, once
     jokeAt = setTimeout(() => { if (part !== id || told.has(id) || !JOKES[id] || !room() || now() - lastTalk < 45e3) return; told.add(id); m.talk('joke', JOKES[id][fa() ? 1 : 0], { stay: 6500 }); lastTalk = now(); }, 9000);
     handAt = setTimeout(() => { if (m.asleep || part !== id || waved.has(id) || m.voice || !m.note(id)) return; waved.add(id); m.act('wave'); aside('stuck', { stay: 5000 }); }, 26e3);
