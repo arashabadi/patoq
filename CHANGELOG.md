@@ -4,6 +4,7 @@ The same history, in English and Persian, is at the end of the page [About](http
 
 ## 2.0.3, 31 December 2026
 
+- The small triangle on Mirza’s bubble always sits on its edge and points at him. Beside a short sentence it was a loose diamond in the air.
 - The main notebook tests run separately from examples that rely on GitHub or Conda. The Nextflow test uses the cached example when available and retries temporary download failures.
 
 ## 2.0.2, 31 December 2026

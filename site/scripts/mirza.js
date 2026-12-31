@@ -165,20 +165,22 @@ addEventListener('DOMContentLoaded', () => {
   function show(r) { // never under the header, never under his words
     if (!r) return; const a = top(), b = foot(), d = r.bottom > b ? Math.min(r.bottom - b, r.top - a) : r.top < a ? r.top - a : 0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: still ? 'instant' : 'smooth' });
   }
+  // The small triangle on the edge of his bubble that points at him. side: the edge it stands on (left, right, down, or none). at: how far along this edge, in pixels. book.css keeps it on the bubble
+  const point = (side, at = 0) => { say.dataset.tail = side; say.style.setProperty('--tail', at.toFixed(0) + 'px'); };
   function place() { // beside him and on his line, on the side with more room. On a small screen book.css puts his words right above the bar
-    if (stage) say.classList.remove('popup', 'above', 'beside', 'off-side');
+    if (stage && voice) say.classList.remove('popup', 'above', 'beside');
     if (stage?.talk && voice && !PAGE.classList.contains('on-road')) { // the first screen: whatever he says stands in one place, beside his face. On a small screen above his head
       const T = stage.talk, long = voice.kind === 'offer' || voice.kind === 'read'; say.classList.add('popup', T.above ? 'above' : 'beside'); say.dataset.near = T.near; say.style.maxWidth = T.width + 'px'; say.style.width = long ? T.width + 'px' : ''; const w = say.offsetWidth, h = say.offsetHeight, X = T.near === 'right' ? T.left + T.width - w : T.left;
-      say.style.setProperty('--tail', clamp(T.tail - X, 24, w - 24).toFixed(0) + 'px'); say.style.transform = `translate3d(${X.toFixed(1)}px,${Math.max(top() - 6, T.bottom - h - (long ? 0 : T.above ? 16 : 70)).toFixed(1)}px,0)`; return;
+      const Y = Math.max(top() - 6, long ? T.bottom - h : T.above ? T.bottom - h - 16 : Math.min(T.bottom - h, T.face - h / 2)); /* a short word stands as high as his face */ if (T.above) point('down', T.tail - X); else point(T.near, T.face - Y); say.style.transform = `translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`; return;
     }
-    if (stage) { if (!voice) return; const s = (stage.place || stage.getBoundingClientRect()), wide = Math.min(voice.kind === 'offer' ? 420 : 340, W - 24); levels(); let x = spot().x; say.style.maxWidth = wide + 'px'; say.style.width = ''; say.dataset.side = 'over'; const w = say.offsetWidth, h = say.offsetHeight; const y = floor - size * 1.62 - h - 14, high = y < top() - 4, aside = high && W > w + size * 1.6; if (aside) x += (x > W / 2 ? -1 : 1) * (w / 2 + size * .62); say.classList.toggle('off-side', high); const X = clamp(x - w / 2, 12, W - w - 12); say.style.setProperty('--tail', clamp(x - X, 22, w - 22).toFixed(0) + 'px'); say.style.transform = `translate3d(${X.toFixed(1)}px,${Math.max(top(), y).toFixed(1)}px,0)`; return; }
+    if (stage) { if (!voice) return; const s = (stage.place || stage.getBoundingClientRect()), wide = Math.min(voice.kind === 'offer' ? 420 : 340, W - 24); levels(); let x = spot().x; say.style.maxWidth = wide + 'px'; say.style.width = ''; say.dataset.side = 'over'; const w = say.offsetWidth, h = say.offsetHeight; const y = floor - size * 1.62 - h - 14, high = y < top() - 4, aside = high && W > w + size * 1.6; if (aside) x += (x > W / 2 ? -1 : 1) * (w / 2 + size * .62); const X = clamp(x - w / 2, 12, W - w - 12); point(high ? 'none' : 'down', x - X); say.style.transform = `translate3d(${X.toFixed(1)}px,${Math.max(top(), y).toFixed(1)}px,0)`; return; }
     if (!voice || FLOW.matches && !home) return;
     if (FLOW.matches && voice.kind === 'card') { // the first page on a phone: a card is too long to stand beside him, so it stands above him
-      say.style.maxWidth = say.style.width = W - 24 + 'px'; say.dataset.side = 'over'; say.style.transform = `translate3d(12px,${Math.max(top(), floor - size - 14 - say.offsetHeight).toFixed(1)}px,0)`; return;
+      say.style.maxWidth = say.style.width = W - 24 + 'px'; say.dataset.side = 'over'; point('down', me.x - 12); say.style.transform = `translate3d(12px,${Math.max(top(), floor - size - 14 - say.offsetHeight).toFixed(1)}px,0)`; return;
     }
     const kind = voice.kind, gap = size / 2 + 13, right = me.x < W / 2, room = Math.min(kind === 'read' ? 700 : kind === 'card' ? 760 : kind === 'quiz' ? 460 : 680, Math.round(Math.max(120, (right ? W - me.x : me.x) - gap - 12)));
     if (!sizes || Math.abs(room - sizes.room) > 1 && (room < sizes.w || sizes.h > 44)) { say.style.maxWidth = room + 'px'; say.style.width = kind === 'read' ? room + 'px' : ''; sizes = { w: say.offsetWidth, h: say.offsetHeight, room }; } const { w, h } = sizes;
-    say.dataset.side = right ? 'right' : 'left'; say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${(floor - 6 - h - Math.max(0, (lane - 8 - h) / 2)).toFixed(1)}px,0)`;
+    const Y = floor - 6 - h - Math.max(0, (lane - 8 - h) / 2); say.dataset.side = right ? 'right' : 'left'; point(right ? 'left' : 'right', floor - size * .5 - Y); say.style.transform = `translate3d(${(right ? me.x + gap : me.x - gap - w).toFixed(1)}px,${Y.toFixed(1)}px,0)`;
   }
 
   /* ---------- One card for each part: what it is, an example, what to try, how to know it is right ---------- */

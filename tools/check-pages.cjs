@@ -233,6 +233,24 @@ async function samePlace(browser, width, height, names) {
   }
   await page.close();
 }
+// The triangle of his bubble sits on its edge and points at him: for one word and for many, on every size, on the first page, along the road and in a lesson, and also while the bubble fades
+async function tails(browser, sizes) {
+  const WORDS = ['?', 'کل کتاب توی گیت‌هاب بازه، حتی خودم.', 'The whole book is open on GitHub, even I am. Come and look at my screws, one by one, and tell me which of them is loose. '.repeat(2)];
+  for (const [width, height] of sizes) { const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    const seen = () => page.evaluate(() => {
+      const s = document.querySelector('.mz-say'), c = getComputedStyle(s, '::after'), r = s.getBoundingClientRect(), him = document.querySelector('.mz').getBoundingClientRect(), n = (k) => parseFloat(c[k]), side = s.dataset.tail, home = document.documentElement.classList.contains('at-home');
+      if (c.display === 'none') return side === 'none' || !home && innerWidth <= 930 ? '' : `is missing (${side})`; if (c.transform !== 'none' || !c.clipPath.startsWith('polygon')) return 'is not a triangle';
+      const x = n('left') + n('marginLeft'), y = n('top') + n('marginTop'), w = n('width'), h = n('height'), W = r.width, H = r.height, mx = him.left + him.width / 2, near = (a, b) => Math.abs(a - b) < 1.6;
+      if (side === 'down') return !near(y, H - 2) ? `hangs ${Math.round(y - H)} px off the lower edge` : x < 8 || x + w > W - 8 ? 'stands on a corner' : him.top + him.height / 2 < r.bottom ? 'points away from him' : '';
+      if (!near(side === 'left' ? x + w : x, side === 'left' ? 2 : W - 2)) return 'is not on the edge'; if (y < Math.min(6, H / 2 - h / 2 - 1) || y + h > Math.max(H - 6, H / 2 + h / 2 + 1)) return `leaves the edge (${Math.round(y)} of ${Math.round(H)} px)`; return (side === 'left') === (mx < r.left + W / 2) ? '' : 'points away from him';
+    });
+    for (const [to, places] of [['fa/', [0, 1.2, 2.6]], ['en/', [0, 1.2]], ['fa/terminal.html', [1.5, 6]], ['en/terminal.html', [3]]]) {
+      await page.goto(base + to); await page.waitForFunction(() => window.mirza && document.querySelector('.mz')); await sleep(to.length < 4 ? 1500 : 500);
+      for (const at of places) { await page.evaluate((y) => scrollTo({ top: y * innerHeight, behavior: 'instant' }), at); await sleep(350);
+        for (const [i, w] of WORDS.entries()) { const say = `the triangle of his bubble, ${to} ${width} at ${at}, words ${i + 1}`; await page.evaluate((w) => { window.mirza.hush(); window.mirza.talk('joke', w, { stay: 9000 }); }, w); await sleep(140); let wrong = await seen(); if (wrong) faults.push(`${say}: ${wrong}`); await page.evaluate(() => window.mirza.hush()); await sleep(30); wrong = await seen(); if (wrong) faults.push(`${say}, while it fades: ${wrong}`); } }
+    }
+    await page.close(); }
+}
 // Opened from a folder, without a server, each language is a file of its own: the place travels along
 async function sameFile(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
@@ -255,6 +273,6 @@ async function writing(browser, lang, width, height) {
 }
 (async () => {
   code(); if (!base) base = await serve();
-  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), homeWays(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser), quick(browser), early(browser), sameFile(browser), samePlace(browser, 1280, 800, ['terminal', 'single-cell', 'about']), samePlace(browser, 390, 844, ['optimal-transport', 'additional-resources', 'index']), writing(browser, 'fa', 1280, 800), writing(browser, 'en', 390, 844), theatre(browser, 'fa', 1400, 860), theatre(browser, 'en', 390, 800)]); await browser.close(); server?.close();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), homeWays(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser), quick(browser), early(browser), tails(browser, [[1920, 1080], [1440, 900], [1280, 640]]), tails(browser, [[1024, 768], [931, 700], [844, 390]]), tails(browser, [[768, 1024], [390, 844], [360, 640]]), sameFile(browser), samePlace(browser, 1280, 800, ['terminal', 'single-cell', 'about']), samePlace(browser, 390, 844, ['optimal-transport', 'additional-resources', 'index']), writing(browser, 'fa', 1280, 800), writing(browser, 'en', 390, 844), theatre(browser, 'fa', 1400, 860), theatre(browser, 'en', 390, 800)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();
