@@ -16,14 +16,14 @@ format:
 <div class="stage-floor" aria-hidden="true"></div><div class="stage" aria-hidden="true"><canvas></canvas></div>
 <main>
 <section class="open" aria-label="PATOQ">
-  <div class="who"><h1><span lang="en">Bioinformatics starts with a question.</span><span lang="fa">بیوانفورماتیک از یه سؤال شروع می‌شه.</span></h1><p><span lang="en">Use data and code to investigate a biological question and see what your evidence supports.</span><span lang="fa">با داده و کد سؤال زیستی‌ات رو بررسی کن و ببین شواهدت تا کجا جواب می‌دن.</span></p></div>
+  <div class="who"><h1><span lang="en">Bioinformatics, from “why?” to “how do you know?”</span><span lang="fa">بیوانفورماتیک، از «چرا؟» تا «از کجا می‌دونی؟»</span></h1></div>
   <div class="open-words">
     <form class="seek" role="search">
       <div class="seek-box"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="seek-list"><button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>
       <div class="seek-list" id="seek-list" hidden></div>
     </form>
   </div>
-  <a class="down" href="#road"><svg class="fallen" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 8L36 5.500 38 36 9 38.500Z" fill="#f6ecd6"/></svg><span lang="en">Scroll to follow a project from question to result</span><span lang="fa">اسکرول کن و یه پروژه رو از سؤال تا نتیجه دنبال کن</span><svg class="go" viewBox="0 0 24 12" aria-hidden="true"><path d="M3 2L12 10 21 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="down" href="index.html#road"><svg class="fallen" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 8L36 5.500 38 36 9 38.500Z" fill="#f6ecd6"/></svg><span lang="en">Scroll to see the roadmap</span><span lang="fa">اسکرول کن و نقشهٔ راه رو ببین</span><svg class="go" viewBox="0 0 24 12" aria-hidden="true"><path d="M3 2L12 10 21 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
 <section class="part" id="road">
   <h2><span lang="en">From a question to a result</span><span lang="fa">از سؤال تا نتیجه</span></h2>
@@ -119,7 +119,7 @@ format:
     </ul></div></details>
     <div class="road-next">
       <a href="nextflow-intro.html#a-way-to-work"><span lang="en">Make an analysis someone else can repeat</span><span lang="fa">تحلیل رو طوری بساز که بشه تکرارش کرد</span></a>
-      <a href="#road"><span lang="en">See the whole route</span><span lang="fa">کل مسیر رو ببین</span></a>
+      <a href="index.html#road"><span lang="en">See the whole route</span><span lang="fa">کل مسیر رو ببین</span></a>
     </div>
     <a class="road-feedback" href="write-to-us.html?kind=fix&amp;from=index.html&amp;section=building"><span lang="en">Comment on this step</span><span lang="fa">درباره این قدم</span></a>
   </div>

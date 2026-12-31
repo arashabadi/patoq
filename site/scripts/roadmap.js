@@ -2,6 +2,15 @@
 addEventListener('DOMContentLoaded', () => {
   const map = document.querySelector('.road-map');
   if (!map) return;
+  // The explicit page in the link disambiguates Quarto's other #road. Keep a click on this page in place.
+  for (const link of document.querySelectorAll('#home a[href="index.html#road"]')) {
+    link.addEventListener('click', (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash === '#road') document.getElementById('road').scrollIntoView();
+      else location.hash = '#road';
+    });
+  }
   const links = [...map.querySelectorAll('a[href^="#"]')];
   const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
   const detour = document.getElementById('spatial-route');
