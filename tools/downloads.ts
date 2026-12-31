@@ -190,6 +190,9 @@ const list = (lang) => whole[lang].map(({ p, first }) => `- [${p[lang]}](${SITE}
 const slim = (html) => html
   .replace(/<script src="site_libs\/[^"]*"[^>]*><\/script>\s*/g, '').replace(/<link href="site_libs\/[^"]*(?:tippy|bootstrap-icons)\.css"[^>]*>\s*/g, '')
   .replace(/<link href="site_libs\/[^"]*"[^>]*data-mode="light"[^>]*>\s*/g, '').replace(/<script id="quarto-search-options"[\s\S]*?<\/script>\s*/, '').replace(/<script id\s?=\s?"quarto-html-after-body"[\s\S]*?<\/script>\s*/, '');
+// The row above a lesson (book.js, `around`) stands in the page from the beginning. When a script brought it, the whole text jumped down
+const BOOKJS = read('assets/book.js'), GROUPS: Record<string, string[]> = new Function(`return {${BOOKJS.match(/const GROUPS = \{([^]*?)\}, GITHUB/)![1]}}`)(), ALL: string[][] = new Function(`return [${BOOKJS.match(/PAGES = \[([^]*?)\n\s*\]/)![1]}]`)();
+const path = (name: string, lang: string) => { const g = ALL.find((p) => p[0] === name)?.[3] || ''; if (!GROUPS[g]) return ''; const n = Object.keys(GROUPS).indexOf(g) + 1, fa = lang === 'fa' ? 1 : 0; return `<nav class="bk-path" lang="${lang}" dir="${fa ? 'rtl' : 'ltr'}"><b>${fa ? `بخش ${n.toLocaleString('fa-IR')}: ` : `Part ${n}. `}${GROUPS[g][fa]}</b>${ALL.filter((p) => p[3] === g).map((p) => `<a href="${p[0]}"${p[0] === name ? ' aria-current="page"' : ''}>${p[1 + fa]}</a>`).join('')}</nav>`; };
 const HERE = '<!-- opens in a language -->', pages = [...Deno.readDirSync(OUT)].map((f) => f.name).filter((n) => n.endsWith('.html')), beside = [...Deno.readDirSync(OUT)].map((f) => f.name).filter((n) => !n.endsWith('.html') && !LANGS.includes(n)).map((n) => n.replace(/\./g, '\\.')).join('|');
 if (!read(`${OUT}/index.html`).includes(HERE)) { // after a run by hand the pages are in place already
   for (const lang of LANGS) { try { Deno.removeSync(`${OUT}/${lang}`, { recursive: true }); } catch { /* first time */ } Deno.mkdirSync(`${OUT}/${lang}`); }
@@ -197,7 +200,9 @@ if (!read(`${OUT}/index.html`).includes(HERE)) { // after a run by hand the page
     const html = slim(read(`${OUT}/${name}`)), file = name === 'index.html' ? '' : name;
     for (const lang of LANGS) Deno.writeTextFileSync(`${OUT}/${lang}/${name}`, html
       .replace(/<html([^>]*?) lang="en" xml:lang="en"/, `<html$1 lang="${lang}" xml:lang="${lang}" dir="${T(lang, 'ltr', 'rtl')}"`)
+      .replace(/(<div id="living-book"[^>]*) lang="en" dir="ltr"/, `$1 lang="${lang}" dir="${T(lang, 'ltr', 'rtl')}"`) // a Persian page is Persian from its first moment, not only when the scripts have come
       .replace('<div id="home" lang="en" dir="ltr">', `<div id="home" lang="${lang}" dir="${T(lang, 'ltr', 'rtl')}">`)
+      .replace(/<section [^>]*class="[^"]*\b(?:opener|plain)\b[^"]*"[^>]*>/, (at) => at + path(name, lang))
       .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<script>window.PATOQ_ROOT = '../'</script>\n<link rel="canonical" href="${SITE}${lang}/${file}">\n${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${l}/${file}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${SITE}en/${file}">`)
       .replace('name="quarto:offset" content="./"', 'name="quarto:offset" content="../"')
       .replace(new RegExp(`\\b(src|srcset|href|poster)="(?:\\./)?((?:${beside})(?=["/?#]))`, 'g'), '$1="../$2'));

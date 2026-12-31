@@ -46,7 +46,7 @@
   const LOCAL = location.protocol === 'file:', address = () => { put('patoq-lang', lang); const to = location.pathname.replace(FOLDER, (_, l, file) => `/${lang}/${LOCAL ? file || 'index.html' : !file || file === 'index.html' ? '' : file}`); if (LOCAL) { if (to !== location.pathname) location.href = to + location.hash; return; } if (to !== location.pathname) history.replaceState(history.state, '', to + location.search + location.hash); links(); };
 
   /* Header */
-  const head = document.createElement('header'); head.className = 'bk-head'; document.body.prepend(head);
+  const head = document.querySelector('.bk-head') || document.createElement('header'); if (!head.isConnected) document.body.prepend(head); // it stands in the page from the beginning (book-top.html)
   const ICON = {
     night: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3.200v1.600M12 19.200v1.600M3.200 12h1.600M19.200 12h1.600M5.800 5.800l1.100 1.100M17.100 17.100l1.100 1.100M18.200 5.800l-1.100 1.100M6.900 17.100l-1.100 1.100"/></svg>',
     find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500L20 20"/></svg>',
@@ -73,7 +73,7 @@
   // The sign shows how it is now: with sounds or silent
   const loud = () => choice('sound') === 'on', earName = () => loud() ? tr('Turn the sounds off', 'صدا رو قطع کن') : tr('Turn the sounds on', 'صدا رو روشن کن'), ear = () => ICON[loud() ? 'loud' : 'silent']; addEventListener('patoq:choice', ({ detail: { what } }) => { if (what === 'sound') drawHead(); });
   function drawHead() {
-    head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr'; const find = tr('Search the book', 'جستجو توی کتاب'), at = here === 'index.html';
+    head.className = 'bk-head'; head.lang = lang; head.dir = lang === 'fa' ? 'rtl' : 'ltr'; const find = tr('Search the book', 'جستجو توی کتاب'), at = here === 'index.html';
     // The contents with its name, and beside it the doors and switches as signs only: Mirza says what each is for (`tip-…`). Everything here is also in the window of the contents,
     // so on a phone only search, home, GitHub, the other language and the contents stay. The word of the language you read in is orange
     const sign = (tip, icon, text, what) => `<${what[0] === '<' ? what.slice(1) : `button type="button" ${what}`} class="bk-sign" data-tip="${tip}" title="${text}" aria-label="${text}">${icon}</${what[0] === '<' ? 'a' : 'button'}>`, to = (href) => `<a href="${href}"${here === href ? ' aria-current="page"' : ''}`;
@@ -112,7 +112,7 @@
     // Every lesson has its number on the road, so the list is also the reading order. The doors and the switches stand first: nobody has to scroll for them.
     // On a wide screen every part is open. On a small one they are closed, and all of them fit
     // Where the reader stopped, if Mirza remembers it. The same two ways that he offers on the first page
-    const left = (() => { try { const q = JSON.parse(get('patoq-mirza', '{}')), p = !q.off && q.at && PAGES.find((z) => z[0] === q.at.page + '.html'); return p && p !== page && p[0] !== 'index.html' ? { href: p[0] + (q.at.id ? '#' + q.at.id : ''), name: name(p) } : null; } catch { return null; } })();
+    const left = (() => { try { const q = JSON.parse(get('patoq-mirza', '{}')), p = !q.off && q.at && PAGES.find((z) => z[0] === q.at.page + '.html'); return p && p !== page && GROUPS[p[3]] ? { href: p[0] + (q.at.id ? '#' + q.at.id : ''), name: name(p) } : null; } catch { return null; } })();
     const wide = matchMedia('(min-width: 811px)').matches, row = (p) => `<a href="${p[0]}"${p === page ? ' aria-current="page"' : ''}><i>${d(lessons.indexOf(p) + 1)}</i><span>${name(p)}</span>${won.seals.includes(p[0].replace('.html', '')) ? window.SEAL : ''}</a>`;
     const door = (href, icon, text, small) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${ICON[icon]}<span>${text}<small>${small}</small></span></a>`, mine = GROUPS[page?.[3]] ? page[3] : '';
     const part = ([g, q], i) => { const all = lessons.filter((p) => p[3] === g), done = all.filter((p) => won.seals.includes(p[0].replace('.html', ''))).length; return `<details${wide ? ' open' : ''}${g === mine ? ' class="mine"' : ''} style="--wide:${Math.ceil(all.length / 4)}"><summary><i>${d(i + 1)}</i><h3>${q[L]}</h3><small>${g === mine && !wide ? name(page) : done ? `${d(done)}/${d(all.length)}` : d(all.length)}</small></summary><div>${all.map(row).join('')}</div></details>`; };
@@ -185,7 +185,7 @@
   }
 
   /* Above the title: which part of the book this is, and the other lessons of that part */
-  const path = document.createElement('nav'), top = GROUPS[page?.[3]] && $('.opener, .plain.top, .plain', book || document); path.className = 'bk-path'; top?.prepend(path);
+  const path = document.querySelector('.bk-path') || document.createElement('nav'), top = GROUPS[page?.[3]] && $('.opener, .plain.top, .plain', book || document); path.className = 'bk-path'; if (!path.isConnected) top?.prepend(path); // tools/downloads.ts writes it into the page, so that nothing moves when this script comes
   function where() {
     if (!top) return; const keys = Object.keys(GROUPS), g = page[3], n = keys.indexOf(g) + 1;
     path.lang = lang; path.dir = lang === 'fa' ? 'rtl' : 'ltr'; path.setAttribute('aria-label', tr('This part of the book', 'این بخش کتاب'));

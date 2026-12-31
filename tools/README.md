@@ -31,6 +31,7 @@ GitHub does the same after every push to `main` and publishes the result.
 | `formulas.py` | turns the LaTeX of `formulas.json` into the formulas of the page, checks that every symbol has words, and works out every example |
 | `check-explain.py` | does Mirza have a sentence for every line? `--add` writes the empty lines for you |
 | `check-checklists.cjs` | do the checklists keep the rules of ASD-STE100? |
+| `slim-css.py` | takes out of Quarto's styles what no page can use. `build.sh` runs it at the end |
 | `bake-mirza.cjs` | makes the paper of the large Mirza once, as pictures. Run it after a change of `paper.js` or of the pieces in `puppet.js`; `--check` says whether that was forgotten |
 | `check-pages.cjs` | opens every page in a real browser, on a phone and a desktop size |
 | `check-knowledge.py` | checks the generated catalogue, section links, checksums and offline search data after a full build |

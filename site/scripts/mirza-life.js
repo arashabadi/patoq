@@ -71,11 +71,13 @@ addEventListener('mirza:ready', () => {
     return [startOrResume, way('road', tr('Show me the road', 'راه رو نشونم بده'), roadward)];
   }
   // His own words about the book, and the ways to begin, in one bubble. It is there as long as nothing else is said, and comes back afterwards. The sentence itself is the heading of the page (text.qmd)
-  let lit = false; function intro() {
+  let lit = performance.now() > 2500; /* who had to wait has read it already: nothing goes dark again */ function intro() {
     if (!home || !start() || m.voice || m.busy || document.activeElement?.matches('input') || document.querySelector('dialog[open], .mz.held')) return; const hi = document.createElement('span'), b = document.createElement('b'), words = (document.querySelector(`.who h1 [lang="${PAGE.lang}"]`)?.textContent || '').split(' ');
-    hi.className = 'hi'; hi.textContent = tr('Hi, I am Mirza. Welcome to the patoq!', 'سلام، من میرزام. به پاتوق خوش اومدی!'); b.className = lit ? '' : 'unsaid'; words.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; s.style.setProperty('--at', (1 + i * 5.1 / words.length).toFixed(2) + 's'); b.append(s, ' '); });
+    hi.className = 'hi'; hi.textContent = tr('Hi, I am Mirza. Welcome to the patoq!', 'سلام، من میرزام. به پاتوق خوش اومدی!'); b.className = lit ? '' : 'unsaid'; words.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; s.style.setProperty('--at', (1 + i * Math.min(.36, 5.1 / words.length)).toFixed(2) + 's'); b.append(s, ' '); });
     if (m.talk('offer', [hi, b], { keys: ways() })) { PAGE.classList.add('he-says'); dispatchEvent(new Event('patoq:intro')); }
   }
+  // On the road he shows and is quiet. One thing he says, once: beside the 120 cells of two people, with his abacus. It goes when the reader goes on
+  let counted = false; if (home) addEventListener('patoq:step', ({ detail }) => { if (detail !== 'counting') { m.hush('joke'); return; } if (counted) return; setTimeout(() => { if (document.querySelector('.road-map') && !counted && !m.voice && !document.querySelector('dialog[open]')) counted = !!one('road-count', { kind: 'joke', stay: 12e3 }); if (counted && !m.wide()) { const y = scrollY, gone = () => { if (Math.abs(scrollY - y) < 60) return; removeEventListener('scroll', gone); m.hush('joke'); }; addEventListener('scroll', gone, { passive: true }); } }, 700); }); // on a small screen it goes at the first movement
   if (home) { addEventListener('patoq:says', () => { const b = document.querySelector('.mz-say b.unsaid'); lit = true; if (b) { b.classList.remove('unsaid'); if (!still) b.classList.add('says'); } }); setTimeout(intro); setInterval(intro, 500); addEventListener('patoq:moved', () => { if (m.voice === 'offer' && PAGE.classList.contains('on-road')) m.hush('offer'); }); addEventListener('patoq:change', () => { if (m.voice === 'offer') { m.hush('offer'); intro(); } }); }
   if (home) {
     // Back can restore the old welcome bubble without reloading the page.

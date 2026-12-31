@@ -12,7 +12,11 @@ page-layout: custom
 
 # [About PATOQ]{lang=en} [درباره پاتوق]{lang=fa}
 
-[PATOQ teaches bioinformatics from zero, in English and Persian, free, to anybody with a phone. AI can write code now, so we do not train you to type. We want to give you what you still need beside it: to understand the idea, to ask the right question, to see when an answer cannot be true, and to know which tool belongs to which problem. A *patoq* is the place you keep coming back to. We hope that this one becomes yours.]{lang=en} [پاتوق بیوانفورماتیک رو از صفر یاد می‌ده؛ رایگان، به فارسی و انگلیسی، برای هر کسی که یه گوشی داره. الان دیگه هوش مصنوعی هم کد می‌زنه، پس نمی‌خوایم تایپ کردن کد رو یادت بدیم. می‌خوایم چیزی رو یاد بگیری که کنارش هنوز لازمت می‌شه: ایده رو بفهمی، سوال درست رو بپرسی، ببینی کی یه جواب نمی‌تونه درست باشه، و بدونی هر ابزار به درد کدوم مسئله می‌خوره. پاتوق جاییه که هی بهش برمی‌گردی. امیدواریم اینجا پاتوق تو هم بشه.]{lang=fa}
+[PATOQ is a place where we learn bioinformatics together: with the questions that come up, the projects we do, the mistakes we make, and what each of us leaves for the others. We learn how to think about problems in biology, even when AI does most of the work.]{lang=en} [پاتوق جاییه که دور هم بیوانفورماتیک یاد می‌گیریم: با سوال‌هایی که برامون پیش میاد، پروژه‌هایی که انجام می‌دیم، اشتباه‌هایی که می‌کنیم و تجربه‌هایی که برای هم به جا می‌ذاریم. یاد می‌گیریم چطور به مسئله‌های زیستی فکر کنیم، حتی وقتی هوش مصنوعی بیشتر کارها رو انجام می‌ده.]{lang=fa}
+
+[So we do not train you to type code. We want you to understand the idea, ask the right question, look at the evidence, see when an answer cannot be true, and know which tool belongs to which problem. Step by step you can do research on your own feet.]{lang=en} [پس تایپ کردن کد رو یادت نمی‌دیم. می‌خوایم ایده رو بفهمی، سوال درست رو بپرسی، شواهد رو نگاه کنی، ببینی کی یه جواب نمی‌تونه درست باشه، و بدونی هر ابزار به درد کدوم مسئله می‌خوره. قدم به قدم می‌تونی روی پای خودت پژوهش کنی.]{lang=fa}
+
+[The book is free, in English and Persian, for anybody with a phone. It is alive: your question, your correction and what you learned can stand here for the next person. A *patoq* is the place you keep coming back to. We hope that this one becomes yours.]{lang=en} [کتاب رایگانه، به فارسی و انگلیسی، برای هر کسی که یه گوشی داره. زنده هم هست: سوال تو، اصلاح تو و چیزی که یاد گرفتی می‌تونه اینجا برای نفر بعدی بمونه. پاتوق جاییه که هی بهش برمی‌گردی. امیدواریم اینجا پاتوق تو هم بشه.]{lang=fa}
 
 :::::
 
@@ -371,7 +375,7 @@ tools/check.sh --quick
 [Date: 31 December 2026]{lang=en} [تاریخ: ۱۰ دی ۱۴۰۵]{lang=fa}
 
 - [On the first page Mirza says everything himself, in one bubble: what this book is and how to begin.]{lang=en} [توی صفحه اول، میرزا همه حرف‌ها رو خودش می‌زنه، توی یه حباب: این کتاب چیه و از کجا شروع کنی.]{lang=fa}
-- [The first page answers at once now, also on an old and cheap phone.]{lang=en} [صفحه اول حالا فوری جواب می‌ده، حتی روی یه گوشی قدیمی و ارزون.]{lang=fa}
+- [Every page opens much faster now, also with a bad connection and on an old, cheap phone.]{lang=en} [همه صفحه‌ها حالا خیلی سریع‌تر باز می‌شن، حتی با اینترنت بد و یه گوشی قدیمی و ارزون.]{lang=fa}
 - [The sign that opens the book on GitHub is back at the top of every page, and in the contents.]{lang=en} [آیکون گیت‌هاب برگشت بالای همه صفحه‌ها، و توی فهرست هم هست.]{lang=fa}
 
 :::

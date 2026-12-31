@@ -12,16 +12,19 @@ format:
 ---
 
 ```{=html}
+<link rel="preload" as="script" href="assets/puppet.js"><link rel="preload" as="script" href="assets/puppet-paper.js">
 <div id="living-book"><div id="home" lang="en" dir="ltr">
 <div class="stage-floor" aria-hidden="true"></div><div class="stage" aria-hidden="true"><canvas></canvas></div>
 <main>
 <section class="open" aria-label="PATOQ">
-  <div class="who"><h1><span lang="en">Learn to think clearly about biology with bioinformatics in the age of AI.</span><span lang="fa">اینجا یاد می‌گیری توی عصر هوش مصنوعی چطوری با بیوانفورماتیک درباره زیست‌شناسی درست فکر کنی.</span></h1></div>
+  <div class="who"><p class="hi"><span lang="en">Hi, I am Mirza. Welcome to the patoq!</span><span lang="fa">سلام، من میرزام. به پاتوق خوش اومدی!</span></p><h1><span lang="en">Let’s learn bioinformatics together.</span><span lang="fa">بیوانفورماتیک رو با هم یاد بگیریم.</span></h1><p class="who-ways"><a href="prerequisites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 20V4.500M6.500 5.200h11l-2.600 3.600 2.600 3.600h-11"/></svg><span><span lang="en">Start from zero</span><span lang="fa">از صفر شروع کنیم</span></span></a><a href="index.html#road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18.500" r="2"/><circle cx="18" cy="5.500" r="2"/><path d="M8 18.500h7.500a3.250 3.250 0 0 0 0-6.500h-7a3.250 3.250 0 0 1 0-6.500H16"/></svg><span><span lang="en">Show me the road</span><span lang="fa">راه رو نشونم بده</span></span></a></p></div>
+  <span class="poster" aria-hidden="true"><img src="images/mirza-first.webp" width="620" height="560" alt="" fetchpriority="high" onload="this.parentElement.classList.add('in')"></span>
   <div class="open-words">
     <form class="seek" role="search">
       <div class="seek-box"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="seek-list"><button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>
       <div class="seek-list" id="seek-list" hidden></div>
     </form>
+    <script>document.querySelector('.seek input').placeholder = ((fa, small) => fa ? small ? 'سوالت چیه؟' : 'دوست داری چی بدونی؟' : small ? 'Ask me' : 'What do you want to know?')(document.documentElement.lang === 'fa', innerWidth <= 930)</script>
   </div>
   <a class="down" href="index.html#road"><svg class="fallen" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 8L36 5.500 38 36 9 38.500Z" fill="#f6ecd6"/></svg><span lang="en">Scroll to see the roadmap</span><span lang="fa">اسکرول کن و مسیر یادگیری رو ببین</span><svg class="go" viewBox="0 0 24 12" aria-hidden="true"><path d="M3 2L12 10 21 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>

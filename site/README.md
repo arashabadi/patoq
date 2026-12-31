@@ -9,7 +9,7 @@ How the book looks and moves. The words are not here: they are in [`book/`](../b
 | `terminals/` | the practice terminals: `shell-core.js` is the small computer, `shell-labs.js` and `nf-labs.js` say what each step shows |
 | `styles/` | `book.css` for every page, `home.css` for the first one |
 | `pictures/`, `fonts/` | files as they are. No font comes from another server |
-| `book-head.html`, `book-end.html` | what stands at the beginning and the end of every page. **The version of the book is in the first one** |
+| `book-head.html`, `book-top.html`, `book-end.html` | what stands in the head, at the top and at the end of every page. **The version of the book is in the first one** |
 | `_quarto.yml` | the settings of Quarto. The list of chapters comes from the folders of `book/` |
 
 | Script | What it does |

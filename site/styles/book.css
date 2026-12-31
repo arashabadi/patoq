@@ -321,6 +321,8 @@ html[data-size='small'] { font-size: 15px; } html[data-size='large'] { font-size
 /* Code reads from left to right in a Persian line too: without this a lone <- would be drawn as -> */
 #living-book code { direction: ltr; unicode-bidi: isolate; }
 /* The one window for all the rest: the switches beside the title, six doors, and every part of the book on its own card. It fits without scrolling */
+/* Before book.js has come: the name, and only the shape of the buttons */
+.bk-head.early .bk-tools i { border: 1px solid var(--line); border-radius: 99px; height: 46px; width: 7rem; } .bk-head.early .bk-tools i:nth-child(2) { width: 17.500rem; } .bk-head.early .bk-tools i:nth-child(3) { width: 12.400rem; } @media (max-width: 1160px) { .bk-head.early .bk-tools { border: 0; } .bk-head.early .bk-tools i { display: none; } .bk-head.early .bk-tools i:first-child { display: block; width: 12rem; } }
 /* The line at the top. The name and, on the same line, the small number of the version. Then the contents, and two quiet capsules: where you can go, and how the page looks and sounds.
    Nothing in them has a border or a colour of its own until the pointer is there. On a small screen everything stands in one capsule */
 .bk-head .bk-brand { align-items: baseline; min-height: 0; padding-block: .5rem; } .bk-head .bk-tools :is(span, .bk-lang) { line-height: 1.5; } .bk-head[lang='fa'] .bk-tools span, .bk-head .bk-tools .bk-lang { padding-top: 2px; } .bk-head .bk-version { font-size: 12.5px; margin-inline-start: 2px; } .bk-top .bk-version { margin-inline-start: .35rem; }

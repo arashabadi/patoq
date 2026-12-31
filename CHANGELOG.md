@@ -4,8 +4,10 @@ The same history, in English and Persian, is at the end of the page [About](http
 
 ## 2.0.2, 31 December 2026
 
-- Everything Mirza has to say on the first page is in one bubble beside him: who he is, what this book is, and how to begin.
-- He sits on the edge of the search field and lets his legs hang. When you begin to write, he stands up and listens.
+- Everything Mirza has to say on the first page is in one bubble beside him, and it is short: “Let’s learn bioinformatics together.” What we want with this book stands in About. On the road he counts 120 cells of two people with you.
+- He comes in softly along the search field, sits down on its edge and lets his legs hang. When you write, he pulls up his knees, so that nothing lies on your words.
+- Every page is there at once, also on a bad connection: the first page shows everything before a single script has come, and the styles are a third of what they were.
+- A Persian page is Persian from its first moment. On a slow connection it was English until the scripts came, and then the text jumped.
 - He is never flat any more: sitting or standing, you see two sides of him, and he still looks at you.
 - The first page answers at once, also on a cheap phone. It stood still for about five seconds there while the paper of Mirza was made; now it comes as finished pictures. The lessons are quicker too.
 - The sign that opens the book on GitHub is back at the top of every page, also on a phone, and stands in the contents too.
