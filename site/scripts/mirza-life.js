@@ -56,7 +56,23 @@ addEventListener('mirza:ready', () => {
 
   /* ---------- Hello ---------- */
   let greeted = false, soon = 0, turn = 0; const later = (run, ms) => { clearTimeout(soon); soon = setTimeout(run, ms); }, start = () => m.at < .004;
+  // On the first page he does what buttons would do: he says who he is and what this is, shows the field, and offers the way. One sentence after the other, and only while nothing else happens
+  const go = (to) => () => { location.href = to; }, show = (name) => dispatchEvent(new CustomEvent('patoq:play', { detail: name })), roadward = () => document.querySelector('#road')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  let told_ = 0, plays = 0; const ways = () => { const at = mem.off || !before.at || before.at.page === 'index' || !pageName(before.at.page) ? null : before.at; return [...(at ? [does(tr('Go on', 'ادامه بدیم'), go(at.page + '.html' + (at.id ? '#' + at.id : '')))] : []), does(tr('Start from zero', 'از صفر شروع کنیم'), go('prerequisites.html')), does(tr('Show me the road ↓', 'راه رو نشونم بده ↓'), roadward)]; };
+  let telling = 0; const tell = (ms) => { clearTimeout(telling); telling = setTimeout(() => { telling = 0; intro(); }, ms); }; // his own clock: nothing else on the page moves it
+  function intro() {
+    if (!start() || m.voice || m.asleep || m.busy || document.activeElement?.matches('input') || document.querySelector('dialog[open], .bk-menu:not([hidden])')) { if (start()) tell( 4000); return; } const at = !mem.off && before.at && before.at.page !== 'index' && pageName(before.at.page) ? before.at : null, long = now() - (before.seen || now()) > 10 * DAY, step = told_++;
+    if (at && !step) { told_ = 3; one(long ? 'long-time' : 'welcome-back', { kind: 'offer', stay: 16e3, fill: { page: pageName(at.page) }, keys: ways() }); tell( 40e3); return; }
+    if (step === 0) { one('home-hello', { stay: 5200 }); tell( 5600); } else if (step === 1) { show('point'); one('home-field', { stay: 5200 }); tell( 5600); } else if (step === 2) { show('sign'); one('home-road', { kind: 'offer', stay: 16e3, keys: ways() }); tell( 42e3); }
+    else if (step === 3) { one(season() || 'home-play', { stay: 6000 }); tell( 50e3); } else { const next = OFFERS.find(([id]) => !known.includes(id) && id !== 'scroll'); if (next) offer(next); else { show('sign'); one('home-down', { stay: 6000 }); } tell( 60e3); }
+  }
+  // Play with him: every part of him answers in its own way. After a few times he reminds you of the way down
+  function played(where) {
+    plays++; const quick = pokes > 4; if (quick) { pokes = 0; m.feel('cross', 4000); one('enough', { kind: 'card', stay: 4500 }); return; } if (plays % 4 === 0 && start()) { show('sign'); one('home-road', { kind: 'offer', stay: 14e3, keys: ways() }); return; }
+    if (where === 'antenna') show('boing'); else if (where === 'belly' || where === 'moustache') show('tickle'); else if (where === 'eyes') { show('jump'); } else if (where === 'feet') show('dance'); else show(['space', 'lift', 'dance', 'dice', 'build'][plays % 5]); one('poke-' + (where || 'any'), { kind: 'card', stay: 4200 });
+  }
   function hello() {
+    if (home) { if (!told_) intro(); return; }
     if (!start() || m.busy || m.voice || m.asleep || document.querySelector('dialog[open]')) return; const back = before.at && !mem.off && before.at.page !== 'index' ? before.at : null, long = now() - (before.seen || now()) > 10 * DAY;
     if (!greeted) {
       greeted = true;
@@ -79,7 +95,7 @@ addEventListener('mirza:ready', () => {
   function rest() {
     if (m.playing) return; const y = scrollY, dt = now() - slowT, screens = (y - slowY) / innerHeight; // how fast did you come here?
     if (screens > 4 && dt / screens < 2600) bored('skim'); if (Math.abs(screens) > 1 || dt > 2e4) { slowY = y; slowT = now(); }
-    if (start()) { if (!greeted) later(hello, home ? 500 : 1500); else if (home && !m.voice) later(hello, 5000); return; }
+    if (start()) { if (home) { if (!told_) later(hello, 700); else if (!telling) tell(6000); return; } if (!greeted) later(hello, 1500); return; }
     clearTimeout(soon); if (home) return;
     if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000, hum: 'joy' }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
     if (ended) { ended = false; dare = null; m.cue(''); }
@@ -101,12 +117,12 @@ addEventListener('mirza:ready', () => {
   /* ---------- You press him ---------- */
   let pokes = 0, poked = 0;
   function theEnd() { const keys = []; if (m.question && !m.sealed?.()) keys.push(does(tr('Three questions', 'سه تا سوال'), m.question)); if (m.game) keys.push(does(m.gameName?.() || tr('A game', 'یه بازی'), m.game)); one('the-end', { kind: 'card', keys, stay: 0 }); m.feel('glad', 3000); m.act('hop'); }
-  function pressed() {
+  function pressed(where) {
     if (m.playing) return;
     const quick = now() - poked < 6000; pokes = quick ? pokes + 1 : 0; poked = now(); clearTimeout(soon);
     if (dare && !quick) { const run = dare; dare = null; m.cue(''); m.hush(); run(); return; }
     if (m.voice === 'card' && !quick) { m.hush(); return; } const open = m.voice; m.hush();
-    if (home && pokes < 6 || home && !quick) { m.act('hop'); offer(OFFERS[turn++ % (OFFERS.length - 1)], true); return; }
+    if (home) { played(where); return; }
     const p = pokes % 6;
     if (p === 0 && open !== 'card') { if (ended) { theEnd(); return; } if (m.card()) { m.act('hop'); m.feel('read', 4000); return; } }
     if (p === 1 || p === 0) { const joke = JOKES[part] || JOKES.hello; if (joke) { m.feel('glad', 4000); m.act('lean'); m.talk('card', joke[fa() ? 1 : 0], { stay: 6500, hum: 'laugh' }); return; } }
@@ -139,11 +155,12 @@ addEventListener('mirza:ready', () => {
   }
 
   /* ---------- What else he notices ---------- */
-  const noticed = (id) => { if (m.wide() || home) setTimeout(() => { if (!m.voice && !document.querySelector('dialog[open]')) one(id, { stay: 4500 }); }, 300); if (home) later(hello, 12e3); };
+  const noticed = (id) => { if (m.wide() || home) setTimeout(() => { if (!m.voice && !document.querySelector('dialog[open]')) one(id, { stay: 4500 }); }, 300); };
   let spoke = PAGE.lang; addEventListener('patoq:change', () => { night(); if (PAGE.lang === spoke) return; spoke = PAGE.lang; m.act('hop'); learn('language'); noticed('to-language'); });
   addEventListener('patoq:choice', ({ detail: { what, to } }) => { if (what === 'colours') m.feel(to === 'day' ? 'glad' : 'sleepy', 2500); if (what === 'colours' || what === 'size') { m.act('hop'); noticed('to-' + to); } if (what === 'sound') noticed('to-sound-' + to); if (what === 'sleep' && to === 'awake') { m.act('yawn'); noticed('awake'); } if (what === 'season' && season()) noticed(season()); });
   let copied = 0; document.addEventListener('copy', () => copy()); addEventListener('mirza:copied', () => copy());
   function copy() { if (now() - copied < 4 * MIN) return; copied = now(); m.feel('read', 3000); aside('copied', {}, 0); }
+  if (home) addEventListener('patoq:landed', () => one('landed', { kind: 'card', stay: 4200 }));
   addEventListener('offline', () => { m.feel('fret', 5000); aside('offline', {}, 0); }); addEventListener('online', () => { m.feel('glad', 4000); aside('online', {}, 0); });
   // A kept book has a newer version: he says it once, and the sign for the download shines
   let toldOf = ''; const newer = (again_ = 0) => { const v = P.news?.version; if (!v || mem.news === v || toldOf === v) return; if (aside('newer', { stay: 8000 }, 0)) { toldOf = v; shine('[data-download]'); remember((q) => { q.news = v; }); } else if (again_ < 5) setTimeout(newer, 7000, again_ + 1); /* he is just saying something else */ }; addEventListener('patoq:news', () => setTimeout(newer, 4000));
@@ -153,8 +170,8 @@ addEventListener('mirza:ready', () => {
   if (night() && !home) setTimeout(() => { if (now() - (before.late || 0) > DAY / 2 && aside('late', {}, 0)) { m.act('yawn'); remember((q) => { q.late = now(); }); } }, 8 * MIN);
 
   m.onlife((what, a, b) => {
-    if (what === 'rest') rest(); else if (what === 'press') pressed(); else if (what === 'surprise') surprise(); else if (what === 'season') { if (season()) one(season(), { kind: 'card', stay: 6500 }); m.act('hop'); }
-    else if (what === 'hush') { lastTalk = Math.max(lastTalk, now() - 25e3); if (home && start() && a !== 'quiz') later(hello, a === 'news' ? 1200 : a === 'hover' ? 7000 : 9000); }
+    if (what === 'rest') rest(); else if (what === 'press') pressed(a); else if (what === 'lifted') { plays++; setTimeout(() => one('lifted', { kind: 'card', stay: 2600 }), 250); } else if (what === 'surprise') surprise(); else if (what === 'season') { if (season()) one(season(), { kind: 'card', stay: 6500 }); m.act('hop'); }
+    else if (what === 'hush') { lastTalk = Math.max(lastTalk, now() - 25e3); }
     else if (what === 'read' && b === a.all - 1) { m.feel('glad', 1600); m.act('hop'); }
   }); rest();
 });

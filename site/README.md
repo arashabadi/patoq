@@ -18,6 +18,9 @@ How the book looks and moves. The words are not here: they are in [`book/`](../b
 | `lesson.js` | puts a picture beside the text on a wide screen, and into the text on a small one |
 | `code.js` | the code of a section. Press a line: only that line lights up, and Mirza says at the foot of the page what it does |
 | `mirza.js` | Mirza: how he moves, his faces, and his one bubble. Whoever needs him calls `window.mirza`: `read` (line by line), `card`, `talk`, `feel`, `act`. Nobody else draws him |
+| `paper.js` | paper: it makes a sheet out of a shape, and dresses small drawings in it. No picture, no library |
+| `puppet.js` | the paper puppet on the stage of the first page: his body, his face, and what he can do (`ACTS`). `home.js` says when. Loaded only there |
+| `film.js` | the film beside the photograph, on the page About |
 | `mirza-life.js` | when he does what: his greeting, his offers, his memory, what he notices, how often he may speak |
 | `seasons.js` | what he wears, what stands at the end of his line and what falls on it, by the month |
 | `sound.js`, `settings.js` | the small sounds and the window with every choice. Loaded only when somebody asks (`patoq.sound`, `patoq.settings` in `book.js`) |

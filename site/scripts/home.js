@@ -4,15 +4,12 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   const root = document.querySelector('#home'); if (!root) return;
   const $ = (q, e = root) => e.querySelector(q), $$ = (q, e = root) => [...e.querySelectorAll(q)];
   let lang = window.patoq.lang;
+  const html = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Old addresses of the short readings
   const OLD = { life: 'biology_fundamentals.html', reason: 'mathematics_fundamentals.html', make: 'computer_science_fundamentals.html', genomes: 'omics-data.html#genomics', regulation: 'omics-data.html#epigenomics', molecules: 'omics-data.html#proteomics', cells: 'omics-data.html#transcriptomics', structure: 'modeling-simulation.html#molecular-modeling-and-dynamics', systems: 'modeling-simulation.html#systems-biology', evolution: 'modeling-simulation.html#computational-ecology-evolution-and-phylogenetics', engineering: 'specialized-topics.html#genetic-engineering' };
   const moved = () => { const to = OLD[location.hash.replace('#chapter/', '')]; if (to && location.hash.startsWith('#chapter/')) location.replace(to); }; moved(); addEventListener('hashchange', moved);
 
-  function speak() {
-    lang = window.patoq.lang; root.lang = lang; root.dir = lang === 'fa' ? 'rtl' : 'ltr';
-    // One way in: a new reader starts, and somebody who was here goes on. The beginning stands beside it only when it is another page
-    const last = window.patoq.last, go = $('.lb-enter'); go.href = last ? last[0] : 'prerequisites.html'; go.textContent = last ? (lang === 'fa' ? 'ادامه: ' + last[2] : 'Continue: ' + last[1]) : lang === 'fa' ? 'از صفر شروع کن' : 'Start from scratch'; go.classList.toggle('on', !!last); $('.again').hidden = !last || last[0] === 'prerequisites.html';
-  }
+  function speak() { lang = window.patoq.lang; root.lang = lang; root.dir = lang === 'fa' ? 'rtl' : 'ltr'; }
 
   /* The field: the questions of the book, and the whole book behind them. The questions load when somebody comes near */
   const fa = () => lang === 'fa', tr = (en, per) => fa() ? per : en, box = $('.seek'), field = $('input', box), list = $('.seek-list', box); let on = -1, asked = '';
@@ -40,30 +37,49 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) setTimeout(() => { if (!box.contains(document.activeElement)) shut(); }, 150); });
   function name() { field.placeholder = tr('What do you want to know?', 'دوست داری چی بدونی؟'); field.setAttribute('aria-label', field.placeholder); $('button', box).setAttribute('aria-label', tr('Search', 'جستجو')); shut(); }
 
-  /* The stage. In the first screen he does what he likes, beside the road he shows what the step is about. Nobody has to press anything */
-  const SHOWS = { cells: 'cell', counting: 'count', chance: 'dice', code: 'type', analysis: 'data', doubt: 'tomato', building: 'build', rest: 'tea' }, LONG = { tea: 7.6, space: 13.9, lens: 6.3, lift: 8.1, type: 10.9, dance: 4.6, data: 9.9, laugh: 4.8, walk: 4 }, MOODS = ['calm', 'glad', 'calm', 'think', 'wink'];
-  const box_ = $('.stage'), legs = $$('.leg, #rest'); let him = null, scene = '', wait = 0, list_ = [], busy = 0, touched = Date.now();
-  const later = (run, s) => { clearTimeout(wait); wait = setTimeout(run, s * 1000); };
-  function idle() { // one short piece, a rest, the next piece. After a minute without a reader he falls asleep, and then nothing runs
-    if (!him || scene) return; const quiet = (Date.now() - touched) / 1000; if (quiet > 60) { him.play('sleep'); later(() => him.stop(), 40); return; } if (window.patoq.choice('sleep') === 'asleep') { him.play('sleep'); return; }
-    if (busy > Date.now()) { later(idle, 2); return; } if (!list_.length) list_ = ['space', 'tea', 'type', 'lift', 'lens', 'dance', 'data', 'laugh', 'walk'].map((n) => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map((n) => n[1]);
-    const next = list_.pop(); him.play(next); later(() => { him.play('stand', MOODS[Math.floor(Math.random() * MOODS.length)]); later(idle, 3 + Math.random() * 3); }, LONG[next]);
+  /* Mirza. In the first screen the field is his stage: he stands on it, tells what this is, offers the way, and can be played with. Then he jumps down
+     and stands beside the road, and shows what each step is about. What he says is in mirza-life.js, how he moves in puppet.js */
+  const SHOWS = { cells: 'cell', counting: 'count', chance: 'dice', code: 'type', analysis: 'data', doubt: 'tomato', building: 'build', rest: 'tea' }, LONG = { tea: 7.6, space: 13.9, lens: 6.3, lift: 8.1, dance: 4.6, laugh: 4.8, walk: 4, dice: 4.5, build: 8.3, sign: 6, point: 3, cell: 7.4, hello: 3.4 }, MOODS = ['calm', 'glad', 'calm', 'think', 'wink'];
+  const box_ = $('.stage'), legs = $$('.leg, #rest'), home_ = { x: 0, y: 0, vx: 0, vy: 0, held: false }; let him = null, scene = '', wait = 0, list_ = [], busy = 0, touched = Date.now(), side = null, falling = 0, shows = 0;
+  const later = (run, s) => { clearTimeout(wait); wait = setTimeout(run, s * 1000); }, small = () => innerWidth <= 930, ease = (q) => q * q * (3 - 2 * q), up = () => scrollY < innerHeight * .3;
+  // Two places: on the field, and beside the road. Between them he moves with the scrolling
+  function measure() {
+    const head = document.querySelector('.bk-head')?.offsetHeight || 66, W = document.documentElement.clientWidth, H = innerHeight; if (small()) { const h = Math.min(176, H * .24); side = { w: h * 620 / 560, h, x: (W - h * 620 / 560) / 2, y: H - h }; } else { const w = Math.min(W * .44, (H - head - 40) * 620 / 560), h = w * 560 / 620, end = W * .03; side = { w, h, x: lang === 'fa' ? end : W - end - w, y: head + (H - head - h) / 2 + 10 }; }
+    const f = field.closest('.seek-box').getBoundingClientRect(), top = f.top + scrollY, w = Math.min(f.width * (small() ? 1.12 : .98), (top - head - (small() ? 96 : 120)) * 620 / 415); side.on = { w, h: w * 560 / 620, x: f.left + f.width / 2 - w / 2, y: top + 62 * w / 620 - w * 560 / 620 + 3 };
+    const big = Math.max(w, side.w); box_.style.width = big + 'px'; box_.style.height = big * 560 / 620 + 'px'; side.big = big; put_(); him?.size();
+  }
+  function put_() { // no measuring here: it runs while the page scrolls
+    if (!side) return; const q = ease(Math.min(1, scrollY / (innerHeight * (small() ? .42 : .6)))), a = side.on, w = a.w + (side.w - a.w) * q, x = a.x + (side.x - a.x) * q + home_.x, y = (a.y - scrollY) * (1 - q) + side.y * q + home_.y - Math.sin(q * Math.PI) * (small() ? 0 : 60);
+    box_.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(w / side.big).toFixed(4)})`; html.style.setProperty('--away', q.toFixed(3)); if (him) { him.table = small() ? 0 : Math.max(0, q * 2 - 1); if (home_.x || home_.y) dispatchEvent(new Event('patoq:moved')); }
+  }
+  function idle() { // one short piece, a rest, the next piece. Now and then he holds up the sign with the way down. After a minute without a reader he falls asleep, and then nothing runs
+    if (!him || scene || home_.held) return; if ((Date.now() - touched) / 1000 > 60) { him.play('sleep'); later(() => him.stop(), 40); return; } if (window.patoq.choice('sleep') === 'asleep') { him.play('sleep'); return; }
+    if (busy > Date.now()) { later(idle, 2); return; } if (!list_.length) list_ = ['space', 'tea', 'lift', 'lens', 'dance', 'laugh', 'walk', 'dice'].map((n) => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map((n) => n[1]);
+    const next = shows++ % 3 === 1 ? 'sign' : list_.pop(); him.play(next); later(() => { him.play('stand', MOODS[Math.floor(Math.random() * MOODS.length)]); later(idle, 3 + Math.random() * 3); }, LONG[next]);
   }
   function follow() { // which step the reader is at
-    const small = innerWidth <= 930, away = small ? Math.min(1, Math.max(0, scrollY / (innerHeight * .34))) : 0, tall = box_.offsetHeight || 1; html.style.setProperty('--away', away.toFixed(3)); html.style.setProperty('--small', (1 - away * (1 - Math.min(1, 172 / tall))).toFixed(4)); if (!him) return;
-    let now = ''; for (const l of legs) if (l.getBoundingClientRect().top < innerHeight * (small ? .34 : .56)) now = l.id; if (scrollY < 40) now = ''; if (now === scene) return; scene = now; busy = 0; clearTimeout(wait);
-    if (!scene) { him.play('stand'); later(idle, 3); return; } him.play(SHOWS[scene] || 'stand'); const stay = () => { if (Date.now() - touched > 75e3) { him.play('sleep'); later(() => him.stop(), 40); } else later(stay, 10); }; later(stay, 75);
+    put_(); if (!him) return; let now = ''; for (const l of legs) if (l.getBoundingClientRect().top < innerHeight * (small() ? .34 : .56)) now = l.id; if (up()) now = ''; else now ||= 'way'; if (now === scene) return; const was = scene; scene = now; busy = 0; clearTimeout(wait);
+    if (!scene) { him.play(was ? 'jump' : 'stand'); later(idle, 4); return; } him.play(SHOWS[scene] || (was ? 'stand' : 'jump')); const stay = () => { if (Date.now() - touched > 75e3) { him.play('sleep'); later(() => him.stop(), 40); } else later(stay, 10); }; later(stay, 75);
   }
-  for (const n of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(n, () => { const slept = Date.now() - touched > 60e3; touched = Date.now(); if (!him) return; if (him.resting && !document.hidden) him.start(); if (slept && him.act === 'sleep' && window.patoq.choice('sleep') !== 'asleep') { him.play(scene ? SHOWS[scene] || 'stand' : 'jump'); if (!scene) later(idle, 5); } }, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (him) document.hidden ? him.stop() : him.start(); }); addEventListener('resize', () => him?.size());
-  addEventListener('pointermove', (e) => { if (!him || e.pointerType !== 'mouse') return; const r = box_.getBoundingClientRect(); him.look((e.clientX - r.left - r.width / 2) / (innerWidth * .5), (e.clientY - r.top - r.height * .55) / (innerHeight * .5)); }, { passive: true });
-  // He takes part in the search: he thinks with you, is glad when there is an answer, and worries when there is none
-  const react = (face, s = 3) => { if (!him || scene) return; busy = Date.now() + 6000; if (him.act !== 'stand') him.play('stand', face); else him.feel(face, s * 1000); const r = box_.getBoundingClientRect(), q = box.getBoundingClientRect(); him.look((q.left + q.width / 2 - r.left - r.width / 2) / (innerWidth * .4), (q.top - r.top - r.height * .5) / (innerHeight * .5)); later(idle, 7); };
-  let thought = 0; field.addEventListener('focus', () => react('calm')); field.addEventListener('input', () => { react('think', 2); clearTimeout(thought); thought = setTimeout(() => react(!plain(field.value) ? 'calm' : list.querySelector('a:not(.all)') ? 'glad' : 'fret', 4), 700); });
-  window.patoq.load('puppet').then(() => { him = window.PUPPET($('canvas', box_), { w: 620, h: 560 }); him.size(); dispatchEvent(new CustomEvent('patoq:stage', { detail: him })); if (!document.hidden) him.start(); follow(); if (!scene) { him.play('hello'); later(idle, 6); } }).catch(() => { /* the words and the road are complete without him */ });
+  for (const n of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(n, () => { const slept = Date.now() - touched > 60e3; touched = Date.now(); if (!him) return; if (him.resting && !document.hidden) him.start(); if (slept && him.act === 'sleep' && window.patoq.choice('sleep') !== 'asleep') { him.play(SHOWS[scene] || 'jump'); if (!scene) later(idle, 5); } }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (him) document.hidden ? him.stop() : him.start(); }); addEventListener('resize', () => { measure(); follow(); });
+  addEventListener('pointermove', (e) => { if (!him || e.pointerType !== 'mouse' || !side) return; const r = box_.getBoundingClientRect(); him.look((e.clientX - r.left - r.width / 2) / (innerWidth * .5), (e.clientY - r.top - r.height * .55) / (innerHeight * .5)); }, { passive: true });
+  // What he plays when mirza-life.js or a hand asks for it
+  const play = (name) => { if (!him || (scene && !['tickle', 'boing', 'laugh', 'jump'].includes(name))) return; busy = Date.now() + 1000 * (LONG[name] || 3); him.play(name); later(() => { if (scene) him.play(SHOWS[scene] || 'stand'); else { him.play('stand', 'glad'); later(idle, 4); } }, LONG[name] || (PIECES[name] ?? 2.2)); }, PIECES = { tickle: 2.1, boing: 1.7, jump: 2.1, land: 1 };
+  addEventListener('patoq:play', ({ detail }) => play(detail));
+  // Take him with the mouse or a finger, carry him about and let go: he falls back to his place, bounces, and shakes himself
+  addEventListener('patoq:lift', ({ detail: { phase, dx, dy, vx, vy } }) => {
+    if (!him) return; cancelAnimationFrame(falling); if (phase === 'move') { if (!home_.held) { home_.held = true; clearTimeout(wait); him.play('hang'); } home_.x = dx; home_.y = dy; put_(); return; }
+    home_.held = false; home_.vx = vx; home_.vy = vy; let t0 = performance.now(), hits = 0; const drop = (t) => { const dt = Math.min(.03, (t - t0) / 1000); t0 = t; if (hits < 3) { home_.vy += 3000 * dt; home_.x += home_.vx * dt; home_.y += home_.vy * dt; const r = side.on.x + home_.x; if (r < -side.on.w * .3 || r > innerWidth - side.on.w * .7) { home_.vx *= -.6; home_.x -= home_.vx * dt * -2; } if (home_.y >= 0 && home_.vy > 0) { home_.y = 0; hits++; home_.vy *= -.34; home_.vx *= .4; if (hits === 1) { him.play('land'); dispatchEvent(new Event('patoq:landed')); } if (Math.abs(home_.vy) < 120) hits = 3; } } else { home_.y = 0; home_.x *= Math.exp(-dt * 5); if (Math.abs(home_.x) < 1.5) { home_.x = 0; put_(); if (scene) him.play(SHOWS[scene] || 'stand'); else { him.play('stand', 'wink'); later(idle, 5); } dispatchEvent(new Event('scroll')); return; } if (him.act !== 'walk' && Math.abs(home_.x) > 30) him.play('walk'); } put_(); falling = requestAnimationFrame(drop); }; falling = requestAnimationFrame(drop);
+  });
+  // He takes part in the search: he looks at what you write, is glad when there is an answer, and worries when there is none
+  const react = (face, s = 3) => { if (!him || scene || home_.held) return; busy = Date.now() + 6000; if (him.act !== 'stand') him.play('stand', face); else him.feel(face, s * 1000); him.look(0, 1); later(idle, 8); };
+  let thought = 0; field.addEventListener('focus', () => { busy = Date.now() + 7000; him && !scene && him.play('point'); later(() => { him?.play('stand'); later(idle, 6); }, 2.4); }); field.addEventListener('input', () => { react('think', 2); clearTimeout(thought); thought = setTimeout(() => react(!plain(field.value) ? 'calm' : list.querySelector('a:not(.all)') ? 'glad' : 'fret', 4), 700); });
+  measure(); document.fonts?.ready.then(measure); addEventListener('patoq:change', () => { measure(); setTimeout(measure, 60); }); addEventListener('patoq:choice', () => setTimeout(measure, 60));
+  window.patoq.load('puppet').then(() => { him = window.PUPPET($('canvas', box_), { w: 620, h: 560 }); measure(); box_.classList.add('on'); if (!document.hidden) him.start(); follow(); if (!scene) { him.play('hello'); later(idle, 14); } dispatchEvent(new CustomEvent('patoq:stage', { detail: him })); }).catch(() => { /* the words and the road are complete without him */ });
 
   /* The road: the gold goes down with the reader, and a lesson that is done wears its seal */
-  const way = $('.road-way'), stops = $$('.road-stop'), html = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let due = 0;
+  const way = $('.road-way'), stops = $$('.road-stop'); let due = 0;
   const gone = () => { due = 0; const r = way.getBoundingClientRect(), at = innerHeight * .62; html.classList.toggle('home-top', box.getBoundingClientRect().bottom > 70); way.style.setProperty('--gone', still ? 1 : Math.min(1, Math.max(0, (at - r.top - 40) / (r.height - 40)))); stops.forEach((s) => s.classList.toggle('gone', still || s.getBoundingClientRect().top < at)); follow(); };
   for (const e of ['scroll', 'resize']) addEventListener(e, () => { due ||= requestAnimationFrame(gone); }, { passive: true }); gone();
   const seals = window.PROGRESS?.get().seals || []; for (const a of $$('.leg .rest a')) if (seals.includes(a.getAttribute('href').split('/').pop().replace('.html', ''))) $$('b > span', a).forEach((b) => b.insertAdjacentHTML('beforeend', window.SEAL));

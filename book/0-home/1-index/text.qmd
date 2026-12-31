@@ -17,15 +17,11 @@ format:
 <main>
 <section class="open" aria-label="PATOQ">
   <div class="open-words">
-    <h1><span lang="en">Bioinformatics <br>from scratch</span><span lang="fa">بیوانفورماتیک <br>از صفر</span></h1>
+    <h1 class="unseen"><span lang="en">Bioinformatics <br>from scratch</span><span lang="fa">بیوانفورماتیک <br>از صفر</span></h1>
     <form class="seek" role="search">
       <div class="seek-box"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="seek-list"><button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>
       <div class="seek-list" id="seek-list" hidden></div>
     </form>
-    <div class="open-go">
-      <a class="lb-enter" href="prerequisites.html">Start from scratch</a>
-      <a class="again" href="prerequisites.html" hidden><span lang="en">From scratch</span><span lang="fa">از صفر</span></a>
-    </div>
   </div>
 </section>
 <section class="part" id="road"><h2 lang="en">Or go step by step.</h2><h2 lang="fa">یا قدم به قدم برو.</h2><p class="lead"><span lang="en">Seven steps. In Persian, a <i>patoq</i> is the place you keep coming back to, so nobody has to walk it in one day.</span><span lang="fa">هفت قدم. پاتوق جاییه که بهش برمی‌گردی، پس لازم نیست همه‌اش رو یه روزه بری.</span></p></section>

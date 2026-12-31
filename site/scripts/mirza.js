@@ -165,7 +165,7 @@ addEventListener('DOMContentLoaded', () => {
     if (!r) return; const a = top(), b = foot(), d = r.bottom > b ? Math.min(r.bottom - b, r.top - a) : r.top < a ? r.top - a : 0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: still ? 'instant' : 'smooth' });
   }
   function place() { // beside him and on his line, on the side with more room. On a small screen book.css puts his words right above the bar
-    if (stage) { if (!voice) return; const s = stage.getBoundingClientRect(), wide = Math.min(voice.kind === 'card' ? 440 : 340, W - 24), x = me.x || s.left + s.width / 2; say.style.maxWidth = wide + 'px'; say.style.width = ''; say.dataset.side = 'over'; const w = say.offsetWidth, h = say.offsetHeight; say.style.transform = `translate3d(${clamp(x - w / 2, 12, W - w - 12).toFixed(1)}px,${Math.max(top(), floor - size * 1.62 - h - 10).toFixed(1)}px,0)`; return; }
+    if (stage) { if (!voice) return; const s = stage.getBoundingClientRect(), wide = Math.min(voice.kind === 'offer' ? 420 : 340, W - 24); levels(); let x = spot().x; say.style.maxWidth = wide + 'px'; say.style.width = ''; say.dataset.side = 'over'; const w = say.offsetWidth, h = say.offsetHeight; const y = floor - size * 1.62 - h - 14, high = y < top() - 4, aside = high && W > w + size * 1.6; if (aside) x += (x > W / 2 ? -1 : 1) * (w / 2 + size * .62); say.classList.toggle('aside', high); const X = clamp(x - w / 2, 12, W - w - 12); say.style.setProperty('--tail', clamp(x - X, 22, w - 22).toFixed(0) + 'px'); say.style.transform = `translate3d(${X.toFixed(1)}px,${Math.max(top(), y).toFixed(1)}px,0)`; return; }
     if (!voice || FLOW.matches && !home) return;
     if (FLOW.matches && voice.kind === 'card') { // the first page on a phone: a card is too long to stand beside him, so it stands above him
       say.style.maxWidth = say.style.width = W - 24 + 'px'; say.dataset.side = 'over'; say.style.transform = `translate3d(12px,${Math.max(top(), floor - size - 14 - say.offsetHeight).toFixed(1)}px,0)`; return;
@@ -301,14 +301,16 @@ addEventListener('DOMContentLoaded', () => {
   ];
 
   /* ---------- A press, a throw, and the end of a conversation ---------- */
-  const pressed = () => { if (me.game) return; asked(() => life('press')); };
+  const pressed = (e) => { if (me.game) return; const h = stage && e?.clientY ? (hero.getBoundingClientRect().bottom - e.clientY) / size : 0; asked(() => life('press', h > 1.18 ? 'antenna' : h > .82 ? 'eyes' : h > .56 ? 'moustache' : h > .34 ? 'belly' : h ? 'feet' : '')); };
   ask.onclick = (e) => { e.stopPropagation(); pressed(); };
   let from = null;
-  hero.addEventListener('pointerdown', (e) => { if (me.game || e.button || FLOW.matches) return; from = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, id: e.pointerId }; hero.setPointerCapture(e.pointerId); });
+  hero.addEventListener('pointerdown', (e) => { if (me.game || e.button || FLOW.matches && !stage) return; from = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, id: e.pointerId }; hero.setPointerCapture(e.pointerId); });
+  // On the stage home.js carries him: it only hears how far the hand went, and how fast it let go
+  if (stage) hero.addEventListener('pointermove', (e) => { if (!from) return; const dx = e.clientX - from.x, dy = e.clientY - from.y, dt = Math.max(1, e.timeStamp - from.t) / 1000; if (!me.held && Math.hypot(dx, dy) > 9) { if (FLOW.matches && Math.abs(dy) > Math.abs(dx) * 1.2 && scrollY > 40) { from = null; return; } me.held = true; hush(); hero.classList.add('held'); snd('lift'); life('lifted'); } if (!me.held) return; from.vx = mix(from.vx, (e.clientX - (from.lx ?? e.clientX)) / dt, .4); from.vy = mix(from.vy, (e.clientY - (from.ly ?? e.clientY)) / dt, .4); from.lx = e.clientX; from.ly = e.clientY; from.t = e.timeStamp; dispatchEvent(new CustomEvent('patoq:lift', { detail: { phase: 'move', dx, dy } })); });
   hero.addEventListener('pointermove', (e) => { if (!from || stage) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; hush(); hero.classList.add('held'); nap_(); snd('lift'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
-  const drop = () => { if (me.held) { me.held = false; hero.classList.remove('held'); me.fall = { x: clamp(from.vx, -1600, 1600), y: clamp(from.vy, -1700, 1700) }; hero.dataset.thrown = '1'; setTimeout(() => delete hero.dataset.thrown, 60); nap_(); wake(); } from = null; };
+  const drop = () => { if (stage && me.held) { me.held = false; hero.classList.remove('held'); hero.dataset.thrown = '1'; setTimeout(() => delete hero.dataset.thrown, 60); dispatchEvent(new CustomEvent('patoq:lift', { detail: { phase: 'drop', vx: clamp(from?.vx || 0, -1500, 1500), vy: clamp(from?.vy || 0, -1500, 1500) } })); from = null; return; } if (me.held) { me.held = false; hero.classList.remove('held'); me.fall = { x: clamp(from.vx, -1600, 1600), y: clamp(from.vy, -1700, 1700) }; hero.dataset.thrown = '1'; setTimeout(() => delete hero.dataset.thrown, 60); nap_(); wake(); } from = null; };
   hero.addEventListener('pointerup', drop); hero.addEventListener('pointercancel', drop);
-  hero.addEventListener('click', (e) => { e.stopPropagation(); if (!hero.dataset.thrown) pressed(); });
+  hero.addEventListener('click', (e) => { e.stopPropagation(); if (!hero.dataset.thrown) pressed(e); });
   addEventListener('click', (e) => { if (voice && !me.game && !say.contains(e.target) && !follow?.el.contains(e.target)) hush(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && voice && !me.game) hush(); });
   // Reading always wins: when the reader scrolls on, he stops talking. Only the walk through code stays while its code is on the screen
@@ -331,7 +333,7 @@ addEventListener('DOMContentLoaded', () => {
     hero.setAttribute('aria-label', tr('Ask Mirza', 'از میرزا بپرس')); cue(''); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; }
     dress(); nap_(); const f = follow, i = line_; measure(); if (f) read(f, i); else hush();
   }
-  addEventListener('patoq:stage', ({ detail }) => { actor = detail; ready = false; let cx = 0; actor.onframe = (p) => { if (Math.abs(p.cx - cx) > 2) { cx = p.cx; goal = spot(); wake(); } }; measure(); nap_(); }); if (stage) addEventListener('scroll', () => { levels(); goal = spot(); wake(); if (voice) place(); }, { passive: true });
+  addEventListener('patoq:stage', ({ detail }) => { actor = detail; ready = false; let cx = 0; actor.onframe = (p) => { if (Math.abs(p.cx - cx) > 2) { cx = p.cx; goal = spot(); wake(); } }; measure(); nap_(); }); if (stage) for (const n of ['scroll', 'patoq:moved']) addEventListener(n, () => { levels(); goal = spot(); wake(); if (voice) place(); }, { passive: true });
   FLOW.addEventListener('change', () => { hush(); ready = false; measure(); }); addEventListener('resize', measure); window.visualViewport?.addEventListener('resize', settle); addEventListener('pageshow', settle); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
   addEventListener('patoq:choice', ({ detail: { what } }) => {
     if (what === 'season') { dress(); flurry(); live(); }

@@ -533,6 +533,132 @@
     "en": "I fell for that one too. The answer lives [here](#{at}).",
     "fa": "من هم همین‌جا گول خوردم. جوابش [اینجا](#{at}) زندگی می‌کنه."
    }
+  ],
+  "home-hello": [
+   {
+    "en": "Hi! I am Mirza. Here we learn bioinformatics from zero, you and I.",
+    "fa": "سلام! من میرزام. اینجا بیوانفورماتیک رو از صفر یاد می‌گیریم، من و تو."
+   },
+   {
+    "en": "Welcome! I am Mirza, a robot with a moustache. We learn biology with data and code here, from zero.",
+    "fa": "خوش اومدی! من میرزام، ربات سبیلو. اینجا با داده و کد سر از کار سلول درمیاریم، از صفر."
+   }
+  ],
+  "home-field": [
+   {
+    "en": "I am standing on it! Write your question down here.",
+    "fa": "روش وایسادم! سوالت رو همین پایین بنویس."
+   },
+   {
+    "en": "Under my shoes there is a field. Ask it anything.",
+    "fa": "زیر کفشم یه کادره. هر سوالی داری توش بنویس."
+   }
+  ],
+  "home-road": [
+   {
+    "en": "No question yet? Then come with me. The road goes down.",
+    "fa": "هنوز سوالی نداری؟ پس با من بیا. راه از پایینه."
+   },
+   {
+    "en": "Scroll down, and I show you the seven steps.",
+    "fa": "بیا پایین تا هفت قدم رو نشونت بدم."
+   }
+  ],
+  "home-play": [
+   {
+    "en": "You may press me. Or lift me. But gently, there is tea in here.",
+    "fa": "می‌تونی بهم دست بزنی، بلندم هم بکنی. فقط یواش، توم چاییه!"
+   },
+   {
+    "en": "Bored? Press my antenna.",
+    "fa": "حوصله‌ات سر رفت؟ آنتنم رو بزن."
+   }
+  ],
+  "home-down": [
+   {
+    "en": "The road is still down there. It did not run away.",
+    "fa": "راه هنوز همون پایینه، جایی نرفته."
+   }
+  ],
+  "poke-antenna": [
+   {
+    "en": "Boing! Now I hear Radio Shiraz.",
+    "fa": "بوینگ! الان رادیو شیراز رو می‌گیرم."
+   },
+   {
+    "en": "That is no joystick!",
+    "fa": "اون دسته بازی نیست!"
+   }
+  ],
+  "poke-moustache": [
+   {
+    "en": "Hands off the moustache! I combed it for an hour.",
+    "fa": "به سبیلم دست نزن! یه ساعت شونه‌اش کردم."
+   },
+   {
+    "en": "It is real gold. Real golden paper.",
+    "fa": "طلای اصله! یعنی کاغذ طلایی اصل."
+   }
+  ],
+  "poke-eyes": [
+   {
+    "en": "Ow! I look with those.",
+    "fa": "آخ! با اون‌ها نگاه می‌کنم."
+   },
+   {
+    "en": "Now I see two of you.",
+    "fa": "الان دو تا ازت می‌بینم."
+   }
+  ],
+  "poke-belly": [
+   {
+    "en": "Hihi! That is my ticklish side.",
+    "fa": "هی هی! اونجام قلقلکیه."
+   },
+   {
+    "en": "Careful, I am full of tea!",
+    "fa": "یواش، پر از چاییم!"
+   }
+  ],
+  "poke-feet": [
+   {
+    "en": "My feet want to dance!",
+    "fa": "پاهام هوس رقص کردن!"
+   },
+   {
+    "en": "New shoes. Do you like them?",
+    "fa": "کفشم نوئه. قشنگه؟"
+   }
+  ],
+  "poke-any": [
+   {
+    "en": "Watch this!",
+    "fa": "اینو ببین!"
+   },
+   {
+    "en": "I have been practising.",
+    "fa": "خیلی تمرین کردم."
+   }
+  ],
+  "lifted": [
+   {
+    "en": "Whoa! Everything looks small from up here!",
+    "fa": "اوه! از این بالا همه‌چی کوچیکه!"
+   },
+   {
+    "en": "Do not let go! Or do. No, do not!",
+    "fa": "ولم نکن! یا بکن. نه، نکن!"
+   }
+  ],
+  "landed": [
+   {
+    "en": "I meant to do that.",
+    "fa": "از قصد این‌جوری اومدم پایین!"
+   },
+   {
+    "en": "Again! No, wait. My tea.",
+    "fa": "یه بار دیگه! نه، صبر کن. چاییم."
+   }
   ]
  }
 }
