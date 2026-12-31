@@ -266,8 +266,8 @@ addEventListener('DOMContentLoaded', () => {
   const hat = () => actor?.wear(window.SEASONS.now() === 'christmas' ? year.wear : '');
   const tiles = {}; function dress() {
     const name = window.SEASONS.now(); year = window.SEASONS.ALL[name] || {}; acts = []; if (name) PAGE.dataset.season = name; else delete PAGE.dataset.season;
-    if (stage) { hat(); return; } wear.innerHTML = year.wear || ''; stand.innerHTML = year.stand || ''; window.PAPER.dress(wear); window.PAPER.dress(stand); airy.replaceChildren(); const L = year.line, tile = (s) => s ? tiles[s] ??= window.PAPER.tile(s, 150, 12) : 'none'; way.hidden = !L; ground.classList.toggle('feast', !!year.finish);
-    if (L) { fresh_.firstChild.style.backgroundImage = tile(L.ahead); done_.firstChild.style.backgroundImage = tile(L.behind); heap.innerHTML = `<svg viewBox="0 0 24 12" width="24" height="12">${L.heap}</svg>`; window.PAPER.dress(heap); fill(clamp(scrollY / long)); }
+    if (stage) { hat(); return; } wear.innerHTML = year.wear || ''; stand.innerHTML = year.stand || ''; window.PAPER.dress(wear, undefined, true); window.PAPER.dress(stand, undefined, true); airy.replaceChildren(); const L = year.line, tile = (s, e) => { if (!s) { e.style.backgroundImage = 'none'; return; } window.PAPER.soon(() => { e.style.backgroundImage = tiles[s] ??= window.PAPER.tile(s, 150, 12); }); }; way.hidden = !L; ground.classList.toggle('feast', !!year.finish);
+    if (L) { tile(L.ahead, fresh_.firstChild); tile(L.behind, done_.firstChild); heap.innerHTML = `<svg viewBox="0 0 24 12" width="24" height="12">${L.heap}</svg>`; window.PAPER.dress(heap, undefined, true); fill(clamp(scrollY / long)); }
   }
   // It falls once and for a few seconds, only in the strip above the line. The browser moves the pieces without this script
   function flurry(n = Math.round(clamp(W / 90, 6, 16)), playing = false) {
@@ -294,7 +294,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- Fast scrolling: he puts on his headband and runs, as in the running part of Arash's own site ---------- */
   for (const b of document.querySelectorAll('.mz .body')) b.insertAdjacentHTML('beforeend', '<g class="band"><rect x="6.6" y="11" width="30.8" height="3"/><path d="M7 12.4Q2 11-4 13M7 12.8Q3 15-2 18"/></g>');
   // Every piece of him becomes paper. What he wears and holds follows when he puts it on
-  if (!stage) { window.PAPER.dress(body); addEventListener('patoq:choice', ({ detail: { what } }) => { if (what === 'colours') for (const e of [body, stand, heap]) window.PAPER.redo(e); }); }
+  if (!stage) { window.PAPER.dress(body, undefined, true); addEventListener('patoq:choice', ({ detail: { what } }) => { if (what === 'colours') for (const e of [body, stand, heap]) window.PAPER.redo(e); }); }
   const run = PAGE.classList; let y0 = scrollY, t0 = 0, rested = 0;
   addEventListener('scroll', () => { // only a class changes here, so it costs nothing while the page moves
     const t = performance.now(), dt = t - t0; if (dt < 40) return; const speed = Math.abs(scrollY - y0) / dt * 1000; y0 = scrollY; t0 = t;

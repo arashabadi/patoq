@@ -6,6 +6,8 @@ The same history, in English and Persian, is at the end of the page [About](http
 
 - Everything Mirza has to say on the first page is in one bubble beside him: who he is, what this book is, and how to begin.
 - He sits on the edge of the search field and lets his legs hang. When you begin to write, he stands up and listens.
+- He is never flat any more: sitting or standing, you see two sides of him, and he still looks at you.
+- The first page answers at once, also on a cheap phone. It stood still for about five seconds there while the paper of Mirza was made; now it comes as finished pictures. The lessons are quicker too.
 - The sign that opens the book on GitHub is back at the top of every page, also on a phone, and stands in the contents too.
 
 ## 2.0.1, 31 December 2026

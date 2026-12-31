@@ -14,7 +14,7 @@ step "The notebooks follow the code"           python3 tools/notebooks.py --chec
 step "The map follows the folders"             python3 tools/read.py --write-map --check
 step "Every formula comes out"               python3 tools/formulas.py
 step "Mirza has a sentence for every line"     python3 tools/check-explain.py
-if command -v node >/dev/null; then step "The checklists follow the pilot's rules" node tools/check-checklists.cjs; fi
+if command -v node >/dev/null; then step "The checklists follow the pilot's rules" node tools/check-checklists.cjs; step "The paper of Mirza is baked" node tools/bake-mirza.cjs --check; fi
 
 if [ "${1:-}" != "--quick" ]; then
     if [ -f .build/docs/knowledge/manifest.json ]; then

@@ -49,7 +49,11 @@ window.PAPER = (() => {
     const both = [fill && layer('fill', fill, Math.min(b.width, b.height)), line && wide && layer('line', line, wide)].filter(Boolean), one = both[0], out = canvas(one.c.width, one.c.height), g = out.getContext('2d'); g.globalAlpha = .4; g.drawImage(one.s, .45 * K, .8 * K, out.width, out.height); g.globalAlpha = 1; for (const q of both) g.drawImage(q.c, 0, 0);
     const pad = PAD / U, got = { canvas: out, x: x - pad, y: y - pad, w: out.width / K, h: out.height / K }; made.set(key, got); return got;
   }
-  function dress(root, not = '.leg, .flat') {
+  // soft: shape after shape, with a breath between them, so that the page never stands still. For what is only looked at
+  const queue = []; let busy = 0; function work() { const t0 = performance.now(); while (queue.length && performance.now() - t0 < 9) queue.shift()(); busy = queue.length ? setTimeout(work, 12) : 0; }
+  const soon = (run) => { queue.push(run); busy ||= setTimeout(work, 30); };
+  function dress(root, not = '.leg, .flat', soft = false) {
+    if (soft) { for (const e of root.querySelectorAll(SHAPES)) queue.push(() => { if (e.isConnected) dress({ querySelectorAll: () => [e] }, not); }); busy ||= setTimeout(work, 30); return; }
     for (const e of [...root.querySelectorAll(SHAPES)]) {
       if (e.closest('.paper') || e.matches(not)) continue; const got = bake(e); if (!got) continue; got.url ??= got.canvas.toDataURL();
       const g = document.createElementNS(NS, 'g'), i = document.createElementNS(NS, 'image'); for (const a of ['class', 'style', 'transform', 'opacity']) if (e.hasAttribute(a)) g.setAttribute(a, e.getAttribute(a)); g.classList.add('paper'); g.was = e; for (const [n, v] of Object.entries({ x: got.x, y: got.y, width: got.w, height: got.h, href: got.url })) i.setAttribute(n, typeof v === 'number' ? v.toFixed(2) : v); i.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', got.url); g.append(i); e.replaceWith(g);
@@ -72,11 +76,11 @@ window.PAPER = (() => {
   // An arm of paper hangs from the shoulder, with a mitten at its end. side: 0 on the left, 1 on the right. mirza.js turns it with `rotate`, the acts with `transform`
   function arm(body, side) {
     const a = document.createElementNS(NS, 'g'), x = side ? 35.6 : 8.4, d = side ? 1 : -1; a.setAttribute('class', side ? 'arm right' : 'arm'); a.style.transformOrigin = `${x}px 27.500px`; a.innerHTML = `<path d="M${x} 27.500Q${x + d * 4.6} 30 ${x + d * 4.4} 35" fill="none" stroke="currentColor" stroke-width="3.300" stroke-linecap="round"/><path d="M${x + d * 4.4} 34.200c2.300 0 3.100 1.500 2.900 3.200-.2 1.900-1.500 2.800-3 2.800s-2.800-1-2.900-2.800c-.1-1.800.9-3.200 3-3.200Z" fill="currentColor"/>`;
-    body.querySelector('.lip').before(a); dress(a); return a;
+    body.querySelector('.lip').before(a); dress(a, undefined, true); return a;
   }
   function leg(l) { // a leg of paper hangs from the hip, and a shoe stands at its end. mirza.js moves both with every step
-    const up = document.createElementNS(NS, 'g'), shoe = document.createElementNS(NS, 'g'); up.innerHTML = '<path d="M0 0V12.200"/>'; shoe.innerHTML = '<path d="M-2.300 -2.400C-.6 -3 .8 -2.200 1.600 -1.200 3.200 -1 4 -.2 3.900 1.300H-2.300Z" fill="#74402f" stroke="none"/>'; l.after(up, shoe); l.style.display = 'none'; dress(up); dress(shoe);
+    const up = document.createElementNS(NS, 'g'), shoe = document.createElementNS(NS, 'g'); up.innerHTML = '<path d="M0 0V12.200"/>'; shoe.innerHTML = '<path d="M-2.300 -2.400C-.6 -3 .8 -2.200 1.600 -1.200 3.200 -1 4 -.2 3.900 1.300H-2.300Z" fill="#74402f" stroke="none"/>'; l.after(up, shoe); l.style.display = 'none'; dress(up, undefined, true); dress(shoe, undefined, true);
     return (x, y, X, Y, tilt = 0) => { up.setAttribute('transform', `translate(${x} ${y}) rotate(${(Math.atan2(Y - y, X - x) * 57.296 - 90).toFixed(1)}) scale(1 ${(Math.hypot(X - x, Y - y) / 13.400).toFixed(3)})`); shoe.setAttribute('transform', `translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${tilt})`); };
   }
-  return { sheet, dress, redo, tile, pieces, leg, arm, DRAWING, tools: { clamp, mix, sm, hash, noise, canvas } };
+  return { sheet, dress, soon, redo, tile, pieces, leg, arm, DRAWING, tools: { clamp, mix, sm, hash, noise, canvas } };
 })();

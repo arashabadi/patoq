@@ -163,8 +163,14 @@ function code() {
   return n;
 }
 
+// No page may stand still. On a processor six times slower, like a cheap phone, nothing keeps the page busy for longer than this, and Mirza is there soon
+async function quick(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 800 } }), page = await context.newPage(), slow = await context.newCDPSession(page); await page.addInitScript(() => { window.__long = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push(Math.round(e.duration)); }).observe({ type: 'longtask', buffered: true }); addEventListener('patoq:stage', () => { window.__on = Math.round(performance.now()); }); });
+  await slow.send('Emulation.setCPUThrottlingRate', { rate: 6 }); for (const file of ['fa/index.html', 'fa/terminal.html', 'en/single-cell.html']) { await page.goto(base + file); await sleep(file.includes('index') ? 5000 : 2500); const [longest, on] = await page.evaluate(() => [Math.max(0, ...window.__long), window.__on]); if (longest > 1200) faults.push(`${file}: on a slow phone the page stands still for ${longest} ms`); if (file.includes('index') && !(on < 4500)) faults.push(`${file}: on a slow phone Mirza comes after ${on} ms`); }
+  await context.close();
+}
 (async () => {
   code(); if (!base) base = await serve();
-  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser), theatre(browser, 'fa', 1400, 860), theatre(browser, 'en', 390, 800)]); await browser.close(); server?.close();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser), quick(browser), theatre(browser, 'fa', 1400, 860), theatre(browser, 'en', 390, 800)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();
