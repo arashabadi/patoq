@@ -366,7 +366,19 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 1.8.2**]{lang=en} [**نسخه ۱.۸.۲**]{lang=fa} [(HEAD, main)]{.head}
+[**version 2.0.0**]{lang=en} [**نسخه ۲.۰.۰**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 31 December 2026]{lang=en} [تاریخ: ۱۰ دی ۱۴۰۵]{lang=fa}
+
+- [The home page starts with a question. Paper Mirza and the search field move together as you scroll.]{lang=en} [صفحه اول با یه سؤال شروع می‌شه. با اسکرول، میرزای کاغذی و کادر جست‌وجو با هم حرکت می‌کنن.]{lang=fa}
+- [Take four steps through a small study, try a spatial question, or open the full index of learning paths.]{lang=en} [یه بررسی کوچیک رو توی چهار قدم دنبال کن، یه سؤال فضایی رو امتحان کن یا فهرست همه مسیرهای یادگیری رو باز کن.]{lang=fa}
+- [The bilingual search and public section catalogue share the same source. The book still opens from its offline ZIP.]{lang=en} [جست‌وجوی دوزبانه و فهرست عمومی بخش‌ها از یه منبع ساخته می‌شن. کتاب از ZIP آفلاین هم باز می‌شه.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 1.8.2**]{lang=en} [**نسخه ۱.۸.۲**]{lang=fa}
 
 [Date: 28 December 2026]{lang=en} [تاریخ: ۷ دی ۱۴۰۵]{lang=fa}
 

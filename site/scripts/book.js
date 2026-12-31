@@ -126,8 +126,13 @@
     const asked = $('.bk-find input', box).value, words = fold(asked).split(' ').map((w) => w.replace(/\u200c/g, '')).filter(Boolean).map(finder), out = $('.bk-found', box), all = $('.bk-all', box); all.hidden = !!words.length; out.hidden = !words.length; if (!words.length) return;
     const [en, fa] = await load(), mine = lang === 'fa' ? fa : en, other = lang === 'fa' ? en : fa, hits = new Map(); if ($('.bk-find input', box).value !== asked) return; // something newer was typed
     for (const [list, bonus] of [[mine, 1], [other, 0]]) for (const q of list) {
-      const t = fold(q.t), page = PAGES.find((p) => p[0] === q.p + '.html'), names = fold(page.slice(1, 3).join(' ')), x = fold(q.x); if (!words.every((w) => count(t, w) || count(x, w) || count(names, w))) continue;
-      const key = q.p + '#' + q.id, score = bonus + words.reduce((n, w) => n + (count(t, w) ? 12 : 0) + (count(names, w) ? 5 : 0) + Math.min(4, count(x, w)), 0); if ((hits.get(key)?.score || 0) < score) hits.set(key, { q, score, page, own: bonus });
+      const t = fold(q.t), page = PAGES.find((p) => p[0] === q.p + '.html'), names = fold(page.slice(1, 3).join(' ')), x = fold(q.x);
+      const question = q.questions?.some((variant) => {
+        const phrase = fold(variant);
+        return words.every((word) => count(phrase, word));
+      });
+      if (!question && !words.every((w) => count(t, w) || count(x, w) || count(names, w))) continue;
+      const key = q.p + '#' + q.id, score = bonus + (question ? 10 : 0) + words.reduce((n, w) => n + (count(t, w) ? 12 : 0) + (count(names, w) ? 5 : 0) + Math.min(4, count(x, w)), 0); if ((hits.get(key)?.score || 0) < score) hits.set(key, { q, score, page, own: bonus });
     }
     const best = [...hits.values()].sort((a, b) => b.score - a.score).slice(0, 12), esc = (v) => v.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); out.replaceChildren(); if (!best.length) { out.textContent = tr('Nothing found. Try a shorter word.', 'چیزی پیدا نشد. یه کلمه کوتاه‌تر امتحان کن.'); return; }
     for (const { q, page } of best) {

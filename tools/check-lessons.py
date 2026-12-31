@@ -21,6 +21,7 @@ import subprocess
 import sys
 
 import formulas as F
+import knowledge as K
 import lessons as L
 
 ROOT = L.ROOT
@@ -40,6 +41,12 @@ faults = []
 
 def fault(where, what):
     faults.append(f'{where}: {what}')
+
+
+try:
+    K.catalog()
+except ValueError as error:
+    fault('Knowledge metadata', str(error))
 
 
 def game_faults(game, text):

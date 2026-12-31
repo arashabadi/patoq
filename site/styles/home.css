@@ -41,7 +41,7 @@ html.staged .who { bottom: calc(100% - var(--who-end)); left: var(--who-x); posi
 .seek-list a, .seek-list button { color: var(--text); display: block; line-height: 1.5; padding: .62rem 1.5rem; text-align: start; text-decoration: none; width: 100%; } #home[lang='fa'] .seek-list :is(a, button) { line-height: 1.75; }
 .seek-list :is(a, button):is(:hover, .on) { background: var(--soft); color: var(--gold); } .seek-list .all { border-top: 1px solid var(--line); color: var(--muted); margin-top: .4rem; padding-top: .8rem; }
 
-/* The road: one line, seven stops, every lesson of the book. The gold follows the reader down, and Mirza shows what each step is about */
+/* The road: one line, four stops, every lesson of the book. The gold follows the reader down, and Mirza shows what each step is about */
 #home #road { padding-top: 1rem; } #home .lead { max-width: 44rem; text-wrap: pretty; } .part { padding-inline-end: 0; }
 .road-way { margin-top: 1.6rem; position: relative; } .road-way::before, .road-way::after { background: var(--line); content: ''; inset-block: 5rem 6rem; inset-inline-start: calc(var(--edge) + 1.4rem + 1.25rem - 1px); position: absolute; width: 2px; } .road-way::after { background: var(--gold); transform: scaleY(var(--gone, 1)); transform-origin: top; }
 #home .leg { align-content: center; display: grid; gap: 1.5rem 2rem; grid-template-columns: 2.5rem minmax(0, 1fr); min-height: 62vh; padding-block: 2.4rem; }

@@ -540,8 +540,8 @@
     "fa": "هنوز سوالی نداری؟ پس با من بیا. راه از پایینه."
    },
    {
-    "en": "Scroll down, and I show you the seven steps.",
-    "fa": "بیا پایین تا هفت قدم رو نشونت بدم."
+    "en": "Scroll down, and I show you the four steps.",
+    "fa": "بیا پایین تا مسیر رو نشونت بدم."
    }
   ],
   "poke-antenna": [
@@ -676,8 +676,8 @@
   ],
   "tip-road": [
    {
-    "en": "The seven steps of the book, one after the other. Nobody has to run.",
-    "fa": "هفت قدم کتاب، پشت سر هم. لازم نیست بدوی."
+    "en": "Four steps from a question to a result. Nobody has to run.",
+    "fa": "چهار قدم از سؤال تا نتیجه. لازم نیست بدوی."
    }
   ],
   "tip-questions": [

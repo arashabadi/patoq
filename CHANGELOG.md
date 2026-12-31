@@ -2,6 +2,13 @@
 
 The same history, in English and Persian, is at the end of the page [About](https://arashabadi.github.io/patoq/about.html#history).
 
+## 2.0.0, 31 December 2026
+
+- The home page pairs the search box with paper Mirza and keeps both together as the reader scrolls.
+- Follow a four-step study from the first observation to a reproducible handoff, take a spatial detour, or browse every lesson by learning path.
+- The bilingual browser search and the public section catalogue are generated together. The website publishes a bilingual sitemap and continues to offer an offline HTML ZIP.
+- Contributors can attach questions and related sections to an existing lesson. The build checks that every lesson has a place in the topic index.
+
 ## 1.8.2, 28 December 2026
 
 - What Mirza has cleared on his line stays clear. When you scroll back, the snow, leaves or sand do not return.
