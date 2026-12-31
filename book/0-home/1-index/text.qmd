@@ -16,14 +16,14 @@ format:
 <div class="stage-floor" aria-hidden="true"></div><div class="stage" aria-hidden="true"><canvas></canvas></div>
 <main>
 <section class="open" aria-label="PATOQ">
-  <div class="who"><h1><span lang="en">An open, living book to help you make sense of biology with bioinformatics in the age of AI.</span><span lang="fa">یه کتاب آزاد و زنده برای سر درآوردن از زیست‌شناسی به کمک بیوانفورماتیک، در عصر هوش مصنوعی.</span></h1></div>
+  <div class="who"><h1><span lang="en">A living book to help you make sense of biology with bioinformatics in the age of AI.</span><span lang="fa">یه کتاب زنده برای سر درآوردن از زیست‌شناسی به کمک بیوانفورماتیک در عصر هوش مصنوعی.</span></h1></div>
   <div class="open-words">
     <form class="seek" role="search">
       <div class="seek-box"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="seek-list"><button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>
       <div class="seek-list" id="seek-list" hidden></div>
     </form>
   </div>
-  <a class="down" href="index.html#road"><svg class="fallen" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 8L36 5.500 38 36 9 38.500Z" fill="#f6ecd6"/></svg><span lang="en">Scroll to see the roadmap</span><span lang="fa">اسکرول کن و نقشهٔ راه رو ببین</span><svg class="go" viewBox="0 0 24 12" aria-hidden="true"><path d="M3 2L12 10 21 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="down" href="index.html#road"><svg class="fallen" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 8L36 5.500 38 36 9 38.500Z" fill="#f6ecd6"/></svg><span lang="en">Scroll to see the roadmap</span><span lang="fa">اسکرول کن و مسیر یادگیری رو ببین</span><svg class="go" viewBox="0 0 24 12" aria-hidden="true"><path d="M3 2L12 10 21 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
 <section class="part" id="road">
   <h2><span lang="en">From a question to a result</span><span lang="fa">از سؤال تا نتیجه</span></h2>
