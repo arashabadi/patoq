@@ -36,7 +36,7 @@ addEventListener('DOMContentLoaded', () => {
   const nameOf = (h) => h?.innerText.replace(/\s*v?[\d۰-۹]+(\.[\d۰-۹]+){2}$/, '').trim() || '';
   let sizes = null; // the size of his words, until they change
   // Where the line is. Safari on a phone changes the height of the page without saying so, so this is asked again whenever the page comes to rest
-  function levels() { if (stage) { const s = stage.getBoundingClientRect(), k = Math.min(s.width / 620, s.height / 560), was = line; line = floor = s.bottom - 62 * k; lane = 0; size = 236 * k; hero.style.width = size + 'px'; hero.style.height = 372 * k + 'px'; return Math.abs(line - was) > 1; }
+  function levels() { if (stage) { const s = (stage.place || stage.getBoundingClientRect()), k = Math.min(s.width / 620, s.height / 560), was = line; line = floor = s.bottom - 62 * k; lane = 0; size = 236 * k; hero.style.width = size + 'px'; hero.style.height = 372 * k + 'px'; return Math.abs(line - was) > 1; }
     const s = soil.getBoundingClientRect(), was = line; line = s.bottom - 2; floor = line; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); return Math.abs(line - was) > 1; }
   function measure() {
     W = document.documentElement.clientWidth; H = innerHeight; levels(); title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46; if (stage) levels();
@@ -47,7 +47,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- Where he belongs: on the ground, where the line is filled up to ---------- */
   // The line is always under his feet: on every page, in every season, on a phone too. He walks with it while the page scrolls, and stands still while he explains code
   const spot = () => {
-    if (stage) { const s = stage.getBoundingClientRect(); return { x: s.left + s.width / 2 + (actor?.pose?.cx || 0) * size / 236, y: floor }; }
+    if (stage) { const s = (stage.place || stage.getBoundingClientRect()); return { x: s.left + s.width / 2 + (actor?.pose?.cx || 0) * size / 236, y: floor }; }
     if (voice?.kind === 'read' && ready) return { x: me.x, y: floor }; 
     const a = size / 2 + 6, tip = asleep() ? a : clamp(clamp(scrollY / long) * W, a, W - size / 2 - (year.stand ? 72 : 26)); return { x: fa() ? W - tip : tip, y: floor }; // at the end he stops before the flag and what stands beside it
   };
@@ -165,7 +165,7 @@ addEventListener('DOMContentLoaded', () => {
     if (!r) return; const a = top(), b = foot(), d = r.bottom > b ? Math.min(r.bottom - b, r.top - a) : r.top < a ? r.top - a : 0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: still ? 'instant' : 'smooth' });
   }
   function place() { // beside him and on his line, on the side with more room. On a small screen book.css puts his words right above the bar
-    if (stage) { if (!voice) return; const s = stage.getBoundingClientRect(), wide = Math.min(voice.kind === 'offer' ? 420 : 340, W - 24); levels(); let x = spot().x; say.style.maxWidth = wide + 'px'; say.style.width = ''; say.dataset.side = 'over'; const w = say.offsetWidth, h = say.offsetHeight; const y = floor - size * 1.62 - h - 14, high = y < top() - 4, aside = high && W > w + size * 1.6; if (aside) x += (x > W / 2 ? -1 : 1) * (w / 2 + size * .62); say.classList.toggle('aside', high); const X = clamp(x - w / 2, 12, W - w - 12); say.style.setProperty('--tail', clamp(x - X, 22, w - 22).toFixed(0) + 'px'); say.style.transform = `translate3d(${X.toFixed(1)}px,${Math.max(top(), y).toFixed(1)}px,0)`; return; }
+    if (stage) { if (!voice) return; const s = (stage.place || stage.getBoundingClientRect()), wide = Math.min(voice.kind === 'offer' ? 420 : 340, W - 24); levels(); let x = spot().x; say.style.maxWidth = wide + 'px'; say.style.width = ''; say.dataset.side = 'over'; const w = say.offsetWidth, h = say.offsetHeight; const y = floor - size * 1.62 - h - 14, high = y < top() - 4, aside = high && W > w + size * 1.6; if (aside) x += (x > W / 2 ? -1 : 1) * (w / 2 + size * .62); say.classList.toggle('aside', high); const X = clamp(x - w / 2, 12, W - w - 12); say.style.setProperty('--tail', clamp(x - X, 22, w - 22).toFixed(0) + 'px'); say.style.transform = `translate3d(${X.toFixed(1)}px,${Math.max(top(), y).toFixed(1)}px,0)`; return; }
     if (!voice || FLOW.matches && !home) return;
     if (FLOW.matches && voice.kind === 'card') { // the first page on a phone: a card is too long to stand beside him, so it stands above him
       say.style.maxWidth = say.style.width = W - 24 + 'px'; say.dataset.side = 'over'; say.style.transform = `translate3d(12px,${Math.max(top(), floor - size - 14 - say.offsetHeight).toFixed(1)}px,0)`; return;
@@ -333,7 +333,7 @@ addEventListener('DOMContentLoaded', () => {
     hero.setAttribute('aria-label', tr('Ask Mirza', 'از میرزا بپرس')); cue(''); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; }
     dress(); nap_(); const f = follow, i = line_; measure(); if (f) read(f, i); else hush();
   }
-  addEventListener('patoq:stage', ({ detail }) => { actor = detail; ready = false; let cx = 0; actor.onframe = (p) => { if (Math.abs(p.cx - cx) > 2) { cx = p.cx; goal = spot(); wake(); } }; measure(); nap_(); }); if (stage) for (const n of ['scroll', 'patoq:moved']) addEventListener(n, () => { levels(); goal = spot(); wake(); if (voice) place(); }, { passive: true });
+  addEventListener('patoq:stage', ({ detail }) => { actor = detail; ready = false; let cx = 0; actor.onframe = (p) => { if (Math.abs(p.cx - cx) > 2) { cx = p.cx; goal = spot(); wake(); } }; measure(); nap_(); }); if (stage) for (const n of ['patoq:moved']) addEventListener(n, () => { levels(); goal = spot(); wake(); if (voice) place(); }, { passive: true });
   FLOW.addEventListener('change', () => { hush(); ready = false; measure(); }); addEventListener('resize', measure); window.visualViewport?.addEventListener('resize', settle); addEventListener('pageshow', settle); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
   addEventListener('patoq:choice', ({ detail: { what } }) => {
     if (what === 'season') { dress(); flurry(); live(); }

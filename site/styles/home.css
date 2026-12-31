@@ -17,8 +17,13 @@
 
 /* The first screen is the field, and Mirza on it. When the reader scrolls he jumps down and stands beside the road. On a small screen he stands at the foot of it.
    home.js says where he is and what he plays, puppet.js moves him. The words never lie under him */
-.stage { left: 0; opacity: 0; pointer-events: none; position: fixed; top: 0; transform-origin: 0 0; transition: opacity .5s; will-change: transform; z-index: 2; } .stage.on { opacity: 1; } .stage canvas { display: block; height: 100%; width: 100%; } .stage-floor { display: none; }
-.open { min-height: calc(var(--screen) - var(--head) - 3.4rem); padding: calc((var(--screen) - var(--head)) * .6) var(--edge) 0; } .open button { background: none; border: 0; cursor: pointer; font: inherit; padding: 0; }
+.stage { left: 0; opacity: 0; pointer-events: none; position: fixed; top: 0; transform-origin: 0 0; transition: opacity .5s; will-change: transform; z-index: 2; } .stage.on { opacity: 1; } .stage canvas { display: block; height: 100%; width: 100%; }
+/* What scrolls by on a small screen ends above his head */
+.stage-floor { background: linear-gradient(transparent, var(--bg) 2.2rem); height: 120vh; inset: 0 0 auto; opacity: 0; pointer-events: none; position: fixed; will-change: transform; z-index: 2; } @media (min-width: 931px) { .stage-floor { display: none; } }
+html.staged .seek { left: 0; position: fixed; top: 0; transform-origin: 0 0; will-change: transform; z-index: 3; } html.staged .seek .seek-box { box-shadow: 0 0 0 .5rem var(--bg); } @media (max-width: 930px) { html.docked .seek-list { inset: auto 0 calc(100% + .6rem); } }
+.open { min-height: calc(var(--screen) - var(--head) + 1rem); padding: calc((var(--screen) - var(--head)) * .6) var(--edge) 0; position: relative; }
+/* A thread of gold goes down from the field: the road begins here */
+.open::after { background: linear-gradient(transparent, var(--gold) 35%); content: ''; height: 21vh; left: calc(50% - 1px); position: absolute; top: calc((var(--screen) - var(--head)) * .6 + 6.4rem); width: 2px; } .open::before { animation: down 2.6s 1.5s 4 ease-in-out both; background: var(--gold); border-radius: 50%; content: ''; height: .7rem; left: calc(50% - .35rem); position: absolute; top: calc((var(--screen) - var(--head)) * .6 + 6.4rem); width: .7rem; } .open::before, .open::after { transition: opacity .25s; } html.on-road .open::before, html.on-road .open::after { animation: none; opacity: 0; } html.on-road.home-top .bk-head { background: var(--bg); } @keyframes down { 0% { opacity: 0; transform: none; } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(21vh); } } .open button { background: none; border: 0; cursor: pointer; font: inherit; padding: 0; }
 .open-words { margin: auto; max-width: 47rem; } .unseen { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
 .part, .road-way { margin-inline-end: 47vw; } .road-way .part, .road-way .leg { margin-inline-end: 0; } #home > footer { margin-inline-end: 47vw; }
 /* The field, and the questions under it */
@@ -42,10 +47,11 @@
 html.at-home { --ground: 0px; } html.at-home :is(.ground, .mz > svg) { display: none; } html.at-home .mz { cursor: grab; touch-action: pan-y; } html.at-home .mz.held { cursor: grabbing; }
 html.at-home .mz-say { -webkit-user-select: none; user-select: none; border-radius: 1.1rem; font-size: 1.06rem; padding: .7rem 1.15rem; } html.at-home .mz-say.on[data-kind='offer'] { display: block; } html.at-home .mz-say[data-kind='offer'] div { gap: .5rem; margin-top: .55rem; } html.at-home .mz-say::after { bottom: -.3rem; display: block !important; left: calc(var(--tail, 50%) - .35rem) !important; right: auto !important; } html.at-home .mz-say.aside::after { display: none !important; }
 @media (max-width: 930px) {
-  .part, .road-way, #home > footer { margin-inline-end: 0; } html.at-home { --ground: 176px; } .stage-floor { background: linear-gradient(transparent, var(--bg) 1.6rem); bottom: 0; display: block; height: min(180px, 25vh); inset-inline: 0; opacity: var(--away, 0); pointer-events: none; position: fixed; z-index: 1; }
-  .open { padding: calc((var(--screen) - var(--head)) * .52) 1.1rem 0; } .part { padding-inline-end: calc(var(--edge) + 1.4rem); } #home .leg { min-height: 0; } #home #rest { min-height: 0; } html.home-top .bk-head { background: var(--bg); }
+  .part, .road-way, #home > footer { margin-inline-end: 0; } html.at-home { --ground: 25vh; }
+  .open { padding: calc((var(--screen) - var(--head)) * .52) 1.1rem 0; } .open::before, .open::after { top: calc((var(--screen) - var(--head)) * .52 + 6rem); } .part { padding-inline-end: calc(var(--edge) + 1.4rem); } #home .leg { min-height: 0; } #home #rest { min-height: 0; } html.home-top .bk-head { background: var(--bg); }
 }
 @media (max-width: 680px) {
   .part { padding-inline: calc(var(--edge) + .8rem); } .road-way::before, .road-way::after { inset-block: 3rem 5rem; inset-inline-start: calc(var(--edge) + .8rem + 1.1rem - 1px); } #home .leg { gap: .7rem 1.1rem; grid-template-columns: 2.2rem minmax(0, 1fr); padding-block: 1.8rem; } .road-stop { height: 2.2rem; width: 2.2rem; } #home .leg h2, #home[lang='fa'] .leg h2 { font-size: 1.7rem; } .leg .rest { gap: .2rem; grid-template-columns: 1fr; } .leg .rest a { min-height: 2.75rem; padding-block: .4rem; }
 }
+@media (prefers-reduced-motion: reduce) { .open::before { display: none; } }
 @media (max-width: 420px) { .seek input { font-size: 1.16rem; padding-inline-start: 1.5rem; } }
