@@ -28,7 +28,8 @@ How the book looks and moves. The words are not here: they are in [`book/`](../b
 | `download.js`, `offline.js`, `sw.js` | the window behind the download sign, and the copy of the book for a device without the internet. `sw.js` is installed only when a reader presses “Keep it”, and hands out only what `offline.js` put on its shelf |
 | `formulas.js` | a formula: press a symbol, move a number. The words come from `formulas.json` of the lesson through `tools/formulas.py` |
 | `games.js` | the three questions, and the game of each lesson |
-| `home.js`, `write-to-us.js`, `first-issue.js` | the first page, the form, and the two pictures of the page about the first note |
+| `home.js` | the first page: the field, where he sits, his day, and how he answers. What he plays for a question: `book/0-home/1-index/reactions.json` |
+| `write-to-us.js`, `first-issue.js` | the form, and the two pictures of the page about the first note |
 | `ltr.js` | small helpers that must load first: Mirza’s drawing, Latin words in Persian text, and what a small screen is (`FLOW`) |
 | `ot-*.js` | the deeper part of the lesson on optimal transport |
 

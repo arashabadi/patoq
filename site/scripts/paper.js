@@ -56,6 +56,11 @@ window.PAPER = (() => {
     }
   }
   function redo(root) { for (const g of [...root.querySelectorAll('.paper')]) if (g.was) { const e = g.was; if (g.hasAttribute('style')) e.setAttribute('style', g.getAttribute('style')); g.replaceWith(e); } dress(root); }
+  function pieces(markup) { // the same shapes as sheets for the puppet, each with its place. The middle of his head is 22, 24
+    ready(); const s = document.createElementNS(NS, 'svg'); s.innerHTML = markup; ruler.append(s); const out = []; for (const e of s.querySelectorAll(SHAPES)) { const css = getComputedStyle(e), b = e.getBBox(), path = outline(e), wide = parseFloat(css.strokeWidth) || 0;
+      for (const [c, line] of [[css.fill, 0], [css.stroke, wide]]) { const col = c === 'none' ? null : colour(c); if (!col || c === css.stroke && !line) continue; const w = b.width + line, h = b.height + line; out.push({ x: (b.x + b.width / 2 - 22) * U, y: (b.y + b.height / 2 - 24) * U, p: sheet(w * U, h * U, (g) => { g.scale(U, U); g.translate(-b.x - b.width / 2, -b.y - b.height / 2); if (line) { g.lineWidth = line; g.stroke(path); } else g.fill(path); }, { col: col[0], alpha: col[1], q: 1.6, round: line ? 5 : 9, puff: 1.2, crumple: .8, cell: 28, rough: 1.6 }) }); } }
+    s.remove(); return out;
+  }
   function tile(markup, w, h) {
     ready(); const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('width', w); s.setAttribute('height', h); s.innerHTML = markup; ruler.append(s); const out = canvas(Math.round(w * K), Math.round(h * K)), g = out.getContext('2d'), base = s.getScreenCTM().inverse();
     for (const e of s.querySelectorAll(SHAPES)) { const b = e.getBBox(), got = bake(e, b.width >= w - 2 ? w : 0), m = base.multiply(e.getScreenCTM()); if (got) { g.setTransform(K * m.a, K * m.b, K * m.c, K * m.d, K * m.e, K * m.f); g.drawImage(got.canvas, got.x, got.y, got.w, got.h); } }
@@ -68,5 +73,5 @@ window.PAPER = (() => {
     const up = document.createElementNS(NS, 'g'), shoe = document.createElementNS(NS, 'g'); up.innerHTML = '<path d="M0 0V12.200"/>'; shoe.innerHTML = '<path d="M-2.300 -2.400C-.6 -3 .8 -2.200 1.600 -1.200 3.200 -1 4 -.2 3.900 1.300H-2.300Z" fill="#74402f" stroke="none"/>'; l.after(up, shoe); l.style.display = 'none'; dress(up); dress(shoe);
     return (x, y, X, Y, tilt = 0) => { up.setAttribute('transform', `translate(${x} ${y}) rotate(${(Math.atan2(Y - y, X - x) * 57.296 - 90).toFixed(1)}) scale(1 ${(Math.hypot(X - x, Y - y) / 13.400).toFixed(3)})`); shoe.setAttribute('transform', `translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${tilt})`); };
   }
-  return { sheet, dress, redo, tile, leg, DRAWING, tools: { clamp, mix, sm, hash, noise, canvas } };
+  return { sheet, dress, redo, tile, pieces, leg, DRAWING, tools: { clamp, mix, sm, hash, noise, canvas } };
 })();

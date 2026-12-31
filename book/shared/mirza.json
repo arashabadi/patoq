@@ -534,26 +534,6 @@
     "fa": "من هم همین‌جا گول خوردم. جوابش [اینجا](#{at}) زندگی می‌کنه."
    }
   ],
-  "home-hello": [
-   {
-    "en": "Hi! I am Mirza. Here we learn bioinformatics from zero, you and I.",
-    "fa": "سلام! من میرزام. اینجا بیوانفورماتیک رو از صفر یاد می‌گیریم، من و تو."
-   },
-   {
-    "en": "Welcome! I am Mirza, a robot with a moustache. We learn biology with data and code here, from zero.",
-    "fa": "خوش اومدی! من میرزام، ربات سبیلو. اینجا با داده و کد سر از کار سلول درمیاریم، از صفر."
-   }
-  ],
-  "home-field": [
-   {
-    "en": "I am standing on it! Write your question down here.",
-    "fa": "روش وایسادم! سوالت رو همین پایین بنویس."
-   },
-   {
-    "en": "Under my shoes there is a field. Ask it anything.",
-    "fa": "زیر کفشم یه کادره. هر سوالی داری توش بنویس."
-   }
-  ],
   "home-road": [
    {
     "en": "No question yet? Then come with me. The road goes down.",
@@ -562,22 +542,6 @@
    {
     "en": "Scroll down, and I show you the seven steps.",
     "fa": "بیا پایین تا هفت قدم رو نشونت بدم."
-   }
-  ],
-  "home-play": [
-   {
-    "en": "You may press me. Or lift me. But gently, there is tea in here.",
-    "fa": "می‌تونی بهم دست بزنی، بلندم هم بکنی. فقط یواش، توم چاییه!"
-   },
-   {
-    "en": "Bored? Press my antenna.",
-    "fa": "حوصله‌ات سر رفت؟ آنتنم رو بزن."
-   }
-  ],
-  "home-down": [
-   {
-    "en": "The road is still down there. It did not run away.",
-    "fa": "راه هنوز همون پایینه، جایی نرفته."
    }
   ],
   "poke-antenna": [
@@ -658,6 +622,104 @@
    {
     "en": "Again! No, wait. My tea.",
     "fa": "یه بار دیگه! نه، صبر کن. چاییم."
+   }
+  ],
+  "poke-asleep": [
+   {
+    "en": "I was not asleep! I was reading the inside of my eyelids.",
+    "fa": "نخوابیده بودم که! داشتم پشت پلکم رو می‌خوندم."
+   },
+   {
+    "en": "Hm? Which page? Give me one minute, only my messages …",
+    "fa": "ها؟ کدوم صفحه؟ یه دقیقه، فقط پیام‌هام رو ببینم …"
+   }
+  ],
+  "poke-phone": [
+   {
+    "en": "It is for work! That cat has excellent data.",
+    "fa": "واسه کاره! اون گربه داده‌های خیلی خوبی داره."
+   },
+   {
+    "en": "Two minutes, I said. That was an hour ago.",
+    "fa": "گفتم دو دقیقه. یه ساعت پیش گفتم!"
+   }
+  ],
+  "tip-search": [
+   {
+    "en": "This searches the whole book. I have good eyes and one torch.",
+    "fa": "این کل کتاب رو می‌گرده. چشم‌هام تیزه، چراغ‌قوه هم دارم."
+   }
+  ],
+  "tip-language": [
+   {
+    "en": "The same page in Persian. My jokes are better there.",
+    "fa": "همین صفحه، انگلیسی. ولی جوک‌هام فارسیش بهتره."
+   }
+  ],
+  "tip-home": [
+   {
+    "en": "Back to the first page. The kettle is on.",
+    "fa": "برمی‌گردی به صفحه اول. کتری هم روی گازه."
+   }
+  ],
+  "tip-contents": [
+   {
+    "en": "All lessons, dark and light, sounds, settings, help. The whole house on one tray.",
+    "fa": "همه درس‌ها، رنگ، صدا، تنظیمات و کمک. کل خونه توی یه سینی!"
+   }
+  ],
+  "tip-brand": [
+   {
+    "en": "A patoq is the place you keep coming back to. This one has a moustache in it.",
+    "fa": "پاتوق جاییه که هی برمی‌گردی بهش. این یکی یه سبیل هم توش داره."
+   }
+  ],
+  "tip-road": [
+   {
+    "en": "The seven steps of the book, one after the other. Nobody has to run.",
+    "fa": "هفت قدم کتاب، پشت سر هم. لازم نیست بدوی."
+   }
+  ],
+  "tip-questions": [
+   {
+    "en": "Many questions, each with its own way in. The one you are ashamed of is usually the best.",
+    "fa": "یه عالمه سوال که هر کدوم راه خودش رو داره. اونی که روت نمی‌شه بپرسی معمولا بهترینه."
+   }
+  ],
+  "tip-library": [
+   {
+    "en": "Books, papers and videos worth your evening. The dust is free.",
+    "fa": "کتاب و مقاله و ویدیویی که به وقتش می‌ارزه. گرد و خاکش هم مجانیه."
+   }
+  ],
+  "tip-download": [
+   {
+    "en": "Take the book home. Then it also works without the internet.",
+    "fa": "کتاب رو با خودت ببر خونه. بدون اینترنت هم کار می‌کنه."
+   }
+  ],
+  "tip-about": [
+   {
+    "en": "Who made this book, and why. Also who drew my moustache.",
+    "fa": "کی این کتاب رو ساخته و چرا. سبیل من رو هم همون‌ها کشیدن."
+   }
+  ],
+  "tip-colours": [
+   {
+    "en": "Dark or light. I blink in both.",
+    "fa": "تاریک یا روشن. من توی هر دو پلک می‌زنم."
+   }
+  ],
+  "tip-sound": [
+   {
+    "en": "Sounds on or off. My voice is low, my aunt says.",
+    "fa": "صدا روشن یا خاموش. خاله‌ام می‌گه صدام خیلی بمه."
+   }
+  ],
+  "tip-settings": [
+   {
+    "en": "Size of the text, colours, season, and a bed for me.",
+    "fa": "اندازه نوشته، رنگ، فصل، و یه رختخواب برای من."
    }
   ]
  }

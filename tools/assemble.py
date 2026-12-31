@@ -47,6 +47,16 @@ def questions():
     return [[f'{to}.html{at}', en, fa] for en, fa, to, at in found]
 
 
+def reactions():
+    """What Mirza plays for each of these questions, and nothing he cannot do"""
+    at = {k: v for k, v in L.load(L.page('index').folder / 'reactions.json').items() if k != 'how'}
+    can = set(re.findall(r"^  (\w+): \[", (L.SITE_SOURCE / 'scripts' / 'puppet.js').read_text(), re.M))
+    lost = [q[0] for q in questions() if q[0].replace('.html', '') not in at and q[0].split('.html')[0] not in at] + [f'{k}: {v}' for k, v in at.items() if v not in can]
+    if lost:
+        raise SystemExit(f'reactions.json: {", ".join(lost)}')
+    return at
+
+
 def contents():
     """The list of pages for the header, and the chapters for Quarto"""
     q = lambda s: "'" + s.replace("'", "\\'") + "'"
@@ -72,7 +82,7 @@ def wanted():
     for p in L.PAGES:
         mine = {name: {k: all_[name][k] for k in ('any', p.id) if k in all_[name]} for name in ('BRIEF', 'SIMPLE', 'LINKS', 'JOKES', 'GAMES', 'HOVER', 'QUIZ')}
         out[f'assets/words/{p.id}.js'] = ''.join(f'window.{n} = {js(d)};\n' for n, d in mine.items()) + f'window.LESSONS = {js(list(all_["QUIZ"]))};\n'
-    out['assets/questions.js'] = f'window.QUESTIONS = {js(questions())};\n'
+    out['assets/questions.js'] = f'window.QUESTIONS = {js(questions())};\nwindow.REACTIONS = {js(reactions())};\n'
     shared = L.load(L.BOOK / 'shared' / 'explain.json')
     for p in L.LESSONS:  # scripts, not data files: they also open from a folder, without a server
         lines = {line.strip() for f in L.lesson_files(p) for line in f.read_text().split('\n')}

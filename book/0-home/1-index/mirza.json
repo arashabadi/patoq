@@ -274,58 +274,6 @@
     "fa": "بیا با اون‌هایی آشنا شو که سبیلم رو کشیدن."
    }
   ],
-  "contents": [
-   {
-    "en": "The whole book on one tray.",
-    "fa": "کل کتاب توی یه سینی."
-   }
-  ],
-  "search": [
-   {
-    "en": "Lost a word? I have good eyes and one torch.",
-    "fa": "کلمه‌ای گم کردی؟ چشم‌هام تیزه، چراغ‌قوه هم دارم."
-   }
-  ],
-  "language": [
-   {
-    "en": "I speak both. My jokes are better in Persian.",
-    "fa": "انگلیسی هم بلدم، ولی جوک‌هام فارسیش بهتره."
-   }
-  ],
-  "colours": [
-   {
-    "en": "Day or night? I blink in both.",
-    "fa": "روز یا شب؟ من توی هر دو پلک می‌زنم."
-   }
-  ],
-  "sound": [
-   {
-    "en": "Press it and hear my voice. My aunt says it is very low.",
-    "fa": "بزن تا صدام رو بشنوی! خاله‌ام می‌گه خیلی بمه."
-   },
-   {
-    "en": "I hum like a teapot that has stories.",
-    "fa": "مثل قوری‌ای که خاطره داره، زمزمه می‌کنم."
-   }
-  ],
-  "settings": [
-   {
-    "en": "Text, colours, sounds, and a bed for me.",
-    "fa": "متن، رنگ، صدا، و یه رختخواب برای من!"
-   }
-  ],
-  "github": [
-   {
-    "en": "My insides are open. Come and look at the screws.",
-    "fa": "دل و روده‌ام بازه! بیا پیچ‌هام رو ببین."
-   }
-  ],
-  "brand": [
-   {
-    "en": "You are home already. Shoes off, please.",
-    "fa": "همین الان خونه‌ای. کفشت رو دربیار!"
-   }
-  ],
   "signs": [
    {
     "en": "“Ask, test, learn”, in letters with wedges.",
@@ -336,12 +284,6 @@
    {
     "en": "Write to me! I answer faster than my uncle.",
     "fa": "برام بنویس! از عموم زودتر جواب می‌دم."
-   }
-  ],
-  "download": [
-   {
-    "en": "Take me home with you! I fit into one file.",
-    "fa": "من رو هم با خودت ببر خونه! توی یه فایل جا می‌شم."
    }
   ],
   "go-on": [
@@ -400,6 +342,18 @@
    {
     "en": "One tool a day. Nobody carries the whole toolbox up the stairs.",
     "fa": "روزی یه ابزار. کسی کل جعبه رو یه‌جا از پله بالا نمی‌بره."
+   }
+  ],
+  "field": [
+   {
+    "en": "Ask me here. I put the book away and listen.",
+    "fa": "اینجا بپرس. کتابم رو می‌ذارم کنار و گوش می‌دم."
+   }
+  ],
+  "road": [
+   {
+    "en": "Seven steps. The first one is only about a kitchen.",
+    "fa": "هفت قدمه. اولیش فقط درباره آشپزخونه‌ست."
    }
   ]
  }

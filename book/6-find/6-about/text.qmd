@@ -382,7 +382,7 @@ tools/check.sh --quick
 
 - [Fewer sounds, and each one says something. The pictures of the lessons now answer when you pull them.]{lang=en} [صداها کمتر شدن و هر کدوم معنی داره. شکل‌های درس‌ها هم حالا وقتی می‌کشیشون صدا دارن.]{lang=fa}
 - [A book kept on your device tells you when a newer version is here, and you decide when to update it.]{lang=en} [کتابی که روی دستگاهت نگه داشتی، خبر می‌ده که نسخه تازه اومده و خودت تصمیم می‌گیری کی به‌روز بشه.]{lang=fa}
-- [Now and then Mirza hums in a low, warm voice, in the tune of what he feels. The sign for the sounds stands at the top.]{lang=en} [میرزا گاهی با یه صدای بم و گرم زمزمه می‌کنه، با لحن همون حسی که داره. آیکون صدا هم اومده بالای صفحه.]{lang=fa}
+- [Now and then Mirza hums in a low, warm voice, in the tune of what he feels. The sign for the sounds stands in Contents, at the top.]{lang=en} [میرزا گاهی با یه صدای بم و گرم زمزمه می‌کنه، با لحن همون حسی که داره. آیکون صدا هم اومده بالای صفحه.]{lang=fa}
 - [The way behind Mirza is one clean, thin line.]{lang=en} [راه پشت سر میرزا یه خط نازک و تمیزه.]{lang=fa}
 
 :::

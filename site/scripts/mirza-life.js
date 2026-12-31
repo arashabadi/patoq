@@ -28,7 +28,7 @@ addEventListener('mirza:ready', () => {
   const HUMS = { hello: 'warm', 'welcome-back': 'joy', 'long-time': 'warm', back: 'warm', forgot: 'warm', remembers: 'joy', online: 'joy', offline: 'sad', late: 'sleepy', tickle: 'laugh', enough: 'cross', 'poked-game': 'cross', 'the-end': 'joy' };
   const one = (name, { kind = 'news', fill, keys, stay = 5500 } = {}) => { const ok = m.talk(kind, line(name, fill), { keys, stay, hum: HUMS[name] || (name.startsWith('season-') ? 'joy' : '') }); if (ok) lastTalk = now(); return ok; };
   // On his own: only where his strip of the ground is free, only when nothing else is open
-  const room = () => !m.asleep && m.wide() && !m.voice && !m.busy && !document.hidden && !document.activeElement?.matches('input, textarea') && !document.querySelector('dialog[open], .bk-menu:not([hidden])');
+  const room = () => !m.asleep && m.wide() && !m.voice && !m.busy && !document.hidden && !document.activeElement?.matches('input, textarea') && !document.querySelector('dialog[open]');
   const aside = (name, o = {}, gap = 45e3) => room() && now() - lastTalk > gap && one(name, o);
   function invite(name, label, run, o = {}) { if (m.asleep) return; dare = run; if (m.wide()) one(name, { kind: 'offer', stay: 9000, ...o }); else m.cue(label); if (!still) m.act('wave'); setTimeout(() => { if (dare === run) { dare = null; m.cue(''); } }, 14e3); }
 
@@ -51,25 +51,25 @@ addEventListener('mirza:ready', () => {
   if (!fa() && reads('fa')) OFFERS.unshift(...OFFERS.splice(1, 1)); // a Persian reader on an English page hears it first
   if (mem.told) learn('memory'); else { const i = OFFERS.findIndex((q) => q[0] === 'memory'); OFFERS.unshift(...OFFERS.splice(i, 1)); } // the first thing you should know about somebody who remembers
   addEventListener('patoq:choice', ({ detail: { what } }) => learn({ colours: 'light' }[what] || what)); // you found it yourself: no need to tell you
-  function shine(q) { const b = [q, '[data-menu]'].map((s) => top?.querySelector(s)).find((e) => e?.getClientRects().length); if (!b) return; b.classList.add('here'); setTimeout(() => b.classList.remove('here'), 2400); }
+  function shine(q) { const b = [q, '[data-contents]'].map((s) => top?.querySelector(s)).find((e) => e?.getClientRects().length); if (!b) return; b.classList.add('here'); setTimeout(() => b.classList.remove('here'), 2400); }
   function offer([id, words, keys, at], asked) { if (m.asleep && !asked) return; learn(id); if (id === 'memory') { mem.told = true; keep(mem); } const ok = m.talk('offer', line(typeof words === 'function' ? words() : words), { keys: [...keys(), ...(asked ? [m.tray()] : [])], stay: id === 'memory' ? 14e3 : asked ? 14e3 : 9000 }); if (!ok) return; lastTalk = now(); if (at) shine(at); m.act(id === 'scroll' && innerWidth > 700 ? 'beckon' : 'hop'); }
 
   /* ---------- Hello ---------- */
   let greeted = false, soon = 0, turn = 0; const later = (run, ms) => { clearTimeout(soon); soon = setTimeout(run, ms); }, start = () => m.at < .004;
-  // On the first page he does what buttons would do: he says who he is and what this is, shows the field, and offers the way. One sentence after the other, and only while nothing else happens
+  // On the first page he greets who comes back, once. Who we are stands beside him, and what the book is he shows (home.js). When he is pressed he offers the way, as buttons would
   const go = (to) => () => { location.href = to; }, show = (name) => dispatchEvent(new CustomEvent('patoq:play', { detail: name })), roadward = () => document.querySelector('#road')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-  let told_ = 0, plays = 0; const ways = () => { const at = mem.off || !before.at || before.at.page === 'index' || !pageName(before.at.page) ? null : before.at; return [...(at ? [does(tr('Go on', 'ادامه بدیم'), go(at.page + '.html' + (at.id ? '#' + at.id : '')))] : []), does(tr('Start from zero', 'از صفر شروع کنیم'), go('prerequisites.html')), does(tr('Show me the road ↓', 'راه رو نشونم بده ↓'), roadward)]; };
+  let told_ = 0, plays = 0, shown = false; const ways = () => { const at = mem.off || !before.at || before.at.page === 'index' || !pageName(before.at.page) ? null : before.at; return [...(at ? [does(tr('Go on', 'ادامه بدیم'), go(at.page + '.html' + (at.id ? '#' + at.id : '')))] : []), does(tr('Start from zero', 'از صفر شروع کنیم'), go('prerequisites.html')), does(tr('Show me the road ↓', 'راه رو نشونم بده ↓'), roadward)]; };
   let telling = 0; const tell = (ms) => { clearTimeout(telling); telling = setTimeout(() => { telling = 0; intro(); }, ms); }; // his own clock: nothing else on the page moves it
   function intro() {
-    if (!start() || m.voice || m.asleep || m.busy || document.activeElement?.matches('input') || document.querySelector('dialog[open], .bk-menu:not([hidden])')) { if (start()) tell( 4000); return; } const at = !mem.off && before.at && before.at.page !== 'index' && pageName(before.at.page) ? before.at : null, long = now() - (before.seen || now()) > 10 * DAY, step = told_++;
-    if (at && !step) { told_ = 3; one(long ? 'long-time' : 'welcome-back', { kind: 'offer', stay: 16e3, fill: { page: pageName(at.page) }, keys: ways() }); tell( 40e3); return; }
-    if (step === 0) { one('home-hello', { stay: 5200 }); tell( 5600); } else if (step === 1) { show('point'); one('home-field', { stay: 5200 }); tell( 5600); } else if (step === 2) { show('sign'); one('home-road', { kind: 'offer', stay: 16e3, keys: ways() }); tell( 42e3); }
-    else if (step === 3) { one(season() || 'home-play', { stay: 6000 }); tell( 50e3); } else { const next = OFFERS.find(([id]) => !known.includes(id) && id !== 'scroll'); if (next) offer(next); else { show('sign'); one('home-down', { stay: 6000 }); } tell( 60e3); }
+    if (!start() || m.voice || m.asleep || m.busy || document.activeElement?.matches('input') || document.querySelector('dialog[open]')) { if (start()) tell( 4000); return; } const at = !mem.off && before.at && before.at.page !== 'index' && pageName(before.at.page) ? before.at : null, long = now() - (before.seen || now()) > 10 * DAY, step = told_++;
+    if (at && !step && m.wide()) { told_ = 3; one(long ? 'long-time' : 'welcome-back', { kind: 'offer', stay: 16e3, fill: { page: pageName(at.page) }, keys: ways() }); return; }
+    if (!step && (mem.n || 0) > 2 && season() && m.wide()) one(season(), { stay: 5200 });
   }
   // Play with him: every part of him answers in its own way. After a few times he reminds you of the way down
   function played(where) {
-    plays++; const quick = pokes > 4; if (quick) { pokes = 0; m.feel('cross', 4000); one('enough', { kind: 'card', stay: 4500 }); return; } if (plays % 4 === 0 && start()) { show('sign'); one('home-road', { kind: 'offer', stay: 14e3, keys: ways() }); return; }
-    if (where === 'antenna') show('boing'); else if (where === 'belly' || where === 'moustache') show('tickle'); else if (where === 'eyes') { show('jump'); } else if (where === 'feet') show('dance'); else show(['space', 'lift', 'dance', 'dice', 'build'][plays % 5]); one('poke-' + (where || 'any'), { kind: 'card', stay: 4200 });
+    const doing = document.querySelector('.stage canvas')?.dataset.act, caught = start() && { doze: 'poke-asleep', sleep: 'poke-asleep', insta: 'poke-phone', tube: 'poke-phone' }[doing]; if (caught) { show('tickle'); one(caught, { kind: 'card', stay: 5200 }); return; }
+    plays++; const quick = pokes > 4; if (quick) { pokes = 0; m.feel('cross', 4000); one('enough', { kind: 'card', stay: 4500 }); return; } if (start() && (!shown || plays % 5 === 0)) { shown = true; one('home-road', { kind: 'offer', stay: 14e3, keys: ways() }); return; }
+    if (where === 'antenna') show('boing'); else if (where === 'belly' || where === 'moustache') show('tickle'); else if (where === 'eyes') { show('jump'); } else if (where === 'feet') show('dance'); else show(['tickle', 'jump'][plays % 2]); one('poke-' + (where || 'any'), { kind: 'card', stay: 4200 });
   }
   function hello() {
     if (home) { if (!told_) intro(); return; }
@@ -95,7 +95,7 @@ addEventListener('mirza:ready', () => {
   function rest() {
     if (m.playing) return; const y = scrollY, dt = now() - slowT, screens = (y - slowY) / innerHeight; // how fast did you come here?
     if (screens > 4 && dt / screens < 2600) bored('skim'); if (Math.abs(screens) > 1 || dt > 2e4) { slowY = y; slowT = now(); }
-    if (start()) { if (home) { if (!told_) later(hello, 700); else if (!telling) tell(6000); return; } if (!greeted) later(hello, 1500); return; }
+    if (start()) { if (home) { if (!told_) later(hello, 700); return; } if (!greeted) later(hello, 1500); return; }
     clearTimeout(soon); if (home) return;
     if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000, hum: 'joy' }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
     if (ended) { ended = false; dare = null; m.cue(''); }
@@ -138,14 +138,14 @@ addEventListener('mirza:ready', () => {
     for (let i = 0; i < list.length; i++) if (list[next++ % list.length]()) return;
   }
 
-  /* ---------- On the first page he has a word for everything the pointer touches ---------- */
-  // The words are in book/0-home/1-index/mirza.json (`hover`), by address, by section or by name. A finger has no pointer: there he waits to be pressed
-  const NAMED = [['.seek', 'search'], ['.open-words', 'title'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs'], ['[data-find]', 'search'], ['[data-language]', 'language'], ['[data-theme-switch]', 'colours'], ['[data-sound]', 'sound'], ['[data-settings]', 'settings'], ['[data-download]', 'download'], ['[data-contents]', 'contents'], ['.bk-github', 'github'], ['.bk-brand', 'brand']], HOVER = window.HOVER?.[page] || {};
-  if (home && matchMedia('(hover: hover)').matches) {
-    const nameOf = (e) => { for (const [q, id] of NAMED) if (e.closest(q)) return id; const a = e.closest('a[href]'); if (a) { const at = a.hash.slice(1), file = a.pathname.split('/').pop().replace('.html', ''); return HOVER[at] ? at : file; } return e.closest('h2, .lead') ? 'part-' + (e.closest('.part')?.id || '') : ''; };
+  /* ---------- On the first page he has a word for everything the pointer touches. On every page he says what a button at the top is for ---------- */
+  // The words are in book/0-home/1-index/mirza.json (`hover`), by address, by section or by name, and for the top in book/shared/mirza.json (`tip-…`). A finger has no pointer: there he waits to be pressed
+  const NAMED = [['.seek', 'field'], ['.who', 'title'], ['.down', 'road'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs']], HOVER = { ...window.HOVER?.[page], ...Object.fromEntries(Object.entries(WORDS).filter(([n]) => n.startsWith('tip-'))) };
+  if (matchMedia('(hover: hover)').matches) {
+    const nameOf = (e) => { const tip = e.closest('[data-tip]'); if (tip) return 'tip-' + tip.dataset.tip; for (const [q, id] of NAMED) if (e.closest(q)) return id; const a = e.closest('a[href]'); if (a) { const at = a.hash.slice(1), file = a.pathname.split('/').pop().replace('.html', ''); return HOVER[at] ? at : file; } return e.closest('h2, .lead') ? 'part-' + (e.closest('.part')?.id || '') : ''; };
     let over = '', wait = 0; const count = {};
     const point = (e, soon_) => {
-      const id = nameOf(e.target), say = HOVER[id]; if (id === over) return; over = id; clearTimeout(wait); if (!say) { wait = setTimeout(() => m.hush('hover'), 900); return; }
+      const id = home || e.target.closest?.('.bk-head') ? nameOf(e.target) : '', say = HOVER[id]; if (id === over) return; over = id; clearTimeout(wait); if (!say) { wait = setTimeout(() => m.hush('hover'), 900); return; }
       wait = setTimeout(() => { // an offer with a button stays until the pointer has rested on something else for a moment
         if (m.asleep || m.busy || over !== id || document.querySelector('dialog[open]')) return; if (m.voice && m.voice !== 'hover') { if (['card', 'read', 'quiz'].includes(m.voice)) return; m.hush(); }
         clearTimeout(soon); const i = count[id] = (count[id] ?? -1) + 1; if (m.talk('hover', say[i % say.length][fa() ? 1 : 0], { stay: 6500 })) { m.look(e.target); lastTalk = now(); }

@@ -16,13 +16,14 @@ format:
 <div class="stage-floor" aria-hidden="true"></div><div class="stage" aria-hidden="true"><canvas></canvas></div>
 <main>
 <section class="open" aria-label="PATOQ">
+  <div class="who"><h1><span lang="en">Your patoq for bioinformatics.</span><span lang="fa">اینجا پاتوق بیوانفورماتیکه.</span></h1><p><span lang="en">A living book, open and free. Bring your question, try, be wrong, and leave what you learned for the next person.</span><span lang="fa">یه کتاب زنده، باز و رایگان. سوالت رو بیار، امتحان کن، اشتباه کن، و چیزی رو که یاد گرفتی برای نفر بعدی بذار.</span></p></div>
   <div class="open-words">
-    <h1 class="unseen"><span lang="en">Bioinformatics <br>from scratch</span><span lang="fa">بیوانفورماتیک <br>از صفر</span></h1>
     <form class="seek" role="search">
       <div class="seek-box"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="seek-list"><button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>
       <div class="seek-list" id="seek-list" hidden></div>
     </form>
   </div>
+  <a class="down" href="#road"><svg class="fallen" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 8L36 5.500 38 36 9 38.500Z" fill="#f6ecd6"/></svg><span lang="en">Below: seven steps, from zero to your own analysis</span><span lang="fa">این پایین: هفت قدم، از صفر تا تحلیل داده</span><svg class="go" viewBox="0 0 24 12" aria-hidden="true"><path d="M3 2L12 10 21 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
 <section class="part" id="road"><h2 lang="en">Or go step by step.</h2><h2 lang="fa">یا قدم به قدم برو.</h2><p class="lead"><span lang="en">Seven steps. In Persian, a <i>patoq</i> is the place you keep coming back to, so nobody has to walk it in one day.</span><span lang="fa">هفت قدم. پاتوق جاییه که بهش برمی‌گردی، پس لازم نیست همه‌اش رو یه روزه بری.</span></p></section>
 <div class="road-way">
