@@ -21,6 +21,8 @@ jobs:
           tinytex: false
       - name: Build the book
         run: tools/build.sh
+      - name: Check the section catalogue and offline search data
+        run: python3 tools/check-knowledge.py
       - name: What was built
         run: ls .build/docs .build/docs/downloads | head -60
       - name: Publish

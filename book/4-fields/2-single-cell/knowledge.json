@@ -1,0 +1,16 @@
+{
+  "two-days": {
+    "concepts": ["batch-effect", "confounding", "study-design"],
+    "questions": {
+      "en": [
+        "What if all my patients came from one lab and all my controls came from another?",
+        "Can batch correction separate disease from the lab that measured the samples?"
+      ],
+      "fa": [
+        "همه بیمارها از یک آزمایشگاه و همه سالم‌ها از یه آزمایشگاه دیگه‌ان. می‌شه مقایسه‌شون کرد؟",
+        "اگه بیماری با اثر دسته قاطی شده باشه، اصلاح بچ کمک می‌کنه؟"
+      ]
+    },
+    "related": ["python-omics#cells-are-not-patients", "spatial-intro#design"]
+  }
+}

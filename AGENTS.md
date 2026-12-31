@@ -18,6 +18,7 @@ The repository is about 500,000 tokens. You almost never need more than 10,000 o
 | What may be public | [PRIVACY.md](PRIVACY.md) | 1.5k |
 | Which script draws or moves something on the page | [site/README.md](site/README.md) | 1k |
 | How to build, run and check | [tools/README.md](tools/README.md) | 2k |
+| The content, search and build boundaries | [ARCHITECTURE.md](ARCHITECTURE.md) · [Version 2 roadmap](ROADMAP.md) | 3k |
 | What changed, and when | [CHANGELOG.md](CHANGELOG.md) | 2k |
 
 ```text

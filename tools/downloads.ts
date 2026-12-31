@@ -3,7 +3,8 @@
 //   When:    Quarto runs this in .build after a full render (project.post-render in site/_quarto.yml). tools/build.sh does it all
 //   Needs:   nothing but Quarto. Deno, Pandoc and Typst come with it.
 //   Reads:   the .qmd files, the pictures in assets/*figures.js, the examples in assets/nf-labs.js and assets/shell-labs.js, the texts in content/*.json
-//   Writes:  docs/assets/find-<en|fa>.js (what the search box reads: page, section, title, text),
+//   Writes:  docs/knowledge/ (the public section catalog and manifest),
+//            docs/assets/find-<en|fa>.js (what the search box reads: page, section, title, text),
 //            docs/offline.json (every file of the living book with its fingerprint, for “Keep it on this device”) and docs/downloads/patoq-offline.zip (the same files, to carry away),
 //            docs/en/*.html and docs/fa/*.html (the pages, one folder for each language; docs/*.html only lead to docs/en/),
 //            docs/downloads/<page>-<en|fa>.md and .pdf, docs/downloads/patoq-<en|fa>.md and .pdf, docs/downloads/figures/*.svg, docs/llms.txt
@@ -12,6 +13,8 @@
 // How it works: Pandoc turns a page into a tree. keep() walks the tree once for each language: it throws the other language away,
 // replaces an interactive scene with one still picture, and a workbench with its code. Pandoc then writes Markdown and Typst.
 // @ts-nocheck
+import { writeKnowledge } from './knowledge.ts';
+
 const OUT = Deno.env.get('QUARTO_PROJECT_OUTPUT_DIR') || 'docs', DIR = OUT + '/downloads', SITE = 'https://arashabadi.github.io/patoq/';
 if (Deno.env.get('QUARTO_PROJECT_OUTPUT_DIR') && !Deno.env.get('QUARTO_PROJECT_RENDER_ALL')) Deno.exit(0); // preview of one page: nothing to do
 
@@ -22,7 +25,9 @@ const VERSION = read('assets/book-head.html').match(/patoq-version" content="([^
 const window = { PRINTED: true, matchMedia: () => ({ matches: true }) }; // PRINTED: figures leave out the slider
 const run = (file) => new Function('window', 'document', 'matchMedia', read(file))(window, { documentElement: { lang: 'en' }, querySelector: () => null, querySelectorAll: () => [] }, window.matchMedia);
 for (const file of ['ltr', 'figures', 'tips', 'nf-figures', 'spatial-figures', 'code-figures', 'code-traces', 'box-figures', 'cell-figures', 'tissue-figures', 'machine-figures', 'nf-labs', 'shell-labs', 'brief', 'simple']) run(`assets/${file}.js`);
-const book = read('assets/book.js'), PAGES = [...book.slice(book.indexOf('const PAGES'), book.indexOf('const GROUPS')).matchAll(/\['([\w-]+)\.html', '([^']+)', '([^']+)'/g)].map(([, id, en, fa]) => ({ id, en, fa })).filter((p) => !['index', 'write-to-us', 'first-issue', 'about'].includes(p.id));
+const catalog = JSON.parse(read('content/knowledge.json'));
+const EXTRA_IDS = ['about', 'write-to-us', 'first-issue'];
+const PAGES = catalog.filter((p) => p.id !== 'index' && !EXTRA_IDS.includes(p.id));
 
 /* ---------- Pictures: the colours of the day theme, without CSS variables ---------- */
 const COLORS = {}; for (const block of [...read('assets/book.css').matchAll(/(?::root|html\[data-theme='day'\])\s*\{([^}]*)\}/g)].sort((a, b) => a[0].startsWith('html') - b[0].startsWith('html'))) for (const [, name, value] of block[1].matchAll(/(--[\w-]+):\s*(#[0-9a-f]{3,8})/g)) COLORS[name] = value;
@@ -159,7 +164,7 @@ function sections(p, blocks) {
 /* ---------- Do it ---------- */
 try { Deno.removeSync(DIR, { recursive: true }); } catch { /* first time */ } Deno.mkdirSync(DIR + '/figures', { recursive: true });
 await pool(PAGES.map((p) => async () => { p.tree = await parse(read(p.id + '.qmd'), 'markdown'); }));
-const whole = { en: [], fa: [] }, find = { en: [], fa: [] }, EXTRA = [{ id: 'about' }, { id: 'write-to-us' }, { id: 'first-issue' }];
+const whole = { en: [], fa: [] }, find = { en: [], fa: [] }, EXTRA = EXTRA_IDS.map((id) => ({ id }));
 await pool(EXTRA.map((p) => async () => { p.tree = await parse(read(p.id + '.qmd'), 'markdown'); }));
 await pool(PAGES.flatMap((p, i) => LANGS.map((lang) => async () => {
   const blocks = await page(p, lang); find[lang][i] = sections(p, blocks); const api = p.tree['pandoc-api-version'], [md, typ] = await Promise.all([write(blocks, 'gfm', api), write(blocks, 'typst', api)]), first = md.match(/^# (.*)$/m)?.[1] || p[lang];
@@ -171,7 +176,14 @@ await pool(LANGS.map((lang) => async () => {
   // two pages may use the same name for a part, so each page gets its own prefix
   await print(whole[lang].map((q) => q.typ.replace(/^<([\w-]+)>$/gm, `<${q.p.id}-$1>`)).join('\n\n'), T(lang, 'PATOQ', 'پاتوق'), lang, `patoq-${lang}`, cover(lang));
 }));
-for (const lang of LANGS) { const more = await Promise.all(EXTRA.map(async (p) => sections(p, await page(p, lang)))); Deno.writeTextFileSync(`${OUT}/assets/find-${lang}.js`, `(window.FIND ||= {}).${lang} = ${JSON.stringify([...find[lang], ...more].flat())};\n`); }
+for (const lang of LANGS) {
+  const more = await Promise.all(EXTRA.map(async (p) => sections(p, await page(p, lang))));
+  find[lang] = [...find[lang], ...more].flat();
+}
+const search = await writeKnowledge(OUT, SITE, VERSION, catalog, find);
+for (const lang of LANGS) {
+  Deno.writeTextFileSync(`${OUT}/assets/find-${lang}.js`, `(window.FIND ||= {}).${lang} = ${JSON.stringify(search[lang])};\n`);
+}
 const list = (lang) => whole[lang].map(({ p, first }) => `- [${p[lang]}](${SITE}downloads/${p.id}-${lang}.md): ${first.replace(/[\[\]]/g, '')}`).join('\n');
 // The language is in the address: /en/terminal.html and /fa/terminal.html are the pages. An address without a language opens the English one
 // Quarto brings a search, a menu, tooltips, an icon font and a second theme. The book has its own of all this and hides theirs, so a page does not load them
@@ -192,7 +204,7 @@ if (!read(`${OUT}/index.html`).includes(HERE)) { // after a run by hand the page
   }
 }
 Deno.writeTextFileSync(`${OUT}/.nojekyll`, ''); // or GitHub Pages turns the .md files into web pages and their addresses break
-Deno.writeTextFileSync(`${OUT}/llms.txt`, `# PATOQ\n\n> A free, bilingual (English and Persian) and interactive book that teaches bioinformatics from zero. Version ${VERSION}, ${today}.\n\nEvery lesson is also plain Markdown and PDF. For the PDF, change .md to .pdf. The whole book: ${SITE}downloads/patoq-en.md and ${SITE}downloads/patoq-fa.md\nThe four Nextflow lessons are CC BY-NC-SA 4.0. The rest of the book is under the MIT License. Source: https://github.com/arashabadi/patoq\n\n## English\n\n${list('en')}\n\n## فارسی\n\n${list('fa')}\n`);
+Deno.writeTextFileSync(`${OUT}/llms.txt`, `# PATOQ\n\n> A free, bilingual (English and Persian) and interactive book that teaches bioinformatics from zero. Version ${VERSION}, ${today}.\n\nEvery lesson is also plain Markdown and PDF. For the PDF, change .md to .pdf. The whole book: ${SITE}downloads/patoq-en.md and ${SITE}downloads/patoq-fa.md\n[Section catalog and file checksums](${SITE}knowledge/manifest.json).\nThe four Nextflow lessons are CC BY-NC-SA 4.0. The rest of the book is under the MIT License. Source: https://github.com/arashabadi/patoq\n\n## English\n\n${list('en')}\n\n## فارسی\n\n${list('fa')}\n`);
 
 // An address that is not there: say so kindly, and lead the few that moved to their new place
 const MOVED = { contributors: 'about', suggest: 'first-issue' };

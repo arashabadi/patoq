@@ -1,0 +1,18 @@
+{
+  "cells-are-not-patients": {
+    "concepts": ["experimental-unit", "pseudoreplication", "pseudobulk"],
+    "questions": {
+      "en": [
+        "Are cells from one patient independent samples?",
+        "Why do thousands of cells from two people still count as two samples?",
+        "What is pseudoreplication in single-cell analysis?"
+      ],
+      "fa": [
+        "آیا سلول‌های یک بیمار مستقل هستند؟",
+        "چرا با این همه سلول فقط دو تا نمونه دارم؟",
+        "شبه‌تکرار در تحلیل تک‌سلولی یعنی چی؟"
+      ]
+    },
+    "related": ["spatial-python#cells-or-animals", "single-cell#more-or-fewer"]
+  }
+}
