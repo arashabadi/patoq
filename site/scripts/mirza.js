@@ -22,9 +22,11 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- The ground ---------- */
   const ground = document.createElement('div'), hero = document.createElement('button'), say = document.createElement('div');
   ground.className = 'ground'; ground.innerHTML = '<div class="air" aria-hidden="true"></div><div class="soil" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><div class="way" aria-hidden="true"><div><u></u></div><div><u></u></div><em></em></div><b></b><svg class="goal" viewBox="0 0 44 40" aria-hidden="true"></svg></div><p><button type="button"></button><span></span></p><button type="button" class="mz-ask"></button>';
-  hero.type = 'button'; hero.className = 'mz'; hero.innerHTML = window.MIRZA_WALKING; say.className = 'mz-say'; say.innerHTML = '<p role="status"></p><div></div>';
+  hero.type = 'button'; hero.className = 'mz'; hero.innerHTML = window.PAPER.DRAWING; say.className = 'mz-say'; say.innerHTML = '<p role="status"></p><div></div>';
   document.body.append(ground, hero, say);
-  const airy = ground.firstChild, soil = airy.nextSibling, stand = soil.querySelector('.goal'), ask = ground.lastChild, wet = soil.querySelector('i'), way = soil.querySelector('.way'), [fresh_, done_] = way.querySelectorAll('div'), heap = way.querySelector('em'), marks = soil.querySelector('b'), where = ground.querySelector('button'), left = ground.querySelector('span'), words = say.firstChild, picks = say.lastChild, legs = hero.querySelectorAll('.leg'), body = hero.querySelector('.body');
+  const airy = ground.firstChild, soil = airy.nextSibling, stand = soil.querySelector('.goal'), ask = ground.lastChild, wet = soil.querySelector('i'), way = soil.querySelector('.way'), [fresh_, done_] = way.querySelectorAll('div'), heap = way.querySelector('em'), marks = soil.querySelector('b'), where = ground.querySelector('button'), left = ground.querySelector('span'), words = say.firstChild, picks = say.lastChild, legs = [...hero.querySelectorAll('.leg')].map(window.PAPER.leg), body = hero.querySelector('.body');
+  // On the first page he plays on a stage (home.js, puppet.js). There the button lies over the puppet, and what he does and how he looks is handed on to it
+  const stage = home && document.querySelector('.stage'); let actor = null; const FACE_ = { glad: 'glad', fret: 'fret', cross: 'cross', think: 'think', sleepy: 'sleepy', read: 'think' }, PLAY_ = { wave: 'hello', beckon: 'hello', sip: 'tea', yawn: 'sleepy', nap: 'sleepy', no: 'cross', cheer: 'dance', dance: 'dance', copter: 'jump', flip: 'jump', sneeze: 'jump', lean: 'laugh', season: 'dance', warm: 'tea' }; // a small hop stays a small one there
   where.onclick = () => document.querySelector('.bk-head [data-contents]')?.click();
   const topics = [...book.querySelectorAll('.scene, .bench')].map((box) => ({ box, steps: [...box.querySelectorAll('.step')] })).filter((t) => t.steps.length);
   const idOf = (h) => h?.closest('section[id]')?.id || h?.id || ''; // Quarto puts the name on the section around the heading
@@ -34,9 +36,10 @@ addEventListener('DOMContentLoaded', () => {
   const nameOf = (h) => h?.innerText.replace(/\s*v?[\d۰-۹]+(\.[\d۰-۹]+){2}$/, '').trim() || '';
   let sizes = null; // the size of his words, until they change
   // Where the line is. Safari on a phone changes the height of the page without saying so, so this is asked again whenever the page comes to rest
-  function levels() { const s = soil.getBoundingClientRect(), was = line; line = s.bottom - 2; floor = line; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); return Math.abs(line - was) > 1; }
+  function levels() { if (stage) { const s = stage.getBoundingClientRect(), k = Math.min(s.width / 620, s.height / 560), was = line; line = floor = s.bottom - 62 * k; lane = 0; size = 236 * k; hero.style.width = size + 'px'; hero.style.height = 372 * k + 'px'; return Math.abs(line - was) > 1; }
+    const s = soil.getBoundingClientRect(), was = line; line = s.bottom - 2; floor = line; lane = ground.offsetHeight - (ground.getBoundingClientRect().bottom - s.top); return Math.abs(line - was) > 1; }
   function measure() {
-    W = document.documentElement.clientWidth; H = innerHeight; levels(); title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46;
+    W = document.documentElement.clientWidth; H = innerHeight; levels(); title = nameOf(book.querySelector('h1')); sizes = null; long = Math.max(1, document.documentElement.scrollHeight - H); size = hero.offsetWidth || 46; if (stage) levels();
     heads = parts().map((h) => { const y = h.getBoundingClientRect().top + scrollY; return [clamp((y - H * .6) / long), h, nameOf(h), idOf(h), y]; }); let near = -1; const big = heads.filter(([, h]) => h.closest('.part')), show = big.length > 2 ? big : heads; marks.innerHTML = show.filter(([p]) => { if (p - near < .02 || p > .985) return false; near = p; return true; }).map(([p]) => `<s style="inset-inline-start:${(p * 100).toFixed(2)}%"></s>`).join('');
     arrive();
   }
@@ -44,6 +47,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- Where he belongs: on the ground, where the line is filled up to ---------- */
   // The line is always under his feet: on every page, in every season, on a phone too. He walks with it while the page scrolls, and stands still while he explains code
   const spot = () => {
+    if (stage) { const s = stage.getBoundingClientRect(); return { x: s.left + s.width / 2 + (actor?.pose?.cx || 0) * size / 236, y: floor }; }
     if (voice?.kind === 'read' && ready) return { x: me.x, y: floor }; 
     const a = size / 2 + 6, tip = asleep() ? a : clamp(clamp(scrollY / long) * W, a, W - size / 2 - (year.stand ? 72 : 26)); return { x: fa() ? W - tip : tip, y: floor }; // at the end he stops before the flag and what stands beside it
   };
@@ -60,8 +64,8 @@ addEventListener('DOMContentLoaded', () => {
   function arrive() { if (levels()) { H = innerHeight; sizes = null; } goal = spot(); if (follow) { const q = follow.el.getBoundingClientRect(); if (q.bottom < top() + 20 || q.top > foot()) hush('read'); } life('rest'); wake(); }
   function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function pose(moving, air) {
-    legs.forEach((l, i) => { const a = me.step + i * Math.PI, hx = i ? 27.5 : 16.5, on = moving && !air; l.setAttribute('d', `M${hx} 34L${(hx + (air ? (i ? 4 : -4) : on ? Math.sin(a) * 6 : 0)).toFixed(1)} ${(47.4 - (air ? 3 : on ? Math.max(0, Math.cos(a)) * 5 : 0)).toFixed(1)}`); });
-    hero.style.transform = `translate3d(${(me.x - size / 2).toFixed(1)}px,${(me.y - size * 1.115).toFixed(1)}px,0)`; body.style.scale = `${me.face} 1`;
+    const by = Math.round(me.step * 2.2) / 2.2; if (!stage) legs.forEach((leg, i) => { const a = by + i * Math.PI, hx = i ? 27.5 : 16.5, on = moving && !air, up = on ? Math.max(0, Math.cos(a)) : 0; leg(hx, 34, hx + (air ? (i ? 4 : -4) : on ? Math.sin(a) * 6 : 0), 47.2 - (air ? 3 : up * 5), air ? 18 : on ? Math.round(-Math.sin(a) * 16 + up * 8) : 0); });
+    hero.style.transform = `translate3d(${(me.x - size / 2).toFixed(1)}px,${(me.y - size * (stage ? 1.55 : 1.115)).toFixed(1)}px,0)`; body.style.scale = `${me.face} 1`;
   }
   function tick(now) {
     frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false; bar(); const to = goal || (goal = spot()), x0 = me.x;
@@ -101,7 +105,7 @@ addEventListener('DOMContentLoaded', () => {
   let voice = null, timer = 0, follow = null, line_ = 0;
   // Asleep, only what the reader asks for gets through: a press on him, a line of code, a symbol, a game
   let asking = false; const asked = (run) => { const was = asking; asking = true; try { return run(); } finally { asking = was; } };
-  const nap_ = () => hero.classList.toggle('asleep', asleep() && !voice && !me.game && !me.held);
+  const nap_ = () => stage ? actor && (asleep() && !voice ? actor.act !== 'sleep' && actor.play('sleep') : actor.act === 'sleep' && !asleep() && actor.play('stand')) : hero.classList.toggle('asleep', asleep() && !voice && !me.game && !me.held);
   // A sound answers the hand of the reader, and one is enough: what he says, or what he does
   let touched = -1e4, rang = 0; for (const n of ['pointerdown', 'keydown']) addEventListener(n, () => { touched = performance.now(); }, { capture: true, passive: true });
   const snd = (name, ...how) => { const t = performance.now(); if (t - touched > 2500 || t - rang < 110) return; rang = t; P.sound(name, ...how); };
@@ -161,6 +165,7 @@ addEventListener('DOMContentLoaded', () => {
     if (!r) return; const a = top(), b = foot(), d = r.bottom > b ? Math.min(r.bottom - b, r.top - a) : r.top < a ? r.top - a : 0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: still ? 'instant' : 'smooth' });
   }
   function place() { // beside him and on his line, on the side with more room. On a small screen book.css puts his words right above the bar
+    if (stage) { if (!voice) return; const s = stage.getBoundingClientRect(), wide = Math.min(voice.kind === 'card' ? 440 : 340, W - 24), x = me.x || s.left + s.width / 2; say.style.maxWidth = wide + 'px'; say.style.width = ''; say.dataset.side = 'over'; const w = say.offsetWidth, h = say.offsetHeight; say.style.transform = `translate3d(${clamp(x - w / 2, 12, W - w - 12).toFixed(1)}px,${Math.max(top(), floor - size * 1.62 - h - 10).toFixed(1)}px,0)`; return; }
     if (!voice || FLOW.matches && !home) return;
     if (FLOW.matches && voice.kind === 'card') { // the first page on a phone: a card is too long to stand beside him, so it stands above him
       say.style.maxWidth = say.style.width = W - 24 + 'px'; say.dataset.side = 'over'; say.style.transform = `translate3d(12px,${Math.max(top(), floor - size - 14 - say.offsetHeight).toFixed(1)}px,0)`; return;
@@ -196,7 +201,7 @@ addEventListener('DOMContentLoaded', () => {
   // Every act is short and ends. Between two acts nothing runs: only a timer waits. In a lesson the acts are small and rare, so that they do not disturb the reader
   const eyes = hero.querySelector('.eyes'), lip = hero.querySelector('.lip'); let next = 0, acts = [], alone = 0, mine = [];
   body.insertAdjacentHTML('beforeend', '<g class="tea"><path d="M34 27.5h7.4c0 3-1.7 3.4-1.7 5.2s1.4 2.4 1.4 5h-6.8c0-2.6 1.4-3.2 1.4-5S34 30.500 34 27.500Z" fill="#fff" opacity=".55"/><path d="M35 30h5.400c-.4 1.200-1.200 1.600-1.200 2.700 0 1.700 1.200 2.300 1.300 4.300h-5.600c.1-2 1.300-2.600 1.300-4.300 0-1.100-.8-1.500-1.200-2.700Z" fill="#b04a1c"/></g><g class="zz"><path d="M35 8h5l-5 6h5M42-1h4l-4 5h4"/></g>');
-  const spin_ = (el, frames, ms, times = 1) => { const a = el.animate(frames, { duration: ms, iterations: times, easing: 'ease-in-out' }); mine.push(a); return a; };
+  const byHand = (ms) => `steps(${Math.max(2, Math.round(ms / 83))}, end)`, spin_ = (el, frames, ms, times = 1) => { const a = el.animate(frames.map((f) => ({ easing: 'ease-in-out', ...f })), { duration: ms, iterations: times, easing: byHand(ms) }); mine.push(a); return a; };
   // His faces are in the drawing from the start. A face is one word on the button (feel), and book.css shows the pieces that belong to it
   body.insertAdjacentHTML('beforeend', `<g class="specs" fill="none" stroke="#e8b64c" stroke-width="1.5"><circle cx="19" cy="19.8" r="4.5"/><circle cx="27" cy="19.8" r="4.5"/><path d="M14.5 19H11.500M31.500 19H34"/></g>
     <path class="glad" d="M16.4 21.400q2.600-4.600 5.200 0M24.400 21.400q2.600-4.600 5.200 0" fill="none" stroke="#f4efe6" stroke-width="2" stroke-linecap="round"/>
@@ -227,16 +232,17 @@ addEventListener('DOMContentLoaded', () => {
     sneeze: [1700, () => { spin_(svg, [{ transform: 'none' }, { transform: 'rotate(-9deg)', offset: .6 }, { transform: 'translateX(-5px) rotate(15deg)', offset: .68 }, { transform: 'none' }], 1600); spin_(lip, [{ transform: 'none' }, { transform: 'scaleY(.9)', offset: .6 }, { transform: 'scaleY(1.9)', offset: .68 }, { transform: 'scaleY(.8)', offset: .8 }, { transform: 'none' }], 1600); }],
     nap: [8000, () => { spin_(svg, [{ transform: 'none' }, { transform: 'translateY(3px) scale(1.05,.92)', offset: .1 }, { transform: 'translateY(3px) scale(1.05,.94)', offset: .94 }, { transform: 'none' }], 7800); spin_(eyes, [{ transform: 'none' }, { transform: 'scaleY(.1)', offset: .08 }, { transform: 'scaleY(.1)', offset: .95 }, { transform: 'none' }], 7800); spin_(zz, [{ opacity: 0, transform: 'none' }, { opacity: 1, offset: .3 }, { opacity: 0, transform: 'translate(4px,-9px)' }], 2400, 3); }],
   };
-  const hold = (shape, frames, ms) => { prop.innerHTML = shape; return spin_(prop, frames, ms); };
+  const hold = (shape, frames, ms) => { prop.innerHTML = shape; window.PAPER.dress(prop); return spin_(prop, frames, ms); };
   // What he does in one season only is drawn in seasons.js. It borrows his body: hold (something in his hand), spin (move a part), after (a moment later, if he still does it)
   Object.assign(ACTS, window.SEASONS.acts({ hold, spin: spin_, T: T_, svg, lip, eyes, wear, prop, hop, feel, sound: own, face: (d) => { me.face = d; wake(); }, wave: (on) => hero.classList.toggle('waving', on), after: (name, ms, run) => setTimeout(() => { if (hero.dataset.act === name) run(); }, ms) }));
   let warm = 0; const pick = (name) => name === 'warm' ? year.warm?.[warm++ % year.warm.length] : name === 'season' ? any(year.acts || ['hop']) : name;
   const RING = { sip: 'slurp', sneeze: 'sneeze' };
   const free = () => ready && !frame && !me.game && !me.held && !me.fall && !voice && !document.hidden && !hero.hidden;
   function stop() { for (const a of mine) a.cancel(); mine = []; }
-  function act(name) { name = pick(name); granted = asking || null; if (still || !ACTS[name] || me.held || me.fall || asleep() && !voice) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; if (RING[name]) own(RING[name]); go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
+  function act(name) { if (stage) { if (!actor || still || asleep() && !voice) return; const to = PLAY_[name]; if (to === 'sleepy' || to === 'cross') actor.feel(to, 3500); else if (to && ['stand', 'hello', 'jump'].includes(actor.act)) actor.play(to); return; }
+    name = pick(name); granted = asking || null; if (still || !ACTS[name] || me.held || me.fall || asleep() && !voice) return; clearTimeout(next); stop(); const [ms, go] = ACTS[name]; hero.dataset.act = name; if (RING[name]) own(RING[name]); go(); next = setTimeout(() => { delete hero.dataset.act; live(); }, ms); }
   function live() { // choose the next act. More on the first page, few and small beside a text
-    clearTimeout(next); if (still || asleep()) return; const late = PAGE.classList.contains('mz-late'), rest = home ? 2600 + Math.random() * 2600 : 13000 + Math.random() * 14000;
+    clearTimeout(next); if (still || stage || asleep()) return; const late = PAGE.classList.contains('mz-late'), rest = home ? 2600 + Math.random() * 2600 : 13000 + Math.random() * 14000;
     next = setTimeout(() => {
       if (!free()) { live(); return; } alone++; if (!acts.length) acts = [...(home ? ['look', 'sip', 'dance', 'copter', 'lean', 'flip', 'sneeze', 'hop'] : ['look', 'sip', late ? 'yawn' : 'lean', 'sneeze']), ...(year.acts || [])].sort(() => Math.random() - .5);
       if (year.warm && alone % 4 === 2) { flurry(); act('warm'); return; } // it snows a little, nobody moves, and he is cold: each time he warms himself in another way
@@ -244,17 +250,17 @@ addEventListener('DOMContentLoaded', () => {
     }, rest);
   }
   addEventListener('scroll', () => { alone = 0; if (longer(5000)) { quit(); live(); /* the page moves on: the fire is out, the blanket away */ } }, { passive: true });
-  if (!still) { setTimeout(blink, 1500); live(); }
+  if (!still && !stage) { setTimeout(blink, 1500); live(); }
 
   /* ---------- The season: his clothes, what stands at the end of the line, and what falls on it ---------- */
-  function dress() {
+  const tiles = {}; function dress() {
     const name = window.SEASONS.now(); year = window.SEASONS.ALL[name] || {}; acts = []; if (name) PAGE.dataset.season = name; else delete PAGE.dataset.season;
-    wear.innerHTML = year.wear || ''; stand.innerHTML = year.stand || ''; airy.replaceChildren(); const L = year.line, tile = (s) => s ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12">${s}</svg>`)}")` : 'none'; way.hidden = !L; ground.classList.toggle('feast', !!year.finish);
-    if (L) { fresh_.firstChild.style.backgroundImage = tile(L.ahead); done_.firstChild.style.backgroundImage = tile(L.behind); heap.innerHTML = `<svg viewBox="0 0 24 12" width="24" height="12">${L.heap}</svg>`; fill(clamp(scrollY / long)); }
+    if (stage) return; wear.innerHTML = year.wear || ''; stand.innerHTML = year.stand || ''; window.PAPER.dress(wear); window.PAPER.dress(stand); airy.replaceChildren(); const L = year.line, tile = (s) => s ? tiles[s] ??= window.PAPER.tile(s, 150, 12) : 'none'; way.hidden = !L; ground.classList.toggle('feast', !!year.finish);
+    if (L) { fresh_.firstChild.style.backgroundImage = tile(L.ahead); done_.firstChild.style.backgroundImage = tile(L.behind); heap.innerHTML = `<svg viewBox="0 0 24 12" width="24" height="12">${L.heap}</svg>`; window.PAPER.dress(heap); fill(clamp(scrollY / long)); }
   }
   // It falls once and for a few seconds, only in the strip above the line. The browser moves the pieces without this script
   function flurry(n = Math.round(clamp(W / 90, 6, 16)), playing = false) {
-    if (still || document.hidden || airy.querySelector('i:not(.bit)') || !year.wear || me.game && !playing) return; const tall = lane + 8;
+    if (still || stage || document.hidden || airy.querySelector('i:not(.bit)') || !year.wear || me.game && !playing) return; const tall = lane + 8;
     if (!year.fall) { const sun = document.createElement('i'); sun.className = 'sun'; airy.append(sun); sun.animate([{ transform: `translateY(${tall}px)`, opacity: 0 }, { transform: 'none', opacity: 1, offset: .35 }, { transform: 'none', opacity: 1, offset: .7 }, { transform: `translateY(${tall}px)`, opacity: 0 }], { duration: 9000, easing: 'ease-in-out' }).onfinish = () => sun.remove(); return; }
     const [shape, colours] = year.fall, snow = shape.includes('circle');
     for (let i = 0; i < n; i++) {
@@ -266,7 +272,7 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ---------- His faces ---------- */
   let faced = 0;
-  function feel(face = '', ms = 0) { if (face && asleep() && !voice) return; clearTimeout(faced); if (face) hero.dataset.face = face; else delete hero.dataset.face; if (ms) faced = setTimeout(() => feel(follow ? 'read' : ''), ms); }
+  function feel(face = '', ms = 0) { if (face && asleep() && !voice) return; if (stage) { if (actor && (!face || FACE_[face])) actor.feel(FACE_[face], ms); return; } clearTimeout(faced); if (face) hero.dataset.face = face; else delete hero.dataset.face; if (ms) faced = setTimeout(() => feel(follow ? 'read' : ''), ms); }
   // He looks at what you touched. This moves two small shapes, once
   function look(at) {
     if (still || hero.classList.contains('asleep')) return; const r = at.getBoundingClientRect ? at.getBoundingClientRect() : { left: at.x, width: 0, top: at.y, height: 0 }, dx = r.left + r.width / 2 - me.x, dy = r.top + r.height / 2 - me.y;
@@ -276,13 +282,15 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Fast scrolling: he puts on his headband and runs, as in the running part of Arash's own site ---------- */
   for (const b of document.querySelectorAll('.mz .body')) b.insertAdjacentHTML('beforeend', '<g class="band"><rect x="6.6" y="11" width="30.8" height="3"/><path d="M7 12.4Q2 11-4 13M7 12.8Q3 15-2 18"/></g>');
+  // Every piece of him becomes paper. What he wears and holds follows when he puts it on
+  if (!stage) { window.PAPER.dress(body); addEventListener('patoq:choice', ({ detail: { what } }) => { if (what === 'colours') for (const e of [body, stand, heap]) window.PAPER.redo(e); }); }
   const run = PAGE.classList; let y0 = scrollY, t0 = 0, rested = 0;
   addEventListener('scroll', () => { // only a class changes here, so it costs nothing while the page moves
     const t = performance.now(), dt = t - t0; if (dt < 40) return; const speed = Math.abs(scrollY - y0) / dt * 1000; y0 = scrollY; t0 = t;
     if (dt < 250 && speed > H * 2.2 && !me.game) { if (!run.contains('running')) run.add('running'); clearTimeout(rested); rested = setTimeout(() => run.remove('running'), 900); wake(); }
   }, { passive: true });
 
-  const spin = (el, frames, ms) => still ? null : el.animate(frames, { duration: ms, easing: 'cubic-bezier(.3,.1,.3,1)' });
+  const spin = (el, frames, ms) => still ? null : el.animate(frames.map((f) => ({ easing: 'ease-in-out', ...f })), { duration: ms, easing: byHand(ms) });
   const TRICKS = [
     [(e) => spin(e, [{ transform: 'none' }, { transform: 'translateY(6px) scale(1.12,.84)', offset: .15 }, { transform: 'translateY(-90px) scale(.94,1.08)', offset: .5 }, { transform: 'translateY(4px) scale(1.1,.88)', offset: .88 }, { transform: 'none' }], 820), 'Almost touched the stars!', 'یه ذره مونده بود دستم به ستاره‌ها برسه!'],
     [(e) => spin(e, [{ transform: 'none' }, { transform: 'translateY(-60px) rotate(200deg)', offset: .5 }, { transform: 'rotate(360deg)' }], 760), 'Is my moustache still straight?', 'سبیلم هنوز صافه؟'],
@@ -297,7 +305,7 @@ addEventListener('DOMContentLoaded', () => {
   ask.onclick = (e) => { e.stopPropagation(); pressed(); };
   let from = null;
   hero.addEventListener('pointerdown', (e) => { if (me.game || e.button || FLOW.matches) return; from = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, id: e.pointerId }; hero.setPointerCapture(e.pointerId); });
-  hero.addEventListener('pointermove', (e) => { if (!from) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; hush(); hero.classList.add('held'); nap_(); snd('lift'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
+  hero.addEventListener('pointermove', (e) => { if (!from || stage) return; if (!me.held && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 7) { me.held = true; me.fall = null; hush(); hero.classList.add('held'); nap_(); snd('lift'); } if (!me.held) return; const dt = Math.max(1, e.timeStamp - from.t) / 1000, x = e.clientX, y = e.clientY + size * .6; from.vx = mix(from.vx, (x - me.x) / dt, .4); from.vy = mix(from.vy, (y - me.y) / dt, .4); from.t = e.timeStamp; me.x = x; me.y = y; wake(); });
   const drop = () => { if (me.held) { me.held = false; hero.classList.remove('held'); me.fall = { x: clamp(from.vx, -1600, 1600), y: clamp(from.vy, -1700, 1700) }; hero.dataset.thrown = '1'; setTimeout(() => delete hero.dataset.thrown, 60); nap_(); wake(); } from = null; };
   hero.addEventListener('pointerup', drop); hero.addEventListener('pointercancel', drop);
   hero.addEventListener('click', (e) => { e.stopPropagation(); if (!hero.dataset.thrown) pressed(); });
@@ -308,7 +316,7 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ---------- What the other scripts may ask of him ---------- */
   let life = () => {}; const cue = (text) => { if (asleep()) text = ''; ask.classList.toggle('cue', !!text); ask.textContent = text || tr('Explain', 'ساده بگو'); };
-  window.mirza = { talk, hush, read, card, feel, act, look, cue, tray, asked, flurry, snd, section, note, rich, key, still, home, page, fa, tr, num, any, TRICKS, trick: (i) => { TRICKS[i % TRICKS.length][0](svg); return TRICKS[i % TRICKS.length][fa() ? 2 : 1]; }, hop, wide: () => !FLOW.matches,
+  window.mirza = { talk, hush, read, card, feel, act, look, cue, tray, asked, flurry, snd, section, note, rich, key, still, home, page, fa, tr, num, any, TRICKS, trick: (i) => { if (stage) actor?.play(['jump', 'jump', 'space', 'cell', 'dance', 'jump'][i % TRICKS.length]); else TRICKS[i % TRICKS.length][0](svg); return TRICKS[i % TRICKS.length][fa() ? 2 : 1]; }, hop, wide: () => !FLOW.matches,
     get asleep() { return asleep(); }, get voice() { return voice?.kind || ''; }, get playing() { return me.game; }, get busy() { return me.held || !!me.fall || me.game; }, get at() { return clamp(scrollY / long); }, get seen() { return heads.filter(([, , , , y]) => y - scrollY < H * .72).length; }, get heads() { return heads.map(([, , name, id, y]) => ({ name, id, y })); }, onlife(run) { life = run; }, measure };
 
   /* ---------- The games live in games.js and borrow his body and his voice ---------- */
@@ -323,6 +331,7 @@ addEventListener('DOMContentLoaded', () => {
     hero.setAttribute('aria-label', tr('Ask Mirza', 'از میرزا بپرس')); cue(''); soil.setAttribute('aria-label', tr('Progress on this page', 'چقدر از این صفحه رو خوندی')); where.setAttribute('title', tr('Contents', 'فهرست')); for (const e of [ground, say]) { e.lang = window.patoq.lang; e.dir = fa() ? 'rtl' : 'ltr'; }
     dress(); nap_(); const f = follow, i = line_; measure(); if (f) read(f, i); else hush();
   }
+  addEventListener('patoq:stage', ({ detail }) => { actor = detail; ready = false; let cx = 0; actor.onframe = (p) => { if (Math.abs(p.cx - cx) > 2) { cx = p.cx; goal = spot(); wake(); } }; measure(); nap_(); }); if (stage) addEventListener('scroll', () => { levels(); goal = spot(); wake(); if (voice) place(); }, { passive: true });
   FLOW.addEventListener('change', () => { hush(); ready = false; measure(); }); addEventListener('resize', measure); window.visualViewport?.addEventListener('resize', settle); addEventListener('pageshow', settle); addEventListener('patoq:change', change); new ResizeObserver(measure).observe(book); document.fonts?.ready.then(measure); change();
   addEventListener('patoq:choice', ({ detail: { what } }) => {
     if (what === 'season') { dress(); flurry(); live(); }

@@ -52,26 +52,6 @@
   }
  },
  "hover": {
-  "film": [
-   {
-    "en": "A trip to Persepolis without a queue. I bring the tea.",
-    "fa": "سفر به تخت جمشید، بدون صف! چایی با من."
-   },
-   {
-    "en": "Press it and we go. Hold on to your hat!",
-    "fa": "بزن بریم! کلاهت رو محکم بگیر."
-   }
-  ],
-  "photo": [
-   {
-    "en": "Four friends and one book. I was behind the camera.",
-    "fa": "چهار تا رفیق و یه کتاب. من پشت دوربین بودم!"
-   },
-   {
-    "en": "They have been reading since the morning. Nobody turned the page yet.",
-    "fa": "از صبح دارن می‌خونن. هنوز کسی ورق نزده."
-   }
-  ],
   "title": [
    {
     "en": "A patoq is where they know how you like your tea.",

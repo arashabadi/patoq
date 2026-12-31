@@ -16,6 +16,28 @@ page-layout: custom
 
 :::::
 
+```{=html}
+<div class="gather">
+    <div class="art">
+      <picture>
+        <source media="(max-width: 680px)" srcset="images/patoq-entry-mobile.jpg">
+        <img src="images/patoq-entry-wide.jpg" loading="lazy" alt="چهار نفر در تخت‌جمشید با کتاب و کامپیوتر · Four readers at Persepolis">
+      </picture>
+    </div>
+    <button type="button" class="watch" aria-haspopup="dialog">
+      <span aria-hidden="true">▶</span><span lang="fa">تماشای تخت‌جمشید</span><span lang="en">Watch Persepolis</span>
+    </button>
+  </div>
+  <dialog class="media-view">
+    <div class="media-bar">
+      <a href="https://www.youtube.com/watch?v=DYM3PSwpELw" rel="noopener" target="_blank"><span lang="fa">باز کردن توی یوتیوب ↗</span><span lang="en">Open on YouTube ↗</span></a>
+      <form method="dialog"><button type="submit"><span lang="fa">بستن ×</span><span lang="en">Close ×</span></button></form>
+    </div>
+    <div class="film"></div>
+  </dialog>
+<script src="assets/film.js" defer></script>
+```
+
 ::::: {.plain}
 
 ## [The people behind it]{lang=en} [کیا ساختنش؟]{lang=fa} {#people}

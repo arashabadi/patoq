@@ -1,4 +1,4 @@
-// First page: its words, the old addresses and the film. Mirza is in mirza.js
+// First page: its words, the old addresses, the field, the road, and what Mirza plays on his stage (puppet.js). His voice is in mirza.js
 addEventListener('DOMContentLoaded', () => { // the shared script runs first
   'use strict';
   const root = document.querySelector('#home'); if (!root) return;
@@ -7,9 +7,6 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   // Old addresses of the short readings
   const OLD = { life: 'biology_fundamentals.html', reason: 'mathematics_fundamentals.html', make: 'computer_science_fundamentals.html', genomes: 'omics-data.html#genomics', regulation: 'omics-data.html#epigenomics', molecules: 'omics-data.html#proteomics', cells: 'omics-data.html#transcriptomics', structure: 'modeling-simulation.html#molecular-modeling-and-dynamics', systems: 'modeling-simulation.html#systems-biology', evolution: 'modeling-simulation.html#computational-ecology-evolution-and-phylogenetics', engineering: 'specialized-topics.html#genetic-engineering' };
   const moved = () => { const to = OLD[location.hash.replace('#chapter/', '')]; if (to && location.hash.startsWith('#chapter/')) location.replace(to); }; moved(); addEventListener('hashchange', moved);
-
-  /* One object for each chapter, standing on the line */
-  for (const e of $$('.thing')) e.innerHTML = window.SYMBOLS?.[e.dataset.symbol] || '';
 
   function speak() {
     lang = window.patoq.lang; root.lang = lang; root.dir = lang === 'fa' ? 'rtl' : 'ltr';
@@ -43,32 +40,33 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) setTimeout(() => { if (!box.contains(document.activeElement)) shut(); }, 150); });
   function name() { field.placeholder = tr('What do you want to know?', 'دوست داری چی بدونی؟'); field.setAttribute('aria-label', field.placeholder); $('button', box).setAttribute('aria-label', tr('Search', 'جستجو')); shut(); }
 
+  /* The stage. In the first screen he does what he likes, beside the road he shows what the step is about. Nobody has to press anything */
+  const SHOWS = { cells: 'cell', counting: 'count', chance: 'dice', code: 'type', analysis: 'data', doubt: 'tomato', building: 'build', rest: 'tea' }, LONG = { tea: 7.6, space: 13.9, lens: 6.3, lift: 8.1, type: 10.9, dance: 4.6, data: 9.9, laugh: 4.8, walk: 4 }, MOODS = ['calm', 'glad', 'calm', 'think', 'wink'];
+  const box_ = $('.stage'), legs = $$('.leg, #rest'); let him = null, scene = '', wait = 0, list_ = [], busy = 0, touched = Date.now();
+  const later = (run, s) => { clearTimeout(wait); wait = setTimeout(run, s * 1000); };
+  function idle() { // one short piece, a rest, the next piece. After a minute without a reader he falls asleep, and then nothing runs
+    if (!him || scene) return; const quiet = (Date.now() - touched) / 1000; if (quiet > 60) { him.play('sleep'); later(() => him.stop(), 40); return; } if (window.patoq.choice('sleep') === 'asleep') { him.play('sleep'); return; }
+    if (busy > Date.now()) { later(idle, 2); return; } if (!list_.length) list_ = ['space', 'tea', 'type', 'lift', 'lens', 'dance', 'data', 'laugh', 'walk'].map((n) => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map((n) => n[1]);
+    const next = list_.pop(); him.play(next); later(() => { him.play('stand', MOODS[Math.floor(Math.random() * MOODS.length)]); later(idle, 3 + Math.random() * 3); }, LONG[next]);
+  }
+  function follow() { // which step the reader is at
+    const small = innerWidth <= 930, away = small ? Math.min(1, Math.max(0, scrollY / (innerHeight * .34))) : 0, tall = box_.offsetHeight || 1; html.style.setProperty('--away', away.toFixed(3)); html.style.setProperty('--small', (1 - away * (1 - Math.min(1, 172 / tall))).toFixed(4)); if (!him) return;
+    let now = ''; for (const l of legs) if (l.getBoundingClientRect().top < innerHeight * (small ? .34 : .56)) now = l.id; if (scrollY < 40) now = ''; if (now === scene) return; scene = now; busy = 0; clearTimeout(wait);
+    if (!scene) { him.play('stand'); later(idle, 3); return; } him.play(SHOWS[scene] || 'stand'); const stay = () => { if (Date.now() - touched > 75e3) { him.play('sleep'); later(() => him.stop(), 40); } else later(stay, 10); }; later(stay, 75);
+  }
+  for (const n of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(n, () => { const slept = Date.now() - touched > 60e3; touched = Date.now(); if (!him) return; if (him.resting && !document.hidden) him.start(); if (slept && him.act === 'sleep' && window.patoq.choice('sleep') !== 'asleep') { him.play(scene ? SHOWS[scene] || 'stand' : 'jump'); if (!scene) later(idle, 5); } }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (him) document.hidden ? him.stop() : him.start(); }); addEventListener('resize', () => him?.size());
+  addEventListener('pointermove', (e) => { if (!him || e.pointerType !== 'mouse') return; const r = box_.getBoundingClientRect(); him.look((e.clientX - r.left - r.width / 2) / (innerWidth * .5), (e.clientY - r.top - r.height * .55) / (innerHeight * .5)); }, { passive: true });
+  // He takes part in the search: he thinks with you, is glad when there is an answer, and worries when there is none
+  const react = (face, s = 3) => { if (!him || scene) return; busy = Date.now() + 6000; if (him.act !== 'stand') him.play('stand', face); else him.feel(face, s * 1000); const r = box_.getBoundingClientRect(), q = box.getBoundingClientRect(); him.look((q.left + q.width / 2 - r.left - r.width / 2) / (innerWidth * .4), (q.top - r.top - r.height * .5) / (innerHeight * .5)); later(idle, 7); };
+  let thought = 0; field.addEventListener('focus', () => react('calm')); field.addEventListener('input', () => { react('think', 2); clearTimeout(thought); thought = setTimeout(() => react(!plain(field.value) ? 'calm' : list.querySelector('a:not(.all)') ? 'glad' : 'fret', 4), 700); });
+  window.patoq.load('puppet').then(() => { him = window.PUPPET($('canvas', box_), { w: 620, h: 560 }); him.size(); dispatchEvent(new CustomEvent('patoq:stage', { detail: him })); if (!document.hidden) him.start(); follow(); if (!scene) { him.play('hello'); later(idle, 6); } }).catch(() => { /* the words and the road are complete without him */ });
+
   /* The road: the gold goes down with the reader, and a lesson that is done wears its seal */
   const way = $('.road-way'), stops = $$('.road-stop'), html = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let due = 0;
-  const gone = () => { due = 0; const r = way.getBoundingClientRect(), at = innerHeight * .62; html.classList.toggle('home-top', box.getBoundingClientRect().bottom > 70); way.style.setProperty('--gone', still ? 1 : Math.min(1, Math.max(0, (at - r.top - 40) / (r.height - 40)))); stops.forEach((s) => s.classList.toggle('gone', still || s.getBoundingClientRect().top < at)); };
+  const gone = () => { due = 0; const r = way.getBoundingClientRect(), at = innerHeight * .62; html.classList.toggle('home-top', box.getBoundingClientRect().bottom > 70); way.style.setProperty('--gone', still ? 1 : Math.min(1, Math.max(0, (at - r.top - 40) / (r.height - 40)))); stops.forEach((s) => s.classList.toggle('gone', still || s.getBoundingClientRect().top < at)); follow(); };
   for (const e of ['scroll', 'resize']) addEventListener(e, () => { due ||= requestAnimationFrame(gone); }, { passive: true }); gone();
   const seals = window.PROGRESS?.get().seals || []; for (const a of $$('.leg .rest a')) if (seals.includes(a.getAttribute('href').split('/').pop().replace('.html', ''))) $$('b > span', a).forEach((b) => b.insertAdjacentHTML('beforeend', window.SEAL));
 
   addEventListener('patoq:change', () => { speak(); name(); }); speak(); name();
-});
-
-addEventListener('DOMContentLoaded', () => {
-  const root = document.querySelector('#home');
-  if (!root) return;
-  const dialog = root.querySelector('.media-view');
-  const film = dialog.querySelector('.film');
-  // The picture itself opens nothing. Only this button opens the film
-  root.querySelector('.watch').onclick = () => {
-    const frame = document.createElement('iframe');
-    frame.title = root.lang === 'fa' ? 'تخت جمشید' : 'Persepolis';
-    dialog.setAttribute('aria-label', frame.title);
-    frame.src = 'https://www.youtube-nocookie.com/embed/DYM3PSwpELw?autoplay=1';
-    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    film.replaceChildren(frame);
-    dialog.showModal();
-    dialog.querySelector('form button').focus();
-  };
-  dialog.onclose = () => film.replaceChildren();
-  dialog.onclick = (event) => { if (event.target === dialog) dialog.close(); };
 });
