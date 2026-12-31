@@ -1,6 +1,6 @@
 # The book
 
-**Version 2.0.2**
+**Version 2.0.3**
 
 One folder for each part, one for each lesson, in reading order. The name after the number is the address on the web: `2-workbench/1-terminal` is <https://arashabadi.github.io/patoq/en/terminal.html>. This page is written by `tools/read.py --write-map`.
 

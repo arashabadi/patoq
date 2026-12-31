@@ -370,7 +370,17 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 2.0.2**]{lang=en} [**نسخه ۲.۰.۲**]{lang=fa} [(HEAD, main)]{.head}
+[**version 2.0.3**]{lang=en} [**نسخه ۲.۰.۳**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 31 December 2026]{lang=en} [تاریخ: ۱۰ دی ۱۴۰۵]{lang=fa}
+
+- [The main notebook tests run separately from examples that need GitHub or Conda. The Nextflow test uses the cached example when available and retries temporary download failures.]{lang=en} [تست‌های اصلی نوت‌بوک‌ها جدا از مثال‌هایی اجرا می‌شن که به گیت‌هاب یا کاندا نیاز دارن. تست نکست‌فلو اگه مثال توی کش باشه از همون استفاده می‌کنه و اگه دانلود به خطای گذرا بخوره دوباره تلاش می‌کنه.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 2.0.2**]{lang=en} [**نسخه ۲.۰.۲**]{lang=fa}
 
 [Date: 31 December 2026]{lang=en} [تاریخ: ۱۰ دی ۱۴۰۵]{lang=fa}
 

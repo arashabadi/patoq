@@ -2,6 +2,10 @@
 
 The same history, in English and Persian, is at the end of the page [About](https://arashabadi.github.io/patoq/about.html#history).
 
+## 2.0.3, 31 December 2026
+
+- The main notebook tests run separately from examples that rely on GitHub or Conda. The Nextflow test uses the cached example when available and retries temporary download failures.
+
 ## 2.0.2, 31 December 2026
 
 - Change the language in the middle of a page, and what you are reading stays where it is, also when one language is longer than the other.
