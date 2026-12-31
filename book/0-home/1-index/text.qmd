@@ -16,7 +16,7 @@ format:
 <div class="stage-floor" aria-hidden="true"></div><div class="stage" aria-hidden="true"><canvas></canvas></div>
 <main>
 <section class="open" aria-label="PATOQ">
-  <div class="who"><h1><span lang="en">A living book to help you make sense of biology with bioinformatics in the age of AI.</span><span lang="fa">یه کتاب زنده برای سر درآوردن از زیست‌شناسی به کمک بیوانفورماتیک در عصر هوش مصنوعی.</span></h1></div>
+  <div class="who"><h1><span lang="en">Learn to think clearly about biology with bioinformatics in the age of AI.</span><span lang="fa">اینجا یاد می‌گیری توی عصر هوش مصنوعی چطوری با بیوانفورماتیک درباره زیست‌شناسی درست فکر کنی.</span></h1></div>
   <div class="open-words">
     <form class="seek" role="search">
       <div class="seek-box"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="seek-list"><button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>

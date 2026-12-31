@@ -2,6 +2,12 @@
 
 The same history, in English and Persian, is at the end of the page [About](https://arashabadi.github.io/patoq/about.html#history).
 
+## 2.0.2, 31 December 2026
+
+- Everything Mirza has to say on the first page is in one bubble beside him: who he is, what this book is, and how to begin.
+- He sits on the edge of the search field and lets his legs hang. When you begin to write, he stands up and listens.
+- The sign that opens the book on GitHub is back at the top of every page, also on a phone, and stands in the contents too.
+
 ## 2.0.1, 31 December 2026
 
 - Every time you open the first page, Mirza says himself what this book is, in the language of the page. The sentence stands beside him from the beginning, and each word lights up when he says it.

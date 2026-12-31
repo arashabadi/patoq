@@ -58,21 +58,22 @@ addEventListener('mirza:ready', () => {
   let greeted = false, soon = 0, turn = 0; const later = (run, ms) => { clearTimeout(soon); soon = setTimeout(run, ms); }, start = () => m.at < .004;
   // On the first page he greets who comes back, once. Who we are stands beside him, and what the book is he shows (home.js). When he is pressed he offers the way, as buttons would
   const go = (to) => () => { location.href = to; }, show = (name) => dispatchEvent(new CustomEvent('patoq:play', { detail: name })), roadward = () => document.querySelector('#road')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-  let told_ = 0, plays = 0, shown = false; const ways = () => { const at = mem.off || !before.at || before.at.page === 'index' || !pageName(before.at.page) ? null : before.at; const way = (icon, text, run, small = '') => m.key(`${P.ICON[icon]}<span>${text}${small ? `<small>${small}</small>` : ''}</span>`, () => { m.hush(); run(); }, 'mz-way'); return [...(at ? [way('mark', tr('Go on', 'ادامه بدیم'), go(at.page + '.html' + (at.id ? '#' + at.id : '')), pageName(at.page))] : []), way('flag', tr('Start from zero', 'از صفر شروع کنیم'), go('prerequisites.html')), way('road', tr('Show me the road', 'راه رو نشونم بده'), roadward)]; };
-  let telling = 0; const tell = (ms) => { clearTimeout(telling); telling = setTimeout(() => { telling = 0; intro(); }, ms); }; // his own clock: nothing else on the page moves it
-  function intro() {
-    if (!start() || m.voice || m.asleep || m.busy || document.activeElement?.matches('input') || document.querySelector('dialog[open]')) { if (start()) tell( 4000); return; } const at = !mem.off && before.at && before.at.page !== 'index' && pageName(before.at.page) ? before.at : null, long = now() - (before.seen || now()) > 10 * DAY, step = told_++;
-    if (at && !step && m.wide()) { told_ = 3; one(long ? 'long-time' : 'welcome-back', { kind: 'offer', stay: 16e3, fill: { page: pageName(at.page) }, keys: ways() }); return; }
-    if (!step && (mem.n || 0) > 2 && season() && m.wide()) one(season(), { stay: 5200 });
+  let plays = 0; const ways = () => { const at = mem.off || !before.at || before.at.page === 'index' || !pageName(before.at.page) ? null : before.at; const way = (icon, text, run, small = '') => m.key(`${P.ICON[icon]}<span>${text}${small ? `<small>${small}</small>` : ''}</span>`, () => { m.hush(); run(); }, 'mz-way'); return [...(at ? [way('mark', tr('Go on', 'ادامه بدیم'), go(at.page + '.html' + (at.id ? '#' + at.id : '')), pageName(at.page))] : []), way('flag', tr('Start from zero', 'از صفر شروع کنیم'), go('prerequisites.html')), way('road', tr('Show me the road', 'راه رو نشونم بده'), roadward)]; };
+  // His own words about the book, and the ways to begin, in one bubble. It is there as long as nothing else is said, and comes back afterwards. The sentence itself is the heading of the page (text.qmd)
+  let lit = false; function intro() {
+    if (!home || !start() || m.voice || m.busy || document.activeElement?.matches('input') || document.querySelector('dialog[open], .mz.held')) return; const hi = document.createElement('span'), b = document.createElement('b'), words = (document.querySelector(`.who h1 [lang="${PAGE.lang}"]`)?.textContent || '').split(' ');
+    hi.className = 'hi'; hi.textContent = tr('Hi, I am Mirza. Welcome to the patoq!', 'سلام، من میرزام. به پاتوق خوش اومدی!'); b.className = lit ? '' : 'unsaid'; words.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; s.style.setProperty('--at', (1 + i * 5.1 / words.length).toFixed(2) + 's'); b.append(s, ' '); });
+    if (m.talk('offer', [hi, b], { keys: ways() })) { PAGE.classList.add('he-says'); dispatchEvent(new Event('patoq:intro')); }
   }
+  if (home) { addEventListener('patoq:says', () => { const b = document.querySelector('.mz-say b.unsaid'); lit = true; if (b) { b.classList.remove('unsaid'); if (!still) b.classList.add('says'); } }); setTimeout(intro); setInterval(intro, 500); addEventListener('patoq:moved', () => { if (m.voice === 'offer' && PAGE.classList.contains('on-road')) m.hush('offer'); }); addEventListener('patoq:change', () => { if (m.voice === 'offer') { m.hush('offer'); intro(); } }); }
   // Play with him: every part of him answers in its own way. After a few times he reminds you of the way down
   function played(where) {
     const doing = document.querySelector('.stage canvas')?.dataset.act, caught = start() && { doze: 'poke-asleep', sleep: 'poke-asleep', insta: 'poke-phone', tube: 'poke-phone' }[doing]; if (caught) { show('tickle'); one(caught, { kind: 'card', stay: 5200 }); return; }
-    plays++; const quick = pokes > 4; if (quick) { pokes = 0; m.feel('cross', 4000); one('enough', { kind: 'card', stay: 4500 }); return; } if (start() && (!shown || plays % 5 === 0)) { shown = true; one('home-road', { kind: 'offer', stay: 14e3, keys: ways() }); return; }
+    plays++; const quick = pokes > 4; if (quick) { pokes = 0; m.feel('cross', 4000); one('enough', { kind: 'card', stay: 4500 }); return; }
     if (where === 'antenna') show('boing'); else if (where === 'belly' || where === 'moustache') show('tickle'); else if (where === 'eyes') { show('jump'); } else if (where === 'feet') show('dance'); else show(['tickle', 'jump'][plays % 2]); one('poke-' + (where || 'any'), { kind: 'card', stay: 4200 });
   }
   function hello() {
-    if (home) { if (!told_) intro(); return; }
+    if (home) return;
     if (!start() || m.busy || m.voice || m.asleep || document.querySelector('dialog[open]')) return; const back = before.at && !mem.off && before.at.page !== 'index' ? before.at : null, long = now() - (before.seen || now()) > 10 * DAY;
     if (!greeted) {
       greeted = true;
@@ -95,7 +96,7 @@ addEventListener('mirza:ready', () => {
   function rest() {
     if (m.playing) return; const y = scrollY, dt = now() - slowT, screens = (y - slowY) / innerHeight; // how fast did you come here?
     if (screens > 4 && dt / screens < 2600) bored('skim'); if (Math.abs(screens) > 1 || dt > 2e4) { slowY = y; slowT = now(); }
-    if (start()) { if (home) { if (!told_) later(hello, 9500); return; } if (!greeted) later(hello, 1500); return; }
+    if (start()) { if (home) return; if (!greeted) later(hello, 1500); return; }
     clearTimeout(soon); if (home) return;
     if (m.at > .985) { if (!ended) { ended = true; m.finished?.(); if (m.asleep) return; m.feel('glad', 6000); m.act('cheer'); m.flurry(); const ends = JOKES.end?.[fa() ? 1 : 0] || [], joke = ends[((mem.n || 0) + before_ends++) % ends.length]; /* another one at the next visit */ if (joke && room()) { m.talk('joke', joke, { stay: 9000, hum: 'joy' }); lastTalk = now(); } if (!m.wide() && m.game) { dare = theEnd; m.cue(tr('A game?', 'بازی؟')); } } return; }
     if (ended) { ended = false; dare = null; m.cue(''); }
@@ -140,7 +141,7 @@ addEventListener('mirza:ready', () => {
 
   /* ---------- On the first page he has a word for everything the pointer touches. On every page he says what a button at the top is for ---------- */
   // The words are in book/0-home/1-index/mirza.json (`hover`), by address, by section or by name, and for the top in book/shared/mirza.json (`tip-…`). A finger has no pointer: there he waits to be pressed
-  const NAMED = [['.seek', 'field'], ['.who', 'title'], ['.down', 'road'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs']], HOVER = { ...window.HOVER?.[page], ...Object.fromEntries(Object.entries(WORDS).filter(([n]) => n.startsWith('tip-'))) };
+  const NAMED = [['.down', 'road'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs']], HOVER = { ...window.HOVER?.[page], ...Object.fromEntries(Object.entries(WORDS).filter(([n]) => n.startsWith('tip-'))) };
   if (matchMedia('(hover: hover)').matches) {
     const nameOf = (e) => { const tip = e.closest('[data-tip]'); if (tip) return 'tip-' + tip.dataset.tip; for (const [q, id] of NAMED) if (e.closest(q)) return id; const a = e.closest('a[href]'); if (a) { const at = a.hash.slice(1), file = a.pathname.split('/').pop().replace('.html', ''); return HOVER[at] ? at : file; } return e.closest('h2, .lead') ? 'part-' + (e.closest('.part')?.id || '') : ''; };
     let over = '', wait = 0; const count = {};

@@ -35,7 +35,7 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   field.addEventListener('keydown', (e) => { if (e.isComposing) return; const n = rows().length; if (e.key === 'Escape') { shut(); e.preventDefault(); } else if (n && !list.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); go(e.key === 'ArrowDown' ? (on + 1) % n : (on <= 0 ? n : on) - 1); } });
   box.addEventListener('submit', (e) => { e.preventDefault(); if (on >= 0) rows()[on].click(); else if (!plain(field.value)) field.focus(); else if (list.querySelector('a:not(.all)')) list.querySelector('a').click(); else whole(); });
   box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) setTimeout(() => { if (!box.contains(document.activeElement)) shut(); }, 150); });
-  function name() { field.placeholder = tr('What do you want to know?', 'دوست داری چی بدونی؟'); field.setAttribute('aria-label', field.placeholder); $('button', box).setAttribute('aria-label', tr('Search', 'جستجو')); shut(); }
+  function name() { const ask = tr('What do you want to know?', 'دوست داری چی بدونی؟'); field.placeholder = small() ? tr('Ask me', 'سوالت چیه؟') : ask; /* on a small screen his legs hang beside it */ field.setAttribute('aria-label', ask); $('button', box).setAttribute('aria-label', tr('Search', 'جستجو')); shut(); }
 
   /* Mirza. He sits on the field and reads. That is most of what he does. Now and then he tells what this book is, without a word and with nothing but paper (STORY):
      a question comes, he looks closely, what he writes is wrong, he writes it again and lays the page on the pile for whoever comes next. Then he reads again.
@@ -50,14 +50,15 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   const later = (run, s) => { clearTimeout(wait); wait = setTimeout(run, s * 1000); }, small = () => innerWidth <= 930, ease = (q) => q * q * (3 - 2 * q);
   // The field and Mirza are one thing. While the reader scrolls it glides on one smooth way from the middle of the screen to its place beside the road (on a small
   // screen to the foot of it), and stays there: he on it, and the search always at hand. It never goes up first and down later, so nothing falls
-  const bar = field.closest('.seek'), floor_ = $('.stage-floor'); let q = 0, qv = 0, lifted = 0, gliding = 0, glideAt = 0, stopped = 0;
+  const bar = field.closest('.seek'), floor_ = $('.stage-floor'); let spoken = 0, q = 0, qv = 0, lifted = 0, gliding = 0, glideAt = 0, stopped = 0;
   const goal_ = () => Math.min(1, Math.max(0, scrollY / (innerHeight * (small() ? .3 : .42))));
   function measure() {
     const head = document.querySelector('.bk-head')?.offsetHeight || 66, W = document.documentElement.clientWidth, H = innerHeight, tall = 415 / 620; html.classList.add('staged');
     // The first screen: he sits at the corner of the field where a line begins, the pages at his outer side, and who we are is written beside him. On a small screen it stands above him
     const who = $('.who'), S = small(), A = { w: Math.min(880, W - (S ? 30 : W * .14)) }; bar.style.width = A.w + 'px'; const high = bar.firstElementChild.offsetHeight, set = (n, v) => html.style.setProperty(n, v.toFixed(0) + 'px'), tall_ = 318 / 620; A.x = (W - A.w) / 2;
-    const beside = (s) => s * 505 / 620; A.s = S ? Math.min(A.w * .84, 380) : Math.min(480, (H - head) * .74); set('--who-w', S ? A.w - 12 : A.w - beside(A.s) - 34); const words = who.offsetHeight, low = H - high - (S ? 92 : 112); if (S) A.s = Math.max(150, Math.min(A.s, (low - head - words - 34) / tall_));
-    A.y = Math.min(low, S ? Math.max(head + words + A.s * tall_ + 34, head + (H - head) * .56) : head + (H - head) * .6); A.off = (lang === 'fa' ? 1 : -1) * (A.w / 2 - A.s * 252 / 620 - 4); A.up = S ? Math.max(0, A.y - head - A.s * tall_ - 10) : 0;
+    const beside = (s) => s * 470 / 620, sits_ = 326 / 620; A.s = S ? Math.min(A.w * .84, 380) : Math.min(480, (H - head) * .74); set('--who-w', S ? A.w - 12 : A.w - beside(A.s) - 34); const bubble = document.querySelector('.mz-say.on.popup[data-kind="offer"]'); if (bubble) { bubble.style.width = (S ? A.w : A.w - beside(A.s) - 14) + 'px'; spoken = bubble.offsetHeight; } const words = spoken || who.offsetHeight, low = H - high - (S ? 92 : 112); if (S) A.s = Math.max(150, Math.min(A.s, (low - head - words - 30) / sits_));
+    A.y = Math.min(low, S ? Math.max(head + words + A.s * sits_ + 30, head + (H - head) * .56) : head + (H - head) * .6); A.off = (lang === 'fa' ? 1 : -1) * (A.w / 2 - A.s * 252 / 620 - 4); A.up = S ? Math.max(0, A.y - head - A.s * tall_ - 10) : 0;
+    set('--legs', A.w / 2 - Math.abs(A.off) + A.s * 134 / 620 + 10); box_.talk = S ? { left: A.x, width: A.w, bottom: A.y - A.s * sits_ - 12, near: lang === 'fa' ? 'right' : 'left', above: true, tail: A.x + A.w / 2 + A.off } : { left: lang === 'fa' ? A.x : A.x + beside(A.s) + 14, width: A.w - beside(A.s) - 14, bottom: A.y - 26, near: lang === 'fa' ? 'right' : 'left', tail: 0 };
     set('--who-end', A.y - head - (S ? A.s * tall_ + 16 : 30)); set('--who-x', S ? A.x + 6 : lang === 'fa' ? A.x + 12 : A.x + A.w - 12 - (A.w - beside(A.s) - 34));
     const B = {}; if (small()) { B.w = Math.min(A.w, 560) * .94; B.x = (W - B.w) / 2; B.y = H - high * B.w / A.w - 12; B.s = Math.min(B.w * .62, H * .2 / tall); } else { B.w = Math.min(A.w * .8, W * .37); B.s = Math.min(B.w * 1.04, (H - head) * .62 / tall); const all = B.s * tall + high * B.w / A.w; B.x = lang === 'fa' ? W * .045 : W - W * .045 - B.w; B.y = head + (H - head - all) / 2 + B.s * tall; }
     side = { A, B, big: Math.max(A.s, B.s), H }; box_.style.width = side.big + 'px'; box_.style.height = side.big * 560 / 620 + 'px'; q = goal_(); put_(); him?.size();
@@ -87,10 +88,9 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   }
   // Somebody touches him, or goes past him with the pointer. Asleep, he starts up, and the first thing he does is look at his telephone. With the telephone in his hand he is caught
   function stir() { if (!him || still || scene || hears || home_.held) return false; if (dozing()) { if (sleepy()) return true; play(['wake', 'insta'], life); return true; } if (off()) { const t = him.act === 'insta' ? 9.3 : 9; if (him.time > 1.4 && him.time < t) { const left = LONG[him.act] - t; him.skip(t); later(() => life(), left); } return true; } return false; }
-  // Every time somebody comes in he says himself what this book is. The sentence stands beside him from the beginning, quietly, and every word lights up when he says it
-  const said = $('.who h1'); if (!still && window.patoq.choice('sleep') !== 'asleep') said.classList.add('unsaid'); const plainly = () => said.classList.remove('unsaid');
-  function say() { for (const s of $$('[lang]', said)) { const words = s.textContent.split(' '); s.innerHTML = words.map((w, i) => `<span style="--at:${(1 + i * 5.1 / words.length).toFixed(2)}s">${w}</span>`).join(' '); } said.classList.add('says'); plainly(); }
-  const arrive = () => { night(); if (sleepy()) { plainly(); him.play('doze'); page_.classList.add('on'); return; } him.play('sit'); if (still) { page_.classList.add('on'); return; } later(() => { say(); play(['tell'], () => { him.play('sit'); later(() => play(['letgo'], () => life(6)), 3.5); }); }, .7); }; // then a page falls down to where the road begins
+  // Every time somebody comes in he says himself what this book is, and what you can do now. The words are in his bubble (intro in mirza-life.js): they light up when he begins
+  const say = () => dispatchEvent(new Event('patoq:says')); addEventListener('patoq:intro', () => measure());
+  const arrive = () => { night(); if (sleepy()) { him.play('doze'); page_.classList.add('on'); return; } him.play('sit'); if (still) { say(); page_.classList.add('on'); return; } later(() => { say(); play(['tell'], () => { him.play('sit'); later(() => play(['letgo'], () => life(6)), 3.5); }); }, .7); }; // then a page falls down to where the road begins
   function follow() { // which step the reader is at
     go_(); let now = ''; for (const l of legs) if (l.getBoundingClientRect().top < innerHeight * (small() ? .34 : .56)) now = l.id; if (scrollY < innerHeight * .12) now = ''; else now ||= 'way'; if (now === scene) return; scene = now; if (him && him.act !== 'ride' && !home_.held) perform();
   }
@@ -111,13 +111,14 @@ addEventListener('DOMContentLoaded', () => { // the shared script runs first
   });
   // He takes part in the search: he puts the book away and listens. When you stop writing he shows what the question is about (reactions.json), once for each subject
   let thought = 0, about = ''; const reaction = (q) => window.REACTIONS?.[q[0].replace('.html', '')] || window.REACTIONS?.[q[0].split('.html')[0]];
-  function hear() { hears = true; html.classList.toggle('asking', small()); go_(); if (!him || home_.held) return; clearTimeout(wait); if (him.act !== 'listen' && him.act !== 'ride') him.play('listen'); }
+  function hear() { hears = true; window.mirza?.hush('offer'); html.classList.toggle('asking', small()); go_(); if (!him || home_.held) return; clearTimeout(wait); if (him.act !== 'listen' && him.act !== 'ride') him.play('listen'); }
   field.addEventListener('focus', hear); field.addEventListener('blur', () => { clearTimeout(thought); thought = setTimeout(() => { hears = false; html.classList.remove('asking'); go_(); about = ''; if (him && !home_.held && him.act === 'listen') back(); }, 1800); });
   field.addEventListener('input', () => { clearTimeout(thought); if (him && about === '') hear(); thought = setTimeout(() => {
     if (!him || home_.held || document.activeElement !== field) return; const q = plain(field.value).length > 1 && window.QUESTIONS ? best(field.value)[0] : null, to = q ? q[0] : ''; if (to === about) return; about = to; if (to) play([reaction(q) || 'wonder'], () => { him.play('listen', 'glad'); }); else { hear(); if (plain(field.value).length > 2) him.feel('fret', 3500); }
   }, 900); });
   html.classList.add('home-top'); measure(); document.fonts?.ready.then(measure); addEventListener('patoq:change', () => setTimeout(measure, 60)); addEventListener('patoq:choice', () => setTimeout(measure, 60));
-  window.patoq.load('puppet').then(() => { him = window.PUPPET($('canvas', box_), { w: 620, h: 560 }); him.table = 0; him.pile = 5; window.PAPER.dress($('.fallen', page_)); measure(); box_.classList.add('on'); if (!document.hidden) him.start(); follow(); if (scene) { plainly(); page_.classList.add('on'); perform(); } else arrive(); dispatchEvent(new CustomEvent('patoq:stage', { detail: him })); }).catch(() => { plainly(); page_.classList.add('on'); } /* the words and the road are complete without him */);
+  const calm_ = () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 60))); // his words are on the screen before the paper is made
+  calm_().then(() => window.patoq.load('puppet')).then(() => { him = window.PUPPET($('canvas', box_), { w: 620, h: 560 }); him.table = 0; him.pile = 5; window.PAPER.dress($('.fallen', page_)); measure(); box_.classList.add('on'); if (!document.hidden) him.start(); follow(); if (scene) { page_.classList.add('on'); perform(); } else arrive(); dispatchEvent(new CustomEvent('patoq:stage', { detail: him })); }).catch(() => { say(); page_.classList.add('on'); } /* the words and the road are complete without him */);
 
   /* The road: the gold goes down with the reader, and a lesson that is done wears its seal */
   const way = $('.road-way'), stops = $$('.road-stop'); let due = 0;

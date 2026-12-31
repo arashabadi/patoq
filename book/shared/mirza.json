@@ -721,6 +721,12 @@
     "en": "Size of the text, colours, season, and a bed for me.",
     "fa": "اندازه نوشته، رنگ، فصل، و یه رختخواب برای من."
    }
+  ],
+  "tip-github": [
+   {
+    "en": "The whole book is open on GitHub, me included. Come and look at the screws.",
+    "fa": "کل کتاب توی گیت‌هاب بازه، حتی خودم. بیا پیچ‌هام رو ببین."
+   }
   ]
  }
 }

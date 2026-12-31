@@ -366,7 +366,18 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 2.0.1**]{lang=en} [**نسخه ۲.۰.۱**]{lang=fa} [(HEAD, main)]{.head}
+[**version 2.0.2**]{lang=en} [**نسخه ۲.۰.۲**]{lang=fa} [(HEAD, main)]{.head}
+
+[Date: 31 December 2026]{lang=en} [تاریخ: ۱۰ دی ۱۴۰۵]{lang=fa}
+
+- [On the first page Mirza says everything himself, in one bubble: what this book is and how to begin.]{lang=en} [توی صفحه اول، میرزا همه حرف‌ها رو خودش می‌زنه، توی یه حباب: این کتاب چیه و از کجا شروع کنی.]{lang=fa}
+- [The sign that opens the book on GitHub is back at the top of every page, and in the contents.]{lang=en} [آیکون گیت‌هاب برگشت بالای همه صفحه‌ها، و توی فهرست هم هست.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 2.0.1**]{lang=en} [**نسخه ۲.۰.۱**]{lang=fa}
 
 [Date: 31 December 2026]{lang=en} [تاریخ: ۱۰ دی ۱۴۰۵]{lang=fa}
 
