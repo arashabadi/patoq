@@ -124,7 +124,7 @@ addEventListener('mirza:ready', () => {
 
   /* ---------- On the first page he has a word for everything the pointer touches ---------- */
   // The words are in book/0-home/1-index/mirza.json (`hover`), by address, by section or by name. A finger has no pointer: there he waits to be pressed
-  const NAMED = [['.watch', 'film'], ['.art', 'photo'], ['.open-words', 'title'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs'], ['[data-find]', 'search'], ['[data-language]', 'language'], ['[data-theme-switch]', 'colours'], ['[data-sound]', 'sound'], ['[data-settings]', 'settings'], ['[data-download]', 'download'], ['[data-contents]', 'contents'], ['.bk-github', 'github'], ['.bk-brand', 'brand']], HOVER = window.HOVER?.[page] || {};
+  const NAMED = [['.watch', 'film'], ['.art', 'photo'], ['.seek', 'search'], ['.open-words', 'title'], ['.again', 'again'], ['.lb-enter.on', 'go-on'], ['.bk-signs', 'signs'], ['[data-find]', 'search'], ['[data-language]', 'language'], ['[data-theme-switch]', 'colours'], ['[data-sound]', 'sound'], ['[data-settings]', 'settings'], ['[data-download]', 'download'], ['[data-contents]', 'contents'], ['.bk-github', 'github'], ['.bk-brand', 'brand']], HOVER = window.HOVER?.[page] || {};
   if (home && matchMedia('(hover: hover)').matches) {
     const nameOf = (e) => { for (const [q, id] of NAMED) if (e.closest(q)) return id; const a = e.closest('a[href]'); if (a) { const at = a.hash.slice(1), file = a.pathname.split('/').pop().replace('.html', ''); return HOVER[at] ? at : file; } return e.closest('h2, .lead') ? 'part-' + (e.closest('.part')?.id || '') : ''; };
     let over = '', wait = 0; const count = {};

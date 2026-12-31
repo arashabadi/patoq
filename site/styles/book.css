@@ -44,7 +44,6 @@ main :is(a, p, li) { overflow-wrap: anywhere; }
 .bk-head .bk-brand { font-size: 1.35rem; font-weight: 700; gap: .55rem; letter-spacing: -.02em; }
 .bk-brand b { color: var(--gold); font: 700 1.3rem/1 'Vazirmatn', sans-serif; }
 .bk-version { font-size: .8rem; font-weight: 500; letter-spacing: 0; opacity: .68; white-space: nowrap; }
-#home .open-words h1 .bk-version { font-size: clamp(1rem, 1.5vw, 1.4rem); }
 .bk-links { display: flex; gap: 1.6rem; }
 .bk-links > *:hover, .bk-tools > *:hover { color: var(--gold); }
 .bk-links [aria-current] { background: linear-gradient(var(--mirza), var(--mirza)) 0 100% / 100% 2px no-repeat; }
@@ -397,3 +396,8 @@ html[data-theme='night'] .mz-say { --text: #2b2a2c; --bg: #ebe5da; box-shadow: 0
   .hunt { background: var(--bg); } .hunt.frenzy { background: var(--raise); } .mz-say :is(.step, .set, .do) { background: rgba(128, 128, 128, .28); border-color: rgba(128, 128, 128, .5); } .mz-say .mini:hover { background: rgba(128, 128, 128, .2); } .mz-say[data-kind='card'] b, .mz-say .mini.on { color: var(--mirza); }
   .formula .lit, .formula.whole .eq:not(.now) math { background: rgba(223, 178, 92, .32); }
 }
+
+/* The search of the header says its name where there is room. On the first page it waits until the field in the picture is out of sight */
+.bk-tools [data-find] :is(span, kbd) { display: none; }
+@media (min-width: 1180px) { .bk-tools [data-find] { border: 1px solid var(--line); border-radius: 2rem; color: var(--muted); font-size: 15.5px; gap: .55rem; justify-content: flex-start; min-height: 40px; padding-inline: .9rem .7rem; width: auto; } .bk-tools [data-find]:hover { border-color: var(--gold); } .bk-tools [data-find] span { display: inline; } .bk-tools [data-find] kbd { background: var(--soft); border: 0; border-radius: .35rem; box-shadow: none; color: var(--muted); display: inline-block; font: 500 .78rem/1.5 var(--font); padding: 0 .45rem; } .bk-tools [data-find] svg { height: 18px; width: 18px; } }
+html.home-top .bk-head { background: none; } html.home-top .bk-tools [data-find] { visibility: hidden; }

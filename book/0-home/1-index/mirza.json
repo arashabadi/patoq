@@ -3,36 +3,48 @@
   "page": {
    "en": [
     "This book teaches bioinformatics from zero.",
-    "Press the gold button to begin. If you have one question, open “Questions” at the top.",
+    "Write a question in the field, or scroll and follow the road.",
     "Look at the line at the bottom. It shows how much is left."
    ],
    "fa": [
     "این کتاب بیوانفورماتیک رو از صفر یاد می‌ده.",
-    "برای شروع دکمه طلایی رو بزن. اگه یه سوال مشخص داری، «سوال‌ها» رو از بالا باز کن.",
+    "سوالت رو توی کادر بنویس، یا پایین بیا و از راه برو.",
     "خط پایین صفحه رو ببین. نشون می‌ده چقدر مونده."
    ]
   }
  },
  "jokes": {
-  "foundations": {
-   "en": "New here? Take the first door.",
-   "fa": "تازه‌واردی؟ از در اول برو."
+  "road": {
+   "en": "Seven steps. I have done them twice, once for a lost shoe.",
+   "fa": "هفت قدمه. من دو بار رفتم، یه بارش برای لنگه کفشم!"
   },
-  "bench": {
-   "en": "Three tools, and the rest becomes easy.",
-   "fa": "چند تا ابزار، بعدش بقیه‌اش راحته."
+  "cells": {
+   "en": "New here? This is the first step.",
+   "fa": "تازه‌واردی؟ قدم اول همینه."
   },
-  "nextflow": {
-   "en": "One command, a thousand samples!",
-   "fa": "یه فرمان، هزار تا نمونه!"
+  "counting": {
+   "en": "I count my moustache every morning. Two halves, all there.",
+   "fa": "من هر روز سبیلم رو می‌شمرم. دو طرفش سر جاشه!"
   },
-  "fields": {
-   "en": "Which one makes you curious?",
-   "fa": "کدومش کنجکاوت می‌کنه؟"
+  "chance": {
+   "en": "I once won at backgammon. That was luck. The other forty games were data.",
+   "fa": "یه بار تخته رو بردم. شانس بود. چهل تا باخت بعدی، داده بود!"
   },
-  "lessons": {
-   "en": "Now we go deeper. Hold my hand!",
-   "fa": "حالا می‌ریم عمیق‌تر. دستم رو بگیر!"
+  "code": {
+   "en": "Code is a recipe. You may read it without cooking.",
+   "fa": "کد دستور پخته. بدون آشپزی هم می‌شه خوندش."
+  },
+  "analysis": {
+   "en": "Now we open the pot and look inside.",
+   "fa": "حالا در قابلمه رو برمی‌داریم و توش رو نگاه می‌کنیم."
+  },
+  "doubt": {
+   "en": "The nicest tomato is sometimes made of plastic.",
+   "fa": "خوشگل‌ترین گوجه، گاهی پلاستیکیه!"
+  },
+  "building": {
+   "en": "One tool a day. Nobody carries the whole toolbox up the stairs.",
+   "fa": "روزی یه ابزار. کسی کل جعبه رو یه‌جا از پله بالا نمی‌بره."
   },
   "rest": {
    "en": "Lost? Start with a question.",
@@ -96,30 +108,6 @@
     "fa": "نقشه سوال‌ها دست منه. چندتاش مال خودمه!"
    }
   ],
-  "cells-or-animals": [
-   {
-    "en": "A thousand hairs from one cat are still one cat.",
-    "fa": "هزار تا مو از یه گربه، باز هم یه گربه‌ست!"
-   }
-  ],
-  "uncertainty": [
-   {
-    "en": "My scale says I lost weight. My scale is wrong.",
-    "fa": "ترازوم می‌گه لاغر شدم. ترازوم خرابه!"
-   }
-  ],
-  "check-ai": [
-   {
-    "en": "My cousin Big Brain never says “I do not know”. So we check.",
-    "fa": "پسرخاله‌ام مخ اعظم هیچ‌وقت نمی‌گه «نمی‌دونم». واسه همین چکش می‌کنیم."
-   }
-  ],
-  "part-foundations": [
-   {
-    "en": "New here? Any of these doors. I oiled the hinges.",
-    "fa": "تازه‌واردی؟ از هر کدوم از این درها بیا. لولاهاش رو روغن زدم."
-   }
-  ],
   "biology_fundamentals": [
    {
     "en": "Your eye and your toe read the same book. Different pages.",
@@ -136,12 +124,6 @@
    {
     "en": "How do you explain tea to somebody made of tin? Step by step.",
     "fa": "به یکی که از حلبیه چایی دم کردن رو چطور یاد می‌دی؟ قدم به قدم."
-   }
-  ],
-  "part-bench": [
-   {
-    "en": "A tidy bench is half the work. The other half is finding the pen.",
-    "fa": "میز مرتب نصف کاره. نصف دیگه‌اش پیدا کردن خودکاره!"
    }
   ],
   "terminal": [
@@ -204,12 +186,6 @@
     "fa": "پسرخاله‌ام مخ اعظم، توی لپ‌تاپ تو. بیسکویت‌ها رو قایم کن!"
    }
   ],
-  "part-nextflow": [
-   {
-    "en": "I say “go” once. A thousand samples stand up.",
-    "fa": "یه بار می‌گم «برو»، هزار تا نمونه راه میفتن!"
-   }
-  ],
   "nextflow-intro": [
    {
     "en": "Water finds its own way. Data needs a little help.",
@@ -232,12 +208,6 @@
    {
     "en": "When it breaks, we do not cry. We read the log. Then we cry.",
     "fa": "وقتی خراب شد گریه نمی‌کنیم. لاگ رو می‌خونیم، بعد گریه می‌کنیم!"
-   }
-  ],
-  "part-fields": [
-   {
-    "en": "Pick the door that makes you curious. I will hold it.",
-    "fa": "اون دری رو بزن که کنجکاوت می‌کنه. من نگهش می‌دارم."
    }
   ],
   "omics-data": [
@@ -280,12 +250,6 @@
    {
     "en": "The side streets. The best bakery is always in a side street.",
     "fa": "کوچه‌پس‌کوچه‌ها. بهترین نونوایی همیشه توی کوچه‌ست."
-   }
-  ],
-  "part-lessons": [
-   {
-    "en": "Take a breath. Here it gets deep, and beautiful.",
-    "fa": "یه نفس عمیق بکش. از اینجا عمیق می‌شه، و قشنگ."
    }
   ],
   "optimal-transport": [
@@ -408,6 +372,54 @@
    {
     "en": "I did not lose your page. I sat on it.",
     "fa": "صفحه‌ات رو گم نکردم. روش نشسته بودم!"
+   }
+  ],
+  "part-road": [
+   {
+    "en": "Seven steps. I have done them twice, once for a lost shoe.",
+    "fa": "هفت قدمه. من دو بار رفتم، یه بارش برای لنگه کفشم!"
+   }
+  ],
+  "part-cells": [
+   {
+    "en": "New here? This is the first step.",
+    "fa": "تازه‌واردی؟ قدم اول همینه."
+   }
+  ],
+  "part-counting": [
+   {
+    "en": "I count my moustache every morning. Two halves, all there.",
+    "fa": "من هر روز سبیلم رو می‌شمرم. دو طرفش سر جاشه!"
+   }
+  ],
+  "part-chance": [
+   {
+    "en": "I once won at backgammon. That was luck. The other forty games were data.",
+    "fa": "یه بار تخته رو بردم. شانس بود. چهل تا باخت بعدی، داده بود!"
+   }
+  ],
+  "part-code": [
+   {
+    "en": "Code is a recipe. You may read it without cooking.",
+    "fa": "کد دستور پخته. بدون آشپزی هم می‌شه خوندش."
+   }
+  ],
+  "part-analysis": [
+   {
+    "en": "Now we open the pot and look inside.",
+    "fa": "حالا در قابلمه رو برمی‌داریم و توش رو نگاه می‌کنیم."
+   }
+  ],
+  "part-doubt": [
+   {
+    "en": "The nicest tomato is sometimes made of plastic.",
+    "fa": "خوشگل‌ترین گوجه، گاهی پلاستیکیه!"
+   }
+  ],
+  "part-building": [
+   {
+    "en": "One tool a day. Nobody carries the whole toolbox up the stairs.",
+    "fa": "روزی یه ابزار. کسی کل جعبه رو یه‌جا از پله بالا نمی‌بره."
    }
   ]
  }
