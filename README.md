@@ -21,6 +21,7 @@ Without the internet: the living book as [one ZIP file](https://arashabadi.githu
 | You want to | Open |
 | --- | --- |
 | help, with a word or a lesson | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| understand the build or what is planned for Version 2 | [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) |
 | work with an AI agent, or you are one | [AGENTS.md](AGENTS.md) |
 | know what may be public | [PRIVACY.md](PRIVACY.md) |
 | know what is new | [CHANGELOG.md](CHANGELOG.md) |

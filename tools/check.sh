@@ -17,6 +17,9 @@ step "Mirza has a sentence for every line"     python3 tools/check-explain.py
 if command -v node >/dev/null; then step "The checklists follow the pilot's rules" node tools/check-checklists.cjs; fi
 
 if [ "${1:-}" != "--quick" ]; then
+    if [ -f .build/docs/knowledge/manifest.json ]; then
+        step "The catalogue and offline search match" python3 tools/check-knowledge.py
+    else echo "The catalogue: skipped. See tools/build.sh"; fi
     python=.dev/envs/patoq-python/bin/python
     if [ -x "$python" ]; then
         step "The experiments do what we say"  "$python" tools/check-notebooks.py --try

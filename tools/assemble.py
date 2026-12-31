@@ -14,6 +14,7 @@ import sys
 import time
 
 import formulas as F
+import knowledge as K
 import lessons as L
 
 # site/<folder> -> where the pages look for it
@@ -65,6 +66,7 @@ def contents():
 def wanted():
     """path in .build -> its text, or the file to copy"""
     out = {f'{p.id}.qmd': L.assembled(p) for p in L.PAGES}
+    out['content/knowledge.json'] = js(K.catalog()) + '\n'
     for name, data in words().items():
         out[f'assets/{NAMES.get(name, name.lower())}.js'] = f'window.{name} = {js(data)};\n'
     # A page loads only its own words, and what every page shares. The whole collections above stay here for the downloads and the checks
@@ -102,6 +104,7 @@ def wanted():
             raise SystemExit(f'{place}: the mark {mark} must stand there once')
         out[place] = now.replace(mark, text)
     out['scripts/downloads.ts'] = L.ROOT / 'tools' / 'downloads.ts'
+    out['scripts/knowledge.ts'] = L.ROOT / 'tools' / 'knowledge.ts'
     return out
 
 

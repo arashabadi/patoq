@@ -11,7 +11,7 @@ tools/preview.sh     # a live copy in your browser, it follows your changes
 tools/build.sh       # the whole book, with Markdown and PDF, into .build/docs: about half a minute
 ```
 
-How it works: `assemble.py` puts the folders of `book/` and `site/` together in `.build/`, a flat copy with one `.qmd` for each page and the code already in its place. Quarto reads that. Then `downloads.ts` writes the Markdown and PDF files, the index for the search box, and the pages in `/en/` and `/fa/`. You never edit `.build/`.
+`assemble.py` puts the folders of `book/` and `site/` together in `.build/` with one `.qmd` for each page. Quarto renders it. Then `downloads.ts` writes the bilingual pages, Markdown, PDF and the offline package. It also passes the localized section text to `knowledge.ts`, which builds the section catalogue and supplies the optional questions to the browser index. See the [architecture](../ARCHITECTURE.md) for where the inputs live.
 
 GitHub does the same after every push to `main` and publishes the result.
 
@@ -32,6 +32,8 @@ GitHub does the same after every push to `main` and publishes the result.
 | `check-explain.py` | does Mirza have a sentence for every line? `--add` writes the empty lines for you |
 | `check-checklists.cjs` | do the checklists keep the rules of ASD-STE100? |
 | `check-pages.cjs` | opens every page in a real browser, on a phone and a desktop size |
+| `check-knowledge.py` | checks the generated catalogue, section links, checksums and offline search data after a full build |
+| `knowledge.py`, `knowledge.ts` | validate lesson metadata and build the public section catalogue |
 | `lessons.py`, `assemble.py`, `downloads.ts` | the machinery. `lessons.py` is the one place that knows how a lesson folder looks |
 
 ## Prepare your computer to run the code
