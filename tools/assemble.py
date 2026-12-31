@@ -59,6 +59,17 @@ def reactions():
     return at
 
 
+def source(p):
+    """Where the text of a page stands, so that a reader can correct this very part (note.js): the file, the line of every section, and each file of code by the name above it"""
+    lines = {}
+    for n, line in enumerate((p.folder / 'text.qmd').read_text().split('\n'), 1):
+        found = re.search(r'^#+ .*\{[^{}]*#([A-Za-z][\w-]*)[^{}]*\}\s*$', line) or re.search(r'<(?:section|aside)[^>]* id="([\w-]+)"', line)
+        if found:
+            lines.setdefault(found[1], n)
+    code = {f.name if not f.name.endswith('.Dockerfile') else 'Dockerfile': f.relative_to(L.ROOT).as_posix() for f in L.lesson_files(p)} if p in L.LESSONS else {}
+    return {'file': f'{p.place}/text.qmd', 'lines': lines, 'code': code}
+
+
 def contents():
     """The list of pages for the header, and the chapters for Quarto"""
     q = lambda s: "'" + s.replace("'", "\\'") + "'"
@@ -87,7 +98,7 @@ def wanted():
     all_ = words()
     for p in L.PAGES:
         mine = {name: {k: all_[name][k] for k in ('any', p.id) if k in all_[name]} for name in ('BRIEF', 'SIMPLE', 'LINKS', 'JOKES', 'GAMES', 'HOVER', 'QUIZ')}
-        out[f'assets/words/{p.id}.js'] = ''.join(f'window.{n} = {js(d)};\n' for n, d in mine.items()) + f'window.LESSONS = {js(list(all_["QUIZ"]))};\n'
+        out[f'assets/words/{p.id}.js'] = ''.join(f'window.{n} = {js(d)};\n' for n, d in mine.items()) + f'window.LESSONS = {js(list(all_["QUIZ"]))};\n' + f'window.SOURCE = {js(source(p))};\n'
     out['assets/questions.js'] = f'window.QUESTIONS = {js(questions())};\nwindow.REACTIONS = {js(reactions())};\n'
     shared = L.load(L.BOOK / 'shared' / 'explain.json')
     for p in L.LESSONS:  # scripts, not data files: they also open from a folder, without a server

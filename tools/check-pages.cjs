@@ -215,8 +215,46 @@ async function early(browser) {
     await page.unroute(/assets\/(?!ltr|fonts|book\.css|home\.css).*\.js/); await page.goto(`${base}${lang}/index.html`); await page.waitForSelector('.stage.on'); await sleep(300); const b = await place(); want(`it jumps when they come: ${JSON.stringify(a)} ${JSON.stringify(b)}`, a.every((q, i) => q.every((v, n) => Math.abs(v - b[i][n]) <= 8))); await page.close();
   }
 }
+// The other language comes to the same place: what lies under the eyes stays there, and the page is not loaded again
+async function samePlace(browser, width, height, names) {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+  for (const name of names) {
+    await page.goto(base + 'fa/' + name + '.html'); await sleep(700); await page.evaluate(() => { window.__same = true; });
+    for (const part of [.15, .4, .65, .85]) {
+      const wrong = await page.evaluate(async (part) => {
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms)), change = () => document.querySelector('[data-language]').click(), eye = innerHeight * .36, root = document.querySelector('main') || document.querySelector('#living-book');
+        dispatchEvent(new Event('wheel')); scrollTo({ top: document.documentElement.scrollHeight * part, behavior: 'instant' }); await wait(350); let near = null;
+        for (const e of root.querySelectorAll('p, li, h2, h3, td, pre, figure')) { if (!e.getClientRects().length || e.closest('.bk-head, .mz-say, dialog, .ground, .stage')) continue; const has = (l) => e.querySelector(`[lang="${l}"]`); if (!(has('fa') && has('en')) && !e.matches('pre, figure')) continue; const r = e.getBoundingClientRect(), d = r.top <= eye && r.bottom >= eye ? 0 : Math.min(Math.abs(r.top - eye), Math.abs(r.bottom - eye)); if (!near || d < near.d) near = { e, d, top: r.top }; }
+        if (!near) return 'has nothing to read'; const was = document.documentElement.lang; change(); await wait(1200); const r = near.e.getBoundingClientRect(), moved = Math.round(r.top - near.top), good = Math.abs(moved) <= 80 || (r.top <= eye + 30 && r.bottom >= eye - 30);
+        const out = !window.__same ? 'is loaded again' : document.documentElement.lang === was ? 'does not change its language' : good ? '' : `loses the place by ${moved} pixels`; dispatchEvent(new Event('wheel')); change(); await wait(60); return out;
+      }, part).catch((e) => e.message.split('\n')[0]);
+      if (wrong) faults.push(`the other language, ${name} ${width} at ${part}: ${wrong}`);
+    }
+  }
+  await page.close();
+}
+// Opened from a folder, without a server, each language is a file of its own: the place travels along
+async function sameFile(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  for (const [part, eye] of [['h2', .34], ['h2', .47], ['.code', .3]]) { const top = () => page.evaluate((q) => document.querySelector(q === 'h2' ? '#find-lines h2' : '.code-here[data-of="find-lines"] pre.sourceCode').getBoundingClientRect().top, part);
+  await page.goto(require('url').pathToFileURL(require('path').resolve(__dirname, '../.build/docs/fa/terminal.html')).href); await sleep(900);
+  const from = await top(); await page.evaluate(([y, eye]) => scrollTo({ top: y + scrollY - innerHeight * eye, behavior: 'instant' }), [from, eye]); await sleep(400); const before = await top();
+  await page.evaluate(() => document.querySelector('[data-language]').click()); await page.waitForURL('**/en/terminal.html*', { timeout: 8000 }).catch(() => faults.push('from a folder: the language does not change')); await sleep(2000); const moved = Math.round(await top() - before); if (Math.abs(moved) > 80) faults.push(`from a folder: the other language loses the place by ${moved} pixels (${part} ${eye})`); }
+  await page.close();
+}
+// Every part of a page can be written about from where the reader stands, with its address, its passage and its source
+async function writing(browser, lang, width, height) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), page = await context.newPage(), want = (what, good) => { if (!good) faults.push(`write from here ${lang} ${width}: ${what}`); }; page.on('pageerror', (e) => want(e.message, false));
+  for (const name of ['terminal', 'about', 'additional-resources', 'learning-map', 'atlas']) { await page.goto(`${base}${lang}/${name}.html`); await page.locator('.bk-note').first().waitFor({ timeout: 8000 }).catch(() => {}); want(`${name} has a part without a way to write`, await page.evaluate(() => [...document.querySelectorAll('#living-book section.level2:not(.code-pack)')].filter((s) => s.querySelector('p, li, pre, table')).every((s) => s.querySelector(':scope > .bk-note')) && !!document.querySelector('.bk-note'))); }
+  await page.goto(`${base}${lang}/terminal.html`); await page.locator('#find-lines > .bk-note').click(); await page.locator('#bk-note[open]').waitFor({ timeout: 8000 }).catch(() => want('the window does not open', false));
+  await page.locator('#bk-note .main').click(); want('an empty note is sent', context.pages().length === 1); await page.fill('#bk-note textarea', 'a small test & more'); await page.selectOption('#bk-note select', '0');
+  const [send, edit, box] = await page.evaluate(() => { const r = document.querySelector('#bk-note').getBoundingClientRect(); return [document.querySelector('#bk-note .main').href, document.querySelector('#bk-note [data-edit]').href, r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight]; }), body = new URL(send).searchParams.get('body');
+  want('the note has no address, passage or text', body.includes(`/${lang}/terminal.html#find-lines`) && /\n> .{15}/.test(body) && body.includes('a small test & more')); want('the edit goes to a wrong file', edit.includes('/edit/main/book/2-workbench/1-terminal/text.qmd')); want('the window is outside the screen', box);
+  await page.keyboard.press('Escape'); want('the reader is not brought back', await page.evaluate(() => document.activeElement.matches('#find-lines > .bk-note')));
+  await page.evaluate(() => { const e = document.querySelector('#find-lines p'), r = document.createRange(); r.selectNodeContents(e); getSelection().removeAllRanges(); getSelection().addRange(r); }); await page.locator('.bk-pick').click({ timeout: 4000 }).catch(() => want('marked words have no sign', false)); want('marked words do not come along', await page.evaluate(() => document.querySelector('#bk-note[open] select')?.value === 'marked')); await page.keyboard.press('Escape'); await page.locator('.code-here[data-of="find-lines"] > .bk-note').click(); await sleep(300); want('the code is not opened as code', await page.evaluate(() => document.querySelector('#bk-note[open] [data-edit]')?.href.endsWith('/code/find-lines.sh') && decodeURIComponent(document.querySelector('#bk-note .main').href).includes('grep'))); await context.close();
+}
 (async () => {
   code(); if (!base) base = await serve();
-  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), homeWays(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser), quick(browser), early(browser), theatre(browser, 'fa', 1400, 860), theatre(browser, 'en', 390, 800)]); await browser.close(); server?.close();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL }); await Promise.all([check(browser, 'fa', 1400, 860), check(browser, 'en', 390, 800), address(browser), homeWays(browser), mirza(browser, 1400, 860), mirza(browser, 390, 800), senses(browser, 'fa', 1280, 800), senses(browser, 'en', 360, 740), sounds(browser), offline(browser), quick(browser), early(browser), sameFile(browser), samePlace(browser, 1280, 800, ['terminal', 'single-cell', 'about']), samePlace(browser, 390, 844, ['optimal-transport', 'additional-resources', 'index']), writing(browser, 'fa', 1280, 800), writing(browser, 'en', 390, 844), theatre(browser, 'fa', 1400, 860), theatre(browser, 'en', 390, 800)]); await browser.close(); server?.close();
   console.log(faults.length ? [...new Set(faults)].join('\n') : `${pages.length} pages, no faults`); process.exit(faults.length ? 1 : 0);
 })();

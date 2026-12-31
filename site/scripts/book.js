@@ -54,6 +54,9 @@
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.200L12 4.300l8 6.900M6.200 9.500V19.500h11.600V9.500"/></svg>',
     road: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18.500" r="2"/><circle cx="18" cy="5.500" r="2"/><path d="M8 18.500h7.500a3.250 3.250 0 0 0 0-6.500h-7a3.250 3.250 0 0 1 0-6.500H16"/></svg>',
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9a10.3 10.3 0 0 0-3.25 20.07c.51.1.7-.22.7-.49v-1.73c-2.87.62-3.47-1.38-3.47-1.38-.47-1.19-1.15-1.51-1.15-1.51-.93-.64.07-.62.07-.62 1.04.07 1.58 1.06 1.58 1.06.92 1.58 2.42 1.12 3.01.86.09-.67.36-1.12.65-1.38-2.29-.26-4.69-1.14-4.69-5.09 0-1.13.4-2.05 1.06-2.77-.11-.26-.46-1.31.1-2.73 0 0 .86-.28 2.83 1.06a9.8 9.8 0 0 1 5.15 0c1.97-1.34 2.83-1.06 2.83-1.06.56 1.42.21 2.47.1 2.73.66.72 1.06 1.64 1.06 2.77 0 3.96-2.41 4.83-4.71 5.08.37.32.7.95.7 1.91v2.83c0 .27.18.6.71.49A10.3 10.3 0 0 0 12 1.9Z"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 19.500l1-4.200L16 4.800a1.900 1.900 0 0 1 2.700 0l.5.5a1.900 1.900 0 0 1 0 2.700L8.700 18.500ZM14 6.800l3.200 3.200"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 8.500V6.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>',
+    note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.500H5.500a1 1 0 0 1-1-1V12a7.500 7.500 0 1 1 7.500 7.500ZM12 9v6M9 12h6"/></svg>',
     mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.500h10v15l-5-3.700-5 3.700Z"/></svg>',
     flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 20V4.500M6.500 5.200h11l-2.600 3.600 2.600 3.600h-11"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg>',
@@ -94,7 +97,43 @@
     if ('language' in b.dataset) { speak(lang === 'fa' ? 'en' : 'fa'); $('[data-language]', head).focus({ preventScroll: true }); }
   });
 
-  function speak(to) { if (to === lang) return; const mine = own('language'); if (mine) mine.click(); else { lang = to; sync(); } }
+  /* The other language, in the same place. Both languages are not equally long, so whatever the reader looks at is held where it is while the page changes around it */
+  const PIECE = 'p, li, h1, h2, h3, h4, dt, dd, td, th, pre, figure, table, summary, blockquote, img, svg, textarea';
+  function eyes() { // the piece under the reader's eyes, and how it lies there. A piece that is there in one language only is replaced by what is around it
+    const line_ = innerHeight * .36, W = document.documentElement.clientWidth, low = head.offsetHeight, inner = document.querySelector('main') || document.body;
+    for (const dy of [0, 26, -26, 56, -56, 100, -100, 160, -160]) for (const x of [.5, .3, .7, .15, .85]) for (const e of document.elementsFromPoint(W * x, line_ + dy)) {
+      if (e.closest('.bk-head, .ground, .mz, .mz-say, .seek, .stage, dialog') || !inner.contains(e)) continue; let at = e.closest(PIECE); if (!at) continue; const one = at.parentElement.closest('[lang]'); if (at.lang) at = at.parentElement; else if (one && inner.contains(one) && !one.matches('#living-book, #home')) at = one.parentElement;
+      const r = at.getBoundingClientRect(); if (!r.height) continue; return { at, top: r.top >= low - 4 ? r.top : null, y: line_, part: (line_ - r.top) / r.height };
+    }
+    return null;
+  }
+  function stay(seen, change) { // hold it, also while pictures and scripts of the page still settle. The first movement of the reader ends it
+    change(); if (!seen) return; let on = true; const free = () => { on = false; }, ends = performance.now() + 1100, ways = ['wheel', 'touchstart', 'keydown', 'pointerdown']; for (const n of ways) addEventListener(n, free, { passive: true, once: true, capture: true });
+    const hold = () => { if (!on || !seen.at.isConnected) return; const r = seen.at.getBoundingClientRect(), d = seen.top !== null ? r.top - seen.top : r.top + seen.part * r.height - seen.y; if (r.height && Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }); if (performance.now() < ends) requestAnimationFrame(hold); else ways.forEach((n) => removeEventListener(n, free, { capture: true })); }; hold();
+  }
+  // From a folder each language is a file of its own: the place travels along, as the number of the piece in the page
+  const KEEP = 'patoq-place';
+  // The code of a part stands right behind it (tools/lessons.py) and belongs to it
+  const codeOf = (s) => s.id ? document.querySelector(`.code-here[data-of="${s.id}"]`) : null, partOf = (e) => { const c = e?.closest?.('.code-here'); return c ? document.getElementById(c.dataset.of) : e?.closest?.('#living-book section[id], .leg[id], .road-detour[id]'); };
+  const inside = (box) => [box, codeOf(box)].flatMap((e) => e ? [...e.querySelectorAll('p, li, h1, h2, h3, h4, dt, dd, td, th, pre, figure')] : []);
+  const carry = () => { const s = scrollY > 4 && eyes(); if (!s) return; const box = partOf(s.at), all = box ? inside(box) : []; try { if (box) sessionStorage.setItem(KEEP, JSON.stringify({ id: box.id, n: all.indexOf(s.at), top: s.top, part: s.part, y: s.y })); } catch { /* no memory */ } };
+  function land() { let q = null; try { q = JSON.parse(sessionStorage.getItem(KEEP)); sessionStorage.removeItem(KEEP); } catch { /* no memory */ } const box = q && document.getElementById(q.id); if (box) stay({ at: inside(box)[q.n] || box, top: q.n < 0 ? 120 : q.top, part: q.part, y: q.y }, () => {}); }
+  function speak(to) { if (to === lang) return; if (LOCAL) carry(); const mine = own('language'); stay(scrollY > 4 ? eyes() : null, () => { if (mine) mine.click(); else { lang = to; sync(); } }); }
+
+  /* Write to us from here: one quiet line at the end of every part, and a small sign beside words that somebody has marked. The window is note.js, and comes only when it is asked for */
+  const PARTS_ = '#living-book section.level2, #living-book section.level1', write = (section, words, code) => load_('note').then(() => window.openNote(section, words, code)).catch(() => { /* no net */ });
+  function notes() {
+    if (['write-to-us.html', 'first-issue.html', 'index.html'].includes(here)) return; const say = tr('Write about this part', 'درباره این بخش بنویس');
+    for (const s of document.querySelectorAll(PARTS_)) { if (!s.querySelector('p, li, pre, table') || s.matches('.code-pack')) continue; let b = [...s.children].find((e) => e.matches('.bk-note')); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'bk-note'; b.onclick = () => write(s); s.append(b); } b.lang = lang; b.dir = lang === 'fa' ? 'rtl' : 'ltr'; b.innerHTML = ICON.note + `<span>${say}</span>`; }
+    for (const c of document.querySelectorAll('.code-here[data-of]')) { const s = partOf(c), name = c.querySelector('[data-filename]')?.dataset.filename; if (!s || !name) continue; let b = c.querySelector(':scope > .bk-note'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'bk-note'; b.onclick = () => write(s, '', name); c.append(b); } b.lang = lang; b.dir = lang === 'fa' ? 'rtl' : 'ltr'; b.innerHTML = ICON.note + `<span>${tr('Write about this code', 'درباره این کد بنویس')}</span>`; }
+  }
+  const pick = document.createElement('button'); pick.type = 'button'; pick.className = 'bk-pick'; pick.hidden = true; document.body.append(pick); let marked = null;
+  document.addEventListener('click', (e) => { const a = e.target.closest?.('.road-feedback'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); write(a.closest('section, aside') || a.parentElement, ''); });
+  document.addEventListener('selectionchange', () => { clearTimeout(pick.wait); pick.wait = setTimeout(() => {
+    const s = getSelection(), words = s.toString().replace(/\s+/g, ' ').trim(), n = s.anchorNode?.nodeType === 1 ? s.anchorNode : s.anchorNode?.parentElement, section = partOf(n) || n?.closest?.('#living-book section, #home .leg, #home .road-detour'); if (s.isCollapsed || words.length < 4 || !section || document.querySelector('dialog[open]') || n.closest('textarea, input, .term')) { pick.hidden = true; return; }
+    const r = s.getRangeAt(0).getBoundingClientRect(); marked = [section, words, n.closest('[data-filename]')?.dataset.filename]; pick.lang = lang; pick.innerHTML = ICON.note + `<span>${tr('Write about this', 'درباره این بنویس')}</span>`; pick.hidden = false; pick.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - pick.offsetWidth - 8, r.left + r.width / 2 - pick.offsetWidth / 2)) + scrollX + 'px'; pick.style.top = r.bottom + scrollY + 12 + 'px';
+  }, 220); });
+  pick.addEventListener('pointerdown', (e) => e.preventDefault()); pick.onclick = () => { pick.hidden = true; write(...marked); };
   // A page turns: a link of the book is pressed
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin && a.pathname !== location.pathname && /\.html$|\/$/.test(a.pathname)) sound('page'); });
 
@@ -209,9 +248,9 @@
     if (book && !plain && here !== 'index.html') { lang = book.lang === 'fa' ? 'fa' : 'en'; theme = book.dataset.theme === 'day' ? 'day' : 'night'; }
     html.dataset.theme = theme; address(); if (both) { html.lang = lang; html.dir = lang === 'fa' ? 'rtl' : 'ltr'; if (book?.classList.contains('lesson') && book.lang !== lang) { book.lang = lang; book.dir = html.dir; } }
     $('meta[name="theme-color"]')?.setAttribute('content', theme === 'day' ? '#e8e3d8' : '#0b0b0c');
-    drawHead(); where(); around(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
+    drawHead(); where(); around(); notes(); dispatchEvent(new CustomEvent('patoq:change', { detail: { lang, theme } }));
   }
   if (book && !plain && here !== 'index.html') new MutationObserver(sync).observe(book, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
   window.patoq = { PAGES, CHOICES, ICON, VERSION, choice, choose, speak, sound, slide, settings, fresh, get news() { return news?.version ? news : null; }, load: load_, get lang() { return lang; }, get last() { return PAGES.find((p) => p[0] === get('patoq-last', '') && p[3] !== 'maps'); } };
-  sync();
+  sync(); if (LOCAL) { if (document.readyState === 'complete') land(); else addEventListener('load', land); }
 })();

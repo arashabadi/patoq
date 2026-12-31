@@ -174,7 +174,7 @@ def experiments(p):
 
 def section(p, anchor, group):
     """The code of one section, with what it printed. It stands right after the words and the picture of that section"""
-    out = ['::::: {.plain .code-here}', '']
+    out = [f'::::: {{.plain .code-here data-of="{anchor}"}}', '']
     for file in group:
         lang = LANG.get(''.join(file.suffixes[-1:]), 'bash')
         name = file.name if not file.name.endswith('.Dockerfile') else 'Dockerfile'

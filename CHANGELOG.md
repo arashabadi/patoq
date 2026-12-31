@@ -4,6 +4,8 @@ The same history, in English and Persian, is at the end of the page [About](http
 
 ## 2.0.2, 31 December 2026
 
+- Change the language in the middle of a page, and what you are reading stays where it is, also when one language is longer than the other.
+- Write about any part of any page from where you stand: press “Write about this part” at its end, or mark a few words. Your note takes the passage and its address with it. Send it on GitHub, edit the text there, or copy it without an account.
 - Everything Mirza has to say on the first page is in one bubble beside him, and it is short: “Let’s learn bioinformatics together.” What we want with this book stands in About. On the road he counts 120 cells of two people with you.
 - He comes in softly along the search field, sits down on its edge and lets his legs hang. When you write, he pulls up his knees, so that nothing lies on your words.
 - Every page is there at once, also on a bad connection: the first page shows everything before a single script has come, and the styles are a third of what they were.

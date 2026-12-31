@@ -377,6 +377,8 @@ tools/check.sh --quick
 - [On the first page Mirza says everything himself, in one bubble: what this book is and how to begin.]{lang=en} [توی صفحه اول، میرزا همه حرف‌ها رو خودش می‌زنه، توی یه حباب: این کتاب چیه و از کجا شروع کنی.]{lang=fa}
 - [Every page opens much faster now, also with a bad connection and on an old, cheap phone.]{lang=en} [همه صفحه‌ها حالا خیلی سریع‌تر باز می‌شن، حتی با اینترنت بد و یه گوشی قدیمی و ارزون.]{lang=fa}
 - [The sign that opens the book on GitHub is back at the top of every page, and in the contents.]{lang=en} [آیکون گیت‌هاب برگشت بالای همه صفحه‌ها، و توی فهرست هم هست.]{lang=fa}
+- [Change the language, and what you are reading stays where it is.]{lang=en} [زبان رو عوض کن؛ همون چیزی که می‌خونی سر جاش می‌مونه.]{lang=fa}
+- [Write about any part of the book from where you are reading it, also without an account.]{lang=en} [درباره هر بخش کتاب، از همون‌جایی که می‌خونی بنویس؛ حتی بدون حساب.]{lang=fa}
 
 :::
 

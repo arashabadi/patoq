@@ -24,6 +24,7 @@ How the book looks and moves. The words are not here: they are in [`book/`](../b
 | `film.js` | the film beside the photograph, on the page About |
 | `mirza-life.js` | when he does what: his greeting, his offers, his memory, what he notices, how often he may speak |
 | `seasons.js` | what he wears, what stands at the end of his line and what falls on it, by the month |
+| `note.js` | the small window “Write about this part”: the passage, its address and its source go into a note for GitHub, into the editor of GitHub, or on the clipboard. Loaded only when somebody asks (`write` in `book.js`) |
 | `sound.js`, `settings.js` | the small sounds and the window with every choice. Loaded only when somebody asks (`patoq.sound`, `patoq.settings` in `book.js`) |
 | `words/<page>.js` | made by `tools/assemble.py`: what Mirza says on this page. A page never loads the words of another one |
 | `download.js`, `offline.js`, `sw.js` | the window behind the download sign, and the copy of the book for a device without the internet. `sw.js` is installed only when a reader presses “Keep it”, and hands out only what `offline.js` put on its shelf |
