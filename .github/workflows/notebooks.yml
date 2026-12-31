@@ -1,7 +1,6 @@
 name: Run the notebooks
 
-# Colab is a Linux computer, and so is this one. It runs every notebook from the first cell to the last,
-# without any room prepared, so the setup cells are tested too.
+# Both suites start with a fresh Linux environment, so the Colab setup cells are tested too.
 on:
   push:
     branches: [ main ]
@@ -15,8 +14,16 @@ permissions:
 
 jobs:
   run:
+    name: Notebooks (${{ matrix.suite }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [core, network]
+    env:
+      # --try changes HOME. Both runs need the same assets path.
+      NXF_ASSETS: ${{ github.workspace }}/.dev/ci-nextflow-assets
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,7 +33,19 @@ jobs:
       - uses: r-lib/actions/setup-r@v2   # the R of Colab. The one of Ubuntu is too old for anndataR
         with:
           r-version: '4.6'
-      - name: Run every notebook
-        run: python tools/check-notebooks.py
-      - name: Make the changes of the experiments, and see that they do what we say
-        run: python tools/check-notebooks.py --try
+      - name: Restore the Nextflow example repository
+        if: matrix.suite == 'network'
+        id: nextflow-cache
+        uses: actions/cache@v4
+        with:
+          # Offline runs need the checked-out revisions as well as the bare repository.
+          path: .dev/ci-nextflow-assets/.repos/nextflow-io/hello
+          key: nextflow-hello-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/envs/nextflow.yml', 'book/3-nextflow/2-nextflow-run/code/from-github.sh', 'book/3-nextflow/2-nextflow-run/code/pin-a-version.sh') }}
+      - name: Run the notebooks
+        env:
+          NXF_OFFLINE: ${{ steps.nextflow-cache.outputs.cache-hit == 'true' }}
+        run: python tools/check-notebooks.py --${{ matrix.suite }}
+      - name: Run the experiments
+        env:
+          NXF_OFFLINE: ${{ matrix.suite == 'network' }}
+        run: python tools/check-notebooks.py --${{ matrix.suite }} --try

@@ -23,7 +23,7 @@ GitHub does the same after every push to `main` and publishes the result.
 | `build.sh`, `preview.sh` | see above |
 | `check.sh` | all the checks. `--quick` runs only those that need a few seconds |
 | `notebooks.py` | makes `notebooks/` from the code. `--take terminal` brings an edited notebook back into its lesson |
-| `check-notebooks.py` | runs the notebooks. `--save` keeps what they print, `--try` runs the experiments |
+| `check-notebooks.py` | runs the notebooks. `--core` skips examples marked `network` in `code/order.txt`. `--network` checks the notebooks with those examples. `--save` keeps what they print, `--try` runs the experiments |
 | `new-lesson.py` | makes the folder of a new lesson, with every file it needs |
 | `version.py` | shows, raises or checks the version of the book |
 | `check-code.sh` | runs the files of code one by one, without notebooks |
@@ -70,5 +70,5 @@ tools/build.sh && tools/check.sh
 | Workflow | When | What |
 | --- | --- | --- |
 | `check.yml` | every push and pull request | the quick checks |
-| `notebooks.yml` | when code or experiments changed | runs all notebooks and all experiments on Linux |
+| `notebooks.yml` | when code or experiments changed | runs the core and network notebook checks separately on Linux |
 | `render-book.yml` | every push and pull request | builds the book, and publishes it from `main` into the branch `gh-pages`. That branch holds only the site of today, so nobody works in it |

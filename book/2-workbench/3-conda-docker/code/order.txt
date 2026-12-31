@@ -1,3 +1,10 @@
 # The recipe of the room is written in one section and used in the next, so these run together.
 file  write-the-recipe.yml  environment.yml
 run   write-the-recipe.sh
+
+# These notebook cells need the Conda package repositories or an environment from those repositories.
+network make-a-room.sh
+network walk-in.sh
+network the-right-shelf.sh
+network two-versions.sh
+network write-the-recipe.sh

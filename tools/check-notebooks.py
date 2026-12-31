@@ -5,9 +5,13 @@
     .dev/envs/patoq-python/bin/python tools/check-notebooks.py terminal     only this one
     ... check-notebooks.py --save     also write what they print to results.json of the lesson
     ... check-notebooks.py --try      make the changes of experiments.json first, and see that they do what we say
+    ... check-notebooks.py --core     skip examples that use external services
+    ... check-notebooks.py --network  run notebooks with those examples, including the steps they need
 
 They run in .dev/run/notebooks, which Git ignores. The copies there keep their results, so you can read them.
 """
+import argparse
+import asyncio
 import concurrent.futures
 import json
 import os
@@ -22,13 +26,14 @@ from nbclient import NotebookClient
 from nbclient.exceptions import CellExecutionError
 
 import lessons as L
+from notebooks import NETWORK_TAG
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BARE = bool(os.environ.get('CI'))  # with CI=1 nothing is prepared: every notebook installs what it needs, as in Colab
 RUN, ENVS = ROOT / '.dev' / 'run' / 'notebooks', ROOT / '.dev' / 'envs'
 
 
-def surroundings():
+def surroundings(args):
     """The rooms in .dev, if you have them. Without them each notebook installs what it needs, as in Colab"""
     room = ENVS / 'patoq-nextflow'
     if not BARE and (room / 'bin' / 'nextflow').exists():
@@ -43,7 +48,7 @@ def surroundings():
         settings = RUN / 'condarc'
         settings.write_text('channels:\n  - conda-forge\ndefault_channels: []\n')
         os.environ.update(CONDARC=str(settings), CONDA_ENVS_DIRS=f'{ROOT}/.dev/lesson-envs')
-    if SAVE or TRY:  # plain lines instead of a screen that redraws itself, and no local time
+    if args.save or args.experiment:  # plain lines instead of a screen that redraws itself, and no local time
         (RUN / 'home').mkdir(exist_ok=True)
         os.environ.update(NXF_ANSI_LOG='false', TZ='UTC', HOME=str(RUN / 'home'))  # an empty home: nothing of yours can be printed
     if not BARE and (ROOT / '.dev' / 'rlib').is_dir():
@@ -51,7 +56,41 @@ def surroundings():
     os.environ['PATH'] = str(pathlib.Path(sys.executable).parent) + ':' + os.environ['PATH']
 
 
-SAVE, TRY = '--save' in sys.argv, '--try' in sys.argv
+def arguments():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('lessons', nargs='*')
+    parser.add_argument('--save', action='store_true')
+    parser.add_argument('--try', dest='experiment', action='store_true')
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument('--core', action='store_true')
+    suite.add_argument('--network', action='store_true')
+    args = parser.parse_intermixed_args()
+    if args.save and (args.core or args.network):
+        parser.error('--save needs the full notebook run')
+    return args
+
+
+def needs_network(cell):
+    return NETWORK_TAG in cell.metadata.get('tags', [])
+
+
+class NotebookWithNetworkRetry(NotebookClient):
+    async def async_execute_cell(self, cell, cell_index, *args, **kwargs):
+        for delay in (5, 15, 0):
+            try:
+                return await super().async_execute_cell(cell, cell_index, *args, **kwargs)
+            except CellExecutionError as error:
+                output = str(error).lower()
+                failed_download = 'pulling nextflow-io/hello' in output and any(
+                    message in output for message in
+                    ('api rate limit exceeded', 'connection timed out', 'connection reset', 'http 502', 'http 503', 'http 504')
+                )
+                if not (delay and needs_network(cell) and failed_download):
+                    raise
+                print(f'Retrying the GitHub download in {delay} s ({cell.id})', flush=True)
+                await asyncio.sleep(delay)
+
+
 HOME = os.path.expanduser('~')
 
 
@@ -74,23 +113,31 @@ def printed(cell):
     return '\n'.join(lines if len(lines) <= 34 else lines[:26] + ['…'] + lines[-6:])
 
 
-def run(book):
+def run(book, args):
     folder, start = RUN / book.stem, time.time()
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     nb = nbformat.read(book, as_version=4)
     nbformat.validate(nb)
     problem, tries = '', []
-    if TRY:
+    if args.experiment:
         file = L.page(book.stem).folder / 'experiments.json'
         tries = json.loads(file.read_text()) if file.exists() else []
+        checked = []
         for q in tries:
             cell = next(c for c in nb.cells if c['id'] == re.sub(r'[^\w-]+', '-', q['file']))
+            read_id = re.sub(r'[^\w-]+', '-', q.get('read', q['file']))
+            if args.core and any(needs_network(c) for c in nb.cells if c.id in (cell.id, read_id, read_id + '-run')):
+                continue
             if cell.source.count(q['swap'][0]) != 1:
                 return book.stem, f'the line to change stands {cell.source.count(q["swap"][0])} times in {q["file"]}: {q["swap"][0]}'
             cell.source = cell.source.replace(*q['swap'])
+            checked.append(q)
+        tries = checked
     try:
-        NotebookClient(nb, timeout=900, kernel_name='python3', resources={'metadata': {'path': str(folder)}}).execute()
+        client = NotebookWithNetworkRetry if args.network else NotebookClient
+        options = {'skip_cells_with_tag': NETWORK_TAG} if args.core else {}
+        client(nb, timeout=900, kernel_name='python3', resources={'metadata': {'path': str(folder)}}, **options).execute()
     except CellExecutionError as error:
         problem = str(error)
     nbformat.write(nb, folder.with_suffix('.ipynb'))
@@ -100,24 +147,28 @@ def run(book):
         got = texts.get(name + '-run', '') + texts[name]
         if not problem and (q['expect'] not in got or q.get('gone', '\0') in got):
             problem = f'{q["file"]}: after the change I expected “{q["expect"]}”, but it printed:\n{got}'
-    if SAVE and not problem and not TRY:
+    if args.save and not problem and not args.experiment:
         # a cell that only writes a file, or prints a settings file back, says nothing new
         texts = {k: v for k, v in texts.items() if not v.startswith('Writing ') and not k.endswith('-config') and k not in ('setup', 'setup-r', 'main-to-test')}
         (L.page(book.stem).folder / 'results.json').write_text(json.dumps({k: v for k, v in texts.items() if v}, ensure_ascii=False, indent=1) + '\n')
-    cells = sum(c.cell_type == 'code' for c in nb.cells)
+    cells = sum(c.cell_type == 'code' and not (args.core and needs_network(c)) for c in nb.cells)
     print(f"{'FAIL' if problem else 'ok  '}  {book.stem}  ({cells} cells, {time.time() - start:.0f} s)", flush=True)
     return book.stem, problem
 
 
 def main():
+    args = arguments()
     RUN.mkdir(parents=True, exist_ok=True)
-    surroundings()
-    wanted = [pathlib.Path(w).stem for w in sys.argv[1:] if not w.startswith('--')]
+    surroundings(args)
+    wanted = [pathlib.Path(w).stem for w in args.lessons]
     books = [b for b in sorted((ROOT / 'notebooks').glob('*.ipynb')) if not wanted or b.stem in wanted]
+    if args.network:
+        books = [b for b in books if any(needs_network(c) for c in nbformat.read(b, as_version=4).cells)]
     # Notebooks that install their own tools go one after the other: they share one Miniforge
     alone = [b for b in books if BARE and '"id": "setup"' in b.read_text()]
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        results = list(pool.map(run, [b for b in books if b not in alone])) + [run(b) for b in alone]
+        results = list(pool.map(lambda book: run(book, args), [b for b in books if b not in alone]))
+    results.extend(run(b, args) for b in alone)
     failed = [(name, text) for name, text in results if text]
     for name, text in failed:
         print(f'\n===== {name}\n{text[-2500:]}')

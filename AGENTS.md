@@ -182,6 +182,8 @@ tools/build.sh      # the book, in .build/docs
 tools/check.sh      # must end with “All good”
 ```
 
+**Notebook checks.** Use `check-notebooks.py --core` for the main checks. When an example calls an external service or needs the result of such a call, put `network <filename>` in the lesson's `code/order.txt` and regenerate the notebook. GitHub runs those examples in a separate `--network` job. A fresh setup may still download the tools. Cache downloaded inputs, and retry only transient download errors. Keep failures of the examples and experiments visible. The Nextflow check uses its cached copy of `nextflow-io/hello` when available.
+
 ## Branches, trying things, and `tmp/`
 
 | | Where | How it ends |

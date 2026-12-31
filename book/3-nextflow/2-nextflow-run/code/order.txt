@@ -14,3 +14,7 @@ dock  timeline.sh
 run   history.sh
 run   rehearse.sh
 run   clean-up.sh
+
+# These notebook cells fetch an example from GitHub.
+network from-github.sh
+network pin-a-version.sh

@@ -13,6 +13,8 @@ import sys
 
 import lessons as L
 
+NETWORK_TAG = 'requires-network'
+
 SETUP_CONDA = """# Setup, once for this notebook. Colab has no Conda yet, so this installs Miniforge
 import os, shutil, subprocess
 
@@ -149,10 +151,16 @@ def notebook(p):
         main = (L.page('nextflow-build').folder / 'code' / 'a-channel.nf').read_text()
         out.append(cell('code', 'main-to-test', f'%%writefile main.nf\n// The pipeline that the tests below look at, from "A queue of things"\n{main}'))
     order = {a: i for i, a in enumerate(names)}
+    instructions = p.folder / 'code' / 'order.txt'
+    network = set(re.findall(r'^network\s+(\S+)[ \t]*$', instructions.read_text(), re.M)) if instructions.exists() else set()
     for anchor, group in sorted(groups.items(), key=lambda q: order.get(q[0], 99)):
         out.append(cell('markdown', 'section-' + anchor, f'## [{names[anchor][0]}]({L.SITE}/{page}.html#{anchor})'))
         for file in group:
-            out += code_cells(file, group)
+            cells = code_cells(file, group)
+            for example in cells:
+                if file.name in network and example['cell_type'] == 'code':
+                    example['metadata']['tags'] = [NETWORK_TAG]
+            out += cells
     tries = L.experiments(p)
     if tries:
         out.append(cell('markdown', 'change-it', '## Now change it yourself\n\nFirst guess what will happen. Then make the change in the cell above, run it, and compare. '

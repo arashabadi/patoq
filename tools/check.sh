@@ -22,7 +22,7 @@ if [ "${1:-}" != "--quick" ]; then
     else echo "The catalogue: skipped. See tools/build.sh"; fi
     python=.dev/envs/patoq-python/bin/python
     if [ -x "$python" ]; then
-        step "The experiments do what we say"  "$python" tools/check-notebooks.py --try
+        step "The core experiments do what we say"  "$python" tools/check-notebooks.py --core --try
     else echo "The notebooks: skipped. See tools/README.md for the room patoq-python"; fi
     if [ -d .build/docs/en ] && node -e 'require("playwright")' 2>/dev/null; then
         step "Every page, in both languages"   node tools/check-pages.cjs
