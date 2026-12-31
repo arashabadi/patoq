@@ -2,9 +2,21 @@
 
 The same history, in English and Persian, is at the end of the page [About](https://arashabadi.github.io/patoq/about.html#history).
 
+## 2.0.1, 31 December 2026
+
+- Every time you open the first page, Mirza says himself what this book is, in the language of the page. The sentence stands beside him from the beginning, and each word lights up when he says it.
+- He sits down flat on the search field and stretches out his legs.
+- Mirza has arms in every lesson and on every page. They swing when he walks, go up when he is glad, and hold his tea.
+- What Mirza offers on the first page is a tidy list: go on where you stopped, start from zero, or see the road. The first two also stand in the contents.
+- The line that asks you to scroll fades as soon as you do.
+- The photograph on the page About goes from one side of the screen to the other again, on a phone and on a wide screen.
+- When he offers to take you back to where you were, he names the place in the language of the page.
+
 ## 2.0.0, 31 December 2026
 
-- The home page pairs the search box with paper Mirza and keeps both together as the reader scrolls.
+- The whole first page is built anew and much simpler: one sentence, one field for your question, and Mirza. The photograph of Persepolis moved to the page About.
+- Mirza is made of paper and lives his own day: he reads, gets lost in his telephone, falls asleep at night, listens when you write a question and shows what it is about. The window behind him shows the hour and the season of your own clock.
+- The top of every page is calm. All lessons, the library and the settings are in one window, the contents.
 - Follow a four-step study from the first observation to a reproducible handoff, take a spatial detour, or browse every lesson by learning path.
 - The bilingual browser search and the public section catalogue are generated together. The website publishes a bilingual sitemap and continues to offer an offline HTML ZIP.
 - Contributors can attach questions and related sections to an existing lesson. The build checks that every lesson has a place in the topic index.

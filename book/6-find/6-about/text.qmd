@@ -366,13 +366,26 @@ tools/check.sh --quick
 
 ::: {.entry}
 
-[**version 2.0.0**]{lang=en} [**نسخه ۲.۰.۰**]{lang=fa} [(HEAD, main)]{.head}
+[**version 2.0.1**]{lang=en} [**نسخه ۲.۰.۱**]{lang=fa} [(HEAD, main)]{.head}
 
 [Date: 31 December 2026]{lang=en} [تاریخ: ۱۰ دی ۱۴۰۵]{lang=fa}
 
-- [The home page starts with a question. Paper Mirza and the search field move together as you scroll.]{lang=en} [صفحه اول با یه سؤال شروع می‌شه. با اسکرول، میرزای کاغذی و کادر جست‌وجو با هم حرکت می‌کنن.]{lang=fa}
-- [Take four steps through a small study, try a spatial question, or open the full index of learning paths.]{lang=en} [یه بررسی کوچیک رو توی چهار قدم دنبال کن، یه سؤال فضایی رو امتحان کن یا فهرست همه مسیرهای یادگیری رو باز کن.]{lang=fa}
-- [The bilingual search and public section catalogue share the same source. The book still opens from its offline ZIP.]{lang=en} [جست‌وجوی دوزبانه و فهرست عمومی بخش‌ها از یه منبع ساخته می‌شن. کتاب از ZIP آفلاین هم باز می‌شه.]{lang=fa}
+- [Every time you come in, Mirza says himself what this book is. He sits on the search field with his legs stretched out.]{lang=en} [هر بار که میای تو، میرزا خودش می‌گه این کتاب چیه. پاهاش رو هم روی کادر جست‌وجو دراز می‌کنه.]{lang=fa}
+- [Mirza has hands in every lesson now, and holds his tea himself.]{lang=en} [میرزا حالا توی همه درس‌ها دست داره و چاییش رو خودش نگه می‌داره.]{lang=fa}
+- [The photograph on this page fills the whole width again.]{lang=en} [عکس این صفحه دوباره سرتاسریه.]{lang=fa}
+
+:::
+
+::: {.entry}
+
+[**version 2.0.0**]{lang=en} [**نسخه ۲.۰.۰**]{lang=fa}
+
+[Date: 31 December 2026]{lang=en} [تاریخ: ۱۰ دی ۱۴۰۵]{lang=fa}
+
+- [The whole first page is built anew and much simpler: one sentence, one field for your question, and Mirza. The photograph of Persepolis moved to this page.]{lang=en} [کل صفحه اول از نو ساخته شد و خیلی ساده‌تره: یه جمله، یه کادر برای سوالت، و میرزا. عکس تخت‌جمشید اومد توی همین صفحه.]{lang=fa}
+- [Mirza is made of paper now and lives his own day: he reads, gets lost in his telephone and falls asleep at night. His window shows your hour and your season. Write a question, and he listens.]{lang=en} [میرزا حالا کاغذیه و زندگی خودش رو داره: کتاب می‌خونه، حواسش می‌ره به گوشی و شب‌ها خوابش می‌بره. پنجره‌اش ساعت و فصل تو رو نشون می‌ده. سوالت رو که بنویسی، گوش می‌ده.]{lang=fa}
+- [The top of every page is calm. All lessons, the library and the settings are in one window: Contents.]{lang=en} [بالای همه صفحه‌ها خلوت شد. همه درس‌ها، کتابخونه و تنظیمات توی یه پنجره‌ان: فهرست.]{lang=fa}
+- [A new road: follow one small study in four steps, from the question to the result, or open all learning paths.]{lang=en} [نقشه راه تازه: یه بررسی کوچیک رو توی چهار قدم از سوال تا نتیجه دنبال کن، یا همه مسیرهای یادگیری رو باز کن.]{lang=fa}
 
 :::
 
