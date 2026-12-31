@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/nextflow-real.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/nextflow-real.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/nextflow-real.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/nextflow-real.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Nextflow: real data | نکست فلو با داده واقعی – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./nextflow-intro.html">Nextflow</a></li><li class="breadcrumb-item"><a href="./nextflow-real.html"><span class="chapter-title">Nextflow: real data | نکست فلو با داده واقعی</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Nextflow: real data | نکست فلو با داده واقعی</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="now-with-real-data-حالا-با-داده-واقعی" class="level1 plain top"><nav class="bk-path" lang="en" dir="ltr"><b>Part 3. Nextflow</b><a href="nextflow-intro.html">What it is</a><a href="nextflow-run.html">Run it</a><a href="nextflow-build.html">Build it</a><a href="nextflow-real.html" aria-current="page">Real data</a></nav>
+<h1><span lang="en">Now with real data</span> <span lang="fa">حالا با داده واقعی</span></h1>
+<p><span lang="en">Hello was practice. Here you run a pipeline that scientists share, fix it when it breaks, and learn when to trust it.</span> <span lang="fa">سلام نوشتن تمرین بود. اینجا گردش کاری رو اجرا می‌کنی که بقیه هم ازش استفاده می‌کنن، وقتی خراب شد درستش می‌کنی و یاد می‌گیری کی بهش اعتماد کنی.</span></p>
+</section>
+<section id="part-1" class="level2 plain part">
+<h2 data-anchor-id="part-1"><span lang="en">Part 1. Borrow a good pipeline</span> <span lang="fa">بخش ۱. یه گردش کار خوب قرض بگیر</span></h2>
+<p><span lang="en"><a href="https://nf-co.re/">nf-core</a> is a shared shelf of pipelines that people build and review together. We start with its smallest one, <a href="https://nf-co.re/demo/1.2.0/">nf-core/demo</a>.</span> <span lang="fa"><a href="https://nf-co.re/">ان‌اف کور (nf-core)</a> یه قفسه مشترک از گردش کارهاییه که آدم‌ها با هم می‌سازن و بررسی می‌کنن. با کوچیک‌ترینشون شروع می‌کنیم، <a href="https://nf-co.re/demo/1.2.0/">nf-core/demo</a>.</span></p>
+<p><a href="https://training.nextflow.io/latest/nfcore_use/01_run_demo/" class="by"><span lang="en">The original lesson</span> <span lang="fa">درس اصلی</span></a></p>
+</section>
+<div class="bench">
+<section id="samplesheet" class="level2 step" data-do="sheet">
+<h2 data-anchor-id="samplesheet"><span lang="en">Your samples go in a table.</span> <span lang="fa">نمونه‌هات می‌رن توی یه جدول.</span></h2>
+<p><span lang="en">One row for each pair of files from the sequencer. The first column says which sample they came from. I check this column twice, because the computer will believe whatever I write.</span> <span lang="fa">هر ردیف یه جفت فایله که از دستگاه توالی‌یاب اومده. ستون اول می‌گه مال کدوم نمونه‌ست. من این ستون رو دو بار نگاه می‌کنم، چون کامپیوتر هر چی بنویسم باور می‌کنه.</span></p>
+<p><span lang="en">If a sample was sequenced from one side only, leave the last column empty.</span> <span lang="fa">اگه نمونه فقط از یه طرف خونده شده، ستون آخر رو خالی بذار.</span></p>
+<p><span lang="en">What do the two files hold? A sequencer can read a DNA piece from both ends, so <code>R1</code> is the first end and <code>R2</code> the second. Read number 500 in one file belongs to number 500 in the other. If one file is sorted or cut without its partner, the pairs are wrong and few tools will tell you. Use full paths, no spaces, and one name style for all samples.</span> <span lang="fa">این دو فایل چی دارن؟ دستگاه می‌تونه یه تکه دی‌ان‌ای رو از دو سر بخونه، پس <code>R1</code> سر اوله و <code>R2</code> سر دوم. خوانش شماره ۵۰۰ توی یکی، جفت شماره ۵۰۰ توی اون یکیه. اگه یکیشون بدون جفتش مرتب یا بریده بشه، جفت‌ها غلط می‌شن و کمتر ابزاری بهت می‌گه. آدرس کامل بنویس، بدون فاصله، و با یه سبک اسم‌گذاری برای همه نمونه‌ها.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="samplesheet">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>samplesheet.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="samplesheet.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write the table from the files in a folder, and check it before you run anything</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">reads</span><span class="op">=</span><span class="va">${1</span><span class="op">:-</span>fastq<span class="va">}</span>                   <span class="co"># a folder with NAME_R1.fastq.gz and NAME_R2.fastq.gz</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># No such folder yet? Then make a small example, to see what the table looks like</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"</span><span class="va">$reads</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$reads</span><span class="st">"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">touch</span> <span class="st">"</span><span class="va">$reads</span><span class="st">"</span>/mouse_1_R1.fastq.gz <span class="st">"</span><span class="va">$reads</span><span class="st">"</span>/mouse_1_R2.fastq.gz <span class="st">"</span><span class="va">$reads</span><span class="st">"</span>/mouse_2_R1.fastq.gz</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"sample,fastq_1,fastq_2"</span> <span class="op">&gt;</span> samplesheet.csv</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> one <span class="kw">in</span> <span class="st">"</span><span class="va">$reads</span><span class="st">"</span>/<span class="pp">*</span>_R1.fastq.gz<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">[</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$one</span><span class="st">"</span> <span class="bu">]</span> <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">"no *_R1.fastq.gz in </span><span class="va">$reads</span><span class="st">"</span><span class="kw">;</span> <span class="cf">break</span><span class="kw">;</span> <span class="kw">}</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">two</span><span class="op">=</span><span class="va">${one</span><span class="op">%</span>_R1.fastq.gz<span class="va">}</span>_R2.fastq.gz</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">[</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$two</span><span class="st">"</span> <span class="bu">]</span> <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">"no partner for </span><span class="va">$one</span><span class="st">"</span><span class="kw">;</span> <span class="va">two</span><span class="op">=</span><span class="st">""</span><span class="kw">;</span> <span class="kw">}</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$one</span><span class="st">"</span> _R1.fastq.gz<span class="va">)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$name</span><span class="st">,</span><span class="va">$(</span><span class="fu">realpath</span> <span class="st">"</span><span class="va">$one</span><span class="st">"</span><span class="va">)</span><span class="st">,</span><span class="va">${two</span><span class="op">:+</span><span class="va">$(</span><span class="fu">realpath</span> <span class="st">"</span><span class="va">$two</span><span class="st">"</span><span class="va">)}</span><span class="st">"</span> <span class="op">&gt;&gt;</span> samplesheet.csv</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samplesheet.csv</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"names that come twice (their reads would be joined):"</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span> <span class="at">-d,</span> <span class="at">-f1</span> samplesheet.csv <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-d</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>no partner for fastq/mouse_2_R1.fastq.gz</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sample,fastq_1,fastq_2</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>mouse_1,~/nextflow-real/fastq/mouse_1_R1.fastq.gz,~/nextflow-real/fastq/mouse_1_R2.fastq.gz</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>mouse_2,~/nextflow-real/fastq/mouse_2_R1.fastq.gz,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>names that come twice (their reads would be joined):</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-samplesheet" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-samplesheet" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="test-profile" class="level2 step" data-do="demo">
+<h2 data-anchor-id="test-profile"><span lang="en">First, their data. Then yours.</span> <span lang="fa">اول داده خودشون، بعد داده تو.</span></h2>
+<p><span lang="en">The word <code>test</code> brings a tiny dataset along. If that fails, the problem is your computer, not your samples. Good to know early.</span> <span lang="fa">کلمه <code>test</code> یه داده خیلی کوچیک با خودش میاره. اگه همون هم خراب شد، مشکل از کامپیوترته، نه از نمونه‌هات. بهتره زود بفهمی.</span></p>
+<p><span lang="en"><code>-r 1.2.0</code> fixes the version. Write it in your methods section.</span> <span lang="fa"><code>-r 1.2.0</code> نسخه رو ثابت می‌کنه. توی بخش روش‌های مقاله‌ات هم بنویسش.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="test-profile">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>test-profile.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="test-profile.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. The small dataset that comes with the pipeline. Needs Docker</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run nf-core/demo <span class="at">-r</span> 1.2.0 <span class="at">-profile</span> test,docker <span class="at">--outdir</span> demo-results</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. The same with your own table</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run nf-core/demo <span class="at">-r</span> 1.2.0 <span class="at">-profile</span> docker <span class="dt">\</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--input</span> samplesheet.csv <span class="at">--outdir</span> my-results <span class="at">-resume</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-test-profile" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-test-profile" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="results" class="level2 plain">
+<h2 data-anchor-id="results"><span lang="en">What did I get?</span> <span lang="fa">چی دستم اومد؟</span></h2>
+<p><span lang="en">Open the results folder in this order:</span> <span lang="fa">پوشه نتیجه‌ها رو به این ترتیب باز کن:</span></p>
+<ol type="1">
+<li><span lang="en"><code>multiqc/multiqc_report.html</code>: one page about the quality of every sample. Look for the one that is not like the others.</span> <span lang="fa"><code>multiqc/multiqc_report.html</code>: یه صفحه درباره کیفیت همه نمونه‌ها. دنبال اونی بگرد که شبیه بقیه نیست.</span></li>
+<li><span lang="en"><code>pipeline_info/</code>: what ran, how long it took, and the version of every tool. Keep it with your results.</span> <span lang="fa"><code>pipeline_info/</code>: چی اجرا شد، چقدر طول کشید و نسخه هر ابزار چی بود. کنار نتیجه‌هات نگهش دار.</span></li>
+<li><span lang="en"><code>fq/</code>: the trimmed reads, ready for the next analysis.</span> <span lang="fa"><code>fq/</code>: خوانش‌های تمیزشده، آماده برای تحلیل بعدی.</span></li>
+</ol>
+<p><span lang="en">A green finish means the commands ran. It does not mean the biology is right. That question is still yours.</span> <span lang="fa">تیک سبز یعنی فرمان‌ها اجرا شدن. یعنی زیست‌شناسیش هم درسته؟ نه. اون سوال هنوز با خودته.</span></p>
+<div class="plain code-here" data-of="results">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>results.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb4" data-filename="results.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the pipeline first; it needs Docker</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> demo-results</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> demo-results/multiqc             <span class="co"># open the HTML report here first</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> demo-results/pipeline_info       <span class="co"># versions, times, memory: keep this folder for your paper</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-results" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-results" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+</section>
+<section id="part-2" class="level2 plain part">
+<h2 data-anchor-id="part-2"><span lang="en">Part 2. When it breaks</span> <span lang="fa">بخش ۲. وقتی خراب می‌شه</span></h2>
+<p><span lang="en">It will. This is the order I follow, from the cheapest look to the most expensive one.</span> <span lang="fa">می‌شه، مطمئن باش. من به این ترتیب جلو می‌رم، از کم‌زحمت‌ترین کار تا پرزحمت‌ترین.</span></p>
+<ol type="1">
+<li><span lang="en">Read the first error, not the last. The others are often just its echo.</span> <span lang="fa">اولین خطا رو بخون، نه آخری رو. بقیه خیلی وقت‌ها فقط پژواک همونن.</span></li>
+<li><span lang="en">Go to the <code>work</code> folder in the message. <code>.command.sh</code> is what really ran. <code>.command.err</code> is what the tool complained about.</span> <span lang="fa">برو به پوشه <code>work</code> که توی پیام نوشته. <code>.command.sh</code> همون چیزیه که واقعا اجرا شده. <code>.command.err</code> غر زدن‌های ابزاره.</span></li>
+<li><span lang="en">Look at <code>.exitcode</code>. 0 is fine. 127: the tool is not there. 137: the system stopped the task with a kill signal, and on a cluster that is usually the memory limit.</span> <span lang="fa"><code>.exitcode</code> رو ببین. ۰ یعنی همه‌چیز خوب بوده. ۱۲۷ یعنی ابزار پیدا نشده. ۱۳۷ یعنی سیستم کار رو با سیگنال kill بسته، که روی کلاستر معمولا یعنی از سقف حافظه رد شده</span></li>
+<li><span lang="en">Something odd in a channel? Put <code>.view()</code> after it and see what is really inside.</span> <span lang="fa">یه کانال عجیبه؟ آخرش <code>.view()</code> بذار و ببین واقعا چی توشه.</span></li>
+<li><span lang="en">Try the plan without the work: <code>-preview</code> checks the wiring, <code>-stub-run</code> makes quick fake files.</span> <span lang="fa">نقشه رو بدون خود کار امتحان کن: <code>-preview</code> سیم‌کشی رو می‌بینه و <code>-stub-run</code> فایل‌های الکی و سریع می‌سازه.</span></li>
+<li><span lang="en">Fix one thing. Run again with <code>-resume</code>.</span> <span lang="fa">فقط یه چیز رو درست کن و دوباره با <code>-resume</code> اجرا کن.</span></li>
+</ol>
+<p><a href="https://training.nextflow.io/latest/side_quests/debugging/" class="by"><span lang="en">The original lesson</span> <span lang="fa">درس اصلی</span></a></p>
+</section>
+<div class="bench">
+<section id="memory" class="level2 step" data-do="memory">
+<h2 data-anchor-id="memory"><span lang="en">One sample is too big.</span> <span lang="fa">یه نمونه زیادی بزرگه.</span></h2>
+<p><span lang="en">Two samples finish, the huge one is killed. You could give everyone more memory, but then the small ones waste it.</span> <span lang="fa">دو تا نمونه تموم می‌شن و اون بزرگه وسط راه بسته می‌شه. می‌تونی به همه حافظه بیشتری بدی، ولی کوچیک‌ها هدرش می‌دن.</span></p>
+<p><span lang="en"><code>task.attempt</code> is the number of the try. Multiply by it, and only the one that failed asks for more.</span> <span lang="fa"><code>task.attempt</code> شماره دفعه‌ست. حافظه رو در اون ضرب کن تا فقط همونی که خراب شد بیشتر بخواد.</span></p>
+<p><span lang="en">The full recipe has three lines. <code>errorStrategy</code> says what to do: <code>'retry'</code> tries again, <code>'finish'</code> lets running tasks end and then stops, <code>'ignore'</code> goes on without this sample. <code>maxRetries 3</code> sets the limit. And <code>memory { 8.GB * task.attempt }</code> asks for 8, then 16, then 24. Retry only when the reason can change, such as memory. A typing mistake fails three times just as well as once.</span> <span lang="fa">نسخه کاملش سه خطه. <code>errorStrategy</code> می‌گه چی کار کنه: <code>'retry'</code> دوباره امتحان می‌کنه، <code>'finish'</code> می‌ذاره کارهای در حال اجرا تموم بشن و بعد وایمیسته، <code>'ignore'</code> بدون این نمونه ادامه می‌ده. <code>maxRetries 3</code> سقفشه. و <code>memory { 8.GB * task.attempt }</code> اول ۸، بعد ۱۶، بعد ۲۴ گیگ می‌خواد. فقط وقتی تکرار کن که دلیلش بتونه عوض بشه، مثل حافظه. غلط تایپی سه بار هم همون‌قدر خراب می‌شه که یه بار.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="memory">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>memory.nf</strong></pre>
+</div>
+<pre class="nextflow" data-filename="memory.nf"><code>// Save as main.nf, then: nextflow run main.nf
+// The big sample "is killed" on the first try, to show what a second try does
+process sortReads {
+    tag "${name}"
+    memory { 1.GB * task.attempt }
+    errorStrategy { task.exitStatus in 137..140 ? 'retry' : 'finish' }
+    maxRetries 2
+
+    input:
+    val name
+
+    output:
+    path "sorted_${name}.txt"
+
+    script:
+    """
+    if [ "${name}" = "HUGE" ] &amp;&amp; [ ${task.attempt} -lt 2 ]; then
+        exit 137
+    fi
+    echo "${name} was sorted with ${task.memory}, try ${task.attempt}" &gt; sorted_${name}.txt
+    """
+}
+
+workflow {
+    sortReads(channel.of('small', 'medium', 'HUGE'))
+    sortReads.out.view { file -&gt; file.text.trim() }
+}</code></pre>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Launching `memory.nf` [fervent_swirles] - revision: 7ea85f7ddc</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>[78/653f9b] Submitted process &gt; sortReads (small)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>[a7/fdbf9f] Submitted process &gt; sortReads (medium)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>[36/0e3a0b] Submitted process &gt; sortReads (HUGE)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>small was sorted with 1 GB, try 1</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>[36/0e3a0b] NOTE: Process `sortReads (HUGE)` terminated with an error exit status (137) -- Execution is retried (1)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>medium was sorted with 1 GB, try 1</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>[bc/783970] Re-submitted process &gt; sortReads (HUGE)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>HUGE was sorted with 2 GB, try 2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-memory" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-memory" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="cluster" class="level2 step" data-do="deadline">
+<h2 data-anchor-id="cluster"><span lang="en">Ask the cluster politely.</span> <span lang="fa">از کلاستر درست بخواه.</span></h2>
+<p><span lang="en">A cluster is shared, so you say what you need before you start: how many processors, how much memory, how long. Then you wait in a queue.</span> <span lang="fa">کلاستر مال همه‌ست. پس قبل از شروع می‌گی چی لازم داری: چند پردازنده، چقدر حافظه، چند ساعت. بعد توی صف می‌مونی.</span></p>
+<p><span lang="en"><code>resourceLimits</code> is the ceiling. However many times a task tries again, it never asks for more than that.</span> <span lang="fa"><code>resourceLimits</code> سقفه. یه کار هر چند بار هم دوباره امتحان کنه، بیشتر از اون نمی‌خواد.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="cluster">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>cluster.config</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="cluster.config"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// nextflow.config for a cluster with Slurm</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>process <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    executor <span class="op">=</span> <span class="st">'slurm'</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    queue <span class="op">=</span> <span class="st">'long'</span>                  <span class="co">// ask your own cluster for its queue names</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    cpus <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    memory <span class="op">=</span> <span class="op">{</span> <span class="fl">16.</span>GB <span class="op">*</span> task<span class="op">.</span>attempt <span class="op">}</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    time <span class="op">=</span> <span class="op">{</span> <span class="fl">20.</span>h <span class="op">*</span> task<span class="op">.</span>attempt <span class="op">}</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    errorStrategy <span class="op">=</span> <span class="st">'retry'</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    maxRetries <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    resourceLimits <span class="op">=</span> <span class="op">[</span> cpus<span class="op">:</span> <span class="dv">32</span><span class="op">,</span> memory<span class="op">:</span> <span class="fl">128.</span>GB<span class="op">,</span> time<span class="op">:</span> <span class="fl">48.</span>h <span class="op">]</span>   <span class="co">// never ask for more than this</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-cluster" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-cluster" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="part-3" class="level2 plain part">
+<h2 data-anchor-id="part-3"><span lang="en">Part 3. How do you know it still works?</span> <span lang="fa">بخش ۳. از کجا می‌دونی هنوز درست کار می‌کنه؟</span></h2>
+<p><span lang="en">You changed one line, or your coding agent changed twenty. A test is a small question with a known answer that you can ask again in a minute.</span> <span lang="fa">یه خط رو عوض کردی، یا دستیار کدنویست بیست خط رو. آزمون یه سوال کوچیکه که جوابش رو از قبل می‌دونی و هر وقت خواستی توی یه دقیقه دوباره می‌پرسی.</span></p>
+<p><a href="https://training.nextflow.io/latest/side_quests/nf_test/" class="by"><span lang="en">The original lesson</span> <span lang="fa">درس اصلی</span></a></p>
+</section>
+<div class="bench">
+<section id="nf-test" class="level2 step" data-do="nftest">
+<h2 data-anchor-id="nf-test"><span lang="en">Ask a question you can answer.</span> <span lang="fa">سوالی بپرس که جوابش رو بلدی.</span></h2>
+<p><span lang="en"><a href="https://www.nf-test.com/">nf-test</a> runs one step alone, gives it a known input, and checks what comes out. Biologists know this well. It is a positive control.</span> <span lang="fa"><a href="https://www.nf-test.com/">ان‌اف تست (nf-test)</a> یه قدم رو تنها اجرا می‌کنه، ورودی مشخصی بهش می‌ده و خروجی رو نگاه می‌کنه. زیست‌شناس‌ها این رو خوب می‌شناسن: همون کنترل مثبته.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="nf-test">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>nf-test.nf.test</strong></pre>
+</div>
+<div class="sourceCode" id="cb8" data-filename="nf-test.nf.test"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Save as tests/main.sayhello.nf.test. main.nf is the file from "A queue of things"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">// Run it with: nf-test test tests/main.sayhello.nf.test</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>nextflow_process <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    name <span class="st">"Test Process sayHello"</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    script <span class="st">"main.nf"</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    process <span class="st">"sayHello"</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">test</span><span class="op">(</span><span class="st">"Writes my word into a file"</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        when <span class="op">{</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>            process <span class="op">{</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>                <span class="st">"""</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="st">                input[0] = "hello"</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="st">                """</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        then <span class="op">{</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> process<span class="op">.</span>success</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> <span class="fu">path</span><span class="op">(</span>process<span class="op">.</span>out<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">0</span><span class="op">]).</span><span class="fu">readLines</span><span class="op">().</span><span class="fu">contains</span><span class="op">(</span><span class="st">'hello'</span><span class="op">)</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>🚀 nf-test 0.9.5</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>https://www.nf-test.com</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>Please cite: https://doi.org/10.1093/gigascience/giaf130</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>(c) 2021 - 2026 Lukas Forer and Sebastian Schoenherr</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>Warning: This pipeline has no nf-test config file.</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>Test Process sayHello</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  Test [51d96d4f] 'Writes my word into a file' PASSED (2.239s)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>SUCCESS: Executed 1 tests in 2.241s</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-nf-test" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-nf-test" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="snapshot" class="level2 step" data-do="snapshot">
+<h2 data-anchor-id="snapshot"><span lang="en">Take a photograph of the answer.</span> <span lang="fa">از جواب عکس بگیر.</span></h2>
+<p><span lang="en">A snapshot remembers the first output and compares every later one with it. So look carefully at that first one: a wrong photograph protects a wrong answer.</span> <span lang="fa">عکس فوری (Snapshot) اولین خروجی رو یادش می‌مونه و بعدی‌ها رو با همون مقایسه می‌کنه. پس اولی رو با دقت ببین؛ عکس اشتباه از جواب اشتباه محافظت می‌کنه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="snapshot">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>snapshot.nf.test</strong></pre>
+</div>
+<div class="sourceCode" id="cb10" data-filename="snapshot.nf.test"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Save as tests/main.sayhello.snapshot.nf.test</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">// The first run writes the photograph, a file that ends with .snap. Read it, then commit it</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">// You changed the output on purpose? nf-test test --update-snapshot</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>nextflow_process <span class="op">{</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    name <span class="st">"Snapshot of sayHello"</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    script <span class="st">"main.nf"</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    process <span class="st">"sayHello"</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">test</span><span class="op">(</span><span class="st">"The output is the same as last time"</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        when <span class="op">{</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>            process <span class="op">{</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>                <span class="st">"""</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="st">                input[0] = "hello"</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="st">                """</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        then <span class="op">{</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>            <span class="fu">assertAll</span><span class="op">(</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>                <span class="op">{</span> <span class="kw">assert</span> process<span class="op">.</span>success <span class="op">},</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>                <span class="op">{</span> <span class="kw">assert</span> <span class="fu">snapshot</span><span class="op">(</span>process<span class="op">.</span>out<span class="op">).</span><span class="fu">match</span><span class="op">()</span> <span class="op">}</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>            <span class="op">)</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>🚀 nf-test 0.9.5</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>https://www.nf-test.com</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Please cite: https://doi.org/10.1093/gigascience/giaf130</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>(c) 2021 - 2026 Lukas Forer and Sebastian Schoenherr</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>Warning: This pipeline has no nf-test config file.</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>Snapshot of sayHello</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  Test [bb313cbc] 'The output is the same as last time' PASSED (2.045s)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  Snapshots:</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    1 created [The output is the same as last time]</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>Snapshot Summary:</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  1 created</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>SUCCESS: Executed 1 tests in 2.047s</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-snapshot" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-snapshot" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="plain">
+<p><span lang="en">On your computer, inside the pipeline folder:</span> <span lang="fa">روی کامپیوتر خودت، توی پوشه گردش کار:</span></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nf-test</span> init</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nf-test</span> generate process main.nf</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nf-test</span> test</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><span lang="en">Each generated test is an empty frame. The question inside is your job.</span> <span lang="fa">هر آزمونی که می‌سازه یه قاب خالیه. سوال توش رو خودت باید بنویسی.</span></p>
+</div>
+<section id="part-4" class="level2 plain part">
+<h2 data-anchor-id="part-4"><span lang="en">Part 4. Bring your own work</span> <span lang="fa">بخش ۴. کار خودت رو بیار</span></h2>
+<p><span lang="en">You probably have a notebook that works, if you run the cells in the right order. Here is how it becomes a pipeline, one small piece at a time:</span> <span lang="fa">احتمالا یه نوت‌بوک داری که کار می‌کنه، به شرطی که خونه‌هاش رو به ترتیب درست اجرا کنی. این‌جوری تکه‌تکه گردش کار می‌شه:</span></p>
+<ol type="1">
+<li><span lang="en">Find the cells you run again for every sample. Leave the plots and the exploring in the notebook.</span> <span lang="fa">خونه‌هایی رو پیدا کن که برای هر نمونه دوباره اجرا می‌کنی. شکل‌ها و گشتن‌ها توی نوت‌بوک بمونن.</span></li>
+<li><span lang="en">Move them to one script that takes a file name and writes a file.</span> <span lang="fa">ببرشون توی یه اسکریپت که اسم یه فایل رو بگیره و یه فایل بنویسه.</span></li>
+<li><span lang="en">Run that script by hand on one sample. Same answer as the notebook? Good.</span> <span lang="fa">اسکریپت رو دستی روی یه نمونه اجرا کن. همون جواب نوت‌بوک اومد؟ خوبه.</span></li>
+<li><span lang="en">Now <a href="./nextflow-build.html#your-script">wrap it in one step</a>, add a test, and only then ask for the next piece.</span> <span lang="fa">حالا <a href="./nextflow-build.html#your-script">بذارش توی یه قدم</a>، یه آزمون اضافه کن و تازه بعد برو سراغ تکه بعدی.</span></li>
+</ol>
+<p><span lang="en">A coding agent is good at steps 2 and 4. Step 3 is yours, because only you know the right answer. Give it the <a href="./nextflow-intro.html#skills">Nextflow skills</a> first.</span> <span lang="fa">دستیار کدنویس توی قدم ۲ و ۴ خوبه. قدم ۳ با خودته، چون فقط تو جواب درست رو می‌شناسی. اولش هم <a href="./nextflow-intro.html#skills">مهارت‌های نکست فلو</a> رو بهش بده.</span></p>
+</section>
+<div class="bench">
+<section id="local-model" class="level2 step" data-do="local">
+<h2 data-anchor-id="local-model"><span lang="en">Can the model stay at home?</span> <span lang="fa">می‌شه مدل توی خونه بمونه؟</span></h2>
+<p><span lang="en">Patient data may not be allowed to leave your building. An <a href="https://docs.seqera.io/nextflow/agent">agent step</a> can talk to a model that runs on your own machine. One address changes.</span> <span lang="fa">شاید داده بیمار اجازه نداشته باشه از ساختمونتون بیرون بره. <a href="https://docs.seqera.io/nextflow/agent">قدمی که عامل هوش مصنوعیه</a> می‌تونه با مدلی حرف بزنه که روی کامپیوتر خودته. فقط یه آدرس عوض می‌شه.</span></p>
+<p><span lang="en">Agents are still a preview from version 26.10, so the words may change. The model on your machine must speak the same protocol as OpenAI’s.</span> <span lang="fa">این بخش از نسخه 26.10 اومده و هنوز پیش‌نمایشه، پس ممکنه کلمه‌هاش عوض بشه. مدل روی کامپیوترت هم باید با پروتکل اوپن‌ای‌آی (OpenAI) حرف بزنه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="local-model">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>local-model.config</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="local-model.config"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">// nextflow.config. The model on your computer must speak the same protocol as OpenAI's</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>agent <span class="op">{</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    runner <span class="op">=</span> <span class="st">'langchain4j'</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    baseUrl <span class="op">=</span> <span class="st">'http://localhost:8000/v1'</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    apiKey <span class="op">=</span> <span class="st">'not-needed'</span>           <span class="co">// many local servers accept any word here</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    requestTimeout <span class="op">=</span> <span class="fl">120.</span>s</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-local-model" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb#scrollTo=section-local-model" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Your turn</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Run nf-core/demo with the test profile. Find the exact command that made the trimmed file of one sample. Can you do it without searching the internet?</span> <span lang="fa">nf-core/demo رو با پروفایل test اجرا کن. فرمان دقیقی رو پیدا کن که فایل تمیزشده یکی از نمونه‌ها رو ساخته. بدون گشتن توی اینترنت می‌تونی؟</span></p>
+<details class="more">
+<summary>
+<span lang="en">Where I would look</span> <span lang="fa">من کجا رو نگاه می‌کنم</span>
+</summary>
+<p><span lang="en">Read the code in brackets beside SEQTK_TRIM, open that folder inside <code>work</code>, and read <code>.command.sh</code>.</span> <span lang="fa">کد داخل کروشه کنار SEQTK_TRIM رو می‌خونم، همون پوشه رو توی <code>work</code> باز می‌کنم و <code>.command.sh</code> رو می‌خونم.</span></p>
+</details>
+</section>
+<section id="credit" class="level2 plain">
+<h2 data-anchor-id="credit"><span lang="en">Where this comes from</span> <span lang="fa">این درس از کجا اومده</span></h2>
+<p><span lang="en">The topics follow <a href="https://training.nextflow.io/latest/nfcore_use/01_run_demo/">Use nf-core</a>, <a href="https://training.nextflow.io/latest/side_quests/debugging/">Debugging</a> and <a href="https://training.nextflow.io/latest/side_quests/nf_test/">nf-test</a> from the Nextflow community training, and the <a href="https://nf-co.re/demo/1.2.0/">nf-core/demo</a> documentation. We wrote them in our own words, translated them into Persian and made them interactive. The step sortReads, the mice and the cluster are invented for this page. Nextflow, nf-core and Seqera did not check or approve this version.</span> <span lang="fa">موضوع‌ها از <a href="https://training.nextflow.io/latest/nfcore_use/01_run_demo/">استفاده از nf-core</a>، <a href="https://training.nextflow.io/latest/side_quests/debugging/">رفع خطا</a> و <a href="https://training.nextflow.io/latest/side_quests/nf_test/">nf-test</a> در آموزش جامعه نکست فلو و مستندات <a href="https://nf-co.re/demo/1.2.0/">nf-core/demo</a> اومده. ما به زبان خودمون نوشتیم، به فارسی برگردوندیم و تعاملی کردیم. قدم sortReads، موش‌ها و کلاستر رو برای همین صفحه ساختیم. نکست فلو، nf-core و سکویرا (Seqera) این نسخه رو بررسی یا تایید نکردن.</span></p>
+<p><span lang="en">The four Nextflow pages are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.</span> <span lang="fa">این چهار صفحه نکست فلو با مجوز <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> منتشر می‌شن، همون مجوز نسخه اصلی. می‌تونی اون‌ها رو برای کار غیرتجاری به اشتراک بذاری و تغییر بدی، به شرط ذکر منبع و همین مجوز. بقیه کتاب مجوز خودش رو داره.</span></p>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Start everybody with 2 GB instead of 1.</strong></span> <span lang="fa"><strong>همه رو به‌جای ۱ گیگ، با ۲ گیگ شروع کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>memory.nf</strong></pre>
+</div>
+<div class="sourceCode" id="cb14" data-filename="memory.nf"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>- 1.GB * task.attempt</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>+ 2.GB * task.attempt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The small and the medium sample now also get 2 GB, and the huge one asks for 4 on its second try.</span> <span lang="fa">نمونه کوچیک و متوسط هم حالا ۲ گیگ می‌گیرن و نمونه غول توی بار دوم ۴ تا می‌خواد.</span></p>
+<p><span class="why" lang="en">On a cluster you wait for what you ask. Give everybody a little and let only the failing one ask for more.</span> <span class="why" lang="fa">روی کلاستر برای هر چی بخوای توی صف می‌مونی. به همه کم بده و بذار فقط اونی که خراب شد بیشتر بخواد.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/3-nextflow/4-nextflow-real/code"><code>4-nextflow-real/code/</code></a>. To make the room for it, use <code>tools/envs/nextflow.yml</code>. We ran them with Bash 3.2, Nextflow 26.10.9, Java 17, nf-test 0.9.5.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-real.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/3-nextflow/4-nextflow-real/code"><code>4-nextflow-real/code/</code></a> هستن. محیطش رو با <code>tools/envs/nextflow.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Bash 3.2، Nextflow 26.10.9، Java 17، nf-test 0.9.5.</span></p>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/nf-figures.js" defer=""></script><script src="../assets/lesson.js" defer=""></script><script src="../assets/nf-labs.js" defer=""></script><script src="../assets/nextflow.js" defer=""></script>
+<script src="../assets/words/nextflow-real.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/nextflow-real.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

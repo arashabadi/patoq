@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/computer_science_fundamentals.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/computer_science_fundamentals.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/computer_science_fundamentals.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/computer_science_fundamentals.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Computing | محاسبات – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./prerequisites.html">Start here</a></li><li class="breadcrumb-item"><a href="./computer_science_fundamentals.html"><span class="chapter-title">Computing | محاسبات</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Computing | محاسبات</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="how-do-you-explain-a-job-to-a-machine-that-knows-nothing-به-ماشینی-که-هیچچیز-نمیدونه-چطور-کاری-رو-توضیح-میدی" class="level1 opener" data-symbol="bricks"><nav class="bk-path" lang="en" dir="ltr"><b>Part 1. Start here</b><a href="prerequisites.html">Where to begin</a><a href="biology_fundamentals.html">Biology</a><a href="mathematics_fundamentals.html">Luck and numbers</a><a href="computer_science_fundamentals.html" aria-current="page">Thinking in steps</a></nav>
+<h1><span lang="en">How do you explain a job to a machine that knows nothing?</span> <span lang="fa">به ماشینی که هیچ‌چیز نمی‌دونه، چطور کاری رو توضیح می‌دی؟</span></h1>
+<p><span lang="en">In small steps, each so clear that it cannot be misunderstood.</span> <span lang="fa">با قدم‌های کوچیک. هر قدم اون‌قدر روشن که نشه اشتباه فهمید.</span></p>
+</section>
+<div class="scene" data-fig="bricks">
+<section id="algorithm" class="level2 step" data-v="0">
+<h2 data-anchor-id="algorithm"><span lang="en">A wall that tells you how to build it.</span> <span lang="fa">دیواری که می‌گه چطور ساخته بشه.</span></h2>
+<p><span lang="en">Imagine making a mural from glazed bricks like the ones you’d see in an ancient Persian palace. I’ve numbered the pieces, like the bags in a furniture kit. Can you put them in order?</span> <span lang="fa">فرض کن می‌خوای با آجرهای لعاب‌دار یه نقش ایرانی بسازی. من توی این مثال روی هر آجر یه نشونه گذاشتم، مثل شماره تکه‌های یه پازل. می‌تونی مرتبشون کنی؟</span></p>
+</section>
+<div class="step" data-v="0.5">
+<p><span lang="en">Here’s my rule. Read the mark, place the brick, then pick up the next one. You can follow the rule before you know what the whole wall looks like.</span> <span lang="fa">من این کار رو تکرار می‌کنم. نشونه رو می‌خونم، آجر رو می‌چینم و بعدی رو برمی‌دارم. حتی اگه شکل آخر رو ندونم، می‌تونم کار رو شروع کنم.</span></p>
+<p><span lang="en">Look at what the rule really contains: an input (the pile of bricks), an order, a step that repeats, and a moment to stop. Almost every program is built from these few things: do this, then that; repeat; and <em>if</em> something is true, do something else. “If the mark is missing, put the brick aside” is such a choice. Beginners forget it most often, and real data is full of missing marks.</span> <span lang="fa">ببین این قانون واقعا چی داره: یه ورودی (کپه آجرها)، یه ترتیب، قدمی که تکرار می‌شه و لحظه‌ای که باید وایسی. تقریبا همه برنامه‌ها از همین چند چیز ساخته می‌شن: این کار رو بکن، بعد اون یکی؛ تکرار کن؛ و «اگه» چیزی درست بود، کار دیگه‌ای بکن. «اگه نشونه‌اش نبود، آجر رو بذار کنار» یکی از همین تصمیم‌هاست. تازه‌کارها بیشتر از همه این رو یادشون می‌ره و داده واقعی پر از نشونه‌های گم‌شده‌ست.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">A list of clear steps like this is an algorithm. A program is an algorithm written in a language a computer can follow, such as <a href="https://www.python.org/">Python</a> or <a href="https://www.r-project.org/">R</a>.</span> <span lang="fa">به همچین فهرستی از قدم‌های روشن، الگوریتم می‌گن. برنامه همون الگوریتمه که به زبانی مثل <a href="https://www.python.org/">پایتون</a> یا <a href="https://www.r-project.org/">آر (R)</a> نوشته شده تا کامپیوتر اجراش کنه.</span></p>
+<p><span lang="en">Here is a small one from biology, in words: go through a DNA text letter by letter, count G and C, divide by the length. In Python it is one line: <code>(seq.count("G") + seq.count("C")) / len(seq)</code>. For GATTACA that is 2 of 7, about 0.29. Now ask what it should do with an empty text, or with the letter N, which means “unknown”. Answering that is most of the work.</span> <span lang="fa">یه الگوریتم کوچیک از زیست‌شناسی، به زبون آدم: متن دی‌ان‌ای رو حرف به حرف برو جلو، G و C رو بشمر و بر طول تقسیم کن. توی پایتون یه خطه: <code>(seq.count("G") + seq.count("C")) / len(seq)</code>. برای GATTACA می‌شه ۲ از ۷، حدود ۰٫۲۹. حالا بپرس با یه متن خالی، یا با حرف N که یعنی «معلوم نیست»، چی کار کنه. بیشتر کار، جواب دادن به همین سوال‌هاست.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="algorithm">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>algorithm.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="algorithm.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The wall: read the mark, place the brick, take the next one</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pile <span class="op">=</span> [(<span class="st">"lion"</span>, <span class="dv">3</span>), (<span class="st">"flower"</span>, <span class="dv">1</span>), (<span class="st">"archer"</span>, <span class="dv">4</span>), (<span class="st">"wing"</span>, <span class="dv">2</span>), (<span class="st">"broken"</span>, <span class="va">None</span>)]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>wall, aside <span class="op">=</span> {}, []</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> brick, mark <span class="kw">in</span> pile:</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> mark <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        aside.append(brick)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        wall[mark] <span class="op">=</span> brick</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([wall[m] <span class="cf">for</span> m <span class="kw">in</span> <span class="bu">sorted</span>(wall)], <span class="st">"aside:"</span>, aside)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># The same idea in biology: the share of G and C in a DNA text</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gc_share(seq):</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    known <span class="op">=</span> [letter <span class="cf">for</span> letter <span class="kw">in</span> seq.upper() <span class="cf">if</span> letter <span class="kw">in</span> <span class="st">"ACGT"</span>]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> known:                   <span class="co"># an empty text, or only N</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(letter <span class="kw">in</span> <span class="st">"GC"</span> <span class="cf">for</span> letter <span class="kw">in</span> known) <span class="op">/</span> <span class="bu">len</span>(known)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> seq <span class="kw">in</span> (<span class="st">"GATTACA"</span>, <span class="st">"GGNNCC"</span>, <span class="st">""</span>):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">repr</span>(seq), gc_share(seq))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>['flower', 'wing', 'lion', 'archer'] aside: ['broken']</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>'GATTACA' 0.2857142857142857</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>'GGNNCC' 1.0</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>'' None</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-algorithm" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-algorithm" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="halve">
+<section id="search" class="level2 step" data-v="0">
+<h2 data-anchor-id="search"><span lang="en">Find one name among a thousand.</span> <span lang="fa">یه اسم رو بین هزار اسم پیدا کن.</span></h2>
+<p><span lang="en">You have a list of 1,024 names in alphabetical order. You could check them one by one. In the worst case that is 1,024 looks.</span> <span lang="fa">فهرستی از ۱٬۰۲۴ اسم به ترتیب الفبا داری. می‌تونی یکی‌یکی نگاه کنی. توی بدترین حالت، ۱٬۰۲۴ بار.</span></p>
+</section>
+<div class="step" data-v="0.4">
+<p><span lang="en">Or open the list in the middle and ask: before or after? One question removes half of the names.</span> <span lang="fa">یا فهرست رو از وسط باز کن و بپرس: قبل از این یا بعد از این؟ یه سوال، نصف اسم‌ها رو کنار می‌ذاره.</span></p>
+<p><span lang="en">Each question halves what is left: 1,024, 512, 256 and so on down to 1. The number of halvings is the logarithm to base 2, and 2 multiplied by itself ten times is 1,024. This only works because the list is sorted. Sorting costs time once, and then every search is cheap. The same trade is everywhere: prepare the data well, and later questions become fast.</span> <span lang="fa">هر سوال چیزی رو که مونده نصف می‌کنه: ۱۰۲۴، ۵۱۲، ۲۵۶ و همین‌طور تا ۱. به تعداد این نصف کردن‌ها لگاریتم در مبنای ۲ می‌گن و اگه ۲ رو ده بار در خودش ضرب کنی می‌شه ۱۰۲۴. این روش فقط چون فهرست مرتبه جواب می‌ده. مرتب کردن یه بار وقت می‌بره و بعدش هر جستجو ارزونه. همه‌جا همین معامله رو می‌بینی: داده رو خوب آماده کن تا سوال‌های بعدی سریع بشن.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">Ten questions are enough. For a million names, twenty. A better method often helps more than a faster computer.</span> <span lang="fa">ده سوال کافیه. برای یه میلیون اسم، بیست سوال. روش بهتر اغلب بیشتر از کامپیوتر سریع‌تر کمک می‌کنه.</span></p>
+<p><span lang="en">Programs that place reads on a genome use the same idea. Nobody compares a read with all three billion places. The genome is first turned into an index, a kind of sorted book of all its endings, and then each read finds its place in a few small steps. A machine twice as fast would halve the time of the slow way. The index makes it millions of times faster.</span> <span lang="fa">برنامه‌هایی که جای خوانش‌ها رو روی ژنوم پیدا می‌کنن از همین فکر استفاده می‌کنن. هیچ‌کس یه خوانش رو با هر سه میلیارد جا مقایسه نمی‌کنه. اول از ژنوم یه نمایه (index) می‌سازن، چیزی شبیه کتابی مرتب از همه دنباله‌هاش، بعد هر خوانش توی چند قدم کوچیک جاش رو پیدا می‌کنه. کامپیوتری که دو برابر سریع‌تره، وقت روش کند رو نصف می‌کنه. نمایه اون رو میلیون‌ها بار سریع‌تر می‌کنه.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="search">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>search.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="search.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> one_by_one(names, wanted):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> looks, name <span class="kw">in</span> <span class="bu">enumerate</span>(names, <span class="dv">1</span>):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> name <span class="op">==</span> wanted:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> looks</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> halving(names, wanted):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    low, high, looks <span class="op">=</span> <span class="dv">0</span>, <span class="bu">len</span>(names) <span class="op">-</span> <span class="dv">1</span>, <span class="dv">0</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> low <span class="op">&lt;</span> high:</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        middle <span class="op">=</span> (low <span class="op">+</span> high) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        looks <span class="op">+=</span> <span class="dv">1</span>                  <span class="co"># one question: is it after the middle?</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> wanted <span class="op">&gt;</span> names[middle]:</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            low <span class="op">=</span> middle <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>            high <span class="op">=</span> middle</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> looks <span class="cf">if</span> names[low] <span class="op">==</span> wanted <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> size <span class="kw">in</span> (<span class="dv">1024</span>, <span class="dv">1_000_000</span>):</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    names <span class="op">=</span> [<span class="ss">f"gene_</span><span class="sc">{</span>i<span class="sc">:07}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(size)]       <span class="co"># already sorted</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    most <span class="op">=</span> <span class="bu">max</span>(halving(names, names[<span class="dv">0</span>]), halving(names, names[<span class="op">-</span><span class="dv">1</span>]))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>size<span class="sc">:,}</span><span class="ss"> names: up to </span><span class="sc">{</span>one_by_one(names, names[<span class="op">-</span><span class="dv">1</span>])<span class="sc">:,}</span><span class="ss"> looks, or </span><span class="sc">{</span>most<span class="sc">}</span><span class="ss"> questions"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>1,024 names: up to 1,024 looks, or 10 questions</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>1,000,000 names: up to 1,000,000 looks, or 20 questions</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-search" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-search" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="commits">
+<section id="git" class="level2 step" data-v="0.25">
+<h2 data-anchor-id="git"><span lang="en">Save every step, not only the last.</span> <span lang="fa">همه قدم‌ها رو ذخیره کن، نه فقط آخری رو.</span></h2>
+<p><span lang="en">I changed a file yesterday and now I want my old version back. <a href="https://git-scm.com/book/en/v2">Git</a> remembers the versions I committed. Drag the handle to travel back in time.</span> <span lang="fa">دیروز یه فایل رو عوض کردم و حالا نسخه قبلیش رو می‌خوام. <a href="https://git-scm.com/book/en/v2">گیت (Git)</a> نسخه‌هایی رو که ثبت کردم نگه می‌داره. دسته رو بکش تا برگردیم عقب.</span></p>
+<p><span lang="en">A commit is a snapshot of all your files at one moment, with a short note, a date and a name. Git gives each one a long code made from its contents, so nobody can quietly change the past. When you publish, you can write that code in the paper, and a reader can fetch exactly the version that made your figure.</span> <span lang="fa">هر کامیت (commit) یه عکس از همه فایل‌هات توی یه لحظه‌ست، با یه یادداشت کوتاه، تاریخ و اسم. گیت به هر کدوم یه کد بلند می‌ده که از روی محتواش ساخته می‌شه، پس کسی نمی‌تونه یواشکی گذشته رو عوض کنه. وقتی مقاله چاپ می‌کنی، می‌تونی همون کد رو توش بنویسی تا خواننده دقیقا همون نسخه‌ای رو بگیره که شکلت رو ساخته.</span></p>
+</section>
+<div class="step" data-v="0.75">
+<p><span lang="en">I try new ideas on a <a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell">branch</a>. I can come back to the main version whenever I need it.</span> <span lang="fa">من ایده‌های تازه رو روی یه <a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell">شاخه (Branch)</a> امتحان می‌کنم. هر وقت لازم باشه می‌تونم به نسخه اصلی برگردم.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">If the idea works, join the two roads. If not, leave it. In six months this history will tell you what you did and why.</span> <span lang="fa">اگه فکرت جواب داد، دو راه رو یکی کن. اگه نه، ولش کن. شش ماه بعد، همین تاریخچه بهت می‌گه چه کردی و چرا.</span></p>
+<p><span lang="en">Joining two roads is called a merge. If both changed the same line, Git stops and asks you to choose. That is not an error, it is good manners. Two habits help: commit small steps that do one thing, and write why, not what. “Remove sample 7, wrong tissue” is worth more than “update”. Keep big data files out of Git; store them elsewhere and keep the link. You can practise all of it in <a href="./git-github.html">the Git lesson</a>.</span> <span lang="fa">به وصل کردن دو راه می‌گن ادغام (merge). اگه هر دو یه خط رو عوض کرده باشن، گیت وایمیسته و از تو می‌پرسه کدوم. این خطا نیست، ادبه! دو تا عادت کمک می‌کنه: کامیت‌های کوچیک که هر کدوم یه کار می‌کنن، و نوشتن چرا، نه چی. «حذف نمونه ۷، بافتش اشتباه بود» از «به‌روزرسانی» خیلی باارزش‌تره. فایل‌های داده بزرگ رو توی گیت نذار؛ جای دیگه نگهشون دار و لینکشون رو بذار. همه این‌ها رو توی <a href="./git-github.html">درس گیت</a> تمرین می‌کنی.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="git">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>git.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="git.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A safe place: a new, empty folder</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"threshold = 10"</span> <span class="op">&gt;</span> settings.txt</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add settings.txt</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Start with threshold 10"</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Try an idea on its own road</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-qc</span> stricter</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"threshold = 20"</span> <span class="op">&gt;</span> settings.txt</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qam</span> <span class="st">"Use 20, because 10 keeps empty drops"</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Back to the main road: the file is the old one again</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-q</span> main</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> settings.txt</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="co"># The idea worked, so join the roads</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">-q</span> stricter</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> settings.txt</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="co"># See every step, and read an old version without changing anything</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">--graph</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show HEAD~1:settings.txt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>threshold = 10</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>threshold = 20</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>* 8402362 Use 20, because 10 keeps empty drops</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>* 866c6df Start with threshold 10</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>threshold = 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-git" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb#scrollTo=section-git" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Let the unknown letters count too.</strong></span> <span lang="fa"><strong>بذار حرف‌های نامعلوم هم شمرده بشن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>algorithm.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="algorithm.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>-  if letter in "ACGT"]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>+ ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">GGNNCC falls from 1.0 to 0.67. No error, only another number.</span> <span lang="fa">GGNNCC از ۱ می‌افته به ۰٫۶۷. خطایی نیست، فقط عدد دیگه‌ایه.</span></p>
+<p><span class="why" lang="en">The program did what it was told. Missing data hurts most when nothing complains.</span> <span class="why" lang="fa">برنامه همون کاری رو کرد که بهش گفتن. داده گم‌شده وقتی بیشتر ضرر می‌زنه که هیچ‌کس غر نزنه.</span></p></li>
+<li><p><span lang="en"><strong>Make the list four times longer.</strong></span> <span lang="fa"><strong>فهرست رو چهار برابر بلندتر کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>search.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb8" data-filename="search.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>- (1024, 1_000_000)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>+ (1024, 4_000_000)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">One by one needs four times more looks. Halving needs only two more questions: 22 instead of 20.</span> <span lang="fa">یکی‌یکی گشتن چهار برابر کار می‌بره. نصف کردن فقط دو سوال بیشتر: ۲۲ به‌جای ۲۰.</span></p>
+<p><span class="why" lang="en">A good method hardly notices that the data grew. Before you pay for a bigger machine, look at the method.</span> <span class="why" lang="fa">روش خوب بزرگ شدن داده رو تقریبا حس نمی‌کنه. قبل از خریدن دستگاه بزرگ‌تر، به روش نگاه کن.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/1-start-here/4-computer_science_fundamentals/code"><code>4-computer_science_fundamentals/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13, Bash 3.2, Git 2.50.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/computer_science_fundamentals.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/1-start-here/4-computer_science_fundamentals/code"><code>4-computer_science_fundamentals/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13، Bash 3.2، Git 2.50.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Write the steps for making tea so that a person who has never seen a kitchen could follow them. Give the list to a friend and watch where they get stuck.</span> <span lang="fa">قدم‌های دم‌کردن چای رو طوری بنویس که کسی که هیچ‌وقت آشپزخونه ندیده هم بتونه انجامش بده. فهرست رو به دوستت بده و ببین کجا گیر می‌کنه.</span></p>
+<p><span lang="en">That is what debugging feels like.</span> <span lang="fa">رفع اشکال برنامه همین حس رو داره.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://doi.org/10.1016/S0022-2836(05)80360-2">Basic local alignment search tool</a></p>
+<p><span class="by">Altschul and others. Journal of Molecular Biology, 1990</span></p>
+<p><span lang="en">BLAST. A clever search that made it possible to compare a sequence with a whole library.</span> <span lang="fa">BLAST. جست‌وجوی هوشمندانه‌ای که مقایسه یه توالی با یه کتابخونه کامل رو ممکن کرد.</span></p></li>
+<li><p><a href="https://doi.org/10.1371/journal.pcbi.1004947">Ten Simple Rules for Taking Advantage of Git and GitHub</a></p>
+<p><span class="by">Perez-Riverol and others. PLOS Computational Biology, 2016</span></p>
+<p><span lang="en">How scientists use Git, step by step.</span> <span lang="fa">دانشمندان چطور از گیت استفاده می‌کنن، قدم‌به‌قدم.</span></p></li>
+<li><p><a href="https://doi.org/10.1371/journal.pcbi.1005510">Good enough practices in scientific computing</a></p>
+<p><span class="by">Wilson and others. PLOS Computational Biology, 2017</span></p>
+<p><span lang="en">Simple habits for people who are just starting to work with data.</span> <span lang="fa">عادت‌های ساده برای کسی که تازه کار با داده رو شروع کرده.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/s41586-020-2649-2">Array programming with NumPy</a></p>
+<p><span class="by">Harris and others. Nature, 2020</span></p>
+<p><span lang="en">The library under most scientific work in Python.</span> <span lang="fa">کتابخونه‌ای که زیر بیشتر کارهای علمی توی پایتونه.</span></p></li>
+</ul>
+</section>
+<details class="more">
+<summary>
+<span lang="en">Tools, courses and a short Git tutorial</span><span lang="fa">ابزارها، دوره‌ها و آموزش کوتاه گیت</span>
+</summary>
+<div class="keep">
+<p><span lang="en">This list is in English.</span> <span lang="fa">این فهرست به انگلیسیه.</span></p>
+<ul>
+<li><em>Bioinformatics Data Skills</em> by Vince Buffalo</li>
+</ul>
+<section id="git-basic-resources" class="level3">
+<h3 data-anchor-id="git-basic-resources">Git basic resources</h3>
+<section id="books" class="level4">
+<h4 data-anchor-id="books">Books</h4>
+<ul>
+<li><a href="https://i-love-git.com/">head first git</a></li>
+</ul>
+</section>
+<section id="online-courses" class="level4">
+<h4 data-anchor-id="online-courses">Online courses</h4>
+<ul>
+<li><a href="https://rogerdudler.github.io/git-guide/">git - the simple guide - no deep shit!</a></li>
+<li><a href="https://medium.com/@jaaeehoonkim/git-tutorial-1-31d0b1db1940">Git Tutorial - Medium by Jaaeehoonkim</a></li>
+</ul>
+</section>
+</section>
+<section id="git-advanced-resources" class="level3">
+<h3 data-anchor-id="git-advanced-resources">Git advanced resources</h3>
+<section id="books-1" class="level4">
+<h4 data-anchor-id="books-1">Books</h4>
+<ul>
+<li>The best and most reliable: <a href="https://git-scm.com/book/en/v2">Free book of Pro Git</a><br>
+</li>
+<li><a href="https://happygitwithr.com/">Happy Git and GitHub for the useR</a></li>
+</ul>
+</section>
+<section id="online-courses-1" class="level4">
+<h4 data-anchor-id="online-courses-1">Online courses</h4>
+<ul>
+<li><a href="https://www.coursera.org/learn/introduction-git-github">Introduction to Git and GitHub</a> on Coursera</li>
+</ul>
+</section>
+</section>
+<section id="git-in-persian" class="level3">
+<h3 data-anchor-id="git-in-persian">Git in Persian</h3>
+<ul>
+<li><a href="https://faradars.org/courses/fvgit9609-git-github-gitlab">دوره رایگان، جذاب و خیلییی کوتاه گیت جادی تو فرادرس</a><br>
+</li>
+<li><a href="https://www.youtube.com/playlist?list=PLhpS3tgUDZcpamFNTdjXyRKzFGaBAkcLq">Milad Bahrami youtube playlist</a><br>
+</li>
+<li><a href="https://www.youtube.com/playlist?list=PLG-hncsy5aQ4keIG-pNoGj-zzU7TpFNPR">Ashkan Rahmani youtube playlist</a><br>
+</li>
+<li><a href="https://www.youtube.com/playlist?list=PL1xdRbCBrpofX93iVIkyujskR4cCy261S">Git mag youtube playlist</a><br>
+</li>
+<li><a href="https://www.youtube.com/playlist?list=PLprvbQiR3cN9M3g22ui3MiEFkqLpVubAU">Salar Hagh youtube playlist</a><br>
+</li>
+<li><a href="https://www.youtube.com/watch?v=TEx_mRpIDkA">neolearn youtube video</a><br>
+</li>
+<li><a href="https://www.youtube.com/watch?v=xDdal3QSypE">Sarvin Style Coding youtube video</a></li>
+</ul>
+</section>
+<section id="git-fast-tutorial" class="level3">
+<h3 data-anchor-id="git-fast-tutorial">Git fast tutorial</h3>
+<div style="text-align: center">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/git/git_finalfinal.jpg" class="image img-fluid figure-img" alt="A folder full of files called final, final 2 and really final" width="700"></p>
+<figcaption>Source: Google Images</figcaption>
+</figure>
+</div>
+</div>
+<section id="what-is-version-control" class="level4">
+<h4 data-anchor-id="what-is-version-control">What is Version Control?</h4>
+<p>Imagine you’re writing a research paper. You make changes, save different versions, and sometimes want to go back to previous versions. Version control is like having a time machine for your files - it helps you track changes, collaborate with others, and maintain a history of your work.</p>
+<p>Git was made by Linus Torvalds, the same person who made Linux! It is like a super-powered save system. Instead of saving files with names like <code>paper_FINAL_final_UPDATED_NEW.docx</code> or <code>proj_NEW_LASTEST.R</code>, Git keeps track of all changes automatically.</p>
+</section>
+<section id="basic-git-concepts-commands" class="level4">
+<h4 data-anchor-id="basic-git-concepts-commands">Basic Git Concepts &amp; Commands</h4>
+<ul>
+<li><p><strong>Repository (Repo)</strong>: Think of it as a project folder that Git watches. Like a photo album that keeps track of all your project’s versions. <strong>Local repo</strong> is a copy of the remote repo on your computer. <strong>Remote repo</strong> can be the version stored on GitHub or GitLab.</p></li>
+<li><p><strong>Commit</strong>: Like taking a snapshot of your work. Each commit is a saved point you can return to. Like saving a checkpoint in a video game or giving your file a name/version.</p></li>
+</ul>
+<div style="text-align: center">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/git/git-medium.png" class="image img-fluid figure-img" alt="Files move from the working folder to the staging area, the local repository and the remote repository" width="600"></p>
+<figcaption>Git in a nutshell - <a href="https://medium.com/@jaaeehoonkim/git-tutorial-1-31d0b1db1940">Source</a></figcaption>
+</figure>
+</div>
+</div>
+<ul>
+<li><strong>Branch</strong>: Like creating a parallel universe for your work. You can experiment without affecting the main project. Like writing a draft of your paper without changing the original. Also can be used to collaborate with others, simultaneously working on the same project! You can <strong>Merge</strong> your changes back to the main branch after you are done. Master/Main branch is the main branch of the repo.</li>
+</ul>
+<div style="text-align: center">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/git/git-branches-merge.png" class="image img-fluid figure-img" alt="A branch leaves the main line and is merged back into it" width="500"></p>
+<figcaption>Git Branches - <a href="https://www.nobledesktop.com/learn/git/git-branches">Source</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Start a new project (create a new repository)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the status of your files</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Add files to be saved (staging)</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add filename.txt    <span class="co"># Add specific file</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .              <span class="co"># Add all files</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Save your changes (commit)</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Description of changes"</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># See your project history</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset your branch to the latest commit. Careful: this deletes every change you have not committed</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="github-your-projects-home-on-the-internet" class="level4">
+<h4 data-anchor-id="github-your-projects-home-on-the-internet">GitHub: Your Project’s Home on the Internet</h4>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/git/github.jpg" class="img-fluid figure-img" alt="The logos of GitHub, Bitbucket and GitLab"></p>
+<figcaption>GitHub vs Bitbucket vs GitLab</figcaption>
+</figure>
+</div>
+<p>GitHub is like a social network for your code. It’s where you can store your projects online, collaborate with others and share your work with the world. GitHub has <strong>Repository Hosting</strong> - a cloud storage specifically for code, <strong>Issue Tracking</strong> - a to-do list for your project and bug reporting, <strong>Pull Requests</strong> - suggesting changes to someone else’s work or requesting changes to your own work, <strong>Code Review</strong> - peer review process for your code, and <strong>CI/CD</strong> features. Common workflows in GitHub: <strong>Fork a Repository</strong>: Like making a copy of someone else’s project. You can modify it without affecting the original. <strong>Push Changes</strong>: Like uploading your changes to GitHub. <strong>Clone a Repository</strong>: Like downloading a project to your computer.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clone a repository</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/username/repository.git</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Get updates from remote repository</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Send your changes to remote repository</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="common-scenarios-and-best-practices" class="level4">
+<h4 data-anchor-id="common-scenarios-and-best-practices">Common Scenarios and Best Practices</h4>
+<p>When working with Git, follow these key practices: write short &amp; clear commit messages to document changes, create feature branches for new work, keep your local copy updated regularly, and review changes before committing. For beginners, <strong>start with basic commands and simple projects</strong>, you can utilize visual tools like GitHub Desktop or VS Code’s Git integration but I prefer to use the command line (more straightforward), learn from mistakes. Git maintains history so you can always revert!!</p>
+<p>What usually happens daily:</p>
+<ol type="1">
+<li><p><strong>Starting a New Project</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Initial commit"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+</ol>
+<ul>
+<li><strong>Note</strong>: I prefer to initialize a new repository in GitHub with a README file and LICENSE, and then clone it to my local machine.</li>
+</ul>
+<ol start="2" type="1">
+<li><p><strong>Updating Your Work</strong></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Make changes</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Description of changes"</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<li><p><strong>Working with Branches</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">-b</span> new-branch-name</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Make changes</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Description of changes"</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout main</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge new-branch-name</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+</ol>
+<div style="text-align: center">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/git/git-bcell-r.png" class="image img-fluid figure-img" alt="Versions in Git compared with B cells that change step by step" width="500"></p>
+<figcaption>Git and B Cell Analogy!</figcaption>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="r-books-and-courses" class="level3">
+<h3 data-anchor-id="r-books-and-courses">R books and courses</h3>
+<ul>
+<li><em>R for Data Science</em> by Hadley Wickham</li>
+<li><a href="https://www.coursera.org/learn/r-programming">R Programming</a> on Coursera</li>
+</ul>
+</section>
+<section id="python-basic-resources" class="level3">
+<h3 data-anchor-id="python-basic-resources">Python basic resources</h3>
+<section id="books-2" class="level4">
+<h4 data-anchor-id="books-2">Books</h4>
+<ul>
+<li><em>Python for Biologists</em> by Martin Jones</li>
+</ul>
+</section>
+</section>
+<section id="python-advanced-resources" class="level3">
+<h3 data-anchor-id="python-advanced-resources">Python advanced resources</h3>
+<section id="online-courses-2" class="level4">
+<h4 data-anchor-id="online-courses-2">Online courses</h4>
+<ul>
+<li><a href="https://www.coursera.org/learn/python-for-applied-data-science-ai">Python for Data Science and AI</a> on Coursera</li>
+</ul>
+</section>
+</section>
+</div>
+</details>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/computer_science_fundamentals.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/computer_science_fundamentals.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

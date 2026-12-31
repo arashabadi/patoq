@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/python.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/python.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/python.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/python.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Read Python | پایتون رو بخون – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal.html">Your workbench</a></li><li class="breadcrumb-item"><a href="./python.html"><span class="chapter-title">Read Python | پایتون رو بخون</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Read Python | پایتون رو بخون</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="can-you-learn-to-read-python-in-half-an-hour-میشه-توی-نیم-ساعت-خوندن-پایتون-رو-یاد-گرفت" class="level1 opener" data-symbol="sheet"><nav class="bk-path" lang="en" dir="ltr"><b>Part 2. Your workbench</b><a href="terminal.html">The terminal</a><a href="git-github.html">Git and GitHub</a><a href="conda-docker.html">Conda and Docker</a><a href="python.html" aria-current="page">Read Python</a><a href="python-omics.html">Python for omics</a><a href="r.html">Read R</a><a href="bash-groovy.html">Read Bash and Groovy</a><a href="data-structures.html">Boxes for single-cell data</a><a href="colab.html">Google Colab</a><a href="local-llm.html">A model of your own</a></nav>
+<h1><span lang="en">Can you learn to read Python in half an hour?</span> <span lang="fa">می‌شه توی نیم ساعت خوندن پایتون رو یاد گرفت؟</span></h1>
+<p><span lang="en">To read it, yes. Nine ideas carry most of the code that AI writes for you. You need no background, and you do not have to install anything. Press a line of the code, and Mirza tells you what it does.</span> <span lang="fa">خوندنش رو آره. ۹ تا ایده، بیشتر کدی رو می‌سازن که هوش مصنوعی برات می‌نویسه. هیچ پیش‌زمینه‌ای لازم نداری و چیزی هم نصب نمی‌کنی. روی هر خط کد بزنی، میرزا می‌گه چی کار می‌کنه.</span></p>
+</section>
+<div class="scene" data-fig="py-names">
+<section id="a-name-for-a-value" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-name-for-a-value"><span lang="en">A name for a value.</span> <span lang="fa">یه اسم برای یه مقدار.</span></h2>
+<p><span lang="en">The sign <code>=</code> does not mean “is equal”. It means: put the thing on the right under the name on the left. So <code>count = count + 1</code> is not nonsense. Python first works out the right side, then keeps the answer under the old name.</span> <span lang="fa">علامت <code>=</code> یعنی «مساویه»؟ نه. یعنی چیزی رو که سمت راسته، زیر اسم سمت چپ نگه دار. پس <code>count = count + 1</code> حرف عجیبی نیست. پایتون اول سمت راست رو حساب می‌کنه، بعد جواب رو زیر همون اسم می‌ذاره.</span></p>
+<p><span lang="en">Every value has a kind, called its type. Text (<code>str</code>) stands in quotation marks. Whole numbers are <code>int</code>, numbers with a point are <code>float</code>, yes or no is <code>True</code> or <code>False</code>, and <code>None</code> means that there is nothing here.</span> <span lang="fa">هر مقدار یه نوع (type) داره. متن (<code>str</code>) بین دو تا نقل قول میاد. عدد صحیح <code>int</code> هست، عدد اعشاری <code>float</code>، بله و نه می‌شن <code>True</code> و <code>False</code>، و <code>None</code> یعنی اینجا چیزی نیست.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">The type decides what a sign does. <code>4 + 2</code> is 6, but <code>"4" + "2"</code> is the text <code>42</code>. A number that came from a file as text is one of the most common reasons why a script behaves strangely. Everything after <code>#</code> is a note for people. Python does not read it.</span> <span lang="fa">نوع مقدار تعیین می‌کنه یه علامت چی کار کنه. <code>4 + 2</code> می‌شه ۶، ولی <code>"4" + "2"</code> می‌شه متن <code>42</code>. عددی که از فایل به شکل متن اومده، یکی از رایج‌ترین دلیل‌های رفتار عجیب یه اسکریپته. هر چی بعد از <code>#</code> بیاد یادداشتی برای آدم‌هاست و پایتون نمی‌خوندش.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="a-name-for-a-value">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-name-for-a-value.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="a-name-for-a-value.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>gene <span class="op">=</span> <span class="st">"CD3E"</span>          <span class="co"># text stands between quotes</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">42</span>             <span class="co"># a whole number</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>share <span class="op">=</span> <span class="fl">0.15</span>           <span class="co"># a number with a point</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>found <span class="op">=</span> <span class="va">True</span>           <span class="co"># yes or no</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>note <span class="op">=</span> <span class="va">None</span>            <span class="co"># nothing here yet</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> count <span class="op">+</span> <span class="dv">1</span>      <span class="co"># take the old value, add one, keep it under the same name</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gene, count)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>gene<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>count<span class="sc">}</span><span class="ss"> molecules, </span><span class="sc">{</span>share<span class="sc">:.0%}</span><span class="ss"> of the cell"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># The same sign does another job when the kind of value changes</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">4</span> <span class="op">+</span> <span class="dv">2</span>, <span class="st">"4"</span> <span class="op">+</span> <span class="st">"2"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(count), <span class="bu">type</span>(<span class="st">"42"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>CD3E 43</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>CD3E: 43 molecules, 15% of the cell</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>6 42</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>&lt;class 'int'&gt; &lt;class 'str'&gt;</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-a-name-for-a-value" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-a-name-for-a-value" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="py-lists">
+<section id="many-in-a-row" class="level2 step" data-v="0">
+<h2 data-anchor-id="many-in-a-row"><span lang="en">Many things in a row.</span> <span lang="fa">چند تا چیز پشت سر هم.</span></h2>
+<p><span lang="en">Square brackets make a list. To take one thing out, write its place in brackets. Python counts from 0, so <code>genes[0]</code> is the first one. <code>genes[-1]</code> is the last one.</span> <span lang="fa">کروشه یه فهرست (list) می‌سازه. برای برداشتن یه چیز، جاش رو توی کروشه بنویس. پایتون از صفر می‌شمره، پس <code>genes[0]</code> اولیه و <code>genes[-1]</code> آخری.</span></p>
+<p><span lang="en"><code>genes[1:3]</code> takes a slice: from place 1 up to place 3, without place 3 itself. That looks odd and is practical, because 3 minus 1 tells you how many you get.</span> <span lang="fa"><code>genes[1:3]</code> یه برش می‌زنه: از جای ۱ تا جای ۳، بدون خود ۳. عجیبه ولی به درد می‌خوره، چون ۳ منهای ۱ می‌گه چند تا گیرت میاد.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">In biology this is a famous trap. A <a href="https://genome.ucsc.edu/FAQ/FAQformat.html#format1">BED file</a> counts like Python: from 0, without the end. A GTF file counts from 1, with the end. The same three letters are 3 to 6 in one and 4 to 6 in the other. If AI joins two such files, look for the <code>- 1</code>.</span> <span lang="fa">توی زیست‌شناسی این یه تله معروفه. <a href="https://genome.ucsc.edu/FAQ/FAQformat.html#format1">فایل BED</a> مثل پایتون می‌شمره: از صفر و بدون آخری. فایل GTF از یک می‌شمره و آخری رو هم حساب می‌کنه. همون سه حرف توی یکی ۳ تا ۶ هست و توی اون یکی ۴ تا ۶. اگه هوش مصنوعی دو تا از این فایل‌ها رو به هم وصل کرد، دنبال <code>- 1</code> بگرد.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="many-in-a-row">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>many-in-a-row.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="many-in-a-row.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>genes <span class="op">=</span> [<span class="st">"CD3E"</span>, <span class="st">"MS4A1"</span>, <span class="st">"LYZ"</span>, <span class="st">"NKG7"</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(genes[<span class="dv">0</span>], genes[<span class="op">-</span><span class="dv">1</span>])     <span class="co"># the first one has the number 0</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(genes[<span class="dv">1</span>:<span class="dv">3</span>])              <span class="co"># from number 1 up to, but not with, number 3</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>genes.append(<span class="st">"GNLY"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(genes), <span class="st">"genes"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># A text is a row of letters, and the same rules hold</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>dna <span class="op">=</span> <span class="st">"ATGGCCTAA"</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dna[<span class="dv">0</span>:<span class="dv">3</span>], dna.count(<span class="st">"G"</span>))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># The second codon. A BED file counts like Python. A GTF file counts from 1 and includes the end</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>bed_start, bed_end <span class="op">=</span> <span class="dv">3</span>, <span class="dv">6</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>gtf_start, gtf_end <span class="op">=</span> <span class="dv">4</span>, <span class="dv">6</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dna[bed_start:bed_end], dna[gtf_start <span class="op">-</span> <span class="dv">1</span>:gtf_end])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>CD3E NKG7</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>['MS4A1', 'LYZ']</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>5 genes</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>ATG 2</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>GCC GCC</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-many-in-a-row" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-many-in-a-row" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="py-dict">
+<section id="a-word-and-its-meaning" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-word-and-its-meaning"><span lang="en">A word and its meaning.</span> <span lang="fa">یه کلمه و معنیش.</span></h2>
+<p><span lang="en">Curly braces with colons make a dictionary: a word on the left, its meaning on the right. You ask with the word, not with a place. <code>marker["CD3E"]</code> gives you <code>T cell</code>.</span> <span lang="fa">آکولاد با دو نقطه یه دیکشنری (dictionary) می‌سازه: کلمه سمت چپ، معنیش سمت راست. با خود کلمه می‌پرسی، نه با جاش. <code>marker["CD3E"]</code> بهت می‌گه <code>T cell</code>.</span></p>
+<p><span lang="en">You meet it everywhere: the settings of a tool, the colours of a plot, the names that turn cluster 3 into “B cell”.</span> <span lang="fa">همه‌جا بهش برمی‌خوری: تنظیم‌های یه ابزار، رنگ‌های یه نمودار، اسم‌هایی که خوشه ۳ رو می‌کنن «سلول B».</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Ask for a word that is not there and Python stops with a <code>KeyError</code>. <code>.get(word, "unknown")</code> does not stop; it gives you the second thing. That is friendly and dangerous: a misspelled gene then quietly becomes “unknown”. When you see <code>.get</code> in an analysis, ask how many were not found.</span> <span lang="fa">اگه کلمه‌ای رو بپرسی که نیست، پایتون با <code>KeyError</code> می‌ایسته. <code>.get(word, "unknown")</code> نمی‌ایسته و چیز دوم رو می‌ده. هم مهربونه هم خطرناک: ژنی که اسمش غلط نوشته شده بی‌صدا می‌شه «unknown». هر جا توی تحلیل <code>.get</code> دیدی، بپرس چند تا پیدا نشدن.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="a-word-and-its-meaning">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-word-and-its-meaning.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="a-word-and-its-meaning.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>marker <span class="op">=</span> {<span class="st">"CD3E"</span>: <span class="st">"T cell"</span>, <span class="st">"MS4A1"</span>: <span class="st">"B cell"</span>, <span class="st">"LYZ"</span>: <span class="st">"monocyte"</span>}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(marker[<span class="st">"CD3E"</span>])</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>marker[<span class="st">"NKG7"</span>] <span class="op">=</span> <span class="st">"NK cell"</span>                 <span class="co"># a new word, or a new meaning for an old one</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"ACTB"</span> <span class="kw">in</span> marker)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(marker.get(<span class="st">"ACTB"</span>, <span class="st">"not a marker"</span>))  <span class="co"># a word that may be missing</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> gene, cell <span class="kw">in</span> marker.items():</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(gene, <span class="st">"-&gt;"</span>, cell)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>T cell</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>False</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>not a marker</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>CD3E -&gt; T cell</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>MS4A1 -&gt; B cell</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>LYZ -&gt; monocyte</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>NKG7 -&gt; NK cell</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-a-word-and-its-meaning" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-a-word-and-its-meaning" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="py-loop">
+<section id="again-and-only-if" class="level2 step" data-v="0">
+<h2 data-anchor-id="again-and-only-if"><span lang="en">Again, and only if.</span> <span lang="fa">دوباره، و فقط اگه.</span></h2>
+<p><span lang="en"><code>for name in names:</code> means: do the following once for each. The lines that belong to it are moved to the right. This space is not decoration. In Python it is the grammar: move a line back to the left, and it runs only once, at the end.</span> <span lang="fa"><code>for name in names:</code> یعنی کارهای بعدی رو برای هرکدوم یه بار انجام بده. خط‌هایی که مال اونن کمی می‌رن سمت راست. این فاصله تزئینی نیست. توی پایتون خود دستور زبانه: خط رو برگردون سمت چپ، فقط یه بار، آخر کار اجرا می‌شه.</span></p>
+<p><span lang="en"><code>if</code> asks a question, and <code>else</code> is for everybody who said no. <code>==</code> asks “are they equal?”, and a single <code>=</code> gives a name.</span> <span lang="fa"><code>if</code> یه سوال می‌پرسه و <code>else</code> مال اوناییه که گفتن نه. <code>==</code> می‌پرسه «برابرن؟» و یه <code>=</code> تنها اسم می‌ذاره.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">AI likes to write such a loop in one line: <code>[name for name, n in counts.items() if n &gt;= 500]</code>. Read it from the middle: for each one, if it passes, keep the name. The number 500 is a decision about your data. Who made it, and what did it throw away?</span> <span lang="fa">هوش مصنوعی دوست داره چنین حلقه‌ای رو توی یه خط بنویسه: <code>[name for name, n in counts.items() if n &gt;= 500]</code>. از وسط بخونش: برای هرکدوم، اگه قبول شد، اسمش رو نگه دار. عدد ۵۰۰ یه تصمیم درباره داده توئه. کی گرفتتش و چی رو دور ریخت؟</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="again-and-only-if">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>again-and-only-if.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="again-and-only-if.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>genes_seen <span class="op">=</span> {<span class="st">"cell_1"</span>: <span class="dv">812</span>, <span class="st">"cell_2"</span>: <span class="dv">95</span>, <span class="st">"cell_3"</span>: <span class="dv">1540</span>}</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>kept <span class="op">=</span> []</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, n <span class="kw">in</span> genes_seen.items():</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&gt;=</span> <span class="dv">500</span>:</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        kept.append(name)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"leave out"</span>, name, <span class="st">"with"</span>, n, <span class="st">"genes"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"kept:"</span>, kept)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># The same loop in one line. Agents write it like this</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>short <span class="op">=</span> [name <span class="cf">for</span> name, n <span class="kw">in</span> genes_seen.items() <span class="cf">if</span> n <span class="op">&gt;=</span> <span class="dv">500</span>]</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> short <span class="op">==</span> kept</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the same:"</span>, short)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>leave out cell_2 with 95 genes</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>kept: ['cell_1', 'cell_3']</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>the same: ['cell_1', 'cell_3']</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-again-and-only-if" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-again-and-only-if" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="py-function">
+<section id="a-recipe-with-a-name" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-recipe-with-a-name"><span lang="en">A recipe with a name.</span> <span lang="fa">یه دستور پخت با اسم.</span></h2>
+<p><span lang="en"><code>def</code> writes a recipe and does not cook. Nothing happens until somebody calls it with brackets: <code>per_10k(10, 5_000)</code>. The things in the brackets get the names from the first line. <code>digits=1</code> is a default: it counts if you say nothing.</span> <span lang="fa"><code>def</code> دستور پخت رو می‌نویسه، ولی نمی‌پزه. تا کسی با پرانتز صداش نکنه خبری نیست: <code>per_10k(10, 5_000)</code>. چیزهای توی پرانتز، اسم‌های خط اول رو می‌گیرن. <code>digits=1</code> مقدار پیش‌فرضه: اگه چیزی نگی همون حساب می‌شه.</span></p>
+<p><span lang="en"><code>return</code> hands the answer back. A function without it does its work and tells nobody; you get <code>None</code>.</span> <span lang="fa"><code>return</code> جواب رو پس می‌ده. تابعی (function) که نداشته باشدش کارش رو می‌کنه و به کسی نمی‌گه؛ تو <code>None</code> می‌گیری.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Names inside a function live only there. That is a gift: you can read one function alone. Begin an unknown script at the bottom, where the functions are called, and go up only to those you need. Look at the defaults first. Many wrong results are a default that did not fit the data.</span> <span lang="fa">اسم‌های داخل یه تابع فقط همون‌جا زنده‌ان. این یه هدیه‌ست: می‌تونی یه تابع رو تنهایی بخونی. اسکریپت ناآشنا رو از پایین شروع کن، جایی که تابع‌ها صدا زده می‌شن، و فقط سراغ اونایی برو که لازم داری. اول پیش‌فرض‌ها رو ببین. خیلی از نتیجه‌های غلط، پیش‌فرضی‌ان که به داده نمی‌خورده.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="a-recipe-with-a-name">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-recipe-with-a-name.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="a-recipe-with-a-name.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> per_10k(count, total, digits<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""How many of every 10,000 molecules?"""</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    share <span class="op">=</span> count <span class="op">/</span> total</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">round</span>(share <span class="op">*</span> <span class="dv">10_000</span>, digits)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(per_10k(<span class="dv">10</span>, <span class="dv">5_000</span>))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(per_10k(<span class="dv">40</span>, <span class="dv">20_000</span>))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(per_10k(total<span class="op">=</span><span class="dv">20_000</span>, count<span class="op">=</span><span class="dv">41</span>, digits<span class="op">=</span><span class="dv">2</span>))   <span class="co"># with names, the order is free</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> forgetful(count, total):</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    count <span class="op">/</span> total                                  <span class="co"># it calculates and tells nobody</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(forgetful(<span class="dv">10</span>, <span class="dv">5_000</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>20.0</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>20.0</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>20.5</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>None</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-a-recipe-with-a-name" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-a-recipe-with-a-name" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="py-dot">
+<section id="the-dot" class="level2 step" data-v="0">
+<h2 data-anchor-id="the-dot"><span lang="en">What does the dot mean?</span> <span lang="fa">نقطه یعنی چی؟</span></h2>
+<p><span lang="en"><code>import numpy as np</code> fetches a box of tools and gives it a short name. The dot then says “from”: <code>np.log2</code> is the log2 from that box. After a value, the dot asks for something that belongs to it: <code>counts.mean()</code>.</span> <span lang="fa"><code>import numpy as np</code> یه جعبه ابزار میاره و اسم کوتاهی روش می‌ذاره. بعد نقطه یعنی «از»: <code>np.log2</code> یعنی log2 از اون جعبه. بعد از یه مقدار، نقطه چیزی رو می‌خواد که مال خودشه: <code>counts.mean()</code>.</span></p>
+<p><span lang="en">Brackets show the difference. <code>counts.shape</code> has none: it is something the array knows. <code>counts.mean()</code> has them: it is something the array does.</span> <span lang="fa">فرقشون توی پرانتزه. <code>counts.shape</code> نداره: چیزیه که آرایه می‌دونه. <code>counts.mean()</code> داره: کاریه که آرایه می‌کنه.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Long chains look frightening and are only a queue. Read <code>np.log2(counts).sum()</code> from left to right: take the logarithm, then add up. Three short names are nearly everywhere in omics: <code>np</code> for numbers, <code>pd</code> for tables, <code>sc</code> for single cells.</span> <span lang="fa">زنجیره‌های بلند ترسناکن ولی فقط یه صفن. <code>np.log2(counts).sum()</code> رو از چپ به راست بخون: لگاریتم بگیر، بعد جمع بزن. سه تا اسم کوتاه توی اومیکس تقریبا همه‌جا هست: <code>np</code> برای عددها، <code>pd</code> برای جدول‌ها و <code>sc</code> برای تک‌سلولی.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="the-dot">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>the-dot.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="the-dot.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>])</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counts <span class="op">*</span> <span class="dv">10</span>)                    <span class="co"># an array does the work for every number at once</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counts.shape, counts.mean())    <span class="co"># shape is something it knows, mean() something it does</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># A chain is read from left to right</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.log2(counts).<span class="bu">sum</span>(), math.log2(<span class="dv">8</span>))</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Counter(<span class="st">"GATTACA"</span>).most_common(<span class="dv">1</span>))</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"  cd3e, lyz "</span>.strip().upper().split(<span class="st">", "</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>[10 20 40 80]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>(4,) 3.75</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>6.0 3.0</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>[('A', 3)]</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>['CD3E', 'LYZ']</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-the-dot" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-the-dot" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="py-table">
+<section id="a-table" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-table"><span lang="en">A table, like the one in Excel.</span> <span lang="fa">یه جدول، مثل همون اکسل.</span></h2>
+<p><span lang="en"><a href="https://pandas.pydata.org/docs/user_guide/10min.html">pandas</a> keeps a table, called a DataFrame. <code>cells["genes"]</code> is one column. <code>cells["genes"] &gt; 500</code> asks every row and gives a column of yes and no. Put that column back into the brackets, and only the rows with yes stay.</span> <span lang="fa"><a href="https://pandas.pydata.org/docs/user_guide/10min.html">پانداس (pandas)</a> جدول رو نگه می‌داره که بهش می‌گن DataFrame. <code>cells["genes"]</code> یه ستونه. <code>cells["genes"] &gt; 500</code> از هر سطر می‌پرسه و یه ستون بله و نه می‌ده. همون ستون رو بذار توی کروشه، فقط سطرهای بله می‌مونن.</span></p>
+<p><span lang="en"><code>&amp;</code> means “and”, <code>|</code> means “or”, and each question needs its own brackets.</span> <span lang="fa"><code>&amp;</code> یعنی «و»، <code>|</code> یعنی «یا»، و هر سوال پرانتز خودش رو می‌خواد.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en"><code>groupby("donor")</code> makes one pile for each donor, and what follows is done for each pile. Most analyses are only this: choose rows, make piles, take a number from each. After every filter, print how many rows are left. AI rarely does that by itself.</span> <span lang="fa"><code>groupby("donor")</code> برای هر اهداکننده یه کپه درست می‌کنه و کار بعدی برای هر کپه انجام می‌شه. بیشتر تحلیل‌ها فقط همینن: سطر انتخاب کن، کپه درست کن، از هر کپه یه عدد بگیر. بعد از هر صافی، تعداد سطرهای مونده رو چاپ کن. هوش مصنوعی خودش کم این کار رو می‌کنه.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="a-table">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-table.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="a-table.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cell"</span>:  [<span class="st">"c1"</span>, <span class="st">"c2"</span>, <span class="st">"c3"</span>, <span class="st">"c4"</span>],</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"donor"</span>: [<span class="st">"A"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"B"</span>],</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"genes"</span>: [<span class="dv">2100</span>, <span class="dv">340</span>, <span class="dv">1800</span>, <span class="dv">2600</span>],</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mito"</span>:  [<span class="fl">0.04</span>, <span class="fl">0.31</span>, <span class="fl">0.06</span>, <span class="fl">0.05</span>],</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cells.shape, <span class="bu">list</span>(cells.columns))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>good <span class="op">=</span> (cells[<span class="st">"genes"</span>] <span class="op">&gt;</span> <span class="dv">500</span>) <span class="op">&amp;</span> (cells[<span class="st">"mito"</span>] <span class="op">&lt;</span> <span class="fl">0.20</span>)      <span class="co"># one yes or no for each row</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(good.tolist())</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cells[good])</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cells[good].groupby(<span class="st">"donor"</span>)[<span class="st">"genes"</span>].mean())</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"lost:"</span>, <span class="bu">len</span>(cells) <span class="op">-</span> good.<span class="bu">sum</span>(), <span class="st">"of"</span>, <span class="bu">len</span>(cells))   <span class="co"># always look at what a filter drops</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>(4, 4) ['cell', 'donor', 'genes', 'mito']</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>[True, False, True, True]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  cell donor  genes  mito</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>0   c1     A   2100  0.04</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>2   c3     B   1800  0.06</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>3   c4     B   2600  0.05</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>donor</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>A    2100.0</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>B    2200.0</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>Name: genes, dtype: float64</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>lost: 1 of 4</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-a-table" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-a-table" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="py-error">
+<section id="read-the-error-from-below" class="level2 step" data-v="0">
+<h2 data-anchor-id="read-the-error-from-below"><span lang="en">Read an error from below.</span> <span lang="fa">خطا رو از پایین بخون.</span></h2>
+<p><span lang="en">When Python stops, it prints a long text called a traceback. Read the last line first: it says what is wrong. Then go up to the lowest line that is your own file: it says where. The rest is the way that led there.</span> <span lang="fa">وقتی پایتون می‌ایسته، یه متن بلند چاپ می‌کنه که بهش می‌گن traceback. اول خط آخر رو بخون: می‌گه چی خرابه. بعد برو بالا تا پایین‌ترین خطی که از فایل خودته: می‌گه کجا. بقیه‌اش راهیه که به اونجا رسیده.</span></p>
+<p><span lang="en">Four names cover most days. <code>KeyError</code>: this word or column is not there. <code>TypeError</code>: the wrong kind of value, often text instead of a number. <code>NameError</code>: nobody has given this name yet. <code>IndexError</code>: the list is shorter than you think.</span> <span lang="fa">چهار تا اسم بیشتر روزها کافیه. <code>KeyError</code>: این کلمه یا ستون نیست. <code>TypeError</code>: نوع مقدار اشتباهه، خیلی وقت‌ها متن به‌جای عدد. <code>NameError</code>: هنوز کسی این اسم رو نذاشته. <code>IndexError</code>: فهرست از چیزی که فکر می‌کنی کوتاه‌تره.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">An error is the friendly case, because it stops you. Be careful with <code>try:</code> and <code>except: pass</code>. They tell Python to say nothing and go on. If AI “repaired” an error in this way, the error is still there. You only stopped hearing it.</span> <span lang="fa">خطا حالت مهربونشه، چون جلوت رو می‌گیره. مواظب <code>try:</code> و <code>except: pass</code> باش. به پایتون می‌گن هیچی نگو و برو جلو. اگه هوش مصنوعی خطا رو این‌جوری «درست» کرد، خطا هنوز هست. تو فقط دیگه صداش رو نمی‌شنوی.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="read-the-error-from-below">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>read-the-error-from-below.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="read-the-error-from-below.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mean_count(table, gene):</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    values <span class="op">=</span> table[gene]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(values) <span class="op">/</span> <span class="bu">len</span>(values)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> {<span class="st">"CD3E"</span>: [<span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">5</span>], <span class="st">"LYZ"</span>: [<span class="dv">9</span>, <span class="st">"8"</span>, <span class="dv">7</span>], <span class="st">"GNLY"</span>: []}</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> gene <span class="kw">in</span> [<span class="st">"CD3E"</span>, <span class="st">"cd3e"</span>, <span class="st">"LYZ"</span>, <span class="st">"GNLY"</span>]:</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(gene, <span class="st">"-&gt;"</span>, <span class="bu">round</span>(mean_count(table, gene), <span class="dv">2</span>))</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> error:                     <span class="co"># only to show them all. In real work, let it stop</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(gene, <span class="st">"-&gt;"</span>, <span class="bu">type</span>(error).<span class="va">__name__</span> <span class="op">+</span> <span class="st">":"</span>, error)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>CD3E -&gt; 2.67</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>cd3e -&gt; KeyError: 'cd3e'</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>LYZ -&gt; TypeError: unsupported operand type(s) for +: 'int' and 'str'</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>GNLY -&gt; ZeroDivisionError: division by zero</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-read-the-error-from-below" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-read-the-error-from-below" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="py-agent">
+<section id="read-what-an-agent-wrote" class="level2 step" data-v="0">
+<h2 data-anchor-id="read-what-an-agent-wrote"><span lang="en">Now read what AI wrote.</span> <span lang="fa">حالا کدی رو بخون که هوش مصنوعی نوشته.</span></h2>
+<p><span lang="en">The question was: do treated mice have more LYZ? The script runs, there is no error, and it prints 7.75 against 5.25. Would you believe it?</span> <span lang="fa">سوال این بود: موش‌های دارو گرفته LYZ بیشتری دارن؟ اسکریپت اجرا می‌شه، خطایی هم نیست و چاپ می‌کنه ۷٫۷۵ در برابر ۵٫۲۵. باورش می‌کنی؟</span></p>
+<p><span lang="en">Three questions find most problems. What is one row? Here it is a cell, not a mouse. What was thrown away or joined? And which number would have to change to change my mind?</span> <span lang="fa">سه تا سوال بیشتر مشکل‌ها رو پیدا می‌کنه. هر سطر چیه؟ اینجا سلوله، نه موش. چی دور ریخته شده یا به هم وصل شده؟ و کدوم عدد باید عوض بشه تا نظر من عوض بشه؟</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Mouse m1 gave six of the eight treated cells. One mean for each mouse says 9.67 for m1 and 2.00 for m2. The mean of the mice is 5.83, close to the control, and the two treated mice do not agree at all. The code was correct Python. It answered another question.</span> <span lang="fa">موش m1 شش تا از هشت سلول گروه دارو رو داده. میانگین هر موش می‌گه ۹٫۶۷ برای m1 و ۲٫۰۰ برای m2. میانگین موش‌ها ۵٫۸۳ می‌شه، نزدیک گروه شاهد، و دو تا موش دارو گرفته اصلا با هم نمی‌خونن. کد، پایتون درستی بود. فقط به یه سوال دیگه جواب داد.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="read-what-an-agent-wrote">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>read-what-an-agent-wrote.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb17" data-filename="read-what-an-agent-wrote.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mouse"</span>: [<span class="st">"m1"</span>] <span class="op">*</span> <span class="dv">6</span> <span class="op">+</span> [<span class="st">"m2"</span>] <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> [<span class="st">"m3"</span>] <span class="op">*</span> <span class="dv">4</span> <span class="op">+</span> [<span class="st">"m4"</span>] <span class="op">*</span> <span class="dv">4</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"group"</span>: [<span class="st">"treated"</span>] <span class="op">*</span> <span class="dv">8</span> <span class="op">+</span> [<span class="st">"control"</span>] <span class="op">*</span> <span class="dv">8</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lyz"</span>:   [<span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">11</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">5</span>],</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="co"># What the agent wrote: the mean of all cells in each group</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cells.groupby(<span class="st">"group"</span>)[<span class="st">"lyz"</span>].mean())</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="co"># What we asked: do treated MICE have more? One number for each mouse first</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>mice <span class="op">=</span> cells.groupby([<span class="st">"group"</span>, <span class="st">"mouse"</span>])[<span class="st">"lyz"</span>].mean()</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mice.<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mice.groupby(<span class="st">"group"</span>).mean().<span class="bu">round</span>(<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>group</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>control    5.25</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>treated    7.75</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>Name: lyz, dtype: float64</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>group    mouse</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>control  m3       5.00</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>         m4       5.50</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>treated  m1       9.67</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>         m2       2.00</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>Name: lyz, dtype: float64</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>group</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>control    5.25</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>treated    5.83</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>Name: lyz, dtype: float64</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-read-what-an-agent-wrote" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb#scrollTo=section-read-what-an-agent-wrote" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Make the mitochondria limit stricter: 0.05 instead of 0.20.</strong></span> <span lang="fa"><strong>حد میتوکندری رو سخت‌تر کن: ۰٫۰۵ به‌جای ۰٫۲۰.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-table.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb19" data-filename="a-table.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>- (cells["mito"] &lt; 0.20)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>+ (cells["mito"] &lt; 0.05)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Three of four cells are gone, and donor B has none left. The table with the means looks as tidy as before.</span> <span lang="fa">سه تا از چهار سلول رفتن و از اهداکننده B هیچی نمونده. جدول میانگین‌ها به همون مرتبی قبله.</span></p>
+<p><span class="why" lang="en">A limit from a paper is not a law of nature. AI copies such numbers from other studies, so look at what yours throws away.</span> <span class="why" lang="fa">عدد یه مقاله، قانون طبیعت نیست. هوش مصنوعی این عددها رو از مطالعه‌های دیگه برمی‌داره، پس ببین مال تو چی رو دور می‌ریزه.</span></p></li>
+<li><p><span lang="en"><strong>Let the second treated mouse agree: 9 and 9 instead of 2 and 2.</strong></span> <span lang="fa"><strong>بذار موش دوم هم موافق باشه: ۹ و ۹ به‌جای ۲ و ۲.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>read-what-an-agent-wrote.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb20" data-filename="read-what-an-agent-wrote.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>- 9, 10, 9, 11, 10, 9, 2, 2,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>+ 9, 10, 9, 11, 10, 9, 9, 9,</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Now m1 is 9.67 and m2 is 9.00. The mean of the cells is 9.50 and the mean of the mice 9.33, both against 5.25.</span> <span lang="fa">حالا m1 می‌شه ۹٫۶۷ و m2 می‌شه ۹٫۰۰. میانگین سلول‌ها ۹٫۵۰ و میانگین موش‌ها ۹٫۳۳، هر دو در برابر ۵٫۲۵.</span></p>
+<p><span class="why" lang="en">When both ways agree, you may trust the result more. Ask the AI for the second way, not for a longer explanation of the first.</span> <span class="why" lang="fa">وقتی دو راه به یه جا می‌رسن، بیشتر می‌تونی به نتیجه اعتماد کنی. از هوش مصنوعی راه دوم رو بخواه، نه توضیح بلندتر راه اول.</span></p></li>
+<li><p><span lang="en"><strong>Give the forgetful function a return.</strong></span> <span lang="fa"><strong>به تابع فراموش‌کار یه return بده.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-recipe-with-a-name.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb21" data-filename="a-recipe-with-a-name.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>-     count / total  </span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>+     return count / total  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">It prints 0.002 instead of None.</span> <span lang="fa">به‌جای None چاپ می‌کنه ۰٫۰۰۲.</span></p>
+<p><span class="why" lang="en">One missing word, and a whole column can be empty. If None or NaN appears in a result, look for the function that forgot to answer.</span> <span class="why" lang="fa">یه کلمه جا افتاده و ممکنه یه ستون کامل خالی بمونه. اگه None یا NaN دیدی، دنبال تابعی بگرد که یادش رفته جواب بده.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/python.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/4-python/code"><code>4-python/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13, NumPy 2.4, pandas 2.3.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/python.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/4-python/code"><code>4-python/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13، NumPy 2.4، pandas 2.3.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Ask an AI for ten lines of Python that count how often each letter occurs in a DNA text. Before you run it, say aloud what each line does. Then ask it what happens with small letters and with N. Was that in the code?</span> <span lang="fa">از هوش مصنوعی ده خط پایتون بخواه که بشمره هر حرف چند بار توی یه متن دی‌ان‌ای اومده. قبل از اجرا، بلند بگو هر خط چی کار می‌کنه. بعد بپرس با حرف کوچیک و با N چی می‌شه. توی کد بود؟</span></p>
+<p><span lang="en">Ready for more? <a href="./python-omics.html">Python for omics tables</a> reads a real single-cell script line by line.</span> <span lang="fa">آماده‌ای بیشتر بخونی؟ <a href="./python-omics.html">پایتون برای جدول‌های اومیکس</a> یه اسکریپت واقعی تک‌سلولی رو خط به خط می‌خونه.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://docs.python.org/3/tutorial/">The Python Tutorial</a></p>
+<p><span class="by">Python documentation</span></p>
+<p><span lang="en">The official one. Chapters 3 to 5 are this page, slower and complete.</span> <span lang="fa">آموزش رسمی. فصل‌های ۳ تا ۵ همین صفحه‌ان، آروم‌تر و کامل.</span></p></li>
+<li><p><a href="https://swcarpentry.github.io/python-novice-gapminder/">Plotting and Programming in Python</a></p>
+<p><span class="by">Software Carpentry</span></p>
+<p><span lang="en">A free one-day course that begins with data.</span> <span lang="fa">یه دوره رایگان یک‌روزه که از داده شروع می‌کنه.</span></p></li>
+<li><p><a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a></p>
+<p><span class="by">pandas documentation</span></p>
+<p><span lang="en">Tables, with everything you will meet first.</span> <span lang="fa">جدول‌ها، با هر چیزی که اول بهش برمی‌خوری.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/code-figures.js" defer=""></script><script src="../assets/code-traces.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/python.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/python.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

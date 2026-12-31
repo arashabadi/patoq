@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/single-cell.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/single-cell.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/single-cell.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/single-cell.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Single cells | سلول به سلول – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./omics-data.html">Fields</a></li><li class="breadcrumb-item"><a href="./single-cell.html"><span class="chapter-title">Single cells | سلول به سلول</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Single cells | سلول به سلول</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="ten-thousand-cells-went-in.-which-numbers-can-you-believe-ده-هزار-سلول-رفتن-تو.-کدوم-عددها-رو-میشه-باور-کرد" class="level1 opener" data-symbol="tablet"><nav class="bk-path" lang="en" dir="ltr"><b>Part 4. Fields</b><a href="omics-data.html">Counting molecules</a><a href="single-cell.html" aria-current="page">Single cells</a><a href="spatial-intro.html">Spatial biology</a><a href="spatial-python.html">Inside a tissue</a><a href="spatial-omics.html">Every layer in its place</a><a href="modeling-simulation.html">Models</a><a href="specialized-topics.html">Designing life</a></nav>
+<h1><span lang="en">Ten thousand cells went in. Which numbers can you believe?</span> <span lang="fa">ده هزار سلول رفتن تو. کدوم عددها رو می‌شه باور کرد؟</span></h1>
+<p><span lang="en">This is the whole road of a single-cell study, from the drop to the last figure. At every stop we ask one thing: what could look like biology here, and is not? A little <a href="./python.html">Python</a> helps. The boxes that hold the data have <a href="./data-structures.html">a lesson of their own</a>.</span> <span lang="fa">این کل راه یه مطالعه تک‌سلولیه، از قطره تا آخرین شکل. توی هر ایستگاه یه چیز می‌پرسیم: اینجا چی ممکنه شبیه زیست‌شناسی باشه، ولی نباشه؟ یه کم <a href="./python.html">پایتون</a> کمکت می‌کنه. جعبه‌هایی که داده توشون می‌ره <a href="./data-structures.html">درس خودشون</a> رو دارن.</span></p>
+</section>
+<div class="scene" data-fig="cell-umi">
+<section id="one-cell-one-drop" class="level2 step" data-v="0">
+<h2 data-anchor-id="one-cell-one-drop"><span lang="en">One cell, one drop.</span> <span lang="fa">یه سلول، یه قطره.</span></h2>
+<p><span lang="en">Think of a post office on a busy day. Thousands of parcels, all thrown onto one belt. That works only because every parcel has a label.</span> <span lang="fa">یه اداره پست شلوغ رو تصور کن. هزار تا بسته روی یه نوار. این فقط وقتی کار می‌کنه که هر بسته برچسب داشته باشه.</span></p>
+<p><span lang="en">In the <a href="https://doi.org/10.1016/j.cell.2015.05.002">droplet method</a> a small machine closes each cell into its own drop of water in oil, together with a bead. The bead carries thousands of short DNA labels. They all share one word, the barcode of this drop. So everything that is caught here says: I come from drop AAC.</span> <span lang="fa">توی <a href="https://doi.org/10.1016/j.cell.2015.05.002">روش قطره‌ای</a> یه دستگاه کوچیک هر سلول رو توی قطره آب خودش، وسط روغن، با یه دونه (bead) زندانی می‌کنه. روی دونه هزارها برچسب کوتاه DNA هست. همشون یه کلمه مشترک دارن، بارکد همین قطره. پس هر چیزی که اینجا گیر بیفته می‌گه: من مال قطره AAC هستم.</span></p>
+</section>
+<div class="step" data-v="0.48">
+<p><span lang="en">After that all drops are broken and read together. The barcode sorts them again, cell by cell.</span> <span lang="fa">بعد همه قطره‌ها رو می‌شکنن و یه‌جا می‌خونن. بارکد دوباره سلول به سلول جداشون می‌کنه.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">To have enough to read, the machine copies every molecule many times. Some are copied more often than others, only by luck. The second label, the UMI, was put on before the copying. Same cell, same gene, same UMI: that is one molecule, seen again. Count it once.</span> <span lang="fa">برای اینکه چیزی برای خوندن باشه، دستگاه هر مولکول رو بارها کپی می‌کنه. بعضی‌ها فقط از روی شانس بیشتر کپی می‌شن. برچسب دوم، یعنی UMI، قبل از کپی چسبیده. همون سلول، همون ژن، همون UMI: یعنی یه مولکول که دوباره دیدیش. یه بار بشمارش.</span></p>
+<p><span lang="en">There are other roads too. In a plate each cell has its own small well: few cells, but the whole length of each RNA. In <a href="https://doi.org/10.1126/science.aam8940">split and pool</a> the cells are mixed and labelled again and again, without any drops. And when a tissue is frozen or hard to take apart, people read only the nuclei. The later steps are nearly the same, but nuclei hold more unfinished RNA, so say which one you used.</span> <span lang="fa">راه‌های دیگه هم هست. توی پلیت هر سلول چاهک خودش رو داره: سلول کمتر، ولی کل طول هر RNA. توی روش <a href="https://doi.org/10.1126/science.aam8940">تقسیم و مخلوط</a> سلول‌ها چند بار قاطی می‌شن و برچسب می‌خورن، بدون قطره. و وقتی بافت یخ زده‌ست یا سخت از هم باز می‌شه، فقط هسته‌ها رو می‌خونن. قدم‌های بعدی تقریبا همونه، ولی هسته RNA نیمه‌کاره بیشتری داره، پس بگو کدوم رو استفاده کردی.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="one-cell-one-drop">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>one-cell-one-drop.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="one-cell-one-drop.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Each read carries three labels: the drop, the molecule, the gene</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>reads <span class="op">=</span> [(<span class="st">"AAC"</span>, <span class="st">"u1"</span>, <span class="st">"CD3E"</span>), (<span class="st">"AAC"</span>, <span class="st">"u1"</span>, <span class="st">"CD3E"</span>), (<span class="st">"AAC"</span>, <span class="st">"u1"</span>, <span class="st">"CD3E"</span>),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"AAC"</span>, <span class="st">"u2"</span>, <span class="st">"CD3E"</span>), (<span class="st">"AAC"</span>, <span class="st">"u3"</span>, <span class="st">"LYZ"</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"GGT"</span>, <span class="st">"u1"</span>, <span class="st">"LYZ"</span>), (<span class="st">"GGT"</span>, <span class="st">"u1"</span>, <span class="st">"LYZ"</span>), (<span class="st">"GGT"</span>, <span class="st">"u4"</span>, <span class="st">"LYZ"</span>)]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Copies of one molecule agree in all three labels, and a set keeps each only once</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>molecules <span class="op">=</span> <span class="bu">set</span>(reads)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> Counter((drop, gene) <span class="cf">for</span> drop, _, gene <span class="kw">in</span> molecules)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(molecules) <span class="op">&lt;=</span> <span class="bu">len</span>(reads)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (drop, gene), found <span class="kw">in</span> <span class="bu">sorted</span>(table.items()):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    copies <span class="op">=</span> <span class="bu">sum</span>(d <span class="op">==</span> drop <span class="kw">and</span> g <span class="op">==</span> gene <span class="cf">for</span> d, _, g <span class="kw">in</span> reads)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>drop<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>gene<span class="sc">}</span><span class="ss">: reads </span><span class="sc">{</span>copies<span class="sc">}</span><span class="ss">, molecules </span><span class="sc">{</span>found<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>AAC CD3E: reads 4, molecules 2</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>AAC LYZ: reads 1, molecules 1</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>GGT LYZ: reads 3, molecules 2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-one-cell-one-drop" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-one-cell-one-drop" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-load">
+<section id="two-in-one-drop" class="level2 step" data-v="0.12">
+<h2 data-anchor-id="two-in-one-drop"><span lang="en">When two cells share a drop.</span> <span lang="fa">وقتی دو تا سلول توی یه قطره‌ان.</span></h2>
+<p><span lang="en">Nobody can push exactly one cell into each drop. They fall in by luck, like raisins into cake. If you want hardly any pieces with two raisins, most pieces must have none.</span> <span lang="fa">هیچ‌کس نمی‌تونه دقیقا یه سلول بندازه توی هر قطره. شانسی می‌افتن، مثل کشمش توی کیک. اگه می‌خوای تقریبا هیچ تکه‌ای دو تا کشمش نداشته باشه، باید بیشتر تکه‌ها بی‌کشمش باشن.</span></p>
+</section>
+<div class="step" data-v="0.75">
+<p><span lang="en">So you choose. Load more cells, and you get more for your money, and more shared drops. These are called doublets. In one <a href="https://cdn.10xgenomics.com/image/upload/v1660261286/support-documents/CG000422_ChroumiumNextGEM_SingleCell3-_HT_v3.1_Reagent__Workflow___Data_Overview_Rev_A_.pdf">comparison by the maker of a common machine</a>, the usual kit gave about 0.8% doublets for every thousand cells recovered. With ten thousand cells that is about 8%.</span> <span lang="fa">پس باید انتخاب کنی. سلول بیشتر بریزی، با همون پول سلول بیشتری داری و قطره شریکی بیشتری هم. به این‌ها می‌گن دابلت (doublet). توی یه <a href="https://cdn.10xgenomics.com/image/upload/v1660261286/support-documents/CG000422_ChroumiumNextGEM_SingleCell3-_HT_v3.1_Reagent__Workflow___Data_Overview_Rev_A_.pdf">مقایسه از سازنده یه دستگاه رایج</a>، کیت معمولی برای هر هزار سلول حدود ۰٫۸ درصد دابلت داشت. با ده هزار سلول می‌شه حدود ۸ درصد.</span></p>
+<p><span lang="en">A doublet of a T cell and a B cell looks like a wonderful new cell that is both. Programs such as <a href="https://doi.org/10.1016/j.cels.2018.11.005">Scrublet</a> find them with a trick: they add real cells together by twos and look which cells lie near these invented pairs. Run them on each sample alone, because two cells from different tubes cannot meet in a drop. And they cannot see a T cell with a T cell. Nobody can.</span> <span lang="fa">دابلت یه سلول T و یه سلول B شبیه یه سلول تازه و شگفت‌انگیزه که هر دوئه. برنامه‌هایی مثل <a href="https://doi.org/10.1016/j.cels.2018.11.005">Scrublet</a> با یه کلک پیداشون می‌کنن: سلول‌های واقعی رو دو تا دو تا با هم جمع می‌زنن و نگاه می‌کنن کدوم سلول‌ها نزدیک این جفت‌های ساختگی‌ان. روی هر نمونه جدا اجراشون کن، چون دو تا سلول از دو تا لوله جدا نمی‌تونن توی یه قطره به هم برسن. و سلول T با سلول T رو نمی‌بینن. هیچ‌کس نمی‌تونه.</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="shared-drops">
+<figure class="formula figure" id="formula-shared-drops" data-formula="shared-drops"><figcaption><span lang="en">How many of the full drops are shared</span><span lang="fa">چند تا از قطره‌های پر شریکی‌ان</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="S = 1 − (m × exp (− m)) / (1 − exp (− m))"><mi data-p="4">S</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mrow data-p="2"><mi data-p="0" data-v="m">m</mi><mo>×</mo><mrow data-p="1"><mi>exp</mi><mrow><mo>(</mo><mo>−</mo><mi data-p="0" data-v="m">m</mi><mo>)</mo></mrow></mrow></mrow></mrow><mrow><mrow data-p="3"><mn>1</mn><mo>−</mo><mrow data-p="1"><mi>exp</mi><mrow><mo>(</mo><mo>−</mo><mi data-p="0" data-v="m">m</mi><mo>)</mo></mrow></mrow></mrow></mrow></mfrac></math></div></figure>
+</div>
+<div class="plain code-here" data-of="two-in-one-drop">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two-in-one-drop.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="two-in-one-drop.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> exp, factorial</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The mean number of cells for each drop. You choose it when you load the machine</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="fl">0.05</span>, <span class="fl">0.1</span>, <span class="fl">0.3</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chance(k, load):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> load<span class="op">**</span>k <span class="op">*</span> exp(<span class="op">-</span>load) <span class="op">/</span> factorial(k)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> loads:</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    empty, one <span class="op">=</span> chance(<span class="dv">0</span>, load), chance(<span class="dv">1</span>, load)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    more <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> empty <span class="op">-</span> one</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    shared <span class="op">=</span> more <span class="op">/</span> (one <span class="op">+</span> more)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="dv">0</span> <span class="op">&lt;</span> shared <span class="op">&lt;</span> <span class="dv">1</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>load<span class="sc">}</span><span class="ss"> cells per drop: </span><span class="sc">{</span>empty<span class="sc">:.0%}</span><span class="ss"> of the drops empty, </span><span class="sc">{</span>shared<span class="sc">:.1%}</span><span class="ss"> of the full ones shared"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>0.05 cells per drop: 95% of the drops empty, 2.5% of the full ones shared</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>0.1 cells per drop: 90% of the drops empty, 4.9% of the full ones shared</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>0.3 cells per drop: 74% of the drops empty, 14.3% of the full ones shared</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-two-in-one-drop" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-two-in-one-drop" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-soup">
+<section id="soup-in-every-drop" class="level2 step" data-v="0">
+<h2 data-anchor-id="soup-in-every-drop"><span lang="en">There is soup in every drop.</span> <span lang="fa">توی هر قطره سوپ هست.</span></h2>
+<p><span lang="en">When a tissue is taken apart, some cells burst. Their RNA floats in the water, and a little of it gets into every drop, also into the empty ones. People call it ambient RNA. I call it soup.</span> <span lang="fa">وقتی یه بافت رو از هم باز می‌کنی، بعضی سلول‌ها می‌ترکن. RNA شون توی آب شناور می‌شه و یه کمش می‌ره توی همه قطره‌ها، حتی خالی‌ها. بهش می‌گن RNA محیطی (ambient). من می‌گم سوپ.</span></p>
+<p><span lang="en">That is why a T cell in blood may show the gene of haemoglobin. It is not a T cell with a secret.</span> <span lang="fa">واسه همینه که یه سلول T توی خون ممکنه ژن هموگلوبین نشون بده. راز پنهونی نداره.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">The empty drops tell us the recipe of the soup, because there is nothing else in them. Then take a gene that this cell surely does not make. All of it must be soup. From that you know how much soup there is, and you can take it away from every gene. <a href="https://doi.org/10.1093/gigascience/giaa151">SoupX</a> works like this, and CellBender learns it from the data.</span> <span lang="fa">قطره‌های خالی دستور پخت سوپ رو لو می‌دن، چون چیز دیگه‌ای توشون نیست. بعد ژنی رو بردار که این سلول حتما نمی‌سازه. همه‌اش باید سوپ باشه. از همین می‌فهمی چقدر سوپ هست و می‌تونی از همه ژن‌ها کمش کنی. <a href="https://doi.org/10.1093/gigascience/giaa151">SoupX</a> همین کار رو می‌کنه و CellBender از خود داده یادش می‌گیره.</span></p>
+<p><span lang="en">The same empty drops help with another question: which barcodes are cells at all? A small cell and a rich soup can have the same number of molecules. <a href="https://doi.org/10.1186/s13059-019-1662-y">EmptyDrops</a> therefore asks if the mix of genes differs from the soup, and not only if there is much of it.</span> <span lang="fa">همین قطره‌های خالی به یه سوال دیگه هم کمک می‌کنن: اصلا کدوم بارکدها سلولن؟ یه سلول کوچیک و یه سوپ غلیظ ممکنه همون‌قدر مولکول داشته باشن. پس <a href="https://doi.org/10.1186/s13059-019-1662-y">EmptyDrops</a> می‌پرسه ترکیب ژن‌ها با سوپ فرق داره یا نه، نه اینکه فقط چقدر زیاده.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="soup-in-every-drop">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>soup-in-every-drop.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="soup-in-every-drop.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>genes <span class="op">=</span> [<span class="st">"HBB"</span>, <span class="st">"CD3E"</span>, <span class="st">"LYZ"</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>empty_drops <span class="op">=</span> np.array([[<span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">3</span>], [<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">4</span>], [<span class="dv">7</span>, <span class="dv">1</span>, <span class="dv">2</span>]])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>t_cell <span class="op">=</span> np.array([<span class="dv">12</span>, <span class="dv">82</span>, <span class="dv">6</span>])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>soup <span class="op">=</span> empty_drops.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>) <span class="op">/</span> empty_drops.<span class="bu">sum</span>()</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># A T cell makes no haemoglobin, so all of its HBB came with the soup</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>share <span class="op">=</span> t_cell[<span class="dv">0</span>] <span class="op">/</span> soup[<span class="dv">0</span>] <span class="op">/</span> t_cell.<span class="bu">sum</span>()</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> t_cell <span class="op">-</span> share <span class="op">*</span> t_cell.<span class="bu">sum</span>() <span class="op">*</span> soup</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.<span class="bu">all</span>(clean <span class="op">&gt;</span> <span class="op">-</span><span class="fl">1e-9</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the soup:"</span>, <span class="bu">dict</span>(<span class="bu">zip</span>(genes, soup.<span class="bu">round</span>(<span class="dv">2</span>).tolist())))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"soup in this drop: </span><span class="sc">{</span>share<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the cell alone:"</span>, <span class="bu">dict</span>(<span class="bu">zip</span>(genes, clean.<span class="bu">round</span>().astype(<span class="bu">int</span>).tolist())))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>the soup: {'HBB': 0.6, 'CD3E': 0.1, 'LYZ': 0.3}</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>soup in this drop: 20%</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>the cell alone: {'HBB': 0, 'CD3E': 80, 'LYZ': 0}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-soup-in-every-drop" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-soup-in-every-drop" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-limit">
+<section id="who-stays" class="level2 step" data-v="0.05">
+<h2 data-anchor-id="who-stays"><span lang="en">Who may stay?</span> <span lang="fa">کی بمونه؟</span></h2>
+<p><span lang="en">Now some barcodes must go. We look at three numbers for each: how many molecules, how many different genes, and which share comes from mitochondria. When the wall of a cell breaks, its RNA flows out, but the mitochondria are too large and stay. So a very high share often means a dying cell.</span> <span lang="fa">حالا بعضی بارکدها باید برن. برای هرکدوم سه تا عدد رو نگاه می‌کنیم: چند تا مولکول، چند تا ژن مختلف، و چه سهمی از میتوکندری اومده. وقتی دیوار سلول پاره می‌شه، RNA اش می‌ریزه بیرون، ولی میتوکندری بزرگه و می‌مونه. پس سهم خیلی بالا معمولا یعنی سلول در حال مرگ.</span></p>
+<p><span lang="en">Tutorials write “below 5%”. That number was made for blood.</span> <span lang="fa">آموزش‌ها می‌نویسن «زیر ۵ درصد». این عدد برای خون ساخته شده.</span></p>
+</section>
+<div class="step" data-v="0.55">
+<p><span lang="en">A heart cell works all day and is full of mitochondria. With the rule for blood you throw a healthy heart into the bin. So do not copy a limit. Ask the data: what is usual here, and how far from it is this cell? A common choice is five typical distances (MAD) from the middle.</span> <span lang="fa">سلول قلب کل روز کار می‌کنه و پر از میتوکندریه. با قانون خون، یه قلب سالم رو می‌ندازی توی سطل. پس حد رو کپی نکن. از خود داده بپرس: اینجا چی معموله، و این سلول چقدر ازش دوره؟ یه انتخاب رایج، پنج برابر فاصله معمول (MAD) از وسطه.</span></p>
+<p><span lang="en">Draw the numbers before you cut, one sample at a time. Be gentle at first: you can throw a cell out later, but you cannot bring it back. The <a href="https://www.sc-best-practices.org/preprocessing_visualization/quality_control.html">chapter on quality in the best-practices book</a> goes through it with real data.</span> <span lang="fa">قبل از بریدن، عددها رو بکش، هر نمونه جدا. اولش ملایم باش: بعدا می‌شه یه سلول رو بیرون کرد، ولی برش نمی‌شه گردوند. <a href="https://www.sc-best-practices.org/preprocessing_visualization/quality_control.html">فصل کیفیت توی کتاب best practices</a> با داده واقعی قدم‌به‌قدم می‌ره.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="who-stays">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>who-stays.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="who-stays.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># The share of mitochondrial RNA, in percent. A heart cell is full of mitochondria</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>blood <span class="op">=</span> rng.normal(<span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">200</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>heart <span class="op">=</span> rng.normal(<span class="dv">30</span>, <span class="dv">4</span>, <span class="dv">200</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>dying <span class="op">=</span> np.array([<span class="dv">58</span>, <span class="dv">61</span>, <span class="dv">63</span>, <span class="dv">66</span>, <span class="dv">70</span>])</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> too_high(share, others):</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    middle <span class="op">=</span> np.median(others)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    spread <span class="op">=</span> <span class="fl">1.4826</span> <span class="op">*</span> np.median(np.<span class="bu">abs</span>(others <span class="op">-</span> middle))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> share <span class="op">&gt;</span> middle <span class="op">+</span> <span class="dv">5</span> <span class="op">*</span> spread</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>tissue <span class="op">=</span> np.concatenate([heart, dying])</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.median(tissue) <span class="op">&gt;</span> np.median(blood)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"one limit of 5% for all: </span><span class="sc">{</span>np<span class="sc">.</span>mean(heart <span class="op">&gt;</span> <span class="dv">5</span>)<span class="sc">:.0%}</span><span class="ss"> of the healthy heart is thrown away"</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"a limit from the heart itself: </span><span class="sc">{</span>np<span class="sc">.</span>mean(too_high(heart, tissue))<span class="sc">:.0%}</span><span class="ss"> healthy cells lost,"</span>,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>too_high(dying, tissue)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(dying)<span class="sc">}</span><span class="ss"> dying ones found"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>one limit of 5% for all: 100% of the healthy heart is thrown away</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>a limit from the heart itself: 0% healthy cells lost, 5 of 5 dying ones found</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-who-stays" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-who-stays" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-axis">
+<section id="pca-step-by-step" class="level2 step" data-v="0">
+<h2 data-anchor-id="pca-step-by-step"><span lang="en">PCA, step by step.</span> <span lang="fa">PCA، قدم به قدم.</span></h2>
+<p><span lang="en">Every cell is now a row with thousands of genes. Many of them say the same thing: where CD3D is high, CD3E is high too. Why keep two words for one idea? PCA writes a shorter text with fewer words. <a href="./mathematics_fundamentals.html#pca">The idea with a picture</a> is in the lesson on numbers. Here we do it by hand.</span> <span lang="fa">هر سلول حالا یه ردیفه با هزارها ژن. خیلی‌هاشون یه حرف رو می‌زنن: هر جا CD3D بالاست، CD3E هم بالاست. چرا برای یه حرف دو تا کلمه نگه داریم؟ PCA همون متن رو با کلمه‌های کمتر می‌نویسه. <a href="./mathematics_fundamentals.html#pca">خود ایده با شکل</a> توی درس عددهاست. اینجا با دست انجامش می‌دیم.</span></p>
+<p><span lang="en">Each dot is a cell. Its shadow falls on the line. On a bad line all shadows lie in one heap.</span> <span lang="fa">هر نقطه یه سلوله. سایه‌اش می‌افته روی خط. روی یه خط بد، همه سایه‌ها یه‌جا جمعن.</span></p>
+</section>
+<div class="step" data-v="0.48">
+<p><span lang="en">Turn it until the shadows spread most. This line is the first component, PC1. The next one stands at a right angle to it and takes the most of what is left. And so on.</span> <span lang="fa">بچرخونش تا سایه‌ها بیشتر از همه پخش بشن. این خط مولفه اوله، PC1. بعدی عمود بر اون وایمیسه و بیشترین چیزی رو که مونده برمی‌داره. و همین‌طور تا آخر.</span></p>
+<p><span lang="en">Four steps, then: take the mean of each gene away, find the directions, let every cell fall onto them, and look at how much each one explains. The recipe of a direction is a list of weights, one for each gene. Read it! In our small table PC1 gives plus to the T genes and minus to the B genes. Nobody told it what a T cell is.</span> <span lang="fa">پس چهار قدم: میانگین هر ژن رو کم کن، جهت‌ها رو پیدا کن، هر سلول رو بنداز روشون، و ببین هر جهت چقدر توضیح می‌ده. دستور هر جهت یه فهرست از وزن‌هاست، برای هر ژن یکی. بخونش! توی جدول کوچیک ما، PC1 به ژن‌های T مثبت داده و به ژن‌های B منفی. هیچ‌کس بهش نگفته بود سلول T چیه.</span></p>
+<p><span lang="en">How many components should you keep? Often 10 to 50. Draw the shares and look where the curve becomes flat, then try a few more and a few less. If your answer depends on whether you took 20 or 25, it is not an answer yet. And read the genes behind each one: PC1 is often only “big cell or small cell”, or the day of the experiment.</span> <span lang="fa">چند تا مولفه نگه داریم؟ معمولا ۱۰ تا ۵۰. سهم‌ها رو بکش و ببین منحنی از کجا صاف می‌شه، بعد چند تا بیشتر و چند تا کمتر رو هم امتحان کن. اگه جوابت به ۲۰ یا ۲۵ بستگی داره، هنوز جواب نیست. و ژن‌های پشت هرکدوم رو بخون: PC1 خیلی وقت‌ها فقط می‌گه «سلول بزرگ یا کوچیک»، یا روز آزمایشه.</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="pc-score">
+<figure class="formula figure" id="formula-pc-score" data-formula="pc-score"><figcaption><span lang="en">Where one cell stands on PC1</span><span lang="fa">یه سلول روی PC1 کجا وایساده</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="z = ∑(g) w_g × (x_g − m_g)"><mi data-p="5">z</mi><mo>=</mo><munder data-p="4"><mo>∑</mo><mi>g</mi></munder><msub data-p="3"><mi data-v="w">w</mi><mi>g</mi></msub><mo>×</mo><mrow data-p="2"><mo>(</mo><msub data-p="0"><mi data-v="x">x</mi><mi>g</mi></msub><mo>−</mo><msub data-p="1"><mi data-v="m">m</mi><mi>g</mi></msub><mo>)</mo></mrow></math></div></figure>
+</div>
+<div class="plain code-here" data-of="pca-step-by-step">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>pca-step-by-step.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="pca-step-by-step.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>genes <span class="op">=</span> [<span class="st">"CD3D"</span>, <span class="st">"CD3E"</span>, <span class="st">"MS4A1"</span>, <span class="st">"CD79A"</span>]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> np.array([[<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                  [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">4</span>], [<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">6</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">5</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>centred <span class="op">=</span> cells <span class="op">-</span> cells.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>_, size, recipes <span class="op">=</span> np.linalg.svd(centred, full_matrices<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># A direction may point either way. Let CD3D be positive, so that everybody sees the same signs</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>recipes <span class="op">*=</span> np.sign(recipes[:, [<span class="dv">0</span>]])</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> centred <span class="op">@</span> recipes.T</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>spread <span class="op">=</span> size<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> np.<span class="bu">sum</span>(size<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(scores <span class="op">@</span> recipes, centred)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"recipe of PC1:"</span>, <span class="bu">dict</span>(<span class="bu">zip</span>(genes, recipes[<span class="dv">0</span>].<span class="bu">round</span>(<span class="dv">2</span>).tolist())))</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"cells on PC1:"</span>, scores[:, <span class="dv">0</span>].<span class="bu">round</span>(<span class="dv">1</span>).tolist())</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"share of the spread:"</span>, spread.<span class="bu">round</span>(<span class="dv">2</span>).tolist())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>recipe of PC1: {'CD3D': 0.51, 'CD3E': 0.47, 'MS4A1': -0.51, 'CD79A': -0.51}</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>cells on PC1: [4.1, 4.1, 5.6, -3.9, -4.4, -5.4]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>share of the spread: [0.95, 0.04, 0.01, 0.0]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-pca-step-by-step" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-pca-step-by-step" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-ruler">
+<section id="a-map-is-not-a-ruler" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-map-is-not-a-ruler"><span lang="en">A map is not a ruler.</span> <span lang="fa">نقشه، خط‌کش نیست.</span></h2>
+<p><span lang="en">With the components we ask each cell for its nearest neighbours and draw a line to each. Where many lines cross, there is a group. That is how <a href="https://doi.org/10.1038/s41598-019-41695-z">Leiden</a> finds clusters, on this net and not on the picture. How many groups there are depends on a number that you choose, the resolution. So a cluster is a suggestion.</span> <span lang="fa">با این مولفه‌ها از هر سلول می‌پرسیم نزدیک‌ترین همسایه‌هاش کی‌ان و به هرکدوم یه خط می‌کشیم. هر جا خط‌ها توی هم پیچیدن، یه گروهه. <a href="https://doi.org/10.1038/s41598-019-41695-z">Leiden</a> خوشه‌ها رو این‌جوری پیدا می‌کنه، روی همین تور، نه روی عکس. اینکه چند تا گروه می‌شه به عددی بستگی داره که خودت انتخاب می‌کنی، resolution. پس خوشه یه پیشنهاده.</span></p>
+<p><span lang="en">Then comes the picture that everybody knows, the UMAP. It presses the net onto paper. Somebody takes a ruler and says: these two groups are close, so they are related.</span> <span lang="fa">بعد می‌رسیم به عکسی که همه می‌شناسن، UMAP. تور رو روی کاغذ تخت می‌کنه. یکی خط‌کش برمی‌داره و می‌گه: این دو تا گروه نزدیکن، پس فامیلن.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Look at the same cells again, with another random start. In our invented data all kinds are equally far from each other. The map cannot show that, because paper has only two directions. So it keeps the close neighbours and gives up the long distances, the sizes and the shapes.</span> <span lang="fa">حالا همون سلول‌ها رو با یه شروع تصادفی دیگه ببین. توی داده ساختگی ما همه نوع‌ها به یه اندازه از هم دورن. نقشه نمی‌تونه این رو نشون بده، چون کاغذ فقط دو تا جهت داره. پس همسایه‌های نزدیک رو نگه می‌داره و از فاصله‌های بلند و اندازه‌ها و شکل‌ها دست می‌کشه.</span></p>
+<p><span lang="en">Use it as a place to colour things in, and nothing more. For “how far?”, “how many?” and “which first?” go back to the components or to the counts. <a href="https://doi.org/10.1371/journal.pcbi.1011288">Chari and Pachter</a> show how large the mistake can be.</span> <span lang="fa">ازش مثل یه دفتر رنگ‌آمیزی استفاده کن، نه بیشتر. برای «چقدر دور؟» و «چند تا؟» و «کدوم اول؟» برگرد سراغ مولفه‌ها یا شمارش‌ها. <a href="https://doi.org/10.1371/journal.pcbi.1011288">چاری و پکتر</a> نشون می‌دن اشتباه چقدر می‌تونه بزرگ باشه.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="a-map-is-not-a-ruler">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-map-is-not-a-ruler.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="a-map-is-not-a-ruler.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.spatial.distance <span class="im">import</span> pdist</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>kinds, each <span class="op">=</span> <span class="dv">8</span>, <span class="dv">40</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Every kind has a gene of its own, so all kinds are equally far from each other</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>middles <span class="op">=</span> <span class="dv">10</span> <span class="op">*</span> np.eye(kinds)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> np.repeat(middles, each, axis<span class="op">=</span><span class="dv">0</span>) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">1</span>, (kinds <span class="op">*</span> each, kinds))</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>flat <span class="op">=</span> TSNE(random_state<span class="op">=</span><span class="dv">0</span>).fit_transform(cells)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> longest_to_shortest(space):</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    gaps <span class="op">=</span> pdist(space.reshape(kinds, each, <span class="op">-</span><span class="dv">1</span>).mean(axis<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> gaps.<span class="bu">max</span>() <span class="op">/</span> gaps.<span class="bu">min</span>()</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> longest_to_shortest(cells) <span class="op">&lt;</span> <span class="fl">1.1</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"real distances, longest to shortest: </span><span class="sc">{</span>longest_to_shortest(cells)<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"on the flat map: </span><span class="sc">{</span>longest_to_shortest(flat)<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>real distances, longest to shortest: 1.1</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>on the flat map: 3.1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-a-map-is-not-a-ruler" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-a-map-is-not-a-ruler" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-days">
+<section id="two-days" class="level2 step" data-v="0">
+<h2 data-anchor-id="two-days"><span lang="en">Monday’s cells and Tuesday’s cells.</span> <span lang="fa">سلول‌های دوشنبه، سلول‌های سه‌شنبه.</span></h2>
+<p><span lang="en">The same cells, measured on two days, do not agree. Another bottle, another hand, another temperature. On the map they make two islands, and it looks like two kinds of cells. This is a batch effect.</span> <span lang="fa">همون سلول‌ها رو دو روز مختلف اندازه بگیری، با هم نمی‌خونن. یه شیشه دیگه، یه دست دیگه، یه دمای دیگه. روی نقشه دو تا جزیره می‌شن و انگار دو نوع سلولن. به این می‌گن اثر دسته (batch effect).</span></p>
+<p><span lang="en">Normalization does not repair it. That only makes the baskets equally large. Here the balance itself is different.</span> <span lang="fa">نرمال‌سازی این رو درست نمی‌کنه. اون فقط سبدها رو هم‌اندازه می‌کنه. اینجا خود ترازو فرق داره.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">The quick idea is to give both days the same mean. But on Monday came mostly T cells and on Tuesday mostly B cells. Force the means together, and T cells lie beside nobody. We have made a new mistake, and it looks tidy.</span> <span lang="fa">فکر سریع اینه که به هر دو روز یه میانگین بدیم. ولی دوشنبه بیشتر سلول T اومده بود و سه‌شنبه بیشتر سلول B. میانگین‌ها رو زوری یکی کنی، سلول‌های T کنار هیچ‌کس نمی‌افتن. یه اشتباه تازه ساختیم که مرتب هم به نظر میاد.</span></p>
+</div>
+<div class="step" data-v="0.56">
+<p><span lang="en">Compare like with like instead. <a href="https://doi.org/10.1038/s41592-019-0619-0">Harmony</a>, scVI and the anchors of Seurat all do this, each in its own way: find cells that belong together, learn the shift from them, and remove only that.</span> <span lang="fa">به‌جاش هم‌نوع رو با هم‌نوع مقایسه کن. <a href="https://doi.org/10.1038/s41592-019-0619-0">Harmony</a> و scVI و لنگرهای Seurat همه همین کار رو می‌کنن، هرکدوم به روش خودش: سلول‌هایی رو پیدا کن که مال همن، جابه‌جایی رو از اون‌ها یاد بگیر و فقط همون رو بردار.</span></p>
+<p><span lang="en">Two warnings. If all patients were measured on Monday and all healthy people on Tuesday, no program can help you: the day and the illness are one thing now. And use the corrected numbers for the map and the groups. To ask which genes differ, go back to the raw counts and tell the test which day it was.</span> <span lang="fa">دو تا هشدار. اگه همه بیمارها رو دوشنبه اندازه گرفتی و همه سالم‌ها رو سه‌شنبه، هیچ برنامه‌ای کمکت نمی‌کنه: روز و بیماری حالا یه چیزن. و عددهای اصلاح‌شده رو برای نقشه و گروه‌ها استفاده کن. برای اینکه بپرسی کدوم ژن‌ها فرق دارن، برگرد سراغ شمارش خام و به آزمون بگو چه روزی بوده.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="two-days">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two-days.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="two-days.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>level <span class="op">=</span> {<span class="st">"T"</span>: <span class="fl">0.0</span>, <span class="st">"B"</span>: <span class="fl">4.0</span>}</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>monday <span class="op">=</span> np.repeat([<span class="st">"T"</span>, <span class="st">"B"</span>], [<span class="dv">160</span>, <span class="dv">40</span>])</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>tuesday <span class="op">=</span> np.repeat([<span class="st">"T"</span>, <span class="st">"B"</span>], [<span class="dv">40</span>, <span class="dv">160</span>])</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> measure(day, extra):</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([level[k] <span class="cf">for</span> k <span class="kw">in</span> day]) <span class="op">+</span> extra <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.2</span>, <span class="bu">len</span>(day))</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gap(first, second):</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> second[tuesday <span class="op">==</span> <span class="st">"T"</span>].mean() <span class="op">-</span> first[monday <span class="op">==</span> <span class="st">"T"</span>].mean()</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>one, two <span class="op">=</span> measure(monday, <span class="dv">0</span>), measure(tuesday, <span class="dv">3</span>)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(gap(one, two) <span class="op">-</span> <span class="dv">3</span>) <span class="op">&lt;</span> <span class="fl">0.2</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"as measured: T cells differ by </span><span class="sc">{</span>gap(one, two)<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"both days forced to one mean: </span><span class="sc">{</span>gap(one <span class="op">-</span> one.mean(), two <span class="op">-</span> two.mean())<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>shift <span class="op">=</span> np.mean([two[tuesday <span class="op">==</span> k].mean() <span class="op">-</span> one[monday <span class="op">==</span> k].mean() <span class="cf">for</span> k <span class="kw">in</span> level])</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"like compared with like: </span><span class="sc">{</span><span class="bu">abs</span>(gap(one, two <span class="op">-</span> shift))<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>as measured: T cells differ by 3.0</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>both days forced to one mean: -2.4</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>like compared with like: 0.0</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-two-days" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-two-days" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-markers">
+<section id="name-the-cells" class="level2 step" data-v="0">
+<h2 data-anchor-id="name-the-cells"><span lang="en">Give the groups a name.</span> <span lang="fa">روی گروه‌ها اسم بذار.</span></h2>
+<p><span lang="en">Now there are groups with numbers. To name them we look at marker genes, those that only one kind of cell uses. CD3D and CD3E together say T cell. One marker alone is weak, because a gene is often missed, and because cells do not read our books. CD45 was the classic sign of blood cells, until it turned up in <a href="https://doi.org/10.64898/2026.07.24.740376">some cells of the gut wall</a> (preprint).</span> <span lang="fa">حالا گروه‌هایی داریم با شماره. برای اسم گذاشتن، ژن‌های نشونه (marker) رو نگاه می‌کنیم، اون‌هایی که فقط یه نوع سلول ازشون استفاده می‌کنه. CD3D و CD3E با هم یعنی سلول T. یه نشونه تنها ضعیفه، چون خیلی وقت‌ها یه ژن دیده نمی‌شه، و چون سلول‌ها کتاب‌های ما رو نخوندن. CD45 نشونه کلاسیک سلول‌های خون بود، تا اینکه توی <a href="https://doi.org/10.64898/2026.07.24.740376">بعضی سلول‌های دیواره روده</a> هم پیدا شد (پیش‌چاپ).</span></p>
+</section>
+<div class="step" data-v="0.67">
+<p><span lang="en">And if nothing fits? Then say “unknown” and look at the genes that this group does use. In our example they belong to the walls of vessels, which nobody had put on the list. Programs such as CellTypist, SingleR or Azimuth compare your cells with a known collection. That is quick and good, but a cell that is not in the collection gets the name of its nearest relative.</span> <span lang="fa">و اگه هیچی نخورد؟ بگو «نمی‌دونم» و ژن‌هایی رو ببین که این گروه واقعا داره. توی مثال ما مال دیواره رگن، که هیچ‌کس توی فهرست نذاشته بود. برنامه‌هایی مثل CellTypist و SingleR و Azimuth سلول‌هات رو با یه مجموعه شناخته‌شده مقایسه می‌کنن. سریع و خوبه، ولی سلولی که توی مجموعه نباشه اسم نزدیک‌ترین فامیلش رو می‌گیره.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">Two full names in one group? Think of doublets first and of a discovery last. AI models can suggest names from a list of genes too. Use them like a colleague who has read a lot: ask for the reason, and check the genes yourself.</span> <span lang="fa">دو تا اسم کامل توی یه گروه؟ اول به دابلت فکر کن و آخر از همه به کشف. مدل‌های هوش مصنوعی هم می‌تونن از روی فهرست ژن‌ها اسم پیشنهاد بدن. مثل همکاری باهاشون رفتار کن که زیاد خونده: دلیلش رو بپرس و خودت ژن‌ها رو نگاه کن.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="name-the-cells">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>name-the-cells.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="name-the-cells.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>markers <span class="op">=</span> {<span class="st">"T cell"</span>: [<span class="st">"CD3D"</span>, <span class="st">"CD3E"</span>], <span class="st">"B cell"</span>: [<span class="st">"MS4A1"</span>, <span class="st">"CD79A"</span>], <span class="st">"monocyte"</span>: [<span class="st">"LYZ"</span>, <span class="st">"S100A8"</span>]}</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>groups <span class="op">=</span> {</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="dv">0</span>: {<span class="st">"CD3D"</span>: <span class="fl">2.1</span>, <span class="st">"CD3E"</span>: <span class="fl">1.8</span>, <span class="st">"LYZ"</span>: <span class="fl">0.2</span>},</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span>: {<span class="st">"MS4A1"</span>: <span class="fl">2.4</span>, <span class="st">"CD79A"</span>: <span class="fl">2.0</span>, <span class="st">"CD3E"</span>: <span class="fl">0.1</span>},</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span>: {<span class="st">"PECAM1"</span>: <span class="fl">2.2</span>, <span class="st">"VWF"</span>: <span class="fl">1.9</span>, <span class="st">"LYZ"</span>: <span class="fl">0.3</span>},</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="dv">3</span>: {<span class="st">"CD3D"</span>: <span class="fl">1.9</span>, <span class="st">"CD3E"</span>: <span class="fl">1.7</span>, <span class="st">"MS4A1"</span>: <span class="fl">2.0</span>, <span class="st">"CD79A"</span>: <span class="fl">1.8</span>},</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> group, level <span class="kw">in</span> groups.items():</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    score <span class="op">=</span> {kind: <span class="bu">sum</span>(level.get(g, <span class="dv">0</span>) <span class="cf">for</span> g <span class="kw">in</span> genes) <span class="op">/</span> <span class="bu">len</span>(genes) <span class="cf">for</span> kind, genes <span class="kw">in</span> markers.items()}</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    second, best <span class="op">=</span> <span class="bu">sorted</span>(score, key<span class="op">=</span>score.get)[<span class="op">-</span><span class="dv">2</span>:]</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> score[best] <span class="op">&gt;=</span> score[second]</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> score[best] <span class="op">&lt;</span> <span class="dv">1</span>:</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>        name <span class="op">=</span> <span class="st">"unknown. Look at its own top genes"</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> score[second] <span class="op">&gt;</span> score[best] <span class="op">/</span> <span class="dv">2</span>:</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>        name <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>best<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>second<span class="sc">}</span><span class="ss">. Two cells in one drop?"</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>        name <span class="op">=</span> best</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"group </span><span class="sc">{</span>group<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>group 0: T cell</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>group 1: B cell</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>group 2: unknown. Look at its own top genes</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>group 3: B cell and T cell. Two cells in one drop?</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-name-the-cells" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-name-the-cells" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-pie">
+<section id="more-or-fewer" class="level2 step" data-v="0">
+<h2 data-anchor-id="more-or-fewer"><span lang="en">More of them, or fewer of the others?</span> <span lang="fa">این‌ها زیاد شدن، یا بقیه کم؟</span></h2>
+<p><span lang="en">With names we can compare people. First question: which kinds of cells became more? The machine gives you ten thousand cells from everybody, whether there were a thousand in the tube or a billion. So you only see shares.</span> <span lang="fa">با اسم‌ها می‌شه آدم‌ها رو مقایسه کرد. سوال اول: کدوم نوع سلول زیاد شده؟ دستگاه از هر کسی ده هزار سلول می‌ده، چه توی لوله هزار تا بوده باشه چه یه میلیارد. پس تو فقط سهم‌ها رو می‌بینی.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">And shares hang together. In this ill person only the monocytes grew. Yet the T cells “fell” from 50% to 28%, although not one of them was lost. Tools such as <a href="https://doi.org/10.1038/s41467-021-27150-6">scCODA</a> know this trap. A real count from the clinic, cells per litre of blood, solves it.</span> <span lang="fa">و سهم‌ها به هم وصلن. توی این بیمار فقط مونوسیت‌ها زیاد شدن. ولی سلول‌های T از ۵۰ درصد «افتادن» به ۲۸ درصد، با اینکه حتی یکیشون هم کم نشده. ابزارهایی مثل <a href="https://doi.org/10.1038/s41467-021-27150-6">scCODA</a> این تله رو می‌شناسن. شمارش واقعی آزمایشگاه، یعنی سلول در هر لیتر خون، حلش می‌کنه.</span></p>
+<p><span lang="en">Second question: which genes changed inside one kind of cell? Here the witnesses are people, not cells. Add up the counts of each person and compare the persons: <a href="./python-omics.html#cells-are-not-patients">a thousand cells are not a thousand patients</a>.</span> <span lang="fa">سوال دوم: داخل یه نوع سلول کدوم ژن‌ها عوض شدن؟ اینجا شاهدها آدم‌ها هستن، نه سلول‌ها. شمارش‌های هر آدم رو جمع بزن و آدم‌ها رو مقایسه کن: <a href="./python-omics.html#cells-are-not-patients">هزار تا سلول، هزار تا بیمار نیست</a>.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="more-or-fewer">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>more-or-fewer.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb17" data-filename="more-or-fewer.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>healthy <span class="op">=</span> {<span class="st">"T cell"</span>: <span class="dv">500</span>, <span class="st">"B cell"</span>: <span class="dv">300</span>, <span class="st">"monocyte"</span>: <span class="dv">200</span>}</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>ill <span class="op">=</span> {<span class="st">"T cell"</span>: <span class="dv">500</span>, <span class="st">"B cell"</span>: <span class="dv">300</span>, <span class="st">"monocyte"</span>: <span class="dv">1000</span>}</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> share(blood):</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="bu">sum</span>(blood.values())</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {kind: n <span class="op">/</span> total <span class="cf">for</span> kind, n <span class="kw">in</span> blood.items()}</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>before, after <span class="op">=</span> share(healthy), share(ill)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(<span class="bu">sum</span>(after.values()) <span class="op">-</span> <span class="dv">1</span>) <span class="op">&lt;</span> <span class="fl">1e-9</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kind <span class="kw">in</span> healthy:</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>kind<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>before[kind]<span class="sc">:.0%}</span><span class="ss"> -&gt; </span><span class="sc">{</span>after[kind]<span class="sc">:.0%}</span><span class="ss">, but in truth </span><span class="sc">{</span>healthy[kind]<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>ill[kind]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"T cells for each B cell: </span><span class="sc">{</span>before[<span class="st">'T cell'</span>] <span class="op">/</span> before[<span class="st">'B cell'</span>]<span class="sc">:.2f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>after[<span class="st">'T cell'</span>] <span class="op">/</span> after[<span class="st">'B cell'</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>T cell: 50% -&gt; 28%, but in truth 500 -&gt; 500</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>B cell: 30% -&gt; 17%, but in truth 300 -&gt; 300</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>monocyte: 20% -&gt; 56%, but in truth 200 -&gt; 1000</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>T cells for each B cell: 1.67 -&gt; 1.67</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-more-or-fewer" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-more-or-fewer" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-velocity">
+<section id="a-road-not-a-clock" class="level2 step" data-v="0.165">
+<h2 data-anchor-id="a-road-not-a-clock"><span lang="en">Where is this cell going?</span> <span lang="fa">این سلول داره کجا می‌ره؟</span></h2>
+<p><span lang="en">A single-cell dataset is a photograph. But cells in a tissue are not all at the same point of their life. Put them in a row from the most alike to the next most alike, and you get a road, from stem cell to blood cell. The place on this road is called pseudotime.</span> <span lang="fa">داده تک‌سلولی یه عکسه. ولی سلول‌های یه بافت همه توی یه نقطه زندگیشون نیستن. از شبیه‌ترین به شبیه‌ترین بعدی پشت سر هم بچینشون، یه راه درمیاد، از سلول بنیادی تا سلول خون. به جای هر سلول روی این راه می‌گن شبه‌زمان (pseudotime).</span></p>
+<p><span lang="en">It is a road and not a clock. The program does not know where the start is. You tell it, and if you choose the wrong end, everything runs backwards without an error. It will also draw a road between cells that never turn into each other. In a <a href="https://doi.org/10.1038/s41587-019-0071-9">large comparison</a> no method was best everywhere, so try two.</span> <span lang="fa">این راهه، نه ساعت. برنامه نمی‌دونه شروع کجاست. تو بهش می‌گی، و اگه سر اشتباهی رو انتخاب کنی همه‌چیز بدون هیچ خطایی برعکس می‌ره. بین سلول‌هایی هم که هیچ‌وقت به هم تبدیل نمی‌شن راه می‌کشه. توی یه <a href="https://doi.org/10.1038/s41587-019-0071-9">مقایسه بزرگ</a> هیچ روشی همه‌جا بهترین نبود، پس دو تا رو امتحان کن.</span></p>
+</section>
+<div class="step" data-v="0.735">
+<p><span lang="en">Can the photo tell us the direction? A little. Fresh RNA still has its introns. Much fresh RNA and little finished RNA means: this gene was just switched on. That is <a href="https://doi.org/10.1038/s41586-018-0414-6">RNA velocity</a>. Our gene has the same amount of finished RNA at two moments, and the arrow points up at one and down at the other.</span> <span lang="fa">عکس می‌تونه جهت رو بگه؟ یه کم. RNA تازه هنوز اینترون داره. RNA تازه زیاد و RNA کامل کم یعنی: این ژن تازه روشن شده. به این می‌گن <a href="https://doi.org/10.1038/s41586-018-0414-6">سرعت RNA (RNA velocity)</a>. ژن ما توی دو لحظه یه مقدار RNA کامل داره، ولی یه بار فلش بالا رو نشون می‌ده و یه بار پایین رو.</span></p>
+<p><span lang="en">It looks only a few hours ahead, and it guesses speeds that nobody measured. The pretty arrows on a UMAP are smoothed on top of that. Believe a direction when a time course, a genetic mark or a known order of genes says the same.</span> <span lang="fa">فقط چند ساعت جلوتر رو می‌بینه و سرعت‌هایی رو حدس می‌زنه که کسی اندازه نگرفته. فلش‌های خوشگل روی UMAP تازه صاف‌کاری هم شدن. وقتی یه جهت رو باور کن که یه آزمایش زمانی، یه نشونه ژنتیکی یا یه ترتیب شناخته‌شده از ژن‌ها هم همون رو بگه.</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="velocity">
+<figure class="formula figure" id="formula-velocity" data-formula="velocity"><figcaption><span lang="en">Up or down in the next hours</span><span lang="fa">توی ساعت‌های بعد بالا یا پایین</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="v = β × u − γ × s"><mi data-p="6">v</mi><mo>=</mo><mrow data-p="2"><mi data-p="1" data-v="\beta">β</mi><mo>×</mo><mi data-p="0" data-v="u">u</mi></mrow><mo>−</mo><mrow data-p="5"><mi data-p="4" data-v="\gamma">γ</mi><mo>×</mo><mi data-p="3" data-v="s">s</mi></mrow></math></div></figure>
+</div>
+<div class="plain code-here" data-of="a-road-not-a-clock">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-road-not-a-clock.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb19" data-filename="a-road-not-a-clock.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>beta, gamma <span class="op">=</span> <span class="fl">0.6</span>, <span class="fl">0.3</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>young <span class="op">=</span> finished <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>step <span class="op">=</span> <span class="fl">0.01</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2001</span>):</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    hour <span class="op">=</span> i <span class="op">*</span> step</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    made <span class="op">=</span> <span class="dv">6</span> <span class="cf">if</span> hour <span class="op">&lt;</span> <span class="dv">10</span> <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    velocity <span class="op">=</span> beta <span class="op">*</span> young <span class="op">-</span> gamma <span class="op">*</span> finished</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="kw">in</span> (<span class="dv">333</span>, <span class="dv">1474</span>):</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"hour </span><span class="sc">{</span>hour<span class="sc">:.1f}</span><span class="ss">: young </span><span class="sc">{</span>young<span class="sc">:.1f}</span><span class="ss">, finished </span><span class="sc">{</span>finished<span class="sc">:.1f}</span><span class="ss">, velocity </span><span class="sc">{</span>velocity<span class="sc">:+.1f}</span><span class="ss">"</span>)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    young <span class="op">+=</span> step <span class="op">*</span> (made <span class="op">-</span> beta <span class="op">*</span> young)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    finished <span class="op">+=</span> step <span class="op">*</span> velocity</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> velocity <span class="op">&lt;</span> <span class="dv">0</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>hour 3.3: young 8.7, finished 8.0, velocity +2.8</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>hour 14.7: young 0.6, finished 8.0, velocity -2.1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-a-road-not-a-clock" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-a-road-not-a-clock" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-talk">
+<section id="who-talks" class="level2 step" data-v="0.1">
+<h2 data-anchor-id="who-talks"><span lang="en">Who talks to whom?</span> <span lang="fa">کی با کی حرف می‌زنه؟</span></h2>
+<p><span lang="en">One cell sends a signal, another has the receiver. So people look for pairs: a signal gene high in monocytes, its receiver high in T cells. Multiply the two, and you have a score.</span> <span lang="fa">یه سلول پیام می‌فرسته، یکی دیگه گیرنده‌اش رو داره. پس دنبال جفت می‌گردن: ژن پیام توی مونوسیت بالا، گیرنده‌اش توی سلول T بالا. ضربشون کن، یه امتیاز داری.</span></p>
+</section>
+<div class="step" data-v="0.9">
+<p><span lang="en">But a gene that everybody uses gives an even higher score, and it says nothing about these two. So shuffle the names of the cells and calculate again. Only what luck cannot reach is worth a second look.</span> <span lang="fa">ولی ژنی که همه ازش استفاده می‌کنن امتیاز بالاتری هم می‌گیره و هیچی درباره این دو تا نمی‌گه. پس اسم سلول‌ها رو قاطی کن و دوباره حساب کن. فقط چیزی که شانس بهش نمی‌رسه ارزش نگاه دوباره داره.</span></p>
+<p><span lang="en">Even then it is a possibility. RNA is not protein, and the two cells may live in different corners of the tissue. Different tools with different lists of pairs give different answers (<a href="https://doi.org/10.1038/s41576-023-00685-8">a good overview</a>). Ask three things: are the cells near each other, is the protein there, and does the receiver change its genes?</span> <span lang="fa">تازه این هم فقط یه احتماله. RNA پروتئین نیست، و شاید این دو تا سلول توی دو گوشه مختلف بافت باشن. ابزارهای مختلف با فهرست‌های مختلف جواب‌های مختلف می‌دن (<a href="https://doi.org/10.1038/s41576-023-00685-8">یه مرور خوب</a>). سه چیز رو بپرس: سلول‌ها نزدیک همن؟ پروتئینش هست؟ و گیرنده ژن‌هاش رو عوض می‌کنه؟</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="who-talks">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>who-talks.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb21" data-filename="who-talks.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>kind <span class="op">=</span> np.repeat([<span class="st">"monocyte"</span>, <span class="st">"T cell"</span>, <span class="st">"B cell"</span>], <span class="dv">100</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># For each pair: the mean level of the signal and of its receiver in the three kinds</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>pairs <span class="op">=</span> {<span class="st">"a signal of its own"</span>: ([<span class="dv">4</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>], [<span class="fl">0.2</span>, <span class="dv">3</span>, <span class="fl">0.2</span>]),</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>         <span class="st">"genes that all cells use"</span>: ([<span class="dv">9</span>, <span class="dv">9</span>, <span class="dv">9</span>], [<span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>])}</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> score(signal, receiver, names):</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> signal[names <span class="op">==</span> <span class="st">"monocyte"</span>].mean() <span class="op">*</span> receiver[names <span class="op">==</span> <span class="st">"T cell"</span>].mean()</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (send, hear) <span class="kw">in</span> pairs.items():</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    signal <span class="op">=</span> rng.poisson(np.repeat(send, <span class="dv">100</span>))</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    receiver <span class="op">=</span> rng.poisson(np.repeat(hear, <span class="dv">100</span>))</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    real <span class="op">=</span> score(signal, receiver, kind)</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>    luck <span class="op">=</span> np.array([score(signal, receiver, rng.permutation(kind)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)])</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>    beaten <span class="op">=</span> np.mean(luck <span class="op">&gt;=</span> real)</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="dv">0</span> <span class="op">&lt;=</span> beaten <span class="op">&lt;=</span> <span class="dv">1</span></span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: score </span><span class="sc">{</span>real<span class="sc">:.0f}</span><span class="ss">, luck does as well in </span><span class="sc">{</span>beaten<span class="sc">:.0%}</span><span class="ss"> of the shuffles"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>a signal of its own: score 13, luck does as well in 0% of the shuffles</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>genes that all cells use: score 77, luck does as well in 27% of the shuffles</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-who-talks" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-who-talks" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="cell-layers">
+<section id="every-layer" class="level2 step" data-v="0.4">
+<h2 data-anchor-id="every-layer"><span lang="en">One cell, many layers.</span> <span lang="fa">یه سلول، لایه‌های زیاد.</span></h2>
+<p><span lang="en">So far we read only RNA, what the cell orders at this moment. The same drop can also read other layers, each with its own question.</span> <span lang="fa">تا اینجا فقط RNA رو خوندیم، یعنی چیزی که سلول همین الان سفارش داده. همون قطره می‌تونه لایه‌های دیگه رو هم بخونه، هرکدوم با سوال خودش.</span></p>
+</section>
+<div class="step" data-v="0.6">
+<p><span lang="en"><a href="https://doi.org/10.1038/nmeth.4380">CITE-seq</a> ties a short DNA label to an antibody, so that proteins on the surface are counted like RNA. This helps at once: the RNA of CD4 is often missed in helper T cells, and its protein nearly never.</span> <span lang="fa"><a href="https://doi.org/10.1038/nmeth.4380">CITE-seq</a> یه برچسب کوتاه DNA می‌بنده به آنتی‌بادی، تا پروتئین‌های سطح هم مثل RNA شمرده بشن. همون اول به درد می‌خوره: RNA مربوط به CD4 توی سلول‌های T کمکی خیلی وقت‌ها دیده نمی‌شه، ولی پروتئینش تقریبا همیشه هست.</span></p>
+</div>
+<div class="step" data-v="0">
+<p><span lang="en">Each layer has another kind of zero. Of DNA there are only two copies, so in scATAC-seq a zero mostly means “missed”. Do not treat it like RNA. And when two layers were read in the same cell, join them by the name of the cell. When they come from different cells, the partner is only a guess.</span> <span lang="fa">هر لایه یه جور صفر دیگه داره. از DNA فقط دو تا نسخه هست، پس توی scATAC-seq صفر بیشتر یعنی «ندیدیمش». مثل RNA باهاش رفتار نکن. و وقتی دو تا لایه از همون سلول خونده شدن، با اسم سلول وصلشون کن. وقتی از سلول‌های مختلفن، جفتشون فقط یه حدسه.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="every-layer">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>every-layer.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb23" data-filename="every-layer.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> <span class="dv">1000</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Invented, but of a usual size: how much each method catches of CD4 in one cell</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>seen <span class="op">=</span> {<span class="st">"open DNA"</span>: rng.binomial(<span class="dv">2</span>, <span class="fl">0.1</span>, cells),</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"RNA"</span>: rng.poisson(<span class="fl">0.5</span>, cells),</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"protein"</span>: rng.poisson(<span class="dv">120</span>, cells)}</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> layer, counts <span class="kw">in</span> seen.items():</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">len</span>(counts) <span class="op">==</span> cells</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>layer<span class="sc">}</span><span class="ss">: CD4 seen in </span><span class="sc">{</span>np<span class="sc">.</span>mean(counts <span class="op">&gt;</span> <span class="dv">0</span>)<span class="sc">:.0%}</span><span class="ss"> of the cells, at most </span><span class="sc">{</span>counts<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss"> in one"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>open DNA: CD4 seen in 20% of the cells, at most 2 in one</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>RNA: CD4 seen in 37% of the cells, at most 3 in one</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>protein: CD4 seen in 100% of the cells, at most 157 in one</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-every-layer" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-every-layer" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="layer-table" class="level2 plain">
+<h2 data-anchor-id="layer-table"><span lang="en">Which layer answers what?</span> <span lang="fa">کدوم لایه جواب چی رو می‌ده؟</span></h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span lang="en">Layer and method</span> <span lang="fa">لایه و روش</span></th>
+<th><span lang="en">Its question</span> <span lang="fa">سوالش</span></th>
+<th><span lang="en">Look out</span> <span lang="fa">حواست باشه</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RNA <code>scRNA-seq</code>, <code>snRNA-seq</code></td>
+<td><span lang="en">What does the cell order now?</span> <span lang="fa">سلول الان چی سفارش داده؟</span></td>
+<td><span lang="en">Soup, doublets, missed genes</span> <span lang="fa">سوپ، دابلت، ژن‌های ندیده</span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Open DNA</span> <span lang="fa">DNA باز</span> <code>scATAC-seq</code></td>
+<td><span lang="en">Which switches can be reached?</span> <span lang="fa">دست به کدوم کلیدها می‌رسه؟</span></td>
+<td><span lang="en">Nearly all zeros</span> <span lang="fa">تقریبا همش صفره</span></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Marks on the DNA</span> <span lang="fa">نشونه‌های DNA</span> <code>snmC-seq</code>, <code>scCUT&amp;Tag</code></td>
+<td><span lang="en">What is kept silent or ready?</span> <span lang="fa">چی ساکته و چی آماده؟</span></td>
+<td><span lang="en">Few cells, high price</span> <span lang="fa">سلول کم، قیمت بالا</span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Surface proteins</span> <span lang="fa">پروتئین سطح</span> <code>CITE-seq</code></td>
+<td><span lang="en">What does it show outside?</span> <span lang="fa">بیرون چی نشون می‌ده؟</span></td>
+<td><span lang="en">Antibodies that stick anywhere</span> <span lang="fa">آنتی‌بادی‌ای که همه‌جا می‌چسبه</span></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">All proteins</span> <span lang="fa">همه پروتئین‌ها</span> <code>SCoPE-MS</code></td>
+<td><span lang="en">What works in there?</span> <span lang="fa">اون تو کی کار می‌کنه؟</span></td>
+<td><span lang="en">Weighed, not copied, so few are seen</span> <span lang="fa">وزن می‌شه، کپی نمی‌شه، پس کم دیده می‌شه</span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Receptors</span> <span lang="fa">گیرنده‌ها</span> <code>scTCR-seq</code>, <code>scBCR-seq</code></td>
+<td><span lang="en">Which cells are one family?</span> <span lang="fa">کدوم سلول‌ها یه خانواده‌ان؟</span></td>
+<td><span lang="en">Often only one of two chains</span> <span lang="fa">خیلی وقت‌ها فقط یکی از دو زنجیره</span></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Metabolites</span> <span lang="fa">متابولیت‌ها</span> <code>MALDI</code></td>
+<td><span lang="en">What does it burn?</span> <span lang="fa">چی می‌سوزونه؟</span></td>
+<td><span lang="en">They change in seconds</span> <span lang="fa">توی چند ثانیه عوض می‌شن</span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">A push</span> <span lang="fa">یه هل</span> <code>Perturb-seq</code></td>
+<td><span lang="en">What follows from what?</span> <span lang="fa">چی نتیجه چیه؟</span></td>
+<td><span lang="en">Did the push arrive in this cell?</span> <span lang="fa">هل به این سلول رسید؟</span></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Place</span> <span lang="fa">جا</span> <span lang="en">spatial methods</span> <span lang="fa">روش‌های فضایی</span></td>
+<td><span lang="en">Who are its neighbours?</span> <span lang="fa">همسایه‌هاش کی‌ان؟</span></td>
+<td><span lang="en">Edges of the cells</span> <span lang="fa">مرز سلول‌ها</span></td>
+</tr>
+</tbody>
+</table>
+<p><span lang="en">Many kits read two layers of the same cell at once, most often RNA with open DNA, or RNA with proteins. <a href="https://doi.org/10.1016/j.cell.2021.04.048">Hao and colleagues</a> show how both decide together who is a neighbour of whom. With <a href="https://doi.org/10.1016/j.cell.2016.11.038">Perturb-seq</a> you do more than watch: you switch a gene off in each cell and see what follows. Place has <a href="./spatial-omics.html">a lesson of its own</a>.</span> <span lang="fa">خیلی از کیت‌ها دو تا لایه رو با هم از یه سلول می‌خونن، بیشتر وقت‌ها RNA با DNA باز، یا RNA با پروتئین. <a href="https://doi.org/10.1016/j.cell.2021.04.048">هائو و همکارانش</a> نشون می‌دن چطور هر دو با هم تصمیم می‌گیرن کی همسایه کیه. با <a href="https://doi.org/10.1016/j.cell.2016.11.038">Perturb-seq</a> فقط تماشا نمی‌کنی: توی هر سلول یه ژن رو خاموش می‌کنی و می‌بینی چی می‌شه. جا، <a href="./spatial-omics.html">درس خودش</a> رو داره.</span></p>
+</section>
+<section id="will-my-laptop-do" class="level2 plain">
+<h2 data-anchor-id="will-my-laptop-do"><span lang="en">Will my laptop do?</span> <span lang="fa">لپ‌تاپ من کافیه؟</span></h2>
+<p><span lang="en">Everybody asks this first, so here is the sum. Nineteen of twenty numbers in the table are zero. A good format writes down only the others. Then a hundred thousand cells need about 1.2 GB. With every zero written out it is 24 GB, and the computer stops.</span> <span lang="fa">همه اول همین رو می‌پرسن، پس بیا حسابش کنیم. از هر بیست تا عدد جدول، نوزده تاش صفره. یه قالب خوب فقط بقیه رو می‌نویسه. اون‌وقت صد هزار سلول حدود ۱٫۲ گیگابایت می‌خواد. اگه همه صفرها رو هم بنویسی می‌شه ۲۴ گیگ، و کامپیوتر وایمیسه.</span></p>
+<p><span lang="en">So 8 GB of memory is fine for learning, and 16 GB for many real studies. Keep three to four times the size of the table free, because every step makes copies. What fills the memory is one careless line, such as scaling all genes instead of the 2,000 most variable ones. For an atlas use a server, or <a href="./colab.html">Colab</a> for a first look.</span> <span lang="fa">پس ۸ گیگ رم برای یادگیری خوبه و ۱۶ گیگ برای خیلی از مطالعه‌های واقعی. سه تا چهار برابر اندازه جدول جا خالی نگه دار، چون هر قدم کپی می‌سازه. چیزی که رم رو پر می‌کنه یه خط بی‌دقته، مثل مقیاس کردن همه ژن‌ها به‌جای ۲۰۰۰ تا ژن متغیرتر. برای یه اطلس سرور بگیر، یا برای نگاه اول <a href="./colab.html">کولب</a>.</span></p>
+<div class="plain code-here" data-of="will-my-laptop-do">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>will-my-laptop-do.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb25" data-filename="will-my-laptop-do.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> sparse</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>genes, filled <span class="op">=</span> <span class="dv">30_000</span>, <span class="fl">0.05</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># A small real table first: 4 bytes for a number and 4 for its place</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>small <span class="op">=</span> sparse.random(<span class="dv">1000</span>, genes, filled, <span class="bu">format</span><span class="op">=</span><span class="st">"csr"</span>, dtype<span class="op">=</span><span class="st">"float32"</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>bytes_used <span class="op">=</span> small.data.nbytes <span class="op">+</span> small.indices.nbytes</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> bytes_used <span class="op">==</span> <span class="dv">8</span> <span class="op">*</span> small.nnz</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cells <span class="kw">in</span> (<span class="dv">10_000</span>, <span class="dv">100_000</span>, <span class="dv">1_000_000</span>):</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    full <span class="op">=</span> cells <span class="op">*</span> genes <span class="op">*</span> <span class="dv">8</span> <span class="op">/</span> <span class="fl">1e9</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    light <span class="op">=</span> cells <span class="op">*</span> genes <span class="op">*</span> filled <span class="op">*</span> <span class="dv">8</span> <span class="op">/</span> <span class="fl">1e9</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>cells<span class="sc">:&gt;9,}</span><span class="ss"> cells: </span><span class="sc">{</span>light<span class="sc">:.1f}</span><span class="ss"> GB, or </span><span class="sc">{</span>full<span class="sc">:.0f}</span><span class="ss"> GB with every zero written out"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>   10,000 cells: 0.1 GB, or 2 GB with every zero written out</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  100,000 cells: 1.2 GB, or 24 GB with every zero written out</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>1,000,000 cells: 12.0 GB, or 240 GB with every zero written out</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-will-my-laptop-do" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb#scrollTo=section-will-my-laptop-do" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+</section>
+<section id="toolbox" class="level2 plain">
+<h2 data-anchor-id="toolbox"><span lang="en">Which tool for which stop?</span> <span lang="fa">هر ایستگاه، کدوم ابزار؟</span></h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span lang="en">Stop</span> <span lang="fa">ایستگاه</span></th>
+<th>Python</th>
+<th>R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span lang="en">Reads to counts</span> <span lang="fa">از خوانش تا شمارش</span></td>
+<td><code>STARsolo</code>, <code>kb-python</code>, <code>alevin-fry</code></td>
+<td><span lang="en">the same</span> <span lang="fa">همون‌ها</span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">The usual road</span> <span lang="fa">راه معمول</span></td>
+<td><a href="https://scanpy.readthedocs.io/"><code>Scanpy</code></a></td>
+<td><a href="https://satijalab.org/seurat/"><code>Seurat</code></a>, <a href="https://bioconductor.org/packages/scran"><code>scran</code></a></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Soup</span> <span lang="fa">سوپ</span></td>
+<td><code>CellBender</code></td>
+<td><code>SoupX</code>, <code>DropletUtils</code></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Doublets</span> <span lang="fa">دابلت</span></td>
+<td><code>Scrublet</code></td>
+<td><a href="https://bioconductor.org/packages/scDblFinder"><code>scDblFinder</code></a></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Several days or studies</span> <span lang="fa">چند روز یا چند مطالعه</span></td>
+<td><a href="https://scvi-tools.org/"><code>scvi-tools</code></a>, <code>harmonypy</code></td>
+<td><code>harmony</code>, <code>Seurat</code></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Names</span> <span lang="fa">اسم گذاشتن</span></td>
+<td><a href="https://www.celltypist.org/"><code>CellTypist</code></a></td>
+<td><a href="https://bioconductor.org/packages/SingleR"><code>SingleR</code></a>, <code>Azimuth</code></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Which genes changed</span> <span lang="fa">کدوم ژن‌ها عوض شدن</span></td>
+<td><code>PyDESeq2</code>, <code>decoupler</code></td>
+<td><code>DESeq2</code>, <code>edgeR</code>, <code>muscat</code></td>
+</tr>
+<tr class="even">
+<td><span lang="en">More or fewer cells</span> <span lang="fa">سلول بیشتر یا کمتر</span></td>
+<td><a href="https://pertpy.readthedocs.io/"><code>pertpy</code></a> (<code>scCODA</code>)</td>
+<td><a href="https://bioconductor.org/packages/miloR"><code>miloR</code></a>, <code>sccomp</code></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Roads and directions</span> <span lang="fa">راه و جهت</span></td>
+<td><code>scVelo</code>, <a href="https://cellrank.readthedocs.io/"><code>CellRank</code></a></td>
+<td><code>slingshot</code>, <code>monocle3</code></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Who talks</span> <span lang="fa">کی با کی حرف می‌زنه</span></td>
+<td><a href="https://liana-py.readthedocs.io/"><code>LIANA+</code></a>, <code>CellPhoneDB</code></td>
+<td><code>CellChat</code>, <code>nichenetr</code></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Who gives the orders</span> <span lang="fa">کی دستور می‌ده</span></td>
+<td><code>pySCENIC</code>, <code>SCENIC+</code></td>
+<td><code>SCENIC</code></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Open DNA</span> <span lang="fa">DNA باز</span></td>
+<td><code>SnapATAC2</code></td>
+<td><code>Signac</code>, <code>ArchR</code></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Several layers</span> <span lang="fa">چند لایه</span></td>
+<td><a href="https://muon.readthedocs.io/"><code>muon</code></a>, <code>MOFA+</code></td>
+<td><code>Seurat</code>, <code>MOFA2</code></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Receptors</span> <span lang="fa">گیرنده‌ها</span></td>
+<td><a href="https://scirpy.scverse.org/"><code>scirpy</code></a></td>
+<td><code>scRepertoire</code></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Very many cells</span> <span lang="fa">سلول خیلی زیاد</span></td>
+<td><a href="https://rapids-singlecell.readthedocs.io/"><code>rapids-singlecell</code></a> (GPU)</td>
+<td><code>BPCells</code></td>
+</tr>
+</tbody>
+</table>
+<p><span lang="en">Do not collect tools. Learn one road well, in the language that your group speaks. Three open books walk it with you: <a href="https://www.sc-best-practices.org/">Single-cell best practices</a> (Python), <a href="https://bioconductor.org/books/release/OSCA/">OSCA</a> (R and Bioconductor) and the <a href="https://hbctraining.github.io/Intro-to-scRNAseq/">Harvard course</a> (Seurat). For a first dataset take one that is small and well known, such as the 3,000 blood cells of the Scanpy and Seurat tutorials. After that, choose a paper with open data, repeat one figure and compare. Data lives in <a href="https://www.ncbi.nlm.nih.gov/geo/">GEO</a> and <a href="https://cellxgene.cziscience.com/">CELLxGENE</a>.</span> <span lang="fa">ابزار جمع نکن. یه راه رو خوب یاد بگیر، به زبونی که گروهت حرف می‌زنه. سه تا کتاب آزاد همراهت میان: <a href="https://www.sc-best-practices.org/">Single-cell best practices</a> با پایتون، <a href="https://bioconductor.org/books/release/OSCA/">OSCA</a> با R و بایوکانداکتور، و <a href="https://hbctraining.github.io/Intro-to-scRNAseq/">دوره هاروارد</a> با Seurat. برای اولین داده یه چیز کوچیک و معروف بردار، مثل ۳۰۰۰ تا سلول خون که توی آموزش Scanpy و Seurat هست. بعدش یه مقاله با داده باز انتخاب کن، یه شکلش رو تکرار کن و مقایسه کن. داده‌ها توی <a href="https://www.ncbi.nlm.nih.gov/geo/">GEO</a> و <a href="https://cellxgene.cziscience.com/">CELLxGENE</a> هستن.</span></p>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Load ten times as many cells: 1.0 for each drop instead of 0.1.</strong></span> <span lang="fa"><strong>ده برابر سلول بریز: برای هر قطره ۱٫۰ به‌جای ۰٫۱.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two-in-one-drop.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb27" data-filename="two-in-one-drop.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>- loads = [0.05, 0.1, 0.3]</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>+ loads = [0.05, 0.1, 1.0]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Now only 37% of the drops are empty, but 41.8% of the full ones hold two or more.</span> <span lang="fa">حالا فقط ۳۷ درصد قطره‌ها خالین، ولی ۴۱٫۸ درصد قطره‌های پر دو تا یا بیشتر سلول دارن.</span></p>
+<p><span class="why" lang="en">“More cells for the same price” is an offer with a hidden cost. Ask for the doublet rate before you accept it.</span> <span class="why" lang="fa">«سلول بیشتر با همون قیمت» یه پیشنهاده با هزینه پنهون. قبل از قبول کردن، نرخ دابلت رو بپرس.</span></p></li>
+<li><p><span lang="en"><strong>Let the dying cells be less extreme: 38 to 46% instead of 58 to 70%.</strong></span> <span lang="fa"><strong>بذار سلول‌های در حال مرگ کمتر عجیب باشن: ۳۸ تا ۴۶ درصد به‌جای ۵۸ تا ۷۰.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>who-stays.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb28" data-filename="who-stays.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>- dying = np.array([58, 61, 63, 66, 70])</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>+ dying = np.array([38, 40, 42, 44, 46])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The limit finds none of them any more. They hide among the healthy heart cells.</span> <span lang="fa">حد دیگه هیچ‌کدوم رو پیدا نمی‌کنه. بین سلول‌های سالم قلب قایم شدن.</span></p>
+<p><span class="why" lang="en">No limit is perfect. When an AI writes one into your script, ask which cells it can never catch, and look at other signs too, such as very few genes.</span> <span class="why" lang="fa">هیچ حدی کامل نیست. وقتی هوش مصنوعی یه حد توی اسکریپتت می‌نویسه، بپرس کدوم سلول‌ها رو هیچ‌وقت نمی‌گیره، و نشونه‌های دیگه رو هم ببین، مثل ژن خیلی کم.</span></p></li>
+<li><p><span lang="en"><strong>Let the same mix of cells come on both days: 160 T and 40 B.</strong></span> <span lang="fa"><strong>بذار هر دو روز یه ترکیب بیاد: ۱۶۰ تا T و ۴۰ تا B.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two-days.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb29" data-filename="two-days.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>- tuesday = np.repeat(["T", "B"], [40, 160])</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>+ tuesday = np.repeat(["T", "B"], [160, 40])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Now the quick repair works too: the T cells of the two days differ by about 0.</span> <span lang="fa">حالا تعمیر سریع هم کار می‌کنه: سلول‌های T دو روز حدود صفر فرق دارن.</span></p>
+<p><span class="why" lang="en">A simple correction is fine when the days have the same mix. So look at who came on which day before you, or an AI, choose a method.</span> <span class="why" lang="fa">اصلاح ساده وقتی خوبه که ترکیب روزها یکی باشه. پس قبل از اینکه تو یا هوش مصنوعی روشی رو انتخاب کنین، ببین هر روز کی اومده.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/4-fields/2-single-cell/code"><code>2-single-cell/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13, NumPy 2.4, SciPy 1.16, scikit-learn 1.7.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/single-cell.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/4-fields/2-single-cell/code"><code>2-single-cell/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13، NumPy 2.4، SciPy 1.16، scikit-learn 1.7.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Take a paper with a UMAP that you like. Find four numbers: how many people, how many cells were thrown away, which limit was used for mitochondria, and how many doublets were removed. Then choose one sentence of the text that needs a distance on the map to be true. Would it survive without the map?</span> <span lang="fa">یه مقاله بردار که از UMAP اش خوشت میاد. چهار تا عدد پیدا کن: چند نفر آدم، چند تا سلول دور ریخته شده، حد میتوکندری چی بوده و چند تا دابلت برداشتن. بعد یه جمله از متن رو انتخاب کن که درست بودنش به یه فاصله روی نقشه بستگی داره. بدون نقشه هم سر پا می‌مونه؟</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://doi.org/10.1038/s41576-023-00586-w">Best practices for single-cell analysis across modalities</a></p>
+<p><span class="by">Heumos and others. Nature Reviews Genetics, 2023</span></p>
+<p><span lang="en">If you read only one: every step, with a reason.</span> <span lang="fa">اگه فقط یکی می‌خونی، همین: هر قدم، با دلیل.</span></p></li>
+<li><p><a href="https://doi.org/10.1016/j.cell.2015.05.002">Highly Parallel Genome-wide Expression Profiling of Individual Cells Using Nanoliter Droplets</a></p>
+<p><span class="by">Macosko and others. Cell, 2015</span></p>
+<p><span lang="en">Drop-seq. One of the papers that put cells into drops.</span> <span lang="fa">Drop-seq. یکی از مقاله‌هایی که سلول رو انداخت توی قطره.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/ncomms14049">Massively parallel digital transcriptional profiling of single cells</a></p>
+<p><span class="by">Zheng and others. Nature Communications, 2017</span></p>
+<p><span lang="en">The machine that most laboratories use today, in its first version.</span> <span lang="fa">نسخه اول دستگاهی که امروز بیشتر آزمایشگاه‌ها دارن.</span></p></li>
+<li><p><a href="https://doi.org/10.1371/journal.pcbi.1011288">The specious art of single-cell genomics</a></p>
+<p><span class="by">Chari and Pachter. PLoS Computational Biology, 2023</span></p>
+<p><span lang="en">Why flat maps mislead. Not everybody agrees with it, and that makes it worth reading.</span> <span lang="fa">چرا نقشه‌های تخت گمراه می‌کنن. همه باهاش موافق نیستن، و همین خوندنیش می‌کنه.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/s41586-018-0414-6">RNA velocity of single cells</a></p>
+<p><span class="by">La Manno and others. Nature, 2018</span></p>
+<p><span lang="en">Where the arrows come from.</span> <span lang="fa">فلش‌ها از کجا اومدن.</span></p></li>
+<li><p><a href="https://doi.org/10.1186/s13059-021-02519-4">Over 1000 tools reveal trends in the single-cell RNA-seq analysis landscape</a></p>
+<p><span class="by">Zappia and Theis. Genome Biology, 2021</span></p>
+<p><span lang="en">For the evening when you feel that you must know all tools.</span> <span lang="fa">برای شبی که حس می‌کنی باید همه ابزارها رو بلد باشی.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/cell-figures.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/single-cell.js" defer=""></script>
+<script src="../assets/formulas/single-cell.js" defer=""></script><script src="../assets/formulas.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/single-cell.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

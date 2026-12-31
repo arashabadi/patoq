@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fa" xml:lang="fa" dir="rtl"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/fa/">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Arash">
+<meta name="author" content="Hossein">
+<meta name="dcterms.date" content="2026-12-31">
+
+<title>PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/home.css">
+<link rel="stylesheet" href="../assets/roadmap.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">PATOQ</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p><a href="https://arashabadi.github.io/">Arash</a> </p>
+             <p><a href="https://h-asadkhanipour.github.io/">Hossein</a> </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 31, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<link rel="preload" as="script" href="../assets/puppet.js"><link rel="preload" as="script" href="../assets/puppet-paper.js">
+<div id="living-book"><div id="home" lang="fa" dir="rtl">
+<div class="stage-floor" aria-hidden="true"></div><div class="stage" aria-hidden="true"><canvas></canvas></div>
+<main>
+<section class="open" aria-label="PATOQ">
+  <div class="who"><p class="hi"><span lang="en">Hi, I am Mirza. Welcome to the patoq!</span><span lang="fa">سلام، من میرزام. به پاتوق خوش اومدی!</span></p><h1><span lang="en">Let’s learn bioinformatics together.</span><span lang="fa">بیوانفورماتیک رو با هم یاد بگیریم.</span></h1><p class="who-ways"><a href="prerequisites.html"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 20V4.500M6.500 5.200h11l-2.600 3.600 2.600 3.600h-11"></path></svg><span><span lang="en">Start from zero</span><span lang="fa">از صفر شروع کنیم</span></span></a><a href="index.html#road"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18.500" r="2"></circle><circle cx="18" cy="5.500" r="2"></circle><path d="M8 18.500h7.500a3.250 3.250 0 0 0 0-6.500h-7a3.250 3.250 0 0 1 0-6.500H16"></path></svg><span><span lang="en">Show me the road</span><span lang="fa">راه رو نشونم بده</span></span></a></p></div>
+  <span class="poster" aria-hidden="true"><img src="../images/mirza-first.webp" width="620" height="560" alt="" fetchpriority="high" onload="this.parentElement.classList.add('in')"></span>
+  <div class="open-words">
+    <form class="seek" role="search">
+      <div class="seek-box"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="seek-list"><button type="submit"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"></circle><path d="M16 16l4.500 4.500"></path></svg></button></div>
+      <div class="seek-list" id="seek-list" hidden=""></div>
+    </form>
+    <script>document.querySelector('.seek input').placeholder = ((fa, small) => fa ? small ? 'سوالت چیه؟' : 'دوست داری چی بدونی؟' : small ? 'Ask me' : 'What do you want to know?')(document.documentElement.lang === 'fa', innerWidth <= 930)</script>
+  </div>
+  <a class="down" href="index.html#road"><svg class="fallen" viewbox="0 0 44 44" aria-hidden="true"><path d="M7 8L36 5.500 38 36 9 38.500Z" fill="#f6ecd6"></path></svg><span lang="en">Scroll to see the roadmap</span><span lang="fa">اسکرول کن و مسیر یادگیری رو ببین</span><svg class="go" viewbox="0 0 24 12" aria-hidden="true"><path d="M3 2L12 10 21 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</section>
+<section class="part" id="road">
+  <h2><span lang="en">From a question to a result</span><span lang="fa">از سؤال تا نتیجه</span></h2>
+  <p class="lead"><span lang="en">Four steps through one study. Start at the first observation or jump to the step you need.</span><span lang="fa">چهار قدم در یک بررسی. از اولین مشاهده شروع کن یا مستقیم برو سراغ قدمی که لازم داری.</span></p>
+  <nav class="road-map" aria-label="Roadmap / نقشه راه">
+    <ol>
+      <li><a href="#cells"><span class="map-number" aria-hidden="true"><span lang="en">1</span><span lang="fa">۱</span></span><div><b><span lang="en">Observe</span><span lang="fa">مشاهده</span></b><small><span lang="en">Ask a testable question</span><span lang="fa">یه سؤال قابل بررسی بساز</span></small></div></a></li>
+      <li><a href="#counting"><span class="map-number" aria-hidden="true"><span lang="en">2</span><span lang="fa">۲</span></span><div><b><span lang="en">Compare</span><span lang="fa">مقایسه</span></b><small><span lang="en">Choose what counts as a sample</span><span lang="fa">ببین واحد مقایسه چیه</span></small></div></a></li>
+      <li><a href="#analysis"><span class="map-number" aria-hidden="true"><span lang="en">3</span><span lang="fa">۳</span></span><div><b><span lang="en">Check</span><span lang="fa">بررسی</span></b><small><span lang="en">Test an explanation</span><span lang="fa">یه توضیح رو محک بزن</span></small></div></a></li>
+      <li><a href="#building"><span class="map-number" aria-hidden="true"><span lang="en">4</span><span lang="fa">۴</span></span><div><b><span lang="en">Hand over</span><span lang="fa">تحویل</span></b><small><span lang="en">Leave evidence someone can check</span><span lang="fa">شاهدت رو طوری ثبت کن که بشه بررسیش کرد</span></small></div></a></li>
+    </ol>
+  </nav>
+  <p class="road-next"><a href="#all-paths"><span lang="en">Browse all learning paths</span><span lang="fa">همه مسیرهای یادگیری</span></a></p>
+</section>
+<div class="road-way">
+<section class="part leg" id="cells">
+  <span class="road-stop" aria-hidden="true"><span lang="en">1</span><span lang="fa">۱</span></span>
+  <div class="road-card">
+    <h2><span lang="en">Did the same cells stay?</span><span lang="fa">همون سلول‌ها موندن؟</span></h2>
+    <p class="lead"><span lang="en">We count cells in one patch of tissue on three days. The tally stays at 100. Make a guess before you look at the possible explanations.</span><span lang="fa">سه روز سلول‌های یه ناحیه از بافت رو می‌شمریم. هر بار ۱۰۰ تا می‌بینیم. قبل از دیدن توضیح‌ها حدس بزن چه اتفاقی افتاده.</span></p>
+    <div class="road-tally">
+      <div><span class="cell-grid" aria-hidden="true"></span><b><span lang="en">100</span><span lang="fa">۱۰۰</span></b><span lang="en">Day 1</span><span lang="fa">روز اول</span></div>
+      <div><span class="cell-grid" aria-hidden="true"></span><b><span lang="en">100</span><span lang="fa">۱۰۰</span></b><span lang="en">Day 2</span><span lang="fa">روز دوم</span></div>
+      <div><span class="cell-grid" aria-hidden="true"></span><b><span lang="en">100</span><span lang="fa">۱۰۰</span></b><span lang="en">Day 3</span><span lang="fa">روز سوم</span></div>
+    </div>
+    <details class="road-check"><summary><span lang="en">Check your guess</span><span lang="fa">حدست رو بررسی کن</span></summary><div class="road-answer"><ul class="road-histories"><li><b><span lang="en">0 replaced</span><span lang="fa">۰ جابه‌جایی</span></b><span lang="en">The same cells stayed.</span><span lang="fa">همون سلول‌ها موندن.</span></li><li><b><span lang="en">10 replaced</span><span lang="fa">۱۰ جابه‌جایی</span></b><span lang="en">Ten left and ten came in.</span><span lang="fa">ده تا رفتن و ده تا اومدن.</span></li><li><b><span lang="en">100 replaced</span><span lang="fa">۱۰۰ جابه‌جایی</span></b><span lang="en">Every cell was replaced.</span><span lang="fa">همه سلول‌ها عوض شدن.</span></li></ul>
+      <p><span lang="en">All three histories can give the same tally. To tell them apart, we could record the identities of individual cells and check which ones appear again.</span><span lang="fa">هر سه حالت با همین شمارش جور درمیاد. برای جدا کردنشون می‌تونیم هویت سلول‌ها رو ثبت کنیم و بعد ببینیم کدوم‌ها دوباره دیده می‌شن.</span></p></div></details>
+    <div class="road-next"><a href="#counting"><span lang="en">Next · What counts as one sample?</span><span lang="fa">قدم بعد · هر نمونه چیه؟</span></a></div>
+    <a class="road-feedback" href="write-to-us.html?kind=fix&amp;from=index.html&amp;section=cells"><span lang="en">Comment on this step</span><span lang="fa">درباره این قدم</span></a>
+  </div>
+</section>
+<section class="part leg" id="counting">
+  <span class="road-stop" aria-hidden="true"><span lang="en">2</span><span lang="fa">۲</span></span>
+  <div class="road-card">
+    <h2><span lang="en">How many samples do we have?</span><span lang="fa">چند تا نمونه داریم؟</span></h2>
+    <span class="road-anchor" id="chance"></span>
+    <p class="lead"><span lang="en">We now have 120 cells, 60 from each of two people. If our question is about differences between people, how many people did we measure?</span><span lang="fa">حالا از دو نفر ۱۲۰ سلول داریم، ۶۰ تا از هر نفر. اگه سؤال درباره تفاوت بین آدم‌هاست، چند نفر رو اندازه گرفتیم؟</span></p>
+    <div class="road-samples">
+      <div><b><span lang="en">60</span><span lang="fa">۶۰</span></b><span lang="en">Cells from person A</span><span lang="fa">سلول از نفر اول</span></div>
+      <div><b><span lang="en">60</span><span lang="fa">۶۰</span></b><span lang="en">Cells from person B</span><span lang="fa">سلول از نفر دوم</span></div>
+    </div>
+    <details class="road-check"><summary><span lang="en">Check your comparison</span><span lang="fa">مقایسه‌ات رو بررسی کن</span></summary><div class="road-answer"><p><span lang="en">We measured two people. The extra cells tell us more about each person. With one person per group, a difference between those people can look like a difference between groups.</span><span lang="fa">دو نفر رو اندازه گرفتیم. سلول‌های بیشتر درباره همون دو نفر اطلاعات بیشتری می‌دن. با یه نفر توی هر گروه، تفاوت اون دو نفر می‌تونه شبیه تفاوت گروه‌ها دیده بشه.</span></p></div></details>
+    <div class="road-next"><a href="python-omics.html#cells-are-not-patients"><span lang="en">Read more about independent samples</span><span lang="fa">بیشتر درباره نمونه مستقل بخون</span></a></div>
+    <a class="road-feedback" href="write-to-us.html?kind=fix&amp;from=index.html&amp;section=counting"><span lang="en">Comment on this step</span><span lang="fa">درباره این قدم</span></a>
+  </div>
+</section>
+<aside class="part road-detour" id="spatial-route">
+  <div class="road-branch">
+    <h3><span lang="en">What do you need to measure?</span><span lang="fa">چی رو لازم داری اندازه بگیری؟</span></h3>
+    <ul class="road-branches">
+      <li><a href="omics-data.html#transcriptomics"><span lang="en">What changed in the whole tissue?</span><span lang="fa">توی کل بافت چی عوض شده؟</span></a><small><span lang="en">Bulk RNA-seq</span><span lang="fa">بیان ژن در کل نمونه</span></small></li>
+      <li><a href="single-cell.html#more-or-fewer"><span lang="en">Which cells changed?</span><span lang="fa">کدوم سلول‌ها عوض شدن؟</span></a><small><span lang="en">Single-cell</span><span lang="fa">تک‌سلولی</span></small></li>
+      <li><a href="#where-in-tissue"><span lang="en">Where did it happen?</span><span lang="fa">کجای بافت اتفاق افتاد؟</span></a><small><span lang="en">Spatial biology</span><span lang="fa">زیست‌شناسی فضایی</span></small></li>
+      <li><a href="single-cell.html#layer-table"><span lang="en">Does another measurement agree?</span><span lang="fa">اندازه‌گیری دیگه هم تاییدش می‌کنه؟</span></a><small><span lang="en">Multiple measurements</span><span lang="fa">چند نوع اندازه‌گیری</span></small></li>
+    </ul>
+    <details class="road-check" id="where-in-tissue">
+      <summary><span lang="en">Try the spatial question</span><span lang="fa">سؤال فضایی رو امتحان کن</span></summary>
+      <div class="road-answer">
+        <p><span lang="en">A cells often sit near B cells. Where would you expect them to be if both types simply crowded into the same part of the tissue? Draw that possibility before you claim they interact.</span><span lang="fa">سلول‌های نوع A زیاد نزدیک نوع B دیده می‌شن. اگه هر دو نوع فقط توی یه بخش از بافت جمع شده باشن، چه شکلی می‌بینیم؟ قبل از ادعای ارتباط، اون حالت رو بکش.</span></p>
+        <div class="road-next">
+          <a href="spatial-python.html#near-is-not-contact"><span lang="en">Work through the spatial example</span><span lang="fa">مثال فضایی رو باز کن</span></a>
+          <a href="#analysis"><span lang="en">Back to the route · Check the result</span><span lang="fa">برگشت به مسیر · نتیجه رو بررسی کن</span></a>
+        </div>
+      </div>
+    </details>
+  </div>
+</aside>
+<section class="part leg" id="analysis">
+  <span class="road-stop" aria-hidden="true"><span lang="en">3</span><span lang="fa">۳</span></span>
+  <div class="road-card">
+    <h2><span lang="en">What else could explain the result?</span><span lang="fa">نتیجه چه توضیح دیگه‌ای داره؟</span></h2>
+    <span class="road-anchor" id="code"></span><span class="road-anchor" id="doubt"></span>
+    <p class="lead"><span lang="en">A chart separates patients from controls. Every patient was measured in one lab and every control in another. Which comparison would help you tell whether the separation follows the disease or the lab?</span><span lang="fa">یه نمودار بیمارها رو از گروه کنترل جدا کرده. همه بیمارها توی یه آزمایشگاه و همه نمونه‌های کنترل توی یه آزمایشگاه دیگه اندازه‌گیری شدن. با چه مقایسه‌ای می‌فهمی جدایی از بیماریه یا آزمایشگاه؟</span></p>
+    <div class="road-samples">
+      <div><b><span lang="en">Lab A</span><span lang="fa">آزمایشگاه اول</span></b><span lang="en">Only patients</span><span lang="fa">فقط بیمار</span></div>
+      <div><b><span lang="en">Lab B</span><span lang="fa">آزمایشگاه دوم</span></b><span lang="en">Only controls</span><span lang="fa">فقط کنترل</span></div>
+    </div>
+    <details class="road-check"><summary><span lang="en">Check the design</span><span lang="fa">طرح بررسی رو بسنج</span></summary><div class="road-answer"><p><span lang="en">With these groups, the disease and lab labels always change together. Measure both groups under the same conditions, or include both groups in each lab, to make a comparison that can separate them.</span><span lang="fa">با این گروه‌بندی، بیماری و آزمایشگاه همیشه با هم عوض می‌شن. هر دو گروه رو در شرایط یکسان اندازه بگیر یا در هر آزمایشگاه از هر دو گروه نمونه داشته باش تا مقایسه به جدا کردنشون کمک کنه.</span></p></div></details>
+    <div class="road-next"><a href="single-cell.html#two-days"><span lang="en">See what a batch effect can look like</span><span lang="fa">ببین اثر دسته چه شکلی می‌تونه داشته باشه</span></a></div>
+    <a class="road-feedback" href="write-to-us.html?kind=fix&amp;from=index.html&amp;section=analysis"><span lang="en">Comment on this step</span><span lang="fa">درباره این قدم</span></a>
+  </div>
+</section>
+<section class="part leg" id="building">
+  <span class="road-stop" aria-hidden="true"><span lang="en">4</span><span lang="fa">۴</span></span>
+  <div class="road-card">
+    <h2><span lang="en">What would you hand over?</span><span lang="fa">چی به همکارت تحویل می‌دی؟</span></h2>
+    <p class="lead"><span lang="en">Write what you asked, what you counted, and one result another person can check. Then name one piece of evidence that could change your answer.</span><span lang="fa">بنویس چی پرسیدی، چی شمردی و کدوم نتیجه رو یکی دیگه می‌تونه بررسی کنه. بعد بگو چه شاهدی می‌تونه جوابت رو عوض کنه.</span></p>
+    <details class="road-check"><summary><span lang="en">See a short handoff</span><span lang="fa">یه نمونه تحویل کار ببین</span></summary><div class="road-answer"><ul class="road-handoff">
+      <li><span lang="en">Question · Did the same cells stay in the tissue?</span><span lang="fa">سؤال · همون سلول‌ها توی بافت موندن؟</span></li>
+      <li><span lang="en">Observation · We recorded 100 cells at each of three counts.</span><span lang="fa">مشاهده · سه بار شمردیم و هر بار ۱۰۰ سلول ثبت کردیم.</span></li>
+      <li><span lang="en">Limit · The count does not tell us which cells stayed.</span><span lang="fa">محدودیت · شمارش نمی‌گه کدوم سلول‌ها موندن.</span></li>
+      <li><span lang="en">Next check · Track cell identities between counts.</span><span lang="fa">بررسی بعدی · هویت سلول‌ها رو بین شمارش‌ها دنبال کنیم.</span></li>
+    </ul></div></details>
+    <div class="road-next">
+      <a href="nextflow-intro.html#a-way-to-work"><span lang="en">Make an analysis someone else can repeat</span><span lang="fa">تحلیل رو طوری بساز که بشه تکرارش کرد</span></a>
+      <a href="index.html#road"><span lang="en">See the whole route</span><span lang="fa">کل مسیر رو ببین</span></a>
+    </div>
+    <a class="road-feedback" href="write-to-us.html?kind=fix&amp;from=index.html&amp;section=building"><span lang="en">Comment on this step</span><span lang="fa">درباره این قدم</span></a>
+  </div>
+</section>
+</div>
+<section class="part path-library" id="all-paths"><h2><span lang="en">All learning paths</span><span lang="fa">همه مسیرهای یادگیری</span></h2>
+<details class="path-group"><summary><span lang="en">Ask and measure</span><span lang="fa">بپرس و اندازه بگیر</span></summary><ul>
+<li><a href="prerequisites.html"><span lang="en">Where to begin</span><span lang="fa">از کجا شروع کنیم</span></a></li>
+<li><a href="biology_fundamentals.html"><span lang="en">Biology</span><span lang="fa">زیست‌شناسی</span></a></li>
+<li><a href="mathematics_fundamentals.html"><span lang="en">Luck and numbers</span><span lang="fa">شانس و عددها</span></a></li>
+<li><a href="computer_science_fundamentals.html"><span lang="en">Thinking in steps</span><span lang="fa">فکر کردن قدم‌به‌قدم</span></a></li>
+<li><a href="omics-data.html"><span lang="en">Counting molecules</span><span lang="fa">شمردن مولکول‌ها</span></a></li>
+</ul></details>
+<details class="path-group"><summary><span lang="en">Read data and code</span><span lang="fa">داده و کد رو بخون</span></summary><ul>
+<li><a href="terminal.html"><span lang="en">The terminal</span><span lang="fa">خط فرمان</span></a></li>
+<li><a href="python.html"><span lang="en">Read Python</span><span lang="fa">پایتون رو بخون</span></a></li>
+<li><a href="r.html"><span lang="en">Read R</span><span lang="fa">R رو بخون</span></a></li>
+<li><a href="bash-groovy.html"><span lang="en">Read Bash and Groovy</span><span lang="fa">بش و گرووی رو بخون</span></a></li>
+<li><a href="python-omics.html"><span lang="en">Python for omics</span><span lang="fa">پایتون برای اومیکس</span></a></li>
+<li><a href="data-structures.html"><span lang="en">Boxes for single-cell data</span><span lang="fa">جعبه‌های داده تک‌سلولی</span></a></li>
+<li><a href="colab.html"><span lang="en">Google Colab</span><span lang="fa">گوگل کولب</span></a></li>
+</ul></details>
+<details class="path-group"><summary><span lang="en">Follow a biological question</span><span lang="fa">یه سؤال زیستی رو دنبال کن</span></summary><ul>
+<li><a href="single-cell.html"><span lang="en">Single cells</span><span lang="fa">سلول به سلول</span></a></li>
+<li><a href="spatial-intro.html"><span lang="en">Spatial biology</span><span lang="fa">زیست‌شناسی فضایی</span></a></li>
+<li><a href="spatial-python.html"><span lang="en">Inside a tissue</span><span lang="fa">توی بافت</span></a></li>
+<li><a href="spatial-omics.html"><span lang="en">Every layer in its place</span><span lang="fa">هر لایه سر جاش</span></a></li>
+<li><a href="modeling-simulation.html"><span lang="en">Models</span><span lang="fa">مدل‌ها</span></a></li>
+<li><a href="specialized-topics.html"><span lang="en">Designing life</span><span lang="fa">طراحی زیستی</span></a></li>
+<li><a href="optimal-transport.html"><span lang="en">Optimal transport</span><span lang="fa">انتقال بهینه</span></a></li>
+</ul></details>
+<details class="path-group"><summary><span lang="en">Check and share an analysis</span><span lang="fa">تحلیل رو بررسی کن و تحویل بده</span></summary><ul>
+<li><a href="research-directions.html"><span lang="en">Research with AI</span><span lang="fa">پژوهش با هوش مصنوعی</span></a></li>
+<li><a href="local-llm.html"><span lang="en">A model of your own</span><span lang="fa">مدلی مال خودت</span></a></li>
+<li><a href="git-github.html"><span lang="en">Git and GitHub</span><span lang="fa">گیت و گیت‌هاب</span></a></li>
+<li><a href="conda-docker.html"><span lang="en">Conda and Docker</span><span lang="fa">کاندا و داکر</span></a></li>
+<li><a href="integrated-platforms.html"><span lang="en">Work others can repeat</span><span lang="fa">کاری که بشه تکرارش کرد</span></a></li>
+<li><a href="nextflow-intro.html"><span lang="en">What it is</span><span lang="fa">نکست فلو چیه؟</span></a></li>
+<li><a href="nextflow-run.html"><span lang="en">Run it</span><span lang="fa">اجراش کن</span></a></li>
+<li><a href="nextflow-build.html"><span lang="en">Build it</span><span lang="fa">خودت بساز</span></a></li>
+<li><a href="nextflow-real.html"><span lang="en">Real data</span><span lang="fa">با داده واقعی</span></a></li>
+</ul></details>
+</section>
+<section class="part" id="rest"><h2 lang="en">Find what you need.</h2><h2 lang="fa">چیزی رو که لازم داری پیدا کن.</h2>
+<div class="run"></div><div class="rest three"><a href="learning-map.html"><b><span lang="en">Questions</span><span lang="fa">سوال‌ها</span></b><small><span lang="en">Start from what you want to know</span><span lang="fa">از چیزی که می‌خوای بدونی شروع کن</span></small></a><a href="atlas.html"><b><span lang="en">Words</span><span lang="fa">واژه‌ها</span></b><small><span lang="en">One plain sentence for each</span><span lang="fa">برای هرکدوم یه جمله ساده</span></small></a><a href="additional-resources.html"><b><span lang="en">Library</span><span lang="fa">کتابخونه</span></b><small><span lang="en">Papers, courses, videos</span><span lang="fa">مقاله، دوره، ویدیو</span></small></a></div>
+</section>
+</main>
+<footer><a href="about.html"><span lang="en">About</span><span lang="fa">درباره</span></a><a href="write-to-us.html"><span lang="en">Write to us</span><span lang="fa">برامون بنویس</span></a></footer>
+</div>
+<noscript><p><a href="#cells">Where to begin</a>, <a href="learning-map.html">Questions</a>, <a href="additional-resources.html">Library</a></p></noscript>
+</div><script src="../assets/home.js" defer=""></script><script src="../assets/roadmap.js" defer=""></script>
+<script src="../assets/words/index.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

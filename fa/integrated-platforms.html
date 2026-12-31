@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fa" xml:lang="fa" dir="rtl"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/fa/integrated-platforms.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/integrated-platforms.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/integrated-platforms.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/integrated-platforms.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Working at scale | کار توی مقیاس بزرگ – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./optimal-transport.html">Go deeper</a></li><li class="breadcrumb-item"><a href="./integrated-platforms.html"><span class="chapter-title">Working at scale | کار توی مقیاس بزرگ</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Working at scale | کار توی مقیاس بزرگ</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="fa" dir="rtl">
+<section id="how-do-you-finish-a-job-that-is-too-long-for-one-computer-کاری-رو-که-برای-یه-کامپیوتر-زیادی-بزرگه-چطور-تموم-میکنی" class="level1 opener" data-symbol="road"><nav class="bk-path" lang="fa" dir="rtl"><b>بخش ۵: عمیق‌تر</b><a href="optimal-transport.html">انتقال بهینه</a><a href="integrated-platforms.html" aria-current="page">کاری که بشه تکرارش کرد</a><a href="research-directions.html">پژوهش با هوش مصنوعی</a></nav>
+<h1><span lang="en">How do you finish a job that is too long for one computer?</span> <span lang="fa">کاری رو که برای یه کامپیوتر زیادی بزرگه، چطور تموم می‌کنی؟</span></h1>
+<p><span lang="en">Split it into stations. Save the result at each one. Write down exactly how it was done.</span> <span lang="fa">بین چند ایستگاه تقسیمش کن. نتیجه هر ایستگاه رو ذخیره کن. دقیق بنویس چطور انجام شد.</span></p>
+</section>
+<div class="scene" data-fig="road">
+<section id="workflow-management-systems" class="level2 step" data-v="0">
+<h2 data-anchor-id="workflow-management-systems"><span lang="en">Nobody rode the whole way.</span> <span lang="fa">هیچ‌کس کل راه رو تنها نمی‌رفت.</span></h2>
+<p><span lang="en">I’ll take you along the <a href="https://www.livius.org/articles/concept/royal-road/">Royal Road</a> from Sardis in present-day Turkey to Susa in Iran. Imagine a relay race stretching some 1,550 miles. Drag the rider from one station to the next.</span> <span lang="fa">بیا با هم از سارد تا شوش بریم. <a href="https://www.livius.org/articles/concept/royal-road/">راه شاهی</a> این دو شهر رو به هم وصل می‌کرد. مسیر حدود ۲۵۰۰ کیلومتر بود. سوار رو تا ایستگاه بعدی بکش.</span></p>
+</section>
+<div class="step" data-v="0.6">
+<p><span lang="en">In <a href="https://lexundria.com/hdt/8.98/mcly">Herodotus’s account</a>, one rider hands the message to the next. The letter plays the part of a relay baton. What gets handed off in a data analysis?</span> <span lang="fa">توی <a href="https://lexundria.com/hdt/8.98/mcly">روایت هرودوت</a> هر پیک نامه رو به سوار بعدی می‌ده. به نظرت توی تحلیل داده، چی جای نامه رو می‌گیره؟</span></p>
+<p><span lang="en">What we hand on is a file with an agreed shape. FASTQ holds reads and their quality, BAM says where each read belongs on the genome, and a count table has genes on one side and samples on the other. Because the shapes are agreed, you can replace one rider by a better one and the rest of the road does not notice.</span> <span lang="fa">چیزی که دست به دست می‌شه یه فایله با شکل توافق‌شده. FASTQ خوانش‌ها و کیفیتشون رو نگه می‌داره، BAM می‌گه هر خوانش مال کجای ژنومه، و جدول شمارش یه طرفش ژن‌هاست و یه طرفش نمونه‌ها. چون شکل‌ها توافق‌شده‌ان، می‌تونی یه سوار رو با یه سوار بهتر عوض کنی و بقیه جاده اصلا متوجه نشه.</span></p>
+</div>
+<div class="step" data-v="0.8">
+<p><span lang="en">A pipeline works in the same way: read, check, align, count, report. Every station saves its result. If one fails, you start again from there and not from the beginning.</span> <span lang="fa">گردش کار هم همین‌طور کار می‌کنه: خوندن، بررسی، هم‌ترازی، شمارش، گزارش. هر ایستگاه نتیجه‌ش رو ذخیره می‌کنه. اگه یکی خراب شد، از همون‌جا دوباره شروع می‌کنی، نه از اول.</span></p>
+<p><span lang="en">A workflow manager such as Nextflow or Snakemake keeps the plan as a graph: which step needs which file. From that graph it knows what can run at the same time, what must wait, and what is already done. Change the counting step and it repeats counting and the report, but not the alignment that took all night. You will build one yourself in <a href="./nextflow-intro.html">the Nextflow lessons</a>.</span> <span lang="fa">یه مدیر گردش کار مثل نکست فلو (Nextflow) یا اسنیک‌میک (Snakemake) نقشه رو به شکل یه گراف نگه می‌داره: کدوم قدم به کدوم فایل نیاز داره. از روی همین گراف می‌فهمه چی می‌تونه هم‌زمان اجرا بشه، چی باید صبر کنه و چی قبلا انجام شده. اگه قدم شمارش رو عوض کنی، شمارش و گزارش رو تکرار می‌کنه، نه هم‌ترازی رو که کل شب طول کشیده بود. توی <a href="./nextflow-intro.html">درس‌های نکست فلو</a> خودت یکی می‌سازی.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="workflow-management-systems">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>workflow-management-systems.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="workflow-management-systems.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A tiny workflow manager: do a step only when its input or its text has changed</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pathlib</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>folder <span class="op">=</span> pathlib.Path(tempfile.mkdtemp())</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>(folder <span class="op">/</span> <span class="st">"reads.txt"</span>).write_text(<span class="st">"GATTACA</span><span class="ch">\n</span><span class="st">GGNNCC</span><span class="ch">\n</span><span class="st">TTTTAA</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>diary <span class="op">=</span> {}</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>steps <span class="op">=</span> [</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"check"</span>,  <span class="st">"reads.txt"</span>,  <span class="st">"clean.txt"</span>,  <span class="kw">lambda</span> t, v: <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(r <span class="cf">for</span> r <span class="kw">in</span> t.split() <span class="cf">if</span> <span class="st">"N"</span> <span class="kw">not</span> <span class="kw">in</span> r)),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"count"</span>,  <span class="st">"clean.txt"</span>,  <span class="st">"counts.txt"</span>, <span class="kw">lambda</span> t, v: json.dumps({r: <span class="bu">len</span>(r) <span class="cf">if</span> v <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> r.count(<span class="st">"G"</span>) <span class="op">+</span> r.count(<span class="st">"C"</span>) <span class="cf">for</span> r <span class="kw">in</span> t.split()})),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"report"</span>, <span class="st">"counts.txt"</span>, <span class="st">"report.txt"</span>, <span class="kw">lambda</span> t, v: <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(json.loads(t))<span class="sc">}</span><span class="ss"> good reads"</span>),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run(versions):</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, source, target, work <span class="kw">in</span> steps:</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        text <span class="op">=</span> (folder <span class="op">/</span> source).read_text()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        version <span class="op">=</span> versions.get(name, <span class="dv">1</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        mark <span class="op">=</span> hashlib.sha256(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}{</span>version<span class="sc">}{</span>text<span class="sc">}</span><span class="ss">"</span>.encode()).hexdigest()</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> diary.get(name) <span class="op">==</span> mark:</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: already done"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        (folder <span class="op">/</span> target).write_text(work(text, version))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        diary[name] <span class="op">=</span> mark</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: running"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"first run"</span>)<span class="op">;</span>                      run({})</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"again"</span>)<span class="op">;</span>                          run({})</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"count G and C instead"</span>)<span class="op">;</span>         run({<span class="st">"count"</span>: <span class="dv">2</span>})</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((folder <span class="op">/</span> <span class="st">"report.txt"</span>).read_text())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>first run</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  check: running</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  count: running</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  report: running</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>again</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  check: already done</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  count: already done</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  report: already done</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>count G and C instead</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  check: already done</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  count: running</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  report: running</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>2 good reads</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-workflow-management-systems" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-workflow-management-systems" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="box">
+<section id="devops-for-bioinformatics" class="level2 step" data-v="0">
+<h2 data-anchor-id="devops-for-bioinformatics"><span lang="en">It works on my computer.</span> <span lang="fa">روی کامپیوتر من کار می‌کنه!</span></h2>
+<p><span lang="en">The same data and the same code, but two different answers. The tools on the two computers have different versions.</span> <span lang="fa">داده یکیه و کد هم یکی، ولی دو جواب متفاوت داریم. نسخه ابزارها روی دو کامپیوتر فرق داره.</span></p>
+<p><span lang="en">A new version may change a default, repair a mistake, or round numbers in another way. A gene list can then gain or lose a few names although you did nothing wrong. This is why a methods section that says “we used the standard pipeline” cannot be repeated. Write the name, the version and the settings that you changed.</span> <span lang="fa">نسخه تازه شاید یه تنظیم پیش‌فرض رو عوض کنه، اشتباهی رو درست کنه یا عددها رو جور دیگه‌ای گرد کنه. اون‌وقت فهرست ژن‌هات چند اسم کم یا زیاد می‌شه، بدون اینکه تو کار اشتباهی کرده باشی. برای همین بخش روشی که می‌گه «از روش استاندارد استفاده کردیم» تکرارشدنی نیست. اسم ابزار، نسخه و تنظیم‌هایی رو که عوض کردی بنویس.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Put the tools in a box and send the box together with the code. The answers match. The box is called a <a href="https://docs.docker.com/get-started/">container</a>. <a href="https://docs.docker.com/get-started/">Docker</a> and Apptainer make them.</span> <span lang="fa">ابزارها رو داخل یه جعبه بذار و جعبه رو همراه کد بفرست. جواب‌ها یکی می‌شن. اسم این جعبه <a href="https://docs.docker.com/get-started/">کانتینر</a> هست. <a href="https://docs.docker.com/get-started/">داکر</a> و اپتینر همچین جعبه‌ای می‌سازن.</span></p>
+<p><span lang="en">The recipe for the box is a short text file, and the finished box is called an image. A tag such as <code>latest</code> can point to a different image tomorrow, so name an exact version, or better the digest, a code made from the contents. The box carries the tools, not your data. It also does not fix randomness: a method that starts from random numbers still needs a fixed seed. Build a box yourself in <a href="./conda-docker.html">Conda and Docker</a>.</span> <span lang="fa">دستور ساخت جعبه یه فایل متنی کوتاهه و به جعبه آماده می‌گن ایمیج (image). برچسبی مثل <code>latest</code> فردا می‌تونه به یه ایمیج دیگه اشاره کنه، پس نسخه دقیق رو بنویس، یا بهتر از اون digest رو که کدیه از روی محتوا. جعبه ابزارها رو می‌بره، نه داده‌هات رو. شانس رو هم درست نمی‌کنه: روشی که از عددهای تصادفی شروع می‌کنه هنوز یه عدد شروع ثابت (seed) لازم داره. توی <a href="./conda-docker.html">کاندا و داکر</a> خودت یه جعبه بساز.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="devops-for-bioinformatics">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Dockerfile</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="Dockerfile"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save this as "Dockerfile" beside a file called analysis.py, then:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   docker build -t my-analysis:1.0 .</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   docker run --rm -v "$PWD":/work -w /work my-analysis:1.0</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> python:3.12-slim</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">pip</span> install <span class="at">--no-cache-dir</span> numpy==2.2.3 pandas==2.2.3</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> analysis.py /app/analysis.py</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">"python"</span>, <span class="st">"/app/analysis.py"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>devops-for-bioinformatics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb4" data-filename="devops-for-bioinformatics.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write down what an answer depends on: tools, versions, data and the starting number</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> importlib <span class="im">import</span> metadata</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> <span class="st">"sample,count</span><span class="ch">\n</span><span class="st">mouse_1,12</span><span class="ch">\n</span><span class="st">mouse_2,7</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>seed <span class="op">=</span> <span class="dv">42</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> version(tool):</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> metadata.version(tool)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> metadata.PackageNotFoundError:</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"not installed"</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>random.seed(seed)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>record <span class="op">=</span> {</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"python"</span>: platform.python_version(),</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tools"</span>: {tool: version(tool) <span class="cf">for</span> tool <span class="kw">in</span> (<span class="st">"numpy"</span>, <span class="st">"pandas"</span>)},</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data"</span>: hashlib.sha256(data.encode()).hexdigest()[:<span class="dv">12</span>],</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"seed"</span>: seed,</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"answer"</span>: <span class="bu">round</span>(random.gauss(<span class="dv">0</span>, <span class="dv">1</span>), <span class="dv">4</span>),</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(record, indent<span class="op">=</span><span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  "python": "3.12.16",</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  "tools": {</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    "numpy": "2.2.6",</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    "pandas": "2.2.3"</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  },</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  "data": "3938dab50ee1",</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  "seed": 42,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  "answer": -0.1441</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-devops-for-bioinformatics" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-devops-for-bioinformatics" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="workers">
+<section id="high-performance-computing-hpc" class="level2 step" data-v="0">
+<h2 data-anchor-id="high-performance-computing-hpc"><span lang="en">Do twelve workers finish twelve times faster?</span> <span lang="fa">دوازده کارگر دوازده برابر زودتر تموم می‌کنن؟</span></h2>
+<p><span lang="en">One worker has 24 small tasks. Each takes an hour. Starting and joining the results takes six more hours.</span> <span lang="fa">یه کارگر ۲۴ کار کوچیک داره. هرکدوم یه ساعت طول می‌کشه. شروع کردن و جمع کردن نتیجه‌ها هم شش ساعت دیگه می‌بره.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">With twelve workers the middle becomes very short. The start and the end do not. So the whole job goes from 30 hours to 8, not to 2 and a half.</span> <span lang="fa">با دوازده کارگر، بخش وسط خیلی کوتاه می‌شه. شروع و پایان نه. پس کل کار از ۳۰ ساعت به ۸ ساعت می‌رسه، نه به دو ساعت و نیم.</span></p>
+<p><span lang="en">This limit is Amdahl’s law. Total time = the part that cannot be shared + the shared part ÷ workers. Here it is 6 + 24 ÷ 12 = 8 hours. Even with a million workers you never go below 6, so the job is at most five times faster. Before you ask for more machines, look for the six hours.</span> <span lang="fa">اسم این محدودیت قانون امدال (Amdahl’s law) هست. زمان کل = بخشی که تقسیم نمی‌شه + بخش تقسیم‌شدنی تقسیم بر تعداد کارگرها. اینجا ۶ + ۲۴ ÷ ۱۲ می‌شه ۸ ساعت. حتی با یه میلیون کارگر هم از ۶ ساعت کمتر نمی‌شه، پس کار حداکثر پنج برابر سریع‌تر می‌شه. قبل از اینکه کامپیوتر بیشتری بخوای، دنبال همون شش ساعت بگرد.</span></p>
+</div>
+<div class="step" data-v="0.3">
+<p><span id="cloud-computing-and-data-management"></span><span lang="en">A cluster gives you many workers in one place. The cloud rents them to you by the hour. Try one small task first. Mistakes also run twelve times faster.</span> <span lang="fa">کلاستر کارگرهای زیادی رو یک‌جا بهت می‌ده. فضای ابری اون‌ها رو ساعتی اجاره می‌ده. اول یه کار کوچیک رو امتحان کن. اشتباه‌ها هم دوازده برابر سریع‌تر اجرا می‌شن.</span></p>
+<p><span lang="en">On a cluster you do not run the work directly. You write how many cores, how much memory and how much time a task needs, and a scheduler such as Slurm finds it a place. Ask for too little memory and the task is killed; ask for far too much and you wait in the queue. One finished test task tells you the right numbers. In the cloud, remember that storing and moving data costs money too.</span> <span lang="fa">روی کلاستر کار رو مستقیم اجرا نمی‌کنی. می‌نویسی هر کار چند هسته، چقدر حافظه و چقدر وقت لازم داره و یه زمان‌بند مثل Slurm براش جا پیدا می‌کنه. حافظه کم بخوای، کارت وسط راه قطع می‌شه؛ خیلی زیاد بخوای، توی صف می‌مونی. یه کار آزمایشی که تا آخر رفته باشه، عددهای درست رو بهت می‌گه. توی ابر هم یادت باشه نگه داشتن و جابه‌جا کردن داده پول می‌خواد.</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="amdahl">
+<figure class="formula figure" id="formula-amdahl" data-formula="amdahl"><figcaption><span lang="en">Amdahl’s law</span><span lang="fa">قانون امدال</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="T = A + B / n"><mi data-p="4">T</mi><mo>=</mo><mi data-p="0" data-v="A">A</mi><mo>+</mo><mfrac data-p="3"><mrow><mrow data-p="1" data-v="B"><mi data-p="1" data-v="B">B</mi></mrow></mrow><mrow><mrow data-p="2" data-v="n"><mi data-p="2" data-v="n">n</mi></mrow></mrow></mfrac></math></div></figure>
+</div>
+<div class="plain code-here" data-of="high-performance-computing-hpc">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>high-performance-computing-hpc.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb6" data-filename="high-performance-computing-hpc.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hours(workers, alone<span class="op">=</span><span class="dv">6</span>, shared<span class="op">=</span><span class="dv">24</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Amdahl's law: a part nobody can share, and a part that is divided."""</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> alone <span class="op">+</span> shared <span class="op">/</span> workers</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> workers <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">12</span>, <span class="dv">24</span>, <span class="dv">1_000_000</span>):</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> hours(workers)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>workers<span class="sc">:9,}</span><span class="ss"> workers: </span><span class="sc">{</span>t<span class="sc">:5.1f}</span><span class="ss"> hours, </span><span class="sc">{</span>hours(<span class="dv">1</span>) <span class="op">/</span> t<span class="sc">:.2f}</span><span class="ss"> times faster"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>        1 workers:  30.0 hours, 1.00 times faster</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>        2 workers:  18.0 hours, 1.67 times faster</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        4 workers:  12.0 hours, 2.50 times faster</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>       12 workers:   8.0 hours, 3.75 times faster</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>       24 workers:   7.0 hours, 4.29 times faster</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>1,000,000 workers:   6.0 hours, 5.00 times faster</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>high-performance-computing-hpc.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb8" data-filename="high-performance-computing-hpc.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Save as count.sbatch and send it with: sbatch count.sbatch</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># This one only runs on a cluster, so our own check skips it</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># It needs a cluster with Slurm. Ask yours for the names of its queues</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=count</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --array=1-24</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=1</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=2G</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=01:15:00</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%A-%a.out</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co"># samples.txt has one FASTQ file on each line, 24 lines. Make the folder logs first</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="va">file</span><span class="op">=</span><span class="va">$(</span><span class="fu">sed</span> <span class="at">-n</span> <span class="st">"</span><span class="va">${SLURM_ARRAY_TASK_ID}</span><span class="st">p"</span> samples.txt<span class="va">)</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> counts</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$file</span><span class="st">,</span><span class="va">$((</span> <span class="va">$(</span><span class="fu">gzip</span> <span class="at">-dc</span> <span class="st">"</span><span class="va">$file</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span> <span class="op">/</span> <span class="dv">4</span> <span class="va">))</span><span class="st">"</span> <span class="op">&gt;</span> <span class="st">"counts/</span><span class="va">${SLURM_ARRAY_TASK_ID}</span><span class="st">.csv"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs a cluster.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون کلاستر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-high-performance-computing-hpc" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-high-performance-computing-hpc" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="axis">
+<section id="data-visualization-techniques" class="level2 step" data-v="0">
+<h2 data-anchor-id="data-visualization-techniques"><span lang="en">A true chart that lies.</span> <span lang="fa">نموداری درست که دروغ می‌گه.</span></h2>
+<p><span lang="en">Two numbers: 96 and 98. The chart starts at zero, and the bars look almost the same. They are almost the same.</span> <span lang="fa">دو عدد داریم: ۹۶ و ۹۸. نمودار از صفر شروع می‌شه و ستون‌ها تقریبا هم‌اندازه‌ان. واقعا هم تقریبا برابرن.</span></p>
+</section>
+<div class="step" data-v="0.98">
+<p><span lang="en">Move the start of the axis up. Not one number has changed, but the right bar now looks far taller.</span> <span lang="fa">شروع محور رو بالا ببر. هیچ عددی عوض نشده، ولی ستون راست حالا خیلی بلندتر دیده می‌شه.</span></p>
+<p><span lang="en">Do the arithmetic. From 96 to 98 is about 2% more. If the axis starts at 95, the first bar has height 1 and the second height 3, so your eye reads “three times”. We compare bars by their length, so a bar must start at zero. Dots and lines are read by position, and there a cut axis can be honest, as long as you say so.</span> <span lang="fa">حسابش کن. از ۹۶ تا ۹۸ حدود ۲ درصد بیشتره. اگه محور از ۹۵ شروع بشه، ارتفاع ستون اول ۱ و دومی ۳ می‌شه و چشمت می‌خونه «سه برابر». ما ستون‌ها رو با طولشون مقایسه می‌کنیم، پس ستون باید از صفر شروع بشه. نقطه و خط رو با جاشون می‌خونیم و اونجا بریدن محور می‌تونه صادقانه باشه، به شرطی که بگی.</span></p>
+</div>
+<div class="step" data-v="0.3">
+<p><span lang="en">When you see bars, look at the bottom of the axis first. When you draw, show the single points too, so people can see what is behind the bar.</span> <span lang="fa">هر وقت ستون دیدی، اول پایین محور رو نگاه کن. وقتی خودت می‌کشی، نقطه‌ها رو هم نشون بده تا بقیه ببینن پشت ستون چیه.</span></p>
+<p><span lang="en">Two groups can have the same bar and look nothing alike: five points close together, or four low ones and a single very high one. Show the points when there are few, say what the thin line on the bar means (standard deviation, standard error or interval), and write how many independent samples there are. Choose colours that a colour-blind reader can tell apart. Red against green is the worst pair.</span> <span lang="fa">دو گروه می‌تونن ستون یکسان داشته باشن و اصلا شبیه هم نباشن: پنج نقطه نزدیک به هم، یا چهار تا پایین و یکی خیلی بالا. وقتی نقطه‌ها کمن نشونشون بده، بگو خط باریک روی ستون یعنی چی (انحراف معیار، خطای معیار یا بازه) و بنویس چند نمونه مستقل داری. رنگ‌هایی انتخاب کن که یه خواننده کوررنگ هم از هم جداشون کنه. قرمز کنار سبز بدترین جفته.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="data-visualization-techniques">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>data-visualization-techniques.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="data-visualization-techniques.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> {<span class="st">"A"</span>: <span class="dv">96</span>, <span class="st">"B"</span>: <span class="dv">98</span>}</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> start <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">95</span>):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    heights <span class="op">=</span> {k: v <span class="op">-</span> start <span class="cf">for</span> k, v <span class="kw">in</span> values.items()}</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    ratio <span class="op">=</span> heights[<span class="st">"B"</span>] <span class="op">/</span> heights[<span class="st">"A"</span>]</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"axis from </span><span class="sc">{</span>start<span class="sc">}</span><span class="ss">: B looks </span><span class="sc">{</span>ratio<span class="sc">:.2f}</span><span class="ss"> times as tall as A"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k, h <span class="kw">in</span> heights.items():</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"  "</span>, k, <span class="st">"#"</span> <span class="op">*</span> <span class="bu">round</span>(<span class="dv">40</span> <span class="op">*</span> h <span class="op">/</span> <span class="bu">max</span>(heights.values())))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># The same mean, two different stories</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>close <span class="op">=</span> [<span class="dv">49</span>, <span class="dv">50</span>, <span class="dv">50</span>, <span class="dv">50</span>, <span class="dv">51</span>]</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>one_high <span class="op">=</span> [<span class="dv">30</span>, <span class="dv">30</span>, <span class="dv">30</span>, <span class="dv">30</span>, <span class="dv">130</span>]</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(close) <span class="op">/</span> <span class="dv">5</span>, <span class="bu">sum</span>(one_high) <span class="op">/</span> <span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>axis from 0: B looks 1.02 times as tall as A</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>   A #######################################</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>   B ########################################</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>axis from 95: B looks 3.00 times as tall as A</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>   A #############</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>   B ########################################</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>50.0 50.0</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-data-visualization-techniques" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb#scrollTo=section-data-visualization-techniques" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Repair the slow start: only 1 hour cannot be shared, not 6.</strong></span> <span lang="fa"><strong>شروع کند رو درست کن: فقط ۱ ساعت تقسیم‌نشدنی باشه، نه ۶ ساعت.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>high-performance-computing-hpc.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="high-performance-computing-hpc.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>- alone=6, shared=24</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>+ alone=1, shared=29</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Twelve workers now need 3.4 hours instead of 8. We did not add one worker.</span> <span lang="fa">دوازده کارگر حالا به‌جای ۸ ساعت، ۳٫۴ ساعت می‌خوان. یه کارگر هم اضافه نکردیم.</span></p>
+<p><span class="why" lang="en">The part nobody can share is often the best place to work. More machines only hide it.</span> <span class="why" lang="fa">خیلی وقت‌ها بهترین جا برای کار، همون بخشیه که تقسیم نمی‌شه. دستگاه بیشتر فقط قایمش می‌کنه.</span></p></li>
+<li><p><span lang="en"><strong>Change the last step instead of the middle one.</strong></span> <span lang="fa"><strong>به‌جای قدم وسط، قدم آخر رو عوض کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>workflow-management-systems.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb12" data-filename="workflow-management-systems.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>- run({"count": 2})</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>+ run({"report": 2})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Only the report runs again. Check and count are already done.</span> <span lang="fa">فقط گزارش دوباره اجرا می‌شه. بررسی و شمارش از قبل آماده‌ان.</span></p>
+<p><span class="why" lang="en">A workflow manager follows what depends on what. If you can draw those arrows, you can predict every run.</span> <span class="why" lang="fa">مدیر گردش کار دنبال اینه که چی به چی وابسته‌ست. اگه بتونی اون فلش‌ها رو بکشی، هر اجرا رو از قبل حدس می‌زنی.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/5-deeper/2-integrated-platforms/code"><code>2-integrated-platforms/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13, Bash 3.2.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/integrated-platforms.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/5-deeper/2-integrated-platforms/code"><code>2-integrated-platforms/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13، Bash 3.2.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Take one small analysis you did by hand. Write it as three steps, each reading one file and writing one file. Delete the last file and run it again.</span> <span lang="fa">یه تحلیل کوچیک رو که دستی انجام دادی بردار. اون رو توی سه قدم بنویس، هر قدم یه فایل بخونه و یه فایل بنویسه. فایل آخر رو پاک کن و دوباره اجرا کن.</span></p>
+<p><span lang="en">If it comes back the same, you have built your first pipeline.</span> <span lang="fa">اگه همون برگشت، اولین گردش کارت رو ساختی.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://doi.org/10.1038/nbt.3820">Nextflow enables reproducible computational workflows</a></p>
+<p><span class="by">Di Tommaso and others. Nature Biotechnology, 2017</span></p>
+<p><span lang="en">Pipelines that give the same answer on every computer.</span> <span lang="fa">گردش کارهایی که روی هر کامپیوتر همون جواب رو می‌دن.</span></p></li>
+<li><p><a href="https://doi.org/10.12688/f1000research.29032.2">Sustainable data analysis with Snakemake</a></p>
+<p><span class="by">Mölder and others. F1000Research, 2021</span></p>
+<p><span lang="en">Another way to write pipelines, close to Python.</span> <span lang="fa">راه دیگه‌ای برای نوشتن گردش کار، نزدیک به پایتون.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/s41592-018-0046-7">Bioconda: sustainable and comprehensive software distribution for the life sciences</a></p>
+<p><span class="by">Grüning and others. Nature Methods, 2018</span></p>
+<p><span lang="en">Install biology tools without fighting your computer.</span> <span lang="fa">نصب ابزارهای زیستی بدون دعوا با کامپیوتر.</span></p></li>
+<li><p><a href="https://doi.org/10.1371/journal.pbio.1002128">Beyond Bar and Line Graphs</a></p>
+<p><span class="by">Weissgerber and others. PLOS Biology, 2015</span></p>
+<p><span lang="en">Why you should show the points behind the bars.</span> <span lang="fa">چرا باید نقطه‌های پشت ستون‌ها رو نشون بدی.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/sdata.2016.18">The FAIR Guiding Principles</a></p>
+<p><span class="by">Wilkinson and others. Scientific Data, 2016</span></p>
+<p><span lang="en">How to share data so that others can really use it.</span> <span lang="fa">چطور داده رو به اشتراک بذاری که بقیه واقعا بتونن استفاده کنن.</span></p></li>
+</ul>
+</section>
+<details class="more">
+<summary>
+<span lang="en">Tools, courses and books</span><span lang="fa">ابزارها، دوره‌ها و کتاب‌ها</span>
+</summary>
+<div class="keep">
+<p><span lang="en">This list is in English.</span> <span lang="fa">این فهرست به انگلیسیه.</span></p>
+<section id="version-control-git-github" class="level3">
+<h3 data-anchor-id="version-control-git-github">Version Control: Git &amp; GitHub</h3>
+<p>The whole subject has <a href="./git-github.html">its own lesson</a>.</p>
+<section id="learning-resources" class="level4">
+<h4 data-anchor-id="learning-resources">Learning resources</h4>
+<ul>
+<li><a href="https://rogerdudler.github.io/git-guide/">git - the simple guide - no deep shit!</a></li>
+<li><a href="https://medium.com/@jaaeehoonkim/git-tutorial-1-31d0b1db1940">Git Tutorial - Medium by Jaaeehoonkim</a></li>
+<li>The best and most reliable: <a href="https://git-scm.com/book/en/v2">Free book of Pro Git</a></li>
+<li><a href="https://docs.github.com/">GitHub documentation</a></li>
+<li>YouTube and ChatGPT are your best friends!</li>
+</ul>
+<div style="text-align: center">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/git/git-cheat-sheet.png" class="image img-fluid figure-img" alt="A one-page sheet of common Git commands by Julia Evans" width="500"></p>
+<figcaption>Git Cheat Sheet! <a href="https://wizardzines.com/git-cheat-sheet.pdf">PDF</a></figcaption>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="devops-for-bioinformatics-1" class="level3">
+<h3 data-anchor-id="devops-for-bioinformatics-1">DevOps for Bioinformatics</h3>
+<blockquote class="blockquote">
+<p>DevOps is a set of practices that combines software development (Dev) and operations (Ops) to improve collaboration and speed of delivery. Bioinformaticians need it to make their pipelines reproducible, scalable, and efficient.</p>
+</blockquote>
+<section id="key-concepts" class="level4">
+<h4 data-anchor-id="key-concepts">Key Concepts</h4>
+<ul>
+<li>Continuous Integration/Continuous Deployment (CI/CD)</li>
+<li>Infrastructure as Code (IaC)</li>
+<li>Container Orchestration</li>
+<li>Automated Testing</li>
+<li>Monitoring and Logging</li>
+<li>Reproducible Environments</li>
+</ul>
+</section>
+<section id="recommended-resources" class="level4">
+<h4 data-anchor-id="recommended-resources">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://www.docker.com/">Docker</a> - Containerization</li>
+<li><a href="https://sylabs.io/singularity/">Singularity</a> - Container Platform for HPC</li>
+<li><a href="https://kubernetes.io/">Kubernetes</a> - Container Orchestration</li>
+<li><a href="https://github.com/features/actions">GitHub Actions</a> - CI/CD</li>
+<li><a href="https://www.terraform.io/">Terraform</a> - Infrastructure as Code</li>
+<li><a href="https://prometheus.io/">Prometheus</a> - Monitoring</li>
+<li><a href="https://grafana.com/">Grafana</a> - Visualization and Monitoring</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:</li>
+</ul>
+</section>
+<section id="essential-devops-skills-for-bioinformaticians" class="level4">
+<h4 data-anchor-id="essential-devops-skills-for-bioinformaticians">Essential DevOps Skills for Bioinformaticians</h4>
+<ol type="1">
+<li><strong>Containerization</strong>
+<ul>
+<li>Creating reproducible environments</li>
+<li>Managing dependencies</li>
+<li>Building and sharing containers</li>
+<li>Example: Creating a Dockerfile for a bioinformatics pipeline</li>
+</ul></li>
+<li><strong>Workflow Management</strong>
+<ul>
+<li>Nextflow/Snakemake for pipeline automation</li>
+<li>Version control for workflows</li>
+<li>Example: Setting up a CI/CD pipeline for genomic analysis</li>
+</ul></li>
+<li><strong>Infrastructure Management</strong>
+<ul>
+<li>Cloud resource provisioning</li>
+<li>Cost optimization</li>
+<li>Example: Setting up a cloud-based analysis environment</li>
+</ul></li>
+<li><strong>Monitoring and Logging</strong>
+<ul>
+<li>Tracking pipeline performance</li>
+<li>Error handling and debugging</li>
+<li>Example: Setting up monitoring for a production pipeline</li>
+</ul></li>
+<li><strong>Security Best Practices</strong>
+<ul>
+<li>Data protection</li>
+<li>Access control</li>
+<li>Example: Implementing secure data transfer protocols</li>
+</ul></li>
+</ol>
+</section>
+<section id="common-devops-workflows-in-bioinformatics" class="level4">
+<h4 data-anchor-id="common-devops-workflows-in-bioinformatics">Common DevOps Workflows in Bioinformatics</h4>
+<ol type="1">
+<li><p><strong>Pipeline Development</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example GitHub Actions workflow for testing a bioinformatics pipeline</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Pipeline Tests</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">push</span><span class="kw">,</span><span class="at"> pull_request</span><span class="kw">]</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">test</span><span class="kw">:</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v2</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Run Tests</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>          docker build -t mypipeline .</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>          docker run mypipeline test</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<li><p><strong>Environment Management</strong></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example Dockerfile for a bioinformatics environment</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> continuumio/miniconda3</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">conda</span> install <span class="at">-c</span> bioconda <span class="at">-c</span> conda-forge <span class="dt">\</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    bwa <span class="dt">\</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    samtools <span class="dt">\</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    bedtools</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<li><p><strong>Infrastructure as Code</strong></p>
+<pre class="hcl"><code># Example Terraform configuration for cloud resources
+resource "aws_instance" "bioinfo_server" {
+  ami           = "ami-0c55b159cbfafe1f0"
+  instance_type = "t2.large"
+  tags = {
+    Name = "bioinfo-analysis-server"
+  }
+}</code></pre></li>
+</ol>
+</section>
+<section id="best-practices" class="level4">
+<h4 data-anchor-id="best-practices">Best Practices</h4>
+<ol type="1">
+<li><strong>Version Control</strong>
+<ul>
+<li>Use Git for all code and configuration</li>
+<li>Implement branching strategies</li>
+<li>Document changes thoroughly</li>
+</ul></li>
+<li><strong>Testing</strong>
+<ul>
+<li>Write unit tests for scripts</li>
+<li>Implement integration tests</li>
+<li>Use test data sets</li>
+</ul></li>
+<li><strong>Documentation</strong>
+<ul>
+<li>Maintain README files</li>
+<li>Document dependencies</li>
+<li>Keep changelogs</li>
+</ul></li>
+<li><strong>Security</strong>
+<ul>
+<li>Follow data protection guidelines</li>
+<li>Implement access controls</li>
+<li>Regular security audits</li>
+</ul></li>
+<li><strong>Performance</strong>
+<ul>
+<li>Monitor resource usage</li>
+<li>Optimize workflows</li>
+<li>Implement caching strategies</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="workflow-management-systems-1" class="level3">
+<h3 data-anchor-id="workflow-management-systems-1">Workflow Management Systems</h3>
+<section id="key-concepts-1" class="level4">
+<h4 data-anchor-id="key-concepts-1">Key Concepts</h4>
+<ul>
+<li>Pipeline Automation</li>
+<li>Reproducible Analysis</li>
+<li>Resource Management</li>
+<li>Parallel Processing</li>
+<li>Error Handling</li>
+</ul>
+</section>
+<section id="recommended-resources-1" class="level4">
+<h4 data-anchor-id="recommended-resources-1">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://www.nextflow.io/">Nextflow</a> - Workflow Management System</li>
+<li><a href="https://snakemake.readthedocs.io/">Snakemake</a> - Workflow Management System</li>
+<li><a href="https://www.commonwl.org/">CWL</a> - Common Workflow Language</li>
+<li><a href="https://openwdl.org/">WDL</a> - Workflow Description Language</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://www.nextflow.io/docs/latest/getstarted.html">Nextflow Training</a></li>
+<li><a href="https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html">Snakemake Tutorial</a></li>
+<li><a href="https://www.commonwl.org/user_guide/">CWL User Guide</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="essential-workflow-management-skills" class="level4">
+<h4 data-anchor-id="essential-workflow-management-skills">Essential Workflow Management Skills</h4>
+<ol type="1">
+<li><strong>Pipeline Design</strong>
+<ul>
+<li>Modular workflow components</li>
+<li>Parameter management</li>
+<li>Error handling</li>
+<li>Example: Creating a Nextflow script for RNA-seq analysis</li>
+</ul></li>
+<li><strong>Resource Optimization</strong>
+<ul>
+<li>Parallel processing</li>
+<li>Memory management</li>
+<li>CPU utilization</li>
+<li>Example: Configuring resource allocation in workflows</li>
+</ul></li>
+<li><strong>Integration with DevOps</strong>
+<ul>
+<li>Containerization</li>
+<li>Version control</li>
+<li>CI/CD integration</li>
+<li>Example: Setting up automated testing for workflows</li>
+</ul></li>
+<li><strong>Monitoring and Debugging</strong>
+<ul>
+<li>Workflow execution tracking</li>
+<li>Error reporting</li>
+<li>Performance monitoring</li>
+<li>Example: Implementing logging and monitoring in workflows</li>
+</ul></li>
+</ol>
+</section>
+<section id="common-workflow-patterns" class="level4">
+<h4 data-anchor-id="common-workflow-patterns">Common Workflow Patterns</h4>
+<ol type="1">
+<li><p><strong>Data Processing Pipeline</strong></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a># Example Nextflow script <span class="cf">for</span> data processing</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>#<span class="op">!</span><span class="st">/usr/</span>bin<span class="op">/</span>env nextflow</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>params<span class="op">.</span>input <span class="op">=</span> <span class="st">"data/raw/*.fastq.gz"</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>params<span class="op">.</span>outdir <span class="op">=</span> <span class="st">"results"</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>process PROCESS_DATA <span class="op">{</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  input<span class="op">:</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  path reads</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  output<span class="op">:</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  path <span class="st">"*.processed"</span><span class="op">,</span> emit<span class="op">:</span> processed</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  script<span class="op">:</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"""</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="st">  process_data.sh </span><span class="ss">$reads</span><span class="st"> &gt; processed.txt</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="st">  """</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>workflow <span class="op">{</span></span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>  reads <span class="op">=</span> <span class="bu">Channel</span><span class="op">.</span><span class="fu">fromPath</span><span class="op">(</span>params<span class="op">.</span>input<span class="op">)</span></span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">PROCESS_DATA</span><span class="op">(</span>reads<span class="op">)</span></span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<li><p><strong>Parallel Analysis</strong></p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a># Example Nextflow script <span class="cf">for</span> parallel analysis</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>#<span class="op">!</span><span class="st">/usr/</span>bin<span class="op">/</span>env nextflow</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>process PARALLEL_ANALYSIS <span class="op">{</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  input<span class="op">:</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  path data</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  output<span class="op">:</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  path <span class="st">"*.results"</span><span class="op">,</span> emit<span class="op">:</span> results</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  script<span class="op">:</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"""</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="st">  analyze.sh </span><span class="ss">$data</span><span class="st"> &gt; results.txt</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="st">  """</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>workflow <span class="op">{</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>  data <span class="op">=</span> <span class="bu">Channel</span><span class="op">.</span><span class="fu">fromPath</span><span class="op">(</span><span class="st">"data/*.txt"</span><span class="op">)</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">PARALLEL_ANALYSIS</span><span class="op">(</span>data<span class="op">)</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+</ol>
+</section>
+</section>
+<section id="saas-platforms" class="level3">
+<h3 data-anchor-id="saas-platforms">SaaS Platforms</h3>
+<section id="key-concepts-2" class="level4">
+<h4 data-anchor-id="key-concepts-2">Key Concepts</h4>
+<ul>
+<li>Cloud-Based Bioinformatics Tools</li>
+<li>Web-Based Analysis Platforms</li>
+<li>Collaborative Research Environments</li>
+<li>Data Sharing and Management</li>
+<li>Workflow Automation</li>
+</ul>
+</section>
+<section id="recommended-resources-2" class="level4">
+<h4 data-anchor-id="recommended-resources-2">Recommended Resources</h4>
+<ul>
+<li><strong>Platforms</strong>:
+<ul>
+<li><a href="https://galaxyproject.org/">Galaxy</a> - Web-based platform for data analysis</li>
+<li><a href="https://basespace.illumina.com/">BaseSpace</a> - Illumina’s cloud platform</li>
+<li><a href="https://www.dnanexus.com/">DNAnexus</a> - Cloud-based genomics platform</li>
+<li><a href="https://www.sevenbridges.com/">Seven Bridges</a> - Biomedical data analysis platform</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://training.galaxyproject.org/">Galaxy Training Network</a></li>
+<li><a href="https://basespace.illumina.com/learn">BaseSpace Learning Center</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="cloud-list" class="level3">
+<h3 data-anchor-id="cloud-list">Cloud Computing and Data Management</h3>
+<section id="key-concepts-3" class="level4">
+<h4 data-anchor-id="key-concepts-3">Key Concepts</h4>
+<ul>
+<li>Cloud Infrastructure (AWS, GCP, Azure)</li>
+<li>Containerization (Docker, Singularity)</li>
+<li>Workflow Management</li>
+<li>Data Storage and Transfer</li>
+<li>Cost Optimization</li>
+</ul>
+</section>
+<section id="recommended-resources-3" class="level4">
+<h4 data-anchor-id="recommended-resources-3">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://aws.amazon.com/genomics-cli/">AWS Genomics CLI</a> - Genomics on AWS</li>
+<li><a href="https://www.terraform.io/">Terraform</a> - Infrastructure as Code</li>
+<li><a href="https://www.nextflow.io/">Nextflow</a> - Workflow Management</li>
+<li><a href="https://github.com/s3fs-fuse/s3fs-fuse">S3FS</a> - S3 File System</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://aws.amazon.com/genomics/">AWS Genomics Workshop</a></li>
+<li><a href="https://www.nextflow.io/docs/latest/getstarted.html">Nextflow Training</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="high-performance-computing-hpc-1" class="level3">
+<h3 data-anchor-id="high-performance-computing-hpc-1">High-Performance Computing (HPC)</h3>
+<section id="key-concepts-4" class="level4">
+<h4 data-anchor-id="key-concepts-4">Key Concepts</h4>
+<ul>
+<li>Cluster Computing</li>
+<li>Parallel Processing</li>
+<li>Job Scheduling</li>
+<li>Resource Management</li>
+<li>Performance Optimization</li>
+</ul>
+</section>
+<section id="recommended-resources-4" class="level4">
+<h4 data-anchor-id="recommended-resources-4">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://slurm.schedmd.com/">SLURM</a> - Job Scheduler</li>
+<li><a href="https://www.open-mpi.org/">OpenMPI</a> - Message Passing Interface</li>
+<li><a href="https://htcondor.org/">HTCondor</a> - Distributed Computing</li>
+<li><a href="https://lmod.readthedocs.io/">Lmod</a> - Environment Modules</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://hpc-carpentry.org/">HPC Carpentry</a></li>
+<li><a href="https://slurm.schedmd.com/documentation.html">SLURM Documentation</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="data-visualization-techniques-1" class="level3">
+<h3 data-anchor-id="data-visualization-techniques-1">Data Visualization Techniques</h3>
+<section id="key-concepts-5" class="level4">
+<h4 data-anchor-id="key-concepts-5">Key Concepts</h4>
+<ul>
+<li>Scientific Visualization</li>
+<li>Interactive Dashboards</li>
+<li>Statistical Graphics</li>
+<li>Network Visualization</li>
+<li>3D Visualization</li>
+</ul>
+</section>
+<section id="recommended-resources-5" class="level4">
+<h4 data-anchor-id="recommended-resources-5">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://plotly.com/">Plotly</a> - Interactive Visualization</li>
+<li><a href="https://www.tableau.com/">Tableau</a> - Data Visualization</li>
+<li><a href="https://d3js.org/">D3.js</a> - Web-based Visualization</li>
+<li><a href="https://biorender.com/">BioRender</a> - Scientific Illustration</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:</li>
+</ul>
+</section>
+</section>
+<section id="big-data-analysis" class="level3">
+<h3 data-anchor-id="big-data-analysis">Big Data Analysis</h3>
+<section id="key-concepts-6" class="level4">
+<h4 data-anchor-id="key-concepts-6">Key Concepts</h4>
+<ul>
+<li>Distributed Computing</li>
+<li>Data Processing Frameworks</li>
+<li>Machine Learning at Scale</li>
+<li>Real-time Analytics</li>
+<li>Data Warehousing</li>
+</ul>
+</section>
+<section id="recommended-resources-6" class="level4">
+<h4 data-anchor-id="recommended-resources-6">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://spark.apache.org/">Apache Spark</a> - Distributed Computing</li>
+<li><a href="https://hadoop.apache.org/">Hadoop</a> - Distributed Storage</li>
+<li><a href="https://dask.org/">Dask</a> - Parallel Computing</li>
+<li><a href="https://kafka.apache.org/">Apache Kafka</a> - Stream Processing</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://spark.apache.org/docs/latest/">Spark Documentation</a></li>
+<li><a href="https://tutorial.dask.org/">Dask Tutorial</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+</div>
+</details>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/integrated-platforms.js" defer=""></script>
+<script src="../assets/formulas/integrated-platforms.js" defer=""></script><script src="../assets/formulas.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/integrated-platforms.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

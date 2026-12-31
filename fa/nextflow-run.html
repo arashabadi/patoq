@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fa" xml:lang="fa" dir="rtl"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/fa/nextflow-run.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/nextflow-run.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/nextflow-run.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/nextflow-run.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Nextflow: run it | نکست فلو رو اجرا کن – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./nextflow-intro.html">Nextflow</a></li><li class="breadcrumb-item"><a href="./nextflow-run.html"><span class="chapter-title">Nextflow: run it | نکست فلو رو اجرا کن</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Nextflow: run it | نکست فلو رو اجرا کن</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="fa" dir="rtl">
+<section id="run-your-first-pipeline-اولین-گردش-کارت-pipeline-رو-با-نکست-فلو-اجرا-کن" class="level1 plain top"><nav class="bk-path" lang="fa" dir="rtl"><b>بخش ۳: نکست فلو</b><a href="nextflow-intro.html">نکست فلو چیه؟</a><a href="nextflow-run.html" aria-current="page">اجراش کن</a><a href="nextflow-build.html">خودت بساز</a><a href="nextflow-real.html">با داده واقعی</a></nav>
+<h1><span lang="en">Run your first pipeline</span> <span lang="fa">اولین گردش کارت (Pipeline) رو با نکست فلو اجرا کن</span></h1>
+<p><span lang="en">You do not need to write code here. The screen below is a small safe copy: nothing is installed, nothing can break. Change a command and press Enter.</span> <span lang="fa">اینجا لازم نیست کد بنویسی. صفحه پایین یه نمونه کوچیک و امنه: چیزی نصب نمی‌شه و چیزی خراب نمی‌شه. فرمان رو عوض کن و اینتر (Enter) بزن.</span></p>
+</section>
+<section id="part-1" class="level2 plain part">
+<h2 data-anchor-id="part-1"><span lang="en">Part 1. Run it</span> <span lang="fa">بخش ۱. اجراش کن</span></h2>
+<p><span lang="en">Start, look inside, and do not repeat finished work.</span> <span lang="fa">شروع کن، داخلش رو ببین و کار تموم‌شده رو تکرار نکن.</span></p>
+<p><a href="https://training.nextflow.io/3.8.2/nextflow_run/01_run_nextflow/" class="by"><span lang="en">The original lesson</span> <span lang="fa">درس اصلی</span></a></p>
+</section>
+<div class="bench">
+<section id="hello" class="level2 step" data-do="hello">
+<h2 data-anchor-id="hello"><span lang="en">One command.</span> <span lang="fa">یه فرمان.</span></h2>
+<p><span lang="en">The file holds one step, sayHello. It writes your words into a file. Two dashes give something to the pipeline.</span> <span lang="fa">این فایل یه قدم داره: sayHello. کلمه‌های تو رو توی یه فایل می‌نویسه. دو خط تیره یعنی چیزی رو به گردش کار می‌دی.</span></p>
+<p><span lang="en">Change the words between the quotes and press Enter.</span> <span lang="fa">کلمه‌های بین دو نقل‌قول رو عوض کن و اینتر بزن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="hello">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>hello.nf</strong></pre>
+</div>
+<pre class="nextflow" data-filename="hello.nf"><code>// Save as 1-hello.nf, then: nextflow run 1-hello.nf --input 'Hello World!'
+params {
+    input: String = 'Hello World!'
+}
+
+process sayHello {
+    input:
+    val greeting
+
+    output:
+    path 'output.txt'
+
+    script:
+    """
+    echo '${greeting}' &gt; output.txt
+    """
+}
+
+workflow {
+    main:
+    sayHello(params.input)
+
+    publish:
+    first_output = sayHello.out
+}
+
+output {
+    first_output {
+        path '1-hello'
+        mode 'copy'
+    }
+}</code></pre>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>Launching `1-hello.nf` [elegant_ramachandran] - revision: 4a94edc447</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>[57/2939e1] Submitted process &gt; sayHello</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>Outputs:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  ~/nextflow-run/results</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  first_output: 1-hello/output.txt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-hello" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-hello" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="work-folder" class="level2 step" data-do="workdir">
+<h2 data-anchor-id="work-folder"><span lang="en">Every task has a room.</span> <span lang="fa">هر کار یه اتاق داره.</span></h2>
+<p><span lang="en">The code in brackets, like 6d/740edd, is an address. There you find the exact command that ran, its messages, and its result.</span> <span lang="fa">کد داخل کروشه، مثل 6d/740edd، یه نشانیه. اونجا همون فرمانی که اجرا شد، پیام‌هاش و نتیجه‌ش رو پیدا می‌کنی.</span></p>
+<p><span lang="en">When something fails, look here first.</span> <span lang="fa">وقتی چیزی خراب شد، اول اینجا رو نگاه کن.</span></p>
+<p><span lang="en">Learn these names, because they answer most questions. <code>.command.sh</code> is the exact command after all the gaps were filled. <code>.command.err</code> holds the complaints, <code>.command.out</code> the normal messages, <code>.command.log</code> both together. <code>.exitcode</code> holds one number: 0 is fine, 1 a general error, 127 a tool that is not there, and 137 usually a task killed for using too much memory. You can go into the folder and run <code>bash .command.run</code> to repeat just this one task.</span> <span lang="fa">این اسم‌ها رو یاد بگیر، چون جواب بیشتر سوال‌ها همین‌جاست. <code>.command.sh</code> همون فرمان دقیقه، بعد از پر شدن همه جاهای خالی. <code>.command.err</code> شکایت‌ها، <code>.command.out</code> پیام‌های معمولی و <code>.command.log</code> هر دو با هم. <code>.exitcode</code> یه عدد داره: ۰ یعنی خوبه، ۱ یه خطای کلی، ۱۲۷ یعنی ابزار نیست، و ۱۳۷ معمولا یعنی کار به خاطر حافظه زیاد کشته شده. می‌تونی بری توی پوشه و با <code>bash .command.run</code> فقط همون یه کار رو تکرار کنی.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="work-folder">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work-folder.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="work-folder.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run 1-hello.nf <span class="at">--input</span> <span class="st">'Hello World!'</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Go to the folder of the newest task and look at everything in it</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="va">task</span><span class="op">=</span><span class="va">$(</span><span class="fu">ls</span> <span class="at">-td</span> work/<span class="pp">*</span>/<span class="pp">*</span>/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-1</span><span class="va">)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-a</span> <span class="st">"</span><span class="va">$task</span><span class="st">"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">"</span><span class="va">$task</span><span class="st">/.command.sh"</span>             <span class="co"># the exact command</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">"</span><span class="va">$task</span><span class="st">/.command.err"</span>            <span class="co"># its complaints</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">"</span><span class="va">$task</span><span class="st">/.exitcode"</span>               <span class="co"># 0 is fine</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Ask Nextflow for the folder of every task in the last run</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> log last <span class="at">-f</span> name,status,exit,workdir</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Launching `1-hello.nf` [high_maxwell] - revision: 4a94edc447</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>[09/7db451] Submitted process &gt; sayHello</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>Outputs:</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  ~/nextflow-run/results</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  first_output: 1-hello/output.txt</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>.</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>..</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>.command.begin</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>.command.err</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>.command.log</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>.command.out</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>.command.run</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>.command.sh</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>.exitcode</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>output.txt</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>#!/bin/bash -ue</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>echo 'Hello World!' &gt; output.txt</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>0sayHello   COMPLETED   0   ~/nextflow-run/work/09/7db451616b9e2e801c30417c8ccc9d</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-work-folder" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-work-folder" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="many-inputs" class="level2 step" data-do="inputs">
+<h2 data-anchor-id="many-inputs"><span lang="en">One becomes three.</span> <span lang="fa">یکی می‌شه سه‌تا.</span></h2>
+<p><span lang="en">A small table holds three greetings. The same step runs three times, side by side. You did not write a loop.</span> <span lang="fa">یه جدول کوچیک سه سلام داره. همون قدم سه بار، کنار هم اجرا می‌شه. تو هیچ حلقه‌ای ننوشتی.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="many-inputs">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>many-inputs.nf</strong></pre>
+</div>
+<pre class="nextflow" data-filename="many-inputs.nf"><code>// Save as 2-inputs.nf, then: nextflow run 2-inputs.nf --input data/greetings.csv
+params {
+    input: Path = 'data/greetings.csv'
+}
+
+process sayHello {
+    input:
+    val greeting
+
+    output:
+    path "${greeting}-output.txt"
+
+    script:
+    """
+    echo '${greeting}' &gt; '${greeting}-output.txt'
+    """
+}
+
+workflow {
+    main:
+    greeting_ch = channel.fromPath(params.input)
+        .splitCsv()
+        .map { line -&gt; line[0] }
+    sayHello(greeting_ch)
+
+    publish:
+    first_output = sayHello.out
+}
+
+output {
+    first_output {
+        path '2-inputs'
+        mode 'copy'
+    }
+}</code></pre>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>many-inputs.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb6" data-filename="many-inputs.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The table that the pipeline reads</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> data</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Hello,English,123\nBonjour,French,456\nHola,Spanish,789\n'</span> <span class="op">&gt;</span> data/greetings.csv</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run 2-inputs.nf <span class="at">--input</span> data/greetings.csv</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/2-inputs</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Launching `2-inputs.nf` [shrivelled_engelbart] - revision: 95b2435a9b</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>[ba/fa33cd] Submitted process &gt; sayHello (2)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>[cf/80edc7] Submitted process &gt; sayHello (1)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>[06/6d0622] Submitted process &gt; sayHello (3)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>Outputs:</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  ~/nextflow-run/results</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  first_output:</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Hello-output.txt</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Bonjour-output.txt</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Hola-output.txt</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>Bonjour-output.txt</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>Hello-output.txt</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>Hola-output.txt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-many-inputs" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-many-inputs" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="resume" class="level2 step" data-do="resume">
+<h2 data-anchor-id="resume"><span lang="en">Add two, run two.</span> <span lang="fa">دوتا اضافه کن، دوتا اجرا بشه.</span></h2>
+<p><span lang="en">The new table has five greetings. Three were done before. With <code>-resume</code>, only the two new ones run. The gold frames are the ones it remembered.</span> <span lang="fa">جدول تازه پنج سلام داره. سه‌تایش قبلا انجام شده بود. با <code>-resume</code> فقط دوتای تازه اجرا می‌شن. اون‌هایی که قاب طلایی دارن، به یاد مونده بودن.</span></p>
+<p><span lang="en">Delete <code>-resume</code> and run again. Watch what it costs.</span> <span lang="fa"><code>-resume</code> رو پاک کن و دوباره اجرا کن. ببین چقدر خرج برمی‌داره.</span></p>
+<p><span lang="en">When it runs again although you changed nothing, look for these: the input file was touched, so its time changed; the work folder was cleaned; you started from another folder, where the diary <code>.nextflow</code> is not; or the tool image has a new tag. On some shared disks the times are unreliable. There <code>process.cache = 'lenient'</code> compares only path and size. To find the culprit, run twice with <code>-dump-hashes</code> and compare the two logs.</span> <span lang="fa">وقتی چیزی رو عوض نکردی ولی دوباره اجرا می‌شه، دنبال این‌ها بگرد: به فایل ورودی دست خورده و زمانش عوض شده؛ پوشه work پاک شده؛ از یه پوشه دیگه شروع کردی که دفتر <code>.nextflow</code> اونجا نیست؛ یا ایمیج ابزار برچسب تازه داره. روی بعضی دیسک‌های مشترک زمان‌ها قابل اعتماد نیستن. اونجا <code>process.cache = 'lenient'</code> فقط آدرس و اندازه رو مقایسه می‌کنه. برای پیدا کردن مقصر، دو بار با <code>-dump-hashes</code> اجرا کن و دو گزارش رو کنار هم بذار.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="resume">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>resume.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb8" data-filename="resume.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two more greetings. The first three lines are the same</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> data/greetings.csv data/greetings-extended.csv</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Ciao,Italian,234\nOla,Portuguese,567\n'</span> <span class="op">&gt;&gt;</span> data/greetings-extended.csv</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run 2-inputs.nf <span class="at">--input</span> data/greetings.csv</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run 2-inputs.nf <span class="at">--input</span> data/greetings-extended.csv <span class="at">-resume</span>    <span class="co"># cached: 3</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Something ran again and you do not know why? Compare the fingerprints of two runs</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> <span class="at">-log</span> one.log run 2-inputs.nf <span class="at">-resume</span> <span class="at">-dump-hashes</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> <span class="at">-log</span> two.log run 2-inputs.nf <span class="at">-resume</span> <span class="at">-dump-hashes</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">hashes()</span> <span class="kw">{</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">'cache hash: [0-9a-f]*'</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">sort</span><span class="kw">;</span> <span class="kw">}</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span> <span class="op">&lt;(</span><span class="ex">hashes</span> one.log<span class="op">)</span> <span class="op">&lt;(</span><span class="ex">hashes</span> two.log<span class="op">)</span> <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"the same fingerprints, so nothing runs again"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Launching `2-inputs.nf` [romantic_carlsson] - revision: 95b2435a9b</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>[4e/3152a9] Submitted process &gt; sayHello (3)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>[89/3a283d] Submitted process &gt; sayHello (2)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>[55/061fb8] Submitted process &gt; sayHello (1)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>Outputs:</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  ~/nextflow-run/results</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  first_output:</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Bonjour-output.txt</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Hola-output.txt</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Hello-output.txt</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>Launching `2-inputs.nf` [confident_celsius] - revision: 95b2435a9b</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>[4e/3152a9] Cached process &gt; sayHello (3)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>[89/3a283d] Cached process &gt; sayHello (2)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>[55/061fb8] Cached process &gt; sayHello (1)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>[8a/48ae33] Submitted process &gt; sayHello (4)</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>[0a/406ce2] Submitted process &gt; sayHello (5)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>Outputs:</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  ~/nextflow-run/results</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>…</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>  first_output:</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Hello-output.txt</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Hola-output.txt</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    - 2-inputs/Bonjour-output.txt</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>the same fingerprints, so nothing runs again</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-resume" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-resume" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="whole-pipeline" class="level2 step" data-do="main">
+<h2 data-anchor-id="whole-pipeline"><span lang="en">Four steps in a row.</span> <span lang="fa">چهار قدم پشت سر هم.</span></h2>
+<p><span lang="en">Write each greeting, turn it into capitals, collect them in one file, and let a small animal say it.</span> <span lang="fa">هر سلام رو بنویس، حروفش رو بزرگ کن، همه رو توی یه فایل جمع کن و بذار یه حیوون کوچیک همه رو داد بزنه.</span></p>
+<p><span lang="en">The first two steps run once for each greeting. The last two wait for everyone. Add <code>--character tux</code> and run it again.</span> <span lang="fa">دو قدم اول برای هر سلام یه بار اجرا می‌شن. دو قدم آخر منتظر همه می‌مونن. <code>--character tux</code> رو اضافه کن و دوباره اجرا کن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="whole-pipeline">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>whole-pipeline.nf</strong></pre>
+</div>
+<pre class="nextflow" data-filename="whole-pipeline.nf"><code>// Save as main.nf, then: nextflow run main.nf --input data/greetings.csv --character tux
+// It needs Docker for the last step, and the settings file from the next part
+params {
+    input: Path = 'data/greetings.csv'
+    batch: String = 'batch'
+    character: String = 'turkey'
+}
+
+process sayHello {
+    input:
+    val greeting
+
+    output:
+    path "${greeting}-output.txt"
+
+    script:
+    """
+    echo '${greeting}' &gt; '${greeting}-output.txt'
+    """
+}
+
+process convertToUpper {
+    input:
+    path input_file
+
+    output:
+    path "UPPER-${input_file}"
+
+    script:
+    """
+    cat '${input_file}' | tr '[a-z]' '[A-Z]' &gt; 'UPPER-${input_file}'
+    """
+}
+
+process collectGreetings {
+    input:
+    path input_files
+    val batch_name
+
+    output:
+    path "COLLECTED-${batch_name}-output.txt", emit: outfile
+    path "${batch_name}-report.txt", emit: report
+
+    script:
+    """
+    cat ${input_files} &gt; 'COLLECTED-${batch_name}-output.txt'
+    echo "\$(cat ${input_files} | wc -l) greetings in this batch" &gt; '${batch_name}-report.txt'
+    """
+}
+
+process cowpy {
+    container 'community.wave.seqera.io/library/cowpy:1.1.5--3db457ae1977a273'
+
+    input:
+    path input_file
+    val character
+
+    output:
+    path "cowpy-${input_file}"
+
+    script:
+    """
+    cat ${input_file} | cowpy -c "${character}" &gt; cowpy-${input_file}
+    """
+}
+
+workflow {
+    main:
+    greeting_ch = channel.fromPath(params.input)
+        .splitCsv()
+        .map { line -&gt; line[0] }
+    sayHello(greeting_ch)
+    convertToUpper(sayHello.out)
+    collectGreetings(convertToUpper.out.collect(), params.batch)
+    cowpy(collectGreetings.out.outfile, params.character)
+
+    publish:
+    collected = collectGreetings.out.outfile
+    report = collectGreetings.out.report
+    animal = cowpy.out
+}
+
+output {
+    collected {
+        path 'hello'
+        mode 'copy'
+    }
+    report {
+        path 'hello'
+        mode 'copy'
+    }
+    animal {
+        path 'hello'
+        mode 'copy'
+    }
+}</code></pre>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-whole-pipeline" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-whole-pipeline" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="part-2" class="level2 plain part">
+<h2 data-anchor-id="part-2"><span lang="en">Part 2. Set it up your way</span> <span lang="fa">بخش ۲. به دلخواه خودت تنظیمش کن</span></h2>
+<p><span lang="en">Settings live in their own file, so nobody has to touch the pipeline.</span> <span lang="fa">تنظیمات فایل خودش رو داره، پس لازم نیست کسی به گردش کار دست بزنه.</span></p>
+<p><a href="https://training.nextflow.io/3.8.2/nextflow_run/02_configure_pipeline/" class="by"><span lang="en">The original lesson</span> <span lang="fa">درس اصلی</span></a></p>
+</section>
+<div class="bench">
+<section id="settings" class="level2 step" data-do="config">
+<h2 data-anchor-id="settings"><span lang="en">The settings file.</span> <span lang="fa">فایل تنظیمات.</span></h2>
+<p><span lang="en">Nextflow reads nextflow.config by itself. The first lines say which box of tools to use and how much room each task gets.</span> <span lang="fa">نکست فلو خودش nextflow.config رو می‌خونه. خط‌های اول می‌گن از کدوم جعبه ابزار استفاده بشه و هر کار چقدر جا بگیره.</span></p>
+<p><span lang="en">The underlined words can be tapped. Turn <a href="https://docs.docker.com/get-started/">Docker</a> off and see what happens.</span> <span lang="fa">روی کلمه‌هایی که زیرشون خط داره می‌تونی بزنی. <a href="https://docs.docker.com/get-started/">داکر (Docker)</a> رو خاموش کن و ببین چی می‌شه.</span></p>
+<p><span lang="en">Settings can come from several places, and the closer one wins. From weak to strong: <code>~/.nextflow/config</code> for all your runs, <code>nextflow.config</code> beside the pipeline, <code>nextflow.config</code> in the folder where you start, a file given with <code>-c</code>, and last what you type on the command line with two dashes. If a value surprises you, <code>nextflow config</code> prints the final mixture before anything runs.</span> <span lang="fa">تنظیم‌ها از چند جا میان و نزدیک‌تر برنده‌ست. از ضعیف به قوی: <code>~/.nextflow/config</code> برای همه اجراهات، <code>nextflow.config</code> کنار گردش کار، <code>nextflow.config</code> توی پوشه‌ای که از اونجا شروع می‌کنی، فایلی که با <code>-c</code> می‌دی، و آخر از همه چیزی که با دو خط تیره توی فرمان می‌نویسی. اگه مقداری غافلگیرت کرد، <code>nextflow config</code> قبل از هر اجرایی مخلوط نهایی رو نشون می‌ده.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="settings">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>settings.config</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="settings.config"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Save as nextflow.config beside main.nf</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>docker<span class="op">.</span>enabled <span class="op">=</span> <span class="kw">true</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>process <span class="op">{</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    cpus <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    memory <span class="op">=</span> <span class="fl">1.</span>GB</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>settings.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb12" data-filename="settings.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> config                     <span class="co"># the final mixture of all settings, before anything runs</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run main.nf</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-settings" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-settings" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="defaults" class="level2 step" data-do="params">
+<h2 data-anchor-id="defaults"><span lang="en">Defaults save typing.</span> <span lang="fa">پیش‌فرض، تایپ رو کم می‌کنه.</span></h2>
+<p><span lang="en">These values are used when you do not say anything else. Choose another animal.</span> <span lang="fa">وقتی چیز دیگه‌ای نگی، همین‌ها استفاده می‌شن. یه حیوون دیگه انتخاب کن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="defaults">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>defaults.config</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="defaults.config"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">// nextflow.config with your own defaults. What you type after -- still wins</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>docker<span class="op">.</span>enabled <span class="op">=</span> <span class="kw">true</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>process <span class="op">{</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    cpus <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    memory <span class="op">=</span> <span class="fl">1.</span>GB</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>params <span class="op">{</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    input <span class="op">=</span> <span class="st">'data/greetings.csv'</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    batch <span class="op">=</span> <span class="st">'monday'</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    character <span class="op">=</span> <span class="st">'stegosaurus'</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-defaults" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-defaults" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="profile" class="level2 step" data-do="profile">
+<h2 data-anchor-id="profile"><span lang="en">One name for many settings.</span> <span lang="fa">یه اسم برای چند تنظیم.</span></h2>
+<p><span lang="en">A profile is a bundle of settings. Most pipelines have one called test, with small data. Always run it first.</span> <span lang="fa">پروفایل یه بسته از تنظیماته. بیشتر گردش کارها یکی به اسم test دارن با داده کوچیک. همیشه اول همون رو اجرا کن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="profile">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>profile.config</strong></pre>
+</div>
+<div class="sourceCode" id="cb14" data-filename="profile.config"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Add this to nextflow.config, then: nextflow run main.nf -profile test</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>profiles <span class="op">{</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    test <span class="op">{</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        params<span class="op">.</span>input <span class="op">=</span> <span class="st">'data/greetings.csv'</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        params<span class="op">.</span>batch <span class="op">=</span> <span class="st">'test'</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        params<span class="op">.</span>character <span class="op">=</span> <span class="st">'tux'</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-profile" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-profile" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="another-machine" class="level2 step" data-do="custom">
+<h2 data-anchor-id="another-machine"><span lang="en">A machine without Docker.</span> <span lang="fa">کامپیوتری بدون Docker.</span></h2>
+<p><span lang="en">A second settings file changes only what is different there. This one switches to Conda and gives each task more memory. Pass it with <code>-c</code>.</span> <span lang="fa">یه فایل تنظیمات دوم فقط چیزهایی رو عوض می‌کنه که اونجا فرق دارن. این یکی به کاندا (Conda) می‌ره و به هر کار حافظه بیشتری می‌ده. با <code>-c</code> معرفی‌اش کن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="another-machine">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>another-machine.config</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="another-machine.config"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Save as custom.config, then: nextflow run main.nf -c custom.config</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>docker<span class="op">.</span>enabled <span class="op">=</span> <span class="kw">false</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>conda<span class="op">.</span>enabled <span class="op">=</span> <span class="kw">true</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>process <span class="op">{</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    memory <span class="op">=</span> <span class="fl">2.</span>GB</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    withName<span class="op">:</span> <span class="st">'cowpy'</span> <span class="op">{</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>        conda <span class="op">=</span> <span class="st">'conda-forge::cowpy==1.1.5'</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-another-machine" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-another-machine" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="share-settings" class="level2 step" data-do="yaml">
+<h2 data-anchor-id="share-settings"><span lang="en">Send your exact values to a friend.</span> <span lang="fa">مقدارهای دقیقت رو برای دوستت بفرست.</span></h2>
+<p><span lang="en">Put the inputs in a small file and pass it with <code>-params-file</code>. Your friend gets the same run, without a long command.</span> <span lang="fa">ورودی‌ها رو توی یه فایل کوچیک بذار و با <code>-params-file</code> بده. دوستت همون اجرا رو می‌گیره، بدون یه فرمان دور و دراز.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="share-settings">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>share-settings.yml</strong></pre>
+</div>
+<div class="sourceCode" id="cb16" data-filename="share-settings.yml"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save as test-params.yaml, then: nextflow run main.nf -params-file test-params.yaml</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">input</span><span class="kw">:</span><span class="at"> data/greetings.csv</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">batch</span><span class="kw">:</span><span class="at"> yaml</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">character</span><span class="kw">:</span><span class="at"> stegosaurus</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-share-settings" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-share-settings" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="keep-results" class="level2 step" data-do="publish">
+<h2 data-anchor-id="keep-results"><span lang="en">A copy, or only a pointer?</span> <span lang="fa">یه نسخه، یا فقط یه آدرس؟</span></h2>
+<p><span lang="en">By default the results folder holds pointers to the work folder. That saves space, but if you clean the work folder, the results are gone.</span> <span lang="fa">توی حالت عادی، پوشه نتیجه‌ها فقط به پوشه کار (<code>work</code>) اشاره می‌کنه. جا کمتر می‌گیره، ولی اگه work رو پاک کنی، نتیجه‌ها هم رفتن.</span></p>
+<p><span lang="en">Tap symlink to change it to copy.</span> <span lang="fa">روی symlink بزن تا به copy عوض بشه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="keep-results">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>keep-results.config</strong></pre>
+</div>
+<div class="sourceCode" id="cb17" data-filename="keep-results.config"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Add this to nextflow.config. It counts where the output block does not name a mode</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>outputDir <span class="op">=</span> <span class="st">'results'</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>workflow<span class="op">.</span>output<span class="op">.</span>mode <span class="op">=</span> <span class="st">'copy'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-keep-results" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-keep-results" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="part-3" class="level2 plain part">
+<h2 data-anchor-id="part-3"><span lang="en">Part 3. Look after your runs</span> <span lang="fa">بخش ۳. از اجراهات مراقبت کن</span></h2>
+<p><span lang="en">See where the time went, find old runs, and clean up safely.</span> <span lang="fa">ببین زمان کجا رفته، اجراهای قدیمی رو پیدا کن و بی‌خطر پاک‌سازی کن.</span></p>
+<p><a href="https://training.nextflow.io/3.8.2/nextflow_run/03_manage_executions/" class="by"><span lang="en">The original lesson</span> <span lang="fa">درس اصلی</span></a></p>
+</section>
+<div class="bench">
+<section id="timeline" class="level2 step" data-do="timeline">
+<h2 data-anchor-id="timeline"><span lang="en">Where did the time go?</span> <span lang="fa">زمان کجا رفت؟</span></h2>
+<p><span lang="en">Add <code>-with-timeline</code> and Nextflow draws every task as a bar. A long lonely bar is where to look first. With <code>-with-report</code> you also see memory and errors.</span> <span lang="fa"><code>-with-timeline</code> رو اضافه کن تا نکست فلو هر کار رو یه نوار بکشه. اول سراغ نوار بلند و تنها برو. با <code>-with-report</code> حافظه و خطاها رو هم می‌بینی.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="timeline">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>timeline.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb18" data-filename="timeline.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run main.nf <span class="at">-with-timeline</span> timeline.html <span class="at">-with-report</span> report.html <span class="at">-with-trace</span> trace.txt</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The slowest tasks, without opening a browser</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="ex">column</span> <span class="at">-t</span> <span class="at">-s</span> <span class="st">"</span><span class="va">$(</span><span class="bu">printf</span> <span class="st">'\t'</span><span class="va">)</span><span class="st">"</span> trace.txt <span class="kw">|</span> <span class="fu">head</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-timeline" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-timeline" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="history" class="level2 step" data-do="log">
+<h2 data-anchor-id="history"><span lang="en">It keeps a diary.</span> <span lang="fa">دفتر خاطرات داره.</span></h2>
+<p><span lang="en">nextflow log lists every run, with a name. The folders in the picture are what each run left behind. The last one used <code>-resume</code>, so it left nothing new.</span> <span lang="fa">nextflow log همه اجراها رو با اسم نشون می‌ده. پوشه‌های تصویر، چیزهاییه که هر اجرا به جا گذاشته. آخری از <code>-resume</code> استفاده کرده، پس چیز تازه‌ای نداره.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="history">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>history.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb19" data-filename="history.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> log                        <span class="co"># every run, with its name</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> log last                   <span class="co"># the task folders of the last one</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> log last <span class="at">-f</span> name,status,duration,peak_rss</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>TIMESTAMP           DURATION    RUN NAME                STATUS  REVISION ID SESSION ID                              COMMAND</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:42 1.3s        elegant_ramachandran    OK      4a94edc447  efb0c8c8-c364-409b-9fb7-e91c424d140c    nextflow run 1-hello.nf</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:44 1.3s        high_maxwell            OK      4a94edc447  1e4fd1e0-206e-4b67-b07c-aaede795488d    nextflow run 1-hello.nf --input 'Hello World!'</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:47 1.5s        shrivelled_engelbart    OK      95b2435a9b  33633406-94d6-400f-8a68-b85db4347793    nextflow run 2-inputs.nf --input data/greetings.csv</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:49 1.5s        romantic_carlsson       OK      95b2435a9b  8bc1b1e0-7567-420b-82c6-72a026aed1ef    nextflow run 2-inputs.nf --input data/greetings.csv</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:51 1.5s        confident_celsius       OK      95b2435a9b  8bc1b1e0-7567-420b-82c6-72a026aed1ef    nextflow run 2-inputs.nf --input data/greetings-extended.csv -resume</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:53 1.6s        wise_wilson             OK      95b2435a9b  8bc1b1e0-7567-420b-82c6-72a026aed1ef    nextflow -log one.log run 2-inputs.nf -resume -dump-hashes</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:55 1.7s        peaceful_ramanujan      OK      95b2435a9b  8bc1b1e0-7567-420b-82c6-72a026aed1ef    nextflow -log two.log run 2-inputs.nf -resume -dump-hashes</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>~/nextflow-run/work/4e/3152a94ee32b2a279752315aa3c3e4</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>~/nextflow-run/work/89/3a283d9cb2d8b41da1db3b90918015</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>~/nextflow-run/work/55/061fb86b95174e437465a12227f478</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>sayHello (3)    CACHED  29ms    -</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>sayHello (2)    CACHED  26ms    -</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>sayHello (1)    CACHED  23ms    -</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-history" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-history" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="rehearse" class="level2 step" data-do="dry">
+<h2 data-anchor-id="rehearse"><span lang="en">Rehearse before you delete.</span> <span lang="fa">قبل از پاک کردن، تمرین کن.</span></h2>
+<p><span lang="en">Old work folders fill the disk. With <code>-n</code>, Nextflow only shows what it would remove. Nothing happens yet.</span> <span lang="fa">پوشه‌های قدیمی دیسک رو پر می‌کنن. با <code>-n</code> فقط نشون می‌ده چه چیزهایی رو پاک می‌کنه. هنوز اتفاقی نمی‌افته.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="rehearse">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>rehearse.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb21" data-filename="rehearse.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> log                        <span class="co"># choose a run name from this list</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="va">keep</span><span class="op">=</span><span class="va">$(</span><span class="ex">nextflow</span> log <span class="at">-q</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-1</span><span class="va">)</span>   <span class="co"># here: the newest run</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> clean <span class="at">-before</span> <span class="st">"</span><span class="va">$keep</span><span class="st">"</span> <span class="at">-n</span>   <span class="co"># -n only shows what would go</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>TIMESTAMP           DURATION    RUN NAME                STATUS  REVISION ID SESSION ID                              COMMAND</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:42 1.3s        elegant_ramachandran    OK      4a94edc447  efb0c8c8-c364-409b-9fb7-e91c424d140c    nextflow run 1-hello.nf</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:44 1.3s        high_maxwell            OK      4a94edc447  1e4fd1e0-206e-4b67-b07c-aaede795488d    nextflow run 1-hello.nf --input 'Hello World!'</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:47 1.5s        shrivelled_engelbart    OK      95b2435a9b  33633406-94d6-400f-8a68-b85db4347793    nextflow run 2-inputs.nf --input data/greetings.csv</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:49 1.5s        romantic_carlsson       OK      95b2435a9b  8bc1b1e0-7567-420b-82c6-72a026aed1ef    nextflow run 2-inputs.nf --input data/greetings.csv</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:51 1.5s        confident_celsius       OK      95b2435a9b  8bc1b1e0-7567-420b-82c6-72a026aed1ef    nextflow run 2-inputs.nf --input data/greetings-extended.csv -resume</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:53 1.6s        wise_wilson             OK      95b2435a9b  8bc1b1e0-7567-420b-82c6-72a026aed1ef    nextflow -log one.log run 2-inputs.nf -resume -dump-hashes</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>2026-12-27 19:15:55 1.7s        peaceful_ramanujan      OK      95b2435a9b  8bc1b1e0-7567-420b-82c6-72a026aed1ef    nextflow -log two.log run 2-inputs.nf -resume -dump-hashes</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/57/2939e15bee0c69ac4b2afc018db869</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/09/7db451616b9e2e801c30417c8ccc9d</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/ba/fa33cd6309f8ba9557cd072d2f658b</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/cf/80edc72812efb70cc42031d5c7b6d2</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/06/6d06222b5f70009b1a23ff4b1c65ac</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/8a/48ae339bedbd41aef57e989c27d4c6</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/0a/406ce22e60a68a8358f1928a2fc154</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-rehearse" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-rehearse" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="clean-up" class="level2 step" data-do="clean">
+<h2 data-anchor-id="clean-up"><span lang="en">Now really delete.</span> <span lang="fa">حالا واقعا پاک کن.</span></h2>
+<p><span lang="en">Change <code>-n</code> to <code>-f</code>. The orange folders go. You cannot resume those runs any more, and results that were only pointers are lost with them.</span> <span lang="fa"><code>-n</code> رو به <code>-f</code> تغییر بده. پوشه‌های نارنجی می‌رن. اون اجراها رو دیگه نمی‌شه ادامه داد و نتیجه‌هایی که فقط آدرس بودن هم با اون‌ها از دست می‌رن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="clean-up">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>clean-up.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb23" data-filename="clean-up.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="va">keep</span><span class="op">=</span><span class="va">$(</span><span class="ex">nextflow</span> log <span class="at">-q</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-1</span><span class="va">)</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">du</span> <span class="at">-sh</span> work                         <span class="co"># how much is there now?</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> clean <span class="at">-before</span> <span class="st">"</span><span class="va">$keep</span><span class="st">"</span> <span class="at">-n</span>   <span class="co"># look first</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> clean <span class="at">-before</span> <span class="st">"</span><span class="va">$keep</span><span class="st">"</span> <span class="at">-f</span>   <span class="co"># then delete. Those runs cannot be resumed</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">du</span> <span class="at">-sh</span> work</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>160K    work</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/57/2939e15bee0c69ac4b2afc018db869</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/09/7db451616b9e2e801c30417c8ccc9d</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/ba/fa33cd6309f8ba9557cd072d2f658b</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/cf/80edc72812efb70cc42031d5c7b6d2</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/06/6d06222b5f70009b1a23ff4b1c65ac</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/8a/48ae339bedbd41aef57e989c27d4c6</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>Would remove ~/nextflow-run/work/0a/406ce22e60a68a8358f1928a2fc154</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>Removed ~/nextflow-run/work/57/2939e15bee0c69ac4b2afc018db869</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>Removed ~/nextflow-run/work/09/7db451616b9e2e801c30417c8ccc9d</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>Removed ~/nextflow-run/work/ba/fa33cd6309f8ba9557cd072d2f658b</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>Removed ~/nextflow-run/work/cf/80edc72812efb70cc42031d5c7b6d2</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>Removed ~/nextflow-run/work/06/6d06222b5f70009b1a23ff4b1c65ac</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>Removed ~/nextflow-run/work/8a/48ae339bedbd41aef57e989c27d4c6</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>Removed ~/nextflow-run/work/0a/406ce22e60a68a8358f1928a2fc154</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>48K work</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-clean-up" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-clean-up" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="part-4" class="level2 plain part">
+<h2 data-anchor-id="part-4"><span lang="en">Part 4. Run somebody else’s pipeline</span> <span lang="fa">بخش ۴. گردش کار یه نفر دیگه رو اجرا کن</span></h2>
+<p><span lang="en">Many tested pipelines are on <a href="https://github.com/">GitHub</a>, ready to use.</span> <span lang="fa">گردش کارهای آزموده‌شده زیادی روی <a href="https://github.com/">گیت‌هاب (GitHub)</a> آماده‌ان.</span></p>
+<p><a href="https://training.nextflow.io/3.8.2/nextflow_run/04_remote_repositories/" class="by"><span lang="en">The original lesson</span> <span lang="fa">درس اصلی</span></a></p>
+</section>
+<div class="bench">
+<section id="from-github" class="level2 step" data-do="remote">
+<h2 data-anchor-id="from-github"><span lang="en">No download button.</span> <span lang="fa">دکمه دانلود لازم نیست.</span></h2>
+<p><span lang="en">Give the address of a repository instead of a file. Nextflow fetches it, keeps a copy, and runs it.</span> <span lang="fa">به جای فایل، آدرس یه مخزن رو بده. نکست فلو اون رو میاره، یه نسخه نگه می‌داره و اجرا می‌کنه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="from-github">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>from-github.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb25" data-filename="from-github.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run nextflow-io/hello      <span class="co"># fetch from GitHub and run</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> list                       <span class="co"># what has been fetched</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> info nextflow-io/hello     <span class="co"># where the copy is, and which versions exist</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>Launching `https://github.com/nextflow-io/hello` [intergalactic_thompson] - revision: 3c2cdc9823 [master]</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>[2a/54128d] Submitted process &gt; sayHello (1)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>[ea/8a6d6e] Submitted process &gt; sayHello (4)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>[d4/8f6ef2] Submitted process &gt; sayHello (2)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>[d3/052439] Submitted process &gt; sayHello (3)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>Bonjour world!</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>Hola world!</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>Ciao world!</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>Hello world!</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>nextflow-io/hello</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a> project name: nextflow-io/hello</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a> repository  : https://github.com/nextflow-io/hello</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a> main script : main.nf</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a> revisions   :</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a> &gt; master (default)</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>   mybranch</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>   testing</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>   toy</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>   v1.1 [t]</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>   v1.2 [t]</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a> &gt; v1.3 [t]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-from-github" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-from-github" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="pin-a-version" class="level2 step" data-do="pin">
+<h2 data-anchor-id="pin-a-version"><span lang="en">Say which version.</span> <span lang="fa">بگو کدوم نسخه.</span></h2>
+<p><span lang="en">Without <code>-r</code> you get whatever is newest today. With <code>-r v1.3</code> you get the same code next year too. Write it in your paper.</span> <span lang="fa">بدون <code>-r</code> هر چیزی رو که امروز تازه‌تره می‌گیری. با <code>-r v1.3</code> سال بعد هم همون کد رو می‌گیری. اون رو توی مقاله‌ات بنویس.</span></p>
+<p><span lang="en">It counts for this one run only. Next time, say it again.</span> <span lang="fa">فقط برای همین یه اجرا حسابه. دفعه بعد دوباره بگو.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="pin-a-version">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>pin-a-version.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb27" data-filename="pin-a-version.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run nextflow-io/hello <span class="at">-r</span> v1.3</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co"># For a paper: write the version of the pipeline and of Nextflow itself</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">NXF_VER</span><span class="op">=</span>26.10.9               <span class="co"># Nextflow fetches and uses exactly this version</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> <span class="at">-version</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run nextflow-io/hello <span class="at">-r</span> v1.3</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>Launching `https://github.com/nextflow-io/hello` [cranky_keller] - revision: 2ce0b0e294 [v1.3]</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>[03/262e64] Submitted process &gt; sayHello (4)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>[cc/e7279d] Submitted process &gt; sayHello (2)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>[de/64c2c2] Submitted process &gt; sayHello (3)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>[05/909949] Submitted process &gt; sayHello (1)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>Hola world!</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>Bonjour world!</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>Ciao world!</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>Hello world!</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>      N E X T F L O W</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>      version 26.10.9 build 15737</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>      created 21-12-2026 16:00 UTC</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>      cite doi:10.1038/nbt.3820</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>      http://nextflow.io</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>Launching `https://github.com/nextflow-io/hello` [distraught_neumann] - revision: 2ce0b0e294 [v1.3]</span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>[b4/43f6ee] Submitted process &gt; sayHello (1)</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>[30/d9b3cf] Submitted process &gt; sayHello (3)</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>[a2/8b7ec3] Submitted process &gt; sayHello (2)</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>[da/f9fba9] Submitted process &gt; sayHello (4)</span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>Bonjour world!</span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>Hello world!</span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>Ciao world!</span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a>Hola world!</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-pin-a-version" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb#scrollTo=section-pin-a-version" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="your-computer" class="level2 plain">
+<h2 data-anchor-id="your-computer"><span lang="en">Now on your own computer</span> <span lang="fa">حالا روی کامپیوتر خودت</span></h2>
+<p><span lang="en">You need Bash and <a href="https://dev.java/">Java 17</a> or newer, on macOS or Linux. On Windows, use WSL. For the last step you also need Docker or <a href="https://docs.conda.io/">Conda</a>. Then type:</span> <span lang="fa">به بش (Bash) و <a href="https://dev.java/">جاوای ۱۷</a> یا جدیدتر روی مک‌او‌اس (macOS) یا لینوکس (Linux) نیاز داری. توی ویندوز از زیرسیستم لینوکس ویندوز (WSL) استفاده کن. برای قدم آخر داکر یا <a href="https://docs.conda.io/">کاندا</a> هم لازمه. بعد بنویس:</span></p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://get.nextflow.io <span class="kw">|</span> <span class="fu">bash</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x nextflow</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./nextflow</span> info</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--branch</span> 3.8.2 https://github.com/nextflow-io/training</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> training/nextflow-run</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="ex">../../nextflow</span> run 1-hello.nf <span class="at">--input</span> <span class="st">'Hello World!'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><span lang="en">If you do not want to install anything, the <a href="https://training.nextflow.io/3.8.2/nextflow_run/">official training</a> opens a ready computer in your browser. The first real one to try after this is <a href="https://nf-co.re/demo">nf-core/demo</a>.</span> <span lang="fa">اگه نمی‌خوای چیزی نصب کنی، <a href="https://training.nextflow.io/3.8.2/nextflow_run/">آموزش رسمی</a> یه کامپیوتر آماده توی مرورگرت باز می‌کنه. اولین گردش کار واقعی برای بعد از این، <a href="https://nf-co.re/demo">nf-core/demo</a> هست.</span></p>
+<p><span lang="en">Ready to make your own? <a href="./nextflow-build.html">Build a pipeline</a>.</span> <span lang="fa">آماده‌ای خودت بسازی؟ <a href="./nextflow-build.html">یه گردش کار بساز</a>.</span></p>
+<p><span lang="en">Or stay with ready pipelines and <a href="./nextflow-real.html">bring your own samples</a>.</span> <span lang="fa">یا با همون گردش کارهای آماده بمون و <a href="./nextflow-real.html">نمونه‌های خودت رو بیار</a>.</span></p>
+</section>
+<section id="credit" class="level2 plain">
+<h2 data-anchor-id="credit"><span lang="en">Where this comes from</span> <span lang="fa">این درس از کجا اومده</span></h2>
+<p><span lang="en">The order of the lessons and the greeting example come from <a href="https://training.nextflow.io/3.8.2/nextflow_run/">Nextflow Run</a> and <a href="https://training.nextflow.io/3.8.2/hello_nextflow/">Hello Nextflow</a>, version 3.8.2, by the Nextflow community. We shortened them, wrote them in our own words, translated them into Persian and made them interactive. Nextflow and Seqera did not check or approve this version.</span> <span lang="fa">ترتیب درس‌ها و مثال سلام از <a href="https://training.nextflow.io/3.8.2/nextflow_run/">اجرای نکست فلو (Nextflow Run)</a> و <a href="https://training.nextflow.io/3.8.2/hello_nextflow/">سلام نکست فلو (Hello Nextflow)</a> نسخه 3.8.2 از جامعه نکست فلو اومده. ما اون‌ها رو کوتاه کردیم، به زبان خودمون نوشتیم، به فارسی برگردوندیم و تعاملی کردیم. نکست فلو و سکویرا (Seqera) این نسخه رو بررسی یا تایید نکردن.</span></p>
+<p><span lang="en">The four Nextflow pages are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the same licence as the original. You may share and change them for non-commercial use, with credit and the same licence. The rest of the book has its own licence.</span> <span lang="fa">این چهار صفحه نکست فلو با مجوز <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> منتشر می‌شن، همون مجوز نسخه اصلی. می‌تونی اون‌ها رو برای کار غیرتجاری به اشتراک بذاری و تغییر بدی، به شرط ذکر منبع و همین مجوز. بقیه کتاب مجوز خودش رو داره.</span></p>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Take the second column of the table instead of the first.</strong></span> <span lang="fa"><strong>به‌جای ستون اول، ستون دوم جدول رو بردار.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>many-inputs.nf</strong></pre>
+</div>
+<div class="sourceCode" id="cb30" data-filename="many-inputs.nf"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>- line[0]</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>+ line[1]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The files are now called English, French and Spanish. The pipeline finished without a complaint.</span> <span lang="fa">اسم فایل‌ها حالا انگلیسی، فرانسوی و اسپانیاییه (English, French, Spanish). گردش کار بدون هیچ غری تموم شد.</span></p>
+<p><span class="why" lang="en">A wrong column gives a clean run and a wrong result. Green does not mean right.</span> <span class="why" lang="fa">ستون اشتباه، اجرای تمیز می‌ده با نتیجه غلط. سبز بودن یعنی اجرا شد، نه اینکه درسته.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/3-nextflow/2-nextflow-run/code"><code>2-nextflow-run/code/</code></a>. To make the room for it, use <code>tools/envs/nextflow.yml</code>. We ran them with Bash 3.2, Nextflow 26.10.9, Java 17.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/nextflow-run.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/3-nextflow/2-nextflow-run/code"><code>2-nextflow-run/code/</code></a> هستن. محیطش رو با <code>tools/envs/nextflow.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Bash 3.2، Nextflow 26.10.9، Java 17.</span></p>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/nf-figures.js" defer=""></script><script src="../assets/lesson.js" defer=""></script><script src="../assets/nf-labs.js" defer=""></script><script src="../assets/nextflow.js" defer=""></script>
+<script src="../assets/words/nextflow-run.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/nextflow-run.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

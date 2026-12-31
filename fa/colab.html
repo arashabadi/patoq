@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fa" xml:lang="fa" dir="rtl"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/fa/colab.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/colab.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/colab.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/colab.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Google Colab and notebooks | گوگل کولب و نوت‌بوک – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal.html">Your workbench</a></li><li class="breadcrumb-item"><a href="./colab.html"><span class="chapter-title">Google Colab and notebooks | گوگل کولب و نوت‌بوک</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Google Colab and notebooks | گوگل کولب و نوت‌بوک</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="fa" dir="rtl">
+<section id="a-computer-that-you-borrow-and-a-paper-that-calculates.-کامپیوتری-که-قرض-میگیری-و-کاغذی-که-حساب-میکنه." class="level1 opener" data-symbol="sheet"><nav class="bk-path" lang="fa" dir="rtl"><b>بخش ۲: میز کار</b><a href="terminal.html">خط فرمان</a><a href="git-github.html">گیت و گیت‌هاب</a><a href="conda-docker.html">کاندا و داکر</a><a href="python.html">پایتون رو بخون</a><a href="python-omics.html">پایتون برای اومیکس</a><a href="r.html">R رو بخون</a><a href="bash-groovy.html">بش و گرووی رو بخون</a><a href="data-structures.html">جعبه‌های داده تک‌سلولی</a><a href="colab.html" aria-current="page">گوگل کولب</a><a href="local-llm.html">مدلی مال خودت</a></nav>
+<h1><span lang="en">A computer that you borrow, and a paper that calculates.</span> <span lang="fa">کامپیوتری که قرض می‌گیری، و کاغذی که حساب می‌کنه.</span></h1>
+<p><span lang="en">Every lesson of this book ends with a notebook that opens in Colab. This page says what such a file is, where it came from, whose computer does the work, what is free today, and what is gone tomorrow. A phone and a Google account are enough.</span> <span lang="fa">هر درس این کتاب با نوت‌بوکی تموم می‌شه که توی کولب باز می‌شه. این صفحه می‌گه این فایل چیه، از کجا اومده، کار رو کامپیوتر کی انجام می‌ده، امروز چی رایگانه، و فردا چی دیگه نیست. یه گوشی و یه حساب گوگل بسه.</span></p>
+</section>
+<div class="scene" data-fig="nb-order">
+<section id="run-in-order" class="level2 step" data-v="0">
+<h2 data-anchor-id="run-in-order"><span lang="en">A page that remembers in which order you pressed.</span> <span lang="fa">صفحه‌ای که یادشه به چه ترتیبی زدی.</span></h2>
+<p><span lang="en">A notebook is a page made of boxes, the cells. Some hold words, some hold code, and under each code cell stands its answer. It is like a cookbook that also cooks: you read a step, press, and see the soup.</span> <span lang="fa">نوت‌بوک صفحه‌ایه از چند تا خونه، که بهشون می‌گن سلول (این بار نه از نوع زنده). بعضی‌ها حرف دارن، بعضی‌ها کد، و جواب هر کد زیر خودش میاد. مثل یه کتاب آشپزی که خودش هم می‌پزه: یه قدم رو می‌خونی، می‌زنی، و سوپ رو می‌بینی.</span></p>
+</section>
+<div class="step" data-v="0.5">
+<p><span lang="en">Behind the page sits one worker, the kernel. All cells share its memory, and it does not care where a cell stands on the page. It only knows in which order you pressed.</span> <span lang="fa">پشت صفحه یه کارگر نشسته، کرنل (kernel). همه سلول‌ها حافظه‌اش رو شریکن، و براش مهم نیست یه سلول کجای صفحه‌ست. فقط می‌دونه تو به چه ترتیبی زدی.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">Press the second cell twice, and the result is another one: 41 instead of 21. The page looks exactly the same. That is the famous illness of notebooks. One study tried to run thousands of <a href="https://doi.org/10.1093/gigascience/giad113">Python notebooks behind biomedical papers</a> again: where everything could be installed, 1,203 of 10,388 ran to the end, and 879 gave the same results.</span> <span lang="fa">سلول دوم رو دو بار بزن، نتیجه چیز دیگه‌ای می‌شه: ۴۱ به‌جای ۲۱. صفحه هم دقیقا همون شکلیه. این مریضی معروف نوت‌بوک‌هاست. یه مطالعه هزاران <a href="https://doi.org/10.1093/gigascience/giad113">نوت‌بوک پایتون پشت مقاله‌های زیست‌پزشکی</a> رو دوباره اجرا کرد: از ۱۰۳۸۸ تایی که همه بسته‌هاشون نصب شد، ۱۲۰۳ تا تا آخر رفتن و ۸۷۹ تا همون نتیجه رو دادن.</span></p>
+<p><span lang="en">The cure costs one press. Before you believe a result or send it to somebody: Runtime, “Restart session and run all”. What still stands then is true for the page.</span> <span lang="fa">درمانش یه دکمه‌ست. قبل از اینکه یه نتیجه رو باور کنی یا برای کسی بفرستی: Runtime و بعد «Restart session and run all». چیزی که بعدش هنوز سر جاشه، حرف خود صفحه‌ست.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="run-in-order">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>run-in-order.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="run-in-order.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>notebook <span class="op">=</span> {<span class="dv">1</span>: <span class="st">"count = 10"</span>, <span class="dv">2</span>: <span class="st">"count = count * 2"</span>, <span class="dv">3</span>: <span class="st">"result = count + 1"</span>}</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run(order):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    memory <span class="op">=</span> {}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> number <span class="kw">in</span> order:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">exec</span>(notebook[number], memory)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> memory[<span class="st">"result"</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> run([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]) <span class="op">==</span> run([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"from top to bottom:"</span>, run([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"cell 2 pressed twice:"</span>, run([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>]))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"cell 2 forgotten:"</span>, run([<span class="dv">1</span>, <span class="dv">3</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>from top to bottom: 21</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>cell 2 pressed twice: 41</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>cell 2 forgotten: 11</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-run-in-order" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-run-in-order" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="nb-file">
+<section id="inside-the-file" class="level2 step" data-v="0">
+<h2 data-anchor-id="inside-the-file"><span lang="en">What is inside an .ipynb?</span> <span lang="fa">توی فایل ipynb چیه؟</span></h2>
+<p><span lang="en">Open the file with a plain editor and you see no page, only text with many brackets. This form is called JSON. A program turns it into the page you know. The name comes from its first life: IPython NoteBook.</span> <span lang="fa">فایل رو با یه ویرایشگر ساده باز کن، صفحه‌ای نمی‌بینی، فقط متنه با کلی کروشه و آکولاد. به این شکل می‌گن JSON. یه برنامه اون رو تبدیل می‌کنه به صفحه‌ای که می‌شناسی. اسمش هم از زندگی اولش مونده: IPython NoteBook.</span></p>
+</section>
+<div class="step" data-v="0.5">
+<p><span lang="en">There are only <a href="https://nbformat.readthedocs.io/en/latest/format_description.html">three things in it</a>: which edition of the rules, who should run it, and the list of cells. Each cell knows its kind and its text.</span> <span lang="fa">فقط <a href="https://nbformat.readthedocs.io/en/latest/format_description.html">سه تا چیز توشه</a>: کدوم نسخه قانون‌ها، کی باید اجراش کنه، و فهرست سلول‌ها. هر سلول نوع و متن خودش رو می‌دونه.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">And the answers are in the file as well, pictures too, written as very long words. This has two results. The file grows, and Git shows a thousand changed lines although you touched one. And whoever gets the file gets the answers: a table with patients, a path with your name, a key that you once printed.</span> <span lang="fa">و جواب‌ها هم توی فایلن، حتی عکس‌ها، به شکل کلمه‌های خیلی بلند. این دو تا نتیجه داره. فایل بزرگ می‌شه، و گیت هزار تا خط تغییرکرده نشون می‌ده، با اینکه به یکیش دست زدی. و هر کی فایل رو بگیره جواب‌ها رو هم گرفته: جدولی با بیمارها، مسیری با اسم تو، کلیدی که یه بار چاپش کردی.</span></p>
+<p><span lang="en">So before you share: Edit, “Clear all outputs”. In Colab you can also tell a notebook never to save them (Edit, Notebook settings).</span> <span lang="fa">پس قبل از فرستادن: Edit و بعد «Clear all outputs». توی کولب می‌تونی به یه نوت‌بوک بگی اصلا ذخیره‌شون نکنه (Edit، Notebook settings).</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="inside-the-file">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>inside-the-file.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="inside-the-file.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"""{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st"> "nbformat": 4, "nbformat_minor": 5,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="st"> "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"</span><span class="sc">}}</span><span class="st">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st"> "cells": [</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="st">  {"cell_type": "markdown", "id": "a1", "metadata": </span><span class="sc">{}</span><span class="st">, "source": "# My first question"},</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="st">  {"cell_type": "code", "id": "b2", "metadata": </span><span class="sc">{}</span><span class="st">, "execution_count": 7,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="st">   "source": "print(len(patients))",</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="st">   "outputs": [{"output_type": "stream", "name": "stdout", "text": "12"}]}</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="st"> ]</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="st">}"""</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>notebook <span class="op">=</span> json.loads(text)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cell <span class="kw">in</span> notebook[<span class="st">"cells"</span>]:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(cell[<span class="st">"cell_type"</span>], <span class="st">"|"</span>, cell[<span class="st">"source"</span>], <span class="st">"|"</span>, <span class="bu">len</span>(cell.get(<span class="st">"outputs"</span>, [])), <span class="st">"output"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cell <span class="kw">in</span> notebook[<span class="st">"cells"</span>]:</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> cell[<span class="st">"cell_type"</span>] <span class="op">==</span> <span class="st">"code"</span>:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        cell[<span class="st">"outputs"</span>], cell[<span class="st">"execution_count"</span>] <span class="op">=</span> [], <span class="va">None</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="st">"12"</span> <span class="kw">not</span> <span class="kw">in</span> json.dumps(notebook)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"safe to share:"</span>, <span class="bu">len</span>(json.dumps(notebook)), <span class="st">"letters"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>markdown | # My first question | 0 output</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>code | print(len(patients)) | 1 output</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>safe to share: 337 letters</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-inside-the-file" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-inside-the-file" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="how-it-came" class="level2 plain">
+<h2 data-anchor-id="how-it-came"><span lang="en">From a student’s evening to the moons of Jupiter.</span> <span lang="fa">از شب‌های یه دانشجو تا ماه‌های مشتری.</span></h2>
+<ul>
+<li><span lang="en"><strong>2001.</strong> Fernando Pérez, a physics student in Colorado, wants a nicer place to try Python than the bare prompt. In his evenings he writes <a href="https://ipython.readthedocs.io/en/1.x/about/history.html">IPython</a>, with an I for interactive.</span> <span lang="fa"><strong>۲۰۰۱.</strong> فرناندو پرز، دانشجوی فیزیک توی کلرادو، یه جای دلپذیرتر برای امتحان کردن پایتون می‌خواد. شب‌ها <a href="https://ipython.readthedocs.io/en/1.x/about/history.html">IPython</a> رو می‌نویسه، با I یعنی تعاملی (interactive).</span></li>
+<li><span lang="en"><strong>2011.</strong> The <a href="https://cs-newsarchive.lbl.gov/news/2021/project-jupyter-a-computer-code-that-transformed-science/">IPython Notebook</a> appears: code, answers, pictures and words on one page in the browser. The idea is older. Mathematica had notebooks since the 1980s, but they were not free. This is where the ending <code>.ipynb</code> comes from.</span> <span lang="fa"><strong>۲۰۱۱.</strong> <a href="https://cs-newsarchive.lbl.gov/news/2021/project-jupyter-a-computer-code-that-transformed-science/">IPython Notebook</a> میاد: کد و جواب و عکس و حرف توی یه صفحه مرورگر. ایده‌اش قدیمی‌تره. Mathematica از دهه ۱۹۸۰ نوت‌بوک داشت، ولی رایگان نبود. پسوند <code>.ipynb</code> هم از همین‌جا مونده.</span></li>
+<li><span lang="en"><strong>2014.</strong> The page no longer cares about the language, so it gets a new name: <a href="https://en.wikipedia.org/wiki/Project_Jupyter">Jupyter</a>, from Julia, Python and R. It also bows to Galileo, who drew the moons of Jupiter into his notebook, night after night.</span> <span lang="fa"><strong>۲۰۱۴.</strong> دیگه برای صفحه مهم نیست به چه زبونی می‌نویسی، پس اسم تازه می‌گیره: <a href="https://en.wikipedia.org/wiki/Project_Jupyter">Jupyter</a>، از Julia و Python و R. یه ادای احترام هم به گالیله‌ست، که شب به شب ماه‌های مشتری رو توی دفترش می‌کشید.</span></li>
+<li><span lang="en"><strong>2017.</strong> Google opens its own version to everybody and calls it Colaboratory, short Colab. You need no installation, and several people can write on one notebook.</span> <span lang="fa"><strong>۲۰۱۷.</strong> گوگل نسخه خودش رو برای همه باز می‌کنه و اسمش رو می‌ذاره Colaboratory، کوتاهش کولب (Colab). نصب نمی‌خواد، و چند نفر می‌تونن روی یه نوت‌بوک بنویسن.</span></li>
+<li><span lang="en"><strong>2018.</strong> JupyterLab becomes stable: notebooks, files and a terminal side by side.</span> <span lang="fa"><strong>۲۰۱۸.</strong> JupyterLab پایدار می‌شه: نوت‌بوک و فایل و ترمینال کنار هم.</span></li>
+<li><span lang="en"><strong>Today.</strong> Notebooks also open in editors such as VS Code, and an AI model sits beside the page. In Colab it can write and run whole cells. Read them as you would read a stranger’s recipe.</span> <span lang="fa"><strong>امروز.</strong> نوت‌بوک توی ویرایشگرهایی مثل VS Code هم باز می‌شه، و یه مدل هوش مصنوعی کنار صفحه نشسته. توی کولب می‌تونه سلول‌های کامل بنویسه و اجرا کنه. مثل دستور پخت یه غریبه بخونشون.</span></li>
+</ul>
+<p><span lang="en">So Jupyter is the free program and the format. Colab is one service that uses them. The same file opens in both, and that is worth a lot: your work does not belong to one company.</span> <span lang="fa">پس ژوپیتر هم برنامه آزاده و هم قالب فایل. کولب یه سرویسه که ازشون استفاده می‌کنه. یه فایل توی هر دو باز می‌شه، و این خیلی می‌ارزه: کارت مال یه شرکت نیست.</span></p>
+</section>
+<div class="scene" data-fig="lab-where">
+<section id="whose-computer" class="level2 step" data-v="0.05">
+<h2 data-anchor-id="whose-computer"><span lang="en">Whose computer is this?</span> <span lang="fa">این کامپیوتر کیه؟</span></h2>
+<p><span lang="en">Jupyter usually runs on your own machine. Colab does not. The page on your phone is only a window. The work happens on a computer in a hall of Google, which you got a moment ago and which nobody else sees.</span> <span lang="fa">ژوپیتر معمولا روی دستگاه خودت اجرا می‌شه. کولب نه. صفحه روی گوشیت فقط یه پنجره‌ست. کار روی کامپیوتری توی یه سالن گوگل انجام می‌شه که همین الان بهت دادن و کس دیگه‌ای نمی‌بیندش.</span></p>
+</section>
+<div class="step" data-v="0.62">
+<p><span lang="en">On this machine live your variables, the packages you installed and the files you made. The notebook itself lives in your Google Drive. These are two different places, and most tears in Colab come from mixing them up.</span> <span lang="fa">روی این دستگاه متغیرهات، بسته‌هایی که نصب کردی و فایل‌هایی که ساختی زندگی می‌کنن. خود نوت‌بوک توی گوگل درایوته. این‌ها دو تا جای مختلفن، و بیشتر اشک‌های کولب از قاطی کردن همین دو تاست.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">Close the page for a while, or work too long, and the machine is <a href="https://research.google.com/colaboratory/faq.html">deleted</a>. The words and the code are still there, and so are the old answers. But <code>count</code> is not defined any more. So save what took long into the Drive, at once and not “at the end”.</span> <span lang="fa">صفحه رو یه مدت ببند، یا زیادی کار کن، دستگاه <a href="https://research.google.com/colaboratory/faq.html">پاک می‌شه</a>. متن و کد هنوز هستن، جواب‌های قدیمی هم. ولی <code>count</code> دیگه تعریف نشده. پس هر چی طول کشیده رو توی درایو ذخیره کن، همون موقع، نه «آخر کار».</span></p>
+<p><span lang="en">Look at the memory before you load data, not after. The code reads the note in which every Linux computer describes itself.</span> <span lang="fa">رم رو قبل از باز کردن داده نگاه کن، نه بعدش. این کد یادداشتی رو می‌خونه که هر کامپیوتر لینوکسی توش خودش رو معرفی می‌کنه.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="whose-computer">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>whose-computer.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="whose-computer.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># In Colab, read the real one with: report = open("/proc/meminfo").read()</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>report <span class="op">=</span> <span class="st">"""MemTotal:       13286956 kB</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">MemFree:         8210764 kB</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="st">MemAvailable:   12101408 kB"""</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gigabytes(name):</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    kilobytes <span class="op">=</span> <span class="bu">int</span>(re.search(<span class="vs">rf"</span><span class="sc">{</span>name<span class="sc">}</span><span class="vs">:</span><span class="dv">\s</span><span class="op">+</span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, report)[<span class="dv">1</span>])</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> kilobytes <span class="op">/</span> <span class="dv">1024</span><span class="op">**</span><span class="dv">2</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> <span class="dv">100_000</span> <span class="op">*</span> <span class="dv">30_000</span> <span class="op">*</span> <span class="dv">8</span> <span class="op">/</span> <span class="dv">1024</span><span class="op">**</span><span class="dv">3</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> gigabytes(<span class="st">"MemAvailable"</span>) <span class="op">&lt;</span> gigabytes(<span class="st">"MemTotal"</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"memory: </span><span class="sc">{</span>gigabytes(<span class="st">'MemTotal'</span>)<span class="sc">:.1f}</span><span class="ss"> GB, still free to use: </span><span class="sc">{</span>gigabytes(<span class="st">'MemAvailable'</span>)<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"the table needs </span><span class="sc">{</span>table<span class="sc">:.1f}</span><span class="ss"> GB:"</span>, <span class="st">"it fits"</span> <span class="cf">if</span> table <span class="op">&lt;</span> gigabytes(<span class="st">"MemAvailable"</span>) <span class="cf">else</span> <span class="st">"the session will crash"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>memory: 12.7 GB, still free to use: 11.5</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>the table needs 22.4 GB: the session will crash</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-whose-computer" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-whose-computer" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="free-today" class="level2 plain">
+<h2 data-anchor-id="free-today"><span lang="en">What is free today?</span> <span lang="fa">امروز چی رایگانه؟</span></h2>
+<p><span lang="en">Google promises little, and says so: the limits <a href="https://research.google.com/colaboratory/faq.html">are not published and change</a>. This is what we could read on 28 December 2026. The numbers without a promise come from people who looked.</span> <span lang="fa">گوگل قول زیادی نمی‌ده و خودش هم می‌گه: حدها <a href="https://research.google.com/colaboratory/faq.html">منتشر نمی‌شن و عوض می‌شن</a>. این چیزیه که ۷ دی ۱۴۰۵ تونستیم بخونیم. عددهایی که قول رسمی ندارن رو آدم‌هایی گفتن که خودشون نگاه کردن.</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span lang="en">Thing</span> <span lang="fa">چیز</span></th>
+<th><span lang="en">Free of charge</span> <span lang="fa">رایگان</span></th>
+<th><span lang="en">Who says so</span> <span lang="fa">کی می‌گه</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span lang="en">Time for one session</span> <span lang="fa">زمان هر نشست</span></td>
+<td><span lang="en">At most 12 hours, often less. Idle pages are closed earlier</span> <span lang="fa">حداکثر ۱۲ ساعت، خیلی وقت‌ها کمتر. صفحه بیکار زودتر بسته می‌شه</span></td>
+<td><span lang="en"><a href="https://research.google.com/colaboratory/faq.html">Google</a></span> <span lang="fa"><a href="https://research.google.com/colaboratory/faq.html">گوگل</a></span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Memory</span> <span lang="fa">رم</span></td>
+<td><span lang="en">About 12 to 13 GB</span> <span lang="fa">حدود ۱۲ تا ۱۳ گیگابایت</span></td>
+<td><span lang="en">users, look yourself</span> <span lang="fa">کاربرها، خودت هم ببین</span></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Graphics card</span> <span lang="fa">کارت گرافیک</span></td>
+<td><span lang="en">NVIDIA T4 with 16 GB, when one is free</span> <span lang="fa">NVIDIA T4 با ۱۶ گیگ، اگه یکی خالی باشه</span></td>
+<td><span lang="en"><a href="https://fastero.com/blog/google-colab-gpu">a guide of 25 December</a></span> <span lang="fa"><a href="https://fastero.com/blog/google-colab-gpu">یه راهنما، ۴ دی</a></span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">TPU</span> <span lang="fa">TPU</span></td>
+<td><code>v5e-1</code></td>
+<td><span lang="en">the same</span> <span lang="fa">همون</span></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Hours with a GPU</span> <span lang="fa">ساعت کار با GPU</span></td>
+<td><span lang="en">Not told. After heavy use you wait, perhaps a day</span> <span lang="fa">نمی‌گن. بعد از مصرف زیاد باید صبر کنی، شاید یه روز</span></td>
+<td><span lang="en"><a href="https://research.google.com/colaboratory/faq.html">Google</a></span> <span lang="fa"><a href="https://research.google.com/colaboratory/faq.html">گوگل</a></span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">Inside</span> <span lang="fa">توش</span></td>
+<td>Ubuntu 24.04, Python 3.13, R 4.6, Julia 1.12</td>
+<td><span lang="en"><a href="https://github.com/googlecolab/backend-info">the list of Google</a></span> <span lang="fa"><a href="https://github.com/googlecolab/backend-info">فهرست گوگل</a></span></td>
+</tr>
+</tbody>
+</table>
+<p><span lang="en">Paid plans give stronger cards and more memory, but even they promise no certain card. Not allowed, even for a moment: mining coins, sharing files for others, or several accounts to get around the limits.</span> <span lang="fa">طرح‌های پولی کارت قوی‌تر و رم بیشتر می‌دن، ولی اون‌ها هم قول کارت مشخصی نمی‌دن. چیزی که حتی یه لحظه هم مجاز نیست: استخراج رمزارز، پخش فایل برای بقیه، یا چند تا حساب برای دور زدن حدها.</span></p>
+<p><span lang="en">Take the graphics card only when your program uses it. The usual Scanpy or Seurat steps do not, and you lose your free hours for nothing. This cell tells you which card you have and how much of it works.</span> <span lang="fa">کارت گرافیک رو فقط وقتی بردار که برنامه‌ات ازش استفاده کنه. قدم‌های معمول Scanpy یا Seurat استفاده نمی‌کنن، و ساعت‌های رایگانت الکی می‌سوزه. این سلول می‌گه چه کارتی داری و چقدرش کار می‌کنه.</span></p>
+<div class="plain code-here" data-of="free-today">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>free-today.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="free-today.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> shutil</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>tool <span class="op">=</span> shutil.which(<span class="st">"nvidia-smi"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> tool:</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    ask <span class="op">=</span> [tool, <span class="st">"--query-gpu=name,memory.total,memory.used"</span>, <span class="st">"--format=csv,noheader"</span>]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(subprocess.run(ask, capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>).stdout.strip())</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"No GPU here. In Colab: Runtime, Change runtime type, T4 GPU."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>No GPU here. In Colab: Runtime, Change runtime type, T4 GPU.</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-free-today" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-free-today" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+</section>
+<section id="your-drive" class="level2 plain">
+<h2 data-anchor-id="your-drive"><span lang="en">Bring it home before midnight.</span> <span lang="fa">قبل از نصف شب ببرش خونه.</span></h2>
+<p><span lang="en">Your Drive can be hung into the borrowed machine like a folder. This is called mounting. A window asks for permission, and after that <code>/content/drive/MyDrive</code> is your Drive.</span> <span lang="fa">درایوت رو می‌شه مثل یه پوشه به دستگاه امانتی وصل کرد. به این می‌گن مونت کردن (mount). یه پنجره اجازه می‌گیره، و بعدش <code>/content/drive/MyDrive</code> همون درایوته.</span></p>
+<p><span lang="en">Two warnings. The permission holds for the whole Drive, so never mount it in a notebook from a stranger before you have read every cell. And the road is slow: ten thousand small files make it stumble. Carry one packed file over, unpack it on the machine, work there, and bring only the result back.</span> <span lang="fa">دو تا هشدار. این اجازه برای کل درایوه، پس هیچ‌وقت توی نوت‌بوک یه غریبه مونتش نکن، مگر اینکه همه سلول‌ها رو خونده باشی. و راهش کنده: ده هزار تا فایل ریز گیجش می‌کنه. یه فایل بسته‌بندی‌شده ببر، روی دستگاه بازش کن، همون‌جا کار کن و فقط نتیجه رو برگردون.</span></p>
+<p><span lang="en">The second file shows a habit that saves whole nights: write a small diary after every sample. If the session dies, the next one reads the diary and goes on. That is also the idea behind <a href="./nextflow-run.html#resume">resume in Nextflow</a>.</span> <span lang="fa">فایل دوم عادتی رو نشون می‌ده که شب‌های کامل رو نجات می‌ده: بعد از هر نمونه توی یه دفترچه کوچیک بنویس. اگه نشست بمیره، بعدی دفترچه رو می‌خونه و ادامه می‌ده. ایده پشت <a href="./nextflow-run.html#resume">resume توی نکست فلو</a> هم همینه.</span></p>
+<div class="plain code-here" data-of="your-drive">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>your-drive-2.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="your-drive-2.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pathlib</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>diary <span class="op">=</span> pathlib.Path(<span class="st">"diary.json"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>diary.unlink(missing_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> work(samples, stop_after<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    done <span class="op">=</span> json.loads(diary.read_text()) <span class="cf">if</span> diary.exists() <span class="cf">else</span> {}</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    new <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> samples <span class="cf">if</span> s <span class="kw">not</span> <span class="kw">in</span> done]</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> sample <span class="kw">in</span> new[:stop_after]:</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        done[sample] <span class="op">=</span> <span class="bu">len</span>(sample) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        diary.write_text(json.dumps(done))</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">len</span>(new[:stop_after]), <span class="bu">len</span>(done)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> [<span class="st">"s1"</span>, <span class="st">"s2"</span>, <span class="st">"s3"</span>, <span class="st">"s4"</span>, <span class="st">"s5"</span>]</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"first evening: </span><span class="sc">%d</span><span class="st"> done, </span><span class="sc">%d</span><span class="st"> in the diary"</span> <span class="op">%</span> work(samples, stop_after<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"next morning: </span><span class="sc">%d</span><span class="st"> done, </span><span class="sc">%d</span><span class="st"> in the diary"</span> <span class="op">%</span> work(samples))</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(json.loads(diary.read_text())) <span class="op">==</span> <span class="bu">len</span>(samples)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>first evening: 3 done, 3 in the diary</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>next morning: 2 done, 5 in the diary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>your-drive.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="your-drive.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Only in Colab. A window asks whether this notebook may open your Drive</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.colab <span class="im">import</span> drive</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>drive.mount(<span class="st">"/content/drive"</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># One packed file travels faster than ten thousand small ones</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>mkdir <span class="op">-</span>p work <span class="op">&amp;&amp;</span> tar <span class="op">-</span>xzf <span class="op">/</span>content<span class="op">/</span>drive<span class="op">/</span>MyDrive<span class="op">/</span>project<span class="op">/</span>samples.tar.gz <span class="op">-</span>C work</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ... your work in the folder work/ ...</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>cp work<span class="op">/</span>result.h5ad <span class="op">/</span>content<span class="op">/</span>drive<span class="op">/</span>MyDrive<span class="op">/</span>project<span class="op">/</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>drive.flush_and_unmount()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Google Colab and a Drive.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون گوگل کولب و یه درایو می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-your-drive" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-your-drive" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+</section>
+<section id="same-tools-tomorrow" class="level2 plain">
+<h2 data-anchor-id="same-tools-tomorrow"><span lang="en">Where are my packages?</span> <span lang="fa">بسته‌هام کجا رفتن؟</span></h2>
+<p><span lang="en">It is the question that everybody asks: must I really install everything again each time? Yes, because tomorrow you get another machine. Make it painless instead. The first cell of the notebook installs what is missing, with the versions you used: <code>%pip install -q scanpy==1.13</code>. A minute later you are ready, and so is everybody who gets your notebook.</span> <span lang="fa">سوالیه که همه می‌پرسن: واقعا باید هر بار همه‌چیز رو از نو نصب کنم؟ آره، چون فردا یه دستگاه دیگه می‌گیری. به‌جاش بی‌دردسرش کن. سلول اول نوت‌بوک چیزهایی رو که نیستن نصب کنه، با همون نسخه‌هایی که داشتی: <code>%pip install -q scanpy==1.13</code>. یه دقیقه بعد آماده‌ای، و هر کی نوت‌بوکت رو بگیره هم آماده‌ست.</span></p>
+<p><span lang="en">Some people keep a library in the Drive and point R or Python to it. It works, but loading thousands of small files from there is slow, and when Colab changes its version of R or Python, the library breaks. For R there are ready-made packages for Linux, which save the long building. Our own <a href="./data-structures.html">notebook on data boxes</a> begins like that.</span> <span lang="fa">بعضی‌ها یه کتابخونه توی درایو نگه می‌دارن و R یا پایتون رو می‌فرستن سراغش. کار می‌کنه، ولی باز کردن هزارها فایل ریز از اونجا کنده، و وقتی کولب نسخه R یا پایتونش رو عوض کنه، کتابخونه خراب می‌شه. برای R بسته‌های از پیش ساخته لینوکس هست که ساختن طولانی رو حذف می‌کنه. <a href="./data-structures.html">نوت‌بوک جعبه‌های داده</a> خودمون همین‌جوری شروع می‌شه.</span></p>
+<p><span lang="en">For a course or a paper you can also <a href="https://research.google.com/colaboratory/runtime-version-faq.html">hold on to an older machine</a>: Runtime, Change runtime type, Runtime version. Each is kept for a year. For longer than that, write the versions down, as in the lesson on <a href="./conda-docker.html">Conda and Docker</a>.</span> <span lang="fa">برای یه دوره یا یه مقاله می‌تونی <a href="https://research.google.com/colaboratory/runtime-version-faq.html">یه دستگاه قدیمی‌تر رو نگه داری</a>: Runtime، Change runtime type، Runtime version. هرکدوم یه سال می‌مونه. برای بیشتر از اون نسخه‌ها رو بنویس، مثل درس <a href="./conda-docker.html">کاندا و داکر</a>.</span></p>
+<div class="plain code-here" data-of="same-tools-tomorrow">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>same-tools-tomorrow.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb12" data-filename="same-tools-tomorrow.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> importlib.metadata <span class="im">import</span> PackageNotFoundError, version</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>wanted <span class="op">=</span> {<span class="st">"numpy"</span>: <span class="st">"2"</span>, <span class="st">"pandas"</span>: <span class="st">"2"</span>, <span class="st">"scipy"</span>: <span class="st">"1"</span>, <span class="st">"a-package-that-is-not-here"</span>: <span class="st">"1"</span>}</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>missing <span class="op">=</span> []</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, first <span class="kw">in</span> wanted.items():</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        same <span class="op">=</span> version(name).split(<span class="st">"."</span>)[<span class="dv">0</span>] <span class="op">==</span> first</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="st">'ready'</span> <span class="cf">if</span> same <span class="cf">else</span> <span class="st">'another version, look at the numbers twice'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> PackageNotFoundError:</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>        missing.append(name)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(missing) <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"in the first cell write: %pip install -q"</span>, <span class="st">" "</span>.join(missing))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>numpy: ready</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pandas: ready</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>scipy: ready</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>in the first cell write: %pip install -q a-package-that-is-not-here</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-same-tools-tomorrow" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb#scrollTo=section-same-tools-tomorrow" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+</section>
+<section id="r-and-others" class="level2 plain">
+<h2 data-anchor-id="r-and-others"><span lang="en">R in Colab, and other borrowed computers.</span> <span lang="fa">R توی کولب، و بقیه کامپیوترهای امانتی.</span></h2>
+<p><span lang="en">Colab speaks R too: Runtime, Change runtime type, R. For a few lines of R between Python cells write <code>%%R</code> at the top of a cell, after <code>%load_ext rpy2.ipython</code>. Python feels more at home there, and large R packages take their time.</span> <span lang="fa">کولب R هم بلده: Runtime، Change runtime type، R. برای چند خط R بین سلول‌های پایتون، اول <code>%load_ext rpy2.ipython</code> و بعد بالای سلول بنویس <code>%%R</code>. پایتون اونجا راحت‌تره، و بسته‌های بزرگ R سر صبر نصب می‌شن.</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span lang="en">You need</span> <span lang="fa">چی لازم داری</span></th>
+<th><span lang="en">Look at</span> <span lang="fa">سراغ چی بری</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span lang="en">To try, to learn, to show something</span> <span lang="fa">امتحان کردن، یاد گرفتن، نشون دادن</span></td>
+<td>Colab</td>
+</tr>
+<tr class="even">
+<td><span lang="en">A graphics card with a weekly share that you can see</span> <span lang="fa">کارت گرافیک با سهم هفتگی‌ای که معلومه</span></td>
+<td><a href="https://www.kaggle.com/docs/notebooks">Kaggle</a></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Long bioinformatics jobs without code</span> <span lang="fa">کارهای بلند بیوانفورماتیک بدون کد</span></td>
+<td><a href="https://usegalaxy.org/">Galaxy</a></td>
+</tr>
+<tr class="even">
+<td><span lang="en">The structure of a protein from its letters</span> <span lang="fa">ساختار یه پروتئین از روی حرف‌هاش</span></td>
+<td><a href="https://doi.org/10.1038/s41592-022-01488-1">ColabFold</a></td>
+</tr>
+<tr class="odd">
+<td><span lang="en">Secret data</span> <span lang="fa">داده محرمانه</span></td>
+<td><span lang="en">Your own computer or the server of your institute</span> <span lang="fa">کامپیوتر خودت یا سرور موسسه‌ات</span></td>
+</tr>
+<tr class="even">
+<td><span lang="en">A thousand samples</span> <span lang="fa">هزار تا نمونه</span></td>
+<td><span lang="en">A server and <a href="./nextflow-intro.html">Nextflow</a></span> <span lang="fa">یه سرور و <a href="./nextflow-intro.html">نکست فلو</a></span></td>
+</tr>
+</tbody>
+</table>
+<p><span lang="en">One thing about the helper in the corner. When you use the AI in Colab, <a href="https://research.google.com/colaboratory/faq.html">Google keeps your questions and code</a>, and people may read them. Do not write there what should stay in the hospital. A <a href="./local-llm.html">model of your own</a> is the other way.</span> <span lang="fa">یه نکته درباره کمکی گوشه صفحه. وقتی از هوش مصنوعی کولب استفاده می‌کنی، <a href="https://research.google.com/colaboratory/faq.html">گوگل سوال‌ها و کدت رو نگه می‌داره</a> و ممکنه آدم‌ها بخوننشون. چیزی رو که باید توی بیمارستان بمونه اونجا ننویس. راه دیگه‌اش <a href="./local-llm.html">مدلی مال خودته</a>.</span></p>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/colab.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Give the second cell a new name for its result: doubled instead of count.</strong></span> <span lang="fa"><strong>به سلول دوم یه اسم تازه برای نتیجه‌اش بده: doubled به‌جای count.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>run-in-order.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb14" data-filename="run-in-order.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>- 2: "count = count * 2"</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>+ 2: "doubled = count * 2"</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Now it does not matter how often you press it. The result of the last cell is 11 each time.</span> <span lang="fa">حالا مهم نیست چند بار بزنیش. نتیجه سلول آخر هر بار ۱۱ ـه.</span></p>
+<p><span class="why" lang="en">A cell that does not overwrite its own input can be pressed safely. Ask for this when an AI writes a notebook for you.</span> <span class="why" lang="fa">سلولی که ورودی خودش رو عوض نمی‌کنه، با خیال راحت دوباره زده می‌شه. وقتی هوش مصنوعی برات نوت‌بوک می‌نویسه همین رو بخواه.</span></p></li>
+<li><p><span lang="en"><strong>Take 20,000 cells instead of 100,000.</strong></span> <span lang="fa"><strong>به‌جای ۱۰۰ هزار، ۲۰ هزار سلول بردار.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>whose-computer.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="whose-computer.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>- table = 100_000 * 30_000 * 8 / 1024**3</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>+ table = 20_000 * 30_000 * 8 / 1024**3</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">4.5 GB fit into the free machine, even with every zero written out.</span> <span lang="fa">۴٫۵ گیگ توی دستگاه رایگان جا می‌شه، حتی با همه صفرها.</span></p>
+<p><span class="why" lang="en">Before you pay for a larger machine, ask if a fifth of the cells answers the question too.</span> <span class="why" lang="fa">قبل از پول دادن برای دستگاه بزرگ‌تر، بپرس یک‌پنجم سلول‌ها هم جواب سوال رو می‌ده یا نه.</span></p></li>
+<li><p><span lang="en"><strong>Forget to look into the diary: take all samples as new.</strong></span> <span lang="fa"><strong>یادت بره دفترچه رو نگاه کنی: همه نمونه‌ها رو تازه حساب کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>your-drive-2.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb16" data-filename="your-drive-2.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>- new = [s for s in samples if s not in done]</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>+ new = list(samples)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The next morning does all five samples again. The first evening was for nothing.</span> <span lang="fa">صبح فردا هر پنج تا نمونه رو دوباره انجام می‌ده. شب اول به باد رفت.</span></p>
+<p><span class="why" lang="en">Long jobs that an AI writes for you often save only at the end. Look for two lines: one that saves inside the loop, and one that asks what is already done.</span> <span class="why" lang="fa">کارهای بلندی که هوش مصنوعی برات می‌نویسه خیلی وقت‌ها فقط آخر کار ذخیره می‌کنن. دنبال دو تا خط بگرد: یکی که داخل حلقه ذخیره می‌کنه، و یکی که می‌پرسه چی قبلا انجام شده.</span></p></li>
+</ul>
+</div>
+<p><span lang="en">Colab is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/colab.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/9-colab/code"><code>9-colab/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13.</span> <span lang="fa">کولب رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/colab.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/9-colab/code"><code>9-colab/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Open the notebook of any lesson you liked. Press “Run all” and wait. Now change one number in the middle, run only that cell, and read the end of the page. Is it still true? Repair it with one press. Then save a copy in your Drive, close everything, come back tomorrow and see what is still there.</span> <span lang="fa">نوت‌بوک هر درسی رو که دوست داشتی باز کن. «Run all» رو بزن و صبر کن. حالا یه عدد رو وسط صفحه عوض کن، فقط همون سلول رو اجرا کن، و آخر صفحه رو بخون. هنوز راسته؟ با یه دکمه درستش کن. بعد یه نسخه توی درایوت ذخیره کن، همه‌چیز رو ببند، فردا برگرد و ببین چی هنوز هست.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://research.google.com/colaboratory/faq.html">Colaboratory: Frequently Asked Questions</a></p>
+<p><span class="by">Google</span></p>
+<p><span lang="en">Short and honest about what is not promised.</span> <span lang="fa">کوتاه، و صادق درباره چیزهایی که قولش رو نمی‌دن.</span></p></li>
+<li><p><a href="https://doi.org/10.1093/gigascience/giad113">Computational reproducibility of Jupyter notebooks from biomedical publications</a></p>
+<p><span class="by">Samuel and Mietchen. GigaScience, 2024</span></p>
+<p><span lang="en">Thousands of notebooks, run again. A cold shower, and a good one.</span> <span lang="fa">هزارها نوت‌بوک که دوباره اجرا شدن. مثل دوش آب سرده، و خوبه.</span></p></li>
+<li><p><a href="https://doi.org/10.1371/journal.pcbi.1007007">Ten simple rules for writing and sharing computational analyses in Jupyter Notebooks</a></p>
+<p><span class="by">Rule and others. PLoS Computational Biology, 2019</span></p>
+<p><span lang="en">Pin these above your desk.</span> <span lang="fa">این‌ها رو بزن بالای میزت.</span></p></li>
+<li><p><a href="https://nbformat.readthedocs.io/en/latest/format_description.html">The Jupyter Notebook format</a></p>
+<p><span class="by">Jupyter documentation</span></p>
+<p><span lang="en">Everything that may stand in an ipynb file.</span> <span lang="fa">هر چیزی که می‌تونه توی فایل ipynb باشه.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/code-figures.js" defer=""></script><script src="../assets/code-traces.js" defer=""></script><script src="../assets/machine-figures.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/colab.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/colab.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

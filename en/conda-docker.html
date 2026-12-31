@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/conda-docker.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/conda-docker.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/conda-docker.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/conda-docker.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Conda and Docker | کاندا و داکر – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal.html">Your workbench</a></li><li class="breadcrumb-item"><a href="./conda-docker.html"><span class="chapter-title">Conda and Docker | کاندا و داکر</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Conda and Docker | کاندا و داکر</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="why-does-it-run-on-your-computer-and-not-on-mine-چرا-روی-کامپیوتر-تو-اجرا-میشه-روی-مال-من-نه" class="level1 opener" data-symbol="bricks"><nav class="bk-path" lang="en" dir="ltr"><b>Part 2. Your workbench</b><a href="terminal.html">The terminal</a><a href="git-github.html">Git and GitHub</a><a href="conda-docker.html" aria-current="page">Conda and Docker</a><a href="python.html">Read Python</a><a href="python-omics.html">Python for omics</a><a href="r.html">Read R</a><a href="bash-groovy.html">Read Bash and Groovy</a><a href="data-structures.html">Boxes for single-cell data</a><a href="colab.html">Google Colab</a><a href="local-llm.html">A model of your own</a></nav>
+<h1><span lang="en">Why does it run on your computer and not on mine?</span> <span lang="fa">چرا روی کامپیوتر تو اجرا می‌شه، روی مال من نه؟</span></h1>
+<p><span lang="en">Because your tools are different. Conda gives each project its own room with its own tools. Docker packs the whole room into a box you can send. Learn the first this week and the second when you need it.</span> <span lang="fa">چون ابزارهاتون فرق داره. کاندا (Conda) به هر پروژه یه اتاق با ابزارهای خودش می‌ده. داکر (Docker) کل اتاق رو توی یه جعبه می‌ذاره که می‌شه فرستادش. اولی رو همین هفته یاد بگیر و دومی رو وقتی لازمت شد.</span></p>
+</section>
+<section id="part-1" class="level2 plain part">
+<h2 data-anchor-id="part-1"><span lang="en">Part 1. Conda, a room for each project</span> <span lang="fa">بخش ۱. کاندا، یه اتاق برای هر پروژه</span></h2>
+<p><span lang="en">Install tools without fear, keep two versions side by side, and write down what you used.</span> <span lang="fa">ابزار رو بدون ترس نصب کن، دو نسخه رو کنار هم نگه دار و بنویس چی استفاده کردی.</span></p>
+</section>
+<div class="bench">
+<section id="make-a-room" class="level2 step" data-do="conda-create">
+<h2 data-anchor-id="make-a-room"><span lang="en">Make a room.</span> <span lang="fa">یه اتاق بساز.</span></h2>
+<p><span lang="en"><code>conda create -n align</code> makes an environment called align. After it come the tools. <code>-c</code> names the shelves, called channels, where Conda looks. Biology tools live on <a href="https://bioconda.github.io/">Bioconda</a>.</span> <span lang="fa"><code>conda create -n align</code> یه محیط (environment) به اسم align می‌سازه. بعدش اسم ابزارها میاد. <code>-c</code> می‌گه کاندا کدوم قفسه‌ها، یعنی کانال‌ها (channel)، رو بگرده. ابزارهای زیستی توی <a href="https://bioconda.github.io/">بایوکاندا (Bioconda)</a> هستن.</span></p>
+<p><span lang="en">Conda brings ready programs, not source code, for Python, R, C and everything else. It also brings what those programs need. Before it installs anything, a solver searches for one set of versions in which everybody agrees. Give it all your tools in one command; it then finds a better answer than if you add them one by one.</span> <span lang="fa">کاندا برنامه آماده میاره، نه کد خام، برای پایتون، آر، سی و هر چیز دیگه. هر چی هم اون برنامه‌ها لازم داشته باشن با خودش میاره. قبل از نصب، یه حل‌کننده دنبال مجموعه‌ای از نسخه‌ها می‌گرده که همه با هم بسازن. همه ابزارها رو توی یه فرمان بگو؛ جواب بهتری پیدا می‌کنه تا اینکه یکی‌یکی اضافه کنی.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="make-a-room">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>make-a-room.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="make-a-room.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Needs Conda with internet. Makes a new environment and changes nothing else</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-y</span> <span class="at">-n</span> align <span class="at">-c</span> conda-forge <span class="at">-c</span> bioconda samtools=1.21 bwa=0.7.18</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env list</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Retrieving notices: done</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>Channels:</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a> - conda-forge</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a> - bioconda</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a> - defaults</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>Platform: osx-arm64</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>Collecting package metadata (repodata.json): done</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>Solving environment: done</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>## Package Plan ##</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  environment location: ~/miniforge3/envs/align</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  added / updated specs:</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    - bwa=0.7.18</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    - samtools=1.21</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>The following NEW packages will be INSTALLED:</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  bwa                bioconda/osx-arm64::bwa-0.7.18-hba9b596_2</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  bzip2              conda-forge/osx-arm64::bzip2-1.0.8-h4e30115_10</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  c-ares             conda-forge/osx-arm64::c-ares-1.34.9-h74c22ad_0</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  ca-certificates    conda-forge/noarch::ca-certificates-2026.11.20-hbd8a1cb_0</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  htslib             bioconda/osx-arm64::htslib-1.21-hfcd771d_1</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  icu                conda-forge/osx-arm64::icu-79.1-py311h7f96da7_0</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  krb5               conda-forge/osx-arm64::krb5-1.22.5-h773d808_2</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>…</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a># * -&gt; active</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a># + -&gt; frozen</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>align                    ~/miniforge3/envs/align</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>new                      ~/miniforge3/envs/new</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>old                      ~/miniforge3/envs/old</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>qc                       ~/miniforge3/envs/qc</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-make-a-room" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-make-a-room" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="walk-in" class="level2 step" data-do="conda-activate">
+<h2 data-anchor-id="walk-in"><span lang="en">Walk in, walk out.</span> <span lang="fa">برو تو، بیا بیرون.</span></h2>
+<p><span lang="en">A tool answers only while you are in its room. <code>conda activate align</code> takes you in and <code>conda deactivate</code> takes you out.</span> <span lang="fa">ابزار فقط وقتی جواب می‌ده که توی اتاقش باشی. <code>conda activate align</code> می‌بردت تو و <code>conda deactivate</code> میاردت بیرون.</span></p>
+<p><span lang="en">There is no magic in it. Activating puts the folder of this room at the front of <code>PATH</code>, the list from <a href="./terminal.html#read-the-error">the lesson on the terminal</a>, so its tools are found first. <code>which samtools</code> proves it. Leave the first room, <code>base</code>, empty: when <code>base</code> breaks, Conda itself breaks.</span> <span lang="fa">جادویی در کار نیست. فعال کردن فقط پوشه این اتاق رو می‌ذاره اول <code>PATH</code>، همون فهرست <a href="./terminal.html#read-the-error">درس خط فرمان</a>، پس ابزارهاش زودتر پیدا می‌شن. <code>which samtools</code> ثابتش می‌کنه. اتاق اول، یعنی <code>base</code>، رو خالی بذار: وقتی <code>base</code> خراب بشه، خود کاندا هم خراب می‌شه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="walk-in">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>walk-in.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="walk-in.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In a script, conda activate needs this line first. In your terminal, conda init did it</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">eval</span> <span class="st">"</span><span class="va">$(</span><span class="ex">conda</span> shell.bash hook<span class="va">)</span><span class="st">"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate align</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> samtools</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> <span class="at">--version</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-1</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> deactivate</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Or run one command in the room without walking in</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> run <span class="at">-n</span> align samtools <span class="at">--version</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>~/miniforge3/envs/align/bin/samtools</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>samtools 1.21</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>samtools 1.21</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-walk-in" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-walk-in" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="two-versions" class="level2 step" data-do="conda-fight">
+<h2 data-anchor-id="two-versions"><span lang="en">Two versions, two rooms.</span> <span lang="fa">دو نسخه، دو اتاق.</span></h2>
+<p><span lang="en">An old script wants pandas 1.5.3. That version was never built for Python 3.12. Read the message: it says who asks for what.</span> <span lang="fa">یه اسکریپت قدیمی pandas نسخه 1.5.3 رو می‌خواد. این نسخه هیچ‌وقت برای پایتون 3.12 ساخته نشده. پیام رو بخون: می‌گه کی چی می‌خواد.</span></p>
+<p><span lang="en">When the solver says no, loosen one demand: drop an exact version, or give the quarrelling tool its own room. Do not mix <code>pip</code> and <code>conda</code> freely. If something exists only on PyPI, install all Conda packages first, then use <code>pip</code> inside the activated room, and do not go back to <code>conda install</code> afterwards.</span> <span lang="fa">وقتی حل‌کننده می‌گه نه، یکی از خواسته‌ها رو شل کن: نسخه دقیق رو بردار، یا به ابزاری که دعوا داره اتاق خودش رو بده. <code>pip</code> و <code>conda</code> رو همین‌جوری قاطی نکن. اگه چیزی فقط توی PyPI هست، اول همه بسته‌های کاندا رو نصب کن، بعد توی همون اتاق فعال از <code>pip</code> استفاده کن و دیگه برنگرد سراغ <code>conda install</code>.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="two-versions">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two-versions.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="two-versions.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pandas 1.5.3 was never built for Python 3.12, so this fails. Read the message</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-y</span> <span class="at">-n</span> old <span class="at">-c</span> conda-forge python=3.12 pandas=1.5.3 <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"they cannot live together"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Two versions, two rooms</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-y</span> <span class="at">-n</span> old <span class="at">-c</span> conda-forge python=3.11 pandas=1.5.3</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-y</span> <span class="at">-n</span> new <span class="at">-c</span> conda-forge python=3.12 pandas=2.2.3</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> room <span class="kw">in</span> old new<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="ex">conda</span> run <span class="at">-n</span> <span class="st">"</span><span class="va">$room</span><span class="st">"</span> python <span class="at">-c</span> <span class="st">"import sys, pandas; print(sys.version.split()[0], pandas.__version__)"</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Channels:</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> - conda-forge</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a> - defaults</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>Platform: osx-arm64</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>Collecting package metadata (repodata.json): done</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>Solving environment: failed</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>LibMambaUnsatisfiableError: Encountered problems while solving:</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  - package pandas-1.5.3-py38h61dac83_0 requires python_abi 3.8.* *_cp38, but none of the providers can be installed</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>Could not solve for environment specs</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>The following packages are incompatible</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>├─ pandas =1.5.3 * is installable with the potential options</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>│  ├─ pandas 1.5.3 would require</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>│  │  └─ python_abi =3.8 *_cp38, which can be installed;</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>│  ├─ pandas 1.5.3 would require</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>│  │  └─ python_abi =3.10 *_cp310, which can be installed;</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>│  ├─ pandas 1.5.3 would require</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>│  │  └─ python_abi =3.11 *_cp311, which can be installed;</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>│  └─ pandas 1.5.3 would require</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>│     └─ python_abi =3.9 *_cp39, which can be installed;</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>└─ python =3.12 * is not installable because it requires</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>   └─ python_abi =3.12 *_cp312, which conflicts with any installable versions previously reported.</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>they cannot live together</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>Channels:</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>…</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>#</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>#     $ conda deactivate</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>3.11.18 1.5.3</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>3.12.16 2.2.3</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-two-versions" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-two-versions" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="the-right-shelf" class="level2 step" data-do="conda-channel">
+<h2 data-anchor-id="the-right-shelf"><span lang="en">“Package not found.”</span> <span lang="fa">«بسته پیدا نشد.»</span></h2>
+<p><span lang="en">The tool exists, Conda looked on the wrong shelf. Set the shelves once, in this order, and you can forget <code>-c</code>.</span> <span lang="fa">ابزار وجود داره، کاندا قفسه اشتباهی رو گشته. یه بار قفسه‌ها رو با همین ترتیب تنظیم کن و دیگه <code>-c</code> لازم نیست.</span></p>
+<p><span lang="en">The <a href="https://bioconda.github.io/">official advice of Bioconda</a>: conda-forge first, bioconda second, and strict priority, so that parts from different shelves are not mixed. The channel you add last stands first in line. Bioconda builds for Linux and macOS, not for plain Windows; there you work inside WSL.</span> <span lang="fa"><a href="https://bioconda.github.io/">توصیه رسمی بایوکاندا</a>: اول conda-forge، دوم bioconda، و اولویت سخت (strict) تا تکه‌های قفسه‌های مختلف قاطی نشن. کانالی که آخر اضافه می‌کنی اول صف وایمیسته. بایوکاندا برای لینوکس و مک ساخته می‌شه، نه برای خود ویندوز؛ اونجا باید توی WSL کار کنی.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="the-right-shelf">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>the-right-shelf.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="the-right-shelf.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Do this once on each computer. The last one added is the first one asked</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--add</span> channels bioconda</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--add</span> channels conda-forge</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--set</span> channel_priority strict</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--show</span> channels</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> search fastqc                 <span class="co"># is it on the shelf?</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-y</span> <span class="at">-n</span> qc fastqc=0.12.1</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> run <span class="at">-n</span> qc fastqc <span class="at">--version</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>channels:</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  - conda-forge</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  - bioconda</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  - defaults</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>Loading channels: done</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a># Name                       Version           Build  Channel</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>fastqc                        0.11.2               1  bioconda</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>fastqc                        0.11.5               4  bioconda</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>fastqc                        0.11.5      hdfd78af_5  bioconda</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>fastqc                        0.11.7               6  bioconda</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>fastqc                        0.11.7      hdfd78af_7  bioconda</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>fastqc                        0.11.8               2  bioconda</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>fastqc                        0.11.9               0  bioconda</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>fastqc                        0.11.9      hdfd78af_1  bioconda</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>fastqc                        0.12.1      hdfd78af_0  bioconda</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>fastqc                        0.13.0      hdfd78af_0  bioconda</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>Channels:</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a> - conda-forge</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a> - bioconda</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a> - defaults</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>Platform: osx-arm64</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>Collecting package metadata (repodata.json): done</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>Solving environment: done</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>## Package Plan ##</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>…</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>#</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a># To deactivate an active environment, use</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>#</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>#     $ conda deactivate</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>FastQC v0.12.1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-the-right-shelf" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-the-right-shelf" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="write-the-recipe" class="level2 step" data-do="conda-export">
+<h2 data-anchor-id="write-the-recipe"><span lang="en">Write the recipe down.</span> <span lang="fa">دستور پختش رو بنویس.</span></h2>
+<p><span lang="en"><code>conda export</code> writes the room into <code>environment.yml</code>. Put that file in <a href="./git-github.html">Git</a> beside your code. Then tear the room down and build it again. That is the test.</span> <span lang="fa"><code>conda export</code> اتاق رو توی <code>environment.yml</code> می‌نویسه. اون فایل رو کنار کدت بذار توی <a href="./git-github.html">گیت</a>. بعد اتاق رو خراب کن و دوباره بساز. امتحانش همینه.</span></p>
+<p><span lang="en">There are two kinds of recipe. A short one, with <code>--from-history</code>, lists only what you asked for; it travels well between Mac and Linux, but may give newer helpers next year. A full one lists every package with its exact build; it gives the same room again, but only on the same system. Keep the short one for people and the full one for the paper. A room is cheap: when it feels dirty, delete it and build it from the file.</span> <span lang="fa">دو جور دستور داریم. کوتاهش با <code>--from-history</code> فقط چیزهایی رو می‌نویسه که خودت خواستی؛ بین مک و لینوکس راحت جابه‌جا می‌شه، ولی شاید سال بعد وسایل جانبی تازه‌تری بیاره. کاملش هر بسته رو با ساخت دقیقش می‌نویسه؛ همون اتاق رو دوباره می‌ده، ولی فقط روی همون سیستم. کوتاهه برای آدم‌ها و کامله برای مقاله. اتاق ارزونه: وقتی به هم ریخت، پاکش کن و از روی فایل دوباره بساز.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="write-the-recipe">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>write-the-recipe.yml</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="write-the-recipe.yml"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save as environment.yml, and keep it in Git</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> align</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">channels</span><span class="kw">:</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> conda-forge</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> bioconda</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> nodefaults</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">dependencies</span><span class="kw">:</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> samtools=1.21</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> bwa=0.7.18</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>write-the-recipe.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb10" data-filename="write-the-recipe.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tear the old room down, then build it from the recipe. That is the test</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env remove <span class="at">-y</span> <span class="at">-n</span> align <span class="kw">||</span> <span class="fu">true</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">-f</span> environment.yml</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Changed the recipe? Bring the room up to date</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env update <span class="at">-f</span> environment.yml <span class="at">--prune</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># The other way: write the recipe of a room you already have</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env export <span class="at">-n</span> align <span class="at">--from-history</span> <span class="op">&gt;</span> environment-short.yml    <span class="co"># only what you asked for</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> list <span class="at">-n</span> align <span class="at">--explicit</span> <span class="op">&gt;</span> align-exact.txt                    <span class="co"># every package, for this system only</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>Remove all packages in environment ~/miniforge3/envs/align:</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>## Package Plan ##</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  environment location: ~/miniforge3/envs/align</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>The following packages will be REMOVED:</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  bwa-0.7.18-hba9b596_2</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  bzip2-1.0.8-h4e30115_10</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  c-ares-1.34.9-h74c22ad_0</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  ca-certificates-2026.11.20-hbd8a1cb_0</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  htslib-1.21-hfcd771d_1</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  icu-79.1-py311h7f96da7_0</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  krb5-1.22.5-h773d808_2</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  libcurl-8.24.0-h287a035_0</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  libcxx-23.1.7-hc645fd0_0</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  libdeflate-1.22-hd74edd7_0</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  libedit-3.1.20260512-pl5321h26f1114_0</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  libev-4.33-h1a92334_3</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>  liblzma-5.8.5-hd9a3630_0</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  libnghttp2-1.72.0-h94f6461_0</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>  libpsl-0.23.3-h697dbc8_0</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>  libssh2-1.11.1-h71ff832_3</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>  libzlib-1.3.2-hd9a3630_4</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>  ncurses-6.6-he64c551_1</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>…</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>#</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>#     $ conda activate align</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>#</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a># To deactivate an active environment, use</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>#</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>#     $ conda deactivate</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-write-the-recipe" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-write-the-recipe" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="part-2" class="level2 plain part">
+<h2 data-anchor-id="part-2"><span lang="en">Part 2. Docker, a room in a box</span> <span lang="fa">بخش ۲. داکر، اتاقی توی جعبه</span></h2>
+<p><span lang="en">Run a tool without installing it, lend it your folder, and build a box of your own.</span> <span lang="fa">ابزار رو بدون نصب اجرا کن، پوشه‌ات رو بهش قرض بده و جعبه خودت رو بساز.</span></p>
+</section>
+<div class="bench">
+<section id="first-box" class="level2 step" data-do="docker-hello">
+<h2 data-anchor-id="first-box"><span lang="en">The first box.</span> <span lang="fa">اولین جعبه.</span></h2>
+<p><span lang="en">Two words to keep apart. An <strong>image</strong> is the packed box on the shelf; it never changes. A <strong>container</strong> is one running copy of it. You can start many containers from one image.</span> <span lang="fa">دو تا کلمه رو قاطی نکن. <strong>ایمیج (image)</strong> جعبه بسته‌بندی‌شده روی قفسه‌ست و هیچ‌وقت عوض نمی‌شه. <strong>کانتینر (container)</strong> یه نسخه در حال اجرا از همونه. از یه ایمیج می‌تونی کلی کانتینر راه بندازی.</span></p>
+<p><span lang="en">How is it different from Conda? Conda brings tools and uses the rest of your system. A container also brings its own small Linux: libraries, folders, everything except the kernel, the heart of the system, which it borrows from your machine. That is why it starts in a second and a virtual machine does not. When the command inside ends, the container stops.</span> <span lang="fa">با کاندا چه فرقی داره؟ کاندا ابزار رو میاره و از بقیه سیستم خودت استفاده می‌کنه. کانتینر لینوکس کوچیک خودش رو هم میاره: کتابخونه‌ها، پوشه‌ها، همه‌چیز جز هسته (kernel)، یعنی قلب سیستم، که از کامپیوتر تو قرض می‌گیره. برای همین توی یه ثانیه شروع می‌شه و ماشین مجازی نه. وقتی فرمان داخلش تموم بشه، کانتینر هم وایمیسته.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="first-box">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>first-box.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb12" data-filename="first-box.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Needs Docker running, and internet</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> hello-world         <span class="co"># --rm removes the container when it is done</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> images                       <span class="co"># the image stays for the next time</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> ps <span class="at">-a</span>                        <span class="co"># containers, also the finished ones</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-first-box" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-first-box" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="borrow-a-tool" class="level2 step" data-do="docker-tool">
+<h2 data-anchor-id="borrow-a-tool"><span lang="en">Borrow a tool.</span> <span lang="fa">یه ابزار قرض بگیر.</span></h2>
+<p><span lang="en">The words after the image name are the command that runs inside. Nearly every Bioconda tool also exists as a ready box, made automatically by <a href="https://biocontainers.pro/">BioContainers</a>.</span> <span lang="fa">کلمه‌های بعد از اسم ایمیج، فرمانیه که داخلش اجرا می‌شه. تقریبا هر ابزار بایوکاندا یه جعبه آماده هم داره که <a href="https://biocontainers.pro/">بایوکانتینرز (BioContainers)</a> خودکار می‌سازه.</span></p>
+<p><span lang="en">Read the name from left to right: <code>quay.io</code> is the shop, <code>biocontainers/samtools</code> the product, <code>1.21</code> the version and <code>h50ea8bc_0</code> the build. Without a tag you get <code>latest</code>, and that is only a word: tomorrow it may point to something else. For full certainty use the digest, <code>@sha256:…</code>, a fingerprint of the content. A box from a stranger can hold anything, so prefer known makers.</span> <span lang="fa">اسم رو از چپ به راست بخون: <code>quay.io</code> مغازه‌ست، <code>biocontainers/samtools</code> جنس، <code>1.21</code> نسخه و <code>h50ea8bc_0</code> شماره ساخت. اگه برچسب ندی، <code>latest</code> رو می‌گیری که فقط یه کلمه‌ست: فردا شاید به چیز دیگه‌ای اشاره کنه. برای اطمینان کامل از digest استفاده کن، <code>@sha256:…</code>، که اثر انگشت محتواست. توی جعبه یه غریبه هر چیزی می‌تونه باشه، پس سراغ سازنده‌های شناخته‌شده برو.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="borrow-a-tool">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>borrow-a-tool.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="borrow-a-tool.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">IMAGE</span><span class="op">=</span>quay.io/biocontainers/samtools:1.21--h50ea8bc_0</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="st">"</span><span class="va">$IMAGE</span><span class="st">"</span> samtools <span class="at">--version</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-2</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># The digest names exactly this image for ever. Write it in your methods</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> image inspect <span class="at">--format</span> <span class="st">'{{index .RepoDigests 0}}'</span> <span class="st">"</span><span class="va">$IMAGE</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-borrow-a-tool" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-borrow-a-tool" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="lend-a-folder" class="level2 step" data-do="docker-mount">
+<h2 data-anchor-id="lend-a-folder"><span lang="en">The box cannot see your files.</span> <span lang="fa">جعبه فایل‌هات رو نمی‌بینه.</span></h2>
+<p><span lang="en">A container has its own file system. To let it work on your data you open a window: <code>-v $PWD:/work</code> shows this folder inside as <code>/work</code>, and <code>-w /work</code> starts there.</span> <span lang="fa">کانتینر سیستم فایل خودش رو داره. برای کار روی داده تو باید یه پنجره باز کنی: <code>-v $PWD:/work</code> همین پوشه رو اون تو با اسم <code>/work</code> نشون می‌ده و <code>-w /work</code> از همون‌جا شروع می‌کنه.</span></p>
+<p><span lang="en">Left of the colon is your side, right of it is the side of the box. So the command must use the path inside, never <code>/Users/…</code>. “No such file or directory” from a container almost always means this. Such a window is called a <a href="https://docs.docker.com/engine/storage/bind-mounts/">bind mount</a>, and by default the box may also write and delete there.</span> <span lang="fa">چپ دونقطه طرف توئه و راستش طرف جعبه. پس توی فرمان باید آدرس داخل رو بنویسی، نه <code>/Users/…</code>. پیام «No such file or directory» از یه کانتینر تقریبا همیشه یعنی همین. به این پنجره می‌گن <a href="https://docs.docker.com/engine/storage/bind-mounts/">bind mount</a> و اگه چیزی نگی، جعبه می‌تونه اونجا بنویسه و پاک هم بکنه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="lend-a-folder">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>lend-a-folder.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb14" data-filename="lend-a-folder.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co"># The box cannot see your folder</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> ubuntu:24.04 ls data <span class="kw">||</span> <span class="fu">true</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co"># -v lends it: here on the left, inside on the right. -w: start there</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span>:/work <span class="at">-w</span> /work ubuntu:24.04 ls data</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co"># -u makes the results yours and not root's</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-u</span> <span class="st">"</span><span class="va">$(</span><span class="fu">id</span> <span class="at">-u</span><span class="va">)</span><span class="st">:</span><span class="va">$(</span><span class="fu">id</span> <span class="at">-g</span><span class="va">)</span><span class="st">"</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span>:/work <span class="at">-w</span> /work <span class="dt">\</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0 fastqc data/mouse_1.fastq</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> data</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-lend-a-folder" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-lend-a-folder" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="what-stays" class="level2 step" data-do="docker-lost">
+<h2 data-anchor-id="what-stays"><span lang="en">What stays in the box is lost.</span> <span lang="fa">چیزی که توی جعبه بمونه می‌ره.</span></h2>
+<p><span lang="en">A container that writes only inside itself takes the result with it when it is removed. Write into the lent folder, and it stays with you.</span> <span lang="fa">کانتینری که فقط توی خودش می‌نویسه، وقتی پاک بشه نتیجه رو هم با خودش می‌بره. توی پوشه قرضی بنویس تا پیش خودت بمونه.</span></p>
+<p><span lang="en">This is a gift, not a fault. Every run starts from the same clean box, so nothing old can disturb it. For raw data add <code>:ro</code>, read only. On Linux the new files may belong to the user root; <code>-u $(id -u):$(id -g)</code> makes them yours.</span> <span lang="fa">این هدیه‌ست، نه ایراد. هر اجرا از همون جعبه تمیز شروع می‌شه، پس هیچ چیز قدیمی مزاحمش نیست. برای داده خام <code>:ro</code> رو اضافه کن، یعنی فقط خوندن. روی لینوکس شاید فایل‌های تازه مال کاربر root بشن؛ <code>-u $(id -u):$(id -g)</code> اون‌ها رو مال خودت می‌کنه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="what-stays">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>what-stays.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="what-stays.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Written inside the box, lost with the box</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> ubuntu:24.04 bash <span class="at">-c</span> <span class="st">'echo result &gt; /tmp/answer.txt'</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Written through the window, it stays</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span>:/work <span class="at">-w</span> /work ubuntu:24.04 bash <span class="at">-c</span> <span class="st">'echo result &gt; answer.txt'</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> answer.txt</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="co"># :ro lets the box look at your raw data but not change it</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">/data"</span>:/data:ro ubuntu:24.04 touch /data/new.txt <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"read only, good"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-what-stays" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-what-stays" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="build-a-box" class="level2 step" data-do="docker-build">
+<h2 data-anchor-id="build-a-box"><span lang="en">Build your own box.</span> <span lang="fa">جعبه خودت رو بساز.</span></h2>
+<p><span lang="en">A <code>Dockerfile</code> is a recipe in plain text. <code>FROM</code> names the box to start with, <code>RUN</code> does something while building, and <code>COPY</code> puts your file inside.</span> <span lang="fa"><code>Dockerfile</code> یه دستور پخت متنیه. <code>FROM</code> می‌گه از کدوم جعبه شروع کن، <code>RUN</code> موقع ساختن یه کاری انجام می‌ده و <code>COPY</code> فایل تو رو می‌ذاره توش.</span></p>
+<p><span lang="en">Each line makes a layer, and layers are remembered. If a line and everything above it are unchanged, the old layer is used. So put slow things that rarely change at the top, and your script, which changes daily, at the bottom. Name exact versions. Never copy passwords or patient data into an image: a later line that deletes them does not remove them from the earlier layer.</span> <span lang="fa">هر خط یه لایه می‌سازه و لایه‌ها یادش می‌مونن. اگه یه خط و همه خط‌های بالاش عوض نشده باشن، از لایه قبلی استفاده می‌کنه. پس کارهای کند و کم‌تغییر رو بالا بذار و اسکریپتت رو که هر روز عوض می‌شه پایین. نسخه دقیق بنویس. هیچ‌وقت رمز یا داده بیمار رو توی ایمیج کپی نکن: خطی که بعدا پاکش می‌کنه، از لایه قبلی حذفش نمی‌کنه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="build-a-box">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>build-a-box.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb16" data-filename="build-a-box.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> count.py <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="st">import sys</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="st">import pandas as pd</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="st">table = pd.read_csv(sys.argv[1])</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="st">print(table.groupby("group")["count"].agg(["size", "mean"]))</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> Dockerfile <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a><span class="st">FROM python:3.12-slim</span></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a><span class="st">RUN pip install --no-cache-dir pandas==2.2.3</span></span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a><span class="st">COPY count.py /app/count.py</span></span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="st">ENTRYPOINT ["python", "/app/count.py"]</span></span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'data/\n.git/\n'</span> <span class="op">&gt;</span> .dockerignore      <span class="co"># keep big folders out of the build</span></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> mice:1.0 .</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span>:/work <span class="at">-w</span> /work mice:1.0 samples.csv</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs Docker.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون داکر می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-build-a-box" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb#scrollTo=section-build-a-box" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="which-one" class="level2 plain">
+<h2 data-anchor-id="which-one"><span lang="en">Which one do I need?</span> <span lang="fa">کدوم رو لازم دارم؟</span></h2>
+<p><span lang="en"><strong>Conda</strong> when you explore, write notebooks and install a tool this afternoon. <strong>Docker</strong> when the work must run on other machines, or again in three years, exactly the same. Often both: a Dockerfile that builds the Conda room.</span> <span lang="fa"><strong>کاندا</strong> وقتی داری می‌گردی، نوت‌بوک می‌نویسی و همین بعدازظهر یه ابزار لازم داری. <strong>داکر</strong> وقتی کار باید روی کامپیوترهای دیگه، یا سه سال بعد، دقیقا همون‌جوری اجرا بشه. خیلی وقت‌ها هر دو: Dockerfile ای که اتاق کاندا رو می‌سازه.</span></p>
+<p><span lang="en"><strong>On a university cluster</strong> Docker is usually forbidden, because whoever controls it controls the machine. There you use <a href="https://apptainer.org/">Apptainer</a>, which was called Singularity. It opens the same images as a normal user: <code>apptainer exec docker://quay.io/biocontainers/samtools:1.21--h50ea8bc_0 samtools --version</code>. The box becomes one file ending in <code>.sif</code>.</span> <span lang="fa"><strong>روی کلاستر دانشگاه</strong> معمولا داکر ممنوعه، چون هر کی کنترلش رو داشته باشه کنترل کل کامپیوتر رو داره. اونجا از <a href="https://apptainer.org/">اپتینر (Apptainer)</a> استفاده می‌کنی که قبلا اسمش سینگولاریتی بود. همون ایمیج‌ها رو با کاربر معمولی باز می‌کنه: <code>apptainer exec docker://quay.io/biocontainers/samtools:1.21--h50ea8bc_0 samtools --version</code>. جعبه می‌شه یه فایل با پسوند <code>.sif</code>.</span></p>
+<p><span lang="en"><strong>In Nextflow</strong> you hardly type any of this. A step says <code>container '…'</code> or <code>conda '…'</code>, the settings switch one of them on, and Nextflow fetches the box, opens the window to your files and closes it again. <a href="./nextflow-build.html#command-not-found">See it happen</a>.</span> <span lang="fa"><strong>توی نکست فلو</strong> تقریبا هیچ‌کدوم از این‌ها رو تایپ نمی‌کنی. هر قدم می‌گه <code>container '…'</code> یا <code>conda '…'</code>، تنظیمات یکیشون رو روشن می‌کنه و نکست فلو خودش جعبه رو میاره، پنجره رو به فایل‌هات باز می‌کنه و بعد می‌بندتش. <a href="./nextflow-build.html#command-not-found">اینجا ببینش</a>.</span></p>
+</section>
+<section id="your-computer" class="level2 plain">
+<h2 data-anchor-id="your-computer"><span lang="en">On your own computer</span> <span lang="fa">روی کامپیوتر خودت</span></h2>
+<p><span lang="en"><strong>Conda.</strong> Install <a href="https://github.com/conda-forge/miniforge">Miniforge</a>. It is small, free, and uses conda-forge from the start. The big Anaconda installer takes its packages from another channel whose terms ask larger organisations to pay, so read them before you use it at work.</span> <span lang="fa"><strong>کاندا.</strong> <a href="https://github.com/conda-forge/miniforge">مینی‌فورج (Miniforge)</a> رو نصب کن. کوچیکه، رایگانه و از اول از conda-forge استفاده می‌کنه. نصب‌کننده بزرگ آناکوندا بسته‌هاش رو از کانال دیگه‌ای میاره که شرایطش از سازمان‌های بزرگ پول می‌خواد، پس قبل از استفاده توی محل کار بخونشون.</span></p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> <span class="at">-O</span> <span class="st">"https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-</span><span class="va">$(</span><span class="fu">uname</span><span class="va">)</span><span class="st">-</span><span class="va">$(</span><span class="fu">uname</span> <span class="at">-m</span><span class="va">)</span><span class="st">.sh"</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> Miniforge3-<span class="va">$(</span><span class="fu">uname</span><span class="va">)</span>-<span class="va">$(</span><span class="fu">uname</span> <span class="at">-m</span><span class="va">)</span>.sh</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><span lang="en">Open a new terminal, then set the shelves once:</span> <span lang="fa">یه ترمینال تازه باز کن و یه بار قفسه‌ها رو تنظیم کن:</span></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--add</span> channels bioconda</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--add</span> channels conda-forge</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--set</span> channel_priority strict</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><span lang="en"><strong>Docker.</strong> On Mac and Windows install <a href="https://docs.docker.com/get-started/get-docker/">Docker Desktop</a>, start it, and wait until it says it is running. It is free for personal use, teaching and small companies; larger ones need a licence. On Linux install Docker Engine. Then <code>docker run hello-world</code> tells you whether all is well.</span> <span lang="fa"><strong>داکر.</strong> روی مک و ویندوز <a href="https://docs.docker.com/get-started/get-docker/">Docker Desktop</a> رو نصب کن، بازش کن و صبر کن تا بگه در حال اجراست. برای استفاده شخصی، آموزش و شرکت‌های کوچیک رایگانه؛ بزرگ‌ترها مجوز لازم دارن. روی لینوکس Docker Engine رو نصب کن. بعد <code>docker run hello-world</code> بهت می‌گه همه‌چیز خوبه یا نه.</span></p>
+<p><span lang="en"><strong>A Mac with an Apple chip.</strong> Many older boxes were built for Intel only. Add <code>--platform linux/amd64</code> and Docker imitates the other chip. It works, slowly.</span> <span lang="fa"><strong>مک با چیپ اپل.</strong> خیلی از جعبه‌های قدیمی فقط برای اینتل ساخته شدن. <code>--platform linux/amd64</code> رو اضافه کن تا داکر ادای اون یکی چیپ رو دربیاره. کار می‌کنه، ولی کند.</span></p>
+</section>
+<section id="sheet" class="level2 plain">
+<h2 data-anchor-id="sheet"><span lang="en">Keep this sheet</span> <span lang="fa">این برگه رو نگه دار</span></h2>
+<div class="sheet">
+<ul>
+<li><p><code>conda create -n NAME tool=1.2</code></p>
+<p><span lang="en">A new room with this tool.</span> <span lang="fa">یه اتاق تازه با این ابزار.</span></p></li>
+<li><p><code>conda activate NAME</code></p>
+<p><span lang="en">Go in. Out with conda deactivate.</span> <span lang="fa">برو تو. بیرون با conda deactivate.</span></p></li>
+<li><p><code>conda env list · conda list</code></p>
+<p><span lang="en">Which rooms, and what is in this one.</span> <span lang="fa">کدوم اتاق‌ها، و توی این یکی چی هست.</span></p></li>
+<li><p><code>conda export --from-history &gt; environment.yml</code></p>
+<p><span lang="en">Write the short recipe.</span> <span lang="fa">دستور کوتاه رو بنویس.</span></p></li>
+<li><p><code>conda env create -f environment.yml</code></p>
+<p><span lang="en">Build the room from the recipe.</span> <span lang="fa">اتاق رو از روی دستور بساز.</span></p></li>
+<li><p><code>docker run --rm -v $PWD:/work -w /work IMAGE command</code></p>
+<p><span lang="en">One tool, your folder, no rubbish left.</span> <span lang="fa">یه ابزار، پوشه تو، بدون آشغال.</span></p></li>
+<li><p><code>docker run -it IMAGE bash</code></p>
+<p><span lang="en">Go inside and look around. Leave with exit.</span> <span lang="fa">برو توش و نگاه کن. با exit بیا بیرون.</span></p></li>
+<li><p><code>docker ps -a · docker images</code></p>
+<p><span lang="en">What is running or stopped, what is stored.</span> <span lang="fa">چی در حال اجرا یا خاموشه، چی انبار شده.</span></p></li>
+<li><p><code>docker system prune</code></p>
+<p><span lang="en">Free the disk: stopped containers and loose layers go.</span> <span lang="fa">دیسک رو خالی کن: کانتینرهای خاموش و لایه‌های بی‌صاحب می‌رن.</span></p></li>
+</ul>
+</div>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>After you leave the room, ask for the tool again.</strong></span> <span lang="fa"><strong>بعد از بیرون اومدن از اتاق، دوباره سراغ ابزار رو بگیر.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>walk-in.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb19" data-filename="walk-in.sh"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>- conda deactivate</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>- </span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>+ conda deactivate</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>+ which samtools || echo "no samtools out here"</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>+ </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">It answers “no samtools out here”. The tool lives only in its room.</span> <span lang="fa">می‌گه «no samtools out here». ابزار فقط توی اتاق خودشه.</span></p>
+<p><span class="why" lang="en">Most “it works on my computer” stories begin here. Know which room you stand in before you repair anything.</span> <span class="why" lang="fa">بیشتر داستان‌های «روی کامپیوتر من کار می‌کنه» از همین‌جا شروع می‌شن. قبل از تعمیر، ببین توی کدوم اتاقی.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/3-conda-docker/code"><code>3-conda-docker/code/</code></a>. We ran them with Bash 3.2, Conda 25.11.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/conda-docker.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/3-conda-docker/code"><code>3-conda-docker/code/</code></a> هستن. با این نسخه‌ها اجراشون کردیم: Bash 3.2، Conda 25.11.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Make a room with FastQC, run it on one small FASTQ file, and open the report. Then run the same version from its box, with your folder lent to it. Are the two reports the same?</span> <span lang="fa">یه اتاق با FastQC بساز، روی یه فایل FASTQ کوچیک اجراش کن و گزارش رو باز کن. بعد همون نسخه رو از جعبه‌اش اجرا کن و پوشه‌ات رو بهش قرض بده. دو گزارش یکی‌ان؟</span></p>
+<p><span lang="en">Now send <code>environment.yml</code> to a friend. If they get the same report without calling you, you have learned it.</span> <span lang="fa">حالا <code>environment.yml</code> رو برای یه دوست بفرست. اگه بدون زنگ زدن به تو به همون گزارش رسید، یاد گرفتی.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">Managing environments</a></p>
+<p><span class="by">Conda documentation</span></p>
+<p><span lang="en">Create, export, clone and lock, with every option.</span> <span lang="fa">ساختن، نوشتن، کپی و قفل کردن محیط، با همه گزینه‌ها.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/s41592-018-0046-7">Bioconda: sustainable and comprehensive software distribution for the life sciences</a></p>
+<p><span class="by">Grüning and others. Nature Methods, 2018</span></p>
+<p><span lang="en">How thousands of biology tools became one command away.</span> <span lang="fa">چطور هزاران ابزار زیستی با یه فرمان در دسترس شدن.</span></p></li>
+<li><p><a href="https://doi.org/10.1093/bioinformatics/btx192">BioContainers: an open-source and community-driven framework for software standardization</a></p>
+<p><span class="by">da Veiga Leprevost and others. Bioinformatics, 2017</span></p>
+<p><span lang="en">The idea behind the ready boxes.</span> <span lang="fa">ایده پشت جعبه‌های آماده.</span></p></li>
+<li><p><a href="https://docs.docker.com/build/building/best-practices/">Building best practices</a></p>
+<p><span class="by">Docker documentation</span></p>
+<p><span lang="en">Layers, cache, tags and digests, explained by the makers.</span> <span lang="fa">لایه‌ها، حافظه، برچسب و digest، از زبون سازنده‌ها.</span></p></li>
+<li><p><a href="https://doi.org/10.1371/journal.pone.0177459">Singularity: Scientific containers for mobility of compute</a></p>
+<p><span class="by">Kurtzer, Sochat, Bauer. PLOS ONE, 2017</span></p>
+<p><span lang="en">Why clusters needed another kind of box.</span> <span lang="fa">چرا کلاسترها یه جور جعبه دیگه لازم داشتن.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/shell-core.js" defer=""></script><script src="../assets/shell-labs.js" defer=""></script><script src="../assets/lesson.js" defer=""></script><script src="../assets/shell.js" defer=""></script>
+<script src="../assets/words/conda-docker.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/conda-docker.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fa" xml:lang="fa" dir="rtl"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/fa/local-llm.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/local-llm.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/local-llm.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/local-llm.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>A language model on your own computer | مدل زبانی روی کامپیوتر خودت – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal.html">Your workbench</a></li><li class="breadcrumb-item"><a href="./local-llm.html"><span class="chapter-title">A language model on your own computer | مدل زبانی روی کامپیوتر خودت</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">A language model on your own computer | مدل زبانی روی کامپیوتر خودت</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="fa" dir="rtl">
+<section id="can-an-ai-live-in-my-laptop-without-the-internet-هوش-مصنوعی-میتونه-توی-لپتاپ-من-زندگی-کنه-بدون-اینترنت" class="level1 opener" data-symbol="sheet"><nav class="bk-path" lang="fa" dir="rtl"><b>بخش ۲: میز کار</b><a href="terminal.html">خط فرمان</a><a href="git-github.html">گیت و گیت‌هاب</a><a href="conda-docker.html">کاندا و داکر</a><a href="python.html">پایتون رو بخون</a><a href="python-omics.html">پایتون برای اومیکس</a><a href="r.html">R رو بخون</a><a href="bash-groovy.html">بش و گرووی رو بخون</a><a href="data-structures.html">جعبه‌های داده تک‌سلولی</a><a href="colab.html">گوگل کولب</a><a href="local-llm.html" aria-current="page">مدلی مال خودت</a></nav>
+<h1><span lang="en">Can an AI live in my laptop, without the internet?</span> <span lang="fa">هوش مصنوعی می‌تونه توی لپ‌تاپ من زندگی کنه، بدون اینترنت؟</span></h1>
+<p><span lang="en">Yes. A language model is a file, and some of these files are free. This page shows what fits, why it gets slow, why it forgets, and which work you may give it. You need no maths, only a little patience and some free gigabytes.</span> <span lang="fa">آره. مدل زبانی یه فایله، و بعضی از این فایل‌ها رایگانن. این صفحه نشون می‌ده چی جا می‌شه، چرا کند می‌شه، چرا یادش می‌ره، و چه کاری رو می‌شه بهش سپرد. ریاضی لازم نداری، فقط یه کم صبر و چند گیگ جای خالی.</span></p>
+</section>
+<section id="why-at-home" class="level2 plain">
+<h2 data-anchor-id="why-at-home"><span lang="en">Why keep one at home?</span> <span lang="fa">چرا یکی توی خونه نگه داریم؟</span></h2>
+<p><span lang="en">Most days a large model on somebody’s server is better and faster. A garden does not replace the market either. Still, there are good reasons to grow something at home.</span> <span lang="fa">بیشتر روزها یه مدل بزرگ روی سرور یکی دیگه بهتر و تندتره. باغچه هم جای میوه‌فروشی رو نمی‌گیره. ولی دلیل‌های خوبی هست که یه چیزی توی خونه بکاری.</span></p>
+<ul>
+<li><span lang="en"><strong>Nothing leaves the house.</strong> Patient data, an unpublished table, a review you promised to keep secret: with a model on your own computer the text stays there. First ask if the rules of your hospital or university allow even that.</span> <span lang="fa"><strong>هیچی از خونه بیرون نمی‌ره.</strong> داده بیمار، جدول منتشرنشده، داوری‌ای که قول دادی محرمانه بمونه: با مدلی روی کامپیوتر خودت، متن همون‌جا می‌مونه. ولی اول بپرس قانون بیمارستان یا دانشگاهت همین رو هم اجازه می‌ده یا نه.</span></li>
+<li><span lang="en"><strong>It works without the internet,</strong> on a train, in a village, or on a day when the net is down.</span> <span lang="fa"><strong>بدون اینترنت کار می‌کنه،</strong> توی قطار، توی روستا، یا روزی که اینترنت قطعه.</span></li>
+<li><span lang="en"><strong>It does not change overnight.</strong> A service can be replaced or closed. The file on your disk is the same next year, so an analysis can be repeated.</span> <span lang="fa"><strong>یه‌شبه عوض نمی‌شه.</strong> یه سرویس ممکنه عوض یا تعطیل بشه. فایل روی دیسکت سال بعد هم همونه، پس می‌شه یه تحلیل رو تکرار کرد.</span></li>
+<li><span lang="en"><strong>You learn how it works.</strong> That helps with every other model too.</span> <span lang="fa"><strong>یاد می‌گیری چطور کار می‌کنه.</strong> این برای هر مدل دیگه‌ای هم به درد می‌خوره.</span></li>
+</ul>
+<p><span lang="en">And reasons against it: a weak computer, a hard task, a deadline. A small model writes a clean short script, sorts notes and explains an error. It gets lost in a large project, and it tells you so with full confidence.</span> <span lang="fa">و دلیل‌های مخالف: کامپیوتر ضعیف، کار سخت، وقت کم. یه مدل کوچیک یه اسکریپت کوتاه تمیز می‌نویسه، یادداشت مرتب می‌کنه و یه خطا رو توضیح می‌ده. توی یه پروژه بزرگ گم می‌شه، و با اعتمادبه‌نفس کامل هم بهت جواب می‌ده.</span></p>
+</section>
+<div class="scene" data-fig="own-fit">
+<section id="will-it-fit" class="level2 step" data-v="0">
+<h2 data-anchor-id="will-it-fit"><span lang="en">Will it fit?</span> <span lang="fa">جا می‌شه؟</span></h2>
+<p><span lang="en">A model is a very long list of numbers, called weights. “9B” means nine billion of them. To answer you, the computer must hold the whole list in its memory, beside the system, the browser and your talk.</span> <span lang="fa">مدل یه فهرست خیلی بلند از عدده که بهشون می‌گن وزن. «9B» یعنی نه میلیارد تا. کامپیوتر برای جواب دادن باید کل فهرست رو توی حافظه نگه داره، کنار سیستم و مرورگر و گفت‌وگوی تو.</span></p>
+<p><span lang="en">With 16 bits for each number, nine billion of them need 18 GB. That does not go into a computer with 16.</span> <span lang="fa">با ۱۶ بیت برای هر عدد، نه میلیارد تا می‌شه ۱۸ گیگابایت. این توی کامپیوتری با ۱۶ گیگ جا نمی‌شه.</span></p>
+</section>
+<div class="step" data-v="0.8">
+<p><span lang="en">Write each number with about 5 bits, and the file shrinks to 5.5 GB. Now there is room. If your computer has a graphics card, its own memory counts, because that is where the work is fast. On a Mac with an M chip both share one memory.</span> <span lang="fa">هر عدد رو با حدود ۵ بیت بنویس، فایل می‌شه ۵٫۵ گیگ. حالا جا هست. اگه کامپیوترت کارت گرافیک داره، حافظه خود کارت مهمه، چون کار اونجا تنده. توی مک‌های سری M هر دو از یه حافظه استفاده می‌کنن.</span></p>
+<p><span lang="en">Never fill it to the edge. When memory runs out, the computer writes to the disk, everything crawls, and the disk wears.</span> <span lang="fa">هیچ‌وقت تا لبه پرش نکن. وقتی حافظه تموم بشه، کامپیوتر روی دیسک می‌نویسه، همه‌چیز می‌خزه و دیسک هم فرسوده می‌شه.</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="size">
+<figure class="formula figure" id="formula-size" data-formula="size"><figcaption><span lang="en">How large is the file?</span><span lang="fa">فایل چقدره؟</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="G = (n × b) / 8"><mi data-p="3">G</mi><mo>=</mo><mfrac><mrow><mi data-p="0" data-v="n">n</mi><mo>×</mo><mi data-p="1" data-v="b">b</mi></mrow><mrow><mrow data-p="2"><mn data-p="2">8</mn></mrow></mrow></mfrac></math></div></figure>
+</div>
+<div class="plain code-here" data-of="will-it-fit">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>will-it-fit.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="will-it-fit.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>memory <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>others <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>talk <span class="op">=</span> <span class="fl">1.5</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> [(<span class="st">"9 billion, 16 bits each"</span>, <span class="dv">9</span>, <span class="dv">16</span>), (<span class="st">"9 billion, about 5 bits"</span>, <span class="dv">9</span>, <span class="fl">4.9</span>),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>          (<span class="st">"27 billion, about 5 bits"</span>, <span class="dv">27</span>, <span class="fl">4.9</span>), (<span class="st">"4 billion, about 5 bits"</span>, <span class="dv">4</span>, <span class="fl">4.9</span>)]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> size(billions, bits):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> billions <span class="op">*</span> bits <span class="op">/</span> <span class="dv">8</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> size(<span class="dv">8</span>, <span class="dv">8</span>) <span class="op">==</span> <span class="dv">8</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, billions, bits <span class="kw">in</span> models:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    need <span class="op">=</span> size(billions, bits) <span class="op">+</span> talk <span class="op">+</span> others</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: file </span><span class="sc">{</span>size(billions, bits)<span class="sc">:.1f}</span><span class="ss"> GB, all together </span><span class="sc">{</span>need<span class="sc">:.1f}</span><span class="ss"> of </span><span class="sc">{</span>memory<span class="sc">}</span><span class="ss">:"</span>, <span class="st">"fits"</span> <span class="cf">if</span> need <span class="op">&lt;=</span> memory <span class="cf">else</span> <span class="st">"too large"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>9 billion, 16 bits each: file 18.0 GB, all together 24.5 of 16: too large</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>9 billion, about 5 bits: file 5.5 GB, all together 12.0 of 16: fits</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>27 billion, about 5 bits: file 16.5 GB, all together 23.0 of 16: too large</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>4 billion, about 5 bits: file 2.5 GB, all together 8.9 of 16: fits</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-will-it-fit" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-will-it-fit" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="own-bits">
+<section id="fewer-bits" class="level2 step" data-v="0">
+<h2 data-anchor-id="fewer-bits"><span lang="en">The same numbers, with a coarser ruler.</span> <span lang="fa">همون عددها، با خط‌کش زمخت‌تر.</span></h2>
+<p><span lang="en">Making the numbers shorter is called quantization. Think of a ruler. With many lines on it you read 7.3 centimetres, with few lines you say “about 7”. Each weight jumps to the nearest line.</span> <span lang="fa">به کوتاه کردن عددها می‌گن کوانتیزه کردن (quantization). یه خط‌کش رو تصور کن. اگه خط زیاد داشته باشه می‌خونی ۷٫۳ سانتی‌متر، اگه کم داشته باشه می‌گی «حدود ۷». هر وزن می‌پره روی نزدیک‌ترین خط.</span></p>
+</section>
+<div class="step" data-v="0.6">
+<p><span lang="en">With 4 bits there are only 15 lines. The numbers in our code are then wrong by about 9%, and the model still speaks well, because the small mistakes go in all directions. Each little group of weights gets a ruler of its own, so one giant does not spoil the rest. File names tell you all this: <a href="https://huggingface.co/docs/hub/en/gguf"><code>Q4_K_M</code></a> means about 4 to 5 bits in such groups, and it is a good first choice.</span> <span lang="fa">با ۴ بیت فقط ۱۵ تا خط داری. عددهای کد ما اون‌وقت حدود ۹ درصد خطا دارن، ولی مدل هنوز خوب حرف می‌زنه، چون خطاهای ریز به همه طرف می‌رن. هر دسته کوچیک از وزن‌ها خط‌کش خودش رو داره، پس یه غول بقیه رو خراب نمی‌کنه. اسم فایل همین‌ها رو می‌گه: <a href="https://huggingface.co/docs/hub/en/gguf"><code>Q4_K_M</code></a> یعنی حدود ۴ تا ۵ بیت توی همین دسته‌ها، و برای شروع انتخاب خوبیه.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">With 2 bits, three lines are left, and it begins to talk nonsense. So if you must choose: a smaller model with good numbers is better than a large one with ruined numbers. The use of tools and strict forms breaks first.</span> <span lang="fa">با ۲ بیت سه تا خط می‌مونه و شروع می‌کنه به چرت گفتن. پس اگه مجبوری انتخاب کنی: مدل کوچیک‌تر با عددهای خوب بهتر از یه بزرگه با عددهای داغون. اول از همه هم کار با ابزار و فرم‌های دقیق خراب می‌شه.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="fewer-bits">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>fewer-bits.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="fewer-bits.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.02</span>, (<span class="dv">128</span>, <span class="dv">32</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pack(numbers, bits):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    top <span class="op">=</span> <span class="dv">2</span> <span class="op">**</span> (bits <span class="op">-</span> <span class="dv">1</span>) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Each small group gets its own ruler, so one large weight does not spoil all others</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    ruler <span class="op">=</span> np.<span class="bu">abs</span>(numbers).<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>) <span class="op">/</span> top</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">round</span>(numbers <span class="op">/</span> ruler) <span class="op">*</span> ruler</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> error(bits):</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.sqrt(np.mean((pack(weights, bits) <span class="op">-</span> weights) <span class="op">**</span> <span class="dv">2</span>)) <span class="op">/</span> weights.std()</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> error(<span class="dv">8</span>) <span class="op">&lt;</span> error(<span class="dv">4</span>) <span class="op">&lt;</span> error(<span class="dv">2</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> bits <span class="kw">in</span> (<span class="dv">8</span>, <span class="dv">4</span>, <span class="dv">2</span>):</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>bits<span class="sc">}</span><span class="ss"> bits: file </span><span class="sc">{</span>bits <span class="op">/</span> <span class="dv">16</span><span class="sc">:.0%}</span><span class="ss"> of the size, numbers off by </span><span class="sc">{</span>error(bits)<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>8 bits: file 50% of the size, numbers off by 0.5%</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>4 bits: file 25% of the size, numbers off by 9.5%</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>2 bits: file 12% of the size, numbers off by 64.6%</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-fewer-bits" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-fewer-bits" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="own-desk">
+<section id="the-desk" class="level2 step" data-v="0.1">
+<h2 data-anchor-id="the-desk"><span lang="en">A small desk, and everything on it.</span> <span lang="fa">یه میز کوچیک، و همه‌چیز روش.</span></h2>
+<p><span lang="en">Here is the greatest surprise: the model remembers nothing. For every answer the program lays the whole talk in front of it again: the instructions, your files, all that you both said. This is the context, and it lies on a desk of a fixed size.</span> <span lang="fa">بزرگ‌ترین غافلگیری اینه: مدل هیچی یادش نمی‌مونه. برای هر جواب، برنامه کل گفت‌وگو رو دوباره می‌ذاره جلوش: دستورها، فایل‌هات، هر چی هر دو گفتین. به این می‌گن زمینه (context)، و روی میزی با اندازه ثابت قرار می‌گیره.</span></p>
+</section>
+<div class="step" data-v="0.5">
+<p><span lang="en">The desk costs memory. For each piece of a word (a token, about three quarters of an English word, and often less in Persian) the model keeps notes in every layer. In a well-known model with 8 billion weights this is 128 KB for one token. A talk of 32,768 tokens takes 4.3 GB, on top of the model.</span> <span lang="fa">میز هم حافظه می‌خواد. برای هر تکه کلمه (توکن، حدود سه‌چهارم یه کلمه انگلیسی، و توی فارسی خیلی وقت‌ها کمتر) مدل توی هر لایه یادداشت نگه می‌داره. توی یه مدل معروف با ۸ میلیارد وزن، این می‌شه ۱۲۸ کیلوبایت برای یه توکن. گفت‌وگویی با ۳۲۷۶۸ توکن ۴٫۳ گیگ می‌گیره، جدا از خود مدل.</span></p>
+</div>
+<div class="step" data-v="0.9">
+<p><span lang="en">So programs keep the desk small unless you ask. <a href="https://docs.ollama.com/context-length">Ollama gives only 4,000 tokens</a> when the graphics memory is small. Put a long paper in, and its beginning falls off without a word. You then get a fine summary of the last pages.</span> <span lang="fa">پس برنامه‌ها میز رو کوچیک نگه می‌دارن، مگر اینکه خودت بخوای. <a href="https://docs.ollama.com/context-length">Ollama فقط ۴۰۰۰ توکن می‌ده</a> وقتی حافظه گرافیک کمه. یه مقاله بلند بذار، اولش بی‌سروصدا می‌افته. بعد یه خلاصه عالی از صفحه‌های آخر می‌گیری!</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="desk">
+<figure class="formula figure" id="formula-desk" data-formula="desk"><figcaption><span lang="en">What a long talk costs</span><span lang="fa">یه گفت‌وگوی بلند چقدر خرج داره</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="K = (2 × l × h × d × c × t) / 10^9"><mi data-p="7">K</mi><mo>=</mo><mfrac><mrow><mn data-p="4">2</mn><mo>×</mo><mi data-p="1" data-v="l">l</mi><mo>×</mo><mi data-p="2" data-v="h">h</mi><mo>×</mo><mi data-p="3" data-v="d">d</mi><mo>×</mo><mi data-p="5" data-v="c">c</mi><mo>×</mo><mi data-p="0" data-v="t">t</mi></mrow><mrow><mrow data-p="6"><msup data-p="6"><mn>10</mn><mn>9</mn></msup></mrow></mrow></mfrac></math></div></figure>
+</div>
+<div class="plain code-here" data-of="the-desk">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>the-desk.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="the-desk.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Llama 3.1 with 8 billion weights, from its public settings</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>layers, heads, width <span class="op">=</span> <span class="dv">32</span>, <span class="dv">8</span>, <span class="dv">128</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>each_number <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># A key and a value for every layer: that is the 2 in front</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>one_token <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> layers <span class="op">*</span> heads <span class="op">*</span> width <span class="op">*</span> each_number</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> one_token <span class="op">==</span> <span class="dv">131_072</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tokens <span class="kw">in</span> (<span class="dv">4_096</span>, <span class="dv">32_768</span>, <span class="dv">131_072</span>):</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>tokens<span class="sc">:&gt;7,}</span><span class="ss"> tokens on the desk: </span><span class="sc">{</span>tokens <span class="op">*</span> one_token <span class="op">/</span> <span class="fl">1e9</span><span class="sc">:.1f}</span><span class="ss"> GB"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>  4,096 tokens on the desk: 0.5 GB</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> 32,768 tokens on the desk: 4.3 GB</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>131,072 tokens on the desk: 17.2 GB</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-the-desk" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-the-desk" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="own-time">
+<section id="where-the-time-goes" class="level2 step" data-v="0.0">
+<h2 data-anchor-id="where-the-time-goes"><span lang="en">Why do I wait?</span> <span lang="fa">چرا منتظرم؟</span></h2>
+<p><span lang="en">Two things take time. First it reads all that lies on the desk, then it writes, one token after the other. Reading is quick, writing is slow. In our example it reads 300 and writes 30 in a second.</span> <span lang="fa">دو تا چیز وقت می‌گیره. اول همه چیزهای روی میز رو می‌خونه، بعد می‌نویسه، توکن به توکن. خوندن تنده، نوشتن کند. توی مثال ما ثانیه‌ای ۳۰۰ تا می‌خونه و ۳۰ تا می‌نویسه.</span></p>
+</section>
+<div class="step" data-v="0.0">
+<p><span lang="en">Many models think before they answer. That is writing too, only hidden. Two thousand tokens of thinking cost more than a minute. For small tasks choose “low” or “off”, and test if the answers stay good.</span> <span lang="fa">خیلی از مدل‌ها قبل از جواب فکر می‌کنن. این هم نوشتنه، فقط پنهونه. دو هزار توکن فکر بیشتر از یه دقیقه خرج داره. برای کارهای کوچیک «کم» یا «خاموش» رو انتخاب کن و امتحان کن جواب‌ها هنوز خوبن یا نه.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">And a long file in front costs time before the first word. Good programs remember what they have read, as long as you only add at the end. Change something at the beginning, and it reads everything again.</span> <span lang="fa">و یه فایل بلند، قبل از اولین کلمه وقت می‌گیره. برنامه‌های خوب یادشون می‌مونه چی خوندن، تا وقتی فقط به آخرش اضافه کنی. اولش رو عوض کنی، همه رو از نو می‌خونه.</span></p>
+<p><span lang="en">One more riddle: a model with 35 billion weights can be faster than one with 27. In the first, a “mixture of experts”, only about 3 billion work on each token, and the others have a day off. For each token all working weights must travel through the memory, and that road is the narrow place. So a big file is not always a slow one, but it always needs its room.</span> <span lang="fa">یه معمای دیگه: مدلی با ۳۵ میلیارد وزن می‌تونه از یکی با ۲۷ میلیارد تندتر باشه. توی اولی که بهش می‌گن «ترکیب متخصص‌ها» (mixture of experts)، برای هر توکن فقط حدود ۳ میلیارد کار می‌کنن و بقیه مرخصی‌ان. برای هر توکن، همه وزن‌های شاغل باید از حافظه رد بشن، و تنگ‌ترین جا همین راهه. پس فایل بزرگ همیشه کند نیست، ولی همیشه جا می‌خواد.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="where-the-time-goes">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>where-the-time-goes.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="where-the-time-goes.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>reading, writing <span class="op">=</span> <span class="dv">300</span>, <span class="dv">30</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> seconds(read, thought, answer):</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> read <span class="op">/</span> reading <span class="op">+</span> (thought <span class="op">+</span> answer) <span class="op">/</span> writing</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"short question, short answer: </span><span class="sc">{</span>seconds(<span class="dv">200</span>, <span class="dv">0</span>, <span class="dv">300</span>)<span class="sc">:.0f}</span><span class="ss"> s"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"the same, but it thinks first: </span><span class="sc">{</span>seconds(<span class="dv">200</span>, <span class="dv">2000</span>, <span class="dv">300</span>)<span class="sc">:.0f}</span><span class="ss"> s"</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"with a long file in front: </span><span class="sc">{</span>seconds(<span class="dv">12000</span>, <span class="dv">0</span>, <span class="dv">300</span>)<span class="sc">:.0f}</span><span class="ss"> s"</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># For each piece it must carry all working weights through the memory once</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>road <span class="op">=</span> <span class="dv">120</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, working <span class="kw">in</span> {<span class="st">"all 27 billion weights work"</span>: <span class="fl">16.5</span>, <span class="st">"35 billion, but 3 of them work"</span>: <span class="fl">1.8</span>}.items():</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> working <span class="op">&lt;</span> road</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: at most </span><span class="sc">{</span>road <span class="op">/</span> working<span class="sc">:.0f}</span><span class="ss"> pieces a second"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>short question, short answer: 11 s</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>the same, but it thinks first: 77 s</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>with a long file in front: 50 s</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>all 27 billion weights work: at most 7 pieces a second</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>35 billion, but 3 of them work: at most 67 pieces a second</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-where-the-time-goes" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-where-the-time-goes" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="ask-it" class="level2 plain">
+<h2 data-anchor-id="ask-it"><span lang="en">Now ask it something.</span> <span lang="fa">حالا یه چیزی ازش بپرس.</span></h2>
+<p><span lang="en">The easiest way in is a program with a window: <a href="https://lmstudio.ai/">LM Studio</a> or <a href="https://ollama.com/">Ollama</a>. You choose a model, wait for the download, switch the internet off and talk. If you like the <a href="./terminal.html">terminal</a>, these lines do the same.</span> <span lang="fa">راحت‌ترین در، یه برنامه با پنجره‌ست: <a href="https://lmstudio.ai/">LM Studio</a> یا <a href="https://ollama.com/">Ollama</a>. یه مدل انتخاب می‌کنی، صبر می‌کنی دانلود بشه، اینترنت رو قطع می‌کنی و حرف می‌زنی. اگه <a href="./terminal.html">ترمینال</a> رو دوست داری، این خط‌ها همون کار رو می‌کنن.</span></p>
+<p><span lang="en">The last command matters for research. A program sends the question and gets a fixed form back, without a chat window. The temperature is 0, so the model takes its best guess each time, and <code>num_ctx</code> sets the size of the desk. The address is <code>localhost</code>: your own computer.</span> <span lang="fa">فرمان آخر برای پژوهش مهمه. یه برنامه سوال رو می‌فرسته و یه فرم ثابت پس می‌گیره، بدون پنجره چت. دما (temperature) صفره، پس مدل هر بار بهترین حدسش رو می‌گه، و <code>num_ctx</code> اندازه میز رو تعیین می‌کنه. آدرسش <code>localhost</code> ـه: کامپیوتر خودت.</span></p>
+<div class="plain code-here" data-of="ask-it">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>ask-it.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="ask-it.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># This needs Ollama: https://ollama.com. It downloads 3.3 GB, once</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull qwen3.5:4b</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run qwen3.5:4b <span class="st">"Explain in one sentence what a UMI is."</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The same from a program: a fixed form, no luck, and enough room for the text</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:11434/api/generate <span class="at">-d</span> <span class="st">'{</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="st">  "model": "qwen3.5:4b",</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">  "prompt": "Markers: CD3D, CD3E. Which cell type? Answer as JSON with the key cell_type.",</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">  "format": "json", "stream": false,</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="st">  "options": {"temperature": 0, "seed": 0, "num_ctx": 8192}</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="st">}'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">We have not run this one: it needs a model on your own computer.</span> <span lang="fa">این یکی رو خودمون اجرا نکردیم، چون یه مدل روی کامپیوتر خودت می‌خواد.</span></p>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-ask-it" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-ask-it" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+</section>
+<section id="which-model" class="level2 plain">
+<h2 data-anchor-id="which-model"><span lang="en">Which one shall I take?</span> <span lang="fa">کدوم رو بردارم؟</span></h2>
+<p><span lang="en">This table gets old quickly. We read the sizes on 28 December 2026 in the <a href="https://ollama.com/library">library of Ollama</a>. “Memory” is our own estimate: the file, a talk of middle length and a little air.</span> <span lang="fa">این جدول زود قدیمی می‌شه. اندازه‌ها رو ۷ دی ۱۴۰۵ از <a href="https://ollama.com/library">کتابخونه Ollama</a> خوندیم. ستون «رم» تخمین خودمونه: فایل، یه گفت‌وگوی متوسط و یه کم هوا.</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span lang="en">Model</span> <span lang="fa">مدل</span></th>
+<th><span lang="en">File</span> <span lang="fa">فایل</span></th>
+<th><span lang="en">Memory</span> <span lang="fa">رم</span></th>
+<th><span lang="en">For</span> <span lang="fa">برای</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>qwen3.5:4b</code></td>
+<td>3.3 GB</td>
+<td>8 GB</td>
+<td><span lang="en">A first try, short texts</span> <span lang="fa">امتحان اول، متن کوتاه</span></td>
+</tr>
+<tr class="even">
+<td><code>gemma4:e4b</code></td>
+<td>6.6 GB</td>
+<td>12 GB</td>
+<td><span lang="en">Text and pictures</span> <span lang="fa">متن و عکس</span></td>
+</tr>
+<tr class="odd">
+<td><code>qwen3.5:9b</code></td>
+<td>6.6 GB</td>
+<td>16 GB</td>
+<td><span lang="en">Small scripts, notes, forms</span> <span lang="fa">اسکریپت کوچیک، یادداشت، فرم</span></td>
+</tr>
+<tr class="even">
+<td><code>gemma4:26b</code></td>
+<td>16 GB</td>
+<td>32 GB</td>
+<td><span lang="en">Longer work, only some weights active</span> <span lang="fa">کار بلندتر، فقط بعضی وزن‌ها فعالن</span></td>
+</tr>
+<tr class="odd">
+<td><code>medgemma2:e4b</code></td>
+<td>6.6 GB</td>
+<td>12 GB</td>
+<td><span lang="en">Medical text and pictures, for research and never for a diagnosis</span> <span lang="fa">متن و عکس پزشکی، برای پژوهش و هیچ‌وقت برای تشخیص</span></td>
+</tr>
+<tr class="even">
+<td><code>embeddinggemma</code></td>
+<td>0.6 GB</td>
+<td>2 GB</td>
+<td><span lang="en">Writes nothing. Finds texts with the same meaning</span> <span lang="fa">چیزی نمی‌نویسه. متن‌های هم‌معنی رو پیدا می‌کنه</span></td>
+</tr>
+</tbody>
+</table>
+<p><span lang="en">Do not choose by the points on a poster. Take ten small tasks from your own week, with answers you know, and let two models do them. In Persian test more: many small models understand it better than they write it. And read the licence, because “free to download” does not always mean free for every use.</span> <span lang="fa">با امتیاز روی پوستر انتخاب نکن. ده تا کار کوچیک از هفته خودت بردار که جوابشون رو می‌دونی، و بده دو تا مدل انجام بدن. فارسی رو بیشتر امتحان کن: خیلی از مدل‌های کوچیک بهتر می‌فهمنش تا بنویسنش. و مجوزش رو بخون، چون «دانلود رایگان» همیشه یعنی آزاد برای هر کاری؟ نه.</span></p>
+</section>
+<div class="scene" data-fig="own-forget">
+<section id="it-forgets" class="level2 step" data-v="0.1">
+<h2 data-anchor-id="it-forgets"><span lang="en">“But I told you that!”</span> <span lang="fa">«ولی من که گفته بودم!»</span></h2>
+<p><span lang="en">You begin with a rule: install nothing without asking me. Then you work for two hours.</span> <span lang="fa">با یه قانون شروع می‌کنی: بدون اجازه من چیزی نصب نکن. بعد دو ساعت کار می‌کنی.</span></p>
+</section>
+<div class="step" data-v="0.9">
+<p><span lang="en">The desk fills up. Now the program either drops the oldest lines or lets the model write a summary of them (<a href="https://opencode.ai/docs/compaction/">OpenCode does this</a>, others too). In a summary the big picture stays and the small print goes. Your rule was small print.</span> <span lang="fa">میز پر می‌شه. حالا برنامه یا قدیمی‌ترین خط‌ها رو می‌ندازه، یا می‌ذاره مدل ازشون یه خلاصه بنویسه (<a href="https://opencode.ai/docs/compaction/">OpenCode همین کار رو می‌کنه</a>، بقیه هم). توی خلاصه، تصویر کلی می‌مونه و ریزه‌کاری می‌ره. قانون تو ریزه‌کاری بود.</span></p>
+<p><span lang="en">Three things help, and none needs a larger model. Write rules and decisions into a file that is read at every start, such as <code>AGENTS.md</code> or <code>NOTES.md</code>. Begin a new talk for every task. And if everything was kept somewhere, the old lines can be searched and laid on the desk again. Our code looks for shared words. An embedding model also finds lines that mean the same with other words, and across two languages.</span> <span lang="fa">سه تا چیز کمک می‌کنه، و هیچ‌کدوم مدل بزرگ‌تر نمی‌خواد. قانون‌ها و تصمیم‌ها رو توی فایلی بنویس که هر بار اول کار خونده می‌شه، مثل <code>AGENTS.md</code> یا <code>NOTES.md</code>. برای هر کار یه گفت‌وگوی تازه باز کن. و اگه همه‌چیز جایی نگه داشته شده باشه، می‌شه خط‌های قدیمی رو جست‌وجو کرد و دوباره گذاشت روی میز. کد ما دنبال کلمه مشترک می‌گرده. یه مدل امبدینگ (embedding) خط‌هایی رو هم پیدا می‌کنه که همون معنی رو با کلمه‌های دیگه می‌گن، حتی بین دو تا زبون.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="it-forgets">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>it-forgets.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb10" data-filename="it-forgets.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>talk <span class="op">=</span> [<span class="st">"Never install a package without asking me."</span>, <span class="st">"The raw samples are in the folder raw."</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Keep cells with at least 200 genes."</span>, <span class="st">"Figure 5 shows the lungs."</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Make the title larger."</span>, <span class="st">"Now make it blue."</span>, <span class="st">"Thanks, that looks good."</span>]</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>room <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>small <span class="op">=</span> {<span class="st">"the"</span>, <span class="st">"a"</span>, <span class="st">"is"</span>, <span class="st">"in"</span>, <span class="st">"me"</span>, <span class="st">"it"</span>, <span class="st">"to"</span>, <span class="st">"now"</span>, <span class="st">"may"</span>, <span class="st">"i"</span>, <span class="st">"with"</span>, <span class="st">"at"</span>, <span class="st">"of"</span>}</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> words(line):</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">set</span>(re.findall(<span class="vs">r"</span><span class="pp">[a-z]</span><span class="op">+</span><span class="vs">"</span>, line.lower())) <span class="op">-</span> small</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>question <span class="op">=</span> <span class="st">"May I install a package to read the samples?"</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>desk <span class="op">=</span> talk[<span class="op">-</span>room:]</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>archive <span class="op">=</span> <span class="bu">sorted</span>(talk, key<span class="op">=</span><span class="kw">lambda</span> line: <span class="bu">len</span>(words(line) <span class="op">&amp;</span> words(question)), reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> talk[<span class="dv">0</span>] <span class="kw">not</span> <span class="kw">in</span> desk</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"on the desk:"</span>, desk)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"from the archive:"</span>, archive[:<span class="dv">2</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>on the desk: ['Make the title larger.', 'Now make it blue.', 'Thanks, that looks good.']</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>from the archive: ['Never install a package without asking me.', 'The raw samples are in the folder raw.']</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-it-forgets" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-it-forgets" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="own-chain">
+<section id="ten-steps" class="level2 step" data-v="0">
+<h2 data-anchor-id="ten-steps"><span lang="en">Ten good steps make one bad day.</span> <span lang="fa">ده تا قدم خوب، یه روز بد.</span></h2>
+<p><span lang="en">Give it tools, so that it can read files and run commands, and the chat becomes an agent. The program around the model that holds the tools, asks for permission and runs the tests is called a harness.</span> <span lang="fa">بهش ابزار بده تا بتونه فایل بخونه و فرمان اجرا کنه، چت می‌شه ایجنت (agent). به برنامه دور مدل که ابزارها رو نگه می‌داره، اجازه می‌گیره و آزمون‌ها رو اجرا می‌کنه می‌گن هارنس (harness).</span></p>
+</section>
+<div class="step" data-v="0.23">
+<p><span lang="en">Say each step goes well in 95 of 100 cases. That sounds fine. After ten steps only 60% of the jobs are still without a mistake, after thirty 21%.</span> <span lang="fa">فرض کن هر قدم از ۱۰۰ بار ۹۵ بار خوب پیش می‌ره. خوبه، نه؟ بعد از ده قدم فقط ۶۰ درصد کارها هنوز بی‌اشتباهن، بعد از سی قدم ۲۱ درصد.</span></p>
+</div>
+<div class="step" data-v="0.74">
+<p><span lang="en">Now let every step be checked by something that is not the model, and let it try once more. Thirty steps then hold in 93%. A test, a type check, a look at <code>git diff</code>: these small things do more than a cleverer model. In one <a href="https://itayinbarr.substack.com/p/honey-i-shrunk-the-coding-agent">experiment by its maker</a>, the same small model solved 19% of the exercises in an ordinary harness and 46% in one built for small models.</span> <span lang="fa">حالا بذار هر قدم رو چیزی چک کنه که خود مدل نیست، و یه بار دیگه امتحان کنه. اون‌وقت سی قدم توی ۹۳ درصد دووم میاره. یه آزمون، یه بررسی نوع، یه نگاه به <code>git diff</code>: این چیزهای کوچیک از یه مدل باهوش‌تر بیشتر کمک می‌کنن. توی یه <a href="https://itayinbarr.substack.com/p/honey-i-shrunk-the-coding-agent">آزمایش از سازنده خودش</a>، همون مدل کوچیک توی یه هارنس معمولی ۱۹ درصد تمرین‌ها رو حل کرد و توی یکی که برای مدل کوچیک ساخته شده بود ۴۶ درصد.</span></p>
+<p><span lang="en">So give small jobs: the goal, the files it may touch, and the command that proves it is done. Let it ask before it changes or installs something, and forbid what cannot be undone. And read “done” as “please check”.</span> <span lang="fa">پس کار کوچیک بده: هدف، فایل‌هایی که حق داره بهشون دست بزنه، و فرمانی که ثابت می‌کنه تموم شده. بذار قبل از تغییر یا نصب اجازه بگیره، و کارهای برگشت‌ناپذیر رو ممنوع کن. و «تموم شد» رو بخون «لطفا چک کن».</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="chain">
+<figure class="formula figure" id="formula-chain" data-formula="chain"><figcaption><span lang="en">Will the whole chain hold?</span><span lang="fa">کل زنجیر دووم میاره؟</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="P = p^n"><mi data-p="3">P</mi><mo>=</mo><mrow data-p="2"><msup data-p="2"><mi data-p="0" data-v="p">p</mi><mrow data-p="1" data-v="n"><mi data-p="1" data-v="n">n</mi></mrow></msup></mrow></math></div></figure>
+</div>
+<div class="plain code-here" data-of="ten-steps">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>ten-steps.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb12" data-filename="ten-steps.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>right <span class="op">=</span> <span class="fl">0.95</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> all_right(steps, tries<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    one <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> (<span class="dv">1</span> <span class="op">-</span> right) <span class="op">**</span> tries</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> one<span class="op">**</span>steps</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> all_right(<span class="dv">1</span>) <span class="op">==</span> right</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">30</span>):</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>steps<span class="sc">:&gt;2}</span><span class="ss"> steps: </span><span class="sc">{</span>all_right(steps)<span class="sc">:.0%}</span><span class="ss"> go through without a mistake,"</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>all_right(steps, tries<span class="op">=</span><span class="dv">2</span>)<span class="sc">:.0%}</span><span class="ss"> if each step is checked and may try once more"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a> 1 steps: 95% go through without a mistake, 100% if each step is checked and may try once more</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>10 steps: 60% go through without a mistake, 98% if each step is checked and may try once more</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>30 steps: 21% go through without a mistake, 93% if each step is checked and may try once more</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-ten-steps" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-ten-steps" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="check-the-answer" class="level2 plain">
+<h2 data-anchor-id="check-the-answer"><span lang="en">Always the same answer is not the right answer.</span> <span lang="fa">جواب ثابت، جواب درست نیست.</span></h2>
+<p><span lang="en">Say you let the model name two hundred groups of cells. Before you trust it, take twenty that an expert has named, ask five times each, and count three things: does it keep to the form, does it say the same every time, and is it right?</span> <span lang="fa">فرض کن می‌ذاری مدل روی دویست گروه سلول اسم بذاره. قبل از اعتماد، بیست تا بردار که یه متخصص اسم گذاشته، هرکدوم رو پنج بار بپرس و سه چیز رو بشمار: فرم رو رعایت می‌کنه؟ هر بار همون رو می‌گه؟ و درست می‌گه؟</span></p>
+<p><span lang="en">Look at the third line of the output. Five times “monocyte”, perfectly steady, perfectly wrong. Temperature 0 makes a model repeat itself. It does not make it wise.</span> <span lang="fa">خط سوم خروجی رو ببین. پنج بار «monocyte»، کاملا ثابت، کاملا غلط. دمای صفر باعث می‌شه مدل خودش رو تکرار کنه. داناش نمی‌کنه.</span></p>
+<p><span lang="en">For a paper there is a better rule still: <a href="https://doi.org/10.1016/j.patter.2026.101644">keep the model off the road that your data take</a>. Let it help you write code, read that code, and let the code make the numbers. If the model itself must decide something, use one with open weights, write down its name, version and settings, and keep every answer.</span> <span lang="fa">برای مقاله یه قانون بهتر هم هست: <a href="https://doi.org/10.1016/j.patter.2026.101644">مدل رو از راهی که داده‌هات می‌رن دور نگه دار</a>. بذار توی نوشتن کد کمکت کنه، کد رو بخون، و بذار کد عددها رو بسازه. اگه خود مدل باید چیزی رو تصمیم بگیره، یکی با وزن‌های باز بردار، اسم و نسخه و تنظیماتش رو بنویس، و همه جواب‌ها رو نگه دار.</span></p>
+<div class="plain code-here" data-of="check-the-answer">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>check-the-answer.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb14" data-filename="check-the-answer.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>allowed <span class="op">=</span> {<span class="st">"T cell"</span>, <span class="st">"B cell"</span>, <span class="st">"monocyte"</span>, <span class="st">"unknown"</span>}</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># What the model said in five runs, and what an expert says. Invented</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>answers <span class="op">=</span> {<span class="st">"CD3D CD3E"</span>: ([<span class="st">"T cell"</span>] <span class="op">*</span> <span class="dv">5</span>, <span class="st">"T cell"</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>           <span class="st">"MS4A1 CD79A"</span>: ([<span class="st">"B cell"</span>, <span class="st">"B cell"</span>, <span class="st">"B lymphocyte"</span>, <span class="st">"B cell"</span>, <span class="st">"B-cell"</span>], <span class="st">"B cell"</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>           <span class="st">"PECAM1 VWF"</span>: ([<span class="st">"monocyte"</span>] <span class="op">*</span> <span class="dv">5</span>, <span class="st">"unknown"</span>),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>           <span class="st">"LYZ S100A8"</span>: ([<span class="st">"monocyte"</span>, <span class="st">"monocyte"</span>, <span class="st">"T cell"</span>, <span class="st">"monocyte"</span>, <span class="st">"unknown"</span>], <span class="st">"monocyte"</span>)}</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> markers, (said, truth) <span class="kw">in</span> answers.items():</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    valid <span class="op">=</span> [a <span class="cf">for</span> a <span class="kw">in</span> said <span class="cf">if</span> a <span class="kw">in</span> allowed]</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    steady <span class="op">=</span> <span class="bu">max</span>(said.count(a) <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">set</span>(said)) <span class="op">/</span> <span class="bu">len</span>(said)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    correct <span class="op">=</span> said.count(truth) <span class="op">/</span> <span class="bu">len</span>(said)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="dv">0</span> <span class="op">&lt;</span> steady <span class="op">&lt;=</span> <span class="dv">1</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>markers<span class="sc">}</span><span class="ss">: on the form </span><span class="sc">{</span><span class="bu">len</span>(valid)<span class="sc">}</span><span class="ss"> of 5, steady </span><span class="sc">{</span>steady<span class="sc">:.0%}</span><span class="ss">, right </span><span class="sc">{</span>correct<span class="sc">:.0%}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>CD3D CD3E: on the form 5 of 5, steady 100%, right 100%</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>MS4A1 CD79A: on the form 3 of 5, steady 60%, right 60%</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>PECAM1 VWF: on the form 5 of 5, steady 100%, right 0%</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>LYZ S100A8: on the form 5 of 5, steady 60%, right 60%</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-check-the-answer" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb#scrollTo=section-check-the-answer" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+</section>
+<section id="toolbox" class="level2 plain">
+<h2 data-anchor-id="toolbox"><span lang="en">The programs, and a few cares.</span> <span lang="fa">برنامه‌ها، و چند تا مراقبت.</span></h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span lang="en">Program</span> <span lang="fa">برنامه</span></th>
+<th><span lang="en">What it is</span> <span lang="fa">چیه</span></th>
+<th><span lang="en">Take it if</span> <span lang="fa">کی برش داری</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://ollama.com/"><code>Ollama</code></a></td>
+<td><span lang="en">Downloads and runs models, with a small window</span> <span lang="fa">مدل رو دانلود و اجرا می‌کنه، با یه پنجره ساده</span></td>
+<td><span lang="en">You want to start in five minutes</span> <span lang="fa">می‌خوای پنج دقیقه‌ای شروع کنی</span></td>
+</tr>
+<tr class="even">
+<td><a href="https://lmstudio.ai/"><code>LM Studio</code></a></td>
+<td><span lang="en">The same with more buttons</span> <span lang="fa">همون، با دکمه‌های بیشتر</span></td>
+<td><span lang="en">You like to see every setting</span> <span lang="fa">دوست داری همه تنظیم‌ها رو ببینی</span></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/ggml-org/llama.cpp"><code>llama.cpp</code></a></td>
+<td><span lang="en">The engine inside many of them</span> <span lang="fa">موتوری که توی خیلی‌هاشونه</span></td>
+<td><span lang="en">You want full control</span> <span lang="fa">کنترل کامل می‌خوای</span></td>
+</tr>
+<tr class="even">
+<td><a href="https://opencode.ai/"><code>OpenCode</code></a></td>
+<td><span lang="en">An agent for files and code. It can use a local model</span> <span lang="fa">ایجنتی برای فایل و کد، که با مدل محلی هم کار می‌کنه</span></td>
+<td><span lang="en">You want more than a chat</span> <span lang="fa">چیزی بیشتر از چت می‌خوای</span></td>
+</tr>
+<tr class="odd">
+<td><a href="./colab.html"><code>Colab</code></a></td>
+<td><span lang="en">A borrowed graphics card</span> <span lang="fa">یه کارت گرافیک امانتی</span></td>
+<td><span lang="en">Your computer is too small, and the text is not secret</span> <span lang="fa">کامپیوترت کوچیکه، و متن محرمانه نیست</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span lang="en"><strong>“Local” ends where a tool begins.</strong> A web search, a plugin or an account can send your text away. Look at what is switched on, and try once with the net off.</span> <span lang="fa"><strong>«محلی» جایی تموم می‌شه که یه ابزار شروع می‌شه.</strong> جست‌وجوی وب، افزونه یا حساب کاربری می‌تونه متنت رو بفرسته بیرون. ببین چی روشنه، و یه بار با اینترنت قطع امتحان کن.</span></li>
+<li><span lang="en"><strong>Heat.</strong> Long answers and long thinking keep the chip busy. A saving mode of the battery, less thinking and shorter talks help the most. Let the model leave the memory when nobody asks.</span> <span lang="fa"><strong>گرما.</strong> جواب بلند و فکر بلند تراشه رو مشغول نگه می‌داره. حالت کم‌مصرف باتری، فکر کمتر و گفت‌وگوی کوتاه‌تر بیشتر از همه کمک می‌کنن. بذار مدل وقتی کسی سوالی نداره از رم بره بیرون.</span></li>
+<li><span lang="en"><strong>One at a time.</strong> Three agents on one small computer do not work three times as fast. They stand in a queue.</span> <span lang="fa"><strong>یکی‌یکی.</strong> سه تا ایجنت روی یه کامپیوتر کوچیک سه برابر تند کار نمی‌کنن. توی صف وایمیسن.</span></li>
+<li><span lang="en"><strong>Change one thing.</strong> Another model, other settings, another harness: never all on one evening, or you will not know what helped.</span> <span lang="fa"><strong>یه چیز رو عوض کن.</strong> مدل دیگه، تنظیم دیگه، هارنس دیگه: هیچ‌وقت همه رو توی یه شب، وگرنه نمی‌فهمی چی کمک کرد.</span></li>
+</ul>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Try the sum for a computer with 8 GB of memory.</strong></span> <span lang="fa"><strong>حساب رو برای کامپیوتری با ۸ گیگ رم امتحان کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>will-it-fit.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb16" data-filename="will-it-fit.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>- memory = 16</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>+ memory = 8</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Even the small model with 4 billion weights needs 8.9 GB with everything around it. Close the browser, and it fits.</span> <span lang="fa">حتی مدل کوچیک ۴ میلیاردی با همه چیزهای دورش ۸٫۹ گیگ می‌خواد. مرورگر رو ببند، جا می‌شه.</span></p>
+<p><span class="why" lang="en">An AI that recommends a model does not know what else is open on your computer. Do the sum yourself.</span> <span class="why" lang="fa">هوش مصنوعی‌ای که یه مدل رو پیشنهاد می‌ده نمی‌دونه دیگه چی روی کامپیوترت بازه. خودت حسابش کن.</span></p></li>
+<li><p><span lang="en"><strong>Take a better model: each step goes well 99 times in 100.</strong></span> <span lang="fa"><strong>یه مدل بهتر بردار: هر قدم از ۱۰۰ بار ۹۹ بار خوب پیش می‌ره.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>ten-steps.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb17" data-filename="ten-steps.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>- right = 0.95</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>+ right = 0.99</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Thirty steps now hold in 74% of the cases. The weaker model with a check held in 93%.</span> <span lang="fa">سی قدم حالا توی ۷۴ درصد دووم میاره. مدل ضعیف‌تر با چک، توی ۹۳ درصد دووم آورد.</span></p>
+<p><span class="why" lang="en">A check beats a better model. So before you ask for a stronger AI, ask what tests its work.</span> <span class="why" lang="fa">چک از مدل بهتر برنده‌ست. پس قبل از اینکه هوش مصنوعی قوی‌تری بخوای، بپرس کی کارش رو امتحان می‌کنه.</span></p></li>
+<li><p><span lang="en"><strong>Ask the same thing with other words: “Am I allowed to add new software?”</strong></span> <span lang="fa"><strong>همون سوال رو با کلمه‌های دیگه بپرس: «اجازه دارم نرم‌افزار تازه اضافه کنم؟»</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>it-forgets.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb18" data-filename="it-forgets.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>- question = "May I install a package to read the samples?"</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>+ question = "Am I allowed to add new software?"</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">No word is shared now. The rule comes back only because it stands first in the list, by luck. Every line has zero points.</span> <span lang="fa">حالا هیچ کلمه‌ای مشترک نیست. قانون فقط چون اول فهرسته برمی‌گرده، از روی شانس. امتیاز همه خط‌ها صفره.</span></p>
+<p><span class="why" lang="en">A search for words misses the same meaning in other words. That is what embedding models are for. Ask your tool which of the two it uses.</span> <span class="why" lang="fa">جست‌وجوی کلمه، همون معنی با کلمه‌های دیگه رو نمی‌بینه. مدل‌های امبدینگ برای همینن. از ابزارت بپرس کدوم رو استفاده می‌کنه.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/10-local-llm/code"><code>10-local-llm/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13, NumPy 2.4, Bash 3.2.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/local-llm.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/10-local-llm/code"><code>10-local-llm/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13، NumPy 2.4، Bash 3.2.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Take ten small jobs from your last week, with answers you know. Give them to a model on your computer and to a large one outside. Only use texts that may leave the house. Count: how many were right, how long you waited, and how many of the wrong ones sounded right. Would you give it the eleventh job?</span> <span lang="fa">ده تا کار کوچیک از هفته پیشت بردار که جوابشون رو می‌دونی. بده به یه مدل روی کامپیوترت و به یه مدل بزرگ بیرون. فقط متن‌هایی که اجازه دارن از خونه برن بیرون. بشمار: چند تا درست بود، چقدر منتظر موندی، و چند تا از غلط‌ها درست به نظر می‌رسیدن. کار یازدهم رو بهش می‌دی؟</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://doi.org/10.1016/j.patter.2026.101644">Designing reproducible large-language-model-assisted scientific analyses</a></p>
+<p><span class="by">Dunn, Schultz and Musser. Patterns, 2026</span></p>
+<p><span lang="en">Six short rules for science with a model. The first one: keep it off the road of the data.</span> <span lang="fa">شش تا قانون کوتاه برای علم با مدل. اولیش: از راه داده دور نگهش دار.</span></p></li>
+<li><p><a href="https://martinfowler.com/articles/harness-engineering.html">Harness engineering for coding agent users</a></p>
+<p><span class="by">Birgitta Böckeler. martinfowler.com, 2026</span></p>
+<p><span lang="en">Guides before the work, sensors after it. A calm text about the program around the model.</span> <span lang="fa">راهنما قبل از کار، حسگر بعد از کار. یه متن آروم درباره برنامه دور مدل.</span></p></li>
+<li><p><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></p>
+<p><span class="by">Anthropic</span></p>
+<p><span lang="en">Why a list of tasks in a file helps more than a longer memory.</span> <span lang="fa">چرا یه فهرست کار توی فایل بیشتر از حافظه بلندتر کمک می‌کنه.</span></p></li>
+<li><p><a href="https://huggingface.co/docs/hub/en/gguf">GGUF</a></p>
+<p><span class="by">Hugging Face documentation</span></p>
+<p><span lang="en">What the letters in the names of the files mean.</span> <span lang="fa">حرف‌های اسم فایل‌ها یعنی چی.</span></p></li>
+<li><p><a href="https://docs.ollama.com/context-length">Context length</a></p>
+<p><span class="by">Ollama documentation</span></p>
+<p><span lang="en">How large the desk is, and how to make it larger.</span> <span lang="fa">میز چقدره، و چطور بزرگ‌ترش کنی.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/code-figures.js" defer=""></script><script src="../assets/machine-figures.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/local-llm.js" defer=""></script>
+<script src="../assets/formulas/local-llm.js" defer=""></script><script src="../assets/formulas.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/local-llm.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fa" xml:lang="fa" dir="rtl"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/fa/first-issue.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/first-issue.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/first-issue.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/first-issue.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Your first note on GitHub | اولین یادداشتت توی گیت‌هاب – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./learning-map.html">Find</a></li><li class="breadcrumb-item"><a href="./first-issue.html"><span class="chapter-title">Your first note on GitHub | اولین یادداشتت توی گیت‌هاب</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Your first note on GitHub | اولین یادداشتت توی گیت‌هاب</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="fa" dir="rtl">
+<section id="your-first-note-on-github-اولین-یادداشتت-توی-گیتهاب" class="level1 plain top">
+<h1><span lang="en">Your first note on GitHub</span> <span lang="fa">اولین یادداشتت توی گیت‌هاب</span></h1>
+<p><span lang="en">GitHub is the place where this book is made. Everybody can read there, and anybody with a free account can write. You do not need to know how to code. Four steps, about five minutes, and only the first time.</span> <span lang="fa">گیت‌هاب جاییه که این کتاب ساخته می‌شه. همه می‌تونن بخونن و هر کی یه حساب رایگان داشته باشه می‌تونه بنویسه. لازم نیست کدنویسی بلد باشی. چهار قدمه، حدود پنج دقیقه، اون هم فقط بار اول.</span></p>
+<p><span lang="en"><a href="./write-to-us.html">Go to the form and write your note</a></span> <span lang="fa"><a href="./write-to-us.html">برو سراغ فرم و یادداشتت رو بنویس</a></span></p>
+</section>
+<div class="scene" data-fig="issue">
+<section id="first-time" class="level2 step" data-v="0">
+<h2 data-anchor-id="first-time"><span lang="en">From an account to an answer.</span> <span lang="fa">از ساختن حساب تا گرفتن جواب.</span></h2>
+<p><span lang="en"><a href="https://github.com/signup">Make a free account</a> with your email. You do this once. You do not need to know how to code.</span> <span lang="fa">با ایمیلت <a href="https://github.com/signup">یه حساب رایگان بساز</a>. این کار فقط یه باره. لازم نیست کدنویسی بلد باشی.</span></p>
+</section>
+<div class="step" data-v="0.333">
+<p><span lang="en">A note on GitHub is called an issue. It lives in a list that everybody can read. Look through <a href="https://github.com/arashabadi/patoq/issues">the list</a> first; perhaps somebody has already said it.</span> <span lang="fa">به یادداشت توی گیت‌هاب درخواست (issue) می‌گن. توی فهرستی می‌مونه که همه می‌تونن بخونن. اول <a href="https://github.com/arashabadi/patoq/issues">فهرست</a> رو نگاه کن؛ شاید یه نفر قبلا گفته باشه.</span></p>
+</div>
+<div class="step" data-v="0.667">
+<p><span lang="en">Give it a title and a few lines, in English or Persian. If you use <a href="./write-to-us.html">our form</a>, this is already done. Press the button that creates it.</span> <span lang="fa">یه عنوان و چند خط بنویس، به فارسی یا انگلیسی. اگه از <a href="./write-to-us.html">فرم خودمون</a> استفاده کنی، این بخش آماده‌ست. دکمه ساختن رو بزن.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">We answer under your note and GitHub sends you an email. When the work is done, the issue is closed.</span> <span lang="fa">زیر یادداشتت جواب می‌دیم و گیت‌هاب بهت ایمیل می‌زنه. وقتی کار انجام شد، درخواست بسته می‌شه.</span></p>
+</div>
+</div>
+<div class="scene" data-fig="clear">
+<section id="a-good-issue" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-good-issue"><span lang="en">A good note answers three questions.</span> <span lang="fa">یه یادداشت خوب به سه سوال جواب می‌ده.</span></h2>
+<p><span lang="en">“It does not work.” We believe you, but we do not know where to look. Pull the slider.</span> <span lang="fa">«کار نمی‌کنه.» حرفت رو باور می‌کنیم، ولی نمی‌دونیم کجا رو نگاه کنیم. لغزنده رو بکش.</span></p>
+</section>
+<div class="step" data-v="0.4">
+<p><span lang="en"><strong>Where?</strong> The page, and the place on it.</span> <span lang="fa"><strong>کجا؟</strong> صفحه، و جای اون توی صفحه.</span></p>
+</div>
+<div class="step" data-v="0.68">
+<p><span lang="en"><strong>What is wrong?</strong> What you saw, and what you expected. A screenshot helps.</span> <span lang="fa"><strong>چه مشکلی؟</strong> چه دیدی و چه انتظاری داشتی. عکس از صفحه کمک می‌کنه.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en"><strong>What do you suggest?</strong> A better word, a paper, a link. If you have no idea yet, that is fine too. One issue for one thing, and a kind tone.</span> <span lang="fa"><strong>چه پیشنهادی؟</strong> یه کلمه بهتر، یه مقاله، یه لینک. اگه هنوز پیشنهادی نداری هم اشکالی نداره. هر درخواست برای یه موضوع، با لحن مهربون.</span></p>
+</div>
+</div>
+<section id="issue-or-discussion" class="level2 plain">
+<h2 data-anchor-id="issue-or-discussion"><span lang="en">An issue, or a discussion?</span> <span lang="fa">درخواست، یا گفت‌وگو؟</span></h2>
+<p><span lang="en">An issue is for something that can be finished: a mistake, a missing lesson, a question with an answer. A discussion is an open talk, without an end. We have no discussions yet. Until then, write everything as an issue. It is never the wrong place.</span> <span lang="fa">درخواست (issue) برای چیزیه که تموم می‌شه: یه اشتباه، یه درس که کمه، یه سوال که جواب داره. گفت‌وگو (discussion) یه بحث بازه و پایانی نداره. هنوز بخش گفت‌وگو نداریم. تا اون موقع همه رو به شکل درخواست بنویس. هیچ‌وقت جای اشتباهی نیست.</span></p>
+<p><span lang="en">This page is only about leaving a note. What Git and GitHub are, and how people build something together there, is in its own lesson: <a href="./git-github.html">Git and GitHub</a>.</span> <span lang="fa">این صفحه فقط برای گذاشتن یه یادداشته. اینکه خود گیت و گیت‌هاب چی هستن و چطور توش با هم کار می‌کنن، درس خودش رو داره: <a href="./git-github.html">گیت و گیت‌هاب</a>.</span></p>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/first-issue.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/first-issue.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/first-issue.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

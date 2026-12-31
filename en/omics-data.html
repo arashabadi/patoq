@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/omics-data.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/omics-data.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/omics-data.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/omics-data.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Omics | اومیکس – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./omics-data.html">Fields</a></li><li class="breadcrumb-item"><a href="./omics-data.html"><span class="chapter-title">Omics | اومیکس</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Omics | اومیکس</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="what-is-a-cell-doing-right-now-سلول-الان-داره-چی-کار-میکنه" class="level1 opener" data-symbol="tablet"><nav class="bk-path" lang="en" dir="ltr"><b>Part 4. Fields</b><a href="omics-data.html" aria-current="page">Counting molecules</a><a href="single-cell.html">Single cells</a><a href="spatial-intro.html">Spatial biology</a><a href="spatial-python.html">Inside a tissue</a><a href="spatial-omics.html">Every layer in its place</a><a href="modeling-simulation.html">Models</a><a href="specialized-topics.html">Designing life</a></nav>
+<h1><span lang="en">What is a cell doing right now?</span> <span lang="fa">سلول الان داره چی کار می‌کنه؟</span></h1>
+<p><span lang="en">Count its molecules and put the numbers in a table. Every kind of molecule tells another part of the story.</span> <span lang="fa">مولکول‌هاش رو بشمار و عددها رو توی جدول بذار. هر نوع مولکول بخش دیگه‌ای از داستان رو می‌گه.</span></p>
+</section>
+<div class="scene" data-fig="ledger">
+<section id="transcriptomics" class="level2 step" data-v="0">
+<h2 data-anchor-id="transcriptomics"><span lang="en">A palace that counted everything.</span> <span lang="fa">کاخی که همه‌چیز رو می‌شمرد.</span></h2>
+<p><span lang="en">Here’s a <a href="https://persepolistablets.blogspot.com/">collection of clay records</a> from Persepolis in Iran. Some track food rations. Imagine sorting a stack of grocery receipts. How could we compare them at a glance?</span> <span lang="fa">بیا به <a href="https://persepolistablets.blogspot.com/">گل‌نوشته‌های تخت‌جمشید</a> نگاه کنیم. بعضی‌هاشون سهم خوراک آدم‌ها رو ثبت کردن. اگه یه دسته فاکتور خرید دستت بود، چطور با یه نگاه مقایسه‌شون می‌کردی؟</span></p>
+<p><span lang="en">The archives of Persepolis are useful to us for one more reason: they were not complete. We only read the tablets that survived. Every count in biology has the same problem. You never see the cell itself, only the part of it that your method managed to catch.</span> <span lang="fa">بایگانی تخت‌جمشید یه درس دیگه هم برامون داره: کامل نبود. ما فقط لوح‌هایی رو می‌خونیم که باقی موندن. هر شمارشی توی زیست‌شناسی همین مشکل رو داره. تو خود سلول رو نمی‌بینی، فقط بخشی ازش رو می‌بینی که روشت تونسته بگیره.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">One tablet says very little. Put many in a table, one row for each group and one column for each food, and you can see how the place worked. These numbers are invented.</span> <span lang="fa">یه لوح چیز زیادی نمی‌گه. ولی اگه اون‌ها رو توی جدول بذاری، هر گروه یه سطر و هر خوراک یه ستون، می‌بینی اونجا چطور کار می‌کرده. این عددها ساختگی‌ان.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">Switch to our example of <a href="https://doi.org/10.15252/msb.20188746">single-cell RNA sequencing</a>. I put cells in rows and genes in columns. Each entry counts what we detected for that gene in that cell.</span> <span lang="fa">حالا توی مثال <a href="https://doi.org/10.15252/msb.20188746">توالی‌یابی آران‌ای تک‌سلولی (scRNA-seq)</a> من هر سلول رو توی یه ردیف و هر ژن رو توی یه ستون گذاشتم. هر عدد شمارش ثبت‌شده برای همون ژن توی همون سلوله.</span></p>
+<p><span lang="en">How does a molecule become a number? The cell is opened in its own tiny drop. Each RNA is copied into DNA and gets two labels: one says which cell it came from, the other marks the single molecule, so that later copies of it are counted once. That second label is a UMI. A mammalian cell holds hundreds of thousands of messenger RNAs, and the method catches only a part, often around 5 to 30%. So a zero can mean “not there” or “there, but missed”.</span> <span lang="fa">یه مولکول چطور می‌شه یه عدد؟ هر سلول توی یه قطره خیلی کوچیک باز می‌شه. از روی هر آران‌ای یه نسخه دی‌ان‌ای می‌سازن و دو برچسب بهش می‌زنن: یکی می‌گه مال کدوم سلوله و اون یکی خود همون مولکول رو نشونه می‌کنه تا کپی‌هاش دوباره شمرده نشن. به برچسب دوم UMI می‌گن. یه سلول پستاندار صدها هزار آران‌ای پیام‌رسان داره و روش فقط بخشی رو می‌گیره، خیلی وقت‌ها حدود ۵ تا ۳۰ درصد. پس صفر می‌تونه یعنی «نبود» یا «بود، ولی از دستمون رفت».</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">Before you compare two rows, ask how much was counted in each one. If one cell was simply read more deeply, all its numbers are larger. Correcting for this is called normalization.</span> <span lang="fa">قبل از مقایسه دو سطر بپرس توی هرکدوم چقدر شمرده شده. اگه یه سلول فقط عمیق‌تر خونده شده باشه، همه عددهاش بزرگ‌ترن. اصلاح این تفاوت نرمال‌سازی اسم داره.</span></p>
+<p><span lang="en">Try it with numbers. In cell A we counted 5,000 molecules, 10 of them from one gene. In cell B we counted 20,000, and 40 from that gene. Is B four times higher? Divide by the total and multiply by 10,000: both give 20. Then we usually take a logarithm, so that a few very busy genes do not rule the picture. But be careful. Some cells really do contain more RNA, and this step hides that difference.</span> <span lang="fa">با عدد امتحانش کن. توی سلول A پنج هزار مولکول شمردیم که ۱۰ تاش مال یه ژن بود. توی سلول B بیست هزار تا شمردیم و ۴۰ تاش مال همون ژن. B چهار برابره؟ بر کل تقسیم کن و در ۱۰ هزار ضرب کن: هر دو می‌شن ۲۰. بعد معمولا لگاریتم می‌گیریم تا چند ژن خیلی پرکار کل تصویر رو نگیرن. ولی حواست باشه. بعضی سلول‌ها واقعا آران‌ای بیشتری دارن و این کار اون تفاوت رو پنهون می‌کنه.</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="normalise">
+<figure class="formula figure" id="formula-normalise" data-formula="normalise"><figcaption><span lang="en">From a count to a number you may compare</span><span lang="fa">از شمارش تا عددی که می‌شه مقایسه کرد</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="y = ln (1 + x / T × 10^4)"><mi data-p="6">y</mi><mo>=</mo><mi data-p="5">ln</mi><mrow><mo>(</mo><mn data-p="4">1</mn><mo>+</mo><mfrac data-p="2"><mrow><mrow data-p="0" data-v="x"><mi data-p="0" data-v="x">x</mi></mrow></mrow><mrow><mrow data-p="1" data-v="T"><mi data-p="1" data-v="T">T</mi></mrow></mrow></mfrac><mo>×</mo><msup data-p="3"><mn>10</mn><mn>4</mn></msup><mo>)</mo></mrow></math></div></figure>
+</div>
+<div class="plain code-here" data-of="transcriptomics">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>transcriptomics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="transcriptomics.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># rows are cells, columns are genes</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>genes <span class="op">=</span> [<span class="st">"gene_1"</span>, <span class="st">"all_other_genes"</span>]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> np.array([[<span class="dv">10</span>, <span class="dv">4990</span>],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">40</span>, <span class="dv">19960</span>]])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>per_10k <span class="op">=</span> counts <span class="op">/</span> total <span class="op">*</span> <span class="dv">10_000</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>logged <span class="op">=</span> np.log1p(per_10k)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, cell <span class="kw">in</span> <span class="bu">enumerate</span>(cells):</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"cell </span><span class="sc">{</span>cell<span class="sc">}</span><span class="ss">: total </span><span class="sc">{</span>total[i, <span class="dv">0</span>]<span class="sc">:6}</span><span class="ss">  raw </span><span class="sc">{</span>counts[i, <span class="dv">0</span>]<span class="sc">:3}</span><span class="ss">  "</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"per 10,000 </span><span class="sc">{</span>per_10k[i, <span class="dv">0</span>]<span class="sc">:.0f}</span><span class="ss">  log </span><span class="sc">{</span>logged[i, <span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cell A: total   5000  raw  10  per 10,000 20  log 3.04</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>cell B: total  20000  raw  40  per 10,000 20  log 3.04</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-transcriptomics" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-transcriptomics" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="pileup">
+<section id="genomics" class="level2 step" data-v="0">
+<h2 data-anchor-id="genomics"><span lang="en">A mistake, or a real difference?</span> <span lang="fa">اشتباهه، یا تفاوت واقعی؟</span></h2>
+<p><span lang="en">A sequencing machine reads DNA in short pieces and sometimes gets a letter wrong. The top row is the reference. Here is one read with a different letter. Would you believe it?</span> <span lang="fa">دستگاه توالی‌یاب دی‌ان‌ای (DNA) رو تکه‌تکه می‌خونه و گاهی یه حرف رو اشتباه می‌خونه. ردیف بالا توالی مرجعه. اینجا یه خوانش حرف متفاوتی داره. باورش می‌کنی؟</span></p>
+<p><span lang="en">Each letter comes with a quality score, called Q. Q20 means one mistake in 100, Q30 one in 1,000, Q40 one in 10,000. A person has six billion letters in both copies together. Even with one mistake in 1,000, reading each place once would leave millions of errors. That is why we read every place many times. The number of reads over a place is its depth.</span> <span lang="fa">هر حرف یه نمره کیفیت داره که بهش Q می‌گن. Q20 یعنی یه اشتباه توی ۱۰۰ حرف، Q30 یکی توی ۱۰۰۰ و Q40 یکی توی ۱۰ هزار. هر آدم توی دو نسخه روی هم شش میلیارد حرف داره. حتی با یه اشتباه توی هر هزار حرف، اگه هر جا رو فقط یه بار بخونیم، میلیون‌ها غلط می‌مونه. برای همین هر جا رو چند بار می‌خونیم. به تعداد خوانش‌های روی هر جا عمق (depth) می‌گن.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Add more reads. Grey mistakes appear once, here and there. The orange letter keeps coming back in one place. About half the reads show it, as if it came from one parent.</span> <span lang="fa">خوانش‌های بیشتری اضافه کن. اشتباه‌های خاکستری یه بار و پراکنده‌ان. حرف نارنجی مدام توی یه جا برمی‌گرده. حدود نصف خوانش‌ها اون رو دارن، انگار از یکی از والدین اومده باشه.</span></p>
+<p><span lang="en">Here 6 of 11 reads carry the new letter. If you inherited it from one parent you expect about half, so 6 is what we would hope to see. Could six machine errors agree by luck? With one error in 1,000 the chance is far below one in a billion. Yet a program can still be fooled. If the reads belong to a similar piece elsewhere in the genome, or are copies of one molecule, then six reads are not six witnesses.</span> <span lang="fa">اینجا ۶ تا از ۱۱ خوانش حرف تازه رو دارن. اگه از یکی از والدین به ارث رسیده باشه، انتظار داریم حدود نصف باشن، پس ۶ همون چیزیه که باید ببینیم. ممکنه شش تا خطای دستگاه اتفاقی با هم یکی دربیان؟ با یه خطا توی هزار، احتمالش خیلی کمتر از یک در میلیارده. با این حال برنامه هنوز می‌تونه گول بخوره. اگه خوانش‌ها مال یه تکه شبیه توی جای دیگه ژنوم باشن، یا همه کپی یه مولکول باشن، شش خوانش شش شاهد نیستن.</span></p>
+</div>
+<div class="step" data-v="0.8">
+<p><span lang="en">A difference is not yet a cause. You carry millions of small differences, and most of them do no harm.</span> <span lang="fa">تفاوت هنوز به معنی علت نیست. خود تو میلیون‌ها تفاوت کوچیک داری و بیشترشون بی‌ضررن.</span></p>
+<p><span lang="en">Compared with the reference, a person typically differs at four to five million places. How do we find the few that matter? We ask how common the letter is among healthy people, whether it changes a protein, whether relatives with the disease share it, and whether an experiment shows an effect. The reference itself is not a perfect human either. It is a map built from a few people.</span> <span lang="fa">هر آدم معمولا توی چهار تا پنج میلیون جا با توالی مرجع فرق داره. پس چند تای مهم رو چطور پیدا کنیم؟ می‌پرسیم این حرف بین آدم‌های سالم چقدر رایجه، پروتئینی رو عوض می‌کنه یا نه، فامیل‌های بیمار هم دارنش یا نه، و آزمایش اثری نشون می‌ده یا نه. خود توالی مرجع هم یه انسان کامل و بی‌نقص نیست. نقشه‌ایه که از روی چند نفر ساخته شده.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="genomics">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>genomics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="genomics.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> comb</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>reference <span class="op">=</span> <span class="st">"GATTACA"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>reads <span class="op">=</span> [<span class="st">"GATTACA"</span>, <span class="st">"GATCACA"</span>, <span class="st">"GATCACA"</span>, <span class="st">"GATTACA"</span>, <span class="st">"GATCACA"</span>, <span class="st">"GCTTACA"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>         <span class="st">"GATCACA"</span>, <span class="st">"GATTACA"</span>, <span class="st">"GATCACA"</span>, <span class="st">"GATTACA"</span>, <span class="st">"GATCACA"</span>]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, ref <span class="kw">in</span> <span class="bu">enumerate</span>(reference):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    seen <span class="op">=</span> Counter(read[i] <span class="cf">for</span> read <span class="kw">in</span> reads)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    other, n <span class="op">=</span> <span class="bu">max</span>(((b, k) <span class="cf">for</span> b, k <span class="kw">in</span> seen.items() <span class="cf">if</span> b <span class="op">!=</span> ref),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                   key<span class="op">=</span><span class="kw">lambda</span> q: q[<span class="dv">1</span>], default<span class="op">=</span>(<span class="st">"-"</span>, <span class="dv">0</span>))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    share <span class="op">=</span> n <span class="op">/</span> <span class="bu">len</span>(reads)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    call <span class="op">=</span> <span class="st">"a real difference?"</span> <span class="cf">if</span> share <span class="op">&gt;</span> <span class="fl">0.2</span> <span class="cf">else</span> <span class="st">"a mistake"</span> <span class="cf">if</span> n <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i <span class="op">+</span> <span class="dv">1</span>, ref, <span class="bu">dict</span>(seen), call)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Six or more machine errors in 11 reads, with one error in 1,000 letters (Q30)</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>error <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> (<span class="op">-</span><span class="dv">30</span> <span class="op">/</span> <span class="dv">10</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>luck <span class="op">=</span> <span class="bu">sum</span>(comb(<span class="dv">11</span>, k) <span class="op">*</span> error<span class="op">**</span>k <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> error)<span class="op">**</span>(<span class="dv">11</span> <span class="op">-</span> k) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6</span>, <span class="dv">12</span>))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"by luck: </span><span class="sc">{</span>luck<span class="sc">:.1e}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>1 G {'G': 11}</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>2 A {'A': 10, 'C': 1} a mistake</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>3 T {'T': 11}</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>4 T {'T': 5, 'C': 6} a real difference?</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>5 A {'A': 11}</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>6 C {'C': 11}</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>7 A {'A': 11}</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>by luck: 4.6e-16</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-genomics" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-genomics" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="chromatin">
+<section id="epigenomics" class="level2 step" data-v="0">
+<h2 data-anchor-id="epigenomics"><span lang="en">Is the page open?</span> <span lang="fa">صفحه بازه؟</span></h2>
+<p><span lang="en">DNA is long, so the cell winds it around small spools made of protein. When it is packed tightly, the gene inside is hard to reach.</span> <span lang="fa">دی‌ان‌ای بلنده. سلول اون رو دور قرقره‌های کوچیک پروتئینی می‌پیچونه. وقتی محکم بسته شده باشه، ژن داخلش در دسترس نیست.</span></p>
+<p><span lang="en">The spools are called nucleosomes. Around each one goes 147 letters of DNA, about one and two thirds of a turn. All the DNA of one human cell, laid end to end, is about two metres long, and it fits into a nucleus of a few thousandths of a millimetre. Packing is not only storage. It decides what the cell can read.</span> <span lang="fa">اسم این قرقره‌ها نوکلئوزومه. دور هر کدوم ۱۴۷ حرف دی‌ان‌ای می‌پیچه، حدود یک و دو سوم دور. کل دی‌ان‌ای یه سلول انسان اگه پشت سر هم باز بشه حدود دو متره و توی هسته‌ای به اندازه چند هزارم میلی‌متر جا می‌شه. این پیچیدن فقط برای انبار کردن نیست. تعیین می‌کنه سلول چی رو می‌تونه بخونه.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Pull it open. Now the machinery can reach the gene and make copies. Epigenomics maps the open places and the small chemical marks on DNA and its spools.</span> <span lang="fa">بازش کن. حالا دستگاه رونویسی به ژن می‌رسه و نسخه می‌سازه. اپی‌ژنومیکس نقشه جاهای باز و نشونه‌های شیمیایی کوچیک روی دی‌ان‌ای و قرقره‌هاست.</span></p>
+<p><span lang="en">How do we find the open places? In ATAC-seq an enzyme cuts DNA wherever it can reach. Open regions are cut often, closed ones rarely, so a pile of cuts marks an open page. A second kind of map looks at small chemical tags. A methyl group on C, where it is followed by G near the start of a gene, usually goes with silence. But open does not mean active. An open page has not been read yet.</span> <span lang="fa">جاهای باز رو چطور پیدا می‌کنیم؟ توی روش ATAC-seq یه آنزیم هر جا دستش برسه دی‌ان‌ای رو می‌بره. جاهای باز زیاد بریده می‌شن و جاهای بسته کم، پس هر جا برش‌ها جمع شدن، صفحه بازه. نقشه نوع دوم دنبال نشونه‌های شیمیایی کوچیکه. گروه متیل روی C، وقتی بعدش G باشه و نزدیک شروع ژن، معمولا با ساکت بودن ژن همراهه. ولی باز بودن یعنی فعال بودن؟ نه. صفحه باز هنوز خونده نشده.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="epigenomics">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>epigenomics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="epigenomics.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Every number is the place of one ATAC-seq cut. The numbers are invented</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cuts <span class="op">=</span> [<span class="dv">12</span>, <span class="dv">95</span>, <span class="dv">210</span>, <span class="dv">404</span>, <span class="dv">409</span>, <span class="dv">411</span>, <span class="dv">417</span>, <span class="dv">420</span>, <span class="dv">422</span>, <span class="dv">428</span>, <span class="dv">433</span>, <span class="dv">436</span>, <span class="dv">441</span>, <span class="dv">447</span>, <span class="dv">610</span>, <span class="dv">790</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>window <span class="op">=</span> <span class="dv">50</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>piles <span class="op">=</span> {}</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cut <span class="kw">in</span> cuts:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> cut <span class="op">//</span> window <span class="op">*</span> window</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    piles[start] <span class="op">=</span> piles.get(start, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>average <span class="op">=</span> <span class="bu">len</span>(cuts) <span class="op">/</span> (<span class="dv">800</span> <span class="op">/</span> window)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> start <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">800</span>, window):</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> piles.get(start, <span class="dv">0</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>start<span class="sc">:3}</span><span class="ss">-</span><span class="sc">{</span>start <span class="op">+</span> window <span class="op">-</span> <span class="dv">1</span><span class="sc">:3}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'#'</span> <span class="op">*</span> n<span class="sc">:12}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'open'</span> <span class="cf">if</span> n <span class="op">&gt;</span> <span class="dv">5</span> <span class="op">*</span> average <span class="cf">else</span> <span class="st">''</span><span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>  0- 49 #</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> 50- 99 #</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>100-149</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>150-199</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>200-249 #</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>250-299</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>300-349</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>350-399</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>400-449 ###########  open</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>450-499</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>500-549</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>550-599</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>600-649 #</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>650-699</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>700-749</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>750-799 #</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-epigenomics" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-epigenomics" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="spectrum">
+<section id="proteomics" class="level2 step" data-v="0.02">
+<h2 data-anchor-id="proteomics"><span lang="en">Weigh the pieces.</span> <span lang="fa">تکه‌ها رو وزن کن.</span></h2>
+<p><span lang="en">RNA is a plan. Proteins do most of the work. To find them, we cut proteins into short chains and weigh them in a mass spectrometer.</span> <span lang="fa">آران‌ای نقشه‌ست. بیشتر کار رو پروتئین‌ها انجام می‌دن. برای پیدا کردنشون، پروتئین رو به زنجیرهای کوتاه می‌بریم و با طیف‌سنج جرمی وزن می‌کنیم.</span></p>
+<p><span lang="en">The scissors are usually trypsin, an enzyme that cuts after the blocks K and R. That gives pieces of a handy length. Why not simply use RNA counts? Because the two agree only in part. A protein can be made faster, live longer, move to another place, or be switched on by a small tag such as phosphate, which adds 80 units of mass. RNA shows none of this.</span> <span lang="fa">قیچی معمولا تریپسینه، آنزیمی که بعد از قطعه‌های K و R می‌بره و تکه‌هایی با طول مناسب می‌ده. چرا از همون شمارش آران‌ای استفاده نکنیم؟ چون این دو فقط تا حدی با هم جورن. یه پروتئین می‌تونه تندتر ساخته بشه، بیشتر عمر کنه، بره یه جای دیگه، یا با یه نشونه کوچیک مثل فسفات روشن بشه که ۸۰ واحد به وزنش اضافه می‌کنه. آران‌ای هیچ‌کدوم رو نشون نمی‌ده.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Each piece is a little longer than the one before. The step in weight tells which block was added: 87 is S, 71 is A, 99 is V, 129 is E. Read the steps and you have read the chain.</span> <span lang="fa">هر تکه یه‌کم از قبلی بلندتره. پله وزن می‌گه چه قطعه‌ای اضافه شده: ۸۷ یعنی S، ۷۱ یعنی A، ۹۹ یعنی V و ۱۲۹ یعنی E. پله‌ها رو بخون، زنجیر رو خوندی!</span></p>
+<p><span lang="en">Read our picture: 87, then 71, then 99, then 129 spells S-A-V-E. The numbers are rounded; a real instrument measures 87.03 or 71.04. Two blocks, leucine and isoleucine, have exactly the same mass, so this ladder cannot tell L from I. In practice a program compares the measured ladder with every ladder that known proteins could give, and it reports how often such a match would be false.</span> <span lang="fa">شکل ما رو بخون: ۸۷، بعد ۷۱، بعد ۹۹، بعد ۱۲۹ می‌شه S-A-V-E. این عددها گرد شدن؛ دستگاه واقعی ۸۷٫۰۳ یا ۷۱٫۰۴ رو نشون می‌ده. دو قطعه، لوسین و ایزولوسین، دقیقا هم‌وزنن، پس این نردبون نمی‌تونه L رو از I جدا کنه. توی عمل یه برنامه نردبون اندازه‌گیری‌شده رو با همه نردبون‌هایی که پروتئین‌های شناخته‌شده می‌تونن بدن مقایسه می‌کنه و می‌گه همچین جفت شدنی چند وقت یه بار اشتباهه.</span></p>
+</div>
+<div class="step" data-v="0.6">
+<p><span id="metabolomics"></span><span lang="en">The same kind of machine can weigh sugars, fats and other small molecules. That field is called metabolomics.</span> <span lang="fa">همین نوع دستگاه می‌تونه قندها، چربی‌ها و مولکول‌های کوچیک دیگه رو هم وزن کنه. اسم اون حوزه متابولومیکسه.</span></p>
+<p><span lang="en">Metabolites sit closest to what the cell is doing this minute. Some change within seconds, so the way you freeze a sample can matter more than the way you measure it. Many peaks also stay without a name. When you read “we found 300 metabolites”, ask how many were identified with a pure standard and how many only by their weight.</span> <span lang="fa">متابولیت‌ها از همه به کاری که سلول همین دقیقه می‌کنه نزدیک‌ترن. بعضی‌هاشون توی چند ثانیه عوض می‌شن، پس شاید روش منجمد کردن نمونه از روش اندازه‌گیری مهم‌تر باشه. خیلی از قله‌ها هم بی‌اسم می‌مونن. وقتی می‌خونی «۳۰۰ متابولیت پیدا کردیم»، بپرس چند تاش با نمونه خالص شناسایی شده و چند تاش فقط از روی وزن.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="proteomics">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>proteomics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="proteomics.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Weights of the blocks (monoisotopic, in daltons)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>mass <span class="op">=</span> {<span class="st">"G"</span>: <span class="fl">57.021</span>, <span class="st">"A"</span>: <span class="fl">71.037</span>, <span class="st">"S"</span>: <span class="fl">87.032</span>, <span class="st">"P"</span>: <span class="fl">97.053</span>, <span class="st">"V"</span>: <span class="fl">99.068</span>, <span class="st">"T"</span>: <span class="fl">101.048</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"L/I"</span>: <span class="fl">113.084</span>, <span class="st">"N"</span>: <span class="fl">114.043</span>, <span class="st">"D"</span>: <span class="fl">115.027</span>, <span class="st">"Q"</span>: <span class="fl">128.059</span>, <span class="st">"K"</span>: <span class="fl">128.095</span>, <span class="st">"E"</span>: <span class="fl">129.043</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"M"</span>: <span class="fl">131.040</span>, <span class="st">"H"</span>: <span class="fl">137.059</span>, <span class="st">"F"</span>: <span class="fl">147.068</span>, <span class="st">"R"</span>: <span class="fl">156.101</span>, <span class="st">"Y"</span>: <span class="fl">163.063</span>, <span class="st">"W"</span>: <span class="fl">186.079</span>}</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Each piece is one block longer than the one before</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>ladder <span class="op">=</span> [<span class="fl">0.0</span>, <span class="fl">87.03</span>, <span class="fl">158.07</span>, <span class="fl">257.14</span>, <span class="fl">386.18</span>]</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>steps <span class="op">=</span> [b <span class="op">-</span> a <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(ladder, ladder[<span class="dv">1</span>:])]</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>read <span class="op">=</span> [<span class="bu">min</span>(mass, key<span class="op">=</span><span class="kw">lambda</span> block: <span class="bu">abs</span>(mass[block] <span class="op">-</span> step)) <span class="cf">for</span> step <span class="kw">in</span> steps]</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">round</span>(s, <span class="dv">2</span>) <span class="cf">for</span> s <span class="kw">in</span> steps], <span class="st">"-&gt;"</span>, <span class="st">""</span>.join(read))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Trypsin cuts after K and R, but not when P comes next</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>protein <span class="op">=</span> <span class="st">"MASVEKLLRPGTRSAVEK"</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(re.findall(<span class="vs">r"</span><span class="dv">.</span><span class="op">*?</span>(?:<span class="pp">[KR]</span><span class="ex">(</span><span class="fu">?!</span><span class="vs">P</span><span class="ex">)</span><span class="cf">|</span><span class="dv">$</span>)<span class="vs">"</span>, protein)[:<span class="op">-</span><span class="dv">1</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>[87.03, 71.04, 99.07, 129.04] -&gt; SAVE</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>['MASVEK', 'LLRPGTR', 'SAVEK']</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-proteomics" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-proteomics" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="microbes">
+<section id="metagenomics" class="level2 step" data-v="0">
+<h2 data-anchor-id="metagenomics"><span lang="en">One grew. Did the others shrink?</span> <span lang="fa">یکی زیاد شد. بقیه کم شدن؟</span></h2>
+<p><span lang="en">Four kinds of microbes live in one sample. The left column shows the share of each. The right column shows the real amount.</span> <span lang="fa">چهار نوع میکروب توی یه نمونه زندگی می‌کنن. ستون چپ سهم هرکدوم رو نشون می‌ده. ستون راست مقدار واقعی رو.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Only the orange one grew. On the left the others seem to shrink. On the right nothing happened to them.</span> <span lang="fa">فقط نارنجی زیاد شد. توی ستون چپ انگار بقیه کم شدن. توی ستون راست هیچ اتفاقی براشون نیفتاده.</span></p>
+<p><span lang="en">Do the sum with simple numbers. Four microbes, 100 of each: every share is 25%. One of them grows to 700. The total is now 1,000, so its share is 70% and the others fall to 10% each. They did not lose a single cell. Run a test on the shares and you would report four changes. There was only one.</span> <span lang="fa">با عددهای ساده حسابش کن. چهار میکروب، از هر کدوم ۱۰۰ تا: سهم هر کدوم ۲۵ درصده. یکیشون می‌شه ۷۰۰ تا. حالا کل شده ۱۰۰۰، پس سهمش ۷۰ درصده و بقیه هر کدوم می‌رسن به ۱۰ درصد. حتی یه سلول هم از دست ندادن. اگه روی سهم‌ها آزمون بگیری، چهار تغییر گزارش می‌کنی. فقط یکی بوده.</span></p>
+</div>
+<div class="step" data-v="0.6">
+<p><span lang="en">Sequencing usually gives shares, not amounts. So when a paper says a microbe went down, ask: down compared with what?</span> <span lang="fa">توالی‌یابی معمولا سهم رو می‌ده، نه مقدار رو. پس وقتی مقاله‌ای می‌گه میکروبی کم شد، بپرس: کم نسبت به چی؟</span></p>
+<p><span lang="en">Two ways out. First, compare ratios between microbes: the ratios between the quiet three are the same in both columns, and that is the truth. Methods based on log ratios do exactly this. Second, measure the total by another route, for example by counting cells or by adding a known amount of a foreign DNA. Without one of these, “it went down” only means “it went down as a share”.</span> <span lang="fa">دو راه داری. اول، نسبت میکروب‌ها رو با هم مقایسه کن: نسبت اون سه تای آروم به هم توی هر دو ستون یکیه و حقیقت هم همینه. روش‌های لگاریتم نسبت دقیقا همین کار رو می‌کنن. دوم، کل رو از یه راه دیگه اندازه بگیر، مثلا با شمردن سلول‌ها یا اضافه کردن مقدار معلومی دی‌ان‌ای بیگانه. بدون این‌ها، «کم شد» فقط یعنی «سهمش کم شد».</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="metagenomics">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>metagenomics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="metagenomics.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> [<span class="st">"orange"</span>, <span class="st">"gold"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>before <span class="op">=</span> np.array([<span class="dv">100</span>, <span class="dv">100</span>, <span class="dv">100</span>, <span class="dv">100</span>])</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>after  <span class="op">=</span> np.array([<span class="dv">700</span>, <span class="dv">100</span>, <span class="dv">100</span>, <span class="dv">100</span>])     <span class="co"># only the first one grew</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, b, a <span class="kw">in</span> <span class="bu">zip</span>(names, before <span class="op">/</span> before.<span class="bu">sum</span>(), after <span class="op">/</span> after.<span class="bu">sum</span>()):</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:7}</span><span class="ss"> share </span><span class="sc">{</span>b<span class="sc">:.0%}</span><span class="ss"> -&gt; </span><span class="sc">{</span>a<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Shares fell for three microbes that did not change. Their ratio did not</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"gold / green:"</span>, before[<span class="dv">1</span>] <span class="op">/</span> before[<span class="dv">2</span>], <span class="st">"-&gt;"</span>, after[<span class="dv">1</span>] <span class="op">/</span> after[<span class="dv">2</span>])</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># A known amount of foreign DNA brings the real numbers back</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>spike <span class="op">=</span> <span class="dv">50</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>seen <span class="op">=</span> np.append(after, spike) <span class="op">/</span> (after.<span class="bu">sum</span>() <span class="op">+</span> spike)      <span class="co"># what sequencing gives</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"real amounts:"</span>, np.<span class="bu">round</span>(seen[:<span class="op">-</span><span class="dv">1</span>] <span class="op">/</span> seen[<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> spike))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>orange  share 25% -&gt; 70%</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>gold    share 25% -&gt; 10%</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>green   share 25% -&gt; 10%</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>blue    share 25% -&gt; 10%</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>gold / green: 1.0 -&gt; 1.0</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>real amounts: [700. 100. 100. 100.]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-metagenomics" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-metagenomics" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="network">
+<section id="network-and-pathway-analysis" class="level2 step" data-v="0">
+<h2 data-anchor-id="network-and-pathway-analysis"><span lang="en">Who holds it together?</span> <span lang="fa">کی همه رو به هم وصل کرده؟</span></h2>
+<p><span lang="en">Genes and proteins work in groups. A line here means two of them work together. The orange one knows almost everybody.</span> <span lang="fa">ژن‌ها و پروتئین‌ها گروهی کار می‌کنن. هر خط یعنی دو تا از اون‌ها با هم کار دارن. نارنجی تقریبا همه رو می‌شناسه.</span></p>
+<p><span lang="en">Always ask what a line means. It can say that two proteins touch, that two genes rise and fall together, that one switches the other, or only that two names appear in the same papers. These are very different claims, but on a slide they all look like a line. Two genes can also move together because a third one drives both, with no contact between them.</span> <span lang="fa">همیشه بپرس هر خط یعنی چی. می‌تونه یعنی دو پروتئین به هم می‌چسبن، دو ژن با هم کم و زیاد می‌شن، یکی اون یکی رو روشن می‌کنه، یا فقط اسم هر دو توی یه مقاله اومده. این‌ها حرف‌های خیلی متفاوتی‌ان، ولی روی اسلاید همه شکل یه خطن. دو ژن هم می‌تونن با هم بالا و پایین برن چون یه ژن سوم هر دو رو می‌گردونه، بدون اینکه به هم کاری داشته باشن.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Take it away and the network falls into pieces. Such a point is called a hub. A damaged hub can matter more than many damaged edges.</span> <span lang="fa">اون رو بردار، شبکه تکه‌تکه می‌شه. به همچین نقطه‌ای هاب می‌گن. آسیب به یه هاب می‌تونه از آسیب به چند نقطه کناری مهم‌تر باشه.</span></p>
+<p><span lang="en">The number of lines at a point is its degree. In many biological networks most points have a few lines and a small number have very many. Such a network survives the loss of a random point quite well, and suffers when a hub goes. You can test this in the picture: remove the orange point and count the pieces. Then imagine removing one at the edge.</span> <span lang="fa">به تعداد خط‌های هر نقطه درجه (degree) می‌گن. توی خیلی از شبکه‌های زیستی، بیشتر نقطه‌ها چند خط دارن و تعداد کمی خط‌های خیلی زیاد. همچین شبکه‌ای از دست رفتن یه نقطه اتفاقی رو راحت تحمل می‌کنه، ولی با رفتن هاب آسیب می‌بینه. توی شکل امتحانش کن: نقطه نارنجی رو بردار و تکه‌ها رو بشمار. بعد تصور کن به‌جاش یکی از کناری‌ها رو برمی‌داشتی.</span></p>
+</div>
+<div class="step" data-v="0.5">
+<p><span lang="en">One warning: famous proteins are studied more, so they also collect more lines. A hub in the data is not always a hub in the cell.</span> <span lang="fa">یه هشدار: پروتئین‌های مشهور بیشتر مطالعه شدن و خط‌های بیشتری جمع کردن. هاب توی داده همیشه هاب توی سلول نیست.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="network-and-pathway-analysis">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>network-and-pathway-analysis.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="network-and-pathway-analysis.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>edges <span class="op">=</span> [(<span class="st">"hub"</span>, <span class="st">"a"</span>), (<span class="st">"hub"</span>, <span class="st">"b"</span>), (<span class="st">"hub"</span>, <span class="st">"c"</span>), (<span class="st">"hub"</span>, <span class="st">"d"</span>), (<span class="st">"hub"</span>, <span class="st">"e"</span>),</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"a"</span>, <span class="st">"b"</span>), (<span class="st">"d"</span>, <span class="st">"f"</span>)]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> neighbours(edges, gone<span class="op">=</span>()):</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    links <span class="op">=</span> {p: <span class="bu">set</span>() <span class="cf">for</span> e <span class="kw">in</span> edges <span class="cf">for</span> p <span class="kw">in</span> e <span class="cf">if</span> p <span class="kw">not</span> <span class="kw">in</span> gone}</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p, q <span class="kw">in</span> edges:</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p <span class="kw">in</span> links <span class="kw">and</span> q <span class="kw">in</span> links:</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>            links[p].add(q)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>            links[q].add(p)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> links</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pieces(links):</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    left, found <span class="op">=</span> <span class="bu">set</span>(links), []</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> left:</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        group, queue <span class="op">=</span> <span class="bu">set</span>(), [left.pop()]</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> queue:</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>            p <span class="op">=</span> queue.pop()</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>            group.add(p)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>            queue <span class="op">+=</span> links[p] <span class="op">-</span> group</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>        left <span class="op">-=</span> group</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>        found.append(<span class="bu">sorted</span>(group))</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sorted</span>(found)</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>links <span class="op">=</span> neighbours(edges)</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"degree:"</span>, {p: <span class="bu">len</span>(q) <span class="cf">for</span> p, q <span class="kw">in</span> links.items()})</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"all points:     "</span>, pieces(links))</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"without the hub:"</span>, pieces(neighbours(edges, gone<span class="op">=</span>{<span class="st">"hub"</span>})))</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"without f:      "</span>, pieces(neighbours(edges, gone<span class="op">=</span>{<span class="st">"f"</span>})))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>degree: {'hub': 5, 'a': 2, 'b': 2, 'c': 1, 'd': 2, 'e': 1, 'f': 1}</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>all points:      [['a', 'b', 'c', 'd', 'e', 'f', 'hub']]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>without the hub: [['a', 'b'], ['c'], ['d', 'f'], ['e']]</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>without f:       [['a', 'b', 'c', 'd', 'e', 'hub']]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-network-and-pathway-analysis" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb#scrollTo=section-network-and-pathway-analysis" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Give cell B half as many other molecules.</strong></span> <span lang="fa"><strong>بقیه مولکول‌های سلول B رو نصف کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>transcriptomics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="transcriptomics.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>- [40, 19960]</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>+ [40, 9960]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The raw count is still 40, but per 10,000 it is now 40 against 20. This time B really has a larger share.</span> <span lang="fa">شمارش خام هنوز ۴۰ هست، ولی از هر ۱۰ هزار تا می‌شه ۴۰ در برابر ۲۰. این بار سهم B واقعا بیشتره.</span></p>
+<p><span class="why" lang="en">The same raw number told two different stories. Never compare counts before you look at the totals.</span> <span class="why" lang="fa">یه عدد خام دو تا داستان متفاوت گفت. قبل از دیدن کل، شمارش‌ها رو مقایسه نکن.</span></p></li>
+<li><p><span lang="en"><strong>Let all four microbes double.</strong></span> <span lang="fa"><strong>بذار هر چهار میکروب دو برابر بشن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>metagenomics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb14" data-filename="metagenomics.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>- [700, 100, 100, 100]</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>+ [200, 200, 200, 200]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The shares do not move at all: 25% before and after. Only the known foreign DNA shows that everything doubled.</span> <span lang="fa">سهم‌ها اصلا تکون نمی‌خورن: ۲۵٪ قبل، ۲۵٪ بعد. فقط دی‌ان‌ای خارجی با مقدار معلوم نشون می‌ده همه دو برابر شدن.</span></p>
+<p><span class="why" lang="en">A method that sees only shares is blind to this. The best program cannot bring back what nobody measured.</span> <span class="why" lang="fa">روشی که فقط سهم رو می‌بینه این رو نمی‌بینه. بهترین برنامه هم چیزی رو که کسی اندازه نگرفته برنمی‌گردونه.</span></p></li>
+<li><p><span lang="en"><strong>Use windows of 400 letters instead of 50.</strong></span> <span lang="fa"><strong>به‌جای پنجره ۵۰ حرفی، ۴۰۰ حرفی بذار.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>epigenomics.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="epigenomics.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>- window = 50</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>+ window = 400</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The word “open” disappears. The pile is still there, spread over a window that is too wide.</span> <span lang="fa">کلمه open غیب می‌شه. توده برش‌ها هنوز هست، فقط توی پنجره‌ای که زیادی پهنه پخش شده.</span></p>
+<p><span class="why" lang="en">You chose the window, not the cell. Before you accept a result, try another window and see whether it survives.</span> <span class="why" lang="fa">پنجره رو تو انتخاب کردی، نه سلول. قبل از قبول کردن یه نتیجه، پنجره دیگه‌ای رو امتحان کن و ببین دووم میاره یا نه.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/4-fields/1-omics-data/code"><code>1-omics-data/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13, NumPy 2.4.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/omics-data.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/4-fields/1-omics-data/code"><code>1-omics-data/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13، NumPy 2.4.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en"><strong>Genomes.</strong> Open a small public example in IGV. Find one difference and look at the reads that support it. Would you still believe it with half of them?</span> <span lang="fa"><strong>ژنوم.</strong> یه نمونه کوچیک عمومی رو توی نمایشگر ژنوم (IGV) باز کن. یه تفاوت پیدا کن و خوانش‌های پشتیبانش رو ببین. اگه نصف اون‌ها نبود، باز هم باورش می‌کردی؟</span></p>
+<p><span lang="en"><strong>Expression.</strong> Take one small public RNA study. Repeat a single comparison. Then leave one sample out and see whether the answer stays.</span> <span lang="fa"><strong>بیان ژن.</strong> یه مطالعه کوچیک و عمومی آران‌ای بردار. فقط یه مقایسه رو تکرار کن. بعد یه نمونه رو کنار بذار و ببین جواب می‌مونه یا نه.</span></p>
+<p><span lang="en"><strong>Proteins.</strong> Compare the amount of a few proteins in two conditions. Count how many values are missing before you compare the rest.</span> <span lang="fa"><strong>پروتئین.</strong> مقدار چند پروتئین رو توی دو حالت مقایسه کن. قبل از مقایسه بشمار چند مقدار گم شده.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://doi.org/10.15252/msb.20188746">Current best practices in single-cell RNA-seq analysis: a tutorial</a></p>
+<p><span class="by">Luecken, Theis. Molecular Systems Biology, 2019</span></p>
+<p><span lang="en">The clearest first tutorial for single-cell data.</span> <span lang="fa">روشن‌ترین آموزش برای شروع کار با داده تک‌سلول.</span></p></li>
+<li><p><a href="https://doi.org/10.1186/s13059-014-0550-8">Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2</a></p>
+<p><span class="by">Love, Huber, Anders. Genome Biology, 2014</span></p>
+<p><span lang="en">How to compare gene counts when you only have a few samples.</span> <span lang="fa">وقتی فقط چند نمونه داری، شمارش ژن‌ها رو چطور مقایسه کنی.</span></p></li>
+<li><p><a href="https://doi.org/10.1126/science.abj6987">The complete sequence of a human genome</a></p>
+<p><span class="by">Nurk and others. Science, 2022</span></p>
+<p><span lang="en">The first human genome read from end to end.</span> <span lang="fa">اولین ژنوم انسان که از ابتدا تا انتها خونده شد.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/nmeth.2688">ATAC-seq: finding open chromatin</a></p>
+<p><span class="by">Buenrostro and others. Nature Methods, 2013</span></p>
+<p><span lang="en">A quick way to find the open places in DNA.</span> <span lang="fa">راهی سریع برای پیدا کردن جاهای باز DNA.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/nature19949">Mass-spectrometric exploration of proteome structure and function</a></p>
+<p><span class="by">Aebersold, Mann. Nature, 2016</span></p>
+<p><span lang="en">What we can learn by weighing proteins.</span> <span lang="fa">با وزن‌کردن پروتئین‌ها چه چیزهایی می‌فهمیم.</span></p></li>
+<li><p><a href="https://doi.org/10.3389/fmicb.2017.02224">Microbiome Datasets Are Compositional: And This Is Not Optional</a></p>
+<p><span class="by">Gloor and others. Frontiers in Microbiology, 2017</span></p>
+<p><span lang="en">Why shares can mislead you, with examples.</span> <span lang="fa">چرا سهم‌ها می‌تونن گمراهت کنن، همراه با مثال.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/nrg1272">Network biology: understanding the cell’s functional organization</a></p>
+<p><span class="by">Barabási, Oltvai. Nature Reviews Genetics, 2004</span></p>
+<p><span lang="en">The classic introduction to networks in the cell.</span> <span lang="fa">معرفی کلاسیک شبکه‌ها توی سلول.</span></p></li>
+</ul>
+</section>
+<details class="more">
+<summary>
+<span lang="en">Tools, courses and books</span><span lang="fa">ابزارها، دوره‌ها و کتاب‌ها</span>
+</summary>
+<div class="keep">
+<p><span lang="en">This list is in English.</span> <span lang="fa">این فهرست به انگلیسیه.</span></p>
+<section id="genomics-1" class="level3">
+<h3 data-anchor-id="genomics-1">Genomics</h3>
+<section id="key-concepts" class="level4">
+<h4 data-anchor-id="key-concepts">Key Concepts</h4>
+<ul>
+<li>Whole Genome Sequencing (WGS) Analysis</li>
+<li>Variant Calling and Analysis</li>
+<li>Genome Assembly and Annotation</li>
+<li>Comparative Genomics</li>
+<li>Population Genomics</li>
+</ul>
+</section>
+<section id="recommended-resources" class="level4">
+<h4 data-anchor-id="recommended-resources">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://gatk.broadinstitute.org/">GATK</a> - Genome Analysis Toolkit</li>
+<li><a href="http://bio-bwa.sourceforge.net/">BWA</a> - Burrows-Wheeler Aligner</li>
+<li><a href="http://www.htslib.org/">SAMtools</a> - Sequence Alignment/Map tools</li>
+<li><a href="https://software.broadinstitute.org/software/igv/">IGV</a> - Integrative Genomics Viewer</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://gatk.broadinstitute.org/hc/en-us/articles/360035890711-Best-Practices-Tutorials">GATK Best Practices</a></li>
+<li><a href="https://training.galaxyproject.org/training-material/">Galaxy Training Network</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="transcriptomics-1" class="level3">
+<h3 data-anchor-id="transcriptomics-1">Transcriptomics</h3>
+<section id="key-concepts-1" class="level4">
+<h4 data-anchor-id="key-concepts-1">Key Concepts</h4>
+<ul>
+<li>RNA-Seq Data Analysis</li>
+<li>Differential Expression Analysis</li>
+<li>Alternative Splicing Analysis</li>
+<li>Single-Cell RNA-Seq</li>
+<li>Long-Read RNA Sequencing</li>
+</ul>
+</section>
+<section id="recommended-resources-1" class="level4">
+<h4 data-anchor-id="recommended-resources-1">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://bioconductor.org/packages/release/bioc/html/DESeq2.html">DESeq2</a> - Differential Expression Analysis</li>
+<li><a href="https://github.com/alexdobin/STAR">STAR</a> - RNA-Seq Aligner</li>
+<li><a href="https://satijalab.org/seurat/">Seurat</a> - Single-Cell Analysis</li>
+<li><a href="https://scanpy.readthedocs.io/">Scanpy</a> - Single-Cell Analysis in Python</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://www.ebi.ac.uk/training/online/courses/functional-genomics-ii-common-technologies-and-data-analysis-methods/rna-sequencing/">RNA-Seq Analysis Course</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="proteomics-1" class="level3">
+<h3 data-anchor-id="proteomics-1">Proteomics</h3>
+<section id="key-concepts-2" class="level4">
+<h4 data-anchor-id="key-concepts-2">Key Concepts</h4>
+<ul>
+<li>Mass Spectrometry Data Analysis</li>
+<li>Protein Identification and Quantification</li>
+<li>Post-Translational Modifications</li>
+<li>Protein-Protein Interactions</li>
+<li>Structural Proteomics</li>
+</ul>
+</section>
+<section id="recommended-resources-2" class="level4">
+<h4 data-anchor-id="recommended-resources-2">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://maxquant.org/">MaxQuant</a> - Quantitative Proteomics</li>
+<li><a href="https://www.openms.de/">OpenMS</a> - Open Source Mass Spectrometry</li>
+<li><a href="https://cox-labs.github.io/coxdocs/perseus_instructions.html">Perseus</a> - Proteomics Data Analysis</li>
+<li><a href="https://string-db.org/">STRING</a> - Protein-Protein Interaction Networks</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:</li>
+</ul>
+</section>
+</section>
+<section id="metabolomics-list" class="level3">
+<h3 data-anchor-id="metabolomics-list">Metabolomics</h3>
+<section id="key-concepts-3" class="level4">
+<h4 data-anchor-id="key-concepts-3">Key Concepts</h4>
+<ul>
+<li>Metabolite Identification</li>
+<li>Metabolic Pathway Analysis</li>
+<li>Flux Balance Analysis</li>
+<li>Metabolite Profiling</li>
+<li>Integration with Other Omics Data</li>
+</ul>
+</section>
+<section id="recommended-resources-3" class="level4">
+<h4 data-anchor-id="recommended-resources-3">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://xcmsonline.scripps.edu/">XCMS Online</a> - Metabolomics Data Processing</li>
+<li><a href="https://www.metaboanalyst.ca/">MetaboAnalyst</a> - Comprehensive Metabolomics Analysis</li>
+<li><a href="http://mzmine.github.io/">MZmine</a> - Mass Spectrometry Data Processing</li>
+<li><a href="https://www.genome.jp/kegg/">KEGG</a> - Metabolic Pathways Database</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://metabolomicssociety.org/resources/training">Metabolomics Society Training</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="epigenomics-1" class="level3">
+<h3 data-anchor-id="epigenomics-1">Epigenomics</h3>
+<section id="key-concepts-4" class="level4">
+<h4 data-anchor-id="key-concepts-4">Key Concepts</h4>
+<ul>
+<li>DNA Methylation Analysis</li>
+<li>Chromatin Accessibility (ATAC-Seq)</li>
+<li>Histone Modification Analysis</li>
+<li>ChIP-Seq Analysis</li>
+<li>Epigenetic Regulation</li>
+</ul>
+</section>
+<section id="recommended-resources-4" class="level4">
+<h4 data-anchor-id="recommended-resources-4">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://www.bioinformatics.babraham.ac.uk/projects/bismark/">Bismark</a> - DNA Methylation Analysis</li>
+<li><a href="https://github.com/macs3-project/MACS">MACS2</a> - ChIP-Seq Peak Calling</li>
+<li><a href="http://homer.ucsd.edu/homer/">HOMER</a> - Motif Discovery</li>
+<li><a href="https://deeptools.readthedocs.io/">DeepTools</a> - ChIP-Seq Data Analysis</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:</li>
+</ul>
+</section>
+</section>
+<section id="metagenomics-1" class="level3">
+<h3 data-anchor-id="metagenomics-1">Metagenomics</h3>
+<section id="key-concepts-5" class="level4">
+<h4 data-anchor-id="key-concepts-5">Key Concepts</h4>
+<ul>
+<li>16S rRNA Analysis</li>
+<li>Shotgun Metagenomics</li>
+<li>Taxonomic Classification</li>
+<li>Functional Profiling</li>
+<li>Microbial Community Analysis</li>
+</ul>
+</section>
+<section id="recommended-resources-5" class="level4">
+<h4 data-anchor-id="recommended-resources-5">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://qiime2.org/">QIIME2</a> - Microbiome Analysis</li>
+<li><a href="https://huttenhower.sph.harvard.edu/metaphlan/">MetaPhlAn</a> - Metagenomic Profiling</li>
+<li><a href="https://ccb.jhu.edu/software/kraken2/">Kraken2</a> - Taxonomic Classification</li>
+<li><a href="https://www.ebi.ac.uk/metagenomics">MGnify</a> - Metagenomics Analysis at EMBL-EBI</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://docs.qiime2.org/">QIIME2 Tutorials</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="network-and-pathway-analysis-1" class="level3">
+<h3 data-anchor-id="network-and-pathway-analysis-1">Network and Pathway Analysis</h3>
+<section id="key-concepts-6" class="level4">
+<h4 data-anchor-id="key-concepts-6">Key Concepts</h4>
+<ul>
+<li>Gene Regulatory Networks</li>
+<li>Protein-Protein Interaction Networks</li>
+<li>Metabolic Networks</li>
+<li>Pathway Enrichment Analysis</li>
+<li>Network Visualization</li>
+</ul>
+</section>
+<section id="recommended-resources-6" class="level4">
+<h4 data-anchor-id="recommended-resources-6">Recommended Resources</h4>
+<ul>
+<li><strong>Tools and Software</strong>:
+<ul>
+<li><a href="https://cytoscape.org/">Cytoscape</a> - Network Visualization</li>
+<li><a href="https://string-db.org/">STRING</a> - Protein Interaction Networks</li>
+<li><a href="https://www.gsea-msigdb.org/gsea/index.jsp">GSEA</a> - Gene Set Enrichment Analysis</li>
+<li><a href="https://reactome.org/">Reactome</a> - Pathway Database</li>
+</ul></li>
+<li><strong>Learning Resources</strong>:
+<ul>
+<li><a href="https://cytoscape.org/documentation_users.html">Cytoscape Tutorials</a></li>
+</ul></li>
+</ul>
+</section>
+</section>
+</div>
+</details>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/omics-data.js" defer=""></script>
+<script src="../assets/formulas/omics-data.js" defer=""></script><script src="../assets/formulas.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/omics-data.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,10 @@
+<!-- PATOQ icon: an open book with three cells below it. Together they are the letter pe (پ), the first letter of پاتوق. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#0b0b0c"/>
+  <g transform="translate(32 32) scale(0.88) translate(-32 -33)">
+    <path fill="#f6f2ea" d="M5 12C16 12 27 15 30.4 23V41C25 35 16 32.5 5 32.5ZM59 12C48 12 37 15 33.6 23V41C39 35 48 32.5 59 32.5Z"/>
+    <circle cx="21.5" cy="46" r="4.6" fill="#dfb25c"/>
+    <circle cx="42.5" cy="46" r="4.6" fill="#4fa9a3"/>
+    <circle cx="32" cy="54" r="4.6" fill="#ff5a1f"/>
+  </g>
+</svg>

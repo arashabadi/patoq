@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fa" xml:lang="fa" dir="rtl"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/fa/bash-groovy.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/bash-groovy.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/bash-groovy.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/bash-groovy.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Read Bash and Groovy | بش و گرووی رو بخون – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal.html">Your workbench</a></li><li class="breadcrumb-item"><a href="./bash-groovy.html"><span class="chapter-title">Read Bash and Groovy | بش و گرووی رو بخون</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Read Bash and Groovy | بش و گرووی رو بخون</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="fa" dir="rtl">
+<section id="why-are-there-two-kinds-of-dollar-sign-چرا-دو-جور-علامت-دلار-داریم" class="level1 opener" data-symbol="sheet"><nav class="bk-path" lang="fa" dir="rtl"><b>بخش ۲: میز کار</b><a href="terminal.html">خط فرمان</a><a href="git-github.html">گیت و گیت‌هاب</a><a href="conda-docker.html">کاندا و داکر</a><a href="python.html">پایتون رو بخون</a><a href="python-omics.html">پایتون برای اومیکس</a><a href="r.html">R رو بخون</a><a href="bash-groovy.html" aria-current="page">بش و گرووی رو بخون</a><a href="data-structures.html">جعبه‌های داده تک‌سلولی</a><a href="colab.html">گوگل کولب</a><a href="local-llm.html">مدلی مال خودت</a></nav>
+<h1><span lang="en">Why are there two kinds of dollar sign?</span> <span lang="fa">چرا دو جور علامت دلار داریم؟</span></h1>
+<p><span lang="en">Python and R calculate. Bash starts the big tools and moves files, and Groovy is the language in which Nextflow is written. AI mixes the two in one file, and that is where most of the strange mistakes live. If the black window is new to you, begin with <a href="./terminal.html">the terminal</a>.</span> <span lang="fa">پایتون و R حساب می‌کنن. بش ابزارهای بزرگ رو راه می‌اندازه و فایل‌ها رو جابه‌جا می‌کنه، و گرووی زبانیه که نکست فلو باهاش نوشته می‌شه. هوش مصنوعی این دو تا رو توی یه فایل قاطی می‌کنه و بیشتر اشتباه‌های عجیب همون‌جان. اگه پنجره سیاه برات تازه‌ست، از <a href="./terminal.html">ترمینال</a> شروع کن.</span></p>
+</section>
+<div class="scene" data-fig="sh-words">
+<section id="one-word-or-two" class="level2 step" data-v="0">
+<h2 data-anchor-id="one-word-or-two"><span lang="en">One word, or two?</span> <span lang="fa">یه کلمه، یا دو تا؟</span></h2>
+<p><span lang="en">In Bash <code>sample="mouse 1"</code> gives a name, without spaces around the <code>=</code>. The dollar asks for the value: <code>$sample</code>. Bash then cuts the line at every space. So <code>ls $sample.txt</code> looks for two files, <code>mouse</code> and <code>1.txt</code>, that nobody made.</span> <span lang="fa">توی بش <code>sample="mouse 1"</code> اسم می‌ذاره، بدون فاصله دور <code>=</code>. دلار مقدار رو می‌خواد: <code>$sample</code>. بعد بش خط رو سر هر فاصله می‌بره. پس <code>ls $sample.txt</code> دنبال دو تا فایل می‌گرده، <code>mouse</code> و <code>1.txt</code>، که هیچ‌کس نساخته.</span></p>
+<p><span lang="en">Double quotes hold it together: <code>"$sample.txt"</code>. Single quotes go further: nothing inside is replaced, so <code>'$sample'</code> stays a dollar and a word.</span> <span lang="fa">نقل قول دوتایی کنار هم نگهش می‌داره: <code>"$sample.txt"</code>. نقل قول تکی جلوتر می‌ره: هیچی داخلش عوض نمی‌شه، پس <code>'$sample'</code> همون دلار و کلمه می‌مونه.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Three short forms are in nearly every script. <code>${name%_R1.fastq.gz}</code> cuts an ending off. <code>${name/_R1/_R2}</code> changes one part for another. <code>$(command)</code> runs a command and puts its answer there. Paste any script into <a href="https://www.shellcheck.net/">ShellCheck</a> and it shows you the missing quotes.</span> <span lang="fa">سه تا شکل کوتاه تقریبا توی هر اسکریپتی هست. <code>${name%_R1.fastq.gz}</code> یه ته رو می‌بره. <code>${name/_R1/_R2}</code> یه تکه رو با یکی دیگه عوض می‌کنه. <code>$(command)</code> یه دستور رو اجرا می‌کنه و جوابش رو همون‌جا می‌ذاره. هر اسکریپتی رو توی <a href="https://www.shellcheck.net/">ShellCheck</a> بچسبون، نقل قول‌های جاافتاده رو نشونت می‌ده.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="one-word-or-two">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>one-word-or-two.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="one-word-or-two.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">sample</span><span class="op">=</span><span class="st">"mouse 1"</span>                    <span class="co"># no space around the = sign</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> <span class="st">"</span><span class="va">$sample</span><span class="st">.txt"</span>                 <span class="co"># one file, with a space in its name</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"with quotes:    </span><span class="va">$(</span><span class="fu">ls</span> <span class="st">"</span><span class="va">$sample</span><span class="st">.txt"</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">' '</span><span class="va">)</span><span class="st"> file"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"without quotes: </span><span class="va">$(</span><span class="fu">ls</span> <span class="va">$sample</span>.txt <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-c</span> <span class="st">'No such file'</span><span class="va">)</span><span class="st"> files that nobody made"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'$sample'</span> <span class="st">"</span><span class="va">$sample</span><span class="st">"</span>            <span class="co"># single quotes: letter by letter. Double quotes: the value</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="va">name</span><span class="op">=</span>mouse_1_R1.fastq.gz</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">${name</span><span class="op">%</span>_R1.fastq.gz<span class="va">}</span><span class="st">"</span>         <span class="co"># cut this ending off</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">${name</span><span class="op">/</span><span class="ss">_R1</span><span class="op">/</span>_R2<span class="va">}</span><span class="st">"</span>              <span class="co"># change one part for another</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$(</span><span class="fu">date</span> +%Y <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">' '</span><span class="va">)</span><span class="st"> signs"</span>     <span class="co"># $( ) runs a command and takes its answer</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>with quotes:    1 file</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>without quotes: 2 files that nobody made</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>$sample mouse 1</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>mouse_1</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>mouse_1_R2.fastq.gz</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>5 signs</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-one-word-or-two" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-one-word-or-two" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="sh-careful">
+<section id="a-careful-script" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-careful-script"><span lang="en">A script that stops in time.</span> <span lang="fa">اسکریپتی که به‌موقع می‌ایسته.</span></h2>
+<p><span lang="en">Bash has a bad habit: when a command fails, it goes on with the next one. <code>set -euo pipefail</code> at the top changes that. <code>-e</code> stops at an error, <code>-u</code> stops at a name that nobody gave, and <code>pipefail</code> also notices an error in the middle of a pipe.</span> <span lang="fa">بش یه عادت بد داره: وقتی یه دستور خراب می‌شه، می‌ره سراغ بعدی. <code>set -euo pipefail</code> اول فایل این رو عوض می‌کنه. <code>-e</code> سر خطا می‌ایسته، <code>-u</code> سر اسمی که کسی نذاشته، و <code>pipefail</code> خطای وسط لوله رو هم می‌بینه.</span></p>
+<p><span lang="en">Without it, our script counted the lines of a file that does not exist, printed 0 and went on. A zero that looks like a result.</span> <span lang="fa">بدون اون، اسکریپت ما خط‌های فایلی رو شمرد که وجود نداره، چاپ کرد ۰ و رفت جلو. صفری که شبیه نتیجه‌ست.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en"><code>$1</code> is the first word after the name of the script, <code>${2:-1}</code> the second one or else 1. Inside <code>[ ]</code> stands a question: <code>-s</code> asks if a file has something in it, <code>-f</code> if it exists. Every program ends with a number: 0 is good, anything else is trouble. <code>&amp;&amp;</code> goes on after a 0, <code>||</code> after trouble. So <code>|| true</code> at the end of a line means: I do not want to hear about it. Ask why.</span> <span lang="fa"><code>$1</code> اولین کلمه بعد از اسم اسکریپته، <code>${2:-1}</code> دومی یا اگه نبود ۱. داخل <code>[ ]</code> یه سوال هست: <code>-s</code> می‌پرسه فایل چیزی توش داره، <code>-f</code> می‌پرسه اصلا هست. هر برنامه با یه عدد تموم می‌شه: ۰ یعنی خوب، هر چیز دیگه یعنی دردسر. <code>&amp;&amp;</code> بعد از ۰ می‌ره جلو و <code>||</code> بعد از دردسر. پس <code>|| true</code> ته یه خط یعنی: نمی‌خوام چیزی درباره‌اش بشنوم. بپرس چرا.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="a-careful-script">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-careful-script.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="a-careful-script.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> count.sh <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="st">#!/usr/bin/env bash</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">set -euo pipefail                   # stop at an error, at an unknown name, and inside a pipe</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="st">file=${1:?give me a FASTQ file}     # the first word after the name of the script</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st">least=${2:-1}                       # the second one, or 1</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="st">if [ ! -s "$file" ]; then           # -s: it exists and is not empty</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="st">    echo "nothing in $file" &gt;&amp;2     # complaints take the second road</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="st">    exit 1</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="st">fi</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="st">reads=$(( $(wc -l &lt; "$file") / 4 ))</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="st">[ "$reads" -ge "$least" ] &amp;&amp; echo "$file: $reads reads"</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'@r1\nACGT\n+\nIIII\n'</span> <span class="op">&gt;</span> good.fastq</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> empty.fastq</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> count.sh good.fastq</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> count.sh empty.fastq <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"it stopped with number </span><span class="va">$?</span><span class="st">"</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> count.sh <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"it stopped with number </span><span class="va">$?</span><span class="st">"</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"--- the same mistake with and without care"</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> <span class="at">-c</span> <span class="st">'cat no_such_file 2&gt;/dev/null | wc -l; echo "goes on, number $?"'</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> <span class="at">-c</span> <span class="st">'set -euo pipefail; cat no_such_file 2&gt;/dev/null | wc -l; echo "goes on"'</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"stopped, number </span><span class="va">$?</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>good.fastq: 1 reads</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>nothing in empty.fastq</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>it stopped with number 1</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>count.sh: line 3: 1: give me a FASTQ file</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>it stopped with number 1</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>--- the same mistake with and without care</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>0</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>goes on, number 0</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>0</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>stopped, number 1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-a-careful-script" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-a-careful-script" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="sh-loop">
+<section id="a-loop-over-samples" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-loop-over-samples"><span lang="en">The same work for every sample.</span> <span lang="fa">همون کار برای همه نمونه‌ها.</span></h2>
+<p><span lang="en">This loop is in thousands of scripts. The star finds every file that ends in <code>_R1.fastq.gz</code>. The name of the sample is what remains when you cut the ending off, and the name of the second file is built from it.</span> <span lang="fa">این حلقه توی هزاران اسکریپته. ستاره همه فایل‌هایی رو پیدا می‌کنه که آخرشون <code>_R1.fastq.gz</code> هست. اسم نمونه همونه که بعد از بریدن ته می‌مونه و اسم فایل دوم از روی اون ساخته می‌شه.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Mouse 2 has no partner. A careful loop says so and goes on with the next one. A careless one starts the tool with a file that is not there.</span> <span lang="fa">موش ۲ جفت نداره. حلقه با دقت این رو می‌گه و می‌ره سراغ بعدی. حلقه بی‌دقت ابزار رو با فایلی راه می‌اندازه که وجود نداره.</span></p>
+<p><span lang="en">Before you run a loop that AI wrote, put <code>echo</code> in front of the real command. Then it only prints what it would do. Read two of the lines, and take <code>echo</code> away. Do this always when you see <code>rm</code>.</span> <span lang="fa">قبل از اجرای حلقه‌ای که هوش مصنوعی نوشته، جلوی دستور اصلی <code>echo</code> بذار. اون‌وقت فقط چاپ می‌کنه چی کار می‌خواد بکنه. دو تا از خط‌ها رو بخون و بعد <code>echo</code> رو بردار. هر وقت <code>rm</code> دیدی، همیشه همین کار رو بکن.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="a-loop-over-samples">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-loop-over-samples.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="a-loop-over-samples.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> mouse_1_R1.fastq.gz mouse_1_R2.fastq.gz mouse_2_R1.fastq.gz</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r1 <span class="kw">in</span> <span class="pp">*</span>_R1.fastq.gz<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">sample</span><span class="op">=</span><span class="va">${r1</span><span class="op">%</span>_R1.fastq.gz<span class="va">}</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">r2</span><span class="op">=</span><span class="va">${sample}</span>_R2.fastq.gz</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$r2</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"</span><span class="va">$sample</span><span class="st">: no partner, left out"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span>                                    <span class="co"># go on with the next one</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># echo first: it shows the command and does not run it</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> bwa mem <span class="at">-t</span> 4 genome.fa <span class="st">"</span><span class="va">$r1</span><span class="st">"</span> <span class="st">"</span><span class="va">$r2</span><span class="st">"</span> <span class="st">"|"</span> samtools sort <span class="at">-o</span> <span class="st">"</span><span class="va">$sample</span><span class="st">.bam"</span> <span class="at">-</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>bwa mem -t 4 genome.fa mouse_1_R1.fastq.gz mouse_1_R2.fastq.gz | samtools sort -o mouse_1.bam -</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>mouse_2: no partner, left out</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-a-loop-over-samples" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-a-loop-over-samples" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="nf-braces">
+<section id="a-small-recipe-in-braces" class="level2 step" data-v="0">
+<h2 data-anchor-id="a-small-recipe-in-braces"><span lang="en">Braces that hold a small recipe.</span> <span lang="fa">آکولادی که یه دستور پخت کوچیک توشه.</span></h2>
+<p><span lang="en">Groovy looks new and is mostly familiar. <code>def</code> gives a name. <code>['CD3E', 'LYZ']</code> is a list and counts from 0. <code>[id: 'mouse_1', paired: true]</code> is a map, the dictionary of Python, and <code>sample.id</code> asks it.</span> <span lang="fa">گرووی تازه به نظر میاد ولی بیشترش آشناست. <code>def</code> اسم می‌ذاره. <code>['CD3E', 'LYZ']</code> یه فهرسته و از صفر می‌شمره. <code>[id: 'mouse_1', paired: true]</code> یه map هست، همون دیکشنری پایتون، و <code>sample.id</code> ازش می‌پرسه.</span></p>
+<p><span lang="en">New is the closure: <code>{ gene -&gt; gene.toLowerCase() }</code>. A small recipe in braces. What goes in stands before the arrow, what comes out stands after it. <code>.collect { … }</code> does it to each one, and <code>.findAll { … }</code> keeps those that say yes.</span> <span lang="fa">چیز تازه‌اش closure هست: <code>{ gene -&gt; gene.toLowerCase() }</code>. یه دستور پخت کوچیک توی آکولاد. چیزی که می‌ره تو قبل از فلشه و چیزی که درمیاد بعدش. <code>.collect { … }</code> روی هرکدوم انجامش می‌ده و <code>.findAll { … }</code> اونایی رو نگه می‌داره که می‌گن بله.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Two short forms: <code>a ? b : c</code> means “if a, then b, or else c”, and <code>a ?: b</code> means “a, or else b”. Careful with the second: for Groovy, 0 and an empty text also count as no. So <code>reads ?: 'unknown'</code> turns a sample with 0 reads into an unknown one.</span> <span lang="fa">دو تا شکل کوتاه: <code>a ? b : c</code> یعنی «اگه a، پس b، وگرنه c» و <code>a ?: b</code> یعنی «a، وگرنه b». مواظب دومی باش: برای گرووی صفر و متن خالی هم یعنی نه. پس <code>reads ?: 'unknown'</code> نمونه‌ای رو که ۰ خوانش داره می‌کنه نامعلوم.</span></p>
+<p><span lang="en">In a Nextflow file you see closures after <code>.map</code>, <code>.filter</code> and <code>.branch</code>. They work on what flows through a <a href="./nextflow-intro.html#a-channel">channel</a>.</span> <span lang="fa">توی فایل نکست فلو، closure رو بعد از <code>.map</code>، <code>.filter</code> و <code>.branch</code> می‌بینی. روی چیزی کار می‌کنن که توی <a href="./nextflow-intro.html#a-channel">کانال</a> جریان داره.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="a-small-recipe-in-braces">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-small-recipe-in-braces.nf</strong></pre>
+</div>
+<pre class="nextflow" data-filename="a-small-recipe-in-braces.nf"><code>// Groovy, the language under Nextflow. Braces hold a small recipe, the arrow says what goes in
+workflow {
+    def genes = ['CD3E', 'MS4A1', 'LYZ']
+    println genes[0] + ' and ' + genes.size() + ' genes'
+
+    println genes.collect { gene -&gt; gene.toLowerCase() }         // do it to each one
+    println genes.findAll { gene -&gt; gene.length() &gt; 3 }          // keep those that answer yes
+
+    def sample = [id: 'mouse_1', paired: true]                   // a map: names and values
+    println sample.id + ', paired: ' + sample.paired
+    println(sample + [group: 'treated'])                         // a new map, with one thing more
+
+    def reads = 0
+    println reads ?: 'zero counts as no'                         // ?: means "or else"
+    println sample.paired ? 'two files' : 'one file'             // question ? yes : no
+}</code></pre>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>Launching `a-small-recipe-in-braces.nf` [romantic_shaw] - revision: 743a4d05ff</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>CD3E and 3 genes</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>[cd3e, ms4a1, lyz]</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>[CD3E, MS4A1]</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>mouse_1, paired: true</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>[id:mouse_1, paired:true, group:treated]</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>zero counts as no</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>two files</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-a-small-recipe-in-braces" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-a-small-recipe-in-braces" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="nf-dollar">
+<section id="two-kinds-of-dollar" class="level2 step" data-v="0">
+<h2 data-anchor-id="two-kinds-of-dollar"><span lang="en">Whose dollar is it?</span> <span lang="fa">این دلار مال کیه؟</span></h2>
+<p><span lang="en">Between the three quotes of a Nextflow process stands a Bash script. But Nextflow reads it first and fills in its own names. <code>${sample}</code> belongs to Nextflow: it is replaced before Bash starts. <code>\${part}</code> has a backslash. It says “not yours”, and Nextflow leaves it for Bash.</span> <span lang="fa">بین سه تا نقل قول یه process توی نکست فلو، یه اسکریپت بش هست. ولی اول نکست فلو می‌خوندش و اسم‌های خودش رو پر می‌کنه. <code>${sample}</code> مال نکست فلوئه: قبل از شروع بش جاش پر می‌شه. <code>\${part}</code> یه بک‌اسلش داره. می‌گه «مال تو نیست» و نکست فلو برای بش نگهش می‌داره.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Forget the backslash and Nextflow stops with <code>part is not defined</code>. That is the good case. If both languages know the name, nobody complains and you get the wrong value.</span> <span lang="fa">بک‌اسلش رو یادت بره، نکست فلو می‌ایسته و می‌گه <code>part is not defined</code>. این حالت خوبشه. اگه هر دو زبان اون اسم رو بشناسن، کسی غر نمی‌زنه و مقدار اشتباه می‌گیری.</span></p>
+<p><span lang="en">To see what Bash really got, open <code>.command.sh</code> in the <a href="./nextflow-build.html">folder of the task</a>. There all gaps are filled. It is the best place to look when a process fails.</span> <span lang="fa">برای دیدن اینکه بش واقعا چی گرفته، <code>.command.sh</code> رو توی <a href="./nextflow-build.html">پوشه همون کار</a> باز کن. اونجا همه جاهای خالی پر شدن. وقتی یه process خراب می‌شه، بهترین جا برای نگاه کردنه.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="two-kinds-of-dollar">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two-kinds-of-dollar.nf</strong></pre>
+</div>
+<pre class="nextflow" data-filename="two-kinds-of-dollar.nf"><code>// One file, two languages. Who fills the gap, and when?
+process countReads {
+    input:
+    val sample
+
+    output:
+    stdout
+
+    script:
+    """
+    for part in 1 2; do
+        echo "${sample} part \${part}"
+    done
+    """
+}
+
+workflow {
+    countReads(channel.of('mouse_1'))
+    countReads.out.view { text -&gt; text.trim() }
+}</code></pre>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>Launching `two-kinds-of-dollar.nf` [mighty_mestorf] - revision: c0b41f4a3f</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>[1a/7e7756] Submitted process &gt; countReads (1)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>mouse_1 part 1</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>mouse_1 part 2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-two-kinds-of-dollar" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-two-kinds-of-dollar" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="nf-repair">
+<section id="repair-a-process" class="level2 step" data-v="0">
+<h2 data-anchor-id="repair-a-process"><span lang="en">Repair what AI wrote.</span> <span lang="fa">چیزی رو که هوش مصنوعی نوشته درست کن.</span></h2>
+<p><span lang="en">Read a process from outside to inside. <code>input:</code> says what goes in, <code>output:</code> what comes out, <code>script:</code> how. In the first version every sample wrote a file called <code>counts.txt</code>. With one sample that worked. With two, Nextflow stopped at the next step: <code>input file name collision</code>.</span> <span lang="fa">یه process رو از بیرون به داخل بخون. <code>input:</code> می‌گه چی می‌ره تو، <code>output:</code> چی درمیاد و <code>script:</code> چطوری. توی نسخه اول هر نمونه فایلی به اسم <code>counts.txt</code> می‌نوشت. با یه نمونه کار می‌کرد. با دو تا، نکست فلو سر قدم بعدی ایستاد: <code>input file name collision</code>.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">The repair is two words in two places: the name of the sample goes into the output and into the script. The two must agree, letter by letter. A small map called <code>meta</code> travels with each file and remembers whose it is. The community pipelines of <a href="https://nf-co.re/docs/">nf-core</a> do it in the same way.</span> <span lang="fa">تعمیرش یه تغییر کوچیک توی دو جاست: اسم نمونه می‌ره توی output و توی script. این دو باید حرف به حرف یکی باشن. یه map کوچیک به اسم <code>meta</code> همراه هر فایل سفر می‌کنه و یادشه مال کیه. پایپ‌لاین‌های <a href="https://nf-co.re/docs/">nf-core</a> هم همین کار رو می‌کنن.</span></p>
+<p><span lang="en">So test a pipeline from an AI with two samples, never with one.</span> <span lang="fa">پس پایپ‌لاینی رو که هوش مصنوعی ساخته با دو تا نمونه امتحان کن، هیچ‌وقت با یکی.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="repair-a-process">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>repair-a-process.nf</strong></pre>
+</div>
+<pre class="nextflow" data-filename="repair-a-process.nf"><code>// An agent wrote countGenes. The first version called every output "counts.txt"
+process countGenes {
+    tag "${meta.id}"                                  // the name you see on the screen
+
+    input:
+    tuple val(meta), val(genes)
+
+    output:
+    tuple val(meta), path("${meta.id}.counts.txt")    // now each file carries the name of its sample
+
+    script:
+    """
+    echo "${genes.size()}" &gt; ${meta.id}.counts.txt
+    """
+}
+
+process oneTable {
+    input:
+    path files
+
+    output:
+    stdout
+
+    script:
+    """
+    for f in *.counts.txt; do echo "\$f \$(cat \$f)"; done
+    """
+}
+
+workflow {
+    samples = channel.of(
+        [[id: 'mouse_1'], ['CD3E', 'LYZ']],
+        [[id: 'mouse_2'], ['CD3E', 'LYZ', 'NKG7']]
+    )
+    countGenes(samples)
+    oneTable(countGenes.out.map { meta, file -&gt; file }.collect())
+    oneTable.out.view { text -&gt; text.trim() }
+}</code></pre>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>N E X T F L O W  ~  version 26.10.9</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>Launching `repair-a-process.nf` [romantic_mcnulty] - revision: 1983ac52bb</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>[09/b6485d] Submitted process &gt; countGenes (mouse_1)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>[aa/e0e847] Submitted process &gt; countGenes (mouse_2)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>[5d/5e094b] Submitted process &gt; oneTable</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>mouse_1.counts.txt 2</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>mouse_2.counts.txt 3</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-repair-a-process" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb#scrollTo=section-repair-a-process" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>In the last line, take pipefail away: only set -eu.</strong></span> <span lang="fa"><strong>توی خط آخر pipefail رو بردار: فقط set -eu.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-careful-script.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="a-careful-script.sh"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>- bash -c 'set -euo pipefail; cat</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>+ bash -c 'set -eu; cat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">It prints 0 and goes on, although the file does not exist.</span> <span lang="fa">چاپ می‌کنه ۰ و می‌ره جلو، با اینکه فایل وجود نداره.</span></p>
+<p><span class="why" lang="en">A pipe reports only its last program. AI often writes set -e alone, and that does not see a broken first step.</span> <span class="why" lang="fa">لوله فقط از آخرین برنامه‌اش خبر می‌ده. هوش مصنوعی خیلی وقت‌ها فقط set -e می‌نویسه و اون، خرابی قدم اول رو نمی‌بینه.</span></p></li>
+<li><p><span lang="en"><strong>Take .collect() away before the last step.</strong></span> <span lang="fa"><strong>قبل از قدم آخر .collect() رو بردار.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>repair-a-process.nf</strong></pre>
+</div>
+<div class="sourceCode" id="cb14" data-filename="repair-a-process.nf"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>- file -&gt; file }.collect())</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>+ file -&gt; file })</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">oneTable now runs twice, once for each file, and not once for both.</span> <span lang="fa">oneTable حالا دو بار اجرا می‌شه، برای هر فایل یه بار، نه یه بار برای هر دو.</span></p>
+<p><span class="why" lang="en">Nothing is red, and a summary has become many small ones. Count how often a step ran: it must fit your idea.</span> <span class="why" lang="fa">هیچی قرمز نیست، ولی یه خلاصه شده چند تا خلاصه کوچیک. بشمار هر قدم چند بار اجرا شده: باید با فکر تو بخونه.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/7-bash-groovy/code"><code>7-bash-groovy/code/</code></a>. To make the room for it, use <code>tools/envs/nextflow.yml</code>. We ran them with Bash 3.2, Nextflow 26.10.9, Java 17.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/bash-groovy.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/7-bash-groovy/code"><code>7-bash-groovy/code/</code></a> هستن. محیطش رو با <code>tools/envs/nextflow.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Bash 3.2، Nextflow 26.10.9، Java 17.</span></p>
+</section>
+<section id="which-language" class="level2 plain">
+<h2 data-anchor-id="which-language"><span lang="en">Which language is this?</span> <span lang="fa">این کدوم زبانه؟</span></h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><span lang="en">Signs</span> <span lang="fa">نشونه‌ها</span></th>
+<th><span lang="en">How it looks</span> <span lang="fa">قیافه‌اش</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python</td>
+<td><code>def f(x):</code>, <code>import</code>, <code>None</code></td>
+<td><span lang="en">Colons, and space at the start of a line</span> <span lang="fa">دو نقطه، و فاصله اول خط</span></td>
+</tr>
+<tr class="even">
+<td>R</td>
+<td><code>&lt;-</code>, <code>library()</code>, <code>$</code>, <code>~</code></td>
+<td><span lang="en">Arrows and a dollar inside a name</span> <span lang="fa">فلش، و دلار وسط اسم</span></td>
+</tr>
+<tr class="odd">
+<td>Bash</td>
+<td><code>$name</code>, <code>fi</code>, <code>done</code></td>
+<td><span lang="en">A dollar in front, blocks end with a word</span> <span lang="fa">دلار اول اسم، بسته شدن با یه کلمه</span></td>
+</tr>
+<tr class="even">
+<td>Groovy</td>
+<td><code>{ x -&gt; … }</code>, <code>def</code>, <code>[id: 1]</code></td>
+<td><span lang="en">Braces with an arrow</span> <span lang="fa">آکولاد با یه فلش</span></td>
+</tr>
+<tr class="odd">
+<td>Nextflow</td>
+<td><code>process</code>, <code>workflow</code>, <code>channel</code></td>
+<td><span lang="en">Groovy outside, Bash between three quotes</span> <span lang="fa">بیرونش گرووی، بین سه تا نقل قول بش</span></td>
+</tr>
+</tbody>
+</table>
+<p><span lang="en">Now open any script an AI gave you and find one line that you do not understand. Ask it: “What does this line do, what goes in, what comes out, and what happens if I remove it?” Then remove it and see.</span> <span lang="fa">حالا یکی از اسکریپت‌هایی رو که هوش مصنوعی بهت داده باز کن و یه خط پیدا کن که نمی‌فهمی. ازش بپرس: «این خط چی کار می‌کنه، چی می‌ره تو، چی درمیاد و اگه برش دارم چی می‌شه؟» بعد برش دار و ببین.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://missing.csail.mit.edu/2020/shell-tools/">The Missing Semester: Shell tools and scripting</a></p>
+<p><span class="by">MIT</span></p>
+<p><span lang="en">One lecture with everything a working person needs from Bash.</span> <span lang="fa">یه جلسه، با هر چیزی که یه آدم اهل کار از بش لازم داره.</span></p></li>
+<li><p><a href="https://www.shellcheck.net/">ShellCheck</a></p>
+<p><span class="by">ShellCheck</span></p>
+<p><span lang="en">Paste a script and see its mistakes explained.</span> <span lang="fa">اسکریپت رو بچسبون و اشتباه‌هاش رو با توضیح ببین.</span></p></li>
+<li><p><a href="https://groovy-lang.org/closures.html">Closures</a></p>
+<p><span class="by">Apache Groovy documentation</span></p>
+<p><span lang="en">Long and exact. The first two parts are enough.</span> <span lang="fa">بلند و دقیق. دو بخش اولش کافیه.</span></p></li>
+<li><p><a href="https://docs.seqera.io/nextflow/script">Nextflow scripts</a></p>
+<p><span class="by">Nextflow documentation</span></p>
+<p><span lang="en">What Nextflow takes from Groovy, and what it does in its own way.</span> <span lang="fa">اینکه نکست فلو چی رو از گرووی گرفته و چی رو به سبک خودش انجام می‌ده.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/code-figures.js" defer=""></script><script src="../assets/code-traces.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/bash-groovy.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/bash-groovy.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

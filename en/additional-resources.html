@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/additional-resources.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/additional-resources.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/additional-resources.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/additional-resources.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Library | کتابخونه – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./learning-map.html">Find</a></li><li class="breadcrumb-item"><a href="./additional-resources.html"><span class="chapter-title">Library | کتابخونه</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Library | کتابخونه</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="library-کتابخونه" class="level1 plain top">
+<h1><span lang="en">Library</span> <span lang="fa">کتابخونه</span></h1>
+<p><span lang="en">Courses, videos, books and the papers behind every page. Type a word in either language. Unless we say so, everything is free to read or watch.</span> <span lang="fa">دوره، ویدیو، کتاب و مقاله‌های پشت هر صفحه. فارسی یا انگلیسی یه کلمه بنویس. جز جاهایی که گفتیم، خوندن و دیدن بقیه رایگانه.</span></p>
+<div class="findable library">
+<section id="first-steps" class="level2">
+<h2 data-anchor-id="first-steps"><span lang="en">Five good first steps</span> <span lang="fa">پنج تا شروع خوب</span></h2>
+<ul>
+<li><p><a href="https://seeing-theory.brown.edu/">Seeing Theory</a></p>
+<p><span lang="en">Probability you can play with.</span> <span lang="fa">شانس و احتمال، با شکل‌هایی که می‌شه باهاشون بازی کرد.</span></p></li>
+<li><p><a href="https://www.youtube.com/@statquest">StatQuest</a></p>
+<p><span lang="en">Statistics in small, cheerful videos.</span> <span lang="fa">آمار توی ویدیوهای کوتاه و بامزه.</span></p></li>
+<li><p><a href="https://swcarpentry.github.io/shell-novice/">The Unix Shell</a></p>
+<p><span lang="en">Your first day with the terminal.</span> <span lang="fa">روز اولت با خط فرمان.</span></p></li>
+<li><p><a href="https://rosalind.info/problems/locations/">Rosalind</a></p>
+<p><span lang="en">Learn to code by solving small biology puzzles.</span> <span lang="fa">با حل معماهای کوچیک زیستی، کدنویسی یاد بگیر.</span></p></li>
+<li><p><a href="https://github.com/ossu/bioinformatics">OSSU Bioinformatics</a></p>
+<p><span lang="en">A full free path, built from university courses.</span> <span lang="fa">یه مسیر کامل و رایگان، از دوره‌های دانشگاهی.</span></p></li>
+</ul>
+</section>
+<section id="persian-resources" class="level2">
+<h2 data-anchor-id="persian-resources"><span lang="en">In Persian</span> <span lang="fa">منابع فارسی</span></h2>
+<ul>
+<li><p><a href="https://t.me/SharifiZarchiCourses"><span lang="en">Ali Sharifi-Zarchi’s courses</span> <span lang="fa">دوره‌های علی شریفی زارچی</span></a></p>
+<p><span lang="en">All of his courses, on Telegram. For bioinformatics: the <a href="https://maktabkhooneh.org/course/%D9%85%D9%82%D8%AF%D9%85%D9%87-%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D8%AF%D9%87-%D8%B2%DB%8C%D8%B3%D8%AA%DB%8C-mk374/">introductory course</a>, then the <a href="https://maktabkhooneh.org/course/%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA%D9%87-mk375/">advanced one</a>, both on Maktabkhooneh.</span> <span lang="fa">همه دوره‌هاش توی تلگرام. برای بیوانفورماتیک اول <a href="https://maktabkhooneh.org/course/%D9%85%D9%82%D8%AF%D9%85%D9%87-%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D8%AF%D9%87-%D8%B2%DB%8C%D8%B3%D8%AA%DB%8C-mk374/">دوره مقدماتی</a> و بعد <a href="https://maktabkhooneh.org/course/%D8%A8%DB%8C%D9%88%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA%D9%87-mk375/">دوره پیشرفته</a> توی مکتب‌خونه.</span></p></li>
+<li><p><a href="https://www.aparat.com/TUMS_Immunology/playlists"><span lang="en">Farshid Noorbakhsh, bioinformatics</span> <span lang="fa">فرشید نوربخش، بیوانفورماتیک</span></a></p>
+<p><span lang="en">Playlists on Aparat, from Tehran University of Medical Sciences.</span> <span lang="fa">فهرست‌های پخش توی آپارات، از دانشگاه علوم پزشکی تهران.</span></p></li>
+<li><p><a href="https://www.youtube.com/bioskill"><span lang="en">Bioskill, Milad Ghafoori</span> <span lang="fa">بایواسکیل، میلاد غفوری</span></a></p>
+<p><span lang="en">Structural biology, free.</span> <span lang="fa">زیست‌شناسی ساختاری، رایگان.</span></p></li>
+</ul>
+</section>
+<section id="courses" class="level2">
+<h2 data-anchor-id="courses"><span lang="en">Courses</span> <span lang="fa">دوره‌ها</span></h2>
+<ul>
+<li><p><a href="https://training.galaxyproject.org/training-material/">Galaxy Training</a></p>
+<p><span lang="en">Hands-on lessons that run in the browser. No code at first.</span> <span lang="fa">درس‌های عملی توی مرورگر. اولش کد هم لازم نیست.</span></p></li>
+<li><p><a href="https://www.ebi.ac.uk/training/on-demand">EMBL-EBI Training</a></p>
+<p><span lang="en">Short courses from the people who keep the big databases.</span> <span lang="fa">دوره‌های کوتاه از کسایی که پایگاه‌های داده بزرگ رو نگه می‌دارن.</span></p></li>
+<li><p><a href="https://www.youtube.com/@bioinformaticsdotca">Canadian Bioinformatics Hub</a></p>
+<p><span lang="en">Whole recorded workshops, with open material.</span> <span lang="fa">کارگاه‌های کامل ضبط‌شده، با فایل‌های آزاد.</span></p></li>
+<li><p><a href="https://ocw.mit.edu/courses/7-91j-foundations-of-computational-and-systems-biology-spring-2014/">Foundations of Computational and Systems Biology</a></p>
+<p><span lang="en">A full MIT course, for when you want depth.</span> <span lang="fa">یه دوره کامل از ام‌آی‌تی (MIT)، برای وقتی که عمق می‌خوای.</span></p></li>
+<li><p><a href="https://www.coursera.org/learn/python-genomics">Python for Genomic Data Science</a></p>
+<p><span lang="en">Python with DNA examples, on Coursera.</span> <span lang="fa">پایتون با مثال‌های دی‌ان‌ای، توی کورسرا.</span></p></li>
+<li><p><a href="https://missing.csail.mit.edu/">The Missing Semester</a></p>
+<p><span lang="en">Terminal, Git and the small tools nobody teaches you.</span> <span lang="fa">خط فرمان، گیت و ابزارهای کوچیکی که هیچ‌کس یادت نمی‌ده.</span></p></li>
+<li><p><a href="https://swcarpentry.github.io/git-novice/">Version Control with Git</a></p>
+<p><span lang="en">Git from zero, step by step.</span> <span lang="fa">گیت از صفر، قدم‌به‌قدم.</span></p></li>
+<li><p><a href="https://epcced.github.io/hpc-intro/12-cluster/index.html">Working on a remote computer (HPC)</a></p>
+<p><span lang="en">What a cluster is and how to wait in its queue.</span> <span lang="fa">خوشه محاسباتی چیه و چطور باید توی صفش وایسی.</span></p></li>
+<li><p><a href="https://training.nextflow.io/latest/">Nextflow training</a></p>
+<p><span lang="en">The official course behind our Nextflow pages.</span> <span lang="fa">دوره رسمی‌ای که صفحه‌های نکست فلوی ما از روش ساخته شده.</span></p></li>
+<li><p><a href="https://www.bioinformatics.babraham.ac.uk/training.html">Babraham training</a></p>
+<p><span lang="en">Slides and exercises from a working bioinformatics team.</span> <span lang="fa">اسلاید و تمرین از یه گروه بیوانفورماتیک واقعی.</span></p></li>
+<li><p><a href="https://hbctraining.github.io/main/">Harvard Chan Bioinformatics Core</a></p>
+<p><span lang="en">RNA-seq, single cell and R. Start with <a href="https://github.com/hbctraining/Intro-to-R-with-DGE">this one</a>.</span> <span lang="fa">آران‌ای‌سک، تک‌سلول و آر. از <a href="https://github.com/hbctraining/Intro-to-R-with-DGE">این یکی</a> شروع کن.</span></p></li>
+</ul>
+</section>
+<section id="videos" class="level2">
+<h2 data-anchor-id="videos"><span lang="en">Videos</span> <span lang="fa">ویدیوها</span></h2>
+<ul>
+<li><p><a href="https://www.youtube.com/@OMGenomics">OMGenomics</a></p>
+<p><span lang="en">Maria Nattestad talks about genomes and careers.</span> <span lang="fa">ماریا ناتستاد از ژنوم و مسیر کاری می‌گه.</span></p></li>
+<li><p><a href="https://www.youtube.com/@sanbomics">Sanbomics</a></p>
+<p><span lang="en">Single cell and RNA-seq, with the code on screen.</span> <span lang="fa">تک‌سلول و آران‌ای‌سک، با کد جلوی چشمت.</span></p></li>
+<li><p><a href="https://www.youtube.com/@Bioinformagician">Bioinformagician</a></p>
+<p><span lang="en">Slow and clear R lessons for sequencing data.</span> <span lang="fa">درس‌های آروم و روشن آر برای داده توالی‌یابی.</span></p></li>
+<li><p><a href="https://www.youtube.com/@DannyArends">Danny Arends</a></p>
+<p><span lang="en">Full university lectures on R and genetics.</span> <span lang="fa">درس‌های کامل دانشگاهی درباره آر و ژنتیک.</span></p></li>
+<li><p><a href="https://www.youtube.com/@niemasd">Niema Moshiri</a></p>
+<p><span lang="en">Algorithms behind genomics.</span> <span lang="fa">الگوریتم‌های پشت ژنومیکس.</span></p></li>
+<li><p><a href="https://www.3blue1brown.com/topics/linear-algebra">3Blue1Brown, linear algebra</a></p>
+<p><span lang="en">Finally see what a matrix does.</span> <span lang="fa">بالاخره ببین یه ماتریس چی کار می‌کنه.</span></p></li>
+<li><p><a href="https://www.youtube.com/@bioinformaticscoach">Bioinformatics Coach</a></p>
+<p><span lang="en">Practical tutorials, from beginner to large data.</span> <span lang="fa">آموزش عملی، از شروع تا داده بزرگ.</span></p></li>
+<li><p><a href="https://www.youtube.com/@fenyolab8658">Fenyo Lab</a></p>
+<p><span lang="en">Gene expression and proteomics lectures.</span> <span lang="fa">درس‌های بیان ژن و پروتئومیکس.</span></p></li>
+<li><p><a href="https://www.youtube.com/@profbiot">profbiot</a></p>
+<p><span lang="en">Bioinformatics with R.</span> <span lang="fa">بیوانفورماتیک با آر.</span></p></li>
+<li><p><a href="https://www.youtube.com/@rebelScience">rebelScience</a></p>
+<p><span lang="en">Programming and machine learning with open tools.</span> <span lang="fa">برنامه‌نویسی و یادگیری ماشین با ابزارهای آزاد.</span></p></li>
+<li><p><a href="https://www.youtube.com/@FarhanHaqj">Farhan Haq</a></p>
+<p><span lang="en">University lectures for students.</span> <span lang="fa">درس‌های دانشگاهی برای دانشجوها.</span></p></li>
+<li><p><a href="https://www.youtube.com/@omicslogic">OmicsLogic</a></p>
+<p><span lang="en">Talks and lessons on omics data.</span> <span lang="fa">گفت‌وگو و درس درباره داده‌های اومیکس.</span></p></li>
+<li><p><a href="https://www.youtube.com/@statgenetics7923">Stat Genetics</a></p>
+<p><span lang="en">Statistical genetics and the command line.</span> <span lang="fa">ژنتیک آماری و خط فرمان.</span></p></li>
+<li><p><a href="https://www.youtube.com/@x-omics2154">X-omics</a></p>
+<p><span lang="en">Joining several kinds of omics, from the Netherlands.</span> <span lang="fa">کنار هم گذاشتن چند جور داده اومیکس، از هلند.</span></p></li>
+<li><p><a href="https://www.youtube.com/@michaelgonzalez7296">Michael Gonzalez</a></p>
+<p><span lang="en">Genomes and transcripts.</span> <span lang="fa">ژنوم و رونوشت‌ها.</span></p></li>
+<li><p><a href="https://www.youtube.com/@immuneepitopedatabase4682">Immune Epitope Database</a></p>
+<p><span lang="en">How to use the IEDB immune database.</span> <span lang="fa">کار با پایگاه داده ایمنی IEDB.</span></p></li>
+<li><p><a href="https://www.youtube.com/@BioinformaticaYT">Bioinformatica</a></p>
+<p><span lang="en">First ideas for new students.</span> <span lang="fa">ایده‌های اول برای تازه‌واردها.</span></p></li>
+<li><p><a href="https://www.youtube.com/@sanketbapat">Sanket Bapat</a></p>
+<p><span lang="en">Introductory lectures.</span> <span lang="fa">درس‌های مقدماتی.</span></p></li>
+<li><p><a href="https://www.youtube.com/@oggyinformatics">OGGY INFORMATICS</a></p>
+<p><span lang="en">Short bioinformatics tutorials.</span> <span lang="fa">آموزش‌های کوتاه بیوانفورماتیک.</span></p></li>
+<li><p><a href="https://www.youtube.com/channel/UC8HVUWFcUhEGmt_flxUa_9g">Bioinfoxpert</a></p>
+<p><span lang="en">Data science for biology.</span> <span lang="fa">علم داده برای زیست‌شناسی.</span></p></li>
+<li><p><a href="https://www.youtube.com/@MichaelEdwardsbioinfo">Michael Edwards</a></p>
+<p><span lang="en">Making sense of large data.</span> <span lang="fa">سر درآوردن از داده‌های بزرگ.</span></p></li>
+<li><p><a href="https://www.youtube.com/@VahidAryadoust">Vahid Aryadoust</a></p>
+<p><span lang="en">Statistics and measurement, from language research.</span> <span lang="fa">آمار و سنجش، از دنیای پژوهش زبان.</span></p></li>
+<li><p><a href="https://www.youtube.com/@bio-informatics-iitm6423">Bio-Informatics IITM</a></p>
+<p><span lang="en">Lectures from IIT Madras.</span> <span lang="fa">درس‌هایی از موسسه فناوری هند در مدرس.</span></p></li>
+<li><p><a href="https://www.youtube.com/@bioinformaticstools-explan5733">Bioinformatics Tools</a></p>
+<p><span lang="en">One tool in each video.</span> <span lang="fa">هر ویدیو یه ابزار.</span></p></li>
+<li><p><a href="https://www.youtube.com/@yannacademy">Yann Academy</a></p>
+<p><span lang="en">More tutorials to explore.</span> <span lang="fa">چند تا آموزش دیگه برای گشتن.</span></p></li>
+<li><p><a href="https://www.youtube.com/@scribblesinbioinformatics6246">Scribbles in Bioinformatics</a></p>
+<p><span lang="en">More tutorials to explore.</span> <span lang="fa">چند تا آموزش دیگه برای گشتن.</span></p></li>
+<li><p><a href="https://www.youtube.com/playlist?list=PLtfyFsgaWppZeCE-eNSqLmVrRkadUJMbL">Bioinformatics for Precision Medicine 2020</a></p>
+<p><span lang="en">A playlist on genes and treatment.</span> <span lang="fa">فهرست پخشی درباره ژن و درمان.</span></p></li>
+<li><p><a href="https://www.youtube.com/playlist?list=PLWKjhJtqVAblfum5WiQblKPwIbqYXkDoC">Popular Programming Courses</a></p>
+<p><span lang="en">Long free courses by freeCodeCamp.</span> <span lang="fa">دوره‌های بلند و رایگان فری‌کدکمپ (freeCodeCamp).</span></p></li>
+</ul>
+</section>
+<section id="biology-and-drawing" class="level2">
+<h2 data-anchor-id="biology-and-drawing"><span lang="en">Biology and drawing</span> <span lang="fa">زیست‌شناسی و طراحی</span></h2>
+<ul>
+<li><p><a href="https://www.youtube.com/@GeneticsLessons">Nikolay’s Genetics Lessons</a></p>
+<p><span lang="en">Human genetics from the beginning.</span> <span lang="fa">ژنتیک انسان از اول.</span></p></li>
+<li><p><a href="https://www.youtube.com/@BiologyLectures">Biology Lectures</a></p>
+<p><span lang="en">Biology, microbes and immunity.</span> <span lang="fa">زیست‌شناسی، میکروب‌ها و ایمنی.</span></p></li>
+<li><p><a href="https://www.youtube.com/@thebumblingbiochemist">the bumbling biochemist</a></p>
+<p><span lang="en">Biochemistry with everyday examples.</span> <span lang="fa">بیوشیمی با مثال‌های روزمره.</span></p></li>
+<li><p><a href="https://www.youtube.com/playlist?list=PLffXXtqYi9Pd26tkd-hCsTs4YiDu0I5Ns">Biochemistry Boot Camp</a></p>
+<p><span lang="en">A fast review of the basics.</span> <span lang="fa">مرور سریع پایه‌ها.</span></p></li>
+<li><p><a href="https://www.youtube.com/playlist?list=PLXwHgASiClJkl89UbCgm5Fc28DtEwGpS5">What is Epigenetics?</a></p>
+<p><span lang="en">Short videos on how cells remember.</span> <span lang="fa">ویدیوهای کوتاه درباره اینکه سلول‌ها چطور یادشون می‌مونه.</span></p></li>
+<li><p><a href="https://www.youtube.com/@animatedbiologywitharpan">Animated biology With arpan</a></p>
+<p><span lang="en">Moving pictures of cell biology.</span> <span lang="fa">زیست‌شناسی سلول با پویانمایی.</span></p></li>
+<li><p><a href="https://www.youtube.com/@DrawBioMed">DrawBioMed</a></p>
+<p><span lang="en">Draw your own scientific figures.</span> <span lang="fa">شکل‌های علمیت رو خودت بکش.</span></p></li>
+<li><p><a href="https://clauswilke.com/dataviz/">Fundamentals of Data Visualization</a></p>
+<p><span lang="en">How to make an honest, clear plot. Free book.</span> <span lang="fa">چطور یه نمودار صادق و روشن بکشیم. کتاب رایگان.</span></p></li>
+</ul>
+</section>
+<section id="single-cells" class="level2">
+<h2 data-anchor-id="single-cells"><span lang="en">Single cells and tissues</span> <span lang="fa">تک‌سلول و بافت</span></h2>
+<ul>
+<li><p><a href="https://www.sc-best-practices.org/">Single-cell best practices</a></p>
+<p><span lang="en">What to do at each step, in Python, and why.</span> <span lang="fa">توی هر قدم چی کار کنیم و چرا، با پایتون.</span></p></li>
+<li><p><a href="https://bioconductor.org/books/release/OSCA/">OSCA</a></p>
+<p><span lang="en">The single-cell book in R.</span> <span lang="fa">کتاب تک‌سلول با آر.</span></p></li>
+<li><p><a href="https://lmweber.org/OSTA/">OSTA</a></p>
+<p><span lang="en">The spatial transcriptomics book in R.</span> <span lang="fa">کتاب رونوشت‌شناسی فضایی با آر.</span></p></li>
+<li><p><a href="https://nbisweden.github.io/workshop-scRNAseq/">NBIS single-cell workshop</a></p>
+<p><span lang="en">A Swedish workshop, the same steps in several tools.</span> <span lang="fa">یه کارگاه سوئدی، همون قدم‌ها با چند ابزار.</span></p></li>
+<li><p><a href="https://hbctraining.github.io/Intro-to-scRNAseq/">Harvard single-cell course</a></p>
+<p><span lang="en">A patient course with Seurat, lesson by lesson.</span> <span lang="fa">یه دوره صبور با Seurat، درس به درس.</span></p></li>
+<li><p><a href="https://doi.org/10.1016/j.tibtech.2025.08.020">A practical guide to spatial transcriptomics</a></p>
+<p><span lang="en">What more than 1,000 samples taught two people.</span> <span lang="fa">چیزی که بیشتر از ۱۰۰۰ نمونه به دو نفر یاد داد.</span></p></li>
+<li><p><a href="https://pachterlab.github.io/voyager/">Voyager</a></p>
+<p><span lang="en">Old tools of geography for new tissues, in R.</span> <span lang="fa">ابزارهای قدیمی جغرافیا برای بافت‌های تازه، با R.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/s41596-023-00881-0">An end-to-end workflow for multiplexed images</a></p>
+<p><span lang="en">From the photos of forty proteins to a table, step by step.</span> <span lang="fa">از عکس چهل تا پروتئین تا یه جدول، قدم به قدم.</span></p></li>
+<li><p><a href="https://cellxgene.cziscience.com/">CELLxGENE</a></p>
+<p><span lang="en">Millions of published cells, to look at in the browser.</span> <span lang="fa">میلیون‌ها سلول منتشرشده که توی مرورگر می‌بینیشون.</span></p></li>
+<li><p><a href="https://scanpy.scverse.org/en/stable/">Scanpy</a></p>
+<p><span lang="en">The Python tool for single cells.</span> <span lang="fa">ابزار پایتون برای تک‌سلول.</span></p></li>
+<li><p><a href="https://satijalab.org/seurat/">Seurat</a></p>
+<p><span lang="en">The R tool for single cells.</span> <span lang="fa">ابزار آر برای تک‌سلول.</span></p></li>
+<li><p><a href="https://spatialdata.scverse.org/en/stable/">SpatialData</a></p>
+<p><span lang="en">Pictures, cells and coordinates in one object.</span> <span lang="fa">عکس، سلول و مختصات توی یه شیء.</span></p></li>
+<li><p><a href="https://squidpy.scverse.org/en/stable/">Squidpy</a></p>
+<p><span lang="en">Neighbours and patterns in tissue.</span> <span lang="fa">همسایه‌ها و الگوها توی بافت.</span></p></li>
+<li><p><a href="https://doi.org/10.1186/s13059-019-1850-9">A benchmark of batch correction for single cells</a></p>
+<p><span lang="en">Which method mixes the days and keeps the biology?</span> <span lang="fa">کدوم روش فرق روزها رو پاک می‌کنه و زیست‌شناسی رو نگه می‌داره؟</span></p></li>
+</ul>
+</section>
+<section id="genes-and-rna" class="level2">
+<h2 data-anchor-id="genes-and-rna"><span lang="en">Genes and RNA</span> <span lang="fa">ژن‌ها و آران‌ای</span></h2>
+<ul>
+<li><p><a href="https://sbc.shef.ac.uk/prostate-bioinformatics/rna-seq-preprocessing.nb.html">RNA-seq analysis in R</a></p>
+<p><span lang="en">A worked example, start to finish.</span> <span lang="fa">یه مثال کامل، از اول تا آخر.</span></p></li>
+<li><p><a href="https://uclouvain-cbio.github.io/WSBIM2122/sec-rnaseq.html">Omics Data Analysis, RNA-seq</a></p>
+<p><span lang="en">A clear chapter by Laurent Gatto and colleagues.</span> <span lang="fa">یه فصل روشن از لوران گاتو و همکارهاش.</span></p></li>
+<li><p><a href="https://seqqc.wordpress.com/2020/02/17/removing-low-count-genes-for-rna-seq-downstream-analysis/">Why remove genes with low counts?</a></p>
+<p><span lang="en">A short answer with plots.</span> <span lang="fa">یه جواب کوتاه با نمودار.</span></p></li>
+<li><p><a href="https://doi.org/10.1186/gb-2010-11-10-r106">Differential expression for count data</a></p>
+<p><span lang="en">The paper behind DESeq.</span> <span lang="fa">مقاله پشت دی‌ای‌سک (DESeq).</span></p></li>
+<li><p><a href="https://doi.org/10.1093/nargab/lqaa078">ComBat-seq</a></p>
+<p><span lang="en">Removing the effect of the day from RNA counts.</span> <span lang="fa">پاک کردن اثر روز آزمایش از شمارش‌های آران‌ای.</span></p></li>
+<li><p><a href="https://doi.org/10.1186/s12859-022-04775-y">Batch effects found by machine learning</a></p>
+<p><span lang="en">Using sample quality to spot them.</span> <span lang="fa">پیدا کردن اثر دسته از روی کیفیت نمونه.</span></p></li>
+<li><p><a href="https://doi.org/10.1186/s12859-017-1925-0">RNA-seq with microarrays, breast cancer</a></p>
+<p><span lang="en">Joining an old and a new kind of data.</span> <span lang="fa">کنار هم گذاشتن داده قدیمی و جدید.</span></p></li>
+<li><p><a href="https://doi.org/10.3389/fgene.2021.663787">RNA-seq with microarrays, pancreatic cancer</a></p>
+<p><span lang="en">Another worked example of joining studies.</span> <span lang="fa">یه مثال دیگه از ترکیب مطالعه‌ها.</span></p></li>
+<li><p><a href="https://doi.org/10.3389/fgene.2022.983043">Meta-analysis of RNA-seq in livestock</a></p>
+<p><span lang="en">How to combine many small studies.</span> <span lang="fa">چطور چند مطالعه کوچیک رو با هم ترکیب کنیم.</span></p></li>
+<li><p><a href="https://bioinformatics.stackexchange.com/questions/20879/integrating-bulk-rna-seq-data-with-different-sequencing-depths-and-from-differen">Mixing sequencing depths</a></p>
+<p><span lang="en">A practical discussion. See also <a href="https://www.biostars.org/p/9556181/">Biostars</a>.</span> <span lang="fa">یه بحث عملی. <a href="https://www.biostars.org/p/9556181/">بایواستارز (Biostars)</a> رو هم ببین.</span></p></li>
+<li><p><a href="https://www.ebi.ac.uk/training/online/courses/functional-genomics-ii-common-technologies-and-data-analysis-methods/microarrays/analysis-of-microarray-data/">Analysis of microarray data</a></p>
+<p><span lang="en">For older datasets, still useful.</span> <span lang="fa">برای داده‌های قدیمی‌تر، هنوز به درد می‌خوره.</span></p></li>
+<li><p><a href="https://yulab-smu.top/biomedical-knowledge-mining-book/">clusterProfiler</a></p>
+<p><span lang="en">What do my genes have in common?</span> <span lang="fa">ژن‌هام چه وجه مشترکی دارن؟</span></p></li>
+<li><p><a href="https://rdrr.io/bioc/TCGAbiolinks/man/TCGAVisualize_volcano.html">TCGA volcano plot</a></p>
+<p><span lang="en">One function, one plot. The <a href="https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/#reading-barcodes">TCGA barcode</a> explained.</span> <span lang="fa">یه تابع، یه نمودار. اینجا هم <a href="https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/#reading-barcodes">بارکد TCGA</a> رو توضیح می‌ده.</span></p></li>
+</ul>
+</section>
+<section id="molecules" class="level2">
+<h2 data-anchor-id="molecules"><span lang="en">Molecules in motion</span> <span lang="fa">مولکول‌های در حرکت</span></h2>
+<ul>
+<li><p><a href="http://www.mdtutorials.com/">MD Tutorials</a></p>
+<p><span lang="en">The usual first steps with GROMACS. Suggested by Mohammad.</span> <span lang="fa">قدم‌های اول با گرومکس (GROMACS). پیشنهاد محمد.</span></p></li>
+<li><p><a href="https://www.youtube.com/@DweipayanG">Learn-at-ease</a></p>
+<p><span lang="en">Biochemistry and simulation. See <a href="https://www.youtube.com/playlist?list=PLNSfch27bUn1Q_dZEJGCAnfRw6qfX0Rsg">this playlist</a> too. Suggested by Amir.</span> <span lang="fa">بیوشیمی و شبیه‌سازی. <a href="https://www.youtube.com/playlist?list=PLNSfch27bUn1Q_dZEJGCAnfRw6qfX0Rsg">این فهرست پخش</a> رو هم ببین. پیشنهاد امیر.</span></p></li>
+<li><p><a href="https://www.youtube.com/watch?v=XrdcGZppwI4">Statistical Foundation for Molecular Dynamics</a></p>
+<p><span lang="en">One MIT lecture on why it works.</span> <span lang="fa">یه جلسه از ام‌آی‌تی درباره اینکه چرا جواب می‌ده.</span></p></li>
+<li><p><a href="https://www.youtube.com/playlist?list=PLyqSpQzTE6M9FEUejpQGsxcaRmKB1SdcU">Computer Aided Drug Design</a></p>
+<p><span lang="en">A full course from India.</span> <span lang="fa">یه دوره کامل از هند.</span></p></li>
+<li><p><a href="https://manual.gromacs.org/current/reference-manual/index.html">GROMACS manual</a></p>
+<p><span lang="en">To look things up, not to read in order.</span> <span lang="fa">برای پیدا کردن جواب، نه برای خوندن از اول تا آخر.</span></p></li>
+<li><p><a href="https://www.lammps.org/documentation/tutorials/">LAMMPS tutorials</a></p>
+<p><span lang="en">For materials as well as molecules.</span> <span lang="fa">هم برای مواد، هم برای مولکول‌ها.</span></p></li>
+<li><p><a href="https://mattermodeling.stackexchange.com/questions/1697/references-for-molecular-dynamics">Books on molecular dynamics</a></p>
+<p><span lang="en">People recommend their favourites, among them <a href="https://www.amazon.com/Computer-Simulation-Liquids-Science-Publications/dp/0198556454">Allen and Tildesley</a>.</span> <span lang="fa">آدم‌ها کتاب محبوبشون رو پیشنهاد دادن، مثل <a href="https://www.amazon.com/Computer-Simulation-Liquids-Science-Publications/dp/0198556454">آلن و تیلدزلی</a>.</span></p></li>
+</ul>
+</section>
+<section id="python" class="level2">
+<h2 data-anchor-id="python"><span lang="en">Python</span> <span lang="fa">پایتون</span></h2>
+<ul>
+<li><p><a href="https://docs.python.org/3/tutorial/">The Python Tutorial</a></p>
+<p><span lang="en">The official one. Good after your first week.</span> <span lang="fa">آموزش رسمی. بعد از هفته اول خیلی به درد می‌خوره.</span></p></li>
+<li><p><a href="https://biopython.org/docs/latest/Tutorial/index.html">Biopython Tutorial</a></p>
+<p><span lang="en">Read and write biological files.</span> <span lang="fa">خوندن و نوشتن فایل‌های زیستی.</span></p></li>
+<li><p><a href="https://www.youtube.com/playlist?list=PLhYDP66xNTKRdtUM8ekEmq1fC0mosXrgn">Biopython playlist</a></p>
+<p><span lang="en">The same tool in videos, by Lana Dominkovic.</span> <span lang="fa">همون ابزار توی ویدیو، از لانا دومینکوویچ.</span></p></li>
+<li><p><a href="https://www.udemy.com/course/learn-biopython/">Learn Biopython</a></p>
+<p><span lang="en">A paid course on Udemy.</span> <span lang="fa">یه دوره پولی توی یودمی (Udemy).</span></p></li>
+</ul>
+</section>
+<section id="r-and-statistics" class="level2">
+<h2 data-anchor-id="r-and-statistics"><span lang="en">R and statistics</span> <span lang="fa">آر و آمار</span></h2>
+<ul>
+<li><p><a href="https://www.huber.embl.de/msmb/">Modern Statistics for Modern Biology</a></p>
+<p><span lang="en">Statistics through real biological data. Free book.</span> <span lang="fa">آمار با داده‌های واقعی زیستی. کتاب رایگان.</span></p></li>
+<li><p><a href="https://rstudio-education.github.io/hopr/">Hands-On Programming with R</a></p>
+<p><span lang="en">For people who have never coded.</span> <span lang="fa">برای کسی که تا حالا کد ننوشته.</span></p></li>
+<li><p><a href="https://r4ds.hadley.nz/">R for Data Science</a></p>
+<p><span lang="en">Bring data in, tidy it, plot it.</span> <span lang="fa">داده رو بیار، مرتبش کن، بکشش.</span></p></li>
+<li><p><a href="https://rc2e.com/">R Cookbook</a></p>
+<p><span lang="en">Small recipes for daily problems.</span> <span lang="fa">دستورهای کوتاه برای مشکل‌های هرروزه.</span></p></li>
+<li><p><a href="https://ggplot2-book.org/">ggplot2</a></p>
+<p><span lang="en">The book of the famous plotting tool.</span> <span lang="fa">کتاب ابزار معروف رسم نمودار.</span></p></li>
+<li><p><a href="https://adv-r.hadley.nz/">Advanced R</a></p>
+<p><span lang="en">When you want to know why R behaves like that.</span> <span lang="fa">وقتی می‌خوای بدونی چرا آر این‌جوری رفتار می‌کنه.</span></p></li>
+<li><p><a href="https://www.tidytextmining.com/">Text Mining with R</a></p>
+<p><span lang="en">Turn a pile of text into a table.</span> <span lang="fa">یه عالمه متن رو به جدول تبدیل کن.</span></p></li>
+<li><p><a href="https://github.com/krzjoa/awesome-r-dataviz">Awesome R data visualisation</a></p>
+<p><span lang="en">A long list of plotting tools.</span> <span lang="fa">یه فهرست بلند از ابزارهای رسم نمودار.</span></p></li>
+</ul>
+</section>
+<section id="lists" class="level2">
+<h2 data-anchor-id="lists"><span lang="en">Lists of lists</span> <span lang="fa">فهرست فهرست‌ها</span></h2>
+<ul>
+<li><p><a href="https://github.com/danielecook/Awesome-Bioinformatics">Awesome Bioinformatics</a></p>
+<p><span lang="en">Mostly tools for the command line.</span> <span lang="fa">بیشتر ابزارهای خط فرمان.</span></p></li>
+<li><p><a href="https://github.com/inoue0426/awesome-computational-biology">Awesome computational biology</a></p>
+<p><span lang="en">Databases, software and papers.</span> <span lang="fa">پایگاه داده، نرم‌افزار و مقاله.</span></p></li>
+<li><p><a href="https://github.com/openbiox/awosome-bioinformatics">openbiox bioinformatics list</a></p>
+<p><span lang="en">Resources for learning.</span> <span lang="fa">منابع یادگیری.</span></p></li>
+<li><p><a href="https://github.com/sindresorhus/awesome">Awesome</a></p>
+<p><span lang="en">Lists about almost anything.</span> <span lang="fa">فهرست درباره تقریبا همه چیز.</span></p></li>
+<li><p><a href="https://www.bioinformatics.org/">bioinformatics.org</a></p>
+<p><span lang="en">An old community, still open.</span> <span lang="fa">یه جمع قدیمی که هنوز بازه.</span></p></li>
+</ul>
+</section>
+<section id="book-papers" class="level2">
+<h2 data-anchor-id="book-papers"><span lang="en">Papers in this book</span> <span lang="fa">مقاله‌های این کتاب</span></h2>
+<section id="where-to-begin-از-کجا-شروع-کنیم" class="level3">
+<h3 data-anchor-id="where-to-begin-از-کجا-شروع-کنیم"><span lang="en">Where to begin</span> <span lang="fa">از کجا شروع کنیم</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1371/journal.pcbi.1005510">Good enough practices in scientific computing</a>. Wilson and others. PLOS Computational Biology, 2017</li>
+<li><a href="https://doi.org/10.1038/171737a0">Molecular Structure of Nucleic Acids</a>. Watson, Crick. Nature, 1953</li>
+<li><a href="https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dpa/">The inscription DPa</a>. Livius.org</li>
+</ul>
+</section>
+<section id="biology-زیستشناسی" class="level3">
+<h3 data-anchor-id="biology-زیستشناسی"><span lang="en">Biology</span> <span lang="fa">زیست‌شناسی</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1038/227561a0">Central Dogma of Molecular Biology</a>. Crick. Nature, 1970</li>
+<li><a href="https://doi.org/10.1038/180326a0">Gene Mutations in Human Haemoglobin</a>. Ingram. Nature, 1957</li>
+<li><a href="https://doi.org/10.7554/eLife.27041">The Human Cell Atlas</a>. Regev and others. eLife, 2017</li>
+</ul>
+</section>
+<section id="luck-and-numbers-شانس-و-عددها" class="level3">
+<h3 data-anchor-id="luck-and-numbers-شانس-و-عددها"><span lang="en">Luck and numbers</span> <span lang="fa">شانس و عددها</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1038/nmeth.2613">Importance of being uncertain</a>. Krzywinski, Altman. Nature Methods, 2013</li>
+<li><a href="https://doi.org/10.1080/00031305.2016.1154108">The ASA Statement on p-Values</a>. Wasserstein, Lazar. The American Statistician, 2016</li>
+<li><a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the False Discovery Rate</a>. Benjamini, Hochberg. Journal of the Royal Statistical Society B, 1995</li>
+<li><a href="https://doi.org/10.1038/nbt0308-303">What is principal component analysis?</a>. Ringnér. Nature Biotechnology, 2008</li>
+<li><a href="https://doi.org/10.1371/journal.pmed.0020124">Why Most Published Research Findings Are False</a>. Ioannidis. PLOS Medicine, 2005</li>
+</ul>
+</section>
+<section id="thinking-in-steps-فکر-کردن-قدمبهقدم" class="level3">
+<h3 data-anchor-id="thinking-in-steps-فکر-کردن-قدمبهقدم"><span lang="en">Thinking in steps</span> <span lang="fa">فکر کردن قدم‌به‌قدم</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1016/S0022-2836(05)80360-2">Basic local alignment search tool</a>. Altschul and others. Journal of Molecular Biology, 1990</li>
+<li><a href="https://doi.org/10.1371/journal.pcbi.1004947">Ten Simple Rules for Taking Advantage of Git and GitHub</a>. Perez-Riverol and others. PLOS Computational Biology, 2016</li>
+<li><a href="https://doi.org/10.1038/s41586-020-2649-2">Array programming with NumPy</a>. Harris and others. Nature, 2020</li>
+</ul>
+</section>
+<section id="counting-molecules-شمردن-مولکولها" class="level3">
+<h3 data-anchor-id="counting-molecules-شمردن-مولکولها"><span lang="en">Counting molecules</span> <span lang="fa">شمردن مولکول‌ها</span></h3>
+<ul>
+<li><a href="https://doi.org/10.15252/msb.20188746">Current best practices in single-cell RNA-seq analysis: a tutorial</a>. Luecken, Theis. Molecular Systems Biology, 2019</li>
+<li><a href="https://doi.org/10.1186/s13059-014-0550-8">Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2</a>. Love, Huber, Anders. Genome Biology, 2014</li>
+<li><a href="https://doi.org/10.1126/science.abj6987">The complete sequence of a human genome</a>. Nurk and others. Science, 2022</li>
+<li><a href="https://doi.org/10.1038/nmeth.2688">ATAC-seq: finding open chromatin</a>. Buenrostro and others. Nature Methods, 2013</li>
+<li><a href="https://doi.org/10.1038/nature19949">Mass-spectrometric exploration of proteome structure and function</a>. Aebersold, Mann. Nature, 2016</li>
+<li><a href="https://doi.org/10.3389/fmicb.2017.02224">Microbiome Datasets Are Compositional: And This Is Not Optional</a>. Gloor and others. Frontiers in Microbiology, 2017</li>
+<li><a href="https://doi.org/10.1038/nrg1272">Network biology: understanding the cell’s functional organization</a>. Barabási, Oltvai. Nature Reviews Genetics, 2004</li>
+</ul>
+</section>
+<section id="models-مدلها" class="level3">
+<h3 data-anchor-id="models-مدلها"><span lang="en">Models</span> <span lang="fa">مدل‌ها</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1038/35002125">A synthetic oscillatory network of transcriptional regulators</a>. Elowitz, Leibler. Nature, 2000</li>
+<li><a href="https://doi.org/10.1038/nrg2102">Network motifs: theory and experimental approaches</a>. Alon. Nature Reviews Genetics, 2007</li>
+<li><a href="https://doi.org/10.1126/science.1219021">The Protein-Folding Problem, 50 Years On</a>. Dill, MacCallum. Science, 2012</li>
+<li><a href="https://doi.org/10.1038/s41586-021-03819-2">Highly accurate protein structure prediction with AlphaFold</a>. Jumper and others. Nature, 2021</li>
+<li><a href="https://doi.org/10.1016/j.neuron.2018.08.011">Molecular Dynamics Simulation for All</a>. Hollingsworth, Dror. Neuron, 2018</li>
+<li><a href="https://doi.org/10.1038/nrg3186">Molecular phylogenetics: principles and practice</a>. Yang, Rannala. Nature Reviews Genetics, 2012</li>
+<li><a href="https://doi.org/10.1098/rspa.1927.0118">A contribution to the mathematical theory of epidemics</a>. Kermack, McKendrick. Proceedings of the Royal Society A, 1927</li>
+</ul>
+</section>
+<section id="work-others-can-repeat-کاری-که-بشه-تکرارش-کرد" class="level3">
+<h3 data-anchor-id="work-others-can-repeat-کاری-که-بشه-تکرارش-کرد"><span lang="en">Work others can repeat</span> <span lang="fa">کاری که بشه تکرارش کرد</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1038/nbt.3820">Nextflow enables reproducible computational workflows</a>. Di Tommaso and others. Nature Biotechnology, 2017</li>
+<li><a href="https://doi.org/10.12688/f1000research.29032.2">Sustainable data analysis with Snakemake</a>. Mölder and others. F1000Research, 2021</li>
+<li><a href="https://doi.org/10.1038/s41592-018-0046-7">Bioconda: sustainable and comprehensive software distribution for the life sciences</a>. Grüning and others. Nature Methods, 2018</li>
+<li><a href="https://doi.org/10.1371/journal.pbio.1002128">Beyond Bar and Line Graphs</a>. Weissgerber and others. PLOS Biology, 2015</li>
+<li><a href="https://doi.org/10.1038/sdata.2016.18">The FAIR Guiding Principles</a>. Wilkinson and others. Scientific Data, 2016</li>
+</ul>
+</section>
+<section id="designing-life-طراحی-زیستی" class="level3">
+<h3 data-anchor-id="designing-life-طراحی-زیستی"><span lang="en">Designing life</span> <span lang="fa">طراحی زیستی</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1126/science.1225829">A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity</a>. Jinek and others. Science, 2012</li>
+<li><a href="https://doi.org/10.1038/nrmicro3239">A brief history of synthetic biology</a>. Cameron, Bashor, Collins. Nature Reviews Microbiology, 2014</li>
+<li><a href="https://doi.org/10.1038/s41576-019-0122-6">Deep learning: new computational modelling techniques for genomics</a>. Eraslan and others. Nature Reviews Genetics, 2019</li>
+<li><a href="https://doi.org/10.1001/jamainternmed.2014.1059">Medicine’s Uncomfortable Relationship With Math</a>. Manrai and others. JAMA Internal Medicine, 2014</li>
+<li><a href="https://doi.org/10.1038/clpt.2010.279">CPIC: Clinical Pharmacogenetics Implementation Consortium</a>. Relling, Klein. Clinical Pharmacology &amp; Therapeutics, 2011</li>
+<li><a href="https://doi.org/10.1038/s41586-023-06415-8">De novo design of protein structure and function with RFdiffusion</a>. Watson and others. Nature, 2023</li>
+</ul>
+</section>
+<section id="nextflow-نکست-فلو" class="level3">
+<h3 data-anchor-id="nextflow-نکست-فلو"><span lang="en">Nextflow</span> <span lang="fa">نکست فلو</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1038/s41587-020-0439-x">The nf-core framework for community-curated bioinformatics pipelines</a>. Ewels and others. Nature Biotechnology, 2020</li>
+<li><a href="https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator">The story of Nextflow: Building a modern pipeline orchestrator</a>. Paolo Di Tommaso. eLife Labs, 2021</li>
+<li><a href="https://seqera.io/blog/agentic-nextflow/">Making Agentic Data Analysis Reproducible and Scalable with Nextflow</a>. Paolo Di Tommaso. Seqera, 2026</li>
+</ul>
+</section>
+<section id="inside-a-tissue-توی-بافت" class="level3">
+<h3 data-anchor-id="inside-a-tissue-توی-بافت"><span lang="en">Inside a tissue</span> <span lang="fa">توی بافت</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1101/2025.11.20.688607">Orchestrating Spatial Transcriptomics Analysis with Bioconductor</a>. Crowell and others. bioRxiv, 2025</li>
+<li><a href="https://doi.org/10.1038/s41576-023-00586-w">Best practices for single-cell analysis across modalities</a>. Heumos and others. Nature Reviews Genetics, 2023</li>
+<li><a href="https://doi.org/10.1126/science.aaf2403">Visualization and analysis of gene expression in tissue sections by spatial transcriptomics</a>. Ståhl and others. Science, 2016</li>
+<li><a href="https://doi.org/10.1038/s41586-021-03634-9">Exploring tissue architecture using spatial transcriptomics</a>. Rao and others. Nature, 2021</li>
+<li><a href="https://doi.org/10.1038/s41592-022-01409-2">Museum of spatial transcriptomics</a>. Moses, Pachter. Nature Methods, 2022</li>
+<li><a href="https://doi.org/10.1038/s41592-021-01358-2">Squidpy: a scalable framework for spatial omics analysis</a>. Palla and others. Nature Methods, 2022</li>
+<li><a href="https://doi.org/10.1038/s41592-024-02212-x">SpatialData: an open and universal data framework for spatial omics</a>. Marconato and others. Nature Methods, 2024</li>
+<li><a href="https://doi.org/10.1038/s41467-023-43458-x">High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis</a>. Janesick and others. Nature Communications, 2023</li>
+<li><a href="https://doi.org/10.1038/s41467-021-25960-2">Confronting false discoveries in single-cell differential expression</a>. Squair and others. Nature Communications, 2021</li>
+</ul>
+</section>
+<section id="optimal-transport-انتقال-بهینه" class="level3">
+<h3 data-anchor-id="optimal-transport-انتقال-بهینه"><span lang="en">Optimal transport</span> <span lang="fa">انتقال بهینه</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1016/j.cell.2019.01.006">Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming</a>. Schiebinger and others. Cell, 2019</li>
+<li><a href="https://doi.org/10.1038/s43586-024-00334-2">Optimal transport for single-cell and spatial omics</a>. Bunne and others. Nature Reviews Methods Primers, 2024</li>
+<li><a href="https://doi.org/10.1561/2200000073">Computational Optimal Transport</a>. Peyré, Cuturi. Foundations and Trends in Machine Learning, 2019</li>
+</ul>
+</section>
+<section id="research-with-ai-پژوهش-با-هوش-مصنوعی" class="level3">
+<h3 data-anchor-id="research-with-ai-پژوهش-با-هوش-مصنوعی"><span lang="en">Research with AI</span> <span lang="fa">پژوهش با هوش مصنوعی</span></h3>
+<ul>
+<li><a href="https://doi.org/10.1038/s41580-021-00407-0">A guide to machine learning for biologists</a>. Greener and others. Nature Reviews Molecular Cell Biology, 2022</li>
+<li><a href="https://doi.org/10.1038/s41746-026-02777-1">Rethinking bioinformatics expertise in the era of artificial intelligence</a>. Goh and others. npj Digital Medicine, 2026</li>
+<li><a href="https://doi.org/10.1038/s41586-025-09442-9">The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies</a>. Swanson and others. Nature, 2025</li>
+<li><a href="https://doi.org/10.1038/s41587-025-02777-8">Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation</a>. Viñas Torné and others. Nature Biotechnology, 2025</li>
+<li><a href="https://arxiv.org/abs/2306.01268">DeepScribe: Localization and Classification of Elamite Cuneiform Signs Via Deep Learning</a>. Williams and others. arXiv, 2023</li>
+</ul>
+</section>
+</section>
+</div>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/additional-resources.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/additional-resources.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

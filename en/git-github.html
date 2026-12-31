@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/git-github.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/git-github.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/git-github.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/git-github.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Git and GitHub | گیت و گیت‌هاب – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal.html">Your workbench</a></li><li class="breadcrumb-item"><a href="./git-github.html"><span class="chapter-title">Git and GitHub | گیت و گیت‌هاب</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Git and GitHub | گیت و گیت‌هاب</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="which-one-is-the-real-final-version-کدومش-واقعا-نسخه-نهاییه" class="level1 opener" data-symbol="seal"><nav class="bk-path" lang="en" dir="ltr"><b>Part 2. Your workbench</b><a href="terminal.html">The terminal</a><a href="git-github.html" aria-current="page">Git and GitHub</a><a href="conda-docker.html">Conda and Docker</a><a href="python.html">Read Python</a><a href="python-omics.html">Python for omics</a><a href="r.html">Read R</a><a href="bash-groovy.html">Read Bash and Groovy</a><a href="data-structures.html">Boxes for single-cell data</a><a href="colab.html">Google Colab</a><a href="local-llm.html">A model of your own</a></nav>
+<h1><span lang="en">Which one is the real final version?</span> <span lang="fa">کدومش واقعا نسخه نهاییه؟</span></h1>
+<p><span lang="en">Git keeps a diary of your folder, on your own computer. GitHub is a website that holds a copy of the diary, so that other people can read it and help. You can use the first without the second.</span> <span lang="fa">گیت (Git) یه دفتر خاطرات برای پوشه‌ات نگه می‌داره، روی کامپیوتر خودت. گیت‌هاب (GitHub) یه سایته که یه نسخه از این دفتر رو نگه می‌داره تا بقیه هم بخونن و کمک کنن. اولی رو بدون دومی هم می‌تونی استفاده کنی.</span></p>
+</section>
+<div class="bench">
+<section id="start-a-diary" class="level2 step" data-do="init">
+<h2 data-anchor-id="start-a-diary"><span lang="en">Start a diary.</span> <span lang="fa">یه دفتر باز کن.</span></h2>
+<p><span lang="en"><code>git init</code> turns a folder into a repository. The diary lives in a hidden folder called <code>.git</code>. Delete that one, and the history is gone while your files stay.</span> <span lang="fa"><code>git init</code> پوشه رو به یه مخزن (repository) تبدیل می‌کنه. خود دفتر توی یه پوشه پنهون به اسم <code>.git</code> زندگی می‌کنه. اگه اون رو پاک کنی، تاریخچه می‌ره ولی فایل‌هات می‌مونن.</span></p>
+<p><span lang="en">One project, one repository. Start it on the first day, when there are three files, and not on the last day, when there are three hundred. And never start one in your home folder, or Git will want to know about your holiday photos.</span> <span lang="fa">هر پروژه یه مخزن. روز اول شروعش کن که سه تا فایل داری، نه روز آخر که سیصد تاست. هیچ‌وقت هم توی پوشه خونه‌ات شروعش نکن، وگرنه گیت سراغ عکس‌های مسافرتت رو هم می‌گیره!</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="start-a-diary">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>start-a-diary.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="start-a-diary.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with two files</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main        <span class="co"># the diary is a hidden folder called .git</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span>      <span class="co"># ?? means: Git sees it but does not remember it</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Initialized empty Git repository in /tmp/tmp.oNsVPihSdx/mice/.git/</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>?? notes.txt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>?? samples.csv</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-start-a-diary" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-start-a-diary" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="choose" class="level2 step" data-do="add">
+<h2 data-anchor-id="choose"><span lang="en">Choose what goes into the picture.</span> <span lang="fa">انتخاب کن چی توی عکس بیاد.</span></h2>
+<p><span lang="en"><code>git add</code> moves a change to the middle column, the staging area. Nothing is saved yet. It is like asking people to stand together before the photograph.</span> <span lang="fa"><code>git add</code> یه تغییر رو می‌بره ستون وسط، یعنی جای آماده‌سازی (staging area). هنوز چیزی ثبت نشده. مثل اینه که قبل از عکس بگی این چند نفر کنار هم وایسن.</span></p>
+<p><span lang="en">Why this extra step? Because you often did two things at once: repaired a mistake and tried a new colour. Stage the repair, commit it, then stage the colour. Later somebody can take back one without losing the other. Avoid <code>git add .</code> until you have read <code>git status</code>.</span> <span lang="fa">این قدم اضافه برای چیه؟ چون خیلی وقت‌ها دو تا کار رو با هم کردی: یه اشتباه رو درست کردی و یه رنگ تازه رو هم امتحان کردی. اول اصلاح رو آماده و ثبت کن، بعد رنگ رو. بعدا می‌شه یکی رو پس گرفت بدون اینکه اون یکی از دست بره. تا <code>git status</code> رو نخوندی، <code>git add .</code> نزن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="choose">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>choose.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="choose.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with two files</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add samples.csv notes.txt</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span>                  <span class="co"># A: ready for the next picture</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rm <span class="at">-q</span> <span class="at">--cached</span> notes.txt        <span class="co"># before the first commit, this takes it out again</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span>                  <span class="co"># later you can use: git restore --staged notes.txt</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>A  notes.txt</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>A  samples.csv</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>A  samples.csv</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>?? notes.txt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-choose" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-choose" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="take-the-photo" class="level2 step" data-do="commit">
+<h2 data-anchor-id="take-the-photo"><span lang="en">Click. A commit.</span> <span lang="fa">چیک! یه ثبت.</span></h2>
+<p><span lang="en">A commit is a photograph of all tracked files at one moment, with your name, the time and a message. Its code, such as <code>ef86f39</code>, is computed from the content, so two different states never share one.</span> <span lang="fa">هر کامیت (commit) یه عکس از همه فایل‌های زیر نظر گیت توی یه لحظه‌ست، با اسم تو، زمان و یه پیام. کدش، مثلا <code>ef86f39</code>، از روی محتوا حساب می‌شه، پس دو حالت متفاوت کد یکسان ندارن.</span></p>
+<p><span lang="en">Write the message for the person who is angry at two in the morning, probably you. First line: what this commit does, in under about 50 letters, as an order: “Remove mouse 7, wrong tissue”. If the reason is long, leave an empty line and explain. “Update” and “fix” help nobody.</span> <span lang="fa">پیام رو برای کسی بنویس که ساعت دو نصفه‌شب عصبانیه، یعنی احتمالا خودت! خط اول: این ثبت چی کار می‌کنه، زیر حدود ۵۰ حرف و دستوری: «موش ۷ رو حذف کن، بافتش اشتباه بود». اگه دلیلش طولانیه، یه خط خالی بذار و توضیح بده. «به‌روزرسانی» و «درست شد» به درد هیچ‌کس نمی‌خوره.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="take-the-photo">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>take-the-photo.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="take-the-photo.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with two files</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span>                <span class="co"># only for this folder</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add samples.csv notes.txt</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add sample table"</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>[main (root-commit) aef9a41] Add sample table</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> 2 files changed, 5 insertions(+)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a> create mode 100644 notes.txt</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a> create mode 100644 samples.csv</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>aef9a41 Add sample table</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-the-photo" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-the-photo" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="see-the-change" class="level2 step" data-do="diff">
+<h2 data-anchor-id="see-the-change"><span lang="en">What did I change?</span> <span lang="fa">چی رو عوض کردم؟</span></h2>
+<p><span lang="en"><code>git diff</code> shows the change line by line: <code>+</code> is new, <code>-</code> is gone. Read it before every commit. It takes ten seconds and catches the test line you forgot.</span> <span lang="fa"><code>git diff</code> تغییر رو خط به خط نشون می‌ده: <code>+</code> یعنی اضافه شده و <code>-</code> یعنی رفته. قبل از هر ثبت بخونش. ده ثانیه وقت می‌بره و اون خط آزمایشی رو که یادت رفته پیدا می‌کنه.</span></p>
+<p><span lang="en">Git compares text by lines. That is perfect for code, tables and notes, and useless for Word files, pictures and Excel sheets, where it can only say “something is different”. So keep what you want to follow as text: <code>.csv</code>, <code>.md</code>, <code>.py</code>, <code>.R</code>. A Jupyter notebook is text too, but its outputs fill the diff; clear them before you commit.</span> <span lang="fa">گیت متن رو خط به خط مقایسه می‌کنه. این برای کد، جدول و یادداشت عالیه و برای فایل ورد، عکس و اکسل بی‌فایده، چون فقط می‌تونه بگه «یه چیزی فرق کرده». پس چیزی رو که می‌خوای دنبال کنی به شکل متن نگه دار: <code>.csv</code>، <code>.md</code>، <code>.py</code>، <code>.R</code>. نوت‌بوک ژوپیتر هم متنه، ولی خروجی‌هاش diff رو پر می‌کنن؛ قبل از ثبت پاکشون کن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="see-the-change">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>see-the-change.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="see-the-change.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with one commit</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add sample table"</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"mouse_4,control,9"</span> <span class="op">&gt;&gt;</span> samples.csv</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff                            <span class="co"># changed, not yet chosen</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add samples.csv</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--staged</span>                   <span class="co"># what the next commit will hold</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add mouse 4"</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>diff --git a/samples.csv b/samples.csv</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>index fb34b98..b738d49 100644</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>--- a/samples.csv</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>+++ b/samples.csv</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>@@ -2,3 +2,4 @@ sample,group,count</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a> mouse_1,treated,12</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a> mouse_2,control,7</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a> mouse_3,treated,15</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>+mouse_4,control,9</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>diff --git a/samples.csv b/samples.csv</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>index fb34b98..b738d49 100644</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>--- a/samples.csv</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>+++ b/samples.csv</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>@@ -2,3 +2,4 @@ sample,group,count</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a> mouse_1,treated,12</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a> mouse_2,control,7</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a> mouse_3,treated,15</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>+mouse_4,control,9</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>commit 87132b012509594eebaab255d053e3f0cabe8551</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>Author: Mirza &lt;mirza@example.com&gt;</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>Date:   Sun Dec 27 19:15:12 2026 +0000</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    Add mouse 4</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a> samples.csv | 1 +</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a> 1 file changed, 1 insertion(+)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-see-the-change" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-see-the-change" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="go-back" class="level2 step" data-do="undo">
+<h2 data-anchor-id="go-back"><span lang="en">I broke it. Help!</span> <span lang="fa">خرابش کردم. کمک!</span></h2>
+<p><span lang="en"><code>git restore file</code> brings the file back as it was in the last commit, or as you staged it. The unsaved text is gone, and Git cannot bring it back, because it never saw it.</span> <span lang="fa"><code>git restore file</code> فایل رو به شکل آخرین ثبت برمی‌گردونه، یا همون‌جوری که آماده‌اش کرده بودی. متن ثبت‌نشده از بین می‌ره و گیت هم نمی‌تونه برش گردونه، چون هیچ‌وقت ندیده بودش.</span></p>
+<p><span lang="en">This is the main rule of safety: what is committed is very hard to lose, what is not committed is easy to lose. So commit often, also when the work is ugly. In older texts you find <code>git checkout -- file</code> for the same job. <code>git reset --hard</code> throws away everything that is not committed; do not copy it from the internet.</span> <span lang="fa">قانون اصلی همینه: چیزی که ثبت شده سخت گم می‌شه و چیزی که ثبت نشده راحت. پس زیاد ثبت کن، حتی وقتی کارت زشته. توی متن‌های قدیمی‌تر برای همین کار <code>git checkout -- file</code> رو می‌بینی. <code>git reset --hard</code> هر چی ثبت نشده رو دور می‌ریزه؛ از اینترنت کپیش نکن.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="go-back">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>go-back.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="go-back.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with one commit</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add sample table"</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"oops"</span> <span class="op">&gt;</span> samples.csv           <span class="co"># I broke it</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore samples.csv             <span class="co"># back to the last commit. The unsaved text is lost</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.csv</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> notes.txt                        <span class="co"># I deleted it</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore notes.txt</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sample,group,count</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>mouse_1,treated,12</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>mouse_2,control,7</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>mouse_3,treated,15</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>notes.txt</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>samples.csv</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-go-back" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-go-back" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="leave-things-out" class="level2 step" data-do="ignore">
+<h2 data-anchor-id="leave-things-out"><span lang="en">Not everything belongs in the diary.</span> <span lang="fa">همه‌چیز توی دفتر جا نداره.</span></h2>
+<p><span lang="en">A text file called <code>.gitignore</code> lists what Git should not see. A line like <code>data/</code> means a whole folder, <code>*.bam</code> means every file with this ending.</span> <span lang="fa">یه فایل متنی به اسم <code>.gitignore</code> می‌گه گیت چی رو نبینه. خطی مثل <code>data/</code> یعنی کل یه پوشه و <code>*.bam</code> یعنی همه فایل‌هایی با این پسوند.</span></p>
+<p><span lang="en">Leave out: raw data, results you can make again, the <code>work/</code> folder of Nextflow, and above all passwords, keys and patient data. A secret that was committed once stays in the history even after you delete the file, so treat it as public and change it. GitHub warns above 50 MiB for one file and <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">refuses above 100 MiB</a>. Sequencing data belongs in an archive such as GEO or SRA, with the address in your README.</span> <span lang="fa">این‌ها رو بیرون بذار: داده خام، نتیجه‌هایی که دوباره می‌شه ساخت، پوشه <code>work/</code> نکست فلو، و از همه مهم‌تر رمز، کلید و داده بیمار. رازی که یه بار ثبت شد، حتی بعد از پاک کردن فایل توی تاریخچه می‌مونه؛ پس لو رفته حسابش کن و عوضش کن. گیت‌هاب برای فایل بالای ۵۰ مگابایت هشدار می‌ده و <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">بالای ۱۰۰ مگابایت رو قبول نمی‌کنه</a>. جای داده توالی‌یابی توی آرشیوهایی مثل GEO یا SRA هست و آدرسش توی README تو.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="leave-things-out">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>leave-things-out.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="leave-things-out.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with two files</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span>                <span class="co"># only for this folder</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> data <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"raw reads"</span> <span class="op">&gt;</span> data/mouse_1.fastq</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"secret=123"</span> <span class="op">&gt;</span> .env</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> .gitignore <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="st"># Big or private files stay out of Git</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="st">data/</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="st">*.bam</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="st">*.fastq.gz</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="st">.env</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="st">work/</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a><span class="st">.nextflow*</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span>                  <span class="co"># no data, no .env</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add table and the list of files to leave out"</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> check-ignore <span class="at">-v</span> data/mouse_1.fastq .env     <span class="co"># which rule keeps each one out?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>A  .gitignore</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>A  notes.txt</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>A  samples.csv</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>.gitignore:2:data/  data/mouse_1.fastq</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>.gitignore:5:.env   .env</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-leave-things-out" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-leave-things-out" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="a-second-road" class="level2 step" data-do="branch">
+<h2 data-anchor-id="a-second-road"><span lang="en">Try an idea without fear.</span> <span lang="fa">یه ایده رو بدون ترس امتحان کن.</span></h2>
+<p><span lang="en">A branch is a second road. <code>git switch -c try-filter</code> makes it and walks onto it. Your commits go there, and <code>main</code> stays as it was.</span> <span lang="fa">شاخه (branch) یه راه دومه. <code>git switch -c try-filter</code> اون رو می‌سازه و می‌بردت روش. ثبت‌هات اونجا می‌رن و <code>main</code> همون‌جوری می‌مونه.</span></p>
+<p><span lang="en">A branch costs nothing. It is not a copy of the folder, only a small name tag that points to a commit and moves forward with you. When you switch, Git changes the files in your folder to match. This surprises everybody the first time: the file is not lost, it lives on the other road.</span> <span lang="fa">شاخه خرجی نداره. کپی پوشه نیست، فقط یه برچسب کوچیکه که به یه ثبت اشاره می‌کنه و با تو جلو می‌ره. وقتی جابه‌جا می‌شی، گیت فایل‌های پوشه رو عوض می‌کنه تا با اون راه جور باشن. بار اول همه تعجب می‌کنن: فایل گم نشده، روی اون یکی راهه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="a-second-road">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>a-second-road.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="a-second-road.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with one commit</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add sample table"</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> try-filter            <span class="co"># make a branch and walk on it</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Leave out mouse 2."</span> <span class="op">&gt;&gt;</span> notes.txt</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qam</span> <span class="st">"Leave out mouse 2"</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main                     <span class="co"># the folder itself changes</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> notes.txt                       <span class="co"># without the new line</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">--graph</span> <span class="at">--all</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Switched to a new branch 'try-filter'</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>Switched to branch 'main'</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>Mouse 2 came late.</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>* 44e48a7 Leave out mouse 2</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>* aef9a41 Add sample table</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-a-second-road" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-a-second-road" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="join-the-roads" class="level2 step" data-do="merge">
+<h2 data-anchor-id="join-the-roads"><span lang="en">Bring the idea home.</span> <span lang="fa">ایده رو بیار خونه.</span></h2>
+<p><span lang="en">Stand on the road that should receive the work, usually <code>main</code>, and say <code>git merge try-filter</code>. If both roads have moved, Git makes a commit with two parents.</span> <span lang="fa">روی راهی وایسا که باید کار رو بگیره، معمولا <code>main</code>، و بگو <code>git merge try-filter</code>. اگه هر دو راه جلو رفته باشن، گیت یه ثبت با دو والد می‌سازه.</span></p>
+<p><span lang="en">How does it know? It looks for the last commit both roads share, and compares each side with it. A line changed on one side only is taken from that side. If <code>main</code> has not moved at all, there is nothing to join; Git just slides the name tag forward. That is called a fast-forward.</span> <span lang="fa">از کجا می‌فهمه؟ آخرین ثبت مشترک دو راه رو پیدا می‌کنه و هر طرف رو با اون مقایسه می‌کنه. خطی که فقط یه طرف عوضش کرده، از همون طرف برداشته می‌شه. اگه <code>main</code> اصلا تکون نخورده باشه، چیزی برای وصل کردن نیست؛ گیت فقط برچسب رو جلو می‌بره. به این می‌گن fast-forward.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="join-the-roads">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>join-the-roads.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="join-the-roads.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with one commit</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add sample table"</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-qc</span> try-filter</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Leave out mouse 2."</span> <span class="op">&gt;&gt;</span> notes.txt</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qam</span> <span class="st">"Leave out mouse 2"</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-q</span> main</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"mouse_4,control,9"</span> <span class="op">&gt;&gt;</span> samples.csv</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qam</span> <span class="st">"Add mouse 4"</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--no-edit</span> try-filter      <span class="co"># two files on two roads: Git joins them alone</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-d</span> try-filter</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">--graph</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Merge made by the 'ort' strategy.</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a> notes.txt | 1 +</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a> 1 file changed, 1 insertion(+)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>Deleted branch try-filter (was daed8c0).</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>*   b5dcef5 Merge branch 'try-filter'</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>|\</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>| * daed8c0 Leave out mouse 2</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>* | a986b1b Add mouse 4</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>|/</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>* aa72fff Add sample table</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-join-the-roads" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-join-the-roads" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="two-stories" class="level2 step" data-do="conflict">
+<h2 data-anchor-id="two-stories"><span lang="en">Two people, one line.</span> <span lang="fa">دو نفر، یه خط.</span></h2>
+<p><span lang="en">Both sides changed the same line. Git stops and writes both versions into the file, between marks. You are the judge.</span> <span lang="fa">هر دو طرف یه خط رو عوض کردن. گیت وایمیسته و هر دو نسخه رو بین چند تا علامت توی فایل می‌نویسه. قاضی تویی.</span></p>
+<p><span lang="en">Open the file, write how it should be, delete the lines with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, then <code>git add</code> and <code>git commit</code>. If you panic, <code>git merge --abort</code> puts everything back as it was. Small commits and merging every few days make conflicts rare and short. Then run your test: Git joins lines, it does not know whether the result makes sense.</span> <span lang="fa">فایل رو باز کن، متن درست رو بنویس، خط‌های <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> و <code>=======</code> و <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> رو پاک کن، بعد <code>git add</code> و <code>git commit</code>. اگه هول شدی، <code>git merge --abort</code> همه‌چیز رو برمی‌گردونه. ثبت‌های کوچیک و ادغام هر چند روز یه بار، تداخل رو کم و کوتاه می‌کنه. بعدش آزمایشت رو اجرا کن: گیت خط‌ها رو وصل می‌کنه، نمی‌دونه نتیجه معنی می‌ده یا نه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="two-stories">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two-stories.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb17" data-filename="two-stories.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with one commit</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add sample table"</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-qc</span> lab</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 is fine."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qam</span> <span class="st">"Mouse 2 is fine"</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-q</span> main</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 is ill."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qam</span> <span class="st">"Mouse 2 is ill"</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge lab <span class="kw">||</span> <span class="fu">true</span>               <span class="co"># the same line, two stories. Git stops</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> notes.txt                       <span class="co"># yours is above =======, theirs is below</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Changed your mind? git merge --abort</span></span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 recovered."</span> <span class="op">&gt;</span> notes.txt   <span class="co"># write the true text, without the marks</span></span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add notes.txt</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Settle mouse 2"</span></span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">--graph</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Auto-merging notes.txt</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>CONFLICT (content): Merge conflict in notes.txt</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>Automatic merge failed; fix conflicts and then commit the result.</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>Mouse 2 is ill.</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>=======</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>Mouse 2 is fine.</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>&gt;&gt;&gt;&gt;&gt;&gt;&gt; lab</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>*   d7acd97 Settle mouse 2</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>|\</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>| * a65a8a2 Mouse 2 is fine</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>* | 208306f Mouse 2 is ill</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>|/</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>* aa72fff Add sample table</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-two-stories" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-two-stories" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="take-it-back" class="level2 step" data-do="revert">
+<h2 data-anchor-id="take-it-back"><span lang="en">Take back an old step.</span> <span lang="fa">یه قدم قدیمی رو پس بگیر.</span></h2>
+<p><span lang="en"><code>git revert</code> makes a new commit that does the opposite of an old one. The mistake and its repair both stay in the diary.</span> <span lang="fa"><code>git revert</code> یه ثبت تازه می‌سازه که برعکس ثبت قبلی رو انجام می‌ده. هم اشتباه توی دفتر می‌مونه هم اصلاحش.</span></p>
+<p><span lang="en">Once other people have your commits, never rewrite them; their diaries would no longer fit yours. <code>revert</code> is the polite way. While a commit is still only on your computer you may repair it: <code>git commit --amend</code> replaces the last one, for example to correct its message.</span> <span lang="fa">وقتی بقیه ثبت‌هات رو گرفتن، دیگه بازنویسیشون نکن؛ دفتر اون‌ها با مال تو جور درنمیاد. <code>revert</code> راه مودبانه‌ست. تا وقتی ثبت فقط روی کامپیوتر خودته می‌تونی درستش کنی: <code>git commit --amend</code> آخری رو عوض می‌کنه، مثلا برای درست کردن پیامش.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="take-it-back">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>take-it-back.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb19" data-filename="take-it-back.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with one commit</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add sample table"</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"mouse_1,treated,12"</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qam</span> <span class="st">"Tidy table"</span>        <span class="co"># a mistake, and already committed</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert <span class="at">--no-edit</span> HEAD           <span class="co"># a new commit that undoes the last one</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.csv</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>                   <span class="co"># nothing was rubbed out</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>[main 9d7bbbd] Revert "Tidy table"</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a> Date: Sun Dec 27 19:15:13 2026 +0000</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a> 1 file changed, 3 insertions(+)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>sample,group,count</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>mouse_1,treated,12</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>mouse_2,control,7</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>mouse_3,treated,15</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>9d7bbbd Revert "Tidy table"</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>be50471 Tidy table</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>aa72fff Add sample table</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-it-back" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-take-it-back" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="send-it" class="level2 step" data-do="push">
+<h2 data-anchor-id="send-it"><span lang="en">A copy far from your coffee cup.</span> <span lang="fa">یه نسخه، دور از لیوان چاییت.</span></h2>
+<p><span lang="en"><code>git push</code> sends your commits to GitHub. The address is saved under the short name <code>origin</code>. The first time you add <code>-u origin main</code>; later <code>git push</code> is enough.</span> <span lang="fa"><code>git push</code> ثبت‌هات رو می‌فرسته به گیت‌هاب. آدرسش با اسم کوتاه <code>origin</code> ذخیره شده. بار اول <code>-u origin main</code> رو هم می‌نویسی و بعدش <code>git push</code> کافیه.</span></p>
+<p><span lang="en">Only commits travel. What you did not commit, GitHub does not know. If somebody else pushed before you, Git refuses and asks you to <code>git pull</code> first: fetch their work, join it with yours, and push again. Do not answer with <code>--force</code>. It means “delete what they did”.</span> <span lang="fa">فقط ثبت‌ها سفر می‌کنن. چیزی رو که ثبت نکردی، گیت‌هاب خبر نداره. اگه یکی دیگه قبل از تو فرستاده باشه، گیت قبول نمی‌کنه و می‌گه اول <code>git pull</code>: کارشون رو بگیر، با کار خودت وصل کن و دوباره بفرست. با <code>--force</code> جواب نده. یعنی «کار اون‌ها رو پاک کن».</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="send-it">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>send-it.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb21" data-filename="send-it.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with one commit</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add sample table"</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># A folder plays the part of GitHub, so you can practise without an account</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">--bare</span> <span class="at">-b</span> main ../practice-github.git</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin ../practice-github.git</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="co"># In real life: git remote add origin git@github.com:YOUR-NAME/mice.git</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main             <span class="co"># the first time</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Checked."</span> <span class="op">&gt;&gt;</span> notes.txt</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qam</span> <span class="st">"Note the check"</span></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                            <span class="co"># after that, this is enough</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">-sb</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>To ../practice-github.git</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a> * [new branch]      main -&gt; main</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>branch 'main' set up to track 'origin/main'.</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>To ../practice-github.git</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>   aa72fff..ce0c2aa  main -&gt; main</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>## main...origin/main</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-send-it" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-send-it" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="get-it-back" class="level2 step" data-do="clone">
+<h2 data-anchor-id="get-it-back"><span lang="en">New laptop, old diary.</span> <span lang="fa">لپ‌تاپ تازه، دفتر قدیمی.</span></h2>
+<p><span lang="en"><code>git clone</code> brings the whole repository, with every commit, to another computer. This is also how you get somebody else’s code.</span> <span lang="fa"><code>git clone</code> کل مخزن رو با همه ثبت‌هاش میاره روی یه کامپیوتر دیگه. کد بقیه رو هم همین‌جوری می‌گیری.</span></p>
+<p><span lang="en">A good rhythm for a shared project: <code>git pull</code> when you sit down, small commits while you work, <code>git push</code> before you leave. The files you ignored are not there, so your README must say where the data comes from. If a colleague can clone, follow the README and get your figure, you have done it right.</span> <span lang="fa">یه ریتم خوب برای کار گروهی: وقتی می‌شینی <code>git pull</code>، وسط کار ثبت‌های کوچیک، و قبل از رفتن <code>git push</code>. فایل‌هایی که نادیده گرفتی اونجا نیستن، پس README باید بگه داده از کجا میاد. اگه همکارت بتونه clone کنه، README رو دنبال کنه و به شکل تو برسه، کارت رو درست انجام دادی.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="get-it-back">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>get-it-back.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb23" data-filename="get-it-back.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with one commit</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">/mice"</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> <span class="st">"</span><span class="va">$_</span><span class="st">"</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Mouse 2 came late."</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">-b</span> main</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Mirza"</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"mirza@example.com"</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"Add sample table"</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> <span class="at">--bare</span> <span class="at">-b</span> main ../practice-github.git</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin ../practice-github.git</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-qu</span> origin main</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..                               <span class="co"># a new laptop</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">-q</span> practice-github.git mice-again</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> mice-again</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="co"># In real life: git clone git@github.com:YOUR-NAME/mice.git</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>                   <span class="co"># the whole diary came back</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                            <span class="co"># ask for news before you start work</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>aa72fff Add sample table</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>Already up to date.</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-get-it-back" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb#scrollTo=section-get-it-back" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="pull-requests" class="level2 plain">
+<h2 data-anchor-id="pull-requests"><span lang="en">Working together on GitHub</span> <span lang="fa">کار گروهی توی گیت‌هاب</span></h2>
+<p><span lang="en">You may not write into somebody else’s repository, and in a good team you do not write straight into <code>main</code> either. You ask. The question is called a pull request, and it goes like this:</span> <span lang="fa">توی مخزن بقیه اجازه نوشتن نداری و توی یه تیم خوب، مستقیم توی <code>main</code> هم نمی‌نویسی. می‌پرسی. اسم این سوال پول ریکوئست (pull request) هست و این‌جوری پیش می‌ره:</span></p>
+<ol type="1">
+<li><span lang="en"><strong>Fork</strong> the repository if it is not yours. That makes your own copy on GitHub. Then clone it.</span> <span lang="fa">اگه مخزن مال تو نیست <strong>Fork</strong> کن. یه نسخه از خودت توی گیت‌هاب می‌سازه. بعد clone کن.</span></li>
+<li><span lang="en"><strong>Branch.</strong> <code>git switch -c fix-legend</code>. One branch for one idea.</span> <span lang="fa"><strong>شاخه بساز.</strong> <code>git switch -c fix-legend</code>. هر ایده یه شاخه.</span></li>
+<li><span lang="en"><strong>Commit and push</strong> the branch. GitHub then shows a button, “Compare and pull request”.</span> <span lang="fa">شاخه رو <strong>ثبت کن و بفرست</strong>. گیت‌هاب یه دکمه نشون می‌ده: Compare and pull request.</span></li>
+<li><span lang="en"><strong>Explain</strong> what changes and why. Link the issue: “Closes #12” closes it by itself at the end.</span> <span lang="fa"><strong>توضیح بده</strong> چی عوض می‌شه و چرا. به issue لینک بده: اگه بنویسی Closes #12، آخرش خودش بسته می‌شه.</span></li>
+<li><span lang="en"><strong>Review.</strong> People comment on single lines. Tests run by themselves. You push more commits, and the pull request grows with them.</span> <span lang="fa"><strong>بازبینی.</strong> بقیه روی تک‌تک خط‌ها نظر می‌دن. آزمایش‌ها خودشون اجرا می‌شن. تو ثبت‌های تازه می‌فرستی و به همون پول ریکوئست اضافه می‌شن.</span></li>
+<li><span lang="en"><strong>Merge,</strong> then delete the branch. The history stays.</span> <span lang="fa"><strong>ادغام کن</strong> و بعد شاخه رو پاک کن. تاریخچه می‌مونه.</span></li>
+</ol>
+<p><span lang="en">A pull request is also useful when you work alone: it is the moment when you read your own work once with fresh eyes. You can practise with this book. Every page has the link “Edit on GitHub” at its end, and <a href="./about.html#join">here is how</a>. Only a note, without any code? <a href="./first-issue.html">Your first note on GitHub</a>.</span> <span lang="fa">پول ریکوئست حتی وقتی تنهایی هم به درد می‌خوره: همون لحظه‌ایه که کارت رو یه بار با چشم تازه می‌خونی. می‌تونی با همین کتاب تمرین کنی. ته هر صفحه لینک «ویرایش توی گیت‌هاب» هست و <a href="./about.html#join">اینجا گفتیم چطوری</a>. فقط می‌خوای یه یادداشت بذاری، بدون کد؟ <a href="./first-issue.html">اولین یادداشتت توی گیت‌هاب</a>.</span></p>
+</section>
+<section id="your-computer" class="level2 plain">
+<h2 data-anchor-id="your-computer"><span lang="en">The first time on your computer</span> <span lang="fa">بار اول روی کامپیوترت</span></h2>
+<p><span lang="en">Install Git from <a href="https://git-scm.com/downloads">git-scm.com</a>, and on Windows inside WSL with <code>sudo apt install git</code>. Tell it who you are. This name and address are written into every commit, and everybody can read them. GitHub can give you a <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">private address</a> for this.</span> <span lang="fa">گیت رو از <a href="https://git-scm.com/downloads">git-scm.com</a> نصب کن و توی ویندوز، داخل WSL با <code>sudo apt install git</code>. بعد خودت رو معرفی کن. این اسم و ایمیل توی همه ثبت‌هات نوشته می‌شه و همه می‌تونن بخوننش. گیت‌هاب می‌تونه برای این کار یه <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">ایمیل خصوصی</a> بهت بده.</span></p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">"Your Name"</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">"you@example.org"</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> init.defaultBranch main</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><span lang="en"><strong>Signing in.</strong> GitHub does not accept your password in the terminal. The easy way is the <a href="https://cli.github.com/">GitHub CLI</a>: <code>gh auth login</code> opens the browser and does the rest. The classic way is an <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">SSH key</a>: <code>ssh-keygen -t ed25519</code> makes a pair, you give GitHub the half that ends in <code>.pub</code>, and the other half never leaves your computer.</span> <span lang="fa"><strong>ورود.</strong> گیت‌هاب توی ترمینال رمز عبورت رو قبول نمی‌کنه. راه آسون <a href="https://cli.github.com/">ابزار خط فرمان گیت‌هاب</a> هست: <code>gh auth login</code> مرورگر رو باز می‌کنه و بقیه‌ش رو انجام می‌ده. راه کلاسیک <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">کلید SSH</a> هست: <code>ssh-keygen -t ed25519</code> یه جفت می‌سازه، نصفه‌ای رو که آخرش <code>.pub</code> داره به گیت‌هاب می‌دی و نصفه دیگه هیچ‌وقت از کامپیوترت بیرون نمی‌ره.</span></p>
+<p><span lang="en"><strong>No terminal today?</strong> <a href="https://desktop.github.com/">GitHub Desktop</a> and the Source Control panel of VS Code do the same things with buttons. The words are the same: stage, commit, branch, push.</span> <span lang="fa"><strong>امروز حوصله ترمینال نداری؟</strong> <a href="https://desktop.github.com/">GitHub Desktop</a> و پنل Source Control توی VS Code همین کارها رو با دکمه انجام می‌دن. کلمه‌ها همونه: stage، commit، branch، push.</span></p>
+</section>
+<section id="sheet" class="level2 plain">
+<h2 data-anchor-id="sheet"><span lang="en">What to do when…</span> <span lang="fa">وقتی … چی کار کنم؟</span></h2>
+<div class="sheet">
+<ul>
+<li><p><code>git status</code></p>
+<p><span lang="en">I am lost. It also tells you the next command.</span> <span lang="fa">گم شدم. خودش فرمان بعدی رو هم می‌گه.</span></p></li>
+<li><p><code>git restore file</code></p>
+<p><span lang="en">I want the last saved version of this file.</span> <span lang="fa">آخرین نسخه ثبت‌شده این فایل رو می‌خوام.</span></p></li>
+<li><p><code>git restore --staged file</code></p>
+<p><span lang="en">I staged it by mistake.</span> <span lang="fa">اشتباهی آماده‌اش کردم.</span></p></li>
+<li><p><code>git commit --amend</code></p>
+<p><span lang="en">The last message is wrong, and I have not pushed.</span> <span lang="fa">پیام آخر غلطه و هنوز نفرستادم.</span></p></li>
+<li><p><code>git revert abc1234</code></p>
+<p><span lang="en">An old commit was a mistake, and others have it.</span> <span lang="fa">یه ثبت قدیمی اشتباه بود و بقیه هم دارنش.</span></p></li>
+<li><p><code>git merge --abort</code></p>
+<p><span lang="en">The conflict scares me. Let me out.</span> <span lang="fa">از تداخل ترسیدم. بذار برم بیرون!</span></p></li>
+<li><p><code>git switch -c rescue abc1234</code></p>
+<p><span lang="en">I want to look at an old state, on its own branch.</span> <span lang="fa">می‌خوام یه حالت قدیمی رو توی شاخه خودش ببینم.</span></p></li>
+<li><p><code>git reflog</code></p>
+<p><span lang="en">I think I lost a commit. It is probably here.</span> <span lang="fa">فکر کنم یه ثبت گم شد. احتمالا همین‌جاست.</span></p></li>
+</ul>
+</div>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/git-github.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Use reset instead of revert.</strong></span> <span lang="fa"><strong>به‌جای revert از reset استفاده کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>take-it-back.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb26" data-filename="take-it-back.sh"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>- git revert --no-edit HEAD </span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>+ git reset -q --hard HEAD~1 </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The table is back, but the diary has only one line. The mistake and its repair are both gone.</span> <span lang="fa">جدول برگشته، ولی دفتر خاطرات فقط یه خط داره. اشتباه و تعمیرش هر دو پاک شدن.</span></p>
+<p><span class="why" lang="en">Two commands, the same file, a different history. AI may suggest either one, and only you know whether others already have your commits.</span> <span class="why" lang="fa">دو فرمان، یه فایل، دو تاریخچه متفاوت. هوش مصنوعی ممکنه هرکدوم رو پیشنهاد بده و فقط تو می‌دونی بقیه کامیت‌هات رو دارن یا نه.</span></p></li>
+<li><p><span lang="en"><strong>Delete the line .env from the list.</strong></span> <span lang="fa"><strong>خط .env رو از فهرست پاک کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>leave-things-out.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb27" data-filename="leave-things-out.sh"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>- *.fastq.gz</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>- .env</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>- </span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>+ *.fastq.gz</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>+ </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Git is now ready to save the secret file: “A .env”.</span> <span lang="fa">گیت حالا آماده‌ست فایل رمز رو ذخیره کنه: «A .env».</span></p>
+<p><span class="why" lang="en">One missing line can publish a password. Read git status before every commit, above all when AI did the work.</span> <span class="why" lang="fa">یه خط جاافتاده می‌تونه رمزت رو منتشر کنه. قبل از هر کامیت git status رو بخون، مخصوصا وقتی هوش مصنوعی کار رو کرده.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/git-github.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/2-git-github/code"><code>2-git-github/code/</code></a>. We ran them with Bash 3.2, Git 2.50.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/git-github.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/2-git-github/code"><code>2-git-github/code/</code></a> هستن. با این نسخه‌ها اجراشون کردیم: Bash 3.2، Git 2.50.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Take a folder you really work in, or make one with three notes. Start a repository, write a <code>.gitignore</code>, and make three commits on three days. On the fourth day read <code>git log</code>. Do the messages tell you what happened?</span> <span lang="fa">یه پوشه رو که واقعا توش کار می‌کنی بردار، یا یکی با سه تا یادداشت بساز. مخزن رو شروع کن، یه <code>.gitignore</code> بنویس و توی سه روز سه تا ثبت بزن. روز چهارم <code>git log</code> رو بخون. پیام‌ها می‌گن چی شده بود؟</span></p>
+<p><span lang="en">Then delete a file on purpose and bring it back. Do it once while you are calm. You will be glad later.</span> <span lang="fa">بعد یه فایل رو از عمد پاک کن و برش گردون. یه بار وقتی آرومی انجامش بده. بعدا از خودت ممنون می‌شی.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://git-scm.com/book/en/v2">Pro Git</a></p>
+<p><span class="by">Chacon, Straub</span></p>
+<p><span lang="en">The whole book is free, and also exists in Persian in part. Chapters 1 to 3 are enough.</span> <span lang="fa">کل کتاب رایگانه و بخشی از اون فارسی هم هست. فصل ۱ تا ۳ کافیه.</span></p></li>
+<li><p><a href="https://docs.github.com/en/get-started/using-github/github-flow">GitHub flow</a></p>
+<p><span class="by">GitHub Docs</span></p>
+<p><span lang="en">The official description of the six steps above.</span> <span lang="fa">توضیح رسمی همون شش قدم بالا.</span></p></li>
+<li><p><a href="https://swcarpentry.github.io/git-novice/">Version Control with Git</a></p>
+<p><span class="by">Software Carpentry</span></p>
+<p><span lang="en">A half-day course made for scientists.</span> <span lang="fa">یه دوره نصف‌روزه برای پژوهشگرها.</span></p></li>
+<li><p><a href="https://doi.org/10.1371/journal.pcbi.1004668">A Quick Introduction to Version Control with Git and GitHub</a></p>
+<p><span class="by">Blischak and others. PLOS Computational Biology, 2016</span></p>
+<p><span lang="en">Written for biologists, with an example.</span> <span lang="fa">برای زیست‌شناس‌ها نوشته شده، همراه با مثال.</span></p></li>
+<li><p><a href="https://doi.org/10.1080/00031305.2017.1399928">Excuse me, do you have a moment to talk about version control?</a></p>
+<p><span class="by">Bryan. The American Statistician, 2018</span></p>
+<p><span lang="en">Why it is worth it for people who analyse data.</span> <span lang="fa">چرا برای کسی که داده تحلیل می‌کنه ارزشش رو داره.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/shell-core.js" defer=""></script><script src="../assets/shell-labs.js" defer=""></script><script src="../assets/lesson.js" defer=""></script><script src="../assets/shell.js" defer=""></script>
+<script src="../assets/words/git-github.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/git-github.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

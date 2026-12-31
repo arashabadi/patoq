@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/terminal.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/terminal.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/terminal.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/terminal.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The terminal | خط فرمان – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal.html">Your workbench</a></li><li class="breadcrumb-item"><a href="./terminal.html"><span class="chapter-title">The terminal | خط فرمان</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">The terminal | خط فرمان</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="why-would-anybody-type-to-a-computer-today-توی-این-دوره-کی-برای-کامپیوتر-تایپ-میکنه" class="level1 opener" data-symbol="bricks"><nav class="bk-path" lang="en" dir="ltr"><b>Part 2. Your workbench</b><a href="terminal.html" aria-current="page">The terminal</a><a href="git-github.html">Git and GitHub</a><a href="conda-docker.html">Conda and Docker</a><a href="python.html">Read Python</a><a href="python-omics.html">Python for omics</a><a href="r.html">Read R</a><a href="bash-groovy.html">Read Bash and Groovy</a><a href="data-structures.html">Boxes for single-cell data</a><a href="colab.html">Google Colab</a><a href="local-llm.html">A model of your own</a></nav>
+<h1><span lang="en">Why would anybody type to a computer today?</span> <span lang="fa">توی این دوره کی برای کامپیوتر تایپ می‌کنه؟</span></h1>
+<p><span lang="en">Because a click works once, and a sentence works on a thousand files. The screen on this page is a safe copy. Type anything; nothing can break.</span> <span lang="fa">چون کلیک یه بار کار می‌کنه، ولی یه جمله روی هزار تا فایل. صفحه این درس یه نمونه امنه. هر چی خواستی بنویس، هیچی خراب نمی‌شه.</span></p>
+</section>
+<div class="bench">
+<section id="where-am-i" class="level2 step" data-do="where">
+<h2 data-anchor-id="where-am-i"><span lang="en">Where am I?</span> <span lang="fa">من کجام؟</span></h2>
+<p><span lang="en">A terminal is a window for typing. The program that reads your words is called the shell, usually Bash or Zsh. It always stands in one folder, and <code>pwd</code> prints that place.</span> <span lang="fa">ترمینال یه پنجره برای نوشتنه. برنامه‌ای که حرفت رو می‌خونه شل (shell) اسم داره، معمولا بش (Bash) یا زی‌شل (Zsh). شل همیشه توی یه پوشه وایساده و <code>pwd</code> می‌گه کجاست.</span></p>
+<p><span lang="en">A path is an address. One that starts with <code>/</code> is complete, like a postal address. One without it starts from where you stand, like “two doors on”. <code>~</code> is your home, <code>.</code> is here and <code>..</code> is one folder up. Most errors of beginners are a correct command in the wrong place.</span> <span lang="fa">مسیر (path) یعنی آدرس. اگه با <code>/</code> شروع بشه کامله، مثل آدرس پستی. اگه نه، از جایی که وایسادی حساب می‌شه، مثل «دو تا در اون‌ورتر». <code>~</code> خونه توئه، <code>.</code> یعنی همین‌جا و <code>..</code> یعنی یه پوشه بالاتر. بیشتر خطاهای اول کار، فرمان درست توی جای اشتباهه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="where-am-i">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>where-am-i.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="where-am-i.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span>                 <span class="co"># where am I?</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>                  <span class="co"># what is here?</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> data          <span class="co"># sizes and rights</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> data <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span>      <span class="co"># walk in</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> .. <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span>        <span class="co"># one folder up</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>/tmp/tmp.7dwzb1RSqY</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>data</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>notes.txt</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>samples.csv</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>total 12</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_1.fastq</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_2.fastq</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>-rw-r--r-- 1 mirza staff 62 Dec 27 19:16 mouse_3.fastq</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>/tmp/tmp.7dwzb1RSqY/data</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>/tmp/tmp.7dwzb1RSqY</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-where-am-i" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-where-am-i" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="look-inside" class="level2 step" data-do="look">
+<h2 data-anchor-id="look-inside"><span lang="en">Look inside, but not at all of it.</span> <span lang="fa">یه نگاه بنداز، نه به همه‌ش.</span></h2>
+<p><span lang="en">A command has three parts: a name, options that begin with a dash, and what to work on. Here <code>head -4</code> shows the first four lines of a <a href="https://doi.org/10.1093/nar/gkp1137">FASTQ file</a>.</span> <span lang="fa">هر فرمان سه بخش داره: اسم، گزینه‌هایی که با خط تیره شروع می‌شن، و چیزی که روش کار می‌کنه. اینجا <code>head -4</code> چهار خط اول یه <a href="https://doi.org/10.1093/nar/gkp1137">فایل FASTQ</a> رو نشون می‌ده.</span></p>
+<p><span lang="en">Those four lines are one read: its name after <code>@</code>, the letters, a line with <code>+</code>, and one quality sign for each letter. The sign is a number in disguise: take its place in the ASCII table and subtract 33. <code>I</code> is 40, one mistake in 10,000. <code>#</code> is 2, almost a guess. To count reads, divide the lines by four. Do not count <code>@</code>, because a quality line may also begin with it.</span> <span lang="fa">این چهار خط یه خوانشه: اسمش بعد از <code>@</code>، حرف‌ها، یه خط با <code>+</code>، و برای هر حرف یه نشونه کیفیت. نشونه در واقع یه عدده: جاش رو توی جدول ASCII پیدا کن و ۳۳ تا ازش کم کن. <code>I</code> یعنی ۴۰، یه اشتباه توی ۱۰ هزار تا. <code>#</code> یعنی ۲، تقریبا حدس. برای شمردن خوانش‌ها، تعداد خط‌ها رو تقسیم بر چهار کن. <code>@</code> رو نشمر، چون خط کیفیت هم ممکنه با همون شروع بشه.</span></p>
+</section>
+</div>
+<div class="formula-here" data-formula="quality">
+<figure class="formula figure" id="formula-quality" data-formula="quality"><figcaption><span lang="en">From a quality sign to a chance of error</span><span lang="fa">از نشونه کیفیت تا احتمال خطا</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="P = 10^(−Q/10)"><mi data-p="3">P</mi><mo>=</mo><msup><mn>10</mn><mrow><mrow data-p="2"><mo>−</mo><mfrac data-p="1"><mrow><mrow data-p="0" data-v="Q"><mi data-p="0" data-v="Q">Q</mi></mrow></mrow><mrow><mn>10</mn></mrow></mfrac></mrow></mrow></msup></math></div></figure>
+</div>
+<div class="plain code-here" data-of="look-inside">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>look-inside.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="look-inside.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-4</span> data/mouse_1.fastq        <span class="co"># the first read</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-4</span> data/mouse_1.fastq        <span class="co"># the last one</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Four lines are one read</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="va">lines</span><span class="op">=</span><span class="va">$(</span><span class="fu">wc</span> <span class="at">-l</span> <span class="op">&lt;</span> data/mouse_1.fastq<span class="va">)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$((lines</span> <span class="op">/</span> <span class="dv">4</span><span class="va">))</span><span class="st"> reads"</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># What does the quality sign I mean? Its place in the ASCII table minus 33</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"I is Q</span><span class="va">$((</span> <span class="va">$(</span><span class="bu">printf</span> <span class="st">'%d'</span> <span class="st">"'I"</span><span class="va">)</span> <span class="op">-</span> <span class="dv">33</span> <span class="va">))</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>@read1</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>GCTATAAAGG</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>+</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>IIIIIIIIII</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>@read2</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ACGTACGTAC</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>+</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>IIIIIIII##</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>2 reads</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>I is Q40</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-look-inside" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-look-inside" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="find-lines" class="level2 step" data-do="find">
+<h2 data-anchor-id="find-lines"><span lang="en">Find the lines that matter.</span> <span lang="fa">خط‌های مهم رو پیدا کن.</span></h2>
+<p><span lang="en"><code>grep</code> prints every line that holds a pattern. With <code>-c</code> it counts them, with <code>-v</code> it prints all the others, with <code>-i</code> it ignores capitals, and with <code>-n</code> it adds the line number.</span> <span lang="fa"><code>grep</code> هر خطی رو که یه الگو داره چاپ می‌کنه. با <code>-c</code> می‌شمرتشون، با <code>-v</code> بقیه خط‌ها رو می‌ده، با <code>-i</code> به بزرگی و کوچیکی حرف کاری نداره و با <code>-n</code> شماره خط رو هم می‌گه.</span></p>
+<p><span lang="en">A pattern can say more than a word: <code>^</code> is the start of a line, <code>$</code> its end, and a dot is any sign. So <code>grep -c '^&gt;' genes.fasta</code> counts the sequences in a FASTA file. Keep the quotation marks. Without them the shell reads <code>&gt;</code> as “write into this file” and your FASTA becomes empty.</span> <span lang="fa">الگو می‌تونه بیشتر از یه کلمه بگه: <code>^</code> یعنی اول خط، <code>$</code> یعنی آخرش و نقطه یعنی هر نشونه‌ای. پس <code>grep -c '^&gt;' genes.fasta</code> تعداد توالی‌های یه فایل FASTA رو می‌شمره. علامت نقل قول رو فراموش نکن. بدون اون، شل <code>&gt;</code> رو «توی این فایل بنویس» می‌خونه و فایلت خالی می‌شه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="find-lines">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>find-lines.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="find-lines.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> treated samples.csv            <span class="co"># every line with this word</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> treated samples.csv         <span class="co"># how many</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> treated samples.csv         <span class="co"># all the others</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-n</span> late notes.txt              <span class="co"># with the line number</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'&gt;gene_1\nATGGCC\n&gt;gene_2\nATGTTT\n'</span> <span class="op">&gt;</span> genes.fasta</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'^&gt;'</span> genes.fasta            <span class="co"># sequences in a FASTA file. Keep the quotes!</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>mouse_1,treated,12</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>mouse_3,treated,15</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>2</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>sample,group,count</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>mouse_2,control,7</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>2:Mouse 2 came late.</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-find-lines" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-find-lines" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="join-tools" class="level2 step" data-do="pipe">
+<h2 data-anchor-id="join-tools"><span lang="en">Join small tools with a pipe.</span> <span lang="fa">ابزارهای کوچیک رو با لوله وصل کن.</span></h2>
+<p><span lang="en">The sign <code>|</code> sends the output of one tool into the next. How many mice are in each group? Take the second column, sort it, and count equal neighbours. Watch the number of lines at each station.</span> <span lang="fa">نشونه <code>|</code> خروجی یه ابزار رو می‌فرسته توی بعدی. توی هر گروه چند تا موش داریم؟ ستون دوم رو بردار، مرتبش کن و همسایه‌های یکسان رو بشمر. تعداد خط‌ها رو توی هر ایستگاه ببین.</span></p>
+<p><span lang="en">The data flows through without being stored, so this works on a file of 50 GB with little memory. <code>sort</code> is needed because <code>uniq</code> compares only a line with the one before it. For cutting columns of tables with tabs, <code>cut -f2</code> is enough. When you need to calculate on columns, look at <code>awk</code>, or go to Python or R.</span> <span lang="fa">داده از لوله رد می‌شه و جایی انبار نمی‌شه، پس روی فایل ۵۰ گیگی هم با حافظه کم کار می‌کنه. <code>sort</code> لازمه، چون <code>uniq</code> هر خط رو فقط با خط قبلیش مقایسه می‌کنه. برای جدولی که با تب جدا شده <code>cut -f2</code> کافیه. وقتی خواستی روی ستون‌ها حساب کنی، سراغ <code>awk</code> برو، یا پایتون و آر.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="join-tools">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>join-tools.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="join-tools.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># How many mice are in each group? Leave out the header, take column 2, sort, count</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-n</span> +2 samples.csv <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-d,</span> <span class="at">-f2</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Without sort, uniq only sees neighbours</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-n</span> +2 samples.csv <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-d,</span> <span class="at">-f2</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>      1 control</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>      2 treated</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>      1 treated</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>      1 control</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>      1 treated</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-join-tools" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-join-tools" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="keep-the-answer" class="level2 step" data-do="save">
+<h2 data-anchor-id="keep-the-answer"><span lang="en">Keep the answer in a file.</span> <span lang="fa">جواب رو توی فایل نگه دار.</span></h2>
+<p><span lang="en">One arrow <code>&gt;</code> writes the output into a file. Two arrows <code>&gt;&gt;</code> add it at the end. Try both, and see what the third button does.</span> <span lang="fa">یه پیکان <code>&gt;</code> خروجی رو توی فایل می‌نویسه. دو تا پیکان <code>&gt;&gt;</code> به آخرش اضافه می‌کنه. هر دو رو امتحان کن و ببین دکمه آخر چی کار می‌کنه.</span></p>
+<p><span lang="en">One arrow empties the file first and does not ask. Never write into the file you are reading from: <code>sort a.txt &gt; a.txt</code> gives you an empty file. Error messages travel on a second road; catch them with <code>2&gt; errors.txt</code>. Keeping results and complaints apart is the reason a table of numbers does not end in “warning”.</span> <span lang="fa">یه پیکان اول فایل رو خالی می‌کنه و اجازه هم نمی‌گیره. هیچ‌وقت توی همون فایلی که داری می‌خونی ننویس: <code>sort a.txt &gt; a.txt</code> یه فایل خالی بهت می‌ده. پیام‌های خطا از یه راه دیگه میان؛ با <code>2&gt; errors.txt</code> بگیرشون. چون نتیجه و شکایت از هم جدان، جدول عددت آخرش به «warning» ختم نمی‌شه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="keep-the-answer">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>keep-the-answer.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="keep-the-answer.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> treated samples.csv <span class="op">&gt;</span> treated.csv      <span class="co"># one arrow: a new file, the old text is lost</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"checked"</span> <span class="op">&gt;&gt;</span> treated.csv               <span class="co"># two arrows: add at the end</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> treated.csv</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Errors take another road. 2&gt; sends them to their own file</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> no_such_file.txt <span class="op">&gt;</span> list.txt <span class="dv">2</span><span class="op">&gt;</span> errors.txt <span class="kw">||</span> <span class="fu">true</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> errors.txt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>mouse_1,treated,12</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>mouse_3,treated,15</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>checked</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>ls: cannot access 'no_such_file.txt': No such file or directory</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-keep-the-answer" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-keep-the-answer" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="many-files" class="level2 step" data-do="loop">
+<h2 data-anchor-id="many-files"><span lang="en">One sentence for many files.</span> <span lang="fa">یه جمله برای کلی فایل.</span></h2>
+<p><span lang="en">The star in <code>data/*.fastq</code> stands for “anything”. A loop takes each file in turn, puts its name into <code>f</code>, and runs what stands between <code>do</code> and <code>done</code>.</span> <span lang="fa">ستاره توی <code>data/*.fastq</code> یعنی «هر چیزی». حلقه فایل‌ها رو یکی‌یکی برمی‌داره، اسمش رو می‌ذاره توی <code>f</code> و هر چی بین <code>do</code> و <code>done</code> باشه رو اجرا می‌کنه.</span></p>
+<p><span lang="en">Rehearse first: put <code>echo</code> before the dangerous command and read what it would do. Write <code>"$f"</code> with quotation marks, because a name with a space would otherwise become two names. Better still, never put spaces in file names. A loop does one file after the other. When you have hundreds of samples and many steps, that is the moment for <a href="./nextflow-intro.html">Nextflow</a>.</span> <span lang="fa">اول تمرین کن: قبل از فرمان خطرناک <code>echo</code> بذار و بخون قراره چی کار کنه. <code>"$f"</code> رو با علامت نقل قول بنویس، وگرنه اسمی که فاصله داره دو تا اسم حساب می‌شه. از اون بهتر، توی اسم فایل اصلا فاصله نذار. حلقه فایل‌ها رو یکی بعد از دیگری انجام می‌ده. وقتی صدها نمونه و چند قدم داری، وقت <a href="./nextflow-intro.html">نکست فلو</a> رسیده.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="many-files">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>many-files.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="many-files.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># First a rehearsal: echo prints the command and does nothing</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> data/<span class="pp">*</span>.fastq<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> gzip <span class="st">"</span><span class="va">$f</span><span class="st">"</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Then for real: one line for each file</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> data/<span class="pp">*</span>.fastq<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> .fastq<span class="va">)</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="va">reads</span><span class="op">=</span><span class="va">$((</span> <span class="va">$(</span><span class="fu">wc</span> <span class="at">-l</span> <span class="op">&lt;</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span><span class="va">)</span> <span class="op">/</span> <span class="dv">4</span> <span class="va">))</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$name</span><span class="st">,</span><span class="va">$reads</span><span class="st">"</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&gt;</span> reads.csv</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> reads.csv</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>gzip data/mouse_1.fastq</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>gzip data/mouse_2.fastq</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>gzip data/mouse_3.fastq</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>mouse_1,2</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>mouse_2,2</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>mouse_3,2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-many-files" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-many-files" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="move-and-remove" class="level2 step" data-do="move">
+<h2 data-anchor-id="move-and-remove"><span lang="en">Copy, move, remove. Slowly.</span> <span lang="fa">کپی، جابه‌جا، پاک. آروم.</span></h2>
+<p><span lang="en"><code>mkdir</code> makes a folder, <code>cp</code> copies, <code>mv</code> moves or renames, <code>rm</code> removes. <code>&amp;&amp;</code> means: do the second only if the first went well.</span> <span lang="fa"><code>mkdir</code> پوشه می‌سازه، <code>cp</code> کپی می‌کنه، <code>mv</code> جابه‌جا می‌کنه یا اسم رو عوض می‌کنه و <code>rm</code> پاک می‌کنه. <code>&amp;&amp;</code> یعنی دومی رو فقط وقتی انجام بده که اولی درست تموم شد.</span></p>
+<p><span lang="en"><code>rm</code> has no bin and no undo. <code>rm -r</code> takes a whole folder with everything in it. Before you use it with a star, run <code>ls</code> with the same words and look. Keep raw data in its own folder and take away the right to write: <code>chmod a-w data/*</code>. Then a tired evening cannot destroy a year of sequencing.</span> <span lang="fa"><code>rm</code> نه سطل زباله داره نه برگشت. <code>rm -r</code> کل یه پوشه رو با هر چی توشه می‌بره. قبل از اینکه با ستاره به کارش ببری، همون کلمه‌ها رو با <code>ls</code> اجرا کن و نگاه کن. داده خام رو توی پوشه خودش نگه دار و اجازه نوشتن رو ازش بگیر: <code>chmod a-w data/*</code>. اون‌وقت یه شب خستگی نمی‌تونه یک سال توالی‌یابی رو نابود کنه.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="move-and-remove">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>move-and-remove.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="move-and-remove.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> samples.csv results/             <span class="co"># a copy, the old one stays</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> notes.txt results/notes_2026.txt <span class="co"># move and rename</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-i</span> results/samples.csv <span class="op">&lt;</span> <span class="op">&lt;(</span><span class="bu">echo</span> y<span class="op">)</span>   <span class="co"># -i asks first. There is no bin</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="fu">rmdir</span> results <span class="dv">2</span><span class="op">&gt;</span> /dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"the folder is not empty, so it stays"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>notes_2026.txt</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>samples.csv</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>rm: remove regular file 'results/samples.csv'? the folder is not empty, so it stays</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-move-and-remove" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-move-and-remove" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="packed-files" class="level2 step" data-do="zip">
+<h2 data-anchor-id="packed-files"><span lang="en">Leave big files packed.</span> <span lang="fa">فایل بزرگ رو فشرده نگه دار.</span></h2>
+<p><span lang="en">Sequencing data arrives as <code>.fastq.gz</code>. Packed text is several times smaller, and most tools read it as it is.</span> <span lang="fa">داده توالی‌یابی با پسوند <code>.fastq.gz</code> می‌رسه. متن فشرده چند برابر کوچیک‌تره و بیشتر ابزارها همین‌جوری می‌خوننش.</span></p>
+<p><span lang="en">To look inside, unpack into a pipe: <code>zcat file.gz | head</code>. On a Mac write <code>gzcat</code>, or <code>gunzip -c</code>, which works everywhere. After a big download, compare the fingerprint of the file with the one the laboratory sent, with <code>md5sum</code> (on a Mac <code>md5</code>). If one letter differs, download again. Half a file often looks quite normal.</span> <span lang="fa">برای دیدن توش، توی لوله بازش کن: <code>zcat file.gz | head</code>. روی مک بنویس <code>gzcat</code>، یا <code>gunzip -c</code> که همه‌جا کار می‌کنه. بعد از یه دانلود بزرگ، اثر انگشت فایل رو با <code>md5sum</code> (روی مک <code>md5</code>) حساب کن و با چیزی که آزمایشگاه فرستاده مقایسه کن. حتی اگه یه حرفش فرق داشت، دوباره دانلود کن. فایل نصفه خیلی وقت‌ها کاملا عادی به نظر میاد.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="packed-files">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>packed-files.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="packed-files.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> data/mouse_1.fastq</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> data</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Unpack into the pipe, not on the disk</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-dc</span> data/mouse_1.fastq.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-4</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$((</span> <span class="va">$(</span><span class="fu">gzip</span> <span class="at">-dc</span> data/mouse_1.fastq.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span> <span class="op">/</span> <span class="dv">4</span> <span class="va">))</span><span class="st"> reads"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>mouse_1.fastq.gz</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>mouse_2.fastq</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>mouse_3.fastq</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>@read1</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>GCTATAAAGG</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>+</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>IIIIIIIIII</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>2 reads</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-packed-files" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-packed-files" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="your-own-command" class="level2 step" data-do="script">
+<h2 data-anchor-id="your-own-command"><span lang="en">Turn it into your own command.</span> <span lang="fa">فرمان خودت رو بساز.</span></h2>
+<p><span lang="en">A script is a text file with commands, one on each line. It may run only after you allow it with <code>chmod +x</code>. Why <code>./</code>? Because the shell does not look for commands in the folder you stand in, unless you say so.</span> <span lang="fa">اسکریپت یه فایل متنیه که توی هر خطش یه فرمانه. فقط وقتی اجرا می‌شه که با <code>chmod +x</code> بهش اجازه بدی. چرا <code>./</code>؟ چون شل توی پوشه‌ای که وایسادی دنبال فرمان نمی‌گرده، مگه خودت بگی.</span></p>
+<p><span lang="en">Begin every script with two lines. <code>#!/usr/bin/env bash</code> says who should read it. <code>set -euo pipefail</code> makes it careful: stop at the first error, complain about an empty variable, and notice an error in the middle of a pipe. Without the second line a script can fail at step 2 and still print “done” at step 9.</span> <span lang="fa">هر اسکریپت رو با دو خط شروع کن. <code>#!/usr/bin/env bash</code> می‌گه کی باید بخوندش. <code>set -euo pipefail</code> محتاطش می‌کنه: با اولین خطا وایسا، از متغیر خالی شکایت کن و خطای وسط لوله رو هم ببین. بدون خط دوم، اسکریپت می‌تونه توی قدم ۲ خراب بشه و باز هم توی قدم ۹ بنویسه «تموم شد».</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="your-own-command">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>your-own-command.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb17" data-filename="your-own-command.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> count.sh <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="st">#!/usr/bin/env bash</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="st"># Counts the reads that hold a word.  Usage: ./count.sh file.fastq WORD</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="st">set -euo pipefail</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="st">file=$1</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="st">word=${2:-TATAAA}</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="st">found=$(awk -v word="$word" 'NR % 4 == 2 &amp;&amp; index($0, word) { n++ } END { print n + 0 }' "$file")</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="st">echo "$file,$word,$found"</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x count.sh                   <span class="co"># now it may run</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> data/<span class="pp">*</span>.fastq<span class="kw">;</span> <span class="cf">do</span> <span class="ex">./count.sh</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> TATAAA<span class="kw">;</span> <span class="cf">done</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>data/mouse_1.fastq,TATAAA,1</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>data/mouse_2.fastq,TATAAA,1</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>data/mouse_3.fastq,TATAAA,1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-your-own-command" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-your-own-command" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="bench">
+<section id="read-the-error" class="level2 step" data-do="missing">
+<h2 data-anchor-id="read-the-error"><span lang="en">“Command not found.”</span> <span lang="fa">«فرمان پیدا نشد.»</span></h2>
+<p><span lang="en">The shell keeps a list of folders called <code>PATH</code>. It looks for a tool in each of them, in order. If it is in none, you see this message.</span> <span lang="fa">شل فهرستی از پوشه‌ها داره به اسم <code>PATH</code>. ابزار رو به ترتیب توی همه‌شون می‌گرده. اگه توی هیچ‌کدوم نبود، این پیام رو می‌بینی.</span></p>
+<p><span lang="en">Three messages cover most bad days. “command not found”: a typing mistake, or the tool is not installed here. “No such file or directory”: the path is wrong; run <code>pwd</code> and <code>ls</code>. “Permission denied”: you may not read, write or run that file. For the first one we need a clean way to install tools: <a href="./conda-docker.html">Conda and Docker</a>.</span> <span lang="fa">سه پیام بیشتر روزهای بد رو پوشش می‌ده. «command not found»: غلط تایپی، یا ابزار اینجا نصب نیست. «No such file or directory»: آدرس غلطه؛ <code>pwd</code> و <code>ls</code> رو اجرا کن. «Permission denied»: اجازه خوندن، نوشتن یا اجرای اون فایل رو نداری. برای اولی یه راه تمیز برای نصب ابزار لازم داریم: <a href="./conda-docker.html">کاندا و داکر</a>.</span></p>
+</section>
+</div>
+<div class="plain code-here" data-of="read-the-error">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>read-the-error.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb19" data-filename="read-the-error.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new practice folder with a small table and three small FASTQ files</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="kw">&amp;&amp;</span> <span class="fu">mkdir</span> data</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample,group,count\nmouse_1,treated,12\nmouse_2,control,7\nmouse_3,treated,15\n'</span> <span class="op">&gt;</span> samples.csv</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Mouse 1 is well.\nMouse 2 came late.\n'</span> <span class="op">&gt;</span> notes.txt</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'@read1\nGCTATAAAGG\n+\nIIIIIIIIII\n@read2\nACGTACGTAC\n+\nIIIIIIII##\n'</span> <span class="op">&gt;</span> <span class="st">"data/mouse_</span><span class="va">$i</span><span class="st">.fastq"</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Is it the tool? Ask where it lives</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tool <span class="kw">in</span> grep samtools<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">command</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$tool</span><span class="st">"</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"</span><span class="va">$tool</span><span class="st">: not installed here"</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Is it the path? Look before you use it</span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="va">file</span><span class="op">=</span>data/mouse_9.fastq</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$file</span><span class="st">"</span> <span class="bu">]</span> <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">"no </span><span class="va">$file</span><span class="st">. I have:"</span><span class="kw">;</span> <span class="fu">ls</span> data<span class="kw">;</span> <span class="kw">}</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Every command leaves a number. 0 is fine, 127 is "command not found"</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> +e</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="ex">no_such_tool</span> <span class="dv">2</span><span class="op">&gt;</span> /dev/null</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"exit code: </span><span class="va">$?</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>/usr/bin/grep</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>samtools: not installed here</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>no data/mouse_9.fastq. I have:</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>mouse_1.fastq</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>mouse_2.fastq</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>mouse_3.fastq</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>exit code: 127</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-read-the-error" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb#scrollTo=section-read-the-error" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="your-computer" class="level2 plain">
+<h2 data-anchor-id="your-computer"><span lang="en">On your own computer</span> <span lang="fa">روی کامپیوتر خودت</span></h2>
+<p><span lang="en"><strong>Mac.</strong> Open the program Terminal. <strong>Linux.</strong> You surely know it already. <strong>Windows.</strong> Install <a href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL</a>, a real Linux inside Windows: open PowerShell as administrator, type <code>wsl --install</code>, and restart. Most tools of bioinformatics expect Linux, so do not lose a week with the old Windows command line.</span> <span lang="fa"><strong>مک.</strong> برنامه Terminal رو باز کن. <strong>لینوکس.</strong> حتما خودت بلدی. <strong>ویندوز.</strong> <a href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL</a> رو نصب کن که یه لینوکس واقعی توی ویندوزه: PowerShell رو با دسترسی مدیر باز کن، بنویس <code>wsl --install</code> و کامپیوتر رو دوباره روشن کن. بیشتر ابزارهای بیوانفورماتیک لینوکس می‌خوان، پس یه هفته رو با خط فرمان قدیمی ویندوز هدر نده.</span></p>
+<p><span lang="en">Four keys save hours: <strong>Tab</strong> completes a name, <strong>the up arrow</strong> brings back old commands, <strong>Ctrl+R</strong> searches them, and <strong>Ctrl+C</strong> stops whatever is running. If the screen fills with a text and will not let you go, press <code>q</code>.</span> <span lang="fa">چهار تا کلید ساعت‌ها وقتت رو نجات می‌ده: <strong>Tab</strong> اسم رو کامل می‌کنه، <strong>فلش بالا</strong> فرمان‌های قبلی رو میاره، <strong>Ctrl+R</strong> توشون می‌گرده و <strong>Ctrl+C</strong> هر چی در حال اجراست رو متوقف می‌کنه. اگه صفحه پر از متن شد و ولت نکرد، <code>q</code> رو بزن.</span></p>
+<p><span lang="en"><strong>A computer far away.</strong> <code>ssh name@cluster.university.edu</code> opens a terminal on another machine, and <code>rsync -avP results/ name@cluster.university.edu:project/</code> copies a folder there and continues after a break. The machine you land on is shared by everybody, so do not run heavy work on it. Send it to the queue; we do that in <a href="./nextflow-real.html#cluster">Real data</a>.</span> <span lang="fa"><strong>کامپیوتری که دوره.</strong> <code>ssh name@cluster.university.edu</code> یه ترمینال روی یه کامپیوتر دیگه باز می‌کنه و <code>rsync -avP results/ name@cluster.university.edu:project/</code> یه پوشه رو می‌فرسته اونجا و اگه قطع شد ادامه می‌ده. اون کامپیوتری که بهش وصل می‌شی مال همه‌ست، پس کار سنگین روش اجرا نکن. بفرستش توی صف؛ توی <a href="./nextflow-real.html#cluster">با داده واقعی</a> این کار رو می‌کنیم.</span></p>
+</section>
+<section id="sheet" class="level2 plain">
+<h2 data-anchor-id="sheet"><span lang="en">Keep this sheet</span> <span lang="fa">این برگه رو نگه دار</span></h2>
+<div class="sheet">
+<ul>
+<li><p><code>pwd · ls -lh · cd folder</code></p>
+<p><span lang="en">Where am I, what is here, go there.</span> <span lang="fa">کجام، اینجا چی هست، برو اونجا.</span></p></li>
+<li><p><code>head -n 4 · tail · less</code></p>
+<p><span lang="en">Look at the start, the end, or page by page.</span> <span lang="fa">اولش، آخرش، یا صفحه به صفحه.</span></p></li>
+<li><p><code>wc -l · grep -c</code></p>
+<p><span lang="en">Count lines, count matches.</span> <span lang="fa">خط‌ها رو بشمر، پیداشده‌ها رو بشمر.</span></p></li>
+<li><p><code>cut -f2 · sort · uniq -c</code></p>
+<p><span lang="en">One column, in order, counted.</span> <span lang="fa">یه ستون، مرتب، شمرده‌شده.</span></p></li>
+<li><p><code>command &gt; file · &gt;&gt; · 2&gt;</code></p>
+<p><span lang="en">Write, add, catch the errors.</span> <span lang="fa">بنویس، اضافه کن، خطاها رو بگیر.</span></p></li>
+<li><p><code>mkdir -p · cp -r · mv · rm</code></p>
+<p><span lang="en">Make, copy, move, remove for ever.</span> <span lang="fa">بساز، کپی کن، جابه‌جا کن، برای همیشه پاک کن.</span></p></li>
+<li><p><code>du -sh * · df -h</code></p>
+<p><span lang="en">How big are my folders, how full is the disk.</span> <span lang="fa">پوشه‌هام چقدرن، دیسک چقدر پره.</span></p></li>
+<li><p><code>man tool · tool --help</code></p>
+<p><span lang="en">Ask the tool itself.</span> <span lang="fa">از خود ابزار بپرس.</span></p></li>
+</ul>
+</div>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/terminal.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Take column 3, sort it as numbers and keep only the last line.</strong></span> <span lang="fa"><strong>ستون ۳ رو بردار، عددی مرتبش کن و فقط خط آخر رو نگه دار.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>join-tools.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb21" data-filename="join-tools.sh"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>- -f2 | sort | uniq -c</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>- </span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>- </span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>+ -f3 | sort -n | tail -1</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>+ </span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>+ </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">You get 15, the largest count in the table.</span> <span lang="fa">می‌شه ۱۵، بزرگ‌ترین شمارش جدول.</span></p>
+<p><span class="why" lang="en">Small tools in a new order answer a new question. If you can read such a line, you can also check one that AI wrote.</span> <span class="why" lang="fa">ابزارهای کوچیک با ترتیب تازه به سوال تازه جواب می‌دن. اگه بتونی چنین خطی رو بخونی، خطی رو هم که هوش مصنوعی نوشته می‌تونی بررسی کنی.</span></p></li>
+<li><p><span lang="en"><strong>Ask for the sign # instead of I.</strong></span> <span lang="fa"><strong>به‌جای نشونه I، نشونه # رو بپرس.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>look-inside.sh</strong></pre>
+</div>
+<div class="sourceCode" id="cb22" data-filename="look-inside.sh"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>- "'I"</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>+ "'#"</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">It prints Q2: a letter that is almost a guess. I was Q40.</span> <span lang="fa">Q2 چاپ می‌کنه: حرفی که تقریبا حدسه. I می‌شد Q40.</span></p>
+<p><span class="why" lang="en">You can now read the quality of a sequence with your own eyes, before any tool sums it up.</span> <span class="why" lang="fa">حالا کیفیت یه توالی رو با چشم خودت می‌خونی، قبل از اینکه ابزاری خلاصه‌اش کنه.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/terminal.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/1-terminal/code"><code>1-terminal/code/</code></a>. We ran them with Bash 3.2.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/terminal.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/1-terminal/code"><code>1-terminal/code/</code></a> هستن. با این نسخه‌ها اجراشون کردیم: Bash 3.2.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Go back to the first screen on this page. Find out, with one line, how many reads all three mouse files hold together. Then write that number into a file called <code>total.txt</code>.</span> <span lang="fa">برگرد به اولین صفحه همین درس. فقط با یه خط پیدا کن هر سه فایل موش روی هم چند خوانش دارن. بعد اون عدد رو توی فایلی به اسم <code>total.txt</code> بنویس.</span></p>
+<p><span lang="en">A hint: <code>cat data/*.fastq</code> gives you all the lines, one file after the other. And 60 lines are not 60 reads.</span> <span lang="fa">یه سرنخ: <code>cat data/*.fastq</code> همه خط‌ها رو پشت سر هم می‌ده. ۶۰ خط هم ۶۰ خوانش نیست.</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://swcarpentry.github.io/shell-novice/">The Unix Shell</a></p>
+<p><span class="by">Software Carpentry</span></p>
+<p><span lang="en">The best first course, half a day, free.</span> <span lang="fa">بهترین دوره برای شروع، نصف روز، رایگان.</span></p></li>
+<li><p><a href="https://linuxcommand.org/tlcl.php">The Linux Command Line</a></p>
+<p><span class="by">William Shotts</span></p>
+<p><span lang="en">A whole friendly book, free to download.</span> <span lang="fa">یه کتاب کامل و دوستانه، دانلودش رایگانه.</span></p></li>
+<li><p><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash Reference Manual</a></p>
+<p><span class="by">GNU</span></p>
+<p><span lang="en">The official word, when two answers disagree.</span> <span lang="fa">حرف رسمی، وقتی دو تا جواب با هم نمی‌خونن.</span></p></li>
+<li><p><a href="https://doi.org/10.1371/journal.pcbi.1000424">A Quick Guide to Organizing Computational Biology Projects</a></p>
+<p><span class="by">Noble. PLOS Computational Biology, 2009</span></p>
+<p><span lang="en">Where to put data, code and results, so that you find them next year.</span> <span lang="fa">داده، کد و نتیجه رو کجا بذاری که سال بعد هم پیداشون کنی.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/shell-core.js" defer=""></script><script src="../assets/shell-labs.js" defer=""></script><script src="../assets/lesson.js" defer=""></script><script src="../assets/shell.js" defer=""></script>
+<script src="../assets/words/terminal.js" defer=""></script>
+<script src="../assets/formulas/terminal.js" defer=""></script><script src="../assets/formulas.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/terminal.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

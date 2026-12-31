@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "bookVersion": "2.0.3",
+  "files": [
+    {
+      "name": "sections-en.jsonl",
+      "records": 384,
+      "bytes": 628941,
+      "sha256": "b831d7a3146d8b0b9dbcf93ebadf6f59d88eb7220d89de54d7444d0a2d98ba9c"
+    },
+    {
+      "name": "sections-fa.jsonl",
+      "records": 384,
+      "bytes": 824512,
+      "sha256": "5c9533b8eb211cee3975cd859ab3853dd3962345e55584b92e721217398215d1"
+    }
+  ]
+}

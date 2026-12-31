@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fa" xml:lang="fa" dir="rtl"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/fa/spatial-intro.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/spatial-intro.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/spatial-intro.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/spatial-intro.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Spatial biology: the map | زیست‌شناسی فضایی: نقشه – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./omics-data.html">Fields</a></li><li class="breadcrumb-item"><a href="./spatial-intro.html"><span class="chapter-title">Spatial biology: the map | زیست‌شناسی فضایی: نقشه</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Spatial biology: the map | زیست‌شناسی فضایی: نقشه</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="fa" dir="rtl">
+<section id="you-know-who-is-in-the-room.-do-you-know-where-they-sit-میدونی-کی-توی-اتاقه.-میدونی-کی-کجا-نشسته" class="level1 opener" data-symbol="relief"><nav class="bk-path" lang="fa" dir="rtl"><b>بخش ۴: حوزه‌ها</b><a href="omics-data.html">شمردن مولکول‌ها</a><a href="single-cell.html">سلول به سلول</a><a href="spatial-intro.html" aria-current="page">زیست‌شناسی فضایی</a><a href="spatial-python.html">توی بافت</a><a href="spatial-omics.html">هر لایه سر جاش</a><a href="modeling-simulation.html">مدل‌ها</a><a href="specialized-topics.html">طراحی زیستی</a></nav>
+<h1><span lang="en">You know who is in the room. Do you know where they sit?</span> <span lang="fa">می‌دونی کی توی اتاقه. می‌دونی کی کجا نشسته؟</span></h1>
+<p><span lang="en">Spatial biology asks both questions at once. This page is the way in: no code until the last part.</span> <span lang="fa">زیست‌شناسی فضایی هر دو سوال رو با هم می‌پرسه. این صفحه در ورودیه و تا بخش آخرش خبری از کد نیست.</span></p>
+</section>
+<div class="scene" data-fig="dissolve">
+<section id="why-space" class="level2 step" data-v="0">
+<h2 data-anchor-id="why-space"><span lang="en">The map we used to throw away.</span> <span lang="fa">نقشه‌ای که قبلا دور می‌ریختیم.</span></h2>
+<p><span lang="en">Look at this little tissue. The orange cells sit together, the gold ones make a ring around them. You saw that at once, didn’t you?</span> <span lang="fa">این تکه بافت رو ببین. نارنجی‌ها دور هم جمع شدن و طلایی‌ها دورشون حلقه زدن. همون اول دیدیش، نه؟</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">For <a href="./single-cell.html">single-cell sequencing</a> we first pull the tissue apart. I still know how many cells of each kind there were. But who sat beside whom? That is gone.</span> <span lang="fa">برای <a href="./single-cell.html">توالی‌یابی تک‌سلولی</a> اول بافت رو از هم باز می‌کنیم. هنوز می‌دونم از هر نوع چند تا سلول داشتیم. ولی کی کنار کی بود؟ اون دیگه رفت.</span></p>
+<p><span lang="en">Spatial methods measure the genes while the cells are still in their places.</span> <span lang="fa">روش‌های فضایی ژن‌ها رو وقتی اندازه می‌گیرن که سلول‌ها هنوز سر جاشونن.</span></p>
+<p><span lang="en">Pulling a tissue apart does more harm than losing the map. Enzymes and warmth switch on stress genes within minutes, and fragile cells, such as neurons and fat cells, often do not survive. So the list of cells you get is not only without addresses, it is also a little biased. Many studies now use both: single cells for depth, and a slice of the same tissue for place.</span> <span lang="fa">جدا کردن بافت فقط نقشه رو از بین نمی‌بره. آنزیم و گرما توی چند دقیقه ژن‌های استرس رو روشن می‌کنن و سلول‌های حساس، مثل نورون و سلول چربی، خیلی وقت‌ها زنده نمی‌مونن. پس فهرست سلول‌هات هم بی‌آدرسه، هم یه کم کجه. خیلی از مطالعه‌ها حالا هر دو رو انجام می‌دن: تک‌سلول برای عمق، و یه برش از همون بافت برای جا.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="why-space">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>why-space.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="why-space.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The same cells in two tissues: 1 is an orange cell, 0 a gold one</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>together <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                     [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>],</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                     [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                     [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>],</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                     [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>mixed <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>).permutation(together.ravel()).reshape(<span class="dv">5</span>, <span class="dv">5</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> orange_beside_orange(tissue):</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.pad(tissue, <span class="dv">1</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    around <span class="op">=</span> t[:<span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> t[<span class="dv">2</span>:, <span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> t[<span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>, :<span class="op">-</span><span class="dv">2</span>] <span class="op">+</span> t[<span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>:]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (around <span class="op">*</span> tissue).<span class="bu">sum</span>() <span class="op">/</span> (<span class="dv">4</span> <span class="op">*</span> tissue.<span class="bu">sum</span>())</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, tissue <span class="kw">in</span> ((<span class="st">"together"</span>, together), (<span class="st">"mixed"</span>, mixed)):</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    share <span class="op">=</span> orange_beside_orange(tissue)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:8}</span><span class="ss">  orange cells: </span><span class="sc">{</span>tissue<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">  orange neighbours of orange: </span><span class="sc">{</span>share<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull the tissue apart and only the first number is left</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>together  orange cells: 9  orange neighbours of orange: 67%</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>mixed     orange cells: 9  orange neighbours of orange: 39%</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-why-space" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-why-space" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="zoom">
+<section id="resolution" class="level2 step" data-v="0">
+<h2 data-anchor-id="resolution"><span lang="en">How small is one measurement?</span> <span lang="fa">هر اندازه‌گیری چقدر کوچیکه؟</span></h2>
+<p><span lang="en">Think of a mosaic floor. From far away you see only a colour. Here each square gives one answer for everything inside it. A spot in <a href="https://www.10xgenomics.com/platforms/visium">Visium</a>, one well-known method, is about 55 micrometres wide, so several cells share it.</span> <span lang="fa">یه کف کاشی‌کاری رو تصور کن. از دور فقط رنگ کلیش رو می‌بینی. اینجا هر خونه برای همه چیزهای توش فقط یه جواب می‌ده. هر نقطه توی <a href="https://www.10xgenomics.com/platforms/visium">ویزیوم (Visium)</a>، یکی از روش‌های معروف، حدود ۵۵ میکرون عرض داره. پس چند سلول توش شریکن.</span></p>
+<p><span lang="en">Do the sum. A round spot 55 micrometres wide covers about 2,400 square micrometres. A cell 10 micrometres wide covers about 80. In a tightly packed tissue some thirty cells could lie under one spot; in practice it is often between one and ten, because tissue has gaps and a slice cuts many cells. The centres of the spots are 100 micrometres apart, so the space between them is not measured at all.</span> <span lang="fa">حسابش کن. یه نقطه گرد با قطر ۵۵ میکرومتر حدود ۲۴۰۰ میکرومتر مربعه. سلولی با قطر ۱۰ میکرومتر حدود ۸۰ تاست. توی یه بافت خیلی فشرده تا سی سلول زیر یه نقطه جا می‌شه؛ توی عمل معمولا بین یک تا ده تاست، چون بافت فاصله داره و برش از وسط خیلی از سلول‌ها رد می‌شه. مرکز نقطه‌ها هم ۱۰۰ میکرومتر از هم دورن، پس فضای بینشون اصلا اندازه گرفته نمی‌شه.</span></p>
+</section>
+<div class="step" data-v="0.72">
+<p><span lang="en">Smaller squares, about 10 micrometres. Now most squares hold one cell or part of one. The hidden group shows up.</span> <span lang="fa">خونه‌ها رو تا حدود ۱۰ میکرون کوچیک کردم. حالا توی بیشترشون یه سلول یا تکه‌ای از یه سلوله. گروه پنهون پیدا شد.</span></p>
+</div>
+<div class="step" data-v="1">
+<p><span lang="en">Smaller still, and one cell covers many squares. More detail, but a new job: which squares belong to the same cell?</span> <span lang="fa">باز هم کوچیک‌تر. حالا یه سلول چند خونه رو می‌گیره. جزئیات بیشتر شد، ولی یه کار تازه هم اضافه شد: کدوم خونه‌ها مال یه سلولن؟</span></p>
+<p><span lang="en">Small squares have a price: each one catches few molecules, so a single square is mostly zeros. Molecules also drift a little before they are caught, so some land in the neighbour’s square. People therefore join squares again, either in blocks of a fixed size or along the drawn edges of cells. Resolution on the box of the machine and resolution of your answer are two different numbers.</span> <span lang="fa">خونه کوچیک یه هزینه داره: هر کدوم مولکول کمی می‌گیره و بیشترش صفره. مولکول‌ها هم قبل از گیر افتادن یه کم جابه‌جا می‌شن و بعضی‌هاشون توی خونه همسایه می‌افتن. برای همین خونه‌ها رو دوباره با هم جمع می‌کنن، یا توی بلوک‌های هم‌اندازه یا روی مرزی که برای سلول کشیده شده. دقتی که روی جعبه دستگاه نوشته با دقت جواب تو یکی نیست.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="resolution">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>resolution.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="resolution.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>spot <span class="op">=</span> math.pi <span class="op">*</span> (<span class="dv">55</span> <span class="op">/</span> <span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>cell <span class="op">=</span> math.pi <span class="op">*</span> (<span class="dv">10</span> <span class="op">/</span> <span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"spot </span><span class="sc">{</span>spot<span class="sc">:.0f}</span><span class="ss"> µm², cell </span><span class="sc">{</span>cell<span class="sc">:.0f}</span><span class="ss"> µm², at most about </span><span class="sc">{</span>spot <span class="op">/</span> cell<span class="sc">:.0f}</span><span class="ss"> cells under a spot"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 300 cells in a square of 200 µm. A small group near one corner is of another kind</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>where <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">200</span>, (<span class="dv">300</span>, <span class="dv">2</span>))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>rare <span class="op">=</span> np.linalg.norm(where <span class="op">-</span> [<span class="dv">150</span>, <span class="dv">150</span>], axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&lt;</span> <span class="dv">15</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> width <span class="kw">in</span> (<span class="dv">100</span>, <span class="dv">50</span>, <span class="dv">10</span>):</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    square <span class="op">=</span> (where <span class="op">//</span> width).astype(<span class="bu">int</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    ids <span class="op">=</span> square[:, <span class="dv">0</span>] <span class="op">*</span> <span class="dv">1000</span> <span class="op">+</span> square[:, <span class="dv">1</span>]</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    purest <span class="op">=</span> <span class="bu">max</span>(rare[ids <span class="op">==</span> i].mean() <span class="cf">for</span> i <span class="kw">in</span> np.unique(ids))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    per <span class="op">=</span> <span class="bu">len</span>(where) <span class="op">/</span> <span class="bu">len</span>(np.unique(ids))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"squares of </span><span class="sc">{</span>width<span class="sc">:3}</span><span class="ss"> µm: </span><span class="sc">{</span>per<span class="sc">:5.1f}</span><span class="ss"> cells in each, the rare kind fills at most </span><span class="sc">{</span>purest<span class="sc">:.0%}</span><span class="ss"> of one"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>spot 2376 µm², cell 79 µm², at most about 30 cells under a spot</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>squares of 100 µm:  75.0 cells in each, the rare kind fills at most 2% of one</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>squares of  50 µm:  18.8 cells in each, the rare kind fills at most 8% of one</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>squares of  10 µm:   1.4 cells in each, the rare kind fills at most 100% of one</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-resolution" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-resolution" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="two-families" class="level2 plain">
+<h2 data-anchor-id="two-families"><span lang="en">Two families of methods</span> <span lang="fa">دو خانواده از روش‌ها</span></h2>
+<p><span lang="en"><strong>Read the address.</strong> The slide is covered with tiny addresses. RNA sticks to the nearest one, and a sequencer reads both. You can look at almost every gene, but a square may hold no cell, one, or many. <a href="https://www.10xgenomics.com/platforms/visium">Visium</a> and Slide-seq work this way.</span> <span lang="fa"><strong>آدرس رو بخون.</strong> روی لام پر از آدرس‌های خیلی کوچیکه. آران‌ای (RNA) به نزدیک‌ترین آدرس می‌چسبه و دستگاه توالی‌یاب هر دو رو می‌خونه. تقریبا همه ژن‌ها رو می‌بینی، ولی توی هر خونه ممکنه هیچ سلولی نباشه، یکی باشه یا چند تا. <a href="https://www.10xgenomics.com/platforms/visium">ویزیوم</a> و اسلاید سک (Slide-seq) این‌جورین.</span></p>
+<p><span lang="en"><strong>Take photographs.</strong> You choose a list of genes, and a microscope finds their molecules one by one. You see inside the cell, but only what was on your list. <a href="https://www.10xgenomics.com/platforms/xenium">Xenium</a> and MERFISH work this way.</span> <span lang="fa"><strong>عکس بگیر.</strong> یه فهرست ژن انتخاب می‌کنی و میکروسکوپ مولکول‌هاشون رو یکی‌یکی پیدا می‌کنه. داخل سلول رو هم می‌بینی، ولی فقط چیزهایی رو که توی فهرستت بودن. <a href="https://www.10xgenomics.com/platforms/xenium">زنیوم (Xenium)</a> و مرفیش (MERFISH) این‌جورین.</span></p>
+<p><span lang="en">Neither is better. If you do not know which genes matter, start wide. If you already know, and the place matters most, go close. Proteins can be photographed too, for example with <a href="https://lunaphore.com/products/comet/">COMET</a>.</span> <span lang="fa">هیچ‌کدوم بهتر از اون یکی نیست. اگه هنوز نمی‌دونی کدوم ژن‌ها مهمن، از دید باز شروع کن. اگه می‌دونی و جای دقیق برات مهم‌تره، نزدیک شو. از پروتئین‌ها هم می‌شه عکس گرفت، مثلا با <a href="https://lunaphore.com/products/comet/">کامت (COMET)</a>.</span></p>
+<p><span lang="en">How does a photograph name a gene? Each molecule is lit up and washed in several rounds, and each gene has its own pattern of light and dark over those rounds, a barcode in time. With 16 rounds and carefully spaced codes, a few hundred to thousands of genes can be told apart, and a single wrong flash can still be recognised as an error. The limit is crowding: when too many molecules glow in one place, their dots melt together.</span> <span lang="fa">عکس چطور اسم ژن رو می‌فهمه؟ هر مولکول چند دور روشن و شسته می‌شه و هر ژن الگوی روشن و خاموش خودش رو توی این دورها داره، یه بارکد در زمان. با ۱۶ دور و کدهایی که با دقت از هم فاصله دارن، می‌شه چند صد تا چند هزار ژن رو از هم جدا کرد و حتی یه چشمک اشتباه رو هم شناخت. محدودیتش شلوغیه: وقتی مولکول‌های زیادی یه جا روشن بشن، نقطه‌هاشون توی هم می‌ره.</span></p>
+</section>
+<div class="scene" data-fig="linked">
+<section id="three-records" class="level2 step" data-v="0.1">
+<h2 data-anchor-id="three-records"><span lang="en">One cell, three records.</span> <span lang="fa">یه سلول، سه پرونده.</span></h2>
+<p><span lang="en">A spatial dataset keeps a picture, a table of counts, and the coordinates. The number of the cell ties them together, like a student number on an exam, a photo and a seating plan.</span> <span lang="fa">داده فضایی سه چیز رو کنار هم نگه می‌داره: عکس، جدول شمارش و مختصات. شماره سلول این‌ها رو به هم وصل می‌کنه، مثل شماره دانشجویی روی برگه امتحان، عکس و نقشه صندلی‌ها.</span></p>
+<p><span lang="en">Two coordinate systems cause most of the trouble. The picture counts in pixels, usually from the top left corner with y going down. The biology is in micrometres, often with y going up. A number called pixel size joins them, for example 0.5 micrometres per pixel. Write the unit in the name of the column, <code>x_um</code> or <code>x_px</code>, and half of the classic mistakes disappear.</span> <span lang="fa">بیشتر دردسرها از دو دستگاه مختصات میاد. عکس با پیکسل می‌شمره، معمولا از گوشه بالا چپ و y رو به پایین. زیست‌شناسی با میکرومتره و خیلی وقت‌ها y رو به بالا. عددی به اسم اندازه پیکسل این دو رو به هم وصل می‌کنه، مثلا ۰٫۵ میکرومتر برای هر پیکسل. واحد رو توی اسم ستون بنویس، <code>x_um</code> یا <code>x_px</code>، نصف اشتباه‌های معروف از بین می‌ره.</span></p>
+</section>
+<div class="step" data-v="0.6">
+<p><span lang="en">So before any clever analysis, I pick a few cells and follow them by hand through all three. A shifted number gives no error message. It only gives a beautiful wrong map.</span> <span lang="fa">پس قبل از هر تحلیل باکلاسی، چند تا سلول برمی‌دارم و دستی توی هر سه دنبالشون می‌کنم. اگه شماره‌ها جابه‌جا شده باشن، هیچ خطایی نمی‌بینی. فقط یه نقشه قشنگ و اشتباه تحویل می‌گیری.</span></p>
+<p><span lang="en">In Python, <a href="https://anndata.readthedocs.io/">AnnData</a> holds the table and <a href="https://spatialdata.scverse.org/">SpatialData</a> holds everything together.</span> <span lang="fa">توی پایتون، <a href="https://anndata.readthedocs.io/">AnnData</a> جدول رو نگه می‌داره و <a href="https://spatialdata.scverse.org/">SpatialData</a> همه رو کنار هم.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="three-records">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>three-records.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="three-records.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Three records of the same cells, joined by the number of the cell</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>picture <span class="op">=</span> np.zeros((<span class="dv">40</span>, <span class="dv">40</span>), <span class="bu">int</span>)                 <span class="co"># each pixel holds a cell number, 0 is empty</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>picture[<span class="dv">5</span>:<span class="dv">12</span>, <span class="dv">6</span>:<span class="dv">14</span>] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>picture[<span class="dv">20</span>:<span class="dv">30</span>, <span class="dv">18</span>:<span class="dv">26</span>] <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> {<span class="dv">1</span>: {<span class="st">"CD3E"</span>: <span class="dv">7</span>, <span class="st">"MS4A1"</span>: <span class="dv">0</span>}, <span class="dv">2</span>: {<span class="st">"CD3E"</span>: <span class="dv">0</span>, <span class="st">"MS4A1"</span>: <span class="dv">9</span>}}</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>place_um <span class="op">=</span> {<span class="dv">1</span>: (<span class="fl">4.75</span>, <span class="fl">4.0</span>), <span class="dv">2</span>: (<span class="fl">10.75</span>, <span class="fl">12.25</span>)}    <span class="co"># x, y in micrometres</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>pixel_um <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cell <span class="kw">in</span> table:</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    rows, cols <span class="op">=</span> np.nonzero(picture <span class="op">==</span> cell)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    centre <span class="op">=</span> (<span class="bu">float</span>(cols.mean() <span class="op">*</span> pixel_um), <span class="bu">float</span>(rows.mean() <span class="op">*</span> pixel_um))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    miss <span class="op">=</span> np.hypot(centre[<span class="dv">0</span>] <span class="op">-</span> place_um[cell][<span class="dv">0</span>], centre[<span class="dv">1</span>] <span class="op">-</span> place_um[cell][<span class="dv">1</span>])</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"cell </span><span class="sc">{</span>cell<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>table[cell]<span class="sc">}</span><span class="ss">  picture </span><span class="sc">{</span>centre<span class="sc">}</span><span class="ss">  table </span><span class="sc">{</span>place_um[cell]<span class="sc">}</span><span class="ss">  miss </span><span class="sc">{</span>miss<span class="sc">:.2f}</span><span class="ss"> µm"</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">set</span>(np.unique(picture)) <span class="op">-</span> {<span class="dv">0</span>} <span class="op">==</span> <span class="bu">set</span>(table) <span class="op">==</span> <span class="bu">set</span>(place_um), <span class="st">"the records do not fit"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cell 1: {'CD3E': 7, 'MS4A1': 0}  picture (4.75, 4.0)  table (4.75, 4.0)  miss 0.00 µm</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>cell 2: {'CD3E': 0, 'MS4A1': 9}  picture (10.75, 12.25)  table (10.75, 12.25)  miss 0.00 µm</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-three-records" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-three-records" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="picture-to-cells" class="level2 plain part">
+<h2 data-anchor-id="picture-to-cells"><span lang="en">From picture to cells</span> <span lang="fa">از عکس تا سلول</span></h2>
+<p><span lang="en">Before you can count a cell, someone has to draw its edge. This is called segmentation. A model such as <a href="https://www.cellpose.org/">Cellpose</a> does the drawing, but people make choices before it and after it. Here are two that quietly change the answer.</span> <span lang="fa">قبل از شمردن یه سلول، باید یکی مرزش رو بکشه. به این کار می‌گن تفکیک سلول‌ها (Segmentation). مدلی مثل <a href="https://www.cellpose.org/">سل‌پوز (Cellpose)</a> مرزها رو می‌کشه، ولی قبل و بعدش آدم‌ها تصمیم می‌گیرن. دو تا از این تصمیم‌ها رو ببین که بی‌سروصدا جواب رو عوض می‌کنن.</span></p>
+</section>
+<div class="scene" data-fig="scale">
+<section id="intensity-scale" class="level2 step" data-v="0">
+<h2 data-anchor-id="intensity-scale"><span lang="en">What counts as dark?</span> <span lang="fa">به چی می‌گیم تاریک؟</span></h2>
+<p><span lang="en">Your phone does this too: it looks at the whole photo and decides what is black and what is white. We do the same to a tissue before the model sees it.</span> <span lang="fa">گوشیت هم این کار رو می‌کنه: کل عکس رو می‌بینه و تصمیم می‌گیره چی سیاه باشه و چی سفید. ما هم قبل از اینکه مدل بافت رو ببینه همین کار رو می‌کنیم.</span></p>
+</section>
+<div class="step" data-v="0.7">
+<p><span lang="en">Now put more empty glass in the picture. The cells did not change, but one row of them looks different. The model gets that row.</span> <span lang="fa">حالا شیشه خالی بیشتری توی عکس بیار. سلول‌ها همونن، ولی یه ردیفشون فرق کرد. و مدل همون ردیف رو می‌بینه.</span></p>
+<p><span lang="en">So write down which pixels set the scale. Only then can two slides be compared.</span> <span lang="fa">پس بنویس مقیاس رو از روی کدوم پیکسل‌ها گرفتی. تازه اون‌وقت می‌شه دو تا لام رو مقایسه کرد.</span></p>
+<p><span lang="en">A common choice is to map the 1st percentile of the pixels to black and the 99th to white. If half of the picture is empty glass, those percentiles describe glass, not tissue. Compute them on tissue only, or use one fixed scale for all slides of a study. And keep the raw picture. The stretched one is for the eye and for the model, never for measuring how much protein there was.</span> <span lang="fa">یه انتخاب رایج اینه که صدک اول پیکسل‌ها سیاه و صدک نودونهم سفید بشه. اگه نصف عکس شیشه خالی باشه، این صدک‌ها دارن شیشه رو توصیف می‌کنن، نه بافت رو. فقط روی بافت حسابشون کن، یا برای همه لام‌های مطالعه یه مقیاس ثابت بذار. عکس خام رو هم نگه دار. عکس کشیده‌شده برای چشم و مدله، نه برای اندازه گرفتن مقدار پروتئین.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="intensity-scale">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>intensity-scale.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="intensity-scale.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>tissue <span class="op">=</span> rng.normal(<span class="dv">400</span>, <span class="dv">80</span>, <span class="dv">10_000</span>)              <span class="co"># pixels of cells</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>glass <span class="op">=</span> rng.normal(<span class="dv">100</span>, <span class="dv">5</span>, <span class="dv">40_000</span>)                <span class="co"># empty glass around them</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scale(pixels, based_on):</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    low, high <span class="op">=</span> np.percentile(based_on, [<span class="dv">1</span>, <span class="dv">99</span>])</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.clip((pixels <span class="op">-</span> low) <span class="op">/</span> (high <span class="op">-</span> low), <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"tissue only:       "</span>, scale(tissue, tissue).mean().<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"with a lot of glass:"</span>, scale(tissue, np.concatenate([tissue, glass])).mean().<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># The cells did not change. Only the pixels that set the scale did</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>tissue only:        0.51</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>with a lot of glass: 0.7</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-intensity-scale" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-intensity-scale" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="seam">
+<section id="tile-borders" class="level2 step" data-v="0.5">
+<h2 data-anchor-id="tile-borders"><span lang="en">A cell on the border.</span> <span lang="fa">سلولی که لب مرزه.</span></h2>
+<p><span lang="en">A whole slide is too big for one go, so we cut it into tiles. Each tile looks a little past its edge, or it would see half a cell. But now two tiles see the same cell.</span> <span lang="fa">یه لام کامل برای یه بار زیادی بزرگه، پس کاشی‌کاشیش می‌کنیم. هر کاشی یه‌کم اون‌طرف مرزش رو هم می‌بینه، وگرنه سلول رو نصفه می‌دید. ولی حالا دو تا کاشی یه سلول رو می‌بینن.</span></p>
+<p><span lang="en">How far should a tile look past its edge? At least as far as the largest cell is wide, and better a little more, because the model also uses what is around a cell. For cells of 20 micrometres and pixels of 0.5, that is 40 pixels at the very least; people often take 60 to 100. A quick check afterwards: draw the density of cells along the slide. A stripe that repeats at the tile size is a seam, not biology.</span> <span lang="fa">هر کاشی چقدر باید اون طرف لبه‌اش رو ببینه؟ دست‌کم به اندازه پهنای بزرگ‌ترین سلول، و بهتره یه کم بیشتر، چون مدل از اطراف سلول هم استفاده می‌کنه. برای سلول ۲۰ میکرومتری و پیکسل ۰٫۵، می‌شه حداقل ۴۰ پیکسل؛ معمولا ۶۰ تا ۱۰۰ می‌گیرن. بعدش یه بررسی سریع: تراکم سلول‌ها رو در طول لام بکش. اگه نواری دیدی که به اندازه کاشی تکرار می‌شه، درزه، نه زیست‌شناسی.</span></p>
+</section>
+<div class="step" data-v="0.56">
+<p><span lang="en">We need a rule. Mine is simple: the tile that holds the centre keeps the cell. Other tools join the two outlines into one. Either is fine, if you know which one you used and you check the seams.</span> <span lang="fa">یه قانون لازم داریم. مال من ساده‌ست: مرکز سلول توی هر کاشی بود، سلول مال همونه. بعضی ابزارها هم دو تا مرز رو یکی می‌کنن. هر دو خوبه، به شرطی که بدونی از کدوم استفاده کردی و لب مرزها رو نگاه کنی.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="tile-borders">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>tile-borders.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="tile-borders.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cells of 20 µm on a strip of 1,000 pixels, cut into tiles of 250. One pixel is 0.5 µm</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>centres <span class="op">=</span> [<span class="dv">60</span>, <span class="dv">130</span>, <span class="dv">245</span>, <span class="dv">252</span>, <span class="dv">330</span>, <span class="dv">495</span>, <span class="dv">505</span>, <span class="dv">610</span>, <span class="dv">748</span>, <span class="dv">760</span>, <span class="dv">880</span>]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>half_cell, tile, overlap <span class="op">=</span> <span class="dv">20</span>, <span class="dv">250</span>, <span class="dv">40</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tiles_that_see(centre):</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [t <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> centre <span class="op">+</span> half_cell <span class="op">&lt;=</span> (t <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> tile <span class="op">+</span> overlap <span class="kw">and</span> centre <span class="op">-</span> half_cell <span class="op">&gt;=</span> t <span class="op">*</span> tile <span class="op">-</span> overlap]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>seen <span class="op">=</span> [(c, t) <span class="cf">for</span> c <span class="kw">in</span> centres <span class="cf">for</span> t <span class="kw">in</span> tiles_that_see(c)]</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>kept <span class="op">=</span> [(c, t) <span class="cf">for</span> c, t <span class="kw">in</span> seen <span class="cf">if</span> t <span class="op">*</span> tile <span class="op">&lt;=</span> c <span class="op">&lt;</span> (t <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> tile]    <span class="co"># the tile with the centre keeps it</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"real cells:"</span>, <span class="bu">len</span>(centres))</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"seen by all tiles together:"</span>, <span class="bu">len</span>(seen))</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"after the rule:"</span>, <span class="bu">len</span>(kept))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [c <span class="cf">for</span> c, _ <span class="kw">in</span> kept] <span class="op">==</span> centres</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>real cells: 11</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>seen by all tiles together: 17</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>after the rule: 11</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-tile-borders" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-tile-borders" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="design" class="level2 plain">
+<h2 data-anchor-id="design"><span lang="en">Before you book the machine</span> <span lang="fa">قبل از اینکه دستگاه رو رزرو کنی</span></h2>
+<p><span lang="en">Four questions are cheaper on paper than on a slide:</span> <span lang="fa">چهار تا سوال که جوابشون روی کاغذ خیلی ارزون‌تره تا روی لام:</span></p>
+<ol type="1">
+<li><span lang="en"><strong>How many animals or people?</strong> Ten thousand cells from one mouse are still <a href="./spatial-python.html#cells-or-animals">one mouse</a>. Two slices of the same block are not two animals either.</span> <span lang="fa"><strong>چند تا حیوون یا آدم؟</strong> ده هزار سلول از یه موش هنوز <a href="./spatial-python.html#cells-or-animals">یه موشه</a>. دو تا برش از یه بلوک هم دو تا حیوون نیست.</span></li>
+<li><span lang="en"><strong>Which slide goes when?</strong> If all patients run on Monday and all healthy people on Friday, you measured the day.</span> <span lang="fa"><strong>کدوم لام کی اجرا می‌شه؟</strong> اگه همه بیمارها دوشنبه باشن و همه سالم‌ها جمعه، فرق روزها رو اندازه گرفتی.</span></li>
+<li><span lang="en"><strong>Where was the slice cut?</strong> The top and the middle of an organ can look like two different diseases.</span> <span lang="fa"><strong>برش از کجا گرفته شده؟</strong> بالا و وسط یه اندام می‌تونن شبیه دو تا بیماری مختلف باشن.</span></li>
+<li><span lang="en"><strong>What would change your mind?</strong> Write the comparison and the distance before you see the picture. Pretty pictures are persuasive.</span> <span lang="fa"><strong>چی نظرت رو عوض می‌کنه؟</strong> قبل از دیدن عکس، مقایسه و فاصله رو بنویس. عکس قشنگ زود آدم رو قانع می‌کنه.</span></li>
+</ol>
+</section>
+<section id="first-python" class="level2 plain">
+<h2 data-anchor-id="first-python"><span lang="en">Your first spatial question in Python</span> <span lang="fa">اولین سوال فضاییت با پایتون</span></h2>
+<p><span lang="en">How many B cells are near each T cell? Five cells are enough to see the whole idea. Read it first, and guess the two printed lines.</span> <span lang="fa">نزدیک هر سلول تی (T) چند تا سلول بی (B) هست؟ برای فهمیدن کل ایده پنج تا سلول کافیه. اول کد رو بخون و حدس بزن چه دو خطی چاپ می‌شه.</span></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># five cells: where they are (in micrometres) and what they are</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>where <span class="op">=</span> np.array([[<span class="dv">10</span>, <span class="dv">10</span>], [<span class="dv">18</span>, <span class="dv">12</span>], [<span class="dv">25</span>, <span class="dv">30</span>], [<span class="dv">60</span>, <span class="dv">55</span>], [<span class="dv">66</span>, <span class="dv">50</span>]])</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>kind <span class="op">=</span> np.array([<span class="st">"T"</span>, <span class="st">"B"</span>, <span class="st">"B"</span>, <span class="st">"T"</span>, <span class="st">"B"</span>])</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># the distance from every cell to every other cell</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>gap <span class="op">=</span> np.linalg.norm(where[:, <span class="va">None</span>] <span class="op">-</span> where[<span class="va">None</span>, :], axis<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> reach <span class="kw">in</span> (<span class="dv">10</span>, <span class="dv">30</span>):</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    close <span class="op">=</span> (gap <span class="op">&lt;=</span> reach) <span class="op">&amp;</span> (gap <span class="op">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(reach, <span class="st">"µm:"</span>, close[kind <span class="op">==</span> <span class="st">"T"</span>][:, kind <span class="op">==</span> <span class="st">"B"</span>].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<details class="more">
+<summary>
+<span lang="en">See what it prints</span> <span lang="fa">ببین چی چاپ می‌کنه</span>
+</summary>
+<pre class="text"><code>10 µm: [1 1]
+30 µm: [2 1]</code></pre>
+<p><span lang="en">Same cells, another distance, another answer. That is why the next page starts with <a href="./spatial-python.html#lab">choosing the distance</a>.</span> <span lang="fa">سلول‌ها همون، فاصله یکی دیگه، جواب هم یکی دیگه. برای همین صفحه بعد با <a href="./spatial-python.html#lab">انتخاب فاصله</a> شروع می‌شه.</span></p>
+</details>
+<p><span lang="en">With real data you will not write this by hand. <a href="https://squidpy.scverse.org/">Squidpy</a> builds the neighbours for a million cells. But now you know what to ask it.</span> <span lang="fa">با داده واقعی لازم نیست این رو دستی بنویسی. <a href="https://squidpy.scverse.org/">اسکوییدپای (Squidpy)</a> همسایه‌های یه میلیون سلول رو هم پیدا می‌کنه. ولی حالا می‌دونی ازش چی بخوای.</span></p>
+<div class="plain code-here" data-of="first-python">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>first-python.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="first-python.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># five cells: where they are (in micrometres) and what they are</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>where <span class="op">=</span> np.array([[<span class="dv">10</span>, <span class="dv">10</span>], [<span class="dv">18</span>, <span class="dv">12</span>], [<span class="dv">25</span>, <span class="dv">30</span>], [<span class="dv">60</span>, <span class="dv">55</span>], [<span class="dv">66</span>, <span class="dv">50</span>]])</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>kind <span class="op">=</span> np.array([<span class="st">"T"</span>, <span class="st">"B"</span>, <span class="st">"B"</span>, <span class="st">"T"</span>, <span class="st">"B"</span>])</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># the distance from every cell to every other cell</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>gap <span class="op">=</span> np.linalg.norm(where[:, <span class="va">None</span>] <span class="op">-</span> where[<span class="va">None</span>, :], axis<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> reach <span class="kw">in</span> (<span class="dv">10</span>, <span class="dv">30</span>):</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    close <span class="op">=</span> (gap <span class="op">&lt;=</span> reach) <span class="op">&amp;</span> (gap <span class="op">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(reach, <span class="st">"µm:"</span>, close[kind <span class="op">==</span> <span class="st">"T"</span>][:, kind <span class="op">==</span> <span class="st">"B"</span>].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>10 µm: [1 1]</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>30 µm: [2 1]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-first-python" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb#scrollTo=section-first-python" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+</section>
+<section id="road" class="level2 plain">
+<h2 data-anchor-id="road"><span lang="en">Where this road goes</span> <span lang="fa">این راه به کجا می‌ره</span></h2>
+<p><span lang="en">We are building a full course here, in Python, for biologists. Three pages are ready. The rest will come one by one:</span> <span lang="fa">داریم اینجا یه دوره کامل با پایتون برای زیست‌شناس‌ها می‌سازیم. سه صفحه‌اش آماده‌ست و بقیه یکی‌یکی میان:</span></p>
+<ul>
+<li><span lang="en"><strong>Ready.</strong> The map (this page) and <a href="./spatial-python.html">Inside a tissue</a>: distance, borders, slices, replicates. Then <a href="./spatial-omics.html">Every layer in its place</a>: proteins, sugars, quality, patterns, regions and tools.</span> <span lang="fa"><strong>آماده.</strong> نقشه (همین صفحه) و <a href="./spatial-python.html">توی بافت</a>: فاصله، مرزها، برش‌ها و تکرار. بعد <a href="./spatial-omics.html">هر لایه سر جاش</a>: پروتئین‌ها، قندها، کیفیت، الگوها، ناحیه‌ها و ابزارها.</span></li>
+<li><span lang="en"><strong>Next.</strong> One real public dataset, from the file to the figure.</span> <span lang="fa"><strong>بعدی.</strong> یه داده واقعی و عمومی، از فایل تا شکل.</span></li>
+<li><span lang="en"><strong>Later.</strong> Unmixing spots, whole tissues in 3D, comparing many samples.</span> <span lang="fa"><strong>بعدتر.</strong> جدا کردن سلول‌های یه نقطه، بافت کامل سه‌بعدی، و مقایسه چند نمونه.</span></li>
+</ul>
+<p><span lang="en">You do not have to wait for us. <a href="https://lmweber.org/OSTA/">OSTA</a> teaches the whole subject in R, and <a href="https://www.sc-best-practices.org/spatial/introduction">Single-cell best practices</a> has spatial chapters in Python. Both are free.</span> <span lang="fa">لازم نیست منتظر ما بمونی. <a href="https://lmweber.org/OSTA/">اوستا (OSTA)</a> کل موضوع رو با آر (R) یاد می‌ده و <a href="https://www.sc-best-practices.org/spatial/introduction">Single-cell best practices</a> فصل‌های فضایی با پایتون داره. هر دو رایگانن.</span></p>
+</section>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Look 60 micrometres around each T cell instead of 30.</strong></span> <span lang="fa"><strong>دور هر سلول T به‌جای ۳۰، ۶۰ میکرومتر رو نگاه کن.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>first-python.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="first-python.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>- (10, 30)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>+ (10, 60)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The second T cell now has two B neighbours, like the first. The difference between them is gone.</span> <span lang="fa">سلول T دوم هم حالا دو همسایه B داره، مثل اولی. فرقشون از بین رفت.</span></p>
+<p><span class="why" lang="en">You chose the distance, so you also chose the answer. Say it, and say why.</span> <span class="why" lang="fa">فاصله رو تو انتخاب کردی، پس جواب رو هم تو انتخاب کردی. بگو چند گذاشتی و چرا.</span></p></li>
+<li><p><span lang="en"><strong>Leave only 100 pixels of glass in the picture.</strong></span> <span lang="fa"><strong>فقط ۱۰۰ پیکسل شیشه توی عکس بذار.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>intensity-scale.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb16" data-filename="intensity-scale.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>- 40_000)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>+ 100)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">The mean of the tissue is 0.61 instead of 0.70. We did not touch one cell.</span> <span lang="fa">میانگین بافت می‌شه ۰٫۶۱ به‌جای ۰٫۷۰. به یه سلول هم دست نزدیم.</span></p>
+<p><span class="why" lang="en">If a slide has more empty glass, its cells look brighter. Check what set the scale before you compare two slides.</span> <span class="why" lang="fa">اسلایدی که شیشه خالی بیشتری داره، سلول‌هاش روشن‌تر دیده می‌شن. قبل از مقایسه دو اسلاید ببین مقیاس رو چی تعیین کرده.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/4-fields/3-spatial-intro/code"><code>3-spatial-intro/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13, NumPy 2.4.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/spatial-intro.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/4-fields/3-spatial-intro/code"><code>3-spatial-intro/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13، NumPy 2.4.</span></p>
+</section>
+<section id="try" class="level2 plain">
+<h2 data-anchor-id="try"><span lang="en">Try it yourself</span> <span lang="fa">خودت امتحان کن</span></h2>
+<p><span lang="en">Choose a spatial figure from a paper you like. Find three things: how wide is one measurement, how many animals or people are behind it, and who drew the edges of the cells. Which one was hardest to find?</span> <span lang="fa">یه شکل فضایی از مقاله‌ای که دوست داری بردار. سه چیز رو پیدا کن: عرض هر اندازه‌گیری چقدره، چند تا حیوون یا آدم پشتشه و مرز سلول‌ها رو کی کشیده. کدوم سخت‌تر پیدا شد؟</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://doi.org/10.1101/2025.11.20.688607">Orchestrating Spatial Transcriptomics Analysis with Bioconductor</a></p>
+<p><span class="by">Crowell and others. bioRxiv, 2025 (preprint)</span></p>
+<p><span lang="en">The book OSTA in a paper. Its order helped us plan this section.</span> <span lang="fa">کتاب OSTA در قالب مقاله. ترتیبش توی چیدن این بخش کمکمون کرد.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/s41576-023-00586-w">Best practices for single-cell analysis across modalities</a></p>
+<p><span class="by">Heumos and others. Nature Reviews Genetics, 2023</span></p>
+<p><span lang="en">What experienced people do at each step, and why.</span> <span lang="fa">آدم‌های باتجربه توی هر قدم چی کار می‌کنن و چرا.</span></p></li>
+<li><p><a href="https://doi.org/10.1126/science.aaf2403">Visualization and analysis of gene expression in tissue sections by spatial transcriptomics</a></p>
+<p><span class="by">Ståhl and others. Science, 2016</span></p>
+<p><span lang="en">The paper that put gene counts back on the tissue.</span> <span lang="fa">مقاله‌ای که شمارش ژن‌ها رو برگردوند سر جاشون روی بافت.</span></p></li>
+</ul>
+</section>
+<section id="credit" class="level2 plain">
+<h2 data-anchor-id="credit"><span lang="en">Where this comes from</span> <span lang="fa">این درس از کجا اومده</span></h2>
+<p><span lang="en">We looked at how two open books order the subject: <a href="https://lmweber.org/OSTA/">OSTA</a> (CC BY 4.0) and <a href="https://www.sc-best-practices.org/">Single-cell best practices</a> (Apache 2.0). The words, pictures, invented data and code here are our own. The authors of those books did not check or approve this page.</span> <span lang="fa">نگاه کردیم دو تا کتاب آزاد موضوع رو به چه ترتیبی می‌گن: <a href="https://lmweber.org/OSTA/">OSTA</a> با مجوز CC BY 4.0 و <a href="https://www.sc-best-practices.org/">Single-cell best practices</a> با مجوز Apache 2.0. متن، شکل‌ها، داده‌های ساختگی و کد این صفحه کار خودمونه. نویسنده‌های اون کتاب‌ها این صفحه رو بررسی یا تایید نکردن.</span></p>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/spatial-figures.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/spatial-intro.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/spatial-intro.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

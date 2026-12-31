@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" dir="ltr"><head>
+
+<meta charset="utf-8">
+<script>window.PATOQ_ROOT = '../'</script>
+<link rel="canonical" href="https://arashabadi.github.io/patoq/en/python-omics.html">
+<link rel="alternate" hreflang="en" href="https://arashabadi.github.io/patoq/en/python-omics.html">
+<link rel="alternate" hreflang="fa" href="https://arashabadi.github.io/patoq/fa/python-omics.html">
+<link rel="alternate" hreflang="x-default" href="https://arashabadi.github.io/patoq/en/python-omics.html">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Python for omics | پایتون برای اومیکس – PATOQ</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<meta name="quarto:offset" content="../">
+<link href="../images/icon.svg" rel="icon" type="image/svg+xml">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/bootstrap/bootstrap-dark-6ad4ffdbe6dc82f7715b203607ad5145.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<!-- The version of the book. Change it here only: the page, the downloads and llms.txt read this line. See CHANGELOG.md -->
+<meta name="patoq-version" content="2.0.3">
+<script>
+(()=>{let t='night',s='medium',l;try{const g=k=>localStorage.getItem('patoq-'+k);localStorage.removeItem('patoq-theme');t=g('colours')||t;s=g('size')||s;l=g('letters')}catch{}const d=document.documentElement.dataset;d.theme=t==='day'?'day':'night';d.letters=l==='device'?l:'book';d.size=['small','large'].includes(s)?s:'medium'})();
+</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PATOQ">
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/ltr.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+<!-- The line at the top before any script has come: the name, and the shape of the buttons. book.js fills it -->
+<header class="bk-head early"><a class="bk-brand" href="index.html"><b lang="fa">پاتوق</b><span>PATOQ</span></a><span class="bk-tools" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<script>(()=>{const h=document.currentScript.previousElementSibling,l=document.documentElement.lang;h.lang=l;h.dir=l==='fa'?'rtl':'ltr'})()</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal.html">Your workbench</a></li><li class="breadcrumb-item"><a href="./python-omics.html"><span class="chapter-title">Python for omics | پایتون برای اومیکس</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Python for omics | پایتون برای اومیکس</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="living-book" class="lesson" lang="en" dir="ltr">
+<section id="the-script-ran.-how-do-you-know-that-it-is-right-اسکریپت-اجرا-شد.-از-کجا-میدونی-درسته" class="level1 opener" data-symbol="sheet"><nav class="bk-path" lang="en" dir="ltr"><b>Part 2. Your workbench</b><a href="terminal.html">The terminal</a><a href="git-github.html">Git and GitHub</a><a href="conda-docker.html">Conda and Docker</a><a href="python.html">Read Python</a><a href="python-omics.html" aria-current="page">Python for omics</a><a href="r.html">Read R</a><a href="bash-groovy.html">Read Bash and Groovy</a><a href="data-structures.html">Boxes for single-cell data</a><a href="colab.html">Google Colab</a><a href="local-llm.html">A model of your own</a></nav>
+<h1><span lang="en">The script ran. How do you know that it is right?</span> <span lang="fa">اسکریپت اجرا شد. از کجا می‌دونی درسته؟</span></h1>
+<p><span lang="en">This lesson reads the code that AI writes for omics tables: arrays, joins, AnnData and the usual Scanpy steps. Each part shows one mistake that gives no error. If Python is new to you, spend half an hour with <a href="./python.html">Read Python</a> first.</span> <span lang="fa">این درس کدهایی رو می‌خونه که هوش مصنوعی برای جدول‌های اومیکس می‌نویسه: آرایه، وصل کردن جدول‌ها، AnnData و قدم‌های همیشگی اسکن‌پای. هر بخش یه اشتباه رو نشون می‌ده که هیچ خطایی نمی‌ده. اگه پایتون برات تازه‌ست، اول نیم ساعت <a href="./python.html">پایتون رو بخون</a>.</span></p>
+</section>
+<div class="scene" data-fig="om-axis">
+<section id="rows-and-columns" class="level2 step" data-v="0">
+<h2 data-anchor-id="rows-and-columns"><span lang="en">Which way does the sum go?</span> <span lang="fa">جمع از کدوم طرف می‌ره؟</span></h2>
+<p><span lang="en">Omics data is a large table of numbers. In Python the habit is: cells in rows, genes in columns. <code>axis=1</code> adds along a row and gives one number for each cell. <code>axis=0</code> adds down a column and gives one number for each gene.</span> <span lang="fa">داده اومیکس یه جدول بزرگ عدده. توی پایتون رسم اینه: سلول‌ها توی سطر، ژن‌ها توی ستون. <code>axis=1</code> در طول سطر جمع می‌زنه و برای هر سلول یه عدد می‌ده. <code>axis=0</code> از بالا به پایین جمع می‌زنه و برای هر ژن یه عدد.</span></p>
+<p><span lang="en"><code>shape</code> tells you which is which. If you have 3,000 cells and 20,000 genes, <code>(3000, 20000)</code> is what you want to see. Print it first, always.</span> <span lang="fa"><code>shape</code> می‌گه کدوم کدومه. اگه ۳۰۰۰ سلول و ۲۰ هزار ژن داری، باید <code>(3000, 20000)</code> ببینی. همیشه اول همین رو چاپ کن.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">To divide each cell by its own total, the totals must stand as a column: <code>keepdims=True</code> does that. Without it NumPy divides each gene by the total of some cell. Usually the sizes do not fit and you get an error. In our small square table they fit, so the answer is simply wrong: the shares add up to 0.9, 0.8 and 1.8.</span> <span lang="fa">برای تقسیم هر سلول بر کل خودش، کل‌ها باید مثل یه ستون بایستن: <code>keepdims=True</code> همین کار رو می‌کنه. بدون اون نامپای هر ژن رو بر کل یه سلول دیگه تقسیم می‌کنه. معمولا اندازه‌ها نمی‌خونن و خطا می‌گیری. توی جدول مربعی کوچیک ما می‌خونن، پس جواب فقط غلطه: سهم‌ها می‌شن ۰٫۹، ۰٫۸ و ۱٫۸.</span></p>
+<p><span lang="en">The check is one line: after normalizing, the sum of every cell must be the same.</span> <span lang="fa">بررسیش یه خطه: بعد از نرمال‌سازی، جمع همه سلول‌ها باید یکی باشه.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="rows-and-columns">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>rows-and-columns.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="rows-and-columns.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Rows are cells, columns are genes. That is the habit in Python</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> np.array([[<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">1</span>],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">2</span>],</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">2</span>]])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"shape:"</span>, counts.shape)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"total of each cell:"</span>, counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>))   <span class="co"># along the columns: one number for each row</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"total of each gene:"</span>, counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>))   <span class="co"># down the rows: one number for each column</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>right <span class="op">=</span> counts <span class="op">/</span> counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>wrong <span class="op">=</span> counts <span class="op">/</span> counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)                 <span class="co"># no error, because this table is square</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"shares of a cell add up to:"</span>, right.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">round</span>(<span class="dv">2</span>), <span class="st">"and, wrong:"</span>, wrong.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">round</span>(<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>shape: (3, 3)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>total of each cell: [ 5  5 10]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>total of each gene: [12  3  5]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>shares of a cell add up to: [1. 1. 1.] and, wrong: [0.9 0.8 1.8]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-rows-and-columns" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-rows-and-columns" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="om-join">
+<section id="join-by-name" class="level2 step" data-v="0">
+<h2 data-anchor-id="join-by-name"><span lang="en">Join by name, and count again.</span> <span lang="fa">با اسم وصل کن و دوباره بشمار.</span></h2>
+<p><span lang="en">Your cells stand in one table, the age of the patients in another. <code>merge(on="sample")</code> finds the partner by name. That is good: never join two tables only because their rows happen to stand in the same order.</span> <span lang="fa">سلول‌ها توی یه جدولن و سن بیمارها توی یکی دیگه. <code>merge(on="sample")</code> جفت رو با اسم پیدا می‌کنه. این خوبه: هیچ‌وقت دو تا جدول رو فقط چون سطرهاشون اتفاقی به یه ترتیبن به هم نچسبون.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">But here patient s2 stands twice in the second table. So cell c2 is copied: three cells became four. And s3 is missing, so c3 has no age. Both without a word from Python.</span> <span lang="fa">ولی اینجا بیمار s2 توی جدول دوم دو بار اومده. پس سلول c2 کپی می‌شه: سه تا سلول شدن چهار تا. s3 هم نیست، پس c3 سن نداره. هر دو بدون اینکه پایتون چیزی بگه.</span></p>
+<p><span lang="en">Two habits protect you. Print the number of rows before and after. And write <code>validate="many_to_one"</code>: many cells, one patient. Then pandas itself stops at a double name.</span> <span lang="fa">دو تا عادت نجاتت می‌ده. تعداد سطرها رو قبل و بعد چاپ کن. و بنویس <code>validate="many_to_one"</code>: چند سلول، یه بیمار. اون‌وقت خود پانداس سر اسم تکراری می‌ایسته.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="join-by-name">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>join-by-name.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="join-by-name.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> pd.DataFrame({<span class="st">"cell"</span>: [<span class="st">"c1"</span>, <span class="st">"c2"</span>, <span class="st">"c3"</span>], <span class="st">"sample"</span>: [<span class="st">"s1"</span>, <span class="st">"s2"</span>, <span class="st">"s3"</span>]})</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>people <span class="op">=</span> pd.DataFrame({<span class="st">"sample"</span>: [<span class="st">"s1"</span>, <span class="st">"s2"</span>, <span class="st">"s2"</span>], <span class="st">"age"</span>: [<span class="dv">50</span>, <span class="dv">61</span>, <span class="dv">16</span>]})   <span class="co"># s2 twice, s3 missing</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>joined <span class="op">=</span> cells.merge(people, on<span class="op">=</span><span class="st">"sample"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(joined)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"cells before:"</span>, <span class="bu">len</span>(cells), <span class="st">" after:"</span>, <span class="bu">len</span>(joined))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Say what you expect, and pandas checks it for you</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    cells.merge(people, on<span class="op">=</span><span class="st">"sample"</span>, how<span class="op">=</span><span class="st">"left"</span>, validate<span class="op">=</span><span class="st">"many_to_one"</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> pd.errors.MergeError <span class="im">as</span> error:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"stopped:"</span>, <span class="bu">str</span>(error).split(<span class="st">";"</span>)[<span class="dv">0</span>])</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"without an age:"</span>, joined[<span class="st">"age"</span>].isna().<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>  cell sample   age</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>0   c1     s1  50.0</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>1   c2     s2  61.0</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>2   c2     s2  16.0</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>3   c3     s3   NaN</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>cells before: 3  after: 4</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>stopped: Merge keys are not unique in right dataset</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>without an age: 1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-join-by-name" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-join-by-name" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="om-anndata">
+<section id="the-box-called-anndata" class="level2 step" data-v="0">
+<h2 data-anchor-id="the-box-called-anndata"><span lang="en">The box called AnnData.</span> <span lang="fa">جعبه‌ای به اسم AnnData.</span></h2>
+<p><span lang="en"><a href="https://anndata.readthedocs.io/en/stable/">AnnData</a> keeps things together that belong together. <code>X</code> is the table of numbers. <code>obs</code> says something about each cell, <code>var</code> about each gene. Cut the box, and all of them are cut in the same way, so no label can slip.</span> <span lang="fa"><a href="https://anndata.readthedocs.io/en/stable/">AnnData</a> چیزهایی رو که مال همن کنار هم نگه می‌داره. <code>X</code> جدول عددهاست. <code>obs</code> درباره هر سلول می‌گه و <code>var</code> درباره هر ژن. جعبه رو که ببری، همه‌شون یه‌جور بریده می‌شن و هیچ برچسبی جابه‌جا نمی‌شه.</span></p>
+<p><span lang="en">You cut with <code>adata[cells, genes]</code>: first which cells, then which genes.</span> <span lang="fa">با <code>adata[cells, genes]</code> می‌بری: اول کدوم سلول‌ها، بعد کدوم ژن‌ها.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">The piece is a view, a window on the old box. If you want to change it, take a real one with <code>.copy()</code>. And before anything changes <code>X</code>, keep the raw numbers: <code>adata.layers["counts"] = adata.X.copy()</code>. Many later steps need them. If this line is missing in a script, that is the first thing to repair.</span> <span lang="fa">تکه‌ای که می‌گیری یه view هست، یعنی پنجره‌ای رو به همون جعبه. اگه می‌خوای عوضش کنی، با <code>.copy()</code> یکی واقعی بردار. و قبل از اینکه چیزی <code>X</code> رو عوض کنه، عددهای خام رو نگه دار: <code>adata.layers["counts"] = adata.X.copy()</code>. خیلی از قدم‌های بعدی لازمشون دارن. اگه این خط توی یه اسکریپت نیست، اولین چیزیه که باید درست کنی.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="the-box-called-anndata">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>the-box-called-anndata.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="the-box-called-anndata.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> anndata <span class="im">as</span> ad</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> np.array([[<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">2</span>], [<span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">2</span>], [<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">0</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>adata <span class="op">=</span> ad.AnnData(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    X<span class="op">=</span>counts,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    obs<span class="op">=</span>pd.DataFrame({<span class="st">"donor"</span>: [<span class="st">"A"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"B"</span>]}, index<span class="op">=</span>[<span class="st">"c1"</span>, <span class="st">"c2"</span>, <span class="st">"c3"</span>, <span class="st">"c4"</span>]),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    var<span class="op">=</span>pd.DataFrame(index<span class="op">=</span>[<span class="st">"CD3E"</span>, <span class="st">"MS4A1"</span>, <span class="st">"ACTB"</span>]),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(adata.n_obs, <span class="st">"cells and"</span>, adata.n_vars, <span class="st">"genes"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>from_a <span class="op">=</span> adata[adata.obs[<span class="st">"donor"</span>] <span class="op">==</span> <span class="st">"A"</span>, [<span class="st">"CD3E"</span>, <span class="st">"ACTB"</span>]]   <span class="co"># [which cells, which genes]</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(from_a.X)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a view:"</span>, from_a.is_view)          <span class="co"># a window on the old box, not a new box</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>adata.layers[<span class="st">"counts"</span>] <span class="op">=</span> adata.X.copy()   <span class="co"># keep the raw numbers before anything changes them</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>adata.obs[<span class="st">"total"</span>] <span class="op">=</span> adata.X.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)  <span class="co"># a new column about each cell</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(adata.obs)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>4 cells and 3 genes</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>[[4. 1.]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a> [0. 2.]]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>a view: True</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>   donor  total</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>c1     A    5.0</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>c2     A    5.0</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>c3     B   10.0</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>c4     B    5.0</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-the-box-called-anndata" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-the-box-called-anndata" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="om-script">
+<section id="the-usual-script" class="level2 step" data-v="0">
+<h2 data-anchor-id="the-usual-script"><span lang="en">The usual script, line by line.</span> <span lang="fa">اسکریپت همیشگی، خط به خط.</span></h2>
+<p><span lang="en">Nearly every single-cell analysis in Python has this skeleton, from the <a href="https://scanpy.readthedocs.io/en/stable/tutorials/basics/clustering.html">Scanpy tutorial</a>. Leave out poor cells. Keep the raw counts. Give each cell the same total. Take the logarithm. Choose the genes that differ most. Press them into a few directions with PCA. Find the neighbours. Make groups.</span> <span lang="fa">تقریبا هر تحلیل تک‌سلولی توی پایتون همین اسکلت رو داره که از <a href="https://scanpy.readthedocs.io/en/stable/tutorials/basics/clustering.html">آموزش اسکن‌پای</a> میاد. سلول‌های ضعیف رو کنار بذار. شمارش خام رو نگه دار. به همه سلول‌ها یه کل یکسان بده. لگاریتم بگیر. ژن‌هایی رو که بیشتر فرق دارن انتخاب کن. با PCA توی چند جهت فشرده‌شون کن. همسایه‌ها رو پیدا کن. گروه بساز.</span></p>
+<p><span lang="en">Our 300 invented cells are of three kinds, and the script finds exactly three groups. With real tissue it is never so clean.</span> <span lang="fa">۳۰۰ سلول ساختگی ما سه نوعن و اسکریپت دقیقا سه گروه پیدا می‌کنه. توی بافت واقعی هیچ‌وقت این‌قدر تمیز نیست.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">The order matters. Normalize after the filter, take the logarithm after normalizing. And look at the numbers in brackets: <code>min_genes</code>, <code>n_top_genes</code>, <code>n_neighbors</code>, <code>resolution</code>. They are decisions, and AI often takes them from a tutorial about blood. <code>resolution</code> alone decides whether you get five groups or fifteen. So a group is a suggestion of the algorithm, not yet a kind of cell.</span> <span lang="fa">ترتیب مهمه. نرمال‌سازی بعد از صافی، لگاریتم بعد از نرمال‌سازی. و به عددهای توی پرانتز نگاه کن: <code>min_genes</code>، <code>n_top_genes</code>، <code>n_neighbors</code>، <code>resolution</code>. این‌ها تصمیمن و هوش مصنوعی خیلی وقت‌ها از یه آموزش درباره خون برشون می‌داره. فقط <code>resolution</code> تعیین می‌کنه پنج گروه بگیری یا پونزده تا. پس گروه، پیشنهاد الگوریتمه و هنوز یه نوع سلول نیست.</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="the-usual-script">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>the-usual-script.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="the-usual-script.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> anndata <span class="im">as</span> ad</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scanpy <span class="im">as</span> sc</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 300 invented cells of three kinds, and 15 that are nearly empty</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>kind <span class="op">=</span> np.repeat([<span class="st">"T"</span>, <span class="st">"B"</span>, <span class="st">"mono"</span>], <span class="dv">100</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> np.full((<span class="dv">300</span>, <span class="dv">200</span>), <span class="fl">0.6</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k, name <span class="kw">in</span> <span class="bu">enumerate</span>([<span class="st">"T"</span>, <span class="st">"B"</span>, <span class="st">"mono"</span>]):</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    mean[kind <span class="op">==</span> name, k <span class="op">*</span> <span class="dv">20</span>:(k <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">20</span>] <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> np.vstack([rng.poisson(mean), rng.poisson(<span class="fl">0.05</span>, (<span class="dv">15</span>, <span class="dv">200</span>))]).astype(<span class="bu">float</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>adata <span class="op">=</span> ad.AnnData(counts, obs<span class="op">=</span>pd.DataFrame({<span class="st">"kind"</span>: [<span class="op">*</span>kind, <span class="op">*</span>[<span class="st">"empty"</span>] <span class="op">*</span> <span class="dv">15</span>]}, index<span class="op">=</span>[<span class="ss">f"c</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">315</span>)]),</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>                   var<span class="op">=</span>pd.DataFrame(index<span class="op">=</span>[<span class="ss">f"gene_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>)]))</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>sc.pp.filter_cells(adata, min_genes<span class="op">=</span><span class="dv">30</span>)           <span class="co"># 1. leave out nearly empty cells</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>adata.layers[<span class="st">"counts"</span>] <span class="op">=</span> adata.X.copy()           <span class="co"># 2. keep the raw counts</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>sc.pp.normalize_total(adata, target_sum<span class="op">=</span><span class="fl">1e4</span>)      <span class="co"># 3. the same total for every cell</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>sc.pp.log1p(adata)                                <span class="co"># 4. calm the very busy genes</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>sc.pp.highly_variable_genes(adata, n_top_genes<span class="op">=</span><span class="dv">60</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>sc.pp.pca(adata, n_comps<span class="op">=</span><span class="dv">10</span>, random_state<span class="op">=</span><span class="dv">0</span>)      <span class="co"># 5. from many genes to a few directions</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>sc.pp.neighbors(adata, n_neighbors<span class="op">=</span><span class="dv">15</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>sc.tl.leiden(adata, resolution<span class="op">=</span><span class="fl">0.5</span>, flavor<span class="op">=</span><span class="st">"igraph"</span>, n_iterations<span class="op">=</span><span class="dv">2</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"cells left:"</span>, adata.n_obs, <span class="st">"of 315"</span>)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(adata.obs[<span class="st">"kind"</span>].astype(<span class="bu">str</span>), adata.obs[<span class="st">"leiden"</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cells left: 300 of 315</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>leiden    0    1    2</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>kind</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>B         0  100    0</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>T       100    0    0</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>mono      0    0  100</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-the-usual-script" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-the-usual-script" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="om-raw">
+<section id="raw-or-not" class="level2 step" data-v="0">
+<h2 data-anchor-id="raw-or-not"><span lang="en">Raw, logged, or logged twice?</span> <span lang="fa">خام، لگاریتمی، یا دو بار لگاریتمی؟</span></h2>
+<p><span lang="en">Tools want different numbers. A test for counts, as in DESeq2, wants raw whole numbers. A UMAP wants normalized and logged ones. Give a tool the wrong kind and it usually calculates without a complaint.</span> <span lang="fa">ابزارها عددهای متفاوتی می‌خوان. آزمونی که با شمارش کار می‌کنه، مثل DESeq2، عدد صحیح خام می‌خواد. UMAP عدد نرمال و لگاریتمی می‌خواد. نوع اشتباه رو بهش بدی، معمولا بدون غر زدن حساب می‌کنه.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">Three questions tell them apart. Are there negative numbers? Then it was scaled. Are all numbers whole? Then it is raw. Does every cell add up to the same total when you undo the logarithm? Then it was logged once.</span> <span lang="fa">سه تا سوال از هم جداشون می‌کنه. عدد منفی داره؟ پس مقیاس‌بندی (scale) شده. همه عددها صحیحن؟ پس خامه. اگه لگاریتم رو برگردونی، جمع همه سلول‌ها یکی می‌شه؟ پس یه بار لگاریتم گرفته شده.</span></p>
+<p><span lang="en">AI often logs a second time, because it cannot see that a file was already logged. The plots still look fine. This small function finds it.</span> <span lang="fa">هوش مصنوعی خیلی وقت‌ها دوباره لگاریتم می‌گیره، چون نمی‌بینه فایل از قبل لگاریتمی بوده. نمودارها هنوز خوب به نظر میان. این تابع کوچیک پیداش می‌کنه.</span></p>
+</div>
+</div>
+<div class="formula-here" data-formula="fold-change">
+<figure class="formula figure" id="formula-fold-change" data-formula="fold-change"><figcaption><span lang="en">The log2 fold change</span><span lang="fa">تغییر لگاریتمی، log2 fold change</span></figcaption><div class="eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="L = log_2 a / b"><mi data-p="4">L</mi><mo>=</mo><mrow data-p="3"><msub><mi>log</mi><mn>2</mn></msub><mfrac data-p="2"><mrow><mrow data-p="0" data-v="a"><mi data-p="0" data-v="a">a</mi></mrow></mrow><mrow><mrow data-p="1" data-v="b"><mi data-p="1" data-v="b">b</mi></mrow></mrow></mfrac></mrow></math></div></figure>
+</div>
+<div class="plain code-here" data-of="raw-or-not">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>raw-or-not.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="raw-or-not.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> what_is_this(x):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Three questions tell most tables apart."""</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.asarray(x, <span class="bu">float</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (x <span class="op">&lt;</span> <span class="dv">0</span>).<span class="bu">any</span>():</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"scaled: it has negative numbers"</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> np.allclose(x, np.<span class="bu">round</span>(x)):</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"raw counts: only whole numbers"</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    totals <span class="op">=</span> np.expm1(x).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> np.allclose(totals, totals[<span class="dv">0</span>]):</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f"normalized and logged once: every cell adds up to </span><span class="sc">{</span>totals[<span class="dv">0</span>]<span class="sc">:,.0f}</span><span class="ss">"</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"changed, but not in the usual way. Ask before you use it"</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> rng.poisson(<span class="dv">2</span>, (<span class="dv">5</span>, <span class="dv">50</span>))</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>once <span class="op">=</span> np.log1p(raw <span class="op">/</span> raw.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>) <span class="op">*</span> <span class="fl">1e4</span>)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, x <span class="kw">in</span> [(<span class="st">"raw"</span>, raw), (<span class="st">"once"</span>, once), (<span class="st">"twice"</span>, np.log1p(once)), (<span class="st">"scaled"</span>, once <span class="op">-</span> once.mean(axis<span class="op">=</span><span class="dv">0</span>))]:</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:7}</span><span class="ss">"</span>, what_is_this(x))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>raw     raw counts: only whole numbers</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>once    normalized and logged once: every cell adds up to 10,000</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>twice   changed, but not in the usual way. Ask before you use it</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>scaled  scaled: it has negative numbers</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-raw-or-not" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-raw-or-not" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<div class="scene" data-fig="om-people">
+<section id="cells-are-not-patients" class="level2 step" data-v="0">
+<h2 data-anchor-id="cells-are-not-patients"><span lang="en">A thousand cells are not a thousand patients.</span> <span lang="fa">هزار تا سلول، هزار تا بیمار نیست.</span></h2>
+<p><span lang="en">Ask for the genes that differ between healthy and ill, and many scripts compare all cells with all cells. The numbers become huge and the p-values tiny. But cells of one person are alike, so they are not independent witnesses.</span> <span lang="fa">بگو ژن‌های متفاوت بین سالم و بیمار رو پیدا کن، خیلی از اسکریپت‌ها همه سلول‌ها رو با همه سلول‌ها مقایسه می‌کنن. عددها بزرگ می‌شن و p خیلی ریز. ولی سلول‌های یه آدم شبیه همن، پس شاهدهای مستقلی نیستن.</span></p>
+<p><span lang="en">We invented 500 studies in which the disease does nothing. Counting cells as samples gave a “discovery” in 85% of them. One mean for each person gave 5%, as it should.</span> <span lang="fa">ما ۵۰۰ تا مطالعه ساختیم که بیماری توشون هیچ کاری نمی‌کنه. شمردن سلول‌ها به‌جای نمونه، توی ۸۵٪ اون‌ها یه «کشف» داد. یه میانگین برای هر آدم ۵٪ داد، همون‌طور که باید.</span></p>
+</section>
+<div class="step" data-v="1">
+<p><span lang="en">The repair is called pseudobulk: add up the raw counts of each kind of cell for each person, and compare people. <a href="https://doi.org/10.1038/s41467-021-25960-2">Squair and colleagues</a> showed on real data that this protects from false discoveries. When you read a test in a script, ask only one thing: how many people went in?</span> <span lang="fa">اسم تعمیرش pseudobulk هست: شمارش خام هر نوع سلول رو برای هر آدم جمع بزن و آدم‌ها رو مقایسه کن. <a href="https://doi.org/10.1038/s41467-021-25960-2">اسکوایر و همکارانش</a> روی داده واقعی نشون دادن این کار جلوی کشف‌های دروغی رو می‌گیره. وقتی توی یه اسکریپت به آزمون رسیدی، فقط یه چیز بپرس: چند تا آدم رفت توش؟</span></p>
+</div>
+</div>
+<div class="plain code-here" data-of="cells-are-not-patients">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>cells-are-not-patients.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb11" data-filename="cells-are-not-patients.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">4</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> study():</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Three healthy and three ill people, 200 cells each. The disease does nothing here."""</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    people <span class="op">=</span> rng.normal(<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">6</span>)                       <span class="co"># people differ from each other</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rng.normal(people[:, <span class="va">None</span>], <span class="dv">1</span>, (<span class="dv">6</span>, <span class="dv">200</span>))    <span class="co"># and so do the cells inside a person</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> false_alarms(test, studies<span class="op">=</span><span class="dv">500</span>):</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.mean([test(study()) <span class="op">&lt;</span> <span class="fl">0.05</span> <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(studies)])</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>by_cell <span class="op">=</span> <span class="kw">lambda</span> x: stats.ttest_ind(x[:<span class="dv">3</span>].ravel(), x[<span class="dv">3</span>:].ravel()).pvalue</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>by_person <span class="op">=</span> <span class="kw">lambda</span> x: stats.ttest_ind(x[:<span class="dv">3</span>].mean(axis<span class="op">=</span><span class="dv">1</span>), x[<span class="dv">3</span>:].mean(axis<span class="op">=</span><span class="dv">1</span>)).pvalue</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cells as samples:  </span><span class="sc">{</span>false_alarms(by_cell)<span class="sc">:.0%}</span><span class="ss"> false alarms"</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"people as samples: </span><span class="sc">{</span>false_alarms(by_person)<span class="sc">:.0%}</span><span class="ss"> false alarms"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span class="ran" lang="en">What it printed when we ran it:</span> <span class="ran" lang="fa">وقتی اجراش کردیم این رو چاپ کرد:</span></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode default printed code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>cells as samples:  85% false alarms</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>people as samples: 5% false alarms</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-cells-are-not-patients" class="back" lang="en">Run it in Colab</a> <a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb#scrollTo=section-cells-are-not-patients" class="back" lang="fa">توی کولب اجراش کن</a></p>
+</div>
+<section id="code" class="level2 plain code-pack">
+<h2 data-anchor-id="code"><span lang="en">Now change it yourself</span> <span lang="fa">حالا خودت دستکاریش کن</span></h2>
+<p><span lang="en">All the code of this lesson is in one notebook. Open it in Google Colab, run it from top to bottom, then change it.</span> <span lang="fa">همه کدهای این درس توی یه نوت‌بوکه. توی گوگل کولب (Google Colab) بازش کن، از بالا تا پایین اجراش کن، بعد دستکاریش کن.</span></p>
+<p><span lang="en"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb" class="colab">Open the notebook in Colab</a></span> <span lang="fa"><a href="https://colab.research.google.com/github/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb" class="colab">نوت‌بوک رو توی کولب باز کن</a></span></p>
+<p><span lang="en">First guess what will happen. Then run it. A wrong guess teaches the most.</span> <span lang="fa">اول حدس بزن چی می‌شه، بعد اجراش کن. حدس غلط از همه بیشتر یاد می‌ده.</span></p>
+<div class="tries-list">
+<ul>
+<li><p><span lang="en"><strong>Raise the resolution from 0.5 to 2.</strong></span> <span lang="fa"><strong>resolution رو از ۰٫۵ ببر روی ۲.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>the-usual-script.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb13" data-filename="the-usual-script.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>- resolution=0.5</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>+ resolution=2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Now there are 12 groups instead of 3.</span> <span lang="fa">حالا به‌جای ۳ گروه، ۱۲ تا داری.</span></p>
+<p><span class="why" lang="en">The cells are the same and there are still three kinds. The number of groups came from you, so never report it as a discovery.</span> <span class="why" lang="fa">سلول‌ها همونن و هنوز سه نوع بیشتر نیستن. تعداد گروه‌ها از تو اومده، پس هیچ‌وقت به عنوان کشف گزارشش نکن.</span></p></li>
+<li><p><span lang="en"><strong>Make all six people exactly alike: a spread of 0 between them.</strong></span> <span lang="fa"><strong>هر شش نفر رو دقیقا عین هم کن: پراکندگی صفر بینشون.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>cells-are-not-patients.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb14" data-filename="cells-are-not-patients.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>- rng.normal(5, 1, 6)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>+ rng.normal(5, 0, 6)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Both ways are near 5% now: 7% and 5%.</span> <span lang="fa">حالا هر دو راه نزدیک ۵٪ هستن: ۷٪ و ۵٪.</span></p>
+<p><span class="why" lang="en">The mistake of counting cells comes from the differences between people. In real life these never vanish, so an AI cannot assume them away.</span> <span class="why" lang="fa">اشتباه شمردن سلول‌ها از فرق آدم‌ها میاد. توی زندگی واقعی این فرق هیچ‌وقت صفر نمی‌شه، پس هوش مصنوعی نمی‌تونه نادیده‌اش بگیره.</span></p></li>
+<li><p><span lang="en"><strong>Repair the table of people: s1, s2, s3.</strong></span> <span lang="fa"><strong>جدول آدم‌ها رو درست کن: s1، s2، s3.</strong></span></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>join-by-name.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb15" data-filename="join-by-name.py"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>- ["s1", "s2", "s2"]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>+ ["s1", "s2", "s3"]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><span lang="en">Three cells stay three, nobody is without an age, and validate has nothing to say.</span> <span lang="fa">سه تا سلول همون سه تا می‌مونن، کسی بی‌سن نیست و validate حرفی نداره.</span></p>
+<p><span class="why" lang="en">This is how a healthy join looks. Know it, and you see at once when a join is ill.</span> <span class="why" lang="fa">وصل کردن سالم این شکلیه. بشناسش تا اگه خراب بود، زود بفهمی.</span></p></li>
+</ul>
+</div>
+<p><span lang="en"><a href="./colab.html">Colab</a> is free and needs only a Google account. The same <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb">notebook</a> also runs in Jupyter. The files are in <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/5-python-omics/code"><code>5-python-omics/code/</code></a>. To make the room for it, use <code>tools/envs/python.yml</code>. We ran them with Python 3.13, NumPy 2.4, SciPy 1.16, pandas 2.3, anndata 0.14, Scanpy 1.13.</span> <span lang="fa"><a href="./colab.html">کولب</a> رایگانه و فقط یه حساب گوگل می‌خواد. همین <a href="https://github.com/arashabadi/patoq/blob/main/notebooks/python-omics.ipynb">نوت‌بوک</a> توی ژوپیتر (Jupyter) هم اجرا می‌شه. فایل‌ها توی <a href="https://github.com/arashabadi/patoq/tree/main/book/2-workbench/5-python-omics/code"><code>5-python-omics/code/</code></a> هستن. محیطش رو با <code>tools/envs/python.yml</code> بساز. با این نسخه‌ها اجراشون کردیم: Python 3.13، NumPy 2.4، SciPy 1.16، pandas 2.3، anndata 0.14، Scanpy 1.13.</span></p>
+</section>
+<section id="ask" class="level2 plain">
+<h2 data-anchor-id="ask"><span lang="en">Ask the AI for this</span> <span lang="fa">از هوش مصنوعی این رو بخواه</span></h2>
+<p><span lang="en">You do not have to write the script. You have to ask for the lines that make it possible to check. Copy this into your next request:</span> <span lang="fa">لازم نیست اسکریپت رو خودت بنویسی. باید خط‌هایی رو بخوای که بشه باهاشون بررسیش کرد. این رو توی درخواست بعدیت کپی کن:</span></p>
+<p><span lang="en">“Print the shape after each step and how many cells and genes were lost. Keep the raw counts in a layer. Join tables with validate. Set every random seed. List each number you chose, where it comes from, and what changes if I double it. Compare people, not cells.”</span> <span lang="fa">«بعد از هر قدم shape رو چاپ کن و بگو چند سلول و ژن کم شد. شمارش خام رو توی یه layer نگه دار. جدول‌ها رو با validate وصل کن. برای هر چیز تصادفی seed بذار. هر عددی رو که انتخاب کردی فهرست کن، بگو از کجا اومده و اگه دو برابرش کنم چی عوض می‌شه. آدم‌ها رو مقایسه کن، نه سلول‌ها رو.»</span></p>
+</section>
+<section id="papers" class="level2 plain papers">
+<h2 data-anchor-id="papers"><span lang="en">Read the source</span> <span lang="fa">منبع رو بخون</span></h2>
+<ul>
+<li><p><a href="https://www.sc-best-practices.org/">Single-cell best practices</a></p>
+<p><span class="by">Heumos, Schaar and colleagues</span></p>
+<p><span lang="en">The free book behind most good single-cell scripts.</span> <span lang="fa">کتاب رایگانی که پشت بیشتر اسکریپت‌های خوب تک‌سلولیه.</span></p></li>
+<li><p><a href="https://scanpy.readthedocs.io/en/stable/tutorials/">Scanpy tutorials</a></p>
+<p><span class="by">Scanpy documentation</span></p>
+<p><span lang="en">The source of the skeleton on this page.</span> <span lang="fa">منبع اسکلت همین صفحه.</span></p></li>
+<li><p><a href="https://doi.org/10.1038/s41467-021-25960-2">Confronting false discoveries in single-cell differential expression</a></p>
+<p><span class="by">Squair et al.&nbsp;Nature Communications, 2021</span></p>
+<p><span lang="en">Why people, and not cells, are the samples.</span> <span lang="fa">چرا نمونه، آدم‌ها هستن نه سلول‌ها.</span></p></li>
+<li><p><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy: broadcasting</a></p>
+<p><span class="by">NumPy documentation</span></p>
+<p><span lang="en">The rule behind the wrong division in the first part.</span> <span lang="fa">قانونی که پشت تقسیم غلط بخش اوله.</span></p></li>
+</ul>
+</section>
+</div>
+<script src="../assets/figures.js" defer=""></script><script src="../assets/tips.js" defer=""></script><script src="../assets/code-figures.js" defer=""></script><script src="../assets/code-traces.js" defer=""></script><script src="../assets/lesson.js" defer=""></script>
+<script src="../assets/words/python-omics.js" defer=""></script>
+<script src="../assets/formulas/python-omics.js" defer=""></script><script src="../assets/formulas.js" defer=""></script>
+
+
+
+
+<script src="../assets/book.js" defer=""></script>
+<script src="../assets/code.js" defer=""></script>
+<script src="../assets/games.js" defer=""></script>
+<script src="../assets/moments.js" defer=""></script>
+<script src="../assets/seasons.js" defer=""></script>
+<script src="../assets/paper.js" defer=""></script>
+<script src="../assets/mirza-life.js" defer=""></script>
+<script src="../assets/mirza.js" defer=""></script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>PATOQ — Let’s grow together · همگی در کنار هم رشد کنیم</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/arashabadi/patoq/edit/main/python-omics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/arashabadi/patoq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/arashabadi/patoq/blob/main/CONTRIBUTING.md">Contribute</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

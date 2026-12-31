@@ -1,0 +1,75 @@
+# PATOQ
+
+> A free, bilingual (English and Persian) and interactive book that teaches bioinformatics from zero. Version 2.0.3, 2026-12-31.
+
+Every lesson is also plain Markdown and PDF. For the PDF, change .md to .pdf. The whole book: https://arashabadi.github.io/patoq/downloads/patoq-en.md and https://arashabadi.github.io/patoq/downloads/patoq-fa.md
+[Section catalog and file checksums](https://arashabadi.github.io/patoq/knowledge/manifest.json).
+The four Nextflow lessons are CC BY-NC-SA 4.0. The rest of the book is under the MIT License. Source: https://github.com/arashabadi/patoq
+
+## English
+
+- [Where to begin](https://arashabadi.github.io/patoq/downloads/prerequisites-en.md): How do you read something nobody can read?
+- [Biology](https://arashabadi.github.io/patoq/downloads/biology_fundamentals-en.md): How can the same DNA make an eye and a hand?
+- [Luck and numbers](https://arashabadi.github.io/patoq/downloads/mathematics_fundamentals-en.md): You measured twice and got two answers. Which one is right?
+- [Thinking in steps](https://arashabadi.github.io/patoq/downloads/computer_science_fundamentals-en.md): How do you explain a job to a machine that knows nothing?
+- [The terminal](https://arashabadi.github.io/patoq/downloads/terminal-en.md): Why would anybody type to a computer today?
+- [Git and GitHub](https://arashabadi.github.io/patoq/downloads/git-github-en.md): Which one is the real final version?
+- [Conda and Docker](https://arashabadi.github.io/patoq/downloads/conda-docker-en.md): Why does it run on your computer and not on mine?
+- [Read Python](https://arashabadi.github.io/patoq/downloads/python-en.md): Can you learn to read Python in half an hour?
+- [Python for omics](https://arashabadi.github.io/patoq/downloads/python-omics-en.md): The script ran. How do you know that it is right?
+- [Read R](https://arashabadi.github.io/patoq/downloads/r-en.md): Why does so much of biology speak R?
+- [Read Bash and Groovy](https://arashabadi.github.io/patoq/downloads/bash-groovy-en.md): Why are there two kinds of dollar sign?
+- [Boxes for single-cell data](https://arashabadi.github.io/patoq/downloads/data-structures-en.md): Where does every number of an experiment live?
+- [Google Colab](https://arashabadi.github.io/patoq/downloads/colab-en.md): A computer that you borrow, and a paper that calculates.
+- [A model of your own](https://arashabadi.github.io/patoq/downloads/local-llm-en.md): Can an AI live in my laptop, without the internet?
+- [What it is](https://arashabadi.github.io/patoq/downloads/nextflow-intro-en.md): A thousand samples. Ten steps each. Who keeps them in order?
+- [Run it](https://arashabadi.github.io/patoq/downloads/nextflow-run-en.md): Run your first pipeline
+- [Build it](https://arashabadi.github.io/patoq/downloads/nextflow-build-en.md): Build your own pipeline
+- [Real data](https://arashabadi.github.io/patoq/downloads/nextflow-real-en.md): Now with real data
+- [Counting molecules](https://arashabadi.github.io/patoq/downloads/omics-data-en.md): What is a cell doing right now?
+- [Single cells](https://arashabadi.github.io/patoq/downloads/single-cell-en.md): Ten thousand cells went in. Which numbers can you believe?
+- [Spatial biology](https://arashabadi.github.io/patoq/downloads/spatial-intro-en.md): You know who is in the room. Do you know where they sit?
+- [Inside a tissue](https://arashabadi.github.io/patoq/downloads/spatial-python-en.md): Two cells stand side by side. Are they talking?
+- [Every layer in its place](https://arashabadi.github.io/patoq/downloads/spatial-omics-en.md): A tissue has many maps. Which one do you need?
+- [Models](https://arashabadi.github.io/patoq/downloads/modeling-simulation-en.md): Can you understand a thing by building a small copy of it?
+- [Designing life](https://arashabadi.github.io/patoq/downloads/specialized-topics-en.md): Can we build something new from parts nature already has?
+- [Optimal transport](https://arashabadi.github.io/patoq/downloads/optimal-transport-en.md): Two photographs of a crowd. Who went where?
+- [Work others can repeat](https://arashabadi.github.io/patoq/downloads/integrated-platforms-en.md): How do you finish a job that is too long for one computer?
+- [Research with AI](https://arashabadi.github.io/patoq/downloads/research-directions-en.md): If a machine can do the work, what is left for you?
+- [Questions](https://arashabadi.github.io/patoq/downloads/learning-map-en.md): What do you want to know?
+- [Words](https://arashabadi.github.io/patoq/downloads/atlas-en.md): Words, in plain language
+- [Library](https://arashabadi.github.io/patoq/downloads/additional-resources-en.md): Library
+
+## فارسی
+
+- [از کجا شروع کنیم](https://arashabadi.github.io/patoq/downloads/prerequisites-fa.md): اگه خطی رو بلد نباشی، از کجا شروع می‌کنی؟
+- [زیست‌شناسی](https://arashabadi.github.io/patoq/downloads/biology_fundamentals-fa.md): چطور با یه دی‌ان‌ای (DNA) مشترک هم چشم داریم هم دست؟
+- [شانس و عددها](https://arashabadi.github.io/patoq/downloads/mathematics_fundamentals-fa.md): دو بار اندازه گرفتی، دو تا جواب گرفتی. کدوم درسته؟
+- [فکر کردن قدم‌به‌قدم](https://arashabadi.github.io/patoq/downloads/computer_science_fundamentals-fa.md): به ماشینی که هیچ‌چیز نمی‌دونه، چطور کاری رو توضیح می‌دی؟
+- [خط فرمان](https://arashabadi.github.io/patoq/downloads/terminal-fa.md): توی این دوره کی برای کامپیوتر تایپ می‌کنه؟
+- [گیت و گیت‌هاب](https://arashabadi.github.io/patoq/downloads/git-github-fa.md): کدومش واقعا نسخه نهاییه؟
+- [کاندا و داکر](https://arashabadi.github.io/patoq/downloads/conda-docker-fa.md): چرا روی کامپیوتر تو اجرا می‌شه، روی مال من نه؟
+- [پایتون رو بخون](https://arashabadi.github.io/patoq/downloads/python-fa.md): می‌شه توی نیم ساعت خوندن پایتون رو یاد گرفت؟
+- [پایتون برای اومیکس](https://arashabadi.github.io/patoq/downloads/python-omics-fa.md): اسکریپت اجرا شد. از کجا می‌دونی درسته؟
+- [R رو بخون](https://arashabadi.github.io/patoq/downloads/r-fa.md): چرا این همه از زیست‌شناسی به زبان R حرف می‌زنه؟
+- [بش و گرووی رو بخون](https://arashabadi.github.io/patoq/downloads/bash-groovy-fa.md): چرا دو جور علامت دلار داریم؟
+- [جعبه‌های داده تک‌سلولی](https://arashabadi.github.io/patoq/downloads/data-structures-fa.md): هر عدد یه آزمایش کجا زندگی می‌کنه؟
+- [گوگل کولب](https://arashabadi.github.io/patoq/downloads/colab-fa.md): کامپیوتری که قرض می‌گیری، و کاغذی که حساب می‌کنه.
+- [مدلی مال خودت](https://arashabadi.github.io/patoq/downloads/local-llm-fa.md): هوش مصنوعی می‌تونه توی لپ‌تاپ من زندگی کنه، بدون اینترنت؟
+- [نکست فلو چیه؟](https://arashabadi.github.io/patoq/downloads/nextflow-intro-fa.md): هزار نمونه داری و برای هر کدوم ده تا کار. چطور یادت می‌مونه کجای کاری؟
+- [اجراش کن](https://arashabadi.github.io/patoq/downloads/nextflow-run-fa.md): اولین گردش کارت (Pipeline) رو با نکست فلو اجرا کن
+- [خودت بساز](https://arashabadi.github.io/patoq/downloads/nextflow-build-fa.md): گردش کار (Pipeline) خودت رو با نکست فلو بساز
+- [با داده واقعی](https://arashabadi.github.io/patoq/downloads/nextflow-real-fa.md): حالا با داده واقعی
+- [شمردن مولکول‌ها](https://arashabadi.github.io/patoq/downloads/omics-data-fa.md): سلول الان داره چی کار می‌کنه؟
+- [سلول به سلول](https://arashabadi.github.io/patoq/downloads/single-cell-fa.md): ده هزار سلول رفتن تو. کدوم عددها رو می‌شه باور کرد؟
+- [زیست‌شناسی فضایی](https://arashabadi.github.io/patoq/downloads/spatial-intro-fa.md): می‌دونی کی توی اتاقه. می‌دونی کی کجا نشسته؟
+- [توی بافت](https://arashabadi.github.io/patoq/downloads/spatial-python-fa.md): دو تا سلول کنار هم وایسادن. دارن با هم حرف می‌زنن؟
+- [هر لایه سر جاش](https://arashabadi.github.io/patoq/downloads/spatial-omics-fa.md): یه بافت نقشه‌های زیادی داره. کدومش رو لازم داری؟
+- [مدل‌ها](https://arashabadi.github.io/patoq/downloads/modeling-simulation-fa.md): می‌شه با ساختن یه نمونه کوچیک، چیزی رو فهمید؟
+- [طراحی زیستی](https://arashabadi.github.io/patoq/downloads/specialized-topics-fa.md): می‌شه از قطعه‌های آماده طبیعت چیز تازه‌ای ساخت؟
+- [انتقال بهینه](https://arashabadi.github.io/patoq/downloads/optimal-transport-fa.md): دو عکس از یه جمعیت داری. کی کجا رفته؟
+- [کاری که بشه تکرارش کرد](https://arashabadi.github.io/patoq/downloads/integrated-platforms-fa.md): کاری رو که برای یه کامپیوتر زیادی بزرگه، چطور تموم می‌کنی؟
+- [پژوهش با هوش مصنوعی](https://arashabadi.github.io/patoq/downloads/research-directions-fa.md): اگه هوش مصنوعی کد رو بنویسه، چه کاری با تو می‌مونه؟
+- [سوال‌ها](https://arashabadi.github.io/patoq/downloads/learning-map-fa.md): دوست داری چی بدونی؟
+- [واژه‌ها](https://arashabadi.github.io/patoq/downloads/atlas-fa.md): واژه‌ها، به زبان ساده
+- [کتابخونه](https://arashabadi.github.io/patoq/downloads/additional-resources-fa.md): کتابخونه
