@@ -1,0 +1,54 @@
+/* The route can be read from the map, in order, or by following a detour. */
+#home :is(#road, .leg, .road-detour, .road-check, .road-anchor) { scroll-margin-top: calc(var(--head) + 1rem); }
+#home #road { padding-top: 2.2rem; }
+#home .road-map { margin-top: 1.5rem; max-width: 42rem; }
+.road-map ol { border-top: 1px solid var(--line); list-style: none; margin: 0; padding: 0; }
+.road-map li { border-bottom: 1px solid var(--line); }
+.road-map a { align-items: center; color: var(--text); display: grid; gap: .85rem; grid-template-columns: 1.8rem minmax(0, 1fr); min-height: 3.4rem; padding-block: .5rem; text-decoration: none; }
+.road-map a:is(:hover, [aria-current="step"]) b { color: var(--gold); }
+.road-map a b, .road-map a small { display: block; }
+.road-map a small { color: var(--muted); font-size: .95rem; }
+.map-number { align-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--gold); display: flex; height: 1.7rem; justify-content: center; width: 1.7rem; }
+.road-map a[aria-current="step"] .map-number { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+
+.road-card { max-width: 43rem; min-width: 0; }
+.road-tally, .road-samples { display: grid; gap: .6rem; margin-top: 1.2rem; }
+.road-tally { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.road-samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.road-tally > div, .road-samples > div { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; display: grid; justify-items: center; padding: .8rem .45rem; text-align: center; }
+.road-tally b, .road-samples b { color: var(--text); font-size: clamp(1.15rem, 2.6vw, 1.7rem); font-variant-numeric: tabular-nums; }
+.road-tally > div > span:not(.cell-grid), .road-samples > div > span { color: var(--muted); font-size: .88rem; }
+.cell-grid { aspect-ratio: 1 / 1; background: radial-gradient(circle, var(--water) 31%, transparent 36%) 0 0 / 10% 10%; display: block; margin: .15rem 0 .5rem; width: min(100%, 4.4rem); }
+
+#home .road-check { border-top: 1px solid var(--line); margin: 1.15rem 0 0; }
+#home .road-check summary { color: var(--gold); padding: .62rem 0; }
+.road-answer { padding: .25rem 0 .8rem; }
+.road-histories, .road-handoff { margin: 0 0 .7rem; padding-inline-start: 1.1rem; }
+.road-histories b { display: inline-block; margin-inline-end: .35rem; }
+.road-histories li + li, .road-handoff li + li { margin-top: .32rem; }
+.road-next { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .45rem; }
+.road-next a, .road-feedback { align-items: center; display: inline-flex; min-height: 2.75rem; text-underline-offset: .23em; }
+.road-feedback { color: var(--muted); font-size: .87rem; }
+.road-anchor { display: block; }
+#home .road-detour { padding-block: .45rem 2.2rem; padding-inline-start: calc(var(--edge) + 1.4rem + 4.5rem); }
+.road-branch { background: var(--panel); border: 1px solid var(--line); border-inline-start: 3px solid var(--water); border-radius: .85rem; max-width: 43rem; padding: 1rem; position: relative; }
+.road-branch::before { border-top: 1px solid var(--water); content: ''; inset-block-start: 1.8rem; inset-inline-end: 100%; position: absolute; width: 3.3rem; }
+.road-branch h3 { font-size: 1.25rem; line-height: 1.5; }
+.road-branches { display: grid; gap: 0 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: .6rem 0 0; padding: 0; }
+.road-branches li { border-bottom: 1px solid var(--line); min-width: 0; padding: .55rem 0; }
+.road-branches a { align-items: center; display: inline-flex; min-height: 2.75rem; }
+.road-branches small { color: var(--muted); display: block; font-size: .83rem; }
+@media (max-width: 680px) {
+  #home .road-detour { padding-inline-start: calc(var(--edge) + .8rem + 3.3rem); }
+  .road-branch::before { width: 2.25rem; }
+  .road-branches { grid-template-columns: 1fr; }
+  .road-tally { gap: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) { #home .road-stop { transition: none; } }
+
+#home .path-library { padding-top: 3rem; }
+#home .path-group { border-bottom: 1px solid var(--line); margin: .45rem 0 0; }
+#home .path-group summary { padding: .55rem 0; }
+.path-group ul { display: grid; gap: 0 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: .4rem 0 .8rem; padding: 0; }
+.path-group a { align-items: center; display: inline-flex; min-height: 2.75rem; }
+@media (max-width: 680px) { .path-group ul { grid-template-columns: 1fr; } }

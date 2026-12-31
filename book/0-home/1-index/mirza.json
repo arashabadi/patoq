@@ -2,21 +2,21 @@
  "checklist": {
   "page": {
    "en": [
-    "This book teaches bioinformatics from zero.",
-    "Write a question in the field, or scroll and follow the road.",
-    "Look at Mirza: at every step he shows what it is about."
+    "One study goes from a question to a result.",
+    "Start at the top of the road.",
+    "Name one observation that would change your answer."
    ],
    "fa": [
-    "این کتاب بیوانفورماتیک رو از صفر یاد می‌ده.",
-    "سوالت رو توی کادر بنویس، یا پایین بیا و از راه برو.",
-    "میرزا رو نگاه کن: توی هر قدم نشون می‌ده موضوع چیه."
+    "یه بررسی از سؤال به نتیجه می‌رسه.",
+    "از بالای مسیر شروع کن.",
+    "یه مشاهده بگو که جوابت رو عوض می‌کنه."
    ]
   }
  },
  "jokes": {
   "road": {
-   "en": "Seven steps. I have done them twice, once for a lost shoe.",
-   "fa": "هفت قدمه. من دو بار رفتم، یه بارش برای لنگه کفشم!"
+   "en": "Four stops. This time I tied both shoelaces.",
+   "fa": "چهار قدمه. این دفعه بند هر دو کفشم رو بستم!"
   },
   "cells": {
    "en": "New here? This is the first step.",
@@ -356,8 +356,8 @@
   ],
   "part-road": [
    {
-    "en": "Seven steps. I have done them twice, once for a lost shoe.",
-    "fa": "هفت قدمه. من دو بار رفتم، یه بارش برای لنگه کفشم!"
+    "en": "Four stops. This time I tied both shoelaces.",
+    "fa": "چهار قدمه. این دفعه بند هر دو کفشم رو بستم!"
    }
   ],
   "part-cells": [
@@ -400,6 +400,18 @@
    {
     "en": "One tool a day. Nobody carries the whole toolbox up the stairs.",
     "fa": "روزی یه ابزار. کسی کل جعبه رو یه‌جا از پله بالا نمی‌بره."
+   }
+  ],
+  "road": [
+   {
+    "en": "Four stops. This time I tied both shoelaces.",
+    "fa": "چهار قدمه. این دفعه بند هر دو کفشم رو بستم!"
+   }
+  ],
+  "where-in-tissue": [
+   {
+    "en": "Beside my teapot? That is a good place to start.",
+    "fa": "کنار قوری من؟ برای شروع بد جایی نیست!"
    }
   ]
  }

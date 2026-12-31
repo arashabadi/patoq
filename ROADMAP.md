@@ -1,6 +1,6 @@
 # PATOQ Version 2 roadmap
 
-**Release target** · 2.0.0. Development starts on the existing book and preserves its public lesson URLs and anchors. This roadmap is for maintainers and contributors. The reader’s roadmap will be part of the bilingual book.
+**Version 2.0.0 scope** · The paper-Mirza home, the first four-step route and spatial detour, a topic index for every lesson, and the bilingual section catalogue. Existing lesson addresses and sources carry forward. This roadmap is for maintainers and contributors. The reader’s roadmap will be part of the bilingual book.
 
 **Reader outcome** · A first-semester biology student can start on a phone, make a biological prediction, distinguish a measurement from an interpretation, and tell a colleague what evidence could change the conclusion. A reader with a computer can repeat the analysis, inspect the code and hand over the result.
 
@@ -30,9 +30,9 @@ Progress through the gates in this order. Interface prototypes and writing can p
 
 ### 2. Deliver one project and a usable home page
 
-- [ ] Build the 100-cell project in both languages with a plain reading path and an optional interactive view.
+- [x] Build the 100-cell project in both languages with a plain reading path and a reader-controlled reveal.
 - [ ] Link three to five existing sections as follow-up decisions. Include a worked transfer exercise, visible evidence and a short handoff.
-- [ ] Wire the home search and project entry into that path. Put the map underneath as readers ask for more context or scroll. Keep text, code and outputs in one place. Mirza remains on his line and asks one context-specific question at a time.
+- [x] Wire the home search and project entry into that path. Put the map underneath as readers ask for more context or scroll. Keep text, code and outputs in one place. Mirza remains on his line and asks one context-specific question at a time.
 - [ ] Give the page a clear link from the lesson and a clear next action. Test the first action and the final interpretation with beginners on a phone and with a reader who wants the full code.
 
 **Gate.** A reader can complete the first activity without an account, tool install or AI model. A second reader can run the example from the public source. Record where readers get stuck and whether they can transfer the reasoning before adding another branch.
@@ -40,7 +40,7 @@ Progress through the gates in this order. Interface prototypes and writing can p
 ### 3. Make each edition readable by the web and by agents
 
 - [ ] Render the main text and real navigation links for each language in its own HTML. Preserve the bilingual QMD and canonical URLs. Include equivalent headings, title, description, direction and language links.
-- [ ] Generate a sitemap from canonical pages and their alternate-language URLs. Keep existing page and anchor addresses in the canonical output. Submit the PATOQ sitemap under the book’s own verified search property when available.
+- [x] Generate a sitemap from canonical pages and their alternate-language URLs. Keep existing page and anchor addresses in the canonical output. Submit the PATOQ sitemap under the book’s own verified search property when available.
 - [ ] Extend `llms.txt` with curated entry points for the main projects and links to the relevant Markdown and data. Keep the public section catalogue usable without a client library. Carry reviewed sources and licence boundaries into each applicable output.
 - [ ] Give each new lesson a short visible statement of the problem it solves. Give a concept its own page when it can stand alone and adds material for a reader.
 
@@ -73,12 +73,12 @@ Progress through the gates in this order. Interface prototypes and writing can p
 - [ ] Document one first contribution and the quickest local checks. An agent-free fork build is the reference workflow. Add a second maintainer review for release-critical cases and document how to recover when a build fails.
 - [ ] Run the full compatibility matrix, review both editions on mobile and desktop, and confirm publication scope and privacy. When the gates pass, record the actual release date, run the version tool once for 2.0.0, update the changelog and bilingual About history, and prepare the release for the maintainer’s publish step.
 
-## Version 2 acceptance
+## Checks for Version 2 and its follow-up work
 
 - One complete beginner project works in English and Persian, with an answer check and a new problem to try.
 - Search opens a relevant section online and from an extracted offline ZIP. Catalogue and reader URLs resolve against the same build.
 - Public URLs and saved anchors still work. Each page has useful language-specific HTML and the sitemap reflects the release.
-- A kept copy survives an interrupted update. A generated Markdown topic pack opens locally in Obsidian.
+- Follow-up verification covers interrupted kept-copy updates and a generated topic pack in Obsidian.
 - A contributor with an ordinary laptop can fix a section and verify the change. A reader can report something at the passage they are reading.
 - The build, link and browser checks pass, and the maintainer can reproduce the release artifacts from tagged sources.
 

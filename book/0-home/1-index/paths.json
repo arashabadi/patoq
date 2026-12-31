@@ -1,0 +1,60 @@
+{
+ "groups": [
+  {
+   "id": "foundations",
+   "en": "Ask and measure",
+   "fa": "بپرس و اندازه بگیر",
+   "lessons": [
+    "prerequisites",
+    "biology_fundamentals",
+    "mathematics_fundamentals",
+    "computer_science_fundamentals",
+    "omics-data"
+   ]
+  },
+  {
+   "id": "workbench",
+   "en": "Read data and code",
+   "fa": "داده و کد رو بخون",
+   "lessons": [
+    "terminal",
+    "python",
+    "r",
+    "bash-groovy",
+    "python-omics",
+    "data-structures",
+    "colab"
+   ]
+  },
+  {
+   "id": "fields",
+   "en": "Follow a biological question",
+   "fa": "یه سؤال زیستی رو دنبال کن",
+   "lessons": [
+    "single-cell",
+    "spatial-intro",
+    "spatial-python",
+    "spatial-omics",
+    "modeling-simulation",
+    "specialized-topics",
+    "optimal-transport"
+   ]
+  },
+  {
+   "id": "handoff",
+   "en": "Check and share an analysis",
+   "fa": "تحلیل رو بررسی کن و تحویل بده",
+   "lessons": [
+    "research-directions",
+    "local-llm",
+    "git-github",
+    "conda-docker",
+    "integrated-platforms",
+    "nextflow-intro",
+    "nextflow-run",
+    "nextflow-build",
+    "nextflow-real"
+   ]
+  }
+ ]
+}

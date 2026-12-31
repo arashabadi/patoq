@@ -16,6 +16,7 @@ import time
 import formulas as F
 import knowledge as K
 import lessons as L
+import roadmap as R
 
 # site/<folder> -> where the pages look for it
 NAMES = {'GAMES': 'own-games'}  # games.js is the script that plays them
@@ -66,6 +67,9 @@ def contents():
 def wanted():
     """path in .build -> its text, or the file to copy"""
     out = {f'{p.id}.qmd': L.assembled(p) for p in L.PAGES}
+    if out['index.qmd'].count(R.MARKER) != 1:
+        raise SystemExit('The roadmap marker must stand once on the home page')
+    out['index.qmd'] = out['index.qmd'].replace(R.MARKER, R.render(), 1)
     out['content/knowledge.json'] = js(K.catalog()) + '\n'
     for name, data in words().items():
         out[f'assets/{NAMES.get(name, name.lower())}.js'] = f'window.{name} = {js(data)};\n'

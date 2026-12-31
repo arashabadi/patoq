@@ -197,6 +197,7 @@ if (!read(`${OUT}/index.html`).includes(HERE)) { // after a run by hand the page
     const html = slim(read(`${OUT}/${name}`)), file = name === 'index.html' ? '' : name;
     for (const lang of LANGS) Deno.writeTextFileSync(`${OUT}/${lang}/${name}`, html
       .replace(/<html([^>]*?) lang="en" xml:lang="en"/, `<html$1 lang="${lang}" xml:lang="${lang}" dir="${T(lang, 'ltr', 'rtl')}"`)
+      .replace('<div id="home" lang="en" dir="ltr">', `<div id="home" lang="${lang}" dir="${T(lang, 'ltr', 'rtl')}">`)
       .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<script>window.PATOQ_ROOT = '../'</script>\n<link rel="canonical" href="${SITE}${lang}/${file}">\n${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${l}/${file}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${SITE}en/${file}">`)
       .replace('name="quarto:offset" content="./"', 'name="quarto:offset" content="../"')
       .replace(new RegExp(`\\b(src|srcset|href|poster)="(?:\\./)?((?:${beside})(?=["/?#]))`, 'g'), '$1="../$2'));
@@ -204,6 +205,16 @@ if (!read(`${OUT}/index.html`).includes(HERE)) { // after a run by hand the page
   }
 }
 Deno.writeTextFileSync(`${OUT}/.nojekyll`, ''); // or GitHub Pages turns the .md files into web pages and their addresses break
+const pagePaths = [...new Set(['index', ...catalog.map((page) => page.id)])];
+const localized = (id, lang) => SITE + lang + '/' + (id === 'index' ? '' : id + '.html');
+const sitemap = pagePaths.flatMap((id) => LANGS.map((lang) => {
+  const alternatives = LANGS.map((other) => '<xhtml:link rel="alternate" hreflang="' + other
+    + '" href="' + localized(id, other) + '"/>').join('');
+  return '<url><loc>' + localized(id, lang) + '</loc>' + alternatives + '</url>';
+})).join('\n');
+Deno.writeTextFileSync(OUT + '/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+  + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+  + sitemap + '\n</urlset>\n');
 Deno.writeTextFileSync(`${OUT}/llms.txt`, `# PATOQ\n\n> A free, bilingual (English and Persian) and interactive book that teaches bioinformatics from zero. Version ${VERSION}, ${today}.\n\nEvery lesson is also plain Markdown and PDF. For the PDF, change .md to .pdf. The whole book: ${SITE}downloads/patoq-en.md and ${SITE}downloads/patoq-fa.md\n[Section catalog and file checksums](${SITE}knowledge/manifest.json).\nThe four Nextflow lessons are CC BY-NC-SA 4.0. The rest of the book is under the MIT License. Source: https://github.com/arashabadi/patoq\n\n## English\n\n${list('en')}\n\n## فارسی\n\n${list('fa')}\n`);
 
 // An address that is not there: say so kindly, and lead the few that moved to their new place
